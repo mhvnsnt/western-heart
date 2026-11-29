@@ -136,3 +136,102 @@ actually fights as and against):
 - **Gated on a measurement lane:** Urban Reign (decode lane), Def Jam (extraction lane), WWE SvR/2K13–16 (capture lane). Each needs one lane to produce real meshes with triangle counts before a single body is proposed. The lanes are named in §I.
 - **Never:** KoC2/VPW2 models, regardless of anything a future measurement might say.
 - **The rule that governs every body below:** behaviour is pulled, the body is WH-original *unless* the body is a measured-passing source model used as itself — and even then, a real person's likeness (WWE stars, Def Jam artists) as a random enemy mob is a canon question, flagged NEEDS CANON REWORK wherever it appears. The standing pattern from the inventory doc is the JACK → automaton rule: pulled AI, WH-original shell. Direct imports of named characters as mobs need the owner's explicit yes.
+
+---
+
+## (b) EXPANDED ENEMY ROSTER — 6 → 18 types
+
+**PROPOSAL — not built.** The mode as wired fights guardians/bosses 1v1;
+there is no mob loop yet (inventory §F, gap X1 — the biggest remaining
+build). The roster below is what that loop fights. Every type carries:
+source, role, home stage, behaviour, triangle verdict (from §A), and canon
+verdict. Behaviour is the pulled T5 / UR / Def Jam part where it exists;
+where it does not, it is marked design.
+
+### How WH fighters are introduced as enemies — the design question
+
+The T5 precedent is Clone-Heihachi: the SAME character appears as an
+enemy — first one, then three at once, using Heihachi's real moveset.
+Western Heart therefore has two honest patterns, and the owner decides
+which (or where each) applies. **This is flagged, not decided (see §I,
+Q1):**
+
+- **Pattern A — the fighter as themselves (T5 precedent).** A roster
+  fighter appears mid-stage as a rival: same body, same moveset, same
+  name, guarding a room or blocking a door. The player fights TOU, or
+  fights three GYOU at once — the same way T5 fights three Heihachis.
+  The fighter is also playable elsewhere in the game. Nothing about
+  the fighter changes; the context (rival, guardian, toll) does.
+- **Pattern B — a distinct variant.** The enemy wears a WH-original
+  identity built on the fighter's body and moveset: a guard variant, a
+  corrupted echo, a Threshold shade. The player never fights "TOU" the
+  playable — they fight a shade that moves like TOU. This keeps the
+  playable roster clean and gives the mob loop bodies without spending
+  canon.
+- **The question:** can a fighter appear as an enemy while also being
+  playable in the same run — and if so, as themselves (A) or only as a
+  variant (B)? The inventory doc's reskin rule already leans B for
+  mobs (JACK → automaton: pulled AI, WH-original shell). But the
+  guardian fights already do A (the 12 anchors ARE the fighters). The
+  owner calls where the line sits for rank-and-file.
+
+### The 18 types
+
+**The T5 six (reskinned per the inventory doc — DESIGNED, not wired):**
+
+| # | Enemy type | Source / behaviour | Home stage | Triangle verdict | Canon |
+|---|---|---|---|---|---|
+| 1 | **Palace guard** | T5 G Corp soldier: approach, punch/kick strings, flank in pairs, low HP | Ch. 1 Helix Palace | WH fighter-variant body: **PASS** (roster-measured) | **FITS** |
+| 2 | **Mountain super-soldier** | T5 super-soldier: tougher, more HP, faster strings | Ch. 2 Central Mountain | WH fighter-variant body: **PASS** | **FITS** |
+| 3 | **Helix automaton** | T5 JACK: slow heavy robot, big swings, high damage, armoured — does not flinch on light hits | Ch. 1–2 | WH-original shell on JACK AI: **PASS** (shell built to the bar; the shell itself is unmeasured until built — measure on first build) | **FITS** |
+| 4 | **Upgraded automaton** | T5 Jack-5: faster JACK, projectile-capable variants | Ch. 2–3 | Same as 3: **PASS on build** | **FITS** |
+| 5 | **Shrine-corrupted** | T5 Ogre mutant: aggressive rushdown punch/kick | Ch. 3 Octagonal Shrine | WH fighter-variant body: **PASS** | **FITS** |
+| 6 | **Dream-entity** | T5 alien monster: brawler AI, varied sizes | Ch. 4 Palace of Dreaming | WH-original body: **PASS on build** | **NEEDS CANON REWORK** — the inventory doc framed these as Collect-Virus possessed forms. The Virus framing is ON HOLD (§I, Q2). Rework: a Threshold dream-entity — something the dreaming Sea washes up, or a soul that will not move on. The behaviour (varied-size brawler AI) survives the rework; the identity does not. |
+
+**The 12 new types (PROPOSAL):**
+
+| # | Enemy type | Source / behaviour | Home stage | Triangle verdict | Canon |
+|---|---|---|---|---|---|
+| 7 | **Market brawler** | UR street-brawl role: multi-enemy crowd fighter, wide swings, uses the crowd as cover | Phantom Marketplace | WH fighter-variant body: **PASS**. UR model body: **CANNOT PASS YET** (unmeasured — §A) | **FITS** as a role (WH body). UR *model* use is gated on the decode lane. |
+| 8 | **Pit fighter** | UR crowd fighter: aggressive, feeds off the pit crowd, taunts between strings | Plains of Chi-U | Same as 7 | **FITS** as a role. |
+| 9 | **Grappler** | Def Jam Vendetta grapple chain (pulled): grapple → hold/throw chain, limb targeting | Phantom Marketplace | WH fighter-variant body: **PASS**. Def Jam model body: **CANNOT PASS YET** | **FITS** (grapple system already a data row; TOU / PANTERA / RETSU lead). |
+| 10 | **Crowd shover** | Def Jam crowd-as-hazard (pulled): the crowd reacts, shoves, pressures the ring edge | Marketplace / Plains | Not a fighter body — a stage hazard with a crowd rig. Measure the crowd rig on build (small floor 5,000). | **FITS** — the crowd is a hazard, not a fighter. |
+| 11 | **Weapon thug** | Def Jam weapons (pulled): picks up stage weapons — Marketplace stalls, Plains debris, Palace props | Marketplace / Plains | WH fighter-variant body: **PASS**. Weapon meshes: measure on build. | **FITS** (WH-original weapons only — no Def Jam branded weapons). |
+| 12 | **Kickboxer specialist** | FFNY Kickboxing style (pulled structure): long strings, leg kicks, pressure | Ch. 2 Central Mountain | WH fighter-variant body: **PASS** | **FITS** |
+| 13 | **Submission specialist** | FFNY Submission style (pulled structure): clinch entries, joint attacks, ground control | Ch. 3 Octagonal Shrine | WH fighter-variant body: **PASS** | **FITS** |
+| 14 | **Wrestler specialist** | FFNY Wrestling style (pulled structure): slams, suplexes, power game | Ch. 2 / Plains | WH fighter-variant body: **PASS** | **FITS** |
+| 15 | **Nightmare shade** | WH fighter echo: a roster fighter's moveset on a shade body, in the dreaming | Ch. 4 Palace of Dreaming | WH fighter body (shade shader): **PASS** (same mesh as the roster fighter) | **NEEDS OWNER CALL** — this IS question Q1 (Pattern A vs B). A shade is Pattern B made flesh. If the owner picks A-only, type 15 is dropped and its rooms use rival encounters instead. |
+| 16 | **Soul hound** | Beast enemy: fast quadruped rushdown, pack hunter, low HP, high speed | Ch. 5 Final Shrine | Small/creature floor 5,000. **No beast body measured yet** — no beast model exists in the measured pool. Needs a new build (or a measured source). | **FITS** as a role (beasts fit the Final Shrine); the body is MISSING until built/measured. |
+| 17 | **Stone watcher** | BIGHEAD-adjacent: slow heavy watcher, armoured, sweeping attacks, does not flinch | Ch. 5 Final Shrine | WH-original shell on JACK-like AI: **PASS on build** | **FITS** |
+| 18 | **Assembled fragment** | A piece of the Assembled Soul: mini-boss mob, one of the Soul's styles, fights like a fragment of a whole | Final Shrine | WH-original body: **PASS on build** | **FITS** — the Assembled Soul is WH canon ("it is you, assembled"); its fragments are its pieces. |
+
+**What the roster needs from the mob loop (the build, §I):** mobs spawn
+per room → room clear → door opens → next room. The blocking-door rule is
+already wired; the spawn tables, the per-room mixes above, and the
+per-fighter crowd retune (inventory gap R5) are the work. Spawn mixes are
+proposed per stage in §D.
+
+---
+
+## (c) EXPANDED BOSSES — 5 → 11
+
+**PROPOSAL — not built.** The wired 5 (SAM-UR-A1, three GYOU, DIABLO,
+PHANTOM, DEMONIO) stay exactly as inventoried. The 6 below are new. Each
+carries a kit sketch: attacks, phases, and what makes the fight
+different from the other ten. All PROPOSAL, all canon-flagged.
+
+| # | Boss | Home | Kit sketch | What makes it different | Canon |
+|---|---|---|---|---|---|
+| 6 | **THE TOLLKEEPER** (the Trader's toll fight) | Phantom Marketplace (rung 6) | Phase 1: 1v1 — the Tollkeeper fights with a ledger and a scale: every hit you land is "charged" (damage you take is converted to a shard debt shown on screen). Phase 2 (at half health): the market brawlers join (types 7 + 9) — the toll is collected by the crowd. Win condition: beat the Keeper OR pay the toll in shards (the economy already has `tollWin: 100` — a Trader toll fight is in the wired numbers; this boss is its body). | The only boss you can buy your way past. The fight IS the economy: pay, or fight the debt. | **FITS** — the Trader is WH canon (NPC economy host); the toll fight is already in the wired economy table. |
+| 7 | **THE BULL** (Bull Run made flesh) | Plains of Chi-U / Central Mountain | Phase 1: telegraphed charges across the arena — the Bull lines up, paws, charges; the player must sidestep, not block (charges break guard). Phase 2: enrage — charges chain, the arena's fences become ring-outs. The Ox Dodge (TOU's road game) is the counter-teaching: dodge the charge, punish the recovery. | A boss that is pure movement: the fight is about where you stand, not what you throw. No other boss is a charge. | **FITS** — Bull Run is a wired hub game; TOU's road game is the Bull. |
+| 8 | **TIDE-KAI** (KAI as Palace of Dreaming boss) | Ch. 4 Palace of Dreaming | Phase 1: tide pulls — the arena floor tilts toward KAI; the player fights the pull as much as the boss. Phase 2: wave slams — timed waves crash the arena, the player must be on high ground when they hit. Surge = the tide (KAI's transform meaning, inventory §D3). | The arena itself is the weapon: positioning matters more than combos. The only water boss. | **FITS** — KAI is the RNF Sea dancer and Cooking School host; the dreaming Sea is WH canon. |
+| 9 | **NIGHTWOLF, GUIDE OF THE DEAD** | Final Shrine (after N deaths) | Phase 1: she does not attack — she *judges*: the player must land clean hits while she walks the arena, and every whiff is counted against them (the stumble/whiff rules from the fighting engine, turned into a mechanic). Phase 2: she answers — one clean, telegraphed strike at a time, each one a lesson (block it right, or lose a force). Only fightable after 3+ deaths (the Diablo gate's sister rule). | The only boss that grades you instead of trying to kill you. A skill check, not a DPS check. | **NEEDS CANON REWORK** — Nightwolf guides the newly dead (CANON Two Laws of Death). Fighting her may break canon: a guide who fights the dead she guides is a contradiction unless the owner reframes it (a test, not a fight — or she refuses and the fight never happens). Flagged plainly: this boss is a proposal that may need to be dropped. |
+| 10 | **KUTZ + REALIZZT** (duo boss — two bodies, one soul) | Ch. 3 Octagonal Shrine | Two bodies, one health bar (the shared-bar rule from the Ogre transform, applied to a duo): KUTZ (guitarist side — ranged rhythm attacks, chord shockwaves) and REALIZZT (moshpit side — rushdown, crowd throws). They swap the lead on a beat — when the guitar plays, KUTZ leads; when it stops, REALIZZT charges. The player must track which half is live. | The only duo boss, and the only boss on a beat. Two bodies, one bar, one soul. | **FITS as fighters** (KUTZ/REALIZZT are WH characters) — but **NEEDS OWNER CALL** on debut order: they are not rostered yet (gap GW-18). Do they debut as bosses first, or join the roster first and boss later? His call. |
+| 11 | **THE HERALD** (Assembled fragments, mini-boss set) | Final Shrine (before rung 7) | A trio of fragments (types 18), fought one at a time, each carrying one of the Soul's styles (one grapples, one strikes, one surges). Each fragment drops a shard cache; beating all three opens the final Shrine. The Herald is the set's name, not a fourth body — the fragments ARE the boss. | The only boss that is a set: three mini-bosses, one gate. The warm-up for the Assembled Soul. | **FITS** — fragments of the Assembled Soul, WH canon. |
+
+**Boss count after expansion:** 5 wired + 6 proposed = 11. The 5 wired
+bosses keep their pulled kits exactly (inventory §D2); the 6 proposed
+bosses reuse pulled *shapes* (zoner / trio / monster / spawner /
+two-phase / charge) with WH-original kits. No proposed boss copies a
+boss kit from another game wholesale — the shape is the pull, the kit is
+WH-original.
