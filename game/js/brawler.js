@@ -354,6 +354,10 @@ export class BrawlerGame {
     this.playerChar = char;
     this.stats = { stageTime: 0, dmgTaken: 0, kills: 0, embers: 0, rank: [] };
     showLoading('DESCENDING…');
+    // [WH-DIAG] temporary Defect-3 timing markers (removed with the fix):
+    // the Tou descent sat ~2 min on a versus screen inside begin().
+    const _diagT0 = performance.now();
+    console.log('[WH-DIAG] begin start', charId);
     try {
       // Fresh sim (also stops any previous brawler via Game's guard).
       this.game.resetFightState();
@@ -392,6 +396,7 @@ export class BrawlerGame {
       await assets.loadModels([...needModels], (p) => {
         showLoading(`ENTERING… ${Math.round(p * 100)}%`);
       });
+      console.log('[WH-DIAG] begin player-models ms=' + Math.round(performance.now() - _diagT0) + ' n=' + needModels.size);
       // Echo models load ONE AT A TIME, and a failed echo is SKIPPED,
       // never fatal: one missing file on the asset worker (e.g.
       // king-tyrant-attire1 model-rigged-cdn.glb 404 in heartmind-e2e
@@ -422,12 +427,16 @@ export class BrawlerGame {
           throw new Error('[WH] brawler: no echo models loaded — the asset worker is missing the whole echo set (' + [...failedEcho].join(', ') + ')');
         }
       }
+      console.log('[WH-DIAG] begin echo-models+refill ms=' + Math.round(performance.now() - _diagT0) + ' echoN=' + echoModels.size + ' failed=' + failedEcho.size);
       await ensureMovesets([...needMoves]);
+      console.log('[WH-DIAG] begin movesets ms=' + Math.round(performance.now() - _diagT0) + ' needMoves=' + needMoves.size);
       try {
         const banks = [...new Set([...needMoves].flatMap((id) => [bankIdFor(id), ownSlotBankFor(id)]).filter(Boolean))];
         await Promise.all(banks.map((b) => loadT3Clips(THREE, b)));
+        console.log('[WH-DIAG] begin t3clips ms=' + Math.round(performance.now() - _diagT0) + ' banks=' + banks.length);
       } catch (e) {
         console.warn('[WH] brawler T3 clips fallback:', e.message || e);
+        console.log('[WH-DIAG] begin t3clips FAILED ms=' + Math.round(performance.now() - _diagT0));
       }
 
       // The player — any WH fighter, their own moveset, brawler body.

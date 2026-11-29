@@ -67,6 +67,78 @@ const brawlerState = () => p.evaluate(() => {
   };
 });
 
+// ---- DEFECT 3 DIAGNOSTICS (temporary, removed with the fix) ----
+// Wraps the live player/brawler/enemy methods in the page and counts what
+// actually happens at runtime: tryAttack ok?, getHitbox non-null?, hits
+// landed? Plus a mesh/camera snapshot proving why the player is (in)visible.
+async function installDiag(tag) {
+  await p.evaluate(() => {
+    const g = window.__game; const br = g && g.brawler; if (!br || !br.player) return;
+    const D = window.__WH_DIAG = { tryAttack: 0, tryAttackOk: 0, getHitbox: 0, hitboxNonNull: 0, resolveCalls: 0, resolveHits: 0, enemyTry: 0, enemyTryOk: 0, enemyHitbox: 0, enemyHitboxNonNull: 0 };
+    const pl = br.player;
+    const oTA = pl.tryAttack.bind(pl);
+    pl.tryAttack = (n) => { D.tryAttack++; const r = oTA(n); if (r) D.tryAttackOk++; return r; };
+    const oHB = pl.getHitbox.bind(pl);
+    pl.getHitbox = () => { D.getHitbox++; const r = oHB(); if (r) D.hitboxNonNull++; return r; };
+    const oRH = br._hitFighterVs.bind(br);
+    br._hitFighterVs = (a, df, hb) => { D.resolveCalls++; const r = oRH(a, df, hb); if (r) D.resolveHits++; return r; };
+    window.__WH_DIAG_WRAP_ENEMIES = () => {
+      for (const e of br.enemies) {
+        const f = e.fighter;
+        if (!f || f._diagWrapped) continue;
+        f._diagWrapped = true;
+        const t = f.tryAttack.bind(f);
+        f.tryAttack = (n) => { D.enemyTry++; const r = t(n); if (r) D.enemyTryOk++; return r; };
+        const h = f.getHitbox.bind(f);
+        f.getHitbox = () => { D.enemyHitbox++; const r = h(); if (r) D.enemyHitboxNonNull++; return r; };
+      }
+    };
+  });
+  console.log(`${tag}: diag installed`);
+}
+
+const diagSnapshot = () => p.evaluate(() => {
+  const g = window.__game; const br = g && g.brawler;
+  if (!br || !br.player) return null;
+  const D = window.__WH_DIAG || {};
+  if (window.__WH_DIAG_WRAP_ENEMIES) window.__WH_DIAG_WRAP_ENEMIES();
+  const pl = br.player;
+  const V = pl.root.position.constructor;
+  const wp = (bone) => { if (!bone) return null; const v = bone.getWorldPosition(new V()); return [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]; };
+  // Player mesh inspection.
+  let meshes = 0, skinned = 0, invis = 0, transp = 0;
+  const hiddenNames = [];
+  if (pl.model) pl.model.traverse((o) => {
+    if (o.isMesh || o.isSkinnedMesh) {
+      meshes++;
+      if (o.isSkinnedMesh) skinned++;
+      if (o.visible === false) { invis++; if (hiddenNames.length < 5) hiddenNames.push(o.name || o.type); }
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of ms) if (m && m.transparent && (m.opacity ?? 1) < 0.5) transp++;
+    }
+  });
+  const cam = g.arena && g.arena.camera ? g.arena.camera.position : null;
+  // Nearest live enemy.
+  let near = null, nd = 1e9;
+  for (const e of br.enemies) {
+    if (e.fighter.dead) continue;
+    const d = Math.hypot(e.fighter.root.position.x - pl.root.position.x, e.fighter.root.position.z - pl.root.position.z);
+    if (d < nd) { nd = d; near = e.fighter; }
+  }
+  const fist = wp(pl.bones && pl.bones.RightHand);
+  const fistD = fist ? +Math.hypot(fist[0] - pl.root.position.x, fist[2] - pl.root.position.z).toFixed(2) : null;
+  return {
+    c: { ta: D.tryAttack || 0, taOk: D.tryAttackOk || 0, hb: D.getHitbox || 0, hbN: D.hitboxNonNull || 0, res: D.resolveCalls || 0, resHit: D.resolveHits || 0, eTa: D.enemyTry || 0, eTaOk: D.enemyTryOk || 0, eHb: D.enemyHitbox || 0, eHbN: D.enemyHitboxNonNull || 0 },
+    p: { state: pl.state, ph: pl._attackPhase, atk: pl.attackName, stT: +pl.stateT.toFixed(2), hasHit: !!pl.hasHit, hp: pl.hp, dead: !!pl.dead, canAct: pl.canAct(), pos: [+pl.root.position.x.toFixed(2), +pl.root.position.y.toFixed(2), +pl.root.position.z.toFixed(2)], yaw: +pl.yaw.toFixed(2), bones: pl.bones ? Object.keys(pl.bones).length : 0, hurts: pl.getHurtboxes().length, fist, fistD, paused: !!g.paused },
+    mesh: { children: pl.model ? pl.model.children.length : -1, meshes, skinned, invis, transp, rootVis: !!pl.root.visible, modelVis: pl.model ? !!pl.model.visible : null, inScene: pl.root.parent === (g.arena && g.arena.scene), csApplied: !!(pl.model && pl.model.userData && pl.model.userData.csProfileApplied), hiddenNames },
+    cam: cam ? [+cam.x.toFixed(2), +cam.y.toFixed(2), +cam.z.toFixed(2)] : null,
+    camYaw: br.camYaw != null ? +br.camYaw.toFixed(2) : null,
+    sceneKids: g.arena && g.arena.scene ? g.arena.scene.children.map((x) => (x.name || x.type)) : null,
+    near: near ? { d: +nd.toFixed(2), state: near.state, ph: near._attackPhase, atk: near.attackName, hp: near.hp, hurts: near.getHurtboxes().length } : null,
+    stage: br.stageDef ? br.stageDef.stage : null,
+  };
+});
+
 async function descend(fighterId, tag) {
   // Menu -> STORY rail -> HEART AND MIND WITHIN card -> select -> confirm.
   await p.goto(BASE + '/game/index.html?roster=all');
@@ -104,7 +176,31 @@ async function descend(fighterId, tag) {
   console.log(`${tag}: entry beats tapped through: ${entryBeats}`);
   if (entryBeats < 1) fails.push(`${tag}: no entry story beats shown`);
   // Brawler live: state play + HUD + status pill.
-  await p.waitForFunction(() => { const g = window.__game; return g && g.brawler && g.brawler.state === 'play'; }, null, { timeout: 300000, polling: 500 });
+  // DIAG: poll instead of a blind wait — the Tou descent sat ~2 min on a
+  // versus screen (SHRINE OF THE BLADE, timer 60) during begin() preload.
+  // Log every 5s what is visible + the brawler state, so the hang's
+  // location (preload vs screen logic) is on the record.
+  const tWait0 = Date.now();
+  let lastVersus = '';
+  let live = false;
+  while (Date.now() - tWait0 < 300000) {
+    const w = await p.evaluate(() => {
+      const g = window.__game;
+      const br = g && g.brawler;
+      const screens = ['screen-menu', 'screen-select', 'screen-stage', 'screen-stage-intro', 'screen-reincarnate', 'hud', 'wh-story'].filter((id) => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); });
+      let versus = '';
+      for (const el of document.querySelectorAll('body *')) {
+        if (el.children.length === 0 && /LOST SOUL|SHRINE OF THE BLADE/.test(el.textContent || '')) { versus = (el.textContent || '').slice(0, 120).trim(); break; }
+      }
+      return { state: br ? br.state : null, screens, versus, loading: !!document.querySelector('#wh-loading:not(.hidden)') };
+    });
+    if (w.versus && w.versus !== lastVersus) { lastVersus = w.versus; console.log(`${tag}: DIAG versus-screen text:`, JSON.stringify(w.versus)); }
+    if (w.state === 'play') { live = true; break; }
+    if ((Date.now() - tWait0) % 10000 < 2100) console.log(`${tag}: DIAG waiting for play ${Math.round((Date.now() - tWait0) / 1000)}s state=${w.state} screens=${JSON.stringify(w.screens)} loading=${w.loading}`);
+    await p.waitForTimeout(2000);
+  }
+  console.log(`${tag}: DIAG descent wait took ${Math.round((Date.now() - tWait0) / 1000)}s live=${live}`);
+  if (!live) { fails.push(`${tag}: brawler did not reach play state in 300s`); return null; }
   await p.waitForFunction(() => { const o = document.getElementById('brawler-status'); return o && getComputedStyle(o).display !== 'none'; }, null, { timeout: 60000 });
   // Stage-intro beats (one per stage start) — tap through if showing.
   await p.waitForTimeout(1500);
@@ -112,6 +208,9 @@ async function descend(fighterId, tag) {
   const s0 = await brawlerState();
   console.log(`${tag}: brawler live`, JSON.stringify(s0));
   if (!s0 || s0.state !== 'play') { fails.push(`${tag}: brawler did not reach play state`); return null; }
+  await installDiag(tag);
+  const d0 = await diagSnapshot();
+  console.log(`${tag}: DIAG at-live`, JSON.stringify(d0));
   return s0;
 }
 
@@ -155,6 +254,8 @@ async function combat(tag, budgetSeconds = 240) {
   while (Date.now() - t0 < budgetSeconds * 1000) {
     const s = await brawlerState();
     if (!s) { fails.push(`${tag}: brawler state unreadable mid-combat`); return { kills: lastKills, bossSeen }; }
+    const dg = await diagSnapshot();
+    console.log(`${tag}: DIAG t=${Math.round((Date.now() - t0) / 1000)}s`, JSON.stringify(dg));
     if (s.enemyKinds.includes('warden') || s.enemyKinds.includes('mask') || s.bossPhase) {
       if (!bossSeen) {
         bossSeen = true;
@@ -190,6 +291,8 @@ async function combat(tag, budgetSeconds = 240) {
   }
   const fin = await brawlerState();
   console.log(`${tag}: combat end`, JSON.stringify(fin));
+  const dFin = await diagSnapshot();
+  console.log(`${tag}: DIAG final`, JSON.stringify(dFin));
   if (lastKills < 1) fails.push(`${tag}: no kills in ${budgetSeconds}s of combat (enemies never died)`);
   if (!bossSeen) notes.push(`${tag}: boss WARDEN not reached inside the ${budgetSeconds}s combat budget — waves only`);
   return { kills: lastKills, bossSeen, state: fin };
