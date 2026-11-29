@@ -19,3 +19,14 @@ pieces. Owner direction for the redo: PANTERA on the left, DEMONIO on the
 right, actually looking like them from our game (real GLB renders). Cards to
 be reworked as real UI pieces with varied aspect ratios and HUD/submenu parts.
 SEE-FIRST: redone art comes to the owner before any push.
+
+## Real-likeness law (owner order 2026-11-29 ~11:22 CST, companion law)
+
+Art for our game uses ACTUAL LIKENESSES from characters in our game, stuff
+being put into our game, and stuff that is going to be in our game — rendered
+from the real models, the real files, the real references. Never things you
+would never see or experience in our game. No random AI-slop characters with
+no close likeness to anything in our game at all. If the face/body in the art
+is not recognizably one of our fighters (or a real thing from the game), the
+art is wrong, however pretty it is. Key art, cards, screens, promos,
+thumbnails — everything visual, every time.
