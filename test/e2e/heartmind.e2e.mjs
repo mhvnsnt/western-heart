@@ -40,11 +40,18 @@ const scr = () => p.evaluate(() => ['screen-menu', 'screen-select', 'screen-stag
 // Story-beat overlay (#wh-story): TAP TO CONTINUE, one click per beat.
 const storyShowing = () => p.evaluate(() => { const o = document.getElementById('wh-story'); return !!o && o.classList.contains('show'); });
 const storyText = () => p.evaluate(() => ({ kicker: document.querySelector('#wh-story .wh-story-kicker')?.textContent || '', name: document.querySelector('#wh-story .wh-story-name')?.textContent || '', text: document.querySelector('#wh-story .wh-story-text')?.textContent || '' }));
+// Screenshot that can NEVER fail the run (run 46311757728: Tou's whole
+// run died on `page.screenshot: Timeout 30000ms exceeded` at walk-end —
+// a renderer stall, not a game failure. A shot is evidence, not the test.
+async function shot(path) {
+  try { await p.screenshot({ path, timeout: 15000 }); return true; }
+  catch (e) { console.log(`shot failed ${path}: ${String(e && e.message || e).split('\n')[0]}`); return false; }
+}
 async function tapThroughBeats(maxBeats = 12, shotPath = null) {
   let tapped = 0;
   for (let i = 0; i < maxBeats; i++) {
     if (!(await storyShowing())) break;
-    if (i === 0 && shotPath) await p.screenshot({ path: shotPath });
+    if (i === 0 && shotPath) await shot(shotPath);
     const t = await storyText();
     console.log(`beat ${i + 1}: [${t.kicker}] ${t.name} — ${(t.text || '').slice(0, 90)}`);
     await p.evaluate(() => document.getElementById('wh-story').click());
@@ -200,6 +207,19 @@ async function camProbe(tag) {
       before, after, directErr,
       plPos: [+br.player.root.position.x.toFixed(2), +br.player.root.position.y.toFixed(2), +br.player.root.position.z.toFixed(2)],
       camYaw: +br.camYaw.toFixed(2),
+      // LOADED-CODE checks (run 46311757728: _camera works when called
+      // directly and the camera snaps back to [0,1.8,7] within 2s, with
+      // ZERO drive-failed warnings — so frame()'s _camera runs, and a
+      // per-frame reset (the Arena.update versus lerp toward (0,1.8,7))
+      // overwrites it. The resetter can only run if update() takes the
+      // versus branch, i.e. camOverride is falsy INSIDE update() while
+      // the probe reads it truthy. These checks name the mechanism:
+      // is the LOADED update() missing the camOverride branch (stale
+      // scene.js), and is the LOADED brawler.js the new one?)
+      updateHasOv: arena ? String(arena.update).includes('camOverride') : null,
+      frameHasLog: String(br.frame).includes('camera drive failed'),
+      camSrc: String(br._camera).slice(0, 120),
+      resUrls: performance.getEntriesByType('resource').filter((r) => /scene\.js|brawler\.js/.test(r.name)).map((r) => r.name),
     };
   });
   console.log(`${tag}: CAMPROBE`, JSON.stringify(r));
@@ -215,23 +235,50 @@ async function camProbe(tag) {
   return r;
 }
 
-// canAct-gated strikes (run 46308027299: only 2 attacks started per
-// fighter — blind 900ms presses land inside the 0.65-0.9s SIM move and
-// Tekken-faithful buffering drops them; the CI sim runs 6-8x slower
-// than wall time. Wait until the fighter can act, then press — every
-// press starts an attack, like a player would.)
-const canActNow = () => p.evaluate(() => {
-  const g = window.__game; const br = g && g.brawler;
-  return !!(br && br.player && br.player.canAct());
-});
-async function pressWhenFree(key, timeoutMs = 8000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeoutMs) {
-    if (await canActNow()) { await p.keyboard.press(key); return true; }
-    await p.waitForTimeout(500);
-  }
-  return false;
+// UPDATE-WATCH (run 46311757728: the camera snaps back to [0,1.8,7]
+// within 2s of a direct _camera call). Wrap arena.update for ~3s and
+// record, per call, whether camOverride is truthy AT CALL TIME and
+// where the camera is before/after — this observes the resetter
+// directly instead of inferring it. Restored afterwards (delete
+// removes the instance shadow, revealing the prototype method).
+async function updateWatch(tag) {
+  const started = await p.evaluate(() => {
+    const g = window.__game; const arena = g && g.arena;
+    if (!arena) return null;
+    window.__WH_UPD = { calls: 0, ovTrue: 0, samples: [] };
+    const oU = arena.update.bind(arena);
+    arena.update = (dt, a, b, gy) => {
+      const W = window.__WH_UPD;
+      const before = [+arena.camera.position.x.toFixed(2), +arena.camera.position.y.toFixed(2), +arena.camera.position.z.toFixed(2)];
+      const ov = !!arena.camOverride;
+      const res = oU(dt, a, b, gy);
+      const after = [+arena.camera.position.x.toFixed(2), +arena.camera.position.y.toFixed(2), +arena.camera.position.z.toFixed(2)];
+      W.calls++; if (ov) W.ovTrue++;
+      if (W.samples.length < 8) W.samples.push({ ov, before, after });
+      return res;
+    };
+    window.__WH_UPD_STOP = () => { delete arena.update; };
+    return { wrapped: true };
+  });
+  console.log(`${tag}: UPDWATCH start`, JSON.stringify(started));
+  await p.waitForTimeout(3000);
+  const w = await p.evaluate(() => {
+    const W = window.__WH_UPD;
+    if (window.__WH_UPD_STOP) window.__WH_UPD_STOP();
+    const cam = window.__game && window.__game.arena && window.__game.arena.camera;
+    return W ? { calls: W.calls, ovTrue: W.ovTrue, samples: W.samples, camNow: cam ? [+cam.position.x.toFixed(2), +cam.position.y.toFixed(2), +cam.position.z.toFixed(2)] : null } : null;
+  });
+  console.log(`${tag}: UPDWATCH`, JSON.stringify(w));
+  return w;
 }
+
+// canAct-gated strikes REMOVED (run 46311757728): the polling STARVED
+// the sim — every p.evaluate blocks the page's main thread, and the 8s
+// timeout was shorter than one evaluate round-trip in CI, so it almost
+// never pressed (ta 2 vs the blind run's 15) while the fighter's attack
+// froze mid-phase. Combat now uses blind presses spaced 7s wall apart
+// (one press per sim move at ~6-7x slowdown) with NO evaluates in the
+// press path. Never poll game state via evaluate in a tight loop.
 
 async function descend(fighterId, tag) {
   // Menu -> STORY rail -> HEART AND MIND WITHIN card -> select -> confirm.
@@ -256,13 +303,13 @@ async function descend(fighterId, tag) {
   console.log(`${tag}: HEART AND MIND WITHIN card`, JSON.stringify(card));
   if (!card.hit) fails.push(`${tag}: card covered at tap point`);
   if (card.h < 44) fails.push(`${tag}: card hit area ${card.h}px < 44px`);
-  await p.screenshot({ path: `${SHOTS}/${tag}-01-menu-heartmind.png` });
+  await shot(`${SHOTS}/${tag}-01-menu-heartmind.png`);
   await p.tap('[data-action="mode-heartmind"]', { timeout: 90000 });
   await p.waitForFunction(() => { const e = document.getElementById('screen-select'); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }, null, { timeout: 120000 });
   const hint = await p.evaluate(() => document.getElementById('select-hint')?.textContent || '');
   console.log(`${tag}: select hint:`, JSON.stringify(hint));
   if (!hint.includes('HEART AND MIND')) fails.push(`${tag}: select hint is not the brawler's: ${hint}`);
-  await p.screenshot({ path: `${SHOTS}/${tag}-02-select.png` });
+  await shot(`${SHOTS}/${tag}-02-select.png`);
   await p.tap(`.char-card[data-id="${fighterId}"]`, { timeout: 90000 });
   await p.tap('#confirm-fighter', { timeout: 90000 });
   // Entry story beats (tap-to-continue) — screenshot the first one.
@@ -319,7 +366,7 @@ async function walkAndFight(tag, walkSeconds = 8) {
   await p.keyboard.down('KeyW');
   for (let i = 0; i < walkSeconds; i++) {
     await p.waitForTimeout(1000);
-    if (i === 2) await p.screenshot({ path: `${SHOTS}/${tag}-04-walk-mid.png` });
+    if (i === 2) await shot(`${SHOTS}/${tag}-04-walk-mid.png`);
     if (i === Math.floor(walkSeconds / 2)) {
       // Turn left, keep walking — proves steering, not a straight rail.
       await p.keyboard.down('KeyA');
@@ -331,7 +378,7 @@ async function walkAndFight(tag, walkSeconds = 8) {
   const end = await brawlerState();
   const endPos = end && end.pos;
   console.log(`${tag}: walk end`, JSON.stringify(endPos), 'enemies:', JSON.stringify(end && end.enemyNames));
-  await p.screenshot({ path: `${SHOTS}/${tag}-05-walk-end.png` });
+  await shot(`${SHOTS}/${tag}-05-walk-end.png`);
   let dist = 0;
   if (startPos && endPos) dist = Math.hypot(endPos.x - startPos.x, endPos.z - startPos.z);
   console.log(`${tag}: walked ${dist.toFixed(2)}m`);
@@ -353,54 +400,59 @@ async function combat(tag, budgetSeconds = 240) {
   // Fight the zone waves: enemies come to the player (BrawlerAI
   // closes distance), so stand, strike with J/K, and let the waves
   // come. Kills are the proof. Boss (WARDEN) is a stretch goal.
+  // CADENCE (run 46311757728): blind presses spaced 7s wall apart —
+  // one press per sim move at the ~6-7x CI slowdown (walk data: 3.36m
+  // in 8s of held W ≈ 6-7x; a 0.65-0.9s sim move is ~5-6s wall). The
+  // 900ms spacing wasted 5/6 presses in the buffer; the canAct-gated
+  // polling was worse (ta 2) because every p.evaluate blocks the main
+  // thread and starved the sim. NO evaluates in the press path — the
+  // loop does one cheap brawlerState per 4-press cycle and a full
+  // diagSnapshot only at start, mid-budget, and end.
   const t0 = Date.now();
   let lastKills = 0;
   let bossSeen = false;
-  let shot = 0;
+  let shotN = 0;
+  let presses = 0;
+  let midDone = false;
+  const dStart = await diagSnapshot();
+  console.log(`${tag}: DIAG combat-start`, JSON.stringify(dStart));
+  const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
   while (Date.now() - t0 < budgetSeconds * 1000) {
-    const s = await brawlerState();
-    if (!s) { fails.push(`${tag}: brawler state unreadable mid-combat`); return { kills: lastKills, bossSeen }; }
-    const dg = await diagSnapshot();
-    console.log(`${tag}: DIAG t=${Math.round((Date.now() - t0) / 1000)}s`, JSON.stringify(dg));
-    if (s.enemyKinds.includes('warden') || s.enemyKinds.includes('mask') || s.bossPhase) {
-      if (!bossSeen) {
-        bossSeen = true;
-        console.log(`${tag}: BOSS reached`, JSON.stringify(s));
-        await p.screenshot({ path: `${SHOTS}/${tag}-06-boss.png` });
-      }
-    }
-    if (s.enemies > 0) {
-      // Walk toward the nearest foe, then strike.
-      await p.keyboard.down('KeyW');
-      await p.waitForTimeout(900);
-      await p.keyboard.up('KeyW');
-      // canAct-gated strikes (run 46308027299): the spaced 900ms
-      // presses still started only 2 attacks per fighter — a move
-      // takes 0.65-0.9s SIM, and the CI sim runs 6-8x slower than wall
-      // time, so ~6 wall-presses land inside one move and the
-      // Tekken-faithful buffer drops them. Wait until the fighter can
-      // act, then press: every press starts an attack, like a player.
-      for (const key of ['KeyJ', 'KeyJ', 'KeyJ', 'KeyK']) {
-        await pressWhenFree(key, 8000);
-      }
-    } else {
-      // Between waves: walk forward, tap through any stage-intro beats.
-      await tapThroughBeats(6);
-      await p.keyboard.down('KeyW');
-      await p.waitForTimeout(1200);
-      await p.keyboard.up('KeyW');
+    // Walk toward the nearest foe briefly, then strike.
+    await p.keyboard.down('KeyW');
+    await p.waitForTimeout(900);
+    await p.keyboard.up('KeyW');
+    for (const key of keys) {
+      if (Date.now() - t0 >= budgetSeconds * 1000) break;
+      await p.keyboard.press(key);
+      presses++;
+      await p.waitForTimeout(7000);
     }
     const s2 = await brawlerState();
-    if (s2 && s2.kills !== lastKills) {
+    if (!s2) { fails.push(`${tag}: brawler state unreadable mid-combat`); break; }
+    if (s2.kills !== lastKills) {
       console.log(`${tag}: kills ${lastKills} -> ${s2.kills} (enemies ${s2.enemies}: ${JSON.stringify(s2.enemyNames)})`);
       lastKills = s2.kills;
-      if (shot < 2) { await p.screenshot({ path: `${SHOTS}/${tag}-07-combat-${shot + 1}.png` }); shot++; }
+      if (shotN < 2) { await shot(`${SHOTS}/${tag}-07-combat-${shotN + 1}.png`); shotN++; }
     }
-    if (s2 && s2.stage > 0) { console.log(`${tag}: advanced to stage ${s2.stage}`); break; }
-    if (bossSeen && s2 && s2.kills >= lastKills && Date.now() - t0 > 60000) break;
+    if (s2.enemyKinds.includes('warden') || s2.enemyKinds.includes('mask') || s2.bossPhase) {
+      if (!bossSeen) {
+        bossSeen = true;
+        console.log(`${tag}: BOSS reached`, JSON.stringify(s2));
+        await shot(`${SHOTS}/${tag}-06-boss.png`);
+      }
+    }
+    if (s2.stage > 0) { console.log(`${tag}: advanced to stage ${s2.stage}`); break; }
+    if (bossSeen && Date.now() - t0 > 60000) break;
+    if (s2.enemies === 0) await tapThroughBeats(6);
+    if (!midDone && Date.now() - t0 > (budgetSeconds * 1000) / 2) {
+      midDone = true;
+      const dMid = await diagSnapshot();
+      console.log(`${tag}: DIAG combat-mid`, JSON.stringify(dMid));
+    }
   }
   const fin = await brawlerState();
-  console.log(`${tag}: combat end`, JSON.stringify(fin));
+  console.log(`${tag}: combat end`, JSON.stringify(fin), `presses=${presses}`);
   const dFin = await diagSnapshot();
   console.log(`${tag}: DIAG final`, JSON.stringify(dFin));
   if (lastKills < 1) fails.push(`${tag}: no kills in ${budgetSeconds}s of combat (enemies never died)`);
@@ -413,6 +465,7 @@ try {
   const s0 = await descend('pantera', 'pantera');
   if (s0) {
     await camProbe('pantera');
+    await updateWatch('pantera');
     await walkAndFight('pantera', 8);
     await combat('pantera', 240);
   }
@@ -423,6 +476,7 @@ try {
   const s0 = await descend('tou', 'tou');
   if (s0) {
     await camProbe('tou');
+    await updateWatch('tou');
     await walkAndFight('tou', 8);
     await combat('tou', 150);
   }
