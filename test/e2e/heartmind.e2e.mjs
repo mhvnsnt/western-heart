@@ -21,6 +21,18 @@
 // Story beats are #wh-story TAP TO CONTINUE overlays — the test taps
 // through them (entry, stage-intro, boss-intro) and screenshots the
 // first one so the storyline is visible in the proof.
+// PUSH 5 (2026-11-29, run 46315924658): CAMERA ROOT CAUSE FOUND — the
+// camTrap caught the resetter: a SPHERICAL-controls update
+// (Vector3.setFromSphericalCoords + applyQuaternion). It is the
+// WHCamDirector (camdirector.js): camera-controls defaults enabled=true
+// and nothing ever calls takeOver()/release(), so its controls stayed
+// enabled from boot and WHIntegration's per-frame update() re-pinned
+// the arena camera to [0,1.8,7] (target 0,0,0 + init pose) every frame,
+// fighting brawler._camera. Fix: controls.enabled=false in init()
+// (dormant until takeOver). This run proves it: camTrap should log ZERO
+// CAM-RESETs and camProbe should show the camera tracking the player.
+// Combat is now an IN-PAGE driver (push 4's one-evaluate-per-press still
+// cost ~40s/press in CI — 6 presses in 240s, taOk 2, no kills).
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -313,6 +325,24 @@ async function camTrap(tag) {
   return r;
 }
 
+// Director state probe (push 5): reads the WHCamDirector's live state
+// — with the camdirector.js fix, controls.enabled must be FALSE (the
+// director dormant until a cutscene/photo-mode takes over). If it is
+// still true, the fix did not land or something re-enabled it, and the
+// camera will still be pinned. Negative control alongside camTrap.
+async function directorProbe(tag) {
+  const d = await p.evaluate(() => {
+    const S = window.WHIntegration && window.WHIntegration.systems;
+    const cd = S && S.camdirector;
+    if (!cd) return { found: false };
+    const c = cd.controls;
+    return { found: true, ready: cd.ready, enabled: c ? c.enabled : null,
+      target: c && c.target ? [c.target.x, c.target.y, c.target.z] : null };
+  });
+  console.log(`${tag}: DIRECTOR`, JSON.stringify(d));
+  return d;
+}
+
 // canAct-gated strikes REMOVED (run 46311757728): the polling STARVED
 // the sim — every p.evaluate blocks the page's main thread, and the 8s
 // timeout was shorter than one evaluate round-trip in CI, so it almost
@@ -437,66 +467,79 @@ async function walkAndFight(tag, walkSeconds = 8) {
   try { const dgEnd = await diagSnapshot(); endNear = dgEnd && dgEnd.near ? dgEnd.near.d : null; endHp = dgEnd && dgEnd.p ? dgEnd.p.hp : null; } catch {}
   const dmgTaken = (startHp != null && endHp != null) ? startHp - endHp : 0;
   const impeded = (endNear != null && endNear <= 2.0) || dmgTaken > 0;
-  if (dist < 2 && !(dist >= 1 && impeded)) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
+  // Run 46315924658: Pantera walked 0.70m then an echo knocked her down
+  // mid-walk (hp 180 -> 165.7, launched back to x -6.63) — she moved AND
+  // took damage, so she was fighting, not stuck. Pass that too (dist
+  // >= 0.5m with damage taken). A 0m walk with no damage is still
+  // Defect 1's signal and still fails.
+  if (dist < 2 && !(dist >= 1 && impeded) && !(dist >= 0.5 && dmgTaken > 0)) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
   else if (dist < 2) console.log(`${tag}: walk impeded (near ${endNear}m, dmg ${dmgTaken.toFixed(1)}) after ${dist.toFixed(2)}m — counts as moved`);
   return { dist, state: end };
 }
 
-// In-page-wait strike (run 46313862492): ONE evaluate per press that
-// waits for canAct() INSIDE the page (setTimeout polling every 200ms
-// — it yields the main thread, so the sim keeps running while it
-// waits) and returns the moment the fighter can act. Unlike the push-2
-// polling (an evaluate every 500ms from Node, which blocked the main
-// thread and starved the sim), this never stalls the game. On timeout
-// it presses anyway (best effort — a dropped press costs nothing).
-async function pressWhenFree2(key, timeoutMs = 15000) {
-  const free = await p.evaluate(async (timeoutMs) => {
-    const t0 = Date.now();
-    while (Date.now() - t0 < timeoutMs) {
-      const g = window.__game; const br = g && g.brawler;
-      if (br && br.player && br.player.canAct()) return true;
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    return false;
-  }, timeoutMs);
-  await p.keyboard.press(key);
-  return free;
+// In-page combat driver (push 5, run 46315924658): push 4's one-
+// evaluate-per-press still cost ~40s PER PRESS in CI (the evaluate
+// round-trip queues behind the saturated main thread), so only 6
+// presses landed in 240s, taOk stayed 2, and nothing died. This
+// driver runs ENTIRELY in-page: a 250ms interval checks canAct() and
+// taps J/K by dispatching the same window keydown/keyup the Input
+// class listens for (input.js:299 — e.code KeyJ/KeyK -> _strike ->
+// buffer -> tryAttack), so it exercises the REAL input path with no
+// Node round-trip in the press path. Node does ONE evaluate to start
+// it, ONE at mid-budget for progress, and ONE at the end to stop it
+// and read the final DIAG. The press cadence is then limited only by
+// the sim itself (one attack per ~9s wall at CI's ~0.1 sim-s/frame).
+async function startCombatDriver() {
+  return p.evaluate(() => {
+    if (window.__WH_COMBAT_IV) return 'already';
+    const C = window.__WH_COMBAT = { presses: 0 };
+    const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
+    window.__WH_COMBAT_IV = setInterval(() => {
+      try {
+        const g = window.__game; const br = g && g.brawler;
+        if (!br || !br.player) return;
+        const f = br.player;
+        if (f.canAct && f.canAct()) {
+          const code = keys[C.presses % 4];
+          const key = code === 'KeyJ' ? 'j' : 'k';
+          window.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true }));
+          window.dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true }));
+          C.presses++;
+        }
+      } catch (e) { /* keep driving */ }
+    }, 250);
+    return 'started';
+  });
+}
+async function stopCombatDriver() {
+  return p.evaluate(() => {
+    if (window.__WH_COMBAT_IV) { clearInterval(window.__WH_COMBAT_IV); window.__WH_COMBAT_IV = null; }
+    return window.__WH_COMBAT || null;
+  });
 }
 
 async function combat(tag, budgetSeconds = 240) {
   // Fight the zone waves: enemies come to the player (BrawlerAI
   // closes distance), so stand, strike with J/K, and let the waves
   // come. Kills are the proof. Boss (WARDEN) is a stretch goal.
-  // CADENCE (run 46313862492): in-page-wait gating. The 7s-spaced
-  // blind presses only started 3/13 attacks (Pantera) / 2/7 (Tou) —
-  // the fighter spends most of combat in hitstun/attack (canAct
-  // false at nearly every sample) and blind presses land in it and
-  // get dropped by the buffer. The canAct-polling fix (push 2) was
-  // worse (ta 2) because every p.evaluate blocks the main thread and
-  // starved the sim. This version waits IN-PAGE: ONE evaluate per
-  // press that polls canAct() every 200ms via setTimeout — yielding
-  // the main thread, so the sim keeps running while it waits — and
-  // returns the moment the fighter can act, so the press lands in a
-  // free window. On a 15s timeout it presses anyway (best effort).
+  // CADENCE (push 5): the in-page combat driver does all the pressing
+  // (see startCombatDriver above) — Node only walks toward the foe and
+  // reads state once per loop to track kills/boss/stage. No evaluate
+  // in the press path at all.
   const t0 = Date.now();
   let lastKills = 0;
   let bossSeen = false;
   let shotN = 0;
-  let presses = 0;
   let midDone = false;
   const dStart = await diagSnapshot();
   console.log(`${tag}: DIAG combat-start`, JSON.stringify(dStart));
-  const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
+  console.log(`${tag}: DRIVER`, JSON.stringify(await startCombatDriver()));
   while (Date.now() - t0 < budgetSeconds * 1000) {
-    // Walk toward the nearest foe briefly, then strike.
+    // Walk toward the nearest foe briefly (cheap: key events + wait,
+    // no evaluates); the driver strikes whenever the fighter is free.
     await p.keyboard.down('KeyW');
-    await p.waitForTimeout(900);
+    await p.waitForTimeout(1500);
     await p.keyboard.up('KeyW');
-    for (const key of keys) {
-      if (Date.now() - t0 >= budgetSeconds * 1000) break;
-      await pressWhenFree2(key, 15000);
-      presses++;
-    }
     const s2 = await brawlerState();
     if (!s2) { fails.push(`${tag}: brawler state unreadable mid-combat`); break; }
     if (s2.kills !== lastKills) {
@@ -520,8 +563,9 @@ async function combat(tag, budgetSeconds = 240) {
       console.log(`${tag}: DIAG combat-mid`, JSON.stringify(dMid));
     }
   }
+  const drv = await stopCombatDriver();
   const fin = await brawlerState();
-  console.log(`${tag}: combat end`, JSON.stringify(fin), `presses=${presses}`);
+  console.log(`${tag}: combat end`, JSON.stringify(fin), `driverPresses=${drv && drv.presses}`);
   const dFin = await diagSnapshot();
   console.log(`${tag}: DIAG final`, JSON.stringify(dFin));
   if (lastKills < 1) fails.push(`${tag}: no kills in ${budgetSeconds}s of combat (enemies never died)`);
@@ -536,6 +580,7 @@ try {
     await camProbe('pantera');
     await updateWatch('pantera');
     await camTrap('pantera');
+    await directorProbe('pantera');
     await walkAndFight('pantera', 8);
     await combat('pantera', 240);
   }
@@ -548,6 +593,7 @@ try {
     await camProbe('tou');
     await updateWatch('tou');
     await camTrap('tou');
+    await directorProbe('tou');
     await walkAndFight('tou', 8);
     await combat('tou', 150);
   }

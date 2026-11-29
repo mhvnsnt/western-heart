@@ -38,6 +38,17 @@ export class WHCamDirector {
     this.camera = camera;
     this.controls = new mod.default(camera, domElement);
     this.controls.smoothTime = 0.35;
+    // DEFECT 3 CAMERA ROOT CAUSE (2026-11-29, run 46315924658): camera-
+    // controls defaults enabled=true, and nothing in the game ever calls
+    // takeOver()/release() — no cutscene uses this director — so the
+    // controls stayed enabled from boot and update(dt) (called every
+    // frame by WHIntegration's own rAF) re-positioned the arena camera
+    // from its spherical state (target 0,0,0 + pose captured at init)
+    // back to [0,1.8,7] every frame, fighting brawler._camera's lerps
+    // and pinning the camera off the player (NDC x -3.5..-4.3, player
+    // never visible). Dormant until takeOver() (cutscene/photo-mode)
+    // explicitly enables it; release() already disables it again.
+    this.controls.enabled = false;
     this.ready = true;
     return this;
   }
