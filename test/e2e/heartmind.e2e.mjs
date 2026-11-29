@@ -32,7 +32,10 @@
 // (dormant until takeOver). This run proves it: camTrap should log ZERO
 // CAM-RESETs and camProbe should show the camera tracking the player.
 // Combat is now an IN-PAGE driver (push 4's one-evaluate-per-press still
-// cost ~40s/press in CI — 6 presses in 240s, taOk 2, no kills).
+// cost ~40s/press in CI — 6 presses in 240s, taOk 2, no kills). Push 5's
+// setInterval driver pressed only 2-3 times: in-page timers are throttled
+// to ~1/min in headless CI while rAF runs at ~0.67fps, so push 6 drives
+// the mash from requestAnimationFrame (see startCombatDriver).
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -477,29 +480,40 @@ async function walkAndFight(tag, walkSeconds = 8) {
   return { dist, state: end };
 }
 
-// In-page combat driver (push 5, run 46315924658): push 4's one-
-// evaluate-per-press still cost ~40s PER PRESS in CI (the evaluate
-// round-trip queues behind the saturated main thread), so only 6
-// presses landed in 240s, taOk stayed 2, and nothing died. This
-// driver runs ENTIRELY in-page: a 250ms interval checks canAct() and
-// taps J/K by dispatching the same window keydown/keyup the Input
-// class listens for (input.js:299 — e.code KeyJ/KeyK -> _strike ->
-// buffer -> tryAttack), so it exercises the REAL input path with no
-// Node round-trip in the press path. Node does ONE evaluate to start
-// it, ONE at mid-budget for progress, and ONE at the end to stop it
-// and read the final DIAG. The press cadence is then limited only by
-// the sim itself (one attack per ~9s wall at CI's ~0.1 sim-s/frame).
+// In-page combat driver (push 6, run 46318418432): push 5's 250ms
+// setInterval driver pressed only 2-3 times in 240s/150s — NOT because
+// canAct() was false (the fighter took ~9 damage in 240s, attacked
+// twice, and canAct() is true in walk/idle — fighter.js:1102), but
+// because IN-PAGE TIMERS ARE THROTTLED to ~1/min in this headless CI
+// environment while rAF still runs at ~0.67fps (the sim advances, so
+// rAF fires; setInterval/setTimeout barely do — push 4's setTimeout
+// polling suffered the same throttle). So this driver runs on
+// requestAnimationFrame — one press per sim frame (~1.5s wall in CI,
+// ~160 presses in 240s) — and MASHES unconditionally: the game's input
+// buffer is the correct gate (fighter.js:2931 — the buffer only fires
+// tryAttack when canAct()), so dropped presses are harmless and the
+// buffer stays loaded, starting the next attack the moment the current
+// one ends. It dispatches the same window keydown/keyup the Input
+// class listens for (input.js:299 — e.code KeyJ/KeyK -> _strike).
+// It also records a ticks + per-state histogram + canActTrue count so
+// the next run shows exactly how often it fired and what state the
+// fighter was in. Never use in-page setTimeout/setInterval for timing
+// in this CI environment — use rAF.
 async function startCombatDriver() {
   return p.evaluate(() => {
     if (window.__WH_COMBAT_IV) return 'already';
-    const C = window.__WH_COMBAT = { presses: 0 };
+    const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, states: {} };
     const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
-    window.__WH_COMBAT_IV = setInterval(() => {
+    window.__WH_COMBAT_IV = true;
+    const tick = () => {
+      if (!window.__WH_COMBAT_IV) return;
       try {
         const g = window.__game; const br = g && g.brawler;
-        if (!br || !br.player) return;
-        const f = br.player;
-        if (f.canAct && f.canAct()) {
+        if (br && br.player) {
+          const f = br.player;
+          C.ticks++;
+          C.states[f.state] = (C.states[f.state] || 0) + 1;
+          if (f.canAct && f.canAct()) C.canActTrue++;
           const code = keys[C.presses % 4];
           const key = code === 'KeyJ' ? 'j' : 'k';
           window.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true }));
@@ -507,13 +521,15 @@ async function startCombatDriver() {
           C.presses++;
         }
       } catch (e) { /* keep driving */ }
-    }, 250);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
     return 'started';
   });
 }
 async function stopCombatDriver() {
   return p.evaluate(() => {
-    if (window.__WH_COMBAT_IV) { clearInterval(window.__WH_COMBAT_IV); window.__WH_COMBAT_IV = null; }
+    window.__WH_COMBAT_IV = false;
     return window.__WH_COMBAT || null;
   });
 }
@@ -565,7 +581,7 @@ async function combat(tag, budgetSeconds = 240) {
   }
   const drv = await stopCombatDriver();
   const fin = await brawlerState();
-  console.log(`${tag}: combat end`, JSON.stringify(fin), `driverPresses=${drv && drv.presses}`);
+  console.log(`${tag}: combat end`, JSON.stringify(fin), `driver=${JSON.stringify(drv)}`);
   const dFin = await diagSnapshot();
   console.log(`${tag}: DIAG final`, JSON.stringify(dFin));
   if (lastKills < 1) fails.push(`${tag}: no kills in ${budgetSeconds}s of combat (enemies never died)`);
