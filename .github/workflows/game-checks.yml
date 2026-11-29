@@ -201,6 +201,49 @@ jobs:
           name: menu-art-shots
           path: menu-art-shots
 
+  heartmind-e2e:
+    # Heart and Mind Within brawler (2026-11-29 proof lane): the card
+    # was dead until the main.js wiring (getHeartmind + mode-heartmind
+    # router branch + confirmSelection routing) — this job proves the
+    # tap path end to end. Pantera descends stage 1 (THE THRESHOLD):
+    # entry story beats -> walk the tong-nou arena on foot (positions
+    # read back) -> zone combat vs WH echo enemies -> boss WARDEN if
+    # reached; then Tou descends the same stage. Playwright VIDEO
+    # recording is on, so the run is a film as well as stills.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /test
+            /game
+            !/game/assets/music
+            /packages/creation-suite
+            /roster/pantera
+            /roster/phantom/attires/attire1
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          cd test/e2e && npm init -y >/dev/null && npm i playwright@1.64.1 && npx playwright install --with-deps chromium
+      - name: Heart and Mind Within brawler test
+        run: |
+          python3 -m http.server 8811 >/tmp/srv.log 2>&1 &
+          sleep 2
+          node test/e2e/heartmind.e2e.mjs heartmind-shots heartmind-video
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heartmind-shots
+          path: |
+            heartmind-shots
+            heartmind-video
+
   material-gate:
     # Every MODEL_URLS model must pass game/js/material-resolve.js (no missing,
     # placeholder or exporter-default materials) or be listed in the generated
