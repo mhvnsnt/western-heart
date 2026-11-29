@@ -80,3 +80,25 @@ Settled canon (examples, full canon lives in the repo's canon docs): Byou takes 
 3. Resume from the stated next step — never restart, never re-derive finished work. The scramble fix, the Pantera hunt, and the Demonio fix each have their own state — pick up from the lane's checkpoint, not from the top.
 4. Land work branch → PR → merge, add-only. After a merge, read back every payload file from main before reporting it done — no sampling.
 5. Update this HANDOFF.md in the same PR when the state changes. Verify with your own eyes in the live build before claiming anything done. His eyes overrule a team's gate.
+
+## 8. Owner laws added 2026-11-29 (STUDY-REAL-GAMES-FIRST + REAL-LIKENESS)
+
+Two owner laws landed on 2026-11-29 after the owner saw the menu-art drafts
+(generic AI fighters; six flat same-ratio cards):
+
+- **STUDY-REAL-GAMES-FIRST** — study the real games (Tekken, Bandai Namco,
+  Sega, Capcom) before building anything; a real menu is different pieces
+  with different shapes; experience it like a human or it is wrong.
+- **REAL-LIKENESS** — art shows ACTUAL likenesses of our fighters from the
+  real models/files; never random AI-slop characters with no likeness to
+  anything in our game.
+
+Where they live: root `AGENTS.md` (full text), `docs/WORKING-LAWS.md`
+(index), `docs/production-log/2026-11-29-study-real-games-law.md` (origin
+record). What enforces them: `.github/workflows/law-push-guard.yml` (fails
+any push/PR whose scripts pass a commit SHA as `base_tree` — the bug that
+gutted this branch on 2026-11-29) and
+`.github/workflows/law-art-provenance.yml` (warns when a new/changed image
+under `game/assets/` has no source-model entry in
+`docs/ART-PROVENANCE.md`). See `docs/REPO-MECHANISMS.md` for the full
+plain-language inventory of what in this repo actually does work.
