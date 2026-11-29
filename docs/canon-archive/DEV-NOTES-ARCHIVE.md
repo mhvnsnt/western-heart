@@ -742,3 +742,16 @@ they are made — this file is a living archive, not a one-time dump.*
 - **Status:** orders recorded, not yet implemented — implementation is lane work; this PR is docs-only.
 
 *Entry compiled 2026-11-22 by the overnight pipeline from the 2026-11-22 daily note (verified extraction 00:25 UTC).*
+
+---
+
+## 2026-11-29 — Hero art rejected again; approved-main-model rule (owner verdict)
+
+- **Owner verdict (2026-11-29 ~12:41 CST, replying to the redone hero presentation):** the Demonio figure in the redone hero reads as STEVE FOX (blond man, white crest shirt, red pants) — that must NEVER happen. Demonio's default is the unwinged demon. Pantera is "kind of okay" (one of his approved attires) but the pose/rig still reads broken.
+- **RULE — approved main model only:** art + renders use ONLY the approved main model per fighter, proven from the fighter's own data (`roster-full.js`, `CANON.md`, attires) — never a stand-in or a base. Models must be posed perfectly and rigged perfectly.
+- **What went wrong this time:** the art lane rendered `demonio.glb` (8,808,768 B) + `pantera.glb` (7,625,912 B) off the branch — those are NOT the most approved / main models.
+- **Status:** hero redo + Menu-art Push 2 BLOCKED until the core work identifies + fixes the approved models. Menu-art Push 2 does NOT run.
+- **Context (same day, already in the repo):** PR #1861 (God Within draft) is mergeable again after the forward-merge (merge commit `dd12e347`); the heartmind asset-mirror fix landed on branch tip `ae9d1397` (mirror 115 keys, last MODEL_URLS 404 closed). Neither is merged — both are the owner's call.
+- **Sources:** `MEMORY.md` entry "HERO REJECTED AGAIN" (2026-11-29 ~12:41 CST). `docs/canon-archive/CANON-MASTER.md` already records the Steve-body stand-in history (Demonio was NEED-MODEL; the Steve-body `demonio.glb` was a stand-in) — this entry records the owner's verdict that the stand-in look must never reach hero art again.
+
+*Entry compiled 2026-11-29 by the overnight pipeline from MEMORY.md (HERO REJECTED AGAIN, FORWARD-MERGE DONE, HEARTMIND FIX DONE entries).*
