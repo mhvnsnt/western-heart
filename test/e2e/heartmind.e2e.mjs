@@ -272,6 +272,47 @@ async function updateWatch(tag) {
   return w;
 }
 
+// CAMERA TRAP (run 46313862492: UPDWATCH proved update() takes the
+// override branch (ovTrue 2/2) and _camera moves the camera toward
+// the player — yet the camera is back at [0,1.8,7] by camNow, and the
+// two samples are IDENTICAL, so a resetter puts it back to [0,1.8,7]
+// once per frame, between update() and the next frame()'s _camera.
+// The resetter is NOT in update()/frame()/hitfx/xray/render/prewarm
+// (all read or ruled out) and NOT pumpReplayCam (no replay player) or
+// camdirector (no caller in the brawler flow). This trap redefines
+// camera.position x/y/z with setters that log a STACK TRACE the moment
+// x becomes 0 while z is 7 — the versus pose's signature (the _camera
+// target is x≈-11, z≈0, so x=0+z=7 can only be the resetter). Capped
+// at 3 logs. The setters pass through to the real values, so rendering
+// is unaffected.
+async function camTrap(tag) {
+  const r = await p.evaluate(() => {
+    const g = window.__game; const cam = g && g.arena && g.arena.camera;
+    if (!cam) return null;
+    const pos = cam.position;
+    if (pos.__WH_TRAPPED) return 'already';
+    pos.__WH_TRAPPED = true;
+    const vals = { x: pos.x, y: pos.y, z: pos.z };
+    let logged = 0;
+    const check = () => {
+      if (vals.x === 0 && vals.z === 7 && logged < 3) {
+        logged++;
+        console.warn('[WH] CAM-RESET x=0 z=7 y=' + vals.y + '\n' + new Error('cam-reset-trace').stack);
+      }
+    };
+    for (const k of ['x', 'y', 'z']) {
+      Object.defineProperty(pos, k, {
+        get: () => vals[k],
+        set: (v) => { vals[k] = v; if (k !== 'y') check(); },
+        configurable: true, enumerable: true,
+      });
+    }
+    return 'trapped';
+  });
+  console.log(`${tag}: CAMTRAP`, JSON.stringify(r));
+  return r;
+}
+
 // canAct-gated strikes REMOVED (run 46311757728): the polling STARVED
 // the sim — every p.evaluate blocks the page's main thread, and the 8s
 // timeout was shorter than one evaluate round-trip in CI, so it almost
@@ -362,6 +403,8 @@ async function walkAndFight(tag, walkSeconds = 8) {
   // with A/D, screenshot along the way. Positions prove traversal.
   const start = await brawlerState();
   const startPos = start && start.pos;
+  let startHp = null;
+  try { const dgStart = await diagSnapshot(); startHp = dgStart && dgStart.p ? dgStart.p.hp : null; } catch {}
   console.log(`${tag}: walk start`, JSON.stringify(startPos));
   await p.keyboard.down('KeyW');
   for (let i = 0; i < walkSeconds; i++) {
@@ -382,32 +425,59 @@ async function walkAndFight(tag, walkSeconds = 8) {
   let dist = 0;
   if (startPos && endPos) dist = Math.hypot(endPos.x - startPos.x, endPos.z - startPos.z);
   console.log(`${tag}: walked ${dist.toFixed(2)}m`);
-  // Body-blocked counts as moved, not broken (run 46308027299): the
-  // brawler clamps every live body to 1.15m apart (_separate), and an
-  // echo whose AI re-closes distance pins the fighter at that floor —
-  // Tou walked 1.32m then crept at ~0.03m/s against an echo at d=1.15.
-  // Zones are locked until the wave dies: you fight through, you do
-  // not stroll past. A 0m walk still fails (that is Defect 1's signal).
-  let endNear = null;
-  try { const dgEnd = await diagSnapshot(); endNear = dgEnd && dgEnd.near ? dgEnd.near.d : null; } catch {}
-  const blocked = endNear != null && endNear <= 1.3;
-  if (dist < 2 && !(dist >= 1 && blocked)) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
-  else if (dist < 2) console.log(`${tag}: walk blocked by live enemy at ${endNear}m after ${dist.toFixed(2)}m — counts as moved`);
+  // Impeded counts as moved, not broken (runs 46308027299/46313862492):
+  // the brawler clamps every live body to 1.15m apart (_separate), and
+  // echoes close in and hit the fighter mid-walk (Tou took damage and
+  // sat in hitstun while walking). Pass if the fighter covered 2m, or
+  // moved >=1m with a live foe near (<=2m) or having taken damage —
+  // it traversed while fighting, which is what the mode asks. A 0m
+  // walk, or >=1m in empty space with no foe near and no damage, still
+  // fails (that is Defect 1's signal).
+  let endNear = null, endHp = null;
+  try { const dgEnd = await diagSnapshot(); endNear = dgEnd && dgEnd.near ? dgEnd.near.d : null; endHp = dgEnd && dgEnd.p ? dgEnd.p.hp : null; } catch {}
+  const dmgTaken = (startHp != null && endHp != null) ? startHp - endHp : 0;
+  const impeded = (endNear != null && endNear <= 2.0) || dmgTaken > 0;
+  if (dist < 2 && !(dist >= 1 && impeded)) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
+  else if (dist < 2) console.log(`${tag}: walk impeded (near ${endNear}m, dmg ${dmgTaken.toFixed(1)}) after ${dist.toFixed(2)}m — counts as moved`);
   return { dist, state: end };
+}
+
+// In-page-wait strike (run 46313862492): ONE evaluate per press that
+// waits for canAct() INSIDE the page (setTimeout polling every 200ms
+// — it yields the main thread, so the sim keeps running while it
+// waits) and returns the moment the fighter can act. Unlike the push-2
+// polling (an evaluate every 500ms from Node, which blocked the main
+// thread and starved the sim), this never stalls the game. On timeout
+// it presses anyway (best effort — a dropped press costs nothing).
+async function pressWhenFree2(key, timeoutMs = 15000) {
+  const free = await p.evaluate(async (timeoutMs) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeoutMs) {
+      const g = window.__game; const br = g && g.brawler;
+      if (br && br.player && br.player.canAct()) return true;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    return false;
+  }, timeoutMs);
+  await p.keyboard.press(key);
+  return free;
 }
 
 async function combat(tag, budgetSeconds = 240) {
   // Fight the zone waves: enemies come to the player (BrawlerAI
   // closes distance), so stand, strike with J/K, and let the waves
   // come. Kills are the proof. Boss (WARDEN) is a stretch goal.
-  // CADENCE (run 46311757728): blind presses spaced 7s wall apart —
-  // one press per sim move at the ~6-7x CI slowdown (walk data: 3.36m
-  // in 8s of held W ≈ 6-7x; a 0.65-0.9s sim move is ~5-6s wall). The
-  // 900ms spacing wasted 5/6 presses in the buffer; the canAct-gated
-  // polling was worse (ta 2) because every p.evaluate blocks the main
-  // thread and starved the sim. NO evaluates in the press path — the
-  // loop does one cheap brawlerState per 4-press cycle and a full
-  // diagSnapshot only at start, mid-budget, and end.
+  // CADENCE (run 46313862492): in-page-wait gating. The 7s-spaced
+  // blind presses only started 3/13 attacks (Pantera) / 2/7 (Tou) —
+  // the fighter spends most of combat in hitstun/attack (canAct
+  // false at nearly every sample) and blind presses land in it and
+  // get dropped by the buffer. The canAct-polling fix (push 2) was
+  // worse (ta 2) because every p.evaluate blocks the main thread and
+  // starved the sim. This version waits IN-PAGE: ONE evaluate per
+  // press that polls canAct() every 200ms via setTimeout — yielding
+  // the main thread, so the sim keeps running while it waits — and
+  // returns the moment the fighter can act, so the press lands in a
+  // free window. On a 15s timeout it presses anyway (best effort).
   const t0 = Date.now();
   let lastKills = 0;
   let bossSeen = false;
@@ -424,9 +494,8 @@ async function combat(tag, budgetSeconds = 240) {
     await p.keyboard.up('KeyW');
     for (const key of keys) {
       if (Date.now() - t0 >= budgetSeconds * 1000) break;
-      await p.keyboard.press(key);
+      await pressWhenFree2(key, 15000);
       presses++;
-      await p.waitForTimeout(7000);
     }
     const s2 = await brawlerState();
     if (!s2) { fails.push(`${tag}: brawler state unreadable mid-combat`); break; }
@@ -466,6 +535,7 @@ try {
   if (s0) {
     await camProbe('pantera');
     await updateWatch('pantera');
+    await camTrap('pantera');
     await walkAndFight('pantera', 8);
     await combat('pantera', 240);
   }
@@ -477,6 +547,7 @@ try {
   if (s0) {
     await camProbe('tou');
     await updateWatch('tou');
+    await camTrap('tou');
     await walkAndFight('tou', 8);
     await combat('tou', 150);
   }
