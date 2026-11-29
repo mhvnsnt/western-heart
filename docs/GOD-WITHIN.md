@@ -15,8 +15,8 @@ Menu → mode → stage → fight → death → dream/voyage → face-pick → n
 
 1. **MENU** — Main menu → story submenu → **GOD WITHIN** card
    (`game/js/mainmenu.js`, action `mode-godwithin`).
-2. **SELECT** — Pick any GLB-backed roster fighter (83 of 85).
-   `byou` + `ryuji` are never offered — they have no GLB.
+2. **SELECT** — Pick any GLB-backed roster fighter (83 of 84).
+   `byou` is never offered — he has no GLB.
 3. **RUNG** — Seven rungs (`GODWITHIN_RUNGS` in `game/js/godwithin.js`):
    five Devil Within chapters, the Trader's rung, the final Shrine.
 4. **FIGHT** — Trial fight with the DW base kit (punch/kick/block/jump/
@@ -106,7 +106,7 @@ Guardian rooms are data in two places (kept in sync):
 
 ## Playable characters (verified GLBs only)
 
-**Full pool: 83 of 85 roster fighters.** Verified 2026-11-26 by live
+**Full pool: 83 of 84 roster fighters.** Verified 2026-11-26 by live
 HEAD checks against the Worker remote base + the R2 upload manifest
 (2,242 models) + the git tree at `d65c53a9`.
 
@@ -132,7 +132,7 @@ Featured cast (16 playable + Trader as NPC host):
 | MEGAMI | megami | ../roster/parvati/attires/attire1/model-rigged-cdn.glb | via non-cdn R2 filename (R2-200 + in-manifest) |
 | TRADER | — | — | NOT rostered — economy host / NPC only |
 
-**Unplayable, exact gap:** `byou` + `ryuji` — `model: null`,
+**Unplayable, exact gap:** `byou` — `model: null`,
 `modelPending: true` in `roster-full.js`, no GLB anywhere. Never
 invented. PRAYER's room is guarded by RAVE (Byou's replacement
 vessel) until a BYOU GLB lands.
@@ -182,7 +182,7 @@ GW-7, GW-7b, GW-8, GW-19, GW-20.
 
 ## Exact gaps (full list in `game/js/godwithin.js` GODWITHIN_GAPS)
 
-GW-1 BYOU no GLB · GW-2 RYUJI no GLB · GW-3 EM_FACE art missing from
+GW-1 BYOU no GLB · GW-2 RETIRED 2026-11-29 (was RYUJI no GLB — no such character; CORNERSTONE is the fighter) · GW-3 EM_FACE art missing from
 repo (reincarnation face images 404) · GW-4 RNF manual PDF missing
 (true-face triples provisional; faces 10–12 proposals) · **GW-5 Def
 Jam Icon — OWNER CALL** · GW-6 Planetokio discs not staged in WH

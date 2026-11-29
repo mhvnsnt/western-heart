@@ -222,7 +222,7 @@ working Banabana hub, reborn intro). **Not merged — the owner's call.**
 ### The loop that plays end to end
 
 Menu → STORY submenu → GOD WITHIN card → pick any GLB-backed fighter (83 of
-85) → 7 rungs → fight → death → dream → voyage → face-pick → new vessel,
+84) → 7 rungs → fight → death → dream → voyage → face-pick → new vessel,
 same rung → final Shrine vs the Assembled Soul → 100,000-shard payout.
 
 ### The 7 rungs (wired, in `GODWITHIN_RUNGS`)
@@ -244,7 +244,7 @@ same rung → final Shrine vs the Assembled Soul → 100,000-shard payout.
 | 5 DW chapters → WH stages (Helix Palace, Central Mountain, Octagonal Shrine, Palace of Dreaming, Final Shrine) | **WIRED + RESKINNED** | `GODWITHIN_CHAPTERS` in `game/js/godwithin.js`; stage art on the intro screens (repo thumbs) |
 | 12 anchors → guardians | **WIRED + RESKINNED** | `GODWITHIN_ANCHORS` (verified in the file): PYRAMSTP→TOU, TAJI→SAKU RA (SHA's vessel), STPAUL→SKULL, PYRAMID→RETSU, SHRINE→ZEN, GODDESS→SAKU RA, PRAYER→RAVE (stand-in — BYOU has no GLB), NASKA→PHANTOM, TENG→GYOU, DEVIL→DEMONIO, BIGHEAD→DIABLO, PYRAMSUN→PANTERA |
 | 5 DW bosses → WH bodies | **RESKINNED** (behaviour = DW, body = WH) | Modified Gun Jack → SAM-UR-A1; Clone-Heihachi ×3 → three GYOU; True Ogre → DIABLO; Soul Sphere → PHANTOM; True→Monstrous Ogre → DEMONIO (shared-health-bar transform — matches WH canon: default unwinged demon, winged Devil only on transform with a full meter) |
-| Pick ANY fighter (not Jin-only) | **WIRED** | 83 of 85 roster fighters selectable as the starting fighter AND as vessels. `byou` + `ryuji` are never offered — no GLB exists anywhere (GW-1, GW-2). Never invented. |
+| Pick ANY fighter (not Jin-only) | **WIRED** | 83 of 84 roster fighters selectable as the starting fighter AND as vessels. `byou` is never offered — no GLB exists anywhere (GW-1). Never invented. |
 | DW base kit (punch/kick/block/jump/throw, launcher, uppercut, L1 5-hit combo, jump kicks, rolls) | **WIRED as data** | `GODWITHIN_COMBAT.dwBaseKit` — 11 inputs from the T5 input table. The kit is the mode's contract on the WH fight engine, not a second engine. The "Heart and Mind Within" brawler (`game/js/brawler.js`, 5 stages, any WH fighter) stays the free-roam companion. |
 | Devil Gauge → Soul Surge | **WIRED** | Gauge fills as you fight / take damage. Full gauge = transform: DEMONIO unwinged → winged Devil; every other playable = 10-second Soul Surge. |
 | Blue/red gems → Soul Shards | **WIRED** | Blue shards heal; red shards charge Surge. One wallet (**WHIdentity**) shared across God Within, Dream, Banabana, and the Trader. |
@@ -271,7 +271,7 @@ same rung → final Shrine vs the Assembled Soul → 100,000-shard payout.
 | `game/js/rolypolys-hub.js` + `game/data/rolypolys-world.js` | The Banabana hub: 7 areas, 40 regions, 288 scenes, one item per scene, per-area endings, the Trader's Slot, Bull Run, Shooting Gallery, Cooking School. Ported byte-identical from the Sato slice (one real bug found + fixed in the port: `el()` dropped every sibling after the first — the only divergence). |
 | `game/transmigration.html` | The transmigration face-pick flow (die → face-pick → mission → Nameplate → die again; 8 creature lives, ninth life Rin returns). The RNF ritual plugs into this. |
 | `game/js/stages.js` + `game/js/mainmenu.js` + `game/js/main.js` | Stage definitions (`GODWITHIN_GUARDIAN_ROOMS`), the GOD WITHIN card (STORY submenu), and the data-action router (`mode-godwithin` → `startMode('godwithin')`). |
-| `game/js/asset-config.js` + `MODEL_URLS` / `ROSTER.md` | The roster: 85 entries, 83 GLB-backed. Roster GLBs live in the private B2 bucket behind the Cloudflare Worker remote base (owner 2026-10-31 no-card route); `assets/models/*.glb` are in-tree blobs. There is NO `roster/` GLB directory in the git tree (0 paths). |
+| `game/js/asset-config.js` + `MODEL_URLS` / `ROSTER.md` | The roster: 84 entries, 83 GLB-backed. Roster GLBs live in the private B2 bucket behind the Cloudflare Worker remote base (owner 2026-10-31 no-card route); `assets/models/*.glb` are in-tree blobs. There is NO `roster/` GLB directory in the git tree (0 paths). |
 | `teardown/eastern-mind/` (5,707 files) + `CANON.md` | Eastern Mind canon + bitmap palettes ("Colour Is Law"), the Trial's lands, the Nine Souls, the Face/Book/Mirror/Sea/Rock Threshold. |
 | `teardown/customization/parts-converted/defjam/CATALOG.json` | 1,201 converted Def Jam parts entries — **NOT re-verified** (GW-13). The CAW-structure pull for WH customs rests on this catalog until someone re-reads it. |
 
@@ -464,7 +464,7 @@ is ours. Expansions = the systems that are designed but not built.
 | # | Gap | Blocks | Path |
 |---|---|---|---|
 | R1 | **BYOU has no GLB** (GW-1). PRAYER's room is guarded by RAVE (stand-in). BYOU unplayable; PRAYER's true guardian missing. | BYOU playable + PRAYER true guardian | A BYOU GLB lands (owner uploads / a model is made). Until then RAVE stands in — recorded, not hidden. |
-| R2 | **RYUJI has no GLB** (GW-2). Unplayable, never offered. | RYUJI playable | Same as R1. |
+| R2 | **RETIRED 2026-11-29 — was RYUJI has no GLB (GW-2).** There is no character named Ryuji; the fighter is CORNERSTONE (id `ryuji-rock`, GLB-backed, playable). | — (retired; nothing blocked) | — |
 | R3 | **EM_FACE art missing from the repo** (GW-3). Reincarnation face images 404 in CI; the face strip hides them. | The face-pick showing real faces | The Eastern Mind D_FACE bitmaps staged into the repo (they exist in `teardown/eastern-mind/`). |
 | R4 | **RNF manual PDF missing** (GW-4). True-face triples are provisional; faces 10–12 (DIABLO / Assembled Soul / Trader's mask) are proposals. The manual wins when it lands. | RNF faces 10–12 + exact face list + the RNF slice | The lane-3 upload finishes (scans RAR parts 004–010 + manual + art book + OST — GW-16). The worker died Nov 20; restart is owed. |
 | R5 | **Per-fighter crowd-combat retune not run** (§D4). The DW base kit is wired as data; no lane has run the full roster through the "own versus moveset, widened for crowd combat" pass. | Every fighter feeling like themselves in a mob fight | A retune pass per fighter, starting with the featured 16. Pantera's paired throws are the proof case to copy. |
