@@ -50,30 +50,30 @@ const TITLES = [
    { forge } opens the forge dialog. */
 const SUBMENUS = {
   story: { title: 'STORY', cards: [
-    { t: 'THE TRIAL', d: 'Seven lands. Five forces. Death is not failure — it is reincarnation. Climb to the Shrine and face the Assembled Soul.', badge: 'live', action: 'mode-story' },
+    { t: 'THE TRIAL', d: 'Seven lands. Five forces. Death is not failure — it is reincarnation. Climb to the Shrine and face the Assembled Soul.', badge: 'live', action: 'mode-story', img: 'assets/stages/thumbs/palace-of-dreaming.png' },
     { t: 'GOD WITHIN', d: 'Five chapters. Twelve guardians. Death is not the end — it is a new beginning.', badge: 'hot', action: 'mode-godwithin', img: 'assets/stages/thumbs/shrine.png' },
-    { t: 'CHARACTER EPISODES', d: 'Every soul, their story. Short cinematic ladders for the whole roster.', badge: 'live', action: 'mode-episodes' },
-    { t: 'HEART AND MIND WITHIN', d: 'Per-character 3D beat-em-up campaigns. Pick a soul and descend.', badge: 'hot', action: 'mode-heartmind' },
+    { t: 'CHARACTER EPISODES', d: 'Every soul, their story. Short cinematic ladders for the whole roster.', badge: 'live', action: 'mode-episodes', img: 'assets/portraits/bf-bannon.png', portrait: true },
+    { t: 'HEART AND MIND WITHIN', d: 'Per-character 3D beat-em-up campaigns. Pick a soul and descend.', badge: 'hot', action: 'mode-heartmind', img: 'assets/portraits/aotsuki.png', portrait: true },
   ]},
   versus: { title: 'VERSUS', cards: [
-    { t: '1V1 VERSUS', d: 'Two souls, one shrine. Local versus — set the rules, then fight.', badge: 'live', setup: 'versus' },
-    { t: 'TEAM BATTLE', d: 'Pick 3 fighters. Winner stays on. Tekken Tag rules, Western Heart souls.', badge: 'live', action: 'mode-team' },
+    { t: '1V1 VERSUS', d: 'Two souls, one shrine. Local versus — set the rules, then fight.', badge: 'live', setup: 'versus', img: 'assets/stages/thumbs/nm-arena-wrestlemania.png' },
+    { t: 'TEAM BATTLE', d: 'Pick 3 fighters. Winner stays on. Tekken Tag rules, Western Heart souls.', badge: 'live', action: 'mode-team', img: 'assets/stages/thumbs/nm-arena-royal-rumble.png' },
   ]},
   online: { title: 'ONLINE', cards: [
-    { t: 'RANKED BATTLE', d: 'Offline ranked vs the CPU. Wins and losses move your per-character rank — promotion series are best-of-N.', badge: 'live', action: 'mode-rankbattle' },
-    { t: 'RANK HALL', d: 'The full 53-tier ladder, offline and online tracks, leaderboards. Your climb, carved in the shrine stones.', badge: 'live', action: 'show-ranks' },
-    { t: 'TOURNAMENT', d: 'Single-elimination brackets, local and online. Eight souls enter.', badge: 'soon', forge: 'tournament' },
+    { t: 'RANKED BATTLE', d: 'Offline ranked vs the CPU. Wins and losses move your per-character rank — promotion series are best-of-N.', badge: 'live', action: 'mode-rankbattle', img: 'assets/stages/thumbs/nm-arena-raw.png' },
+    { t: 'RANK HALL', d: 'The full 53-tier ladder, offline and online tracks, leaderboards. Your climb, carved in the shrine stones.', badge: 'live', action: 'show-ranks', img: 'assets/stages/thumbs/octagonal-shrine.png' },
+    { t: 'TOURNAMENT', d: 'Single-elimination brackets, local and online. Eight souls enter.', badge: 'soon', forge: 'tournament', img: 'assets/stages/thumbs/nm-arena-smackdown.png' },
   ]},
   arcade: { title: 'ARCADE', cards: [
-    { t: 'ARCADE LADDER', d: 'Six fights. One life. Diablo waits near the top… almost.', badge: 'live', action: 'mode-arcade' },
-    { t: 'SURVIVAL', d: 'One round each, health carries over. How many souls can you put down?', badge: 'live', action: 'mode-survival' },
-    { t: 'TIME ATTACK', d: 'Eight fights, one round each, against the clock. Go fast.', badge: 'live', action: 'mode-timeattack' },
+    { t: 'ARCADE LADDER', d: 'Six fights. One life. Diablo waits near the top… almost.', badge: 'live', action: 'mode-arcade', img: 'assets/stages/thumbs/helix-palace.png' },
+    { t: 'SURVIVAL', d: 'One round each, health carries over. How many souls can you put down?', badge: 'live', action: 'mode-survival', img: 'assets/stages/thumbs/nm-arena-survivor-series.png' },
+    { t: 'TIME ATTACK', d: 'Eight fights, one round each, against the clock. Go fast.', badge: 'live', action: 'mode-timeattack', img: 'assets/stages/thumbs/nm-arena-king-of-the-ring.png' },
     { t: 'TREASURE BATTLE', d: 'Endless foes. Every win opens a chest — coins and unlockables. How deep does the vault go?', badge: 'live', action: 'mode-treasure' },
-    { t: 'SOUL SURGE GAUNTLET', d: 'Nine fights. Nine souls will channel through you.', badge: 'hot', action: 'mode-surge' },
+    { t: 'SOUL SURGE GAUNTLET', d: 'Nine fights. Nine souls will channel through you.', badge: 'hot', action: 'mode-surge', img: 'assets/godwithin/banabana-sea.png' },
   ]},
   sidegames: { title: 'SIDE GAMES', cards: [
-    { t: '不死 QOMBAT', d: "Sun Rā's realm. No reincarnation here. Win and eat — or be eaten.", badge: 'hot', action: 'mode-qombat' },
-    { t: "TRADER'S MIMIC", d: 'Three bouts. The Trader wears your moveset like a borrowed coat.', badge: 'live', action: 'mode-trader' },
+    { t: '不死 QOMBAT', d: "Sun Rā's realm. No reincarnation here. Win and eat — or be eaten.", badge: 'hot', action: 'mode-qombat', img: 'assets/stages/thumbs/sunra.png' },
+    { t: "TRADER'S MIMIC", d: 'Three bouts. The Trader wears your moveset like a borrowed coat.', badge: 'live', action: 'mode-trader', img: 'assets/stages/thumbs/phantom-marketplace.png' },
   ]},
   training: { title: 'TRAINING', cards: [
     { t: 'TRAINING', d: 'Pick your fighter. The dummy will not fight back. Drill strings, punishment, Soul Surge.', badge: 'live', action: 'mode-training' },
@@ -82,14 +82,14 @@ const SUBMENUS = {
   collection: { title: 'COLLECTION', cards: [
     { t: 'GALLERY', d: 'Unlocked endings, concept art, arena drafts. The archive of the shrine.', badge: 'live', action: 'mode-gallery' },
     { t: 'JUKEBOX', d: 'Every stage theme, every character motif. The shrine\'s setlist.', badge: 'live', action: 'mode-jukebox' },
-    { t: 'REPLAYS', d: 'Save your fights. Study the tape. Steal your own habits back.', badge: 'live', action: 'mode-replays' },
+    { t: 'REPLAYS', d: 'Save your fights. Study the tape. Steal your own habits back.', badge: 'live', action: 'mode-replays', img: 'assets/stages/thumbs/nm-arena-summerslam.png' },
 
   ]},
   options: { title: 'OPTIONS', cards: [
     { t: 'OPTIONS', d: 'Sound, graphics, controls.', badge: 'live', action: 'mode-options' },
-    { t: 'PLAYER CARD', d: 'Your name, your title. Shown on the top bar, the VS screen and the leaderboards.', badge: 'live', panel: 'card' },
-    { t: 'RECORDS', d: 'Local legends, carved in the shrine stones.', badge: 'live', action: 'mode-records' },
-    { t: 'HOW TO PLAY', d: 'Limbs, throws, Soul Surge. The whole shrine manual.', badge: 'live', action: 'howto' },
+    { t: 'PLAYER CARD', d: 'Your name, your title. Shown on the top bar, the VS screen and the leaderboards.', badge: 'live', panel: 'card', img: 'assets/portraits/bf-cipher.png', portrait: true },
+    { t: 'RECORDS', d: 'Local legends, carved in the shrine stones.', badge: 'live', action: 'mode-records', img: 'assets/stages/thumbs/shrine.png' },
+    { t: 'HOW TO PLAY', d: 'Limbs, throws, Soul Surge. The whole shrine manual.', badge: 'live', action: 'howto', img: 'assets/portraits/bf-onyx.png', portrait: true },
   ]},
 };
 
@@ -212,7 +212,10 @@ function openSubmenu(key) {
     const badgeTxt = c.badge === 'live' ? 'PLAY' : c.badge === 'hot' ? 'NEW' : 'SOON';
     // Card art (2026-11-26 art pass): a thumb strip when the card
     // carries one; falls back to the plain card when the art 404s.
-    const thumb = c.img ? `<img class="mm-thumb" src="${c.img}" alt="" onerror="this.style.display='none'">` : '';
+    // Portrait art (2026-11-29 menu-art drafts): character portraits
+    // are square with the face at the top — crop from the top so the
+    // face survives the 16/7 strip (see menu-art.css .mm-thumb.portrait).
+    const thumb = c.img ? `<img class="mm-thumb${c.portrait ? ' portrait' : ''}" src="${c.img}" alt="" onerror="this.style.display='none'">` : '';
     b.innerHTML = `${thumb}<span class="mm-badge ${badgeCls}">${badgeTxt}</span><h3>${c.t}</h3><p>${c.d}</p>`;
     if (c.action) b.dataset.action = c.action; // routed by the delegated document handlers
     // Data-action cards are owned by the document-level router (main.js),

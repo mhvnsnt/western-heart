@@ -163,6 +163,44 @@ jobs:
           name: godwithin-shots
           path: godwithin-shots
 
+  menu-art-e2e:
+    # Main-menu art drafts tap-path (branch godwithin/wiring-20261126,
+    # 2026-11-29): boot loading overlay -> bare menu hero -> every rail
+    # submenu, asserting each card's thumb actually loaded (a 404 hides
+    # via onerror and would silently fall back to the text-only card).
+    # Same sparse checkout + Playwright setup as menu-touch-e2e.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /test
+            /game
+            !/game/assets/music
+            /packages/creation-suite
+            /roster/pantera
+            /roster/phantom/attires/attire1
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          cd test/e2e && npm init -y >/dev/null && npm i playwright@1.64.1 && npx playwright install --with-deps chromium
+      - name: Menu art tap-path test
+        run: |
+          python3 -m http.server 8811 >/tmp/srv.log 2>&1 &
+          sleep 2
+          node test/e2e/menu-art.e2e.mjs menu-art-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-art-shots
+          path: menu-art-shots
+
   material-gate:
     # Every MODEL_URLS model must pass game/js/material-resolve.js (no missing,
     # placeholder or exporter-default materials) or be listed in the generated
