@@ -303,3 +303,246 @@ via base keys; MEGAMI via non-cdn R2 filename). TRADER is economy host /
 NPC only, not rostered (GW-17). KUTZ / REALIZZT are not rostered yet
 (GW-18). The full pool is 83 fighters; the 16 above are the featured
 cast with verified models.
+
+---
+
+## (d) THE TRANSLATION — every T5 piece → our piece
+
+### D1. Enemy types → WH rank-and-file
+
+**State: DESIGNED, not wired.** The six T5 enemy types have WH bodies
+assigned, but the mode as wired fights guardians/bosses 1v1 — there is no
+mob loop yet (no waves, no room-clear, no mob spawn tables). The bodies
+below are the reskin targets for that loop when it is built; the *behaviour*
+is the pulled T5 part, the *body* is WH-original.
+
+| T5 enemy | Behaviour (pulled) | WH body (reskin target) | Where they fight |
+|---|---|---|---|
+| G Corp soldiers | Approach, punch/kick strings, flank in pairs, low HP | **Palace guards** (Helix Palace) | Ch. 1 Helix Palace |
+| Super-soldiers | Tougher, more HP, faster strings | **Mountain super-soldiers** (Central Mountain) | Ch. 2 Central Mountain |
+| JACK units | Slow heavy robots, big swings, high damage, armoured (don't flinch on light hits) | **Helix Palace automaton mobs** (WH-original shells on the JACK AI) | Ch. 1–2 |
+| Jack-5 | Upgraded JACK, faster, projectile-capable | **Upgraded automatons** | Ch. 2–3 |
+| Ogre's mutants | Aggressive rushdown punch/kick fighters | **Shrine-corrupted mobs** (Octagonal Shrine undercroft) | Ch. 3 |
+| Alien monsters | Brawler AI, varied sizes | **Dream-aliens** — Collect-Virus possessed forms (Planetokio §5) | Ch. 4 Palace of Dreaming |
+
+### D2. Bosses → WH guardians (RESKINNED — behaviour pulled, body WH)
+
+| T5 boss | Behaviour (pulled) | WH guardian (wired) | What is kept / what changes |
+|---|---|---|---|
+| Modified Gun Jack | Keeps range, fires powerful projectiles, grabs up close | **SAM-UR-A1** (Ch. 1) | The projectile-keeper kit is kept; the body is the WH mech. |
+| Clone-Heihachi ×1 → ×3 | Heihachi's real moveset; 1v1 then 1v3, clones coordinate | **Three GYOU** (Ch. 2) | The coordination AI is the pull; the tripled body is WH-original (the Moving Soul, tripled). The child-bedroom room becomes a Mountain shrine room (sheep props become WH mountain offerings, never cloned). |
+| True Ogre | Fire breath, flight, teleportation, T3/TTT attacks | **DIABLO** (Ch. 3) | Fire breath + flight + teleport kept as the boss kit; the intruder's body. |
+| Soul Sphere | Never engages directly; floats out of reach, contact damage, spawns minions in waves, vulnerable windows after spawn cycles | **PHANTOM** (Ch. 4) | The spawn-and-reposition kit is kept; the Ghost Blade is the floating sphere-host. |
+| True → Monstrous Ogre | True kit + whirlwinds, stomps, sweeps; **both forms share ONE health bar** | **DEMONIO** (Ch. 5) | The shared-health-bar transform is the pull — and it matches WH canon exactly: default unwinged demon, winged Devil only on transform with a full meter. Final guardian sequence: PANTERA → DIABLO → DEMONIO. |
+
+### D3. Jin-only linear story → pick ANY fighter + per-fighter stories
+
+**Character select: WIRED.** Any of the 83 GLB-backed fighters can start the
+mode, and any of them can be picked as the next vessel after a death. That
+is the direct answer to "forced to be Jin": there is no forced character in
+God Within mode.
+
+**Per-fighter stories: PROPOSAL — not built, not canon.** The 7 rungs are
+the same for every fighter today; the story beats are the same draft
+reincarnate copy. The structure below is the Oct 19 adaptation spec's
+per-fighter template (already written, never built). The beats themselves
+are the owner's to write or co-write — this doc proposes the shape, never
+the words.
+
+**The template (one per fighter, five stages — from the Oct 19 spec):**
+
+```
+Stage 1 — Entry zone (faction-appropriate) → Gatekeeper boss (projectile zoner)
+Stage 2 — Inner zone (themed room, narrative props) → Rival boss (1v1 → 1v3)
+Stage 3 — Ancient/ruin zone → Monster boss (flight/teleport/ranged kit)
+Stage 4 — Otherworldly zone → Spawner boss (never engages directly)
+Stage 5 — Final arena → Two-phase boss (phase 2 = bigger kit, SHARED health bar)
+```
+
+The five DW bosses (D2) are the five template slots — every fighter's story
+walks the same five boss *shapes* (zoner → rival trio → monster → spawner →
+two-phase) but the *reason* they are climbing, the *rooms* they walk through,
+and the *dialogue* are that fighter's own. The 12 anchor guardians are the
+rooms inside the five stages (3+2+2+2+3): a fighter's story visits the
+guardians in the same order, but what each guardian says to *them* is
+theirs.
+
+**Worked examples (PROPOSAL — the owner's call whether any of this is the
+story; the beats are drafts for him to rewrite or throw out):**
+
+| Fighter | Why they climb (proposal) | Their 5-stage shape (proposal) | What their transform means (proposal) |
+|---|---|---|---|
+| **RIN** (default — the spine) | The Trial itself: nine lives, the soul comes home only after living all eight creature lives. The climb IS Rin's story. | The spine as written: Helix → Mountain → Shrine → Dreaming → Final Shrine. Every other fighter's story is a variation on Rin's road. | The Soul Surge is the tide — Rin's surge is the sea rising. |
+| **TOU** (Fighting Soul) | The climb as a fight: every rung is a challenger, every guardian is a fight he asked for. TOU doesn't climb to escape — he climbs to fight. | Entry: the machine halls as a gym (PYRAMSTP, the climb through the halls). Rival: the tripled GYOU — three of the fastest soul at once. Final: DEMONIO as the last fight in the world. | Surge = the bull charge. The Ox Dodge and the Shooting Gallery are TOU's road games — the bull IS the fight. |
+| **PANTERA** (the beast) | The sun pyramid is hers: the panther in the sun. She climbs because the top is the sun's place and the sun is hers. | Entry: the Plains of Chi-U pits (street brawls). Monster: DIABLO as the intruder in her sun. Final guardian: she IS the last guardian before DEMONIO — in her own story, she defends the sun, then takes it. | Surge = the beast unchained. Her paired throws (the live proof case: Winding Nut + Suplex, T7 pair data) are the surge's shape. |
+| **DEMONIO** (Demon Soul) | The devil is home: the final gate is his own door. DEMONIO climbs to meet himself — the unwinged demon walking up to the winged Devil. | Entry: the Devil of Los Angeles is his stage. Final: the shared-health-bar transform is HIS story — unwinged → winged on a full meter is not a mechanic for him, it is the plot. | The transform IS the story. No other fighter's transform means what his means. |
+
+Every other fighter gets the same treatment: same five boss shapes, same
+twelve guardians in the same order, their own reason, their own rooms, their
+own transform meaning. The owner writes or approves the beats — lanes do not
+invent canon.
+
+### D4. Attacks / animations → per-fighter movesets
+
+**State: WIRED as data, retune is ongoing.** Every playable gets the DW base
+kit (11 inputs, §C) skinned to their own moveset. The per-fighter movesets
+come from their real sources — the wiring already uses three:
+
+| Moveset source | What it feeds | State |
+|---|---|---|
+| **Tekken kits** (T7 movesets — the fighter's own versus kit, retuned for crowd combat: hitbox widening, launcher additions) | Each fighter's own strikes, strings, and launchers | WIRED as the base kit + style schools (9 fighters mapped: TOU Streetfighting+Kickboxing, RETSU Kickboxing+Martial Arts, PHANTOM Martial Arts+Submission, GYOU Martial Arts+Streetfighting, RAVE Submission+Martial Arts, KAI Wrestling+Streetfighting, ZEN Submission+Martial Arts, SAKU RA Martial Arts+Submission, RIN Streetfighting+Martial Arts). The live proof case is **Pantera's paired throws** (Winding Nut + Suplex, real T7 pair data, wired and proven at the live 1.45 m connect). |
+| **Urban Reign rows (10)** | Street brawls, crowd fights, 100-mission structure, 9 mission archetypes, co-op up to 8, Mod Pack + Editor patterns | **Data rows in `GODWITHIN_COMBAT.urbanReign`** — the brawl loop they describe is DESIGNED, not built (see D1). |
+| **Def Jam rows (8)** | Vendetta grapple chains (TOU / PANTERA / RETSU lead), crowd as stage hazard, FFNY 5-style pick-3 structure, stage weapons, CAW structure for WH customs, 48-venue structure | **Data rows in `GODWITHIN_COMBAT.defJam`** — grapple/crowd/weapons are DESIGNED, not built as playable systems yet. Icon is EXCLUDED (owner call). |
+| **Devil Within boss kits (5)** | The five boss behaviours in D2 | **RESKINNED** — the kits are the guardian fights, proven in the E2E (Pantera vs Tou). |
+
+What is NOT yet done: the per-fighter crowd-combat retune (each fighter's
+own versus moveset widened for mob fighting) is a design rule, not a
+verified per-fighter pass — no lane has run the full roster through it.
+That is a reskinning step (§F).
+
+### D5. The rest of T5's structure → WH
+
+| T5 piece | WH translation | State |
+|---|---|---|
+| Third-person follow camera | Same rule, WH-original implementation | WIRED as a rule |
+| Stage-1 door (blocks until room clear — the Redux bug is the anti-spec) | WH rule: the door DOES block until the room is cleared | WIRED as a rule; the room-clear loop itself is DESIGNED (D1) |
+| Gems (blue health / red gauge) | Blue/red Soul Shards, one shared wallet | WIRED |
+| Points / Rank S / 100,000 G | Shards / Rank S multiplier / 100,000-shard payout | WIRED |
+| Devil Jin unlock (completion) | Completing the mode with a fighter unlocks that fighter's transform mastery (proposal — the T5 unlock is a versus-roster unlock; the WH form is per-fighter, owner-adjustable) | PROPOSAL |
+| Customize items from completion | Custom parts from the WH parts catalog (CAW structure) | PROPOSAL — catalog unverified (GW-13) |
+
+---
+
+## (e) THE RPG ELEMENTS TEKKEN 5 DIDN'T HAVE
+
+### E1. Already designed — and wired (WIRED)
+
+| RPG element | How it works in God Within | T5 had… |
+|---|---|---|
+| **Soul Shards + shared wallet** | One wallet (WHIdentity) across God Within, Dream, Banabana, and the Trader. Earned from fights, RNF Rhythm, voyages, dreams, slot/Chō-han. Spent on forces, health, Surge charge, custom parts. | Points → G, single-mode only. No shared wallet. |
+| **Death is progression** | Death is not a restart — it is the mechanic. Die → dream (+20 shards) → voyage → face-pick → new vessel, same rung, forces carried, cleared guardians persist. "DEATH IS NOT THE END — it's just a new beginning." | Death = restart the stage. |
+| **Vessels + forces** | The soul wears vessels (83 fighters). Forces (Wood/Fire/Earth/Metal/Water) are claimed per rung and carried across deaths; the Trader buys/sells them. Diablo gated at 3+ deaths. | One fighter, one gauge. |
+| **Soul Surge / transform** | Gauge fills as you fight / take damage. Full = transform (DEMONIO: unwinged → winged Devil) or 10-second Soul Surge (everyone else). | Devil Gauge → Devil Jin only. |
+| **Dreams between lives** | One LSD dream night per death; mood graph = the ranking of the nights; dreams feed shard bonuses and foreshadow the next life's land. | Nothing. |
+| **Voyages between deaths** | The Banabana sails the Sea between lives: 7 areas, 40 regions, 288 scenes, one item per scene, per-area endings, ports charted. | Nothing. |
+| **Face-pick (RNF ritual)** | The face reassembles at the Threshold: Art 50 = TRUE face (briefing + 500-shard bonus), 40 = offered, 30 = wearable copy. The face IS the Trial's mechanism. | Nothing. |
+| **Rank S → shard multiplier** | 50-hit combo, fast clear, minimal damage, no-hit boss, max KOs → multiplier on the shard payout. | Rank S → points multiplier, same conditions (pulled). |
+| **Difficulty ladder** | Rungs scale 0.55 → 0.95 difficulty across the climb; the final Shrine is 0.95. | Fixed difficulty per stage. |
+| **100,000-shard completion payout** | Per completion, owner-adjustable. | 100,000 G per character (pulled). |
+
+### E2. Already designed — not yet built (DESIGNED)
+
+| RPG element | Design (from the sources) | What it needs |
+|---|---|---|
+| **Possession arcs (Collect Virus)** | The Virus can possess a god-within anchor stage — a Puri-puri-style possession arc played out on that stage, cured by a quest (the vaccine), not by a fight. The Exhibition is the cosmic ascension ending. | Planetokio sky layer built (discs in-hand; sky still gated, GW-6). |
+| **Stamp count → ending** | Hub POIs per port (clinic = revive after KO, save point, store, stamp post). Stamp count decides the ending — the good ending is ascension to the Intergalactic Collect Exhibition. | Sky layer built. |
+| **Side-missions (UR 9 archetypes)** | Urban Reign's 100 missions / 9 archetypes become WH Trial side-missions with WH-original naming and pulled structure. Hosted at Phantom Marketplace / Plains of Chi-U. | Mob loop built (D1) + mission definitions written. |
+| **Co-op** | Arena brawls up to 8 (UR CoopTool pattern); DW campaign 2-player split-screen following devilwithin-coop's pattern — ONLY if that source verifies. | Coop source verification (GW-12). |
+| **The 5 shell games + 2 mazes as shard games** | Blue Game (PHANTOM), Himeji Castle Game (JIN), Whale Game (KAI), Sheep Farm Game (GYOU), Cowboy Game (RETSU), Sapporo Maze (ZEN), Nabel Maze (BYOU) — hosts proposed, rules inside the `.DXR` files. | Rules recovered (ScummVM boot test of ROLY_2, or DXR decompile) — GW-14. |
+| **RNF as a full playable slice** | 12 stages, 4 routes, 16 slots, 4 #036 master finals, Art/Rhythm scoring, unlocks (texture / dark assembly / two-souls / free face / true dance). | RNF manual PDF (GW-4) + build lane. Gated, not started. |
+| **WH Mod Pack + Stage/Fighter Editor** | Redux Manager/Editor pattern, WH-native: packs = stage packs / fighter packs / texture packs; editor places fighters, stages, movesets. | Design exists; build is an expansion. |
+
+### E3. Proposed further (PROPOSAL — not designed in any source, owner's call)
+
+| RPG element | Proposal | What it needs |
+|---|---|---|
+| **Fighter XP / levels** | Each fighter levels as they climb: XP from kills, clears, Rank S. Levels raise that fighter's damage / health / Surge charge rate — per fighter, so a leveled TOU plays differently from a fresh TOU. The rung difficulty ladder (0.55→0.95) is the XP curve's spine. | Owner call: does WH want per-fighter levels, or is the vessel system (swap bodies, keep forces) the whole progression? |
+| **Gear / custom parts** | Custom parts from the WH parts catalog (CAW structure pulled from Def Jam) — outfits, weapons, accessories that change stats, not just looks. Earned from completion, voyages, and the Trader. | Parts catalog re-verified (GW-13) + parts → stats design. |
+| **New Game+** | After the 100,000-shard completion, climb again: same 7 rungs, harder difficulty, forces kept, new guardian dialogue, the Assembled Soul rematched at higher diff. | Owner call. Cheap to add once the mode is live — it is the same ladder, re-run. |
+| **Per-fighter story beats (§D3)** | The worked examples above, extended to all 83 fighters: each fighter's reason, rooms, and transform meaning. | The owner writes or approves the beats. This is the biggest writing job in the mode — it is not a code job. |
+
+---
+
+## (f) THE HONEST GAP LIST — with next steps
+
+Order of work (the owner's framing): **reskinning first, expansions after.**
+Reskinning = WH assets into the wired mode until every room, body, and face
+is ours. Expansions = the systems that are designed but not built.
+
+### F1. Reskinning — do first
+
+| # | Gap | Blocks | Path |
+|---|---|---|---|
+| R1 | **BYOU has no GLB** (GW-1). PRAYER's room is guarded by RAVE (stand-in). BYOU unplayable; PRAYER's true guardian missing. | BYOU playable + PRAYER true guardian | A BYOU GLB lands (owner uploads / a model is made). Until then RAVE stands in — recorded, not hidden. |
+| R2 | **RYUJI has no GLB** (GW-2). Unplayable, never offered. | RYUJI playable | Same as R1. |
+| R3 | **EM_FACE art missing from the repo** (GW-3). Reincarnation face images 404 in CI; the face strip hides them. | The face-pick showing real faces | The Eastern Mind D_FACE bitmaps staged into the repo (they exist in `teardown/eastern-mind/`). |
+| R4 | **RNF manual PDF missing** (GW-4). True-face triples are provisional; faces 10–12 (DIABLO / Assembled Soul / Trader's mask) are proposals. The manual wins when it lands. | RNF faces 10–12 + exact face list + the RNF slice | The lane-3 upload finishes (scans RAR parts 004–010 + manual + art book + OST — GW-16). The worker died Nov 20; restart is owed. |
+| R5 | **Per-fighter crowd-combat retune not run** (§D4). The DW base kit is wired as data; no lane has run the full roster through the "own versus moveset, widened for crowd combat" pass. | Every fighter feeling like themselves in a mob fight | A retune pass per fighter, starting with the featured 16. Pantera's paired throws are the proof case to copy. |
+| R6 | **Stage geometry from the extracted DW files is unproven** (§B). The 325 files are `.pak`/`.evd`/`.txt` packs — no lane has rendered a DW stage from them. The WH stages in the mode are WH stages; the DW geometry is not yet the stage art. | DW-faithful stage art | A lane renders a stage from the extracted packs (or records that WH stages are the art and the packs are reference). |
+| R7 | **The compiled recomp is not staged** (§B). t5-headless + sheets + exports live in the Phase 2 workdir only — local disk, not a repo. | The DW recomp surviving a disk loss | Stage the binary + sheets + exports to a release (split pieces ≤100 MB, manifest + hashes + verified reassembly — the standard pattern). The manifest is already on branch `godwithin/urban-reign-redux`. |
+| R8 | **Sparse ISO + disc parts gone from disk** (GW-15). Rebuild needs re-fetching from release `tekken5-disc-v1`. | Rebuilding the sparse ISO | Re-fetch the parts (they are staged on the release) or record the sparse ISO as retired — the extracted data + the recomp survive without it. |
+
+### F2. Expansions — do after reskinning
+
+| # | Gap | Blocks | Path |
+|---|---|---|---|
+| X1 | **Rank-and-file mob loop not wired** (§C, §D1). The mode fights guardians/bosses 1v1; there are no mob waves, no room-clear, no mob spawn tables. This is the biggest remaining build. | The DW crowd-brawler feel | Build the loop: mobs spawn per room (D1 bodies) → room clear → door opens → next room. The blocking-door rule is already wired; the loop is the work. |
+| X2 | **Per-fighter stories not built** (§D3). Same 7 rungs, same beats for every fighter. The template exists; the beats are the owner's to write. | Each fighter having their own story | The owner writes/approves beats (the biggest writing job in the mode); then a lane wires one beat-set per fighter. |
+| X3 | **Sky layer gated** (GW-6). Planetokio discs are in-hand in the other repo; the sky (floating islands, Virus possession arcs, stamp endings, Exhibition) is data + entry points only. | The sky as playable content | Build the sky layer from the landed discs; possession arcs + stamp endings with it. |
+| X4 | **Def Jam systems as playable systems** (§D4). Grapple chains, crowd-as-hazard, stage weapons, CAW customs are data rows, not playable systems. | Grapple/crowd/weapons/customs in fights | Build lanes per system, starting with grapple (TOU/PANTERA/RETSU lead). |
+| X5 | **UR mission types not built** (§E2). 100 missions / 9 archetypes are a design mapping, not mission definitions. | Side-missions | Write the 9 WH mission types + mission definitions after the mob loop (X1). |
+| X6 | **RNF full slice gated** (GW-4 + §E2). 12 stages / 4 routes / master finals designed; the playable slice needs the manual + a build lane. | RNF as a playable game | Manual lands → build WH-native from the spec. |
+| X7 | **5 shell games + 2 mazes** (GW-14). Rules live inside the `.DXR` files, not recoverable from the catalog. Shells only. | Those 7 games becoming playable | ScummVM boot test of ROLY_2, or DXR decompile. |
+| X8 | **DW 2-player co-op unverified** (GW-12). Single-player only until the coop source verifies. | Co-op in the DW chapters | Verify from the coop source or mark single-player-only. |
+| X9 | **WH Mod Pack + Stage/Fighter Editor** (§E2). Redux pattern, WH-native — design exists, no build. | Player-made packs + editing | Expansion build, after the mode itself is live. |
+
+### F3. Owner calls (his, not a lane's)
+
+| # | Call | State |
+|---|---|---|
+| O1 | **Merge PR #1861** (God Within mode into main). | Draft, mergeable, CI green. His call since Nov 26. |
+| O2 | **Def Jam Icon include/exclude** (GW-5). No decomp/recomp exists anywhere; only route is RPCS3 + own disc. | Unanswered. |
+| O3 | **Redux 24-part shape vs single-asset re-upload** (GW-9). Integrity proven (whole sha `ad222bad…`); shape undecided. | Unanswered. |
+| O4 | **STORY stage-intro dead end fix** (GW-21). One word: `_storyStageIntro` `show('stage')` → `show('stageIntro')`. The Trial cannot reach its first fight through the UI. | Unanswered. God Within fixed its own line; STORY untouched. |
+| O5 | **Fighter XP / levels + gear + New Game+** (§E3). | Proposals in this doc — his call whether WH wants them. |
+| O6 | **Per-fighter story beats** (§D3). | Proposals in this doc — he writes or approves the beats. |
+
+### F4. Carried gaps (recorded in `GODWITHIN_GAPS`, not repeated in full here)
+
+GW-7 GYOU roster key 404 on R2 (plays via spirit-form alt) · GW-7b
+NIGHTWOLF/DXMMII attire keys 404 on R2 (play via base keys) · GW-8 roster
+GLBs live in the B2 bucket, not the git tree · GW-10 FFNY v1.2.0 GA refresh
+owed · GW-11 Vendetta 782-vs-783 blob gap · GW-13 Def Jam parts catalog
+not re-verified · GW-17 Trader not a roster fighter · GW-18 KUTZ/REALIZZT
+not rostered · GW-19 MEGAMI `-cdn` key suffix looks stale (file on R2 is
+non-cdn) · GW-20 TOU/KAI soul-tex GLBs not in the R2 manifest. Full text:
+`game/js/godwithin.js` `GODWITHIN_GAPS` + `docs/GOD-WITHIN.md`.
+
+---
+
+## Sources (so nothing in this doc is taken on trust)
+
+- T5 Devil Within design: `mhvnsnt/game-reverse-engineering`
+  `tekken5/TEARDOWN-DEVIL-WITHIN.md` (branch
+  `feat/tekken5-100-teardown-resume`) + Tekken Wiki / Tekkenpedia /
+  GameFAQs CJ800 v2.30a.
+- Decoded DW data: `~/workspace/_god-within-wireup-20261120/verify/`
+  (devil.elf, 325 extracted files, Ghidra exports, sheets, gen output,
+  t5-headless) — Phase 2 checkpoint in the same workdir. Counts in §B
+  were re-verified against the files on disk for this doc (2026-11-29):
+  325 files, `boss.txt` in lab_B/egy_A/blu_B/chr only, `mpl.txt` order
+  1–5.
+- Wired mode: `game/js/godwithin.js` (branch `godwithin/wiring-20261126`,
+  read back for this doc — 12 anchors, 5 chapters, 7 rungs, UR 10 rows,
+  Def Jam 8 rows, gaps GW-1–GW-21) + `docs/GOD-WITHIN.md` on the same
+  branch + `docs/production-log/2026-11-26-death-is-not-the-end.md`.
+- Sato design: `~/workspace/_sato-wh-minigames-20261120/INTEGRATION-DESIGN.md`
+  (§1 Banabana + anchors, §2 RNF, §3 models, §5 Planetokio, §6 pull
+  accounting).
+- Reskin map: `~/workspace/_god-within-wireup-wh-20261126/lane-c-reskin-map.md`
+  (design only — the build lane implemented it; gaps G1–G14 folded into §F
+  above).
+- Other repos/games: `~/workspace/_decomp-recomp-harvest-20261120/DECOMP-RECOMP-INVENTORY.md`
+  (62 projects; harvest/brawlers @fe4eed4) + lane-B inventory
+  (`~/workspace/_god-within-wireup-wh-20261126/lane-b-inventory.md` —
+  14/17 items in-hand, hashes verified).
+- Licences (honest log, from `docs/GOD-WITHIN.md`): Urban Reign recomp
+  GPL-3.0 · Vendetta recomp GPL-3.0 · FFNY recomp MIT · modding tools MIT ·
+  Redux v0.5 no licence declared · devilwithin-coop no licence · LSD decomp
+  as truth (klnuno) · RNF mechanic spec (manual PDF missing). No Sato /
+  Def Jam / Urban Reign character or place is cloned. No code was copied
+  from the recomps into WH — WH-native implementations, WH characters only.
+
+*Doc version: 2026-11-29 (inventory ordered by the owner ~10:32 CST; counts
+verified against the branch file and the extracted files on disk the same
+day).*
