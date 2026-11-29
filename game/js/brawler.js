@@ -37,6 +37,7 @@ import { loadT3Clips, ensureDwKindMoves } from './t3anims.js';
 import { scaledAi } from './modes.js';
 import { audio } from './audio.js';
 import { applyFighterProfile } from './customization-consumer.js';
+import { attachCharacterRig } from './lighting-rig.js';
 import { showLoading, hideLoading } from './menus.js';
 
 const FIXED_DT = 1 / 120;
@@ -362,6 +363,8 @@ export class BrawlerGame {
 
       // Model + moveset preload: the player, every stage's echo cast,
       // and the player's transform targets (mid-match forms).
+      // REQUIRED models (the run cannot happen without them): the player
+      // + transform targets. ECHO models are OPTIONAL (see below).
       const needModels = new Set([char.model].filter(Boolean)); // no-wrong-body: never fall back to another fighter's model
       const needMoves = new Set([char.id]);
       if (char.transform && char.transform.targetModel) needModels.add(char.transform.targetModel);
@@ -372,18 +375,53 @@ export class BrawlerGame {
           if (t.moveset) needMoves.add(t.moveset);
         }
       }
+      // Deterministic cast for tests: hooks.castSeed (a number) makes the
+      // echo draw repeatable, so one missing model can't make WHICH model
+      // kills the run vary run to run (e2e: pass castSeed).
+      this._seedState = (this.hooks && this.hooks.castSeed != null) ? (this.hooks.castSeed >>> 0) : null;
       this._casts = [];
+      const echoModels = new Set();
       for (let s = 0; s < this.content.stages.length; s++) {
         const cast = this._buildCast(char.id, 5);
         this._casts.push(cast);
         for (const base of cast) {
-          if (base.model) needModels.add(base.model); // no-wrong-body: never fall back to another fighter's model
+          if (base.model) echoModels.add(base.model); // no-wrong-body: never fall back to another fighter's model
           needMoves.add(base.id);
         }
       }
       await assets.loadModels([...needModels], (p) => {
         showLoading(`ENTERING… ${Math.round(p * 100)}%`);
       });
+      // Echo models load ONE AT A TIME, and a failed echo is SKIPPED,
+      // never fatal: one missing file on the asset worker (e.g.
+      // king-tyrant-attire1 model-rigged-cdn.glb 404 in heartmind-e2e
+      // run 46289725655) used to throw out of the shared loadModels
+      // call and kill the whole descent. Skipping is NOT substituting —
+      // the cast just has one fewer demon in it; no fighter ever wears
+      // another fighter's body.
+      const failedEcho = new Set();
+      for (const m of echoModels) {
+        try { await assets.loadModels([m]); }
+        catch (e) { failedEcho.add(m); console.warn('[WH] brawler: echo model unavailable, skipping:', m, e.message || e); }
+      }
+      if (failedEcho.size) {
+        const byModel = new Map();
+        for (const cast of this._casts) for (const b of cast) if (b.model) byModel.set(b.model, b);
+        const survivors = [...echoModels].filter((m) => !failedEcho.has(m)).map((m) => byModel.get(m)).filter(Boolean);
+        for (let s = 0; s < this._casts.length; s++) {
+          let cast = this._casts[s].filter((b) => !b.model || !failedEcho.has(b.model));
+          // Refill an emptied cast from the surviving echo pool (still
+          // echo-pool members only — a different demon, never a wrong body).
+          for (const b of survivors) {
+            if (cast.length >= 5) break;
+            if (!cast.some((c) => c.id === b.id)) cast.push(b);
+          }
+          this._casts[s] = cast;
+        }
+        if (this._casts.every((c) => c.length === 0)) {
+          throw new Error('[WH] brawler: no echo models loaded — the asset worker is missing the whole echo set (' + [...failedEcho].join(', ') + ')');
+        }
+      }
       await ensureMovesets([...needMoves]);
       try {
         const banks = [...new Set([...needMoves].flatMap((id) => [bankIdFor(id), ownSlotBankFor(id)]).filter(Boolean))];
@@ -437,6 +475,17 @@ export class BrawlerGame {
     }
   }
 
+  // Seeded draw for the echo cast (see begin(): hooks.castSeed).
+  // mulberry32 — small, deterministic, good enough for a cast draw.
+  _rng() {
+    if (this._seedState == null) return Math.random();
+    this._seedState = (this._seedState + 0x6D2B79F5) >>> 0;
+    let t = this._seedState;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
   _buildCast(playerId, n) {
     const pool = this.roster.filter((c) => c.id !== playerId && !c.boss);
     let list = pool.length >= n ? pool : this.roster.filter((c) => c.id !== playerId);
@@ -451,7 +500,7 @@ export class BrawlerGame {
     const used = new Set();
     let guard = 0;
     while (cast.length < Math.min(n, list.length) && guard++ < 200) {
-      const c = list[Math.floor(Math.random() * list.length)];
+      const c = list[Math.floor(this._rng() * list.length)];
       if (!c || used.has(c.id)) continue;
       used.add(c.id);
       cast.push(c);
@@ -480,6 +529,13 @@ export class BrawlerGame {
     p.root.position.set(z0.cx - z0.r * 0.4, 0, z0.cz);
     p.yaw = Math.PI / 2;
     this.camYaw = Math.PI / 2;
+    // Character rig (lighting-rig.js): versus attaches each fighter's own
+    // key light + soul glow in startMatch — the brawler never did, so in
+    // the darkest stage (tong-nou) the fighter had no light of his own
+    // (heartmind-e2e run 46289725655: arena + motes render, fighter
+    // invisible). Once only (attachCharacterRig stores fighter._charKey);
+    // fail-silent inside, never blocks the run.
+    if (!p._charKey) { try { attachCharacterRig(p, arenaStage); } catch (e) { /* fail-silent */ } }
     const done = () => {
       this.ui.hudNote(st.name);
       this._startZone(0);
@@ -580,6 +636,9 @@ export class BrawlerGame {
     f.maxHp = Math.round(hp * statMul);
     f.hp = f.maxHp;
     f._sceneRef = this.game.arena;
+    // Character rig, same as the player (see _startStage): an echo with
+    // no key light of its own is unreadable in the dark stages.
+    try { attachCharacterRig(f, getStage(st.stage)); } catch (e) { /* fail-silent */ }
     applyFighterProfile(f);
     this.game.arena.scene.add(f.root);
     const e = {
@@ -632,6 +691,8 @@ export class BrawlerGame {
     f.maxHp = Math.round((o.hp || 300) * statMul);
     f.hp = f.maxHp;
     f._sceneRef = this.game.arena;
+    // Character rig, same as the player (see _startStage).
+    try { attachCharacterRig(f, getStage(this.stageDef.stage)); } catch (e) { /* fail-silent */ }
     applyFighterProfile(f);
     this.game.arena.scene.add(f.root);
     const e = {
