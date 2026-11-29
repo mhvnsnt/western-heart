@@ -36,6 +36,16 @@
 // setInterval driver pressed only 2-3 times: in-page timers are throttled
 // to ~1/min in headless CI while rAF runs at ~0.67fps, so push 6 drives
 // the mash from requestAnimationFrame (see startCombatDriver).
+// PUSH 7 (2026-11-29, run 46320165871): BUDGETS. The rAF driver is
+// optimal (it caught every free window: canActTrue == taOk, 2/2 and
+// 4/4) — the kill is out of reach because the SIM runs ~20-50x slow
+// in CI: 240s wall = ~4.5 sim-s (Pantera, 45 ticks) / 150s = ~6.5
+// sim-s (Tou, 65 ticks). A kill needs ~10 landed hits on one 60hp
+// echo, about 7 attacks, about 10-12 sim-s. So Pantera 240->900s,
+// Tou 150->360s. The job timeout is raised 30->45 min (workflow) to
+// fit the ~33-min run. The game itself is fine (attacks start, hit,
+// damage enemies; camera tracks; player visible) — this is test
+// wall-time vs sim speed, not a game defect.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -598,7 +608,7 @@ try {
     await camTrap('pantera');
     await directorProbe('pantera');
     await walkAndFight('pantera', 8);
-    await combat('pantera', 240);
+    await combat('pantera', 900);
   }
 } catch (e) { fails.push('pantera descent: ' + e.message.split('\n')[0] + ' on ' + JSON.stringify(await scr())); }
 
@@ -611,7 +621,7 @@ try {
     await camTrap('tou');
     await directorProbe('tou');
     await walkAndFight('tou', 8);
-    await combat('tou', 150);
+    await combat('tou', 360);
   }
 } catch (e) { fails.push('tou descent: ' + e.message.split('\n')[0] + ' on ' + JSON.stringify(await scr())); }
 

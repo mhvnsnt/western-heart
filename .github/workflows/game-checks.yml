@@ -210,8 +210,13 @@ jobs:
     # read back) -> zone combat vs WH echo enemies -> boss WARDEN if
     # reached; then Tou descends the same stage. Playwright VIDEO
     # recording is on, so the run is a film as well as stills.
+    # PUSH 7 (2026-11-29): the sim runs ~20-50x slow in CI, so the
+    # 240s/150s combat budgets only buy ~4.5/6.5 sim-seconds — not
+    # enough for a kill (needs ~10-12 sim-s). Budgets raised to
+    # Pantera 900s / Tou 360s; the job timeout goes 30->45 min so
+    # the ~33-min run is not killed by CI itself.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
