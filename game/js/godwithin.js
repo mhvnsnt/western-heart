@@ -16,8 +16,8 @@
    THE LOOP (menu → mode → stage → fight → death → dream/voyage →
    face-pick → next life):
      1. Main menu → GOD WITHIN card (mainmenu.js, story submenu).
-     2. Pick any GLB-backed roster fighter (83 of 85; byou + ryuji
-        have no GLB and are never offered — see GODWITHIN_UNPLAYABLE).
+     2. Pick any GLB-backed roster fighter (83 of 84; byou
+        has no GLB and is never offered — see GODWITHIN_UNPLAYABLE).
      3. Seven rungs (GODWITHIN_RUNGS): five Devil Within chapters
         (Helix Palace → Central Mountain → Octagonal Shrine → Palace
         of Dreaming → Trial summit), the Trader's rung, the final
@@ -426,7 +426,6 @@ export const GODWITHIN_PLAYABLE_FEATURED = GODWITHIN_FEATURED.filter(
    model: null, modelPending in roster-full.js. Never invent a GLB. */
 export const GODWITHIN_UNPLAYABLE = [
   { id: 'byou', reason: 'MODEL PENDING — model: null in roster-full.js, no GLB on the remote base or in-tree. PRAYER room guarded by RAVE (stand-in) until a BYOU GLB lands.' },
-  { id: 'ryuji', reason: 'MODEL PENDING — model: null in roster-full.js, no GLB anywhere. No God Within content casts RYUJI.' },
 ];
 
 /* Dead affinity ids in modes.js VESSEL_AFFINITY that are NOT roster
@@ -452,7 +451,7 @@ export function godwithinIsPlayable(rosterId, modelPendingIds) {
 
 /* Full-roster reincarnation picks for God Within mode.
    modes.js chooseReincarnation only scores the 36 VESSEL_AFFINITY
-   entries, so 49 of 85 fighters could never be offered. This picks
+   entries, so 48 of 84 fighters could never be offered. This picks
    from the FULL pool: vessels WITH an explicit affinity score on
    their profile; vessels WITHOUT one get the documented NEUTRAL
    fallback (all .3) — a stated default rule, not invented
@@ -583,7 +582,7 @@ export function godwithinRecordFace(run, face) {
 /* ---------------- The flow, as data ---------------- */
 export const GODWITHIN_FLOW = [
   { step: 1, name: 'MENU', where: 'Main menu → story submenu → GOD WITHIN card', detail: 'mode-godwithin → ModeController.startMode("godwithin").' },
-  { step: 2, name: 'SELECT', where: 'Character select', detail: 'Any GLB-backed roster fighter (83 of 85). byou + ryuji never offered (no GLB).' },
+  { step: 2, name: 'SELECT', where: 'Character select', detail: 'Any GLB-backed roster fighter (83 of 84). byou never offered (no GLB).' },
   { step: 3, name: 'RUNG', where: 'Rung intro (chapter + guardian progress + force reward)', detail: 'Seven rungs: five DW chapters, the Trader, the final Shrine.' },
   { step: 4, name: 'FIGHT', where: 'Trial fight, DW base kit + Soul Surge + shard pickups', detail: 'Foe = next undefeated guardian, then the chapter boss (DW behaviour, WH body).' },
   { step: 5, name: 'DEATH', where: 'Loss → deaths++ → between-lives', detail: 'NOT straight to reincarnation: dream first, then voyage, then face-pick.' },
@@ -600,7 +599,7 @@ export const GODWITHIN_FLOW = [
    reason to ship a substitute. */
 export const GODWITHIN_GAPS = [
   { id: 'GW-1', gap: 'byou has no GLB (model: null, modelPending). PRAYER guardian room uses RAVE as stand-in; BYOU unplayable until a BYOU GLB lands on the remote base.', blocks: 'BYOU playable + PRAYER true guardian' },
-  { id: 'GW-2', gap: 'ryuji has no GLB (model: null, modelPending). No God Within content casts RYUJI.', blocks: 'RYUJI playable' },
+  { id: 'GW-2', gap: 'RETIRED 2026-11-29 (owner correction): was "ryuji has no GLB". There is no character named Ryuji — the roster entry was a stale pre-rename shell; the fighter is CORNERSTONE (id ryuji-rock, GLB-backed, playable). No gap remains.', blocks: '— (retired; nothing blocked)', retired: true },
   { id: 'GW-3', gap: 'EM_FACE art missing from the repo: ../teardown/eastern-mind/prologue-ending/bitmaps/D_FACE/* — 0 teardown/ paths on WH main. The reincarnation face images 404 in the shipped game (silent degrade via img.onerror). Either stage the bitmaps into the repo or re-point EM_FACE at in-repo art.', blocks: 'Face-pick art on the shipped reincarnation screen' },
   { id: 'GW-4', gap: 'RNF manual PDF missing (lane-3 upload died 2026-11-20 on scans RAR part-004). RNF true-face triples are WH-authored provisional; faces 10–12 (DIABLO / ASSEMBLED SOUL / TRADER’S MASK) are proposals, not offered.', blocks: 'RNF faces as the manual intended them' },
   { id: 'GW-5', gap: 'Def Jam Icon — no decomp/recomp anywhere; RPCS3 + own disc only. Owner call: include via RPCS3 route / extracted assets / nothing. NOT mapped in.', blocks: 'Any Icon content', ownerCall: true },

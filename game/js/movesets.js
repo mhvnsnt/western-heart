@@ -113,7 +113,7 @@ export const MOVESET_IDS = [
   'kronos-attire2', 'demonio-human', 'charger-attire2',
   // Ryuji Yamazaki x The Rock hybrid (owner 2026-10-19): 22 moves, King-proxy
   // throws incl. ROCK BOTTOM (frame data from T3 King chain row 281). Model
-  // pending the owner's Tripo link — roster-full.js entry lands with model.glb.
+  // landed (owner Tripo 2026-10-22) — CORNERSTONE's roster entry carries model 'ryuji-rock'.
   'ryuji-rock',
   // Intake wave 2 (owner 2026-10-19): remaining four intake movesets.
   'hugo', 'raiden', 'marduk', 'bob',

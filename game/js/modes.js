@@ -1170,7 +1170,7 @@ export class ModeController {
     const profile = styleProfile(this.story.acc);
     const ids = this.roster.map((c) => c.id);
     // God Within offers vessels from the FULL 83-fighter pool
-    // (model-pending byou/ryuji filtered out, dead ids excluded) —
+    // (model-pending byou filtered out, dead ids excluded) —
     // STORY keeps the 36-vessel VESSEL_AFFINITY behaviour untouched.
     const picks = this.mode === 'godwithin'
       ? chooseGodwithinVessels(profile, VESSEL_AFFINITY,
