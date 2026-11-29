@@ -419,6 +419,12 @@ export class BrawlerGame {
       this.game.arena.camOverride = (dt, cam, sh) => this._camera(dt, cam, sh);
       this.game.brawler = this;
       this.state = 'play';
+      // The brawler owns the sim now: begin() called resetFightState(),
+      // which leaves game.paused = true, and the versus unpause
+      // (startMatch/startFight) never runs on this path. Without this,
+      // Game._loop never calls brawler.frame() — 0.00m walked, 0 spawns
+      // (heartmind-e2e run 46289725655).
+      this.game.paused = false;
       this.input.enable(true);
       hideLoading();
       this._startStage(0);
