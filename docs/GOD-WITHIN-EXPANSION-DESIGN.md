@@ -235,3 +235,195 @@ bosses reuse pulled *shapes* (zoner / trio / monster / spawner /
 two-phase / charge) with WH-original kits. No proposed boss copies a
 boss kit from another game wholesale — the shape is the pull, the kit is
 WH-original.
+
+---
+
+## (d) EXPANDED STAGES — 5 chapters (+Trader +Final = 7 rungs) → 12
+
+**PROPOSAL — not built.** The wired 7 rungs stay exactly as inventoried
+(5 chapters + Trader rung + Final Shrine). The 5 below are new stages.
+Each carries theme, enemy mix (from §B), and boss. The Banabana hub's 7
+areas / 40 regions already exist as voyage content (wired, not combat
+stages) — ports can host market brawls in expansion, but they are not
+new stages; they are the hub doing double duty.
+
+| # | Stage | Theme | Enemy mix (§B types) | Boss | Canon |
+|---|---|---|---|---|---|
+| 6 | **PHANTOM MARKETPLACE** (full stage) | The Trader's market as a combat stage: stalls, crowds, alleys, the force market at its heart. Currently rung 6 is the Trader area only — this makes the market a place you fight through, not just shop in. | 7 Market brawler, 9 Grappler, 10 Crowd shover, 11 Weapon thug | **The Tollkeeper** (§C, B6) — pay or fight the debt. | **FITS** — the Marketplace and the Trader are WH canon; market brawls are the UR street-brawl translation. |
+| 7 | **PLAINS OF CHI-U** (street pits) | Open-air fighting pits on the Plains: dust, fences, a crowd that never leaves. The UR street-brawl stage, WH-native. | 8 Pit fighter, 11 Weapon thug, 14 Wrestler specialist | **The Bull** (§C, B7) — the charge boss. | **FITS** — the Plains of Chi-U are WH canon (Pantera's pits, inventory §D3). |
+| 8 | **PALACE OF DREAMING — THE DREAMING SEA** (depths) | Below the Palace: the dreaming Sea itself — the water the dream-vessel floats on. The "alien ship" read as a dream-vessel on the Threshold's Sea (wired rung-4 sub). | 6 Dream-entity (reworked), 15 Nightmare shade | **Tide-Kai** (§C, B8) — the tide is the arena. | **FITS** — the dreaming Sea is WH canon. The Virus framing is NOT used here (ON HOLD). |
+| 9 | **CENTRAL MOUNTAIN PEAK — THE SKY GATE** | The climb above Central Mountain: the sky layer's entry. Tokyo Tower = Central Mountain peak (wired `GODWITHIN_SKY` entry). A crossing stage, not a fight stage — the challenge is the ascent itself: storms, thin air, falling. | 17 Stone watcher (peak sentries); no mobs — the mountain is the enemy. | **No boss** — the crossing is the test. Clearing it opens the sky islands. | **NEEDS CANON REWORK** — the sky layer was framed around Virus possession arcs + the Exhibition ending (both ON HOLD / rework). Reworked: the sky is the Trial's lands above the mountain — the Nine Souls' heights, the Threshold's upper reaches. What lives up there, and what the ending is, are the owner's to set. The stage shape (a crossing, not a fight) survives the rework; the content above the gate does not exist yet. |
+| 10 | **THE OCTAGONAL SHRINE — PAR-FANG** | The true final gate (wired rung-5 sub: "the final gate before the Octagonal Shrine Par-fang"). The final Shrine fight happens AT Par-fang: the arena of the Assembled Soul, with the Herald set as its gate. | 16 Soul hound, 17 Stone watcher, 18 Assembled fragment | **The Herald** (§C, B11) as the gate, then **the Assembled Soul** (wired final boss, rung 7). | **FITS** — Par-fang is named in the wired rung text; the Assembled Soul is WH canon. |
+
+**Stage count after expansion:** 7 wired rungs + 5 proposed stages = 12
+(10 combat stages + the Sky Gate crossing + the Trader rung, which is
+both market and stage). The 5 DW chapters map onto the 5 new stages as
+well as the wired ones: the new stages are WH lands the DW campaign
+never had — the expansion is WH geography, not more Tekken geography.
+Stage geometry note (carried from the inventory doc, gap R6): no DW
+stage has ever been rendered from the extracted packs — WH stages are
+WH stages. New stages are built WH-native; the packs stay reference.
+
+---
+
+## (e) DEEP-DIVE — COMBAT INPUTS
+
+### What T5 has (13) → what is wired now (12)
+
+T5's input table (inventory §A) has 13 rows. The wired kit
+(`GODWITHIN_COMBAT.dwBaseKit`) names 12. The mapping, verified against
+the staged `godwithin.js`:
+
+| T5 row | T5 input | Wired WH input | Status |
+|---|---|---|---|
+| 1 | Square — Punch | Punch | WIRED |
+| 2 | X — Kick | Kick | WIRED |
+| 3 | Triangle — Block | Block | WIRED |
+| 4 | Circle — Jump | Jump | WIRED |
+| 5 | Square + X — Throw | Throw | WIRED |
+| 6 | Square, Square, X — punch, punch, kick | punch-punch-kick string | WIRED |
+| 7 | X + Circle — combo kick | *(no separate wired name)* | **OPEN MAPPING QUESTION** — the wired kit has 'jump kicks' (L1+X) but no standalone X+Circle combo kick. Either it folds into a fighter's signature slots (§E, proposal below) or it is restored as a 13th base input. Flagged for the owner (§I, Q5). |
+| 8 | Square + Circle — uppercut | uppercut | WIRED |
+| 9 | Square + Circle, X — launcher followed by kick | launcher | WIRED |
+| 10 | L1 + Square — 5-hit combo ending in rising punch | L1 5-hit combo | WIRED |
+| 11 | L1 + X — jump kicks | jump kicks | WIRED |
+| 12 | R1 + Circle — forward roll | forward roll | WIRED |
+| 13 | R1 + Down, Circle — back flip | back flip | WIRED |
+
+Feel (pulled): Tekken-derived strikes, retuned for crowd fighting —
+wide hitboxes, juggle launchers, ground hits on downed enemies.
+Third-person follow camera, auto-frames player + nearest enemies,
+pulls back in arenas.
+
+### The expanded WH input set — PROPOSAL (20 inputs)
+
+The expansion keeps the wired 12 as the shared base kit and adds two
+layers on top. **PROPOSAL — the owner decides the shape (§I, Q5).**
+
+**Layer 1 — system inputs (4, PROPOSAL).** New inputs the DW kit never
+had, one per pulled system:
+
+| Input | What it does | Pulled from |
+|---|---|---|
+| **Grapple open** | Opens the Def Jam grapple chain: grapple → hold/throw chain, limb targeting. The entry to every throw. | Def Jam Vendetta grapple system (data row, godwithin.js). TOU / PANTERA / RETSU lead. |
+| **Crowd shove** | Shoves an enemy into the crowd — the crowd reacts, shoves back, can be used as a stage hazard. | Def Jam crowd-as-hazard + UR crowd fights (data rows). |
+| **Weapon pick-up / weapon attack** | Context-sensitive: pick up a stage weapon (Marketplace stall, Plains debris, Palace prop), then attack with it. One input, two jobs. | Def Jam FFNY weapons (data row). WH-original weapons only. |
+| **Surge / transform** (L1+Triangle) | Full gauge = transform (DEMONIO) or 10-second Soul Surge (everyone else). Already the wired surge rule — counted here as the set's 16th input so the map is complete. | DW Devil Gauge → L1+Triangle transform (pulled). See §F for the full gauge design. |
+
+**Layer 2 — fighter-signature slots (4, PROPOSAL).** Every fighter
+fills the same 4 slots from their OWN moveset — same slots, different
+content per fighter:
+
+| Slot | What the fighter puts in it |
+|---|---|
+| Signature throw | The fighter's own throw. The live proof case: Pantera's paired throws — Winding Nut + Suplex, real T7 pair data, proven at the live 1.45 m connect. Every fighter's throw slot works the same way (their pair data, their throw). |
+| Signature launcher | The fighter's own launcher (their pop-up move, retuned for crowd juggling). |
+| Signature string | The fighter's own string (their punch/kick sequence, widened for crowd combat). |
+| Signature special | The fighter's own special — their transform-adjacent move, their style-school technique, or their boss-kit piece. |
+
+**Total expanded set: 12 base + 4 system + 4 signature = 20 inputs.**
+
+### Per-fighter variation — the rule (PROPOSAL)
+
+- **Same base kit, same slots, different content.** Every fighter gets
+  the 12 base inputs and the 4 signature slots. What goes in the slots
+  is that fighter's own moveset (Tekken kit + style schools + the
+  fighter's pair data). A TOU plays differently from a PANTERA because
+  their slots hold different moves — not because the input map changes.
+- **Style schools shape the slots.** The 9 wired style mappings
+  (TOU Streetfighting+Kickboxing, RETSU Kickboxing+Martial Arts,
+  PHANTOM Martial Arts+Submission, GYOU Martial Arts+Streetfighting,
+  RAVE Submission+Martial Arts, KAI Wrestling+Streetfighting, ZEN
+  Submission+Martial Arts, SAKU RA Martial Arts+Submission, RIN
+  Streetfighting+Martial Arts) decide what each fighter's slots can
+  hold. A Wrestler's throw slot holds slams; a Submission fighter's
+  holds joint attacks.
+- **The crowd retune is the work.** The per-fighter crowd-combat retune
+  (each fighter's versus moveset widened for mob fighting — hitbox
+  widening, launcher additions) is a design rule, not a verified pass
+  (inventory gap R5). The retune runs per fighter, starting with the
+  featured 16. Pantera's paired throws are the proof case to copy.
+- **Block rule (settled canon, carried — not a proposal):** back-turned
+  guard is Tekken-strict, except multi-armed fighters get a data-driven
+  guard with a 30% bleed chip handicap (built from Tekken armor and
+  Power Crush plus SoulCalibur guard economics), with lows and throws
+  hitting clean and no soul meter earned. That rule governs the Block
+  input for every fighter in this mode.
+- **Open question (§I, Q5):** one shared input map for all fighters
+  (the DW way — one kit, skinned per fighter), or per-fighter maps
+  (the Tekken way — each fighter's own movelist)? The proposal above
+  is the shared-map shape with signature slots. If the owner wants
+  per-fighter maps, the 4 signature slots become 4 per-fighter
+  movelists instead. His call.
+
+---
+
+## (f) DEEP-DIVE — THE GAUGE (Devil Gauge → Soul Surge)
+
+### What T5 has (pulled)
+
+The Devil Gauge fills as Jin fights / takes damage deeper in the lab —
+the story reason is Jin losing control. Full gauge + L1+Triangle =
+transform into Devil Jin; press again to transform back. The gauge-fill
+rule itself was never confirmed in code (inventory §B) — it is the
+published spec's rule, not a decompiled number.
+
+### What is wired now
+
+`GODWITHIN_COMBAT.surge`: "Gauge fills as you fight / take damage. Full
+gauge = transform. DEMONIO: unwinged → winged Devil. Every other
+playable: 10-second Soul Surge." No numbers are wired — the fill rate,
+the drain, and the per-fighter differences are all design, not code.
+
+### The expanded gauge — PROPOSAL (all numbers are proposals, §I Q6)
+
+**Fill rules (gauge max 100, PROPOSAL):**
+
+| Action | Gauge gained |
+|---|---|
+| Landing a hit | +2 |
+| Taking a hit | +3 (you fill faster when you are hurt — the devil answers pain) |
+| KO on a mob | +10 |
+| Room clear | +5 |
+| Boss phase break | +20 |
+| Rank S moment (50-hit combo landed) | +15 |
+| Landing a paired throw (Pantera-style pair data) | +8 (throws are the surge's shape — the pair system feeds the gauge) |
+
+**Drain rules (PROPOSAL):** Surge lasts 10 seconds, then the gauge
+empties to 0. DEMONIO's transform drains over time while winged (about
+20/second — roughly 5 seconds of Devil form from a full gauge, unless
+he toggles back early) and empties on toggle-off. Taking a heavy hit
+during Surge drains an extra 10 — a surge is not armour; it can be
+broken. Blocking does not drain the gauge; whiffing does not fill it
+(the gauge rewards contact, not flailing).
+
+**Per-fighter surge flavors (PROPOSAL — the transform meaning is each
+fighter's own, inventory §D3):**
+
+| Fighter | What their Surge is | What it does (proposal) |
+|---|---|---|
+| DEMONIO | The transform IS the story | Unwinged → winged Devil on a full meter. The winged form plays the Devil kit: only 60 of 80 Devil inputs currently play a Devil move — **20 inputs have no move wired yet** (carried gap from the Demonio fix state; the gauge design assumes the 80 are completed first). |
+| RIN | The tide | Surge heals over time (the sea rising) and the tide carries the player — movement speed up, knockback resistance up. |
+| TOU | The bull charge | Surge adds charge attacks: every forward input becomes a charging strike; the Ox Dodge becomes a surge-cancel. |
+| PANTERA | The beast unchained | Surge boosts throws: paired throws deal bonus damage and open a boss's guard (the Winding Nut / Suplex pair data, live). |
+| PHANTOM | The blade drawn | Surge sharpens the blade: every strike gains range (the Ghost Blade's reach). |
+| ZEN | Stillness | Surge slows the world: the player's inputs stay full-speed while enemies slow (the Still Soul's answer to a crowd). |
+| GYOU | The moving soul | Surge adds afterimages: the player leaves a moving echo that draws enemy attacks. |
+| SAKU RA | The bloom | Surge blooms: area damage around the player on every third hit. |
+| All other fighters | (their transform meaning) | **TBD by the owner / fighter canon.** The table extends the same way: one line per fighter, their reason, their effect. No lane invents a fighter's transform meaning. |
+
+**What a full gauge unlocks (PROPOSAL):**
+
+| Unlock | Rule |
+|---|---|
+| Transform / Surge | As wired (DEMONIO winged Devil; everyone else 10-second Surge). |
+| Surge-cancel | During Surge, cancel any move into any other move (the surge breaks the normal cancel rules). |
+| Surge-throw | During Surge, a paired throw opens a boss's guard for a punish window. |
+| Devil mastery (DEMONIO only) | Completing the mode as DEMONIO unlocks transform mastery: the winged form's drain slows (proposal — the T5 Devil Jin unlock, translated: completing the mode with a fighter unlocks that fighter's transform mastery). |
+
+**Gauge and death (PROPOSAL, owner call — §I, Q6):** death is
+progression, so the gauge question is whether momentum survives death.
+Proposed: the gauge resets to 0 on death — a death costs momentum, and
+the new vessel starts cold. Alternative (his call): the gauge carries
+half across a death (the soul remembers the surge). Either way, the
+gauge never carries across a *completion* — a new climb starts at 0.
