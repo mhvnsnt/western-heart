@@ -841,21 +841,23 @@ export class BrawlerGame {
   /* ---------------- main loop (driven by Game._loop) ---------------- */
   frame(dt) {
     if (this.state !== 'play') return;
-    // CAMERA (Defect 3, run 46302395867): the third-person camera was
-    // frozen at the versus default (0, 1.8, 7) in every snapshot — the
-    // camOverride set in begin() never moved it, for a cause static
-    // analysis could not find (not stop(), not setStage, not the free-
-    // camera gate, not a camera swap). Drive the camera from this
-    // loop, which provably runs every frame, instead of relying only
-    // on the Arena.update → camOverride path. The camOverride
-    // assignment in begin() stays as a fallback: if Arena.update does
-    // run it, both converge on the same target, so a double drive is
-    // harmless. shakeOffset(0) reads the impact shake without
-    // decaying it twice (Arena.update already decays once per frame).
+    // CAMERA (Defect 3, run 46308027299): the third-person camera is
+    // STILL frozen at the versus default (0, 1.8, 7) in every snapshot
+    // even with this direct frame() drive — static analysis of the tip
+    // code exhausted every cause (stop(), setStage, free-camera gate,
+    // camera swap, xray, camdirector, hitfx, a second game/arena — all
+    // ruled out). Two changes for the next run: (1) the catch now LOGS
+    // (console.warn reaches the CI log) instead of swallowing — if
+    // something throws inside this block every frame, the log will
+    // finally name it; (2) the drive passes a literal {ox:0, oy:0}
+    // shake instead of arena.shakeOffset(0), removing the one call
+    // whose runtime behaviour was assumed (impact shake still flows
+    // through Arena.update's camOverride path). The camOverride
+    // assignment in begin() stays as a fallback.
     try {
       const arena = this.game && this.game.arena;
-      if (arena && arena.camera) this._camera(dt, arena.camera, arena.shakeOffset(0));
-    } catch (e) { /* camera is cosmetic; never kill the sim for it */ }
+      if (arena && arena.camera) this._camera(dt, arena.camera, { ox: 0, oy: 0 });
+    } catch (e) { console.warn('[WH] brawler camera drive failed:', e && e.message); }
     // Tekken hitstop freezes the sim (hitfx already keys off game._hitStop).
     if (this.game._hitStop > 0) { this.game._hitStop -= dt; return; }
     this._acc += dt;

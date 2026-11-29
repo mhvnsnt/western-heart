@@ -177,6 +177,62 @@ const diagSnapshot = () => p.evaluate(() => {
   };
 });
 
+// CAMERA PROBE (run 46308027299: camera frozen at [0,1.8,7] despite the
+// frame() drive + camOverride — static analysis exhausted. Call _camera
+// directly (full snap, dt=1.0) and watch what happens; the identity
+// checks name a second game/arena if one exists.)
+async function camProbe(tag) {
+  const r = await p.evaluate(() => {
+    const g = window.__game; const br = g && g.brawler;
+    if (!br || !br.player) return null;
+    const arena = g.arena;
+    const cam = arena && arena.camera;
+    const before = cam ? [+cam.position.x.toFixed(2), +cam.position.y.toFixed(2), +cam.position.z.toFixed(2)] : null;
+    let directErr = null, after = null;
+    try {
+      br._camera(1.0, cam, { ox: 0, oy: 0 });
+      after = [+cam.position.x.toFixed(2), +cam.position.y.toFixed(2), +cam.position.z.toFixed(2)];
+    } catch (e) { directErr = String((e && e.message) || e); }
+    return {
+      sameGame: br.game === g, sameArena: !!(br.game && br.game.arena === arena),
+      shakeType: arena ? typeof arena.shakeOffset : null,
+      camOvFn: arena && arena.camOverride ? String(arena.camOverride).slice(0, 80) : null,
+      before, after, directErr,
+      plPos: [+br.player.root.position.x.toFixed(2), +br.player.root.position.y.toFixed(2), +br.player.root.position.z.toFixed(2)],
+      camYaw: +br.camYaw.toFixed(2),
+    };
+  });
+  console.log(`${tag}: CAMPROBE`, JSON.stringify(r));
+  // Snap-back test: if _camera moved it, does it STAY moved (the
+  // per-frame drive simply never runs) or snap back to [0,1.8,7]
+  // (a per-frame reset — the Arena.update versus path — runs after it)?
+  await p.waitForTimeout(2000);
+  const later = await p.evaluate(() => {
+    const g = window.__game; const cam = g && g.arena && g.arena.camera;
+    return cam ? [+cam.position.x.toFixed(2), +cam.position.y.toFixed(2), +cam.position.z.toFixed(2)] : null;
+  });
+  console.log(`${tag}: CAMPROBE +2s`, JSON.stringify(later));
+  return r;
+}
+
+// canAct-gated strikes (run 46308027299: only 2 attacks started per
+// fighter — blind 900ms presses land inside the 0.65-0.9s SIM move and
+// Tekken-faithful buffering drops them; the CI sim runs 6-8x slower
+// than wall time. Wait until the fighter can act, then press — every
+// press starts an attack, like a player would.)
+const canActNow = () => p.evaluate(() => {
+  const g = window.__game; const br = g && g.brawler;
+  return !!(br && br.player && br.player.canAct());
+});
+async function pressWhenFree(key, timeoutMs = 8000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeoutMs) {
+    if (await canActNow()) { await p.keyboard.press(key); return true; }
+    await p.waitForTimeout(500);
+  }
+  return false;
+}
+
 async function descend(fighterId, tag) {
   // Menu -> STORY rail -> HEART AND MIND WITHIN card -> select -> confirm.
   await p.goto(BASE + '/game/index.html?roster=all');
@@ -279,7 +335,17 @@ async function walkAndFight(tag, walkSeconds = 8) {
   let dist = 0;
   if (startPos && endPos) dist = Math.hypot(endPos.x - startPos.x, endPos.z - startPos.z);
   console.log(`${tag}: walked ${dist.toFixed(2)}m`);
-  if (dist < 2) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
+  // Body-blocked counts as moved, not broken (run 46308027299): the
+  // brawler clamps every live body to 1.15m apart (_separate), and an
+  // echo whose AI re-closes distance pins the fighter at that floor —
+  // Tou walked 1.32m then crept at ~0.03m/s against an echo at d=1.15.
+  // Zones are locked until the wave dies: you fight through, you do
+  // not stroll past. A 0m walk still fails (that is Defect 1's signal).
+  let endNear = null;
+  try { const dgEnd = await diagSnapshot(); endNear = dgEnd && dgEnd.near ? dgEnd.near.d : null; } catch {}
+  const blocked = endNear != null && endNear <= 1.3;
+  if (dist < 2 && !(dist >= 1 && blocked)) fails.push(`${tag}: fighter barely moved (${dist.toFixed(2)}m in ${walkSeconds}s of held W)`);
+  else if (dist < 2) console.log(`${tag}: walk blocked by live enemy at ${endNear}m after ${dist.toFixed(2)}m — counts as moved`);
   return { dist, state: end };
 }
 
@@ -308,19 +374,15 @@ async function combat(tag, budgetSeconds = 240) {
       await p.keyboard.down('KeyW');
       await p.waitForTimeout(900);
       await p.keyboard.up('KeyW');
-      // SPACED swings (Defect-3 fix verification): the old 6×J @350ms
-      // mash wasted 5/6 presses — each move takes 0.65-0.9s and the
-      // Tekken-faithful buffer drops mid-attack presses (diagnostic
-      // run 46302395867: taOk 3/21 Pantera, 11/63 Tou — ~1 attack per
-      // iteration). One press per swing, ~900ms apart, so each press
-      // starts a fresh attack and the kill count measures combat, not
-      // input mashing.
-      for (let k = 0; k < 3; k++) {
-        await p.keyboard.press('KeyJ');
-        await p.waitForTimeout(900);
+      // canAct-gated strikes (run 46308027299): the spaced 900ms
+      // presses still started only 2 attacks per fighter — a move
+      // takes 0.65-0.9s SIM, and the CI sim runs 6-8x slower than wall
+      // time, so ~6 wall-presses land inside one move and the
+      // Tekken-faithful buffer drops them. Wait until the fighter can
+      // act, then press: every press starts an attack, like a player.
+      for (const key of ['KeyJ', 'KeyJ', 'KeyJ', 'KeyK']) {
+        await pressWhenFree(key, 8000);
       }
-      await p.keyboard.press('KeyK');
-      await p.waitForTimeout(900);
     } else {
       // Between waves: walk forward, tap through any stage-intro beats.
       await tapThroughBeats(6);
@@ -350,6 +412,7 @@ async function combat(tag, budgetSeconds = 240) {
 try {
   const s0 = await descend('pantera', 'pantera');
   if (s0) {
+    await camProbe('pantera');
     await walkAndFight('pantera', 8);
     await combat('pantera', 240);
   }
@@ -359,6 +422,7 @@ try {
 try {
   const s0 = await descend('tou', 'tou');
   if (s0) {
+    await camProbe('tou');
     await walkAndFight('tou', 8);
     await combat('tou', 150);
   }
