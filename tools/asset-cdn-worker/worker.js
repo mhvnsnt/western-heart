@@ -123,6 +123,7 @@ const RELEASE_ASSETS = {
   "roster/vixen/attires/attire1/model-rigged-noplane-cdn.glb": "roster__vixen__attires__attire1__model-rigged-noplane-cdn.glb",
   "roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged-cdn.glb": "roster__yukihyo__attires__attire2__source__yukihyo-a2-bobcat-pride-rigged-cdn.glb",
   "roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged-cdn.glb": "roster__yukihyo__attires__attire3__source__yukihyo-a3-tiger-king-rigged-cdn.glb",
+  "game/assets/models/pantera.glb": "game__assets__models__pantera.glb",
 };
 const enc = new TextEncoder();
 function hmac(key, msg) { return crypto.subtle.sign("HMAC", key, enc.encode(msg)); }
