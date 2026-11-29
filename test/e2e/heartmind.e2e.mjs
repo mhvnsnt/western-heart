@@ -46,6 +46,14 @@
 // fit the ~33-min run. The game itself is fine (attacks start, hit,
 // damage enemies; camera tracks; player visible) — this is test
 // wall-time vs sim speed, not a game defect.
+// PUSH 8 (2026-11-29, run 46322270808): STUN-LOCK. The longer budget
+// did NOT produce more attacks — Pantera spent 75/146 ticks in
+// thrownExec and Tou 73/122 in hitstun; Tou nearly died (hp 21.2).
+// The fighter never DEFENDS, so she eats full hitstun/knockdown/
+// throws. This driver blocks (Space) while a foe's attack is in
+// startup/active within 3m, mashes J+K in 'thrown' to break throws
+// in the 0.3s window, and attacks when free and safe. Combat now
+// also ends early on the first kill (the pass bar) to save CI time.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -490,30 +498,36 @@ async function walkAndFight(tag, walkSeconds = 8) {
   return { dist, state: end };
 }
 
-// In-page combat driver (push 6, run 46318418432): push 5's 250ms
-// setInterval driver pressed only 2-3 times in 240s/150s — NOT because
-// canAct() was false (the fighter took ~9 damage in 240s, attacked
-// twice, and canAct() is true in walk/idle — fighter.js:1102), but
-// because IN-PAGE TIMERS ARE THROTTLED to ~1/min in this headless CI
-// environment while rAF still runs at ~0.67fps (the sim advances, so
-// rAF fires; setInterval/setTimeout barely do — push 4's setTimeout
-// polling suffered the same throttle). So this driver runs on
-// requestAnimationFrame — one press per sim frame (~1.5s wall in CI,
-// ~160 presses in 240s) — and MASHES unconditionally: the game's input
-// buffer is the correct gate (fighter.js:2931 — the buffer only fires
-// tryAttack when canAct()), so dropped presses are harmless and the
-// buffer stays loaded, starting the next attack the moment the current
-// one ends. It dispatches the same window keydown/keyup the Input
-// class listens for (input.js:299 — e.code KeyJ/KeyK -> _strike).
-// It also records a ticks + per-state histogram + canActTrue count so
-// the next run shows exactly how often it fired and what state the
-// fighter was in. Never use in-page setTimeout/setInterval for timing
-// in this CI environment — use rAF.
+// In-page combat driver (push 8, run 46322270808): push 7 proved the
+// rAF mash is optimal (canActTrue == taOk) but the fighter is
+// STUN-LOCKED ~90% of the time — Pantera spent 75/146 ticks in
+// thrownExec (the brute's throws) and Tou 73/122 in hitstun — because
+// the test never DEFENDS: it walks into enemy attacks and eats full
+// hitstun/knockdown/throws. A human blocks. So this driver FIGHTS
+// like one: it reads the nearest live enemy each tick (same accessor
+// as diagSnapshot's near) and (a) HOLDS BLOCK (Space) while a foe's
+// attack is in startup/active within 3m — blocked hits take short
+// blockstun instead of hitstun/knockdown (fighter.js:3614/3658,
+// isBlocking 3502) — and releases it the moment the threat passes so
+// the next tick can punish; (b) MASHES J+K while in 'thrown' state to
+// break throws inside the 0.3s THROW_LOCK_T window (fighter.js:2358,
+// throwBreaks — the break input is a punch button, both J and K are
+// pressed to cover 1, 2 and 1+2 breaks); (c) attacks (J/K) whenever
+// free and no foe is threatening. It records ticks + per-state
+// histogram + canActTrue + blocks + breakPresses so the run shows
+// whether blocking actually cut the stun-lock. Never use in-page
+// setTimeout/setInterval for timing in this CI environment — use rAF
+// (push 5 lesson).
 async function startCombatDriver() {
   return p.evaluate(() => {
     if (window.__WH_COMBAT_IV) return 'already';
-    const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, states: {} };
+    const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, blocks: 0, breakPresses: 0, blockHeld: false, states: {} };
     const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
+    const press = (code) => {
+      const key = code === 'KeyJ' ? 'j' : 'k';
+      window.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true }));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true }));
+    };
     window.__WH_COMBAT_IV = true;
     const tick = () => {
       if (!window.__WH_COMBAT_IV) return;
@@ -523,12 +537,36 @@ async function startCombatDriver() {
           const f = br.player;
           C.ticks++;
           C.states[f.state] = (C.states[f.state] || 0) + 1;
-          if (f.canAct && f.canAct()) C.canActTrue++;
-          const code = keys[C.presses % 4];
-          const key = code === 'KeyJ' ? 'j' : 'k';
-          window.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true }));
-          window.dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true }));
-          C.presses++;
+          const free = !!(f.canAct && f.canAct());
+          if (free) C.canActTrue++;
+          // nearest live enemy (same accessor as diagSnapshot's near)
+          let near = null, nd = 1e9;
+          for (const e of br.enemies) {
+            if (!e.fighter || e.fighter.dead) continue;
+            const d = Math.hypot(e.fighter.root.position.x - f.root.position.x, e.fighter.root.position.z - f.root.position.z);
+            if (d < nd) { nd = d; near = e.fighter; }
+          }
+          const threat = near && near.state === 'attack' &&
+            (near._attackPhase === 'startup' || near._attackPhase === 'active') && nd < 3.0;
+          if (f.state === 'thrown') {
+            // mash for the throw break (0.3s window): press BOTH J and K
+            press('KeyJ'); press('KeyK');
+            C.breakPresses++;
+          } else if (free) {
+            if (threat) {
+              if (!C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = true; }
+              C.blocks++;
+            } else {
+              if (C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = false; }
+              press(keys[C.presses % 4]);
+              C.presses++;
+            }
+          } else if (C.blockHeld && !threat) {
+            // foe stopped attacking while we were blocked — release so
+            // the next tick can punish (block->idle takes a sim step)
+            window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true }));
+            C.blockHeld = false;
+          }
         }
       } catch (e) { /* keep driving */ }
       requestAnimationFrame(tick);
@@ -540,6 +578,10 @@ async function startCombatDriver() {
 async function stopCombatDriver() {
   return p.evaluate(() => {
     window.__WH_COMBAT_IV = false;
+    if (window.__WH_COMBAT && window.__WH_COMBAT.blockHeld) {
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true }));
+      window.__WH_COMBAT.blockHeld = false;
+    }
     return window.__WH_COMBAT || null;
   });
 }
@@ -573,6 +615,10 @@ async function combat(tag, budgetSeconds = 240) {
       lastKills = s2.kills;
       if (shotN < 2) { await shot(`${SHOTS}/${tag}-07-combat-${shotN + 1}.png`); shotN++; }
     }
+    // Push 8: a kill is the pass bar — stop fighting the full budget
+    // once it is proven (saves ~20 min of CI time when the fix works).
+    // The full budget still runs if no kill comes (proving the negative).
+    if (lastKills >= 1) { console.log(`${tag}: kill proven (${lastKills}) — ending combat early`); break; }
     if (s2.enemyKinds.includes('warden') || s2.enemyKinds.includes('mask') || s2.bossPhase) {
       if (!bossSeen) {
         bossSeen = true;
