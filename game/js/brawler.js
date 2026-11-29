@@ -39,6 +39,8 @@ import { audio } from './audio.js';
 import { applyFighterProfile } from './customization-consumer.js';
 import { attachCharacterRig } from './lighting-rig.js';
 import { showLoading, hideLoading } from './menus.js';
+import { testSweptHit } from './hitbox.js';
+import { moveReach } from './combat-core.js';
 
 const FIXED_DT = 1 / 120;
 const MAX_ALIVE = 5;          // simultaneous enemies (Devil Within density)
@@ -354,10 +356,6 @@ export class BrawlerGame {
     this.playerChar = char;
     this.stats = { stageTime: 0, dmgTaken: 0, kills: 0, embers: 0, rank: [] };
     showLoading('DESCENDING…');
-    // [WH-DIAG] temporary Defect-3 timing markers (removed with the fix):
-    // the Tou descent sat ~2 min on a versus screen inside begin().
-    const _diagT0 = performance.now();
-    console.log('[WH-DIAG] begin start', charId);
     try {
       // Fresh sim (also stops any previous brawler via Game's guard).
       this.game.resetFightState();
@@ -396,18 +394,43 @@ export class BrawlerGame {
       await assets.loadModels([...needModels], (p) => {
         showLoading(`ENTERING… ${Math.round(p * 100)}%`);
       });
-      console.log('[WH-DIAG] begin player-models ms=' + Math.round(performance.now() - _diagT0) + ' n=' + needModels.size);
-      // Echo models load ONE AT A TIME, and a failed echo is SKIPPED,
-      // never fatal: one missing file on the asset worker (e.g.
-      // king-tyrant-attire1 model-rigged-cdn.glb 404 in heartmind-e2e
-      // run 46289725655) used to throw out of the shared loadModels
-      // call and kill the whole descent. Skipping is NOT substituting —
-      // the cast just has one fewer demon in it; no fighter ever wears
-      // another fighter's body.
+      // Echo models load BOUNDED-PARALLEL (4 at a time), and a failed
+      // echo is SKIPPED, never fatal: one missing file on the asset
+      // worker (e.g. king-tyrant-attire1 model-rigged-cdn.glb 404 in
+      // heartmind-e2e run 46289725655) used to throw out of the shared
+      // loadModels call and kill the whole descent. Strictly one at a
+      // time was the 2026-11-29 fix for that — but the diagnostic run
+      // 46302395867 proved the sequential loop is the ~2 min hang
+      // (Tou: beats end 19:55:33 → T3 flood 19:58:09, ~156 s in echo
+      // loads, the ENTERING… bar frozen at 4%). Four in flight keeps
+      // the worker load bounded (no 25-wide burst) while cutting the
+      // wait ~4x, and the loading text moves so the descent never
+      // looks stuck on the versus screen. Skipping is NOT
+      // substituting — the cast just has one fewer demon in it; no
+      // fighter ever wears another fighter's body.
       const failedEcho = new Set();
-      for (const m of echoModels) {
+      const echoList = [...echoModels];
+      let echoDone = 0;
+      showLoading(`SUMMONING ECHOES 0/${echoList.length}`);
+      const loadEcho = async (m) => {
         try { await assets.loadModels([m]); }
         catch (e) { failedEcho.add(m); console.warn('[WH] brawler: echo model unavailable, skipping:', m, e.message || e); }
+        echoDone++;
+        showLoading(`SUMMONING ECHOES ${echoDone}/${echoList.length}`);
+      };
+      {
+        let next = 0;
+        const workers = [];
+        for (let w = 0; w < Math.min(4, echoList.length); w++) {
+          workers.push((async () => {
+            for (;;) {
+              const i = next++;
+              if (i >= echoList.length) return;
+              await loadEcho(echoList[i]);
+            }
+          })());
+        }
+        await Promise.all(workers);
       }
       if (failedEcho.size) {
         const byModel = new Map();
@@ -427,16 +450,12 @@ export class BrawlerGame {
           throw new Error('[WH] brawler: no echo models loaded — the asset worker is missing the whole echo set (' + [...failedEcho].join(', ') + ')');
         }
       }
-      console.log('[WH-DIAG] begin echo-models+refill ms=' + Math.round(performance.now() - _diagT0) + ' echoN=' + echoModels.size + ' failed=' + failedEcho.size);
       await ensureMovesets([...needMoves]);
-      console.log('[WH-DIAG] begin movesets ms=' + Math.round(performance.now() - _diagT0) + ' needMoves=' + needMoves.size);
       try {
         const banks = [...new Set([...needMoves].flatMap((id) => [bankIdFor(id), ownSlotBankFor(id)]).filter(Boolean))];
         await Promise.all(banks.map((b) => loadT3Clips(THREE, b)));
-        console.log('[WH-DIAG] begin t3clips ms=' + Math.round(performance.now() - _diagT0) + ' banks=' + banks.length);
       } catch (e) {
         console.warn('[WH] brawler T3 clips fallback:', e.message || e);
-        console.log('[WH-DIAG] begin t3clips FAILED ms=' + Math.round(performance.now() - _diagT0));
       }
 
       // The player — any WH fighter, their own moveset, brawler body.
@@ -822,6 +841,21 @@ export class BrawlerGame {
   /* ---------------- main loop (driven by Game._loop) ---------------- */
   frame(dt) {
     if (this.state !== 'play') return;
+    // CAMERA (Defect 3, run 46302395867): the third-person camera was
+    // frozen at the versus default (0, 1.8, 7) in every snapshot — the
+    // camOverride set in begin() never moved it, for a cause static
+    // analysis could not find (not stop(), not setStage, not the free-
+    // camera gate, not a camera swap). Drive the camera from this
+    // loop, which provably runs every frame, instead of relying only
+    // on the Arena.update → camOverride path. The camOverride
+    // assignment in begin() stays as a fallback: if Arena.update does
+    // run it, both converge on the same target, so a double drive is
+    // harmless. shakeOffset(0) reads the impact shake without
+    // decaying it twice (Arena.update already decays once per frame).
+    try {
+      const arena = this.game && this.game.arena;
+      if (arena && arena.camera) this._camera(dt, arena.camera, arena.shakeOffset(0));
+    } catch (e) { /* camera is cosmetic; never kill the sim for it */ }
     // Tekken hitstop freezes the sim (hitfx already keys off game._hitStop).
     if (this.game._hitStop > 0) { this.game._hitStop -= dt; return; }
     this._acc += dt;
@@ -1061,12 +1095,45 @@ export class BrawlerGame {
 
   _hitFighterVs(attacker, defender, hb) {
     const hurts = defender.getHurtboxes();
-    for (const hu of hurts) {
-      const dx = hb.x - hu.x, dy = hb.y - hu.y, dz = hb.z - hu.z;
-      const rr = hb.r + hu.r;
-      if (dx * dx + dy * dy + dz * dz > rr * rr) continue;
-      if (!defender.canBeHitBy(hb.move)) return null;
-      attacker.registerHit();
+    // CONTACT (Defect 3, heartmind-e2e run 46302395867): the old code
+    // tested ONE point (the fist end) against each hurt MIDPOINT — a
+    // sphere test that ignores the limb segment, the swept travel,
+    // and the move's range class. The diagnostic run proved it: hit-
+    // boxes appear at the right rate (hbN 14/492 Pantera, 66/1225 Tou
+    // ≈ the 17 ms active window) but the test connected 1/92
+    // (Pantera) / 2/213 (Tou). Mirror the versus resolution in game.js
+    // _resolveCombat — TWO paths, either connects: (1) GEOMETRY:
+    // testSweptHit, the weapon limb segment + travel against all 14
+    // hurt capsules; (2) RANGE fallback: root spacing vs the move's
+    // range class. Geometry can only ADD hits the fallback missed,
+    // never remove one. Posture / hit-level gating still happens in
+    // canBeHitBy below, for both paths.
+    // BRAWLER DIFFERENCE — facing: Fighter.update re-faces ONLY when
+    // !brawler (fighter.js:4198), so in the brawler `facing` is frozen
+    // at its constructor value and the versus 1D inReach (which reads
+    // facing) would whiff whenever the foe stands on the fighter's
+    // -x side. The fallback here is the 3D equivalent: root spacing
+    // vs moveReach, with the defender inside a ~60° cone of the
+    // attacker's live yaw (forward = (sin yaw, cos yaw)).
+    const geo = testSweptHit(hb, hurts);
+    const ap = attacker.root.position, dp = defender.root.position;
+    const reachMult = hb.reach > 0
+      ? hb.reach / Math.max(0.01, moveReach(hb.move, String(attacker.attackName || '')))
+      : 1;
+    let reachHit = false;
+    if (hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6) {
+      const dx = dp.x - ap.x, dz = dp.z - ap.z;
+      const dist = Math.hypot(dx, dz);
+      const reach = moveReach(hb.move, String(attacker.attackName || '')) * reachMult;
+      if (dist <= reach) {
+        const fx = Math.sin(attacker.yaw), fz = Math.cos(attacker.yaw);
+        const dot = (dx * fx + dz * fz) / Math.max(1e-6, dist);
+        reachHit = dot > 0.5; // within ~60° of the attacker's facing
+      }
+    }
+    if (!geo.hit && !reachHit) return null;
+    if (!defender.canBeHitBy(hb.move)) return null;
+    attacker.registerHit();
       // Throws enter the breakable lock (both directions).
       if (hb.move.isGrab && defender.onGround &&
           defender.state !== 'thrown' && defender.state !== 'throwing') {
@@ -1112,8 +1179,6 @@ export class BrawlerGame {
         if (result === 'ko') this._playerDown();
       }
       return result;
-    }
-    return null;
   }
 
   _resolveThrowLocks() {

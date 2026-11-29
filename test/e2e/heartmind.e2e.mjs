@@ -127,12 +127,50 @@ const diagSnapshot = () => p.evaluate(() => {
   }
   const fist = wp(pl.bones && pl.bones.RightHand);
   const fistD = fist ? +Math.hypot(fist[0] - pl.root.position.x, fist[2] - pl.root.position.z).toFixed(2) : null;
+  // Camera + render probes (Defect-3 fix verification): is the camera
+  // override alive, where is the player in the camera's view, and is
+  // the player actually lit? NDC = player chest projected into the
+  // camera's clip space (|x|,|y| <= 1 and z < 1 means on screen).
+  const arena = g.arena;
+  let ndc = null, inFrustum = null;
+  if (arena && arena.camera && pl.root) {
+    try {
+      const v = pl.root.position.clone(); v.y += 1.2;
+      v.project(arena.camera);
+      ndc = [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)];
+      inFrustum = Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 && v.z < 1;
+    } catch (e) { ndc = 'err'; }
+  }
+  let keyLight = null;
+  if (pl._charKey) keyLight = { i: +pl._charKey.intensity.toFixed(1), d: pl._charKey.distance, pos: pl._charKey.position.toArray().map((x) => +x.toFixed(2)) };
+  let mat0 = null;
+  if (pl.model) {
+    let first = null;
+    pl.model.traverse((o) => { if (!first && (o.isMesh || o.isSkinnedMesh)) first = o; });
+    if (first) {
+      const m = Array.isArray(first.material) ? first.material[0] : first.material;
+      mat0 = m ? { type: m.type, color: m.color ? '#' + m.color.getHexString() : null, emissive: m.emissive ? '#' + m.emissive.getHexString() : null, emissiveI: m.emissiveIntensity != null ? +m.emissiveIntensity.toFixed(2) : null, map: !!m.map } : null;
+    }
+  }
+  let bbox = null;
+  if (pl.bones) {
+    let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], n = 0;
+    for (const b of Object.values(pl.bones)) {
+      if (!b) continue;
+      const w = wp(b); if (!w) continue; n++;
+      for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], w[a]); mx[a] = Math.max(mx[a], w[a]); }
+    }
+    if (n) bbox = { n, size: mx.map((v, a) => +(v - mn[a]).toFixed(2)), ctr: mx.map((v, a) => +((v + mn[a]) / 2).toFixed(2)) };
+  }
   return {
     c: { ta: D.tryAttack || 0, taOk: D.tryAttackOk || 0, hb: D.getHitbox || 0, hbN: D.hitboxNonNull || 0, res: D.resolveCalls || 0, resHit: D.resolveHits || 0, eTa: D.enemyTry || 0, eTaOk: D.enemyTryOk || 0, eHb: D.enemyHitbox || 0, eHbN: D.enemyHitboxNonNull || 0 },
     p: { state: pl.state, ph: pl._attackPhase, atk: pl.attackName, stT: +pl.stateT.toFixed(2), hasHit: !!pl.hasHit, hp: pl.hp, dead: !!pl.dead, canAct: pl.canAct(), pos: [+pl.root.position.x.toFixed(2), +pl.root.position.y.toFixed(2), +pl.root.position.z.toFixed(2)], yaw: +pl.yaw.toFixed(2), bones: pl.bones ? Object.keys(pl.bones).length : 0, hurts: pl.getHurtboxes().length, fist, fistD, paused: !!g.paused },
     mesh: { children: pl.model ? pl.model.children.length : -1, meshes, skinned, invis, transp, rootVis: !!pl.root.visible, modelVis: pl.model ? !!pl.model.visible : null, inScene: pl.root.parent === (g.arena && g.arena.scene), csApplied: !!(pl.model && pl.model.userData && pl.model.userData.csProfileApplied), hiddenNames },
     cam: cam ? [+cam.x.toFixed(2), +cam.y.toFixed(2), +cam.z.toFixed(2)] : null,
     camYaw: br.camYaw != null ? +br.camYaw.toFixed(2) : null,
+    camOv: arena ? !!arena.camOverride : null,
+    freeCam: arena ? !!arena.freeCameraActive : null,
+    ndc, inFrustum, keyLight, mat0, bbox,
     sceneKids: g.arena && g.arena.scene ? g.arena.scene.children.map((x) => (x.name || x.type)) : null,
     near: near ? { d: +nd.toFixed(2), state: near.state, ph: near._attackPhase, atk: near.attackName, hp: near.hp, hurts: near.getHurtboxes().length } : null,
     stage: br.stageDef ? br.stageDef.stage : null,
@@ -145,6 +183,7 @@ async function descend(fighterId, tag) {
   await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 30000 });
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   await p.waitForFunction(() => !!window.__modes, null, { timeout: 120000 });
+  await p.evaluate(() => { window.__WH_CAST_SEED = 1; }); // deterministic echo cast (heartmind.js reads it into hooks.castSeed)
   await p.tap('[data-mm="story"]', { timeout: 90000 });
   await p.waitForFunction(() => { const s = document.getElementById('mm-submenu'); const c = document.querySelector('[data-action="mode-heartmind"]'); return s && !s.hidden && c && getComputedStyle(c).display !== 'none'; }, null, { timeout: 60000 });
   const card = await p.evaluate(() => {
@@ -192,11 +231,12 @@ async function descend(fighterId, tag) {
       for (const el of document.querySelectorAll('body *')) {
         if (el.children.length === 0 && /LOST SOUL|SHRINE OF THE BLADE/.test(el.textContent || '')) { versus = (el.textContent || '').slice(0, 120).trim(); break; }
       }
-      return { state: br ? br.state : null, screens, versus, loading: !!document.querySelector('#wh-loading:not(.hidden)') };
+      const ld = document.getElementById('wh-loading');
+      return { state: br ? br.state : null, screens, versus, loading: !!(ld && ld.classList.contains('show')), loadText: ((ld && ld.textContent) || '').trim().slice(0, 60) };
     });
     if (w.versus && w.versus !== lastVersus) { lastVersus = w.versus; console.log(`${tag}: DIAG versus-screen text:`, JSON.stringify(w.versus)); }
     if (w.state === 'play') { live = true; break; }
-    if ((Date.now() - tWait0) % 10000 < 2100) console.log(`${tag}: DIAG waiting for play ${Math.round((Date.now() - tWait0) / 1000)}s state=${w.state} screens=${JSON.stringify(w.screens)} loading=${w.loading}`);
+    if ((Date.now() - tWait0) % 10000 < 2100) console.log(`${tag}: DIAG waiting for play ${Math.round((Date.now() - tWait0) / 1000)}s state=${w.state} screens=${JSON.stringify(w.screens)} loading=${w.loading} loadText=${JSON.stringify(w.loadText)}`);
     await p.waitForTimeout(2000);
   }
   console.log(`${tag}: DIAG descent wait took ${Math.round((Date.now() - tWait0) / 1000)}s live=${live}`);
@@ -268,11 +308,19 @@ async function combat(tag, budgetSeconds = 240) {
       await p.keyboard.down('KeyW');
       await p.waitForTimeout(900);
       await p.keyboard.up('KeyW');
-      for (let k = 0; k < 6; k++) {
+      // SPACED swings (Defect-3 fix verification): the old 6×J @350ms
+      // mash wasted 5/6 presses — each move takes 0.65-0.9s and the
+      // Tekken-faithful buffer drops mid-attack presses (diagnostic
+      // run 46302395867: taOk 3/21 Pantera, 11/63 Tou — ~1 attack per
+      // iteration). One press per swing, ~900ms apart, so each press
+      // starts a fresh attack and the kill count measures combat, not
+      // input mashing.
+      for (let k = 0; k < 3; k++) {
         await p.keyboard.press('KeyJ');
-        await p.waitForTimeout(350);
+        await p.waitForTimeout(900);
       }
       await p.keyboard.press('KeyK');
+      await p.waitForTimeout(900);
     } else {
       // Between waves: walk forward, tap through any stage-intro beats.
       await tapThroughBeats(6);
