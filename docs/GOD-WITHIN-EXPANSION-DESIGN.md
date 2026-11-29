@@ -427,3 +427,217 @@ Proposed: the gauge resets to 0 on death — a death costs momentum, and
 the new vessel starts cold. Alternative (his call): the gauge carries
 half across a death (the soul remembers the surge). Either way, the
 gauge never carries across a *completion* — a new climb starts at 0.
+
+---
+
+## (g) DEEP-DIVE — GEMS (blue/red → shards)
+
+### What T5 has (pulled)
+
+Blue gems heal Jin. Red gems charge the Devil Gauge. The gems drop from
+enemies and from breakables in the stages. Two details were never
+confirmed in code (inventory §B): the exact drop rates, and whether blue
+gems revive a partner in co-op (co-op itself is unverified in T5).
+
+### What is wired now
+
+Shards, one shared WHIdentity wallet: blue heals, red charges Surge.
+That is the whole gem system as wired — two types, one wallet, no drop
+rates in code.
+
+### The expanded gem set — PROPOSAL (all numbers are proposals, §I Q7)
+
+The expansion keeps blue/red and adds four shard types. Every type has
+one job — a gem that does two jobs is a design smell.
+
+| Shard | Colour | What it does | Where it appears | Drop rate (PROPOSAL) |
+|---|---|---|---|---|
+| **Heal shard** | Blue | Heals (as wired). | Mobs, breakables, room caches. | 10% per mob KO; 1–2 per breakable. |
+| **Surge shard** | Red | Charges the Surge gauge (as wired). | Mobs, breakables, boss caches. | 8% per mob KO. |
+| **Surge crystal** | Purple (NEW) | Instant +25 gauge — a surge shard in bulk. Rare, because it breaks the fill curve. | Boss caches only, and the Trader (rare stock). | 0% from mobs; 1 per boss cache. |
+| **Gold shard** | Gold (NEW) | The economy's coin — the shard the Trader takes. Every shard type converts to gold at the Trader (the wallet is shared, so gold is a *role*, not a second currency). | Everything: mobs, breakables, room clears, bosses, the slot machine. | 5% per mob KO (1–3 shards); boss cache 50–100. |
+| **Force fragment** | Green (NEW) | An ingredient, not a force: 3 fragments = 1 force, assembled by the Trader. The wired rule stands — forces are bought from the Trader, never won on a machine — fragments are how you *pay* for one without shards. | Boss caches, the Tollkeeper fight, rare mob drops. | 2% per mob KO; 1 per boss cache. |
+| **Dream shard** | White (NEW) | Dream-night currency: earned in LSD dreams, spent in the dreaming (dream supplies, dream-vessel choices, the RNF face-pick's copy fee). | LSD dream nights (payout), dream-entities (Ch. 4). | 1 per dream night (payout); 3% per dream-entity KO. |
+| **Threshold shard** | Black (NEW) | The Threshold's token: earned from nightmare shades and the Final Shrine; spent at the Threshold layer (the sky-gate crossing, Par-fang's gate). | Nightmare shades, Assembled fragments, the Final Shrine. | 3% per shade KO; 1 per fragment KO. |
+
+**Drop-rate rules (PROPOSAL):** a mob drops at most one shard. A
+boss drops a cache (gold + one purple + one green, every time — the
+boss cache is guaranteed, not random; the randomness is in which
+*mobs* drop). Breakables (crates, stalls, Palace props) drop 1–2 blue
+or red. The slot machine pays gold shards only — jackpot pays shards,
+never a force (wired rule, kept). The Trader's rare stock (purple
+crystals, green fragments) rotates per rung — the Trader's stock is
+part of the rung's design, not random.
+
+**What the gems are NOT:** there is no "revive a partner" gem in the
+proposal, because co-op is unverified in T5 and unbuilt in WH. If co-op
+lands (inventory gap R10), the blue gem's revive role is the first
+thing to revisit — and it needs the owner's call then, not now.
+
+---
+
+## (h) DEEP-DIVE — ECONOMY (100,000 G per character → the shard economy)
+
+### What T5 has (pulled)
+
+G is Tekken's money. Jin earns G from fights through the mode; the
+per-character completion payout is **100,000 G**. G is spent on
+customization (Tekken's customization mode — outfits, items, effects
+for the character). The 100,000 G is the mode's big prize, once per
+character. The T5 economy is simple: fight → earn G → spend G on
+customization → complete the mode → 100,000 G.
+
+### What is wired now
+
+`GODWITHIN_ECONOMY` (wired numbers — **OWNER-ADJUSTABLE**, per the
+code's own comment): `dreamNight: 20, guardianWin: 250, bossWin: 1000,
+tollWin: 100, trueFace: 500, completion: 100000`. Slot machine: three
+of a kind pays 10x, two pays 2x. Forces are bought from the Trader,
+never won on a machine. Jackpot pays shards, never a force. One shared
+WHIdentity shard wallet. The wired numbers are the starting point; the
+expansion below proposes the rest. **Every number in this section is a
+proposal — the owner sets the final numbers (§I, Q8).**
+
+### The expanded shard economy — PROPOSAL
+
+**Per-character payouts (PROPOSAL):**
+
+| Event | Shards (PROPOSAL) |
+|---|---|
+| Dream night (LSD dream between lives) | 20 (WIRED) |
+| Guardian win (one of the 12 anchors) | 250 (WIRED) |
+| Boss win | 1,000 (WIRED) |
+| Trader toll fight win | 100 (WIRED) |
+| True face (RNF Art 50) | 500 (WIRED) |
+| **Completion — first time with a fighter** | **100,000 (WIRED — the T5 number, kept)** |
+| Completion — repeat with the same fighter | 25,000 (PROPOSAL — the anti-inflation rule: the big prize is once per fighter; a repeat climb pays a quarter) |
+| Room clear (mob loop) | 50 (PROPOSAL — the mob loop's steady income) |
+| Boss cache (guaranteed, §G) | 50–100 gold + 1 purple + 1 green (PROPOSAL) |
+
+**What shards buy (PROPOSAL):**
+
+| Purchase | Price (PROPOSAL) | Where |
+|---|---|---|
+| Forces (common tier) | 500 shards | Trader |
+| Forces (rare tier) | 2,000 shards | Trader |
+| Forces (epic tier) | 10,000 shards | Trader |
+| Force fragments → force assembly | 3 green fragments (no shards) | Trader |
+| Vessel card (new vessel, rung 1–2) | 100 shards | Vessel pick (reincarnate) |
+| Vessel card (new vessel, rung 3–5) | 500 shards | Vessel pick |
+| Vessel card (new vessel, rung 6–7) | 2,000 shards | Vessel pick |
+| Face copy (RNF Art 30 — wearable copy without briefing) | 500 shards (WIRED `trueFace` is the true-face price; the copy fee is the proposal) | RNF face-pick |
+| True face (RNF Art 50) | 500 shards (WIRED) | RNF face-pick |
+| Extra dream night (beyond the one per death) | 50 shards | LSD dream (between lives) |
+| Slot machine pull | 10 shards per pull | Trader / hub |
+| Tollkeeper toll (pay instead of fighting) | The toll amount shown (scales with rung) | Phantom Marketplace |
+
+**Rank S multipliers (PROPOSAL — the wired code has the Rank S rule
+but no multiplier number; this fills it):**
+
+| Rank | Conditions (wired, `pointsRank`) | Shard multiplier (PROPOSAL) |
+|---|---|---|
+| S | 50-hit combo, fast clear, minimal damage, no hits taken in a boss fight, max KOs | ×2.0 |
+| A | Most of the above, some damage taken | ×1.5 |
+| B | Clear, standard play | ×1.0 |
+| C | Clear, slow / heavy damage | ×0.75 |
+
+The multiplier applies to the event payout (guardian/boss/room-clear),
+not to the 100,000 completion prize — the completion prize is fixed,
+never multiplied. (A ×2.0 completion prize would be 200,000 shards for
+one climb; the economy does not need that.)
+
+**Sinks — what drains shards so the economy does not inflate
+(PROPOSAL):**
+
+| Sink | How it drains |
+|---|---|
+| Trader forces | The main sink. Forces are the thing every player wants; the Trader's prices are the drain. |
+| Vessel cards | Every reincarnation past the first costs shards (100 → 500 → 2,000 by rung). Death is progression, but a new vessel is not free forever. |
+| Face copies | The RNF copy fee (500) is a repeatable sink for collectors. |
+| Dream nights | Extra dream nights cost 50 each. |
+| The Tollkeeper | Paying the toll instead of fighting drains shards at the rung's toll amount. |
+| The slot machine | A 10-shard pull that sometimes pays back (10x/2x) — a sink that feels like a game. |
+| Reincarnation fee (first vessel free) | The first vessel after a death is free (death is the game's heart — the first new body costs nothing). Every *extra* vessel choice in the same reincarnate (re-rolling the vessel pick) costs 100 shards. |
+
+**Inflation control (PROPOSAL):**
+
+- The 100,000 completion prize is **once per fighter** (83 fighters ×
+  100,000 = 8.3M shards maximum from completions — a finite pool, not
+  an infinite one). After a fighter's first completion, repeats pay
+  25,000.
+- Trader prices are **flat, not scaling** (the owner sets them once;
+  they do not rise with the player's shard count — a scaling Trader
+  punishes the player for playing well).
+- The Rank S multiplier never applies to the completion prize.
+- The economy's steady state is the mob loop (50 per room clear) +
+  Trader forces (500–10,000) — the loop earns, the Trader drains, and
+  the balance is the owner's to tune from the live numbers once the
+  loop plays.
+
+**The 100,000 number — kept, and why (PROPOSAL, owner call):** the
+wired code already has `completion: 100000` marked OWNER-ADJUSTABLE,
+and it is the T5 number (100,000 G per character). Keeping it preserves
+the translation (G → shards, 1:1) and the T5 prize structure. If the
+owner wants a different prize, the one number to change is
+`completion` — everything else in the table scales off the
+per-event payouts, not off the completion prize.
+
+---
+
+## (i) THE DECISIONS THE OWNER HAS TO MAKE
+
+Nothing in this section is decided. Each question names the choice,
+the options, and what is blocked until he calls it.
+
+| # | Question | Options | What is blocked until he calls it |
+|---|---|---|---|
+| **Q1** | **Playable vs enemy.** Can a fighter appear as an enemy while also being playable in the same run — and if so, as themselves (Pattern A, the T5 Clone-Heihachi way) or only as a distinct variant (Pattern B — guard variant, corrupted echo, Threshold shade)? | A: as themselves. B: variants only. C: both — guardians/rivals as themselves, rank-and-file as variants. | The mob loop's casting (§B, type 15 Nightmare shade, and every WH-fighter-variant enemy). The guardian fights already do A; the question is the mobs. |
+| **Q2** | **Collect Virus possession arcs — rework or drop?** The owner is not sure he is on board. Rework the arcs to WH + Eastern Mind canon (e.g. Threshold-corruption arcs — a stage corrupted by the Threshold, cured by a quest), or drop them entirely? | Rework to WH/Eastern Mind canon. Drop. | The sky layer's content (§D, stage 9), the Ch. 4 dream-entity identity (§B, type 6), and the ascension ending (the Exhibition ending was Virus-framed). |
+| **Q3** | **The sky layer — what lives above the Sky Gate, and what is the ending?** The Virus framing is ON HOLD; the Exhibition ending is ON HOLD with it. What is the sky, and what does the player reach there? | (His to set — the reworked sky is his design, not a lane's.) | Stage 9's content above the gate; the mode's ending. |
+| **Q4** | **Enemy/boss body sources.** (a) Use the measured WWE 2K26 bodies (18k–100k, all PASS) as enemy/boss bodies — knowing they are real people's likenesses (a canon question: a real wrestler as a random mob needs his explicit yes)? Or WH-original bodies only? (b) Which measurement lanes run, and in what order: UR decode (face indices + bind matrices, or recomp capture), Def Jam extraction (DefJam-Modding-Tools / recomp capture), SvR capture (recomp capture / PS-POLY)? | (a) 2K26 bodies as enemies: yes / no / bosses-only. (b) Lane order: his call. | Every teardown-sourced enemy/boss body (§B, §C). WH-fighter bodies are unaffected — they are already measured and passing. |
+| **Q5** | **Inputs.** (a) The X+Circle combo kick (T5 row 7) — restore it as a 13th base input, or fold it into the fighter-signature slots? (b) One shared input map for all fighters (the DW way, with signature slots) or per-fighter maps (the Tekken way)? | (a) Restore / fold into slots. (b) Shared map / per-fighter maps. | The expanded input set (§E). The wired 12 are unaffected. |
+| **Q6** | **Gauge numbers.** The fill/drain numbers in §F (hit +2, hurt +3, KO +10, room +5, phase +20, 50-hit +15; Surge 10s; Devil drain ~20/s; heavy hit during Surge −10). And: the per-fighter surge flavors — the TBD rows (every fighter past the named 8). And: does the gauge reset to 0 on death, or carry half? | Numbers: approve / adjust. Surge flavors: his per-fighter calls. Death: reset / carry half. | The gauge build. The wired surge rule is unaffected. |
+| **Q7** | **Gems.** The four new shard types (purple surge crystal, gold shard, green force fragment, white dream shard, black Threshold shard) — yes/no per type? And the drop rates in §G? | Per type: yes / no. Drop rates: approve / adjust. | The gem expansion (§G). Blue/red as wired are unaffected. |
+| **Q8** | **Economy numbers.** Keep the 100,000 completion prize? The repeat-completion 25,000? Trader force prices (500 / 2,000 / 10,000)? Vessel card prices (100 / 500 / 2,000)? Rank S multipliers (×2.0 / ×1.5 / ×1.0 / ×0.75)? Which sinks, and how much? | Numbers: approve / adjust per line. | The economy build (§H). The wired payouts (20 / 250 / 1,000 / 100 / 500 / 100,000) are the starting point. |
+| **Q9** | **Boss debut order.** (a) KUTZ + REALIZZT — debut as bosses first, or join the roster first and boss later? (b) NIGHTWOLF as a boss — reframe her as a test (she grades, she does not fight), or drop the boss? | (a) Boss-first / roster-first. (b) Test / drop. | Bosses B9 + B10 (§C). |
+| **Q10** | **Beast bodies.** The Soul hound (type 16) has no measured body — no beast model exists in the measured pool. Build a new beast model (WH-original), or drop the type? | Build / drop. | Enemy type 16 (§B). |
+
+**Also carried (from the inventory doc, not re-decided here):** the
+owner calls already sitting with him — PR #1861 merge, Def Jam Icon,
+Redux shape, STORY fix, NEW badge position, per-fighter stories
+(template exists, beats his to write), the mob loop build itself
+(inventory gap X1 — the biggest remaining build), and the 194 Megami
+twerk source frames (unstaged, offered, unanswered).
+
+---
+
+## Sources
+
+- `docs/GOD-WITHIN-CONTENT-AND-TRANSLATION.md` (inventory doc, branch
+  `godwithin/wiring-20261126`, blob 7b3f492f) — the T5 base, the wired
+  mode, the translation tables, the gap list. This doc's §B gaps are
+  its §F gaps, renumbered.
+- `game/js/godwithin.js` (staged copy,
+  `~/workspace/_god-within-build-20261126/stage/game/js/godwithin.js`)
+  — the wired kit, surge rule, economy table, anchors, rungs, style
+  schools. The branch itself is slim and does not carry this file.
+- `~/workspace/_decomp-recomp-harvest-20261120/DECOMP-RECOMP-INVENTORY.md`
+  (62 projects) — Urban Reign, Def Jam, WWE teardown holdings.
+- `~/workspace/_god-within-wireup-20261120/CHECKPOINT.md` (Phase 2) —
+  the compiled recomp, the playtests, the staging gap (the recomp
+  lives in the Phase 2 workdir only).
+- `~/workspace/_sato-wh-minigames-20261120/INTEGRATION-DESIGN.md` —
+  the Sato design (Trial spine, RNF face-pick, LSD dreams, Trader
+  economy, Collect Virus arcs — the Virus arcs are ON HOLD per the
+  owner correction ~10:48 CST).
+- `~/workspace/_god-within-industry-sources-20261129/CHECKPOINT.md` —
+  the industry-sources lane (started ~10:49 CST; doc not yet landed
+  when this doc was written). Referenced, not duplicated.
+- Measurements: lane workdir
+  `~/workspace/_god-within-expansion-design-20261129/` — `glb_count.py`
+  (pure-stdlib GLB triangle counter), `measure/` (9 fetched GLBs,
+  working copies — re-fetchable from jsDelivr/Worker, clearable per
+  the ONE-STORE RULE), `CHECKPOINT.md`.
+
+*Doc written 2026-11-29. Expansion design only — nothing here is built,
+nothing here is canon until the owner says so.*
