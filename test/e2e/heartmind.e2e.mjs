@@ -95,6 +95,18 @@
 // gives ~35 attacks / ~50 resHit — enough to kill even split. The
 // per-step driver DID prove one thing in push 10: breakPresses 11 —
 // it finally SEES the 'thrown' window (push 8/9: 0).
+// PUSH 12 (2026-11-30): PANTERA VISIBILITY. Push 11 went green (both kills)
+// but its video shows Pantera's whole combat as a black canvas (0/691
+// sampled seconds show a fighter; the one combat still, taken on the kill,
+// is black too — so the LIVE canvas was black, not just the recording),
+// while Tou renders visibly in the same video. The game code is
+// byte-identical since push 6, where Pantera IS visible fighting
+// (frame 400: green-maned leoman, back to camera, tail, fighting the brute
+// echo up close) — so this is a canvas-presentation failure in that CI
+// recording, not a missing mesh. This push adds Pantera-only periodic
+// combat stills (every 150s wall, max 6) to either catch her visible in a
+// fresh recording at this tip or confirm live-black at several timestamps.
+// Game code untouched; driver, budgets, and pass bars unchanged.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -672,6 +684,8 @@ async function combat(tag, budgetSeconds = 240) {
   let lastKills = 0;
   let bossSeen = false;
   let shotN = 0;
+  let stillN = 0; // PUSH 12: Pantera-only periodic combat stills.
+  let nextStillAt = t0 + 150000;
   let midDone = false;
   const dStart = await diagSnapshot();
   console.log(`${tag}: DIAG combat-start`, JSON.stringify(dStart));
@@ -693,6 +707,15 @@ async function combat(tag, budgetSeconds = 240) {
     // once it is proven (saves ~20 min of CI time when the fix works).
     // The full budget still runs if no kill comes (proving the negative).
     if (lastKills >= 1) { console.log(`${tag}: kill proven (${lastKills}) — ending combat early`); break; }
+    // PUSH 12: Pantera-only periodic combat still (live page state, every
+    // 150s wall, max 6). The video is the continuous record; these stills
+    // are the live-state samples that either catch her visible or confirm
+    // the canvas is black at several timestamps, not just at the kill.
+    if (tag === 'pantera' && stillN < 6 && Date.now() >= nextStillAt) {
+      stillN++;
+      nextStillAt += 150000;
+      await shot(`${SHOTS}/${tag}-08-combat-still-${stillN}.png`);
+    }
     if (s2.enemyKinds.includes('warden') || s2.enemyKinds.includes('mask') || s2.bossPhase) {
       if (!bossSeen) {
         bossSeen = true;
