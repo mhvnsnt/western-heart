@@ -35,7 +35,8 @@
 // cost ~40s/press in CI — 6 presses in 240s, taOk 2, no kills). Push 5's
 // setInterval driver pressed only 2-3 times: in-page timers are throttled
 // to ~1/min in headless CI while rAF runs at ~0.67fps, so push 6 drives
-// the mash from requestAnimationFrame (see startCombatDriver).
+// the mash driven per sim step from inside the brawler's fixed-step
+// loop (see startCombatDriver).
 // PUSH 7 (2026-11-29, run 46320165871): BUDGETS. The rAF driver is
 // optimal (it caught every free window: canActTrue == taOk, 2/2 and
 // 4/4) — the kill is out of reach because the SIM runs ~20-50x slow
@@ -54,6 +55,18 @@
 // startup/active within 3m, mashes J+K in 'thrown' to break throws
 // in the 0.3s window, and attacks when free and safe. Combat now
 // also ends early on the first kill (the pass bar) to save CI time.
+// PUSH 9 (2026-11-30, run 46325534047): ALIASING TEST. Push 8's
+// block-aware rAF driver still got 0 kills — Pantera blocks:0,
+// breakPresses:0, canActTrue 5/207 ticks; Tou blocks:2, canActTrue
+// 5/63. But the rAF driver samples once per browser frame (6 sim
+// steps), so it NEVER sees the 3-step 'thrown' window and may miss
+// single-step idle gaps — canActTrue 5 could be aliasing, not a
+// genuine chain-stun. This driver hooks the brawler's fixed-step
+// _update (one wrapper call per sim step, before the original),
+// running the same block/attack/break logic per step. If ticks and
+// canActTrue jump ~6x, it was aliasing; if they stay ~5, the
+// stun-lock is genuine and the fix must be game-side (enemy
+// aggression / hitstun chaining / getup invulnerability).
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -518,9 +531,25 @@ async function walkAndFight(tag, walkSeconds = 8) {
 // whether blocking actually cut the stun-lock. Never use in-page
 // setTimeout/setInterval for timing in this CI environment — use rAF
 // (push 5 lesson).
+// In-page combat driver (push 9, run 46325534047): ALIASING TEST.
+// Push 8's block-aware rAF driver still got 0 kills (Pantera
+// blocks:0, breakPresses:0, canActTrue 5/207; Tou blocks:2,
+// canActTrue 5/63) — but it samples once per browser frame (6 sim
+// steps), so it NEVER sees the 3-step 'thrown' window and may miss
+// single-step idle gaps. This driver hooks the brawler's fixed-step
+// _update (brawler.js:863 — up to 6 calls per rAF frame, FIXED_DT
+// 1/120) and runs the SAME block/attack/break logic BEFORE the
+// original _update each sim step, so a dispatched key is consumed by
+// _updatePlayer in the SAME step (zero lag) and every sim step is
+// observed. If ticks/canActTrue jump ~6x it was aliasing; if they
+// stay ~5 the stun-lock is genuine (game-side fix needed). The
+// wrapper is try/catch-guarded so a driver error never breaks the
+// sim; stopCombatDriver restores the original _update.
 async function startCombatDriver() {
   return p.evaluate(() => {
-    if (window.__WH_COMBAT_IV) return 'already';
+    if (window.__WH_COMBAT_ON) return 'already';
+    const g = window.__game; const br = g && g.brawler;
+    if (!br || !br.player || typeof br._update !== 'function') return 'no-brawler';
     const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, blocks: 0, breakPresses: 0, blockHeld: false, states: {} };
     const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
     const press = (code) => {
@@ -528,56 +557,55 @@ async function startCombatDriver() {
       window.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true }));
       window.dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true }));
     };
-    window.__WH_COMBAT_IV = true;
     const tick = () => {
-      if (!window.__WH_COMBAT_IV) return;
       try {
-        const g = window.__game; const br = g && g.brawler;
-        if (br && br.player) {
-          const f = br.player;
-          C.ticks++;
-          C.states[f.state] = (C.states[f.state] || 0) + 1;
-          const free = !!(f.canAct && f.canAct());
-          if (free) C.canActTrue++;
-          // nearest live enemy (same accessor as diagSnapshot's near)
-          let near = null, nd = 1e9;
-          for (const e of br.enemies) {
-            if (!e.fighter || e.fighter.dead) continue;
-            const d = Math.hypot(e.fighter.root.position.x - f.root.position.x, e.fighter.root.position.z - f.root.position.z);
-            if (d < nd) { nd = d; near = e.fighter; }
+        const f = br.player;
+        if (!f || f.dead) return;
+        C.ticks++;
+        C.states[f.state] = (C.states[f.state] || 0) + 1;
+        const free = !!(f.canAct && f.canAct());
+        if (free) C.canActTrue++;
+        // nearest live enemy (same accessor as diagSnapshot's near)
+        let near = null, nd = 1e9;
+        for (const e of br.enemies) {
+          if (!e.fighter || e.fighter.dead) continue;
+          const d = Math.hypot(e.fighter.root.position.x - f.root.position.x, e.fighter.root.position.z - f.root.position.z);
+          if (d < nd) { nd = d; near = e.fighter; }
+        }
+        const threat = near && near.state === 'attack' &&
+          (near._attackPhase === 'startup' || near._attackPhase === 'active') && nd < 3.0;
+        if (f.state === 'thrown') {
+          // mash for the throw break (0.3s window): press BOTH J and K
+          press('KeyJ'); press('KeyK');
+          C.breakPresses++;
+        } else if (free) {
+          if (threat) {
+            if (!C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = true; }
+            C.blocks++;
+          } else {
+            if (C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = false; }
+            press(keys[C.presses % 4]);
+            C.presses++;
           }
-          const threat = near && near.state === 'attack' &&
-            (near._attackPhase === 'startup' || near._attackPhase === 'active') && nd < 3.0;
-          if (f.state === 'thrown') {
-            // mash for the throw break (0.3s window): press BOTH J and K
-            press('KeyJ'); press('KeyK');
-            C.breakPresses++;
-          } else if (free) {
-            if (threat) {
-              if (!C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = true; }
-              C.blocks++;
-            } else {
-              if (C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = false; }
-              press(keys[C.presses % 4]);
-              C.presses++;
-            }
-          } else if (C.blockHeld && !threat) {
-            // foe stopped attacking while we were blocked — release so
-            // the next tick can punish (block->idle takes a sim step)
-            window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true }));
-            C.blockHeld = false;
-          }
+        } else if (C.blockHeld && !threat) {
+          // foe stopped attacking while we were blocked — release so
+          // the next tick can punish (block->idle takes a sim step)
+          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true }));
+          C.blockHeld = false;
         }
       } catch (e) { /* keep driving */ }
-      requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    window.__WH_COMBAT_ORIG_UPDATE = br._update;
+    br._update = function (dt) { tick(); return window.__WH_COMBAT_ORIG_UPDATE.call(this, dt); };
+    window.__WH_COMBAT_ON = true;
     return 'started';
   });
 }
 async function stopCombatDriver() {
   return p.evaluate(() => {
-    window.__WH_COMBAT_IV = false;
+    window.__WH_COMBAT_ON = false;
+    const g = window.__game; const br = g && g.brawler;
+    if (br && window.__WH_COMBAT_ORIG_UPDATE) { br._update = window.__WH_COMBAT_ORIG_UPDATE; window.__WH_COMBAT_ORIG_UPDATE = null; }
     if (window.__WH_COMBAT && window.__WH_COMBAT.blockHeld) {
       window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true }));
       window.__WH_COMBAT.blockHeld = false;
@@ -633,6 +661,8 @@ async function combat(tag, budgetSeconds = 240) {
       midDone = true;
       const dMid = await diagSnapshot();
       console.log(`${tag}: DIAG combat-mid`, JSON.stringify(dMid));
+      const drvMid = await p.evaluate(() => window.__WH_COMBAT || null);
+      console.log(`${tag}: DRIVER mid`, JSON.stringify(drvMid));
     }
   }
   const drv = await stopCombatDriver();
