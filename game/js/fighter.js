@@ -2618,15 +2618,33 @@ export class Fighter {
       // break — the throw lands. On break, the file's escape pair
       // starts with roles swapped; if it cannot bind, fall back
       // to the legacy escape (both idle, attacker punishable).
+      // HEARTMIND THROW-LOCK (2026-11-30, push 12 run 46373838434):
+      // 956/1337 T3 throw entries (71.5%) carry NO breaks array, so
+      // `brk` is undefined here — and the pair was unbreakable AND
+      // left 'thrown' after 1 sim tick (winEnd 0 in _tickState), so
+      // the victim spent 62% of combat in thrownExec and could never
+      // act. The file's silence is a data gap, not a canon
+      // unbreakable throw: when it names no break, fall back to the
+      // legacy break — the 0.3s THROW_LOCK_T window and the WH move's
+      // throw_break input (1+3 -> '1', 2+4 -> '2', chains -> '1+2').
+      // No escape pair exists without a file break, so a fallback
+      // break takes the legacy escape below.
       const pair = this._throwPair, brk = pair.breaks && pair.breaks[0];
-      if (!brk) return false;
       const got = (btn === '3+4') ? '1+2' : btn;
-      if (got !== brk.input) return false;
       const t = this._throwPairT || 0;
-      if (t < brk.windowSec[0] || t > brk.windowSec[1]) return false;
       const attacker = pair.thrower;
-      const R = globalThis.WH_T3_REACTIONS;
-      const esc = R && escapePairFor(R, pair.throw, pair.breaks, attacker._t3.dir, this._t3.dir);
+      let esc = null;
+      if (!brk) {
+        if (t > 0.3) return false;
+        const want = (pair.whMove && pair.whMove.throw_break) || '1';
+        if (want === 'none' || !want.split('|').includes(got)) return false;
+        if (typeof console !== 'undefined' && console.warn) console.warn('[WH-THROW] fallback break: want ' + want + ' got ' + got + ' t=' + t.toFixed(3));
+      } else {
+        if (got !== brk.input) return false;
+        if (t < brk.windowSec[0] || t > brk.windowSec[1]) return false;
+        const R = globalThis.WH_T3_REACTIONS;
+        esc = R && escapePairFor(R, pair.throw, pair.breaks, attacker._t3.dir, this._t3.dir);
+      }
       this._throwPair = null; if (attacker) attacker._throwPair = null;
       if (esc) {
         const newPair = { throw: esc.throw, branch: null, code: null, clips: esc.clips,
@@ -4619,7 +4637,13 @@ export class Fighter {
           this._throwPairT = (this._throwPairT || 0) + dt;
           this._driveThrowPair();
           const brk = this._throwPair.breaks && this._throwPair.breaks[0];
-          const winEnd = brk ? brk.windowSec[1] : 0;
+          // HEARTMIND THROW-LOCK (2026-11-30, push 12): a pair with no
+          // break data in the file used winEnd 0, so 'thrown' lasted
+          // exactly 1 sim tick and the throw was unbreakable — see
+          // tryThrowBreak. Fall back to the legacy 0.3s THROW_LOCK_T
+          // window so the victim gets the same break window the
+          // legacy lock gives.
+          const winEnd = brk ? brk.windowSec[1] : 0.3;
           if (this._throwPairT > winEnd) {
             this._enter(this.state === 'throwing' ? 'throwExec' : 'thrownExec');
           }
