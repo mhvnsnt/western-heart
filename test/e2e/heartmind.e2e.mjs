@@ -67,6 +67,17 @@
 // canActTrue jump ~6x, it was aliasing; if they stay ~5, the
 // stun-lock is genuine and the fix must be game-side (enemy
 // aggression / hitstun chaining / getup invulnerability).
+// PUSH 10 (2026-11-30, run 46329326807): FOCUS FIRE. Push 9's
+// per-step driver PROVED the kill is reachable — Pantera KILLED an
+// echo (kills 0 -> 1, 8 attacks, 14 resHit, near echo 61 -> dead)
+// while Tou's 9 attacks / 12 resHit split across two MENAJERII
+// echoes (near 60 -> 42) and killed neither. Same driver, same
+// fighting volume — the difference is target concentration. So the
+// driver now LOCKS onto one live enemy (index into br.enemies, never
+// the fighter object — the driver counters are JSON-logged) until it
+// dies, and only strikes when the locked target is within 2.5m.
+// Blocking/breaks unchanged (Tou's 69 block ticks kept her at hp
+// 121 vs push 7's 21.2 — blocking works).
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -545,12 +556,14 @@ async function walkAndFight(tag, walkSeconds = 8) {
 // stay ~5 the stun-lock is genuine (game-side fix needed). The
 // wrapper is try/catch-guarded so a driver error never breaks the
 // sim; stopCombatDriver restores the original _update.
+// Push 10: FOCUS FIRE — lock one target (br.enemies index) until it
+// dies; strike only when it is within 2.5m. See the header note.
 async function startCombatDriver() {
   return p.evaluate(() => {
     if (window.__WH_COMBAT_ON) return 'already';
     const g = window.__game; const br = g && g.brawler;
     if (!br || !br.player || typeof br._update !== 'function') return 'no-brawler';
-    const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, blocks: 0, breakPresses: 0, blockHeld: false, states: {} };
+    const C = window.__WH_COMBAT = { presses: 0, ticks: 0, canActTrue: 0, blocks: 0, breakPresses: 0, blockHeld: false, states: {}, lockIdx: -1, locks: 0, lockD: 1e9, lockHp: null };
     const keys = ['KeyJ', 'KeyJ', 'KeyK', 'KeyJ'];
     const press = (code) => {
       const key = code === 'KeyJ' ? 'j' : 'k';
@@ -572,6 +585,19 @@ async function startCombatDriver() {
           const d = Math.hypot(e.fighter.root.position.x - f.root.position.x, e.fighter.root.position.z - f.root.position.z);
           if (d < nd) { nd = d; near = e.fighter; }
         }
+        // FOCUS FIRE (push 10): lock onto ONE live enemy until it
+        // dies — Pantera killed with 14 resHit concentrated on one
+        // echo; Tou's 12 resHit split across two echoes (near 60 ->
+        // 42) and killed neither. The lock is an index into
+        // br.enemies (never the fighter object — C is JSON-logged).
+        // Re-lock only when the locked fighter dies.
+        let lockF = (C.lockIdx >= 0 && br.enemies[C.lockIdx]) ? br.enemies[C.lockIdx].fighter : null;
+        if ((!lockF || lockF.dead) && near) {
+          C.lockIdx = br.enemies.findIndex((e) => e.fighter === near);
+          lockF = near; C.locks++;
+        }
+        C.lockD = lockF ? Math.hypot(lockF.root.position.x - f.root.position.x, lockF.root.position.z - f.root.position.z) : 1e9;
+        C.lockHp = lockF ? lockF.hp : null;
         const threat = near && near.state === 'attack' &&
           (near._attackPhase === 'startup' || near._attackPhase === 'active') && nd < 3.0;
         if (f.state === 'thrown') {
@@ -584,8 +610,10 @@ async function startCombatDriver() {
             C.blocks++;
           } else {
             if (C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = false; }
-            press(keys[C.presses % 4]);
-            C.presses++;
+            // focus fire: only strike when the LOCKED target is in
+            // range — otherwise wait for the walk / enemy AI to close
+            // the gap (push 9: Tou's hits split across two echoes).
+            if (C.lockD <= 2.5) { press(keys[C.presses % 4]); C.presses++; }
           }
         } else if (C.blockHeld && !threat) {
           // foe stopped attacking while we were blocked — release so
