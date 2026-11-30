@@ -78,6 +78,23 @@
 // dies, and only strikes when the locked target is within 2.5m.
 // Blocking/breaks unchanged (Tou's 69 block ticks kept her at hp
 // 121 vs push 7's 21.2 — blocking works).
+// PUSH 11 (2026-11-30, run 46332149469): THE RANGE GATE WAS A
+// MISTAKE — revert it. Push 10 REGRESSED: Pantera kill -> no kill
+// (hp 32.7, near-death) and Tou DIED (hp 0, state 'over'). The gate
+// starved attacks — Pantera canActTrue 26 but only 6 presses, Tou
+// canActTrue 42 but only 15 presses — and it did NOT concentrate
+// damage, because the game auto-faces the NEAREST foe before
+// tryAttack (_updatePlayer), not the locked one: Pantera's lockHp
+// stayed 61 -> 61 while resHit rose to 16; Tou's lockHp 60 -> 55.81
+// while resHit rose to 22 (near echo 60 -> 29.17). The gate filtered
+// WHEN to press by the locked target's distance while the attacks
+// hit whoever was nearest. The lock stays as DIAGNOSTIC counters
+// only (lockIdx/locks/lockD/lockHp in the DRIVER log). Tou's budget
+// goes 360 -> 900s for parity with Pantera: her per-step volume
+// (15 attacks / 22 resHit in 360s) scales with budget, and 900s
+// gives ~35 attacks / ~50 resHit — enough to kill even split. The
+// per-step driver DID prove one thing in push 10: breakPresses 11 —
+// it finally SEES the 'thrown' window (push 8/9: 0).
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
@@ -557,7 +574,9 @@ async function walkAndFight(tag, walkSeconds = 8) {
 // wrapper is try/catch-guarded so a driver error never breaks the
 // sim; stopCombatDriver restores the original _update.
 // Push 10: FOCUS FIRE — lock one target (br.enemies index) until it
-// dies; strike only when it is within 2.5m. See the header note.
+// dies. Push 11: the 2.5m press gate is REMOVED (it starved
+// attacks — see header); the lock stays as diagnostic counters
+// only. See the header note.
 async function startCombatDriver() {
   return p.evaluate(() => {
     if (window.__WH_COMBAT_ON) return 'already';
@@ -591,6 +610,7 @@ async function startCombatDriver() {
         // 42) and killed neither. The lock is an index into
         // br.enemies (never the fighter object — C is JSON-logged).
         // Re-lock only when the locked fighter dies.
+        // Push 11: diagnostic only — the press gate is gone.
         let lockF = (C.lockIdx >= 0 && br.enemies[C.lockIdx]) ? br.enemies[C.lockIdx].fighter : null;
         if ((!lockF || lockF.dead) && near) {
           C.lockIdx = br.enemies.findIndex((e) => e.fighter === near);
@@ -610,10 +630,8 @@ async function startCombatDriver() {
             C.blocks++;
           } else {
             if (C.blockHeld) { window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', bubbles: true })); C.blockHeld = false; }
-            // focus fire: only strike when the LOCKED target is in
-            // range — otherwise wait for the walk / enemy AI to close
-            // the gap (push 9: Tou's hits split across two echoes).
-            if (C.lockD <= 2.5) { press(keys[C.presses % 4]); C.presses++; }
+            press(keys[C.presses % 4]);
+            C.presses++;
           }
         } else if (C.blockHeld && !threat) {
           // foe stopped attacking while we were blocked — release so
@@ -725,7 +743,7 @@ try {
     await camTrap('tou');
     await directorProbe('tou');
     await walkAndFight('tou', 8);
-    await combat('tou', 360);
+    await combat('tou', 900);
   }
 } catch (e) { fails.push('tou descent: ' + e.message.split('\n')[0] + ' on ' + JSON.stringify(await scr())); }
 
