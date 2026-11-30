@@ -342,7 +342,7 @@ export const ATTIRE_VARIANTS = {
      ladder key was the stale pre-rename shell — there is no character named
      Ryuji. The owner's Cornerstone Tripo 'ryuji-rock' (20c1fd2e, rigged wave 2)
      is his default and his ONLY body.
-     2026-11-29 fallout fix: the 'steve-fox' rung is REMOVED — it was the stale
+     2026-11-29 correction fix: the 'steve-fox' rung is REMOVED — it was the stale
      'ryuji' shell's fallback rider (2026-10-21 audit), not CORNERSTONE's body:
      his base is Ryuji Yamazaki + The Rock, and Steve Fox is Zui's canon base.
      The no-wrong-body gate (owner order 2026-10-23, issue #866) bans any ladder
