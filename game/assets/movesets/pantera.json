@@ -40230,6 +40230,43 @@
      "right"
     ]
    }
+  },
+  "d/f+1+3~t7.throw": {
+   "name": "KING T7 Kg_Wgyak_n (Thrmv_B2_04)",
+   "input": "d/f+1+3",
+   "startup": 0.5333,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 22,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:hop_rotsm_237_f20_rotsm_551",
+   "input_slots": [
+    "d/f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_04",
+    "attempt_key": "hop_rotsm_237_f20_rotsm_551",
+    "requires": [],
+    "front_motion": "Kg_Wgyak_n",
+    "front_receiver": "Kg_Wgyak_y",
+    "front_damage": 22,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -40518,7 +40555,7 @@
   "d/b,n,f+2,1": "d/b,n,f+2,1",
   "d/f+1": "df+1",
   "d/f+1+2": "d/f+1+2",
-  "d/f+1+3": "df+1+3",
+  "d/f+1+3": "d/f+1+3~t7.throw",
   "d/f+1+4": "d/f+1+4",
   "d/f+1,2": "df+1,2",
   "d/f+2": "df+2",
@@ -190701,6 +190738,19 @@
       "from": "f,n,d,D/F+1+4",
       "from_name": "PANTERA f,n,d,D/F+1+4",
       "to": "f,n,d,D/F+1+4~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "d/f+1+3",
+      "from": "df+1+3",
+      "from_name": "Reverse Arm Slam (RAS1)",
+      "to": "d/f+1+3~t7.throw"
      }
     ]
    }

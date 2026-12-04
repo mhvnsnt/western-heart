@@ -103,6 +103,12 @@ def main():
                          "'Kg_shoryu01=*+1+4', King's Arm Breaker from crouch dash); the input is the move's own "
                          'command from --pack (moves.pack.json input path) + the press')
     ap.add_argument('--pack', default=None, help='moves.pack.json (input path of each motbin move, for --via)')
+    ap.add_argument('--hop', action='append', default=[],
+                    help="MOVE: a neutral press reaches MOVE, which is not a throw but state-cancels (no input, req 0) "
+                         "into a throw-class move at a fixed frame, e.g. King's Reverse Arm Slam: d/f+1+3 -> "
+                         "Kg_hadoh02B, '*' at f20 -> Thrmv_B2_04 (active f12) = T7 startup 32. Ships ONE attempt clip "
+                         "= MOVE frames 1..cancel_frame then the throw move's frames (both raw baked clips, root "
+                         "channel continued), first/last active shifted by cancel_frame")
     ap.add_argument('--chain-roots', default='', help="comma list of throw motions whose chain links "
                     "(graph.reactions.json 'chains') ship, e.g. Kg_com01_n (Arm Breaker chain)")
     a = ap.parse_args()
@@ -127,7 +133,21 @@ def main():
         elif row['notation'] in via.get(row['from'], ()):
             for pi in sorted(pack_inputs.get(row['from'], ())):
                 rows.append((row, pi + '+' + norm(row['notation'])))
+    # hop moves (--hop): the neutral row's target state-cancels into a throw-class move (graph.commands.json 'state'
+    # row from the hop move, req 0, evaluable) -> treat the row as reaching that throw, via the hop
+    hops = {}
+    MV = {m['name']: m for m in g['moves']}
+    for hn in a.hop:
+        st = [r for r in C['all'] if r['from'] == hn and r['kind'] == 'state' and r['req'] == 0
+              and r['status'] == 'evaluable' and r['to'] in T]
+        if len(st) != 1: sys.exit('--hop %s: expected one req-0 state cancel into a throw-class move, got %r' % (hn, st))
+        hm = MV[hn]
+        hops[hn] = {'id': hm['id'], 'name': hn, 'key': '%s_%d' % (hm['bank'], hm['clip']), 'anim': hm['anim'],
+                    'cancel_frame': st[0]['cancel_frame'], 'window': st[0]['window'], 'to': st[0]['to']}
+    hop_clips = {}
     for row, notation in rows:
+        hop = hops.get(row['to']) if row['from'] == stance else None
+        if hop: row = dict(row, to=hop['to'], hop=hop)
         if row['to'] not in T or row['status'] == 'known-false': continue
         req = g['requirements'].get(str(row['req']), [])
         conds = {c for c, _ in req}
@@ -166,7 +186,15 @@ def main():
             need.update([mo['key'], rc['key']])
         att = {'id': t['id'], 'name': t['name'], 'key': t['key'], 'first_active': t['first_active'],
                'last_active': t['last_active']}
-        need.add(t['key'])
+        if row.get('hop'):
+            h = row['hop']; cf = h['cancel_frame']
+            hk = 'hop_%s_f%d_%s' % (h['key'], cf, t['key'])
+            hop_clips[hk] = (h['key'], cf, t['key'])
+            att = dict(att, key=hk, first_active=t['first_active'] + cf, last_active=t['last_active'] + cf,
+                       hop={k: h[k] for k in ('id', 'name', 'key', 'anim', 'cancel_frame', 'window')},
+                       throw_move_key=t['key'])
+        else:
+            need.add(t['key'])
         state = sorted({STATE_REQ[c] for c in conds if c in STATE_REQ})
         ent = {'row': row['row'], 'attempt': att, 'requires': state, 'situations': sits}
         if row['from'] != stance: ent['via'] = {'from': row['from'], 'press': norm(row['notation']), 'window': row['window']}
@@ -233,6 +261,32 @@ def main():
             body = json.dumps(d, separators=(',', ':'), sort_keys=True).encode(); open(p, 'wb').write(body)
         clips[k] = {'frames': len(d['root_t']), 'bytes': len(body), 'sha256': sha(body),
                     'anim': d['t7_source'].get('anim'), 'moves': d['t7_source'].get('moves')}
+    # hop attempt clips: hop move frames 1..cancel_frame (T7: the cancel executes on that frame, the throw move's
+    # frame 1 is the next frame), then every frame of the throw move; root channel continues from the hop's f<cf>
+    for hk, (k1, cf, k2) in sorted(hop_clips.items()):
+        d1 = json.load(open(os.path.join(a.cache, k1 + '.json'))); d2 = json.load(open(os.path.join(a.cache, k2 + '.json')))
+        if d1['bones'] != d2['bones']: sys.exit('%s: bone lists differ' % hk)
+        if len(d1['root_t']) < cf: sys.exit('%s: hop clip shorter than cancel frame' % hk)
+        f1 = P.root_channel((k1, arcs[k1.rsplit('_', 1)[0]], int(k1.rsplit('_', 1)[1]), a.cache))[1]
+        f2 = P.root_channel((k2, arcs[k2.rsplit('_', 1)[0]], int(k2.rsplit('_', 1)[1]), a.cache))[1]
+        base = f1[cf - 1]
+        d = {k: v for k, v in d2.items() if k not in ('rot_xyzw', 'root_t', 't7_source')}
+        d['rot_xyzw'] = {b: d1['rot_xyzw'][b][:cf] + d2['rot_xyzw'][b] for b in d1['bones']}
+        # hips track continues from the hop's last frame (x = forward, z = lateral; y = height kept as baked)
+        ox, oz = d1['root_t'][cf - 1][0] - d2['root_t'][0][0], d1['root_t'][cf - 1][2] - d2['root_t'][0][2]
+        d['root_t'] = d1['root_t'][:cf] + [[round(t[0] + ox, 6), t[1], round(t[2] + oz, 6)] for t in d2['root_t']]
+        d['root_motion_fwd_m'] = f1[:cf] + [round(base + x, 5) for x in f2]
+        d['t7_source'] = {'hop': {'clip': k1, 'frames': [1, cf], 't7_source': d1['t7_source']},
+                          'then': {'clip': k2, 't7_source': d2['t7_source']},
+                          'anim': '%s>%s' % (d1['t7_source'].get('anim'), d2['t7_source'].get('anim')),
+                          'moves': (d1['t7_source'].get('moves') or []) + (d2['t7_source'].get('moves') or [])}
+        d['loop'] = False; d['anim_set'] = 'FIGHT'
+        body = json.dumps(d, separators=(',', ':'), sort_keys=True).encode()
+        p = os.path.join(a.out, hk + '.json')
+        if os.path.exists(p) and open(p, 'rb').read() != body: sys.exit('%s: shipped file differs' % hk)
+        open(p, 'wb').write(body)
+        clips[hk] = {'frames': len(d['root_t']), 'bytes': len(body), 'sha256': sha(body), 'anim': d['t7_source']['anim'],
+                     'moves': d['t7_source']['moves'], 'hop': [k1, cf, k2]}
     # frame counts onto the table
     for ch in chains.values():
         for l in ch['links']:
