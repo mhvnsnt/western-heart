@@ -1,0 +1,62 @@
+{
+ "results": [
+  {
+   "input": "b,n,f+1+2",
+   "expect": {
+    "attempt": "rotsm_546",
+    "motion": "rotsm_596",
+    "receiver": "rotsm_597",
+    "damage": 75,
+    "escapes": []
+   },
+   "land": {
+    "input": "b,n,f+1+2",
+    "mode": "land",
+    "btn": null,
+    "connectFrame": 4,
+    "broke": null,
+    "hits": [
+     75
+    ],
+    "total": 75,
+    "p1": [
+     "t7throw_pantera_rotsm_546@rig",
+     "t7throw_pantera_rotsm_596@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_597@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/n2/bnf_bt/b_n_f+1+2-land.trace.json"
+   },
+   "goodBreaks": [],
+   "wrongBreak": {
+    "input": "b,n,f+1+2",
+    "mode": "break",
+    "btn": "1",
+    "connectFrame": 4,
+    "broke": false,
+    "hits": [
+     75
+    ],
+    "total": 75,
+    "p1": [
+     "t7throw_pantera_rotsm_546@rig",
+     "t7throw_pantera_rotsm_596@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_597@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/n2/bnf_bt/b_n_f+1+2-break-1.trace.json"
+   },
+   "verdict": {
+    "land_pair": true,
+    "land_damage": true,
+    "good_break_escapes": "unbreakable in data",
+    "good_break_buttons": [],
+    "wrong_break_lands": true
+   }
+  }
+ ],
+ "logs": [],
+ "errors": []
+}
