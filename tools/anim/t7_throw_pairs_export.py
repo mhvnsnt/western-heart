@@ -127,7 +127,7 @@ def main():
         if not any(x['attempt']['id'] == att['id'] and x['requires'] == state for x in lst): lst.append(ent)
     os.makedirs(a.out, exist_ok=True)
     import t7_graph_pack as P
-    arcs = {'rotsm': os.path.join(a.mothead, 'mask/%srotsm.arc' % a.code), 'common': os.path.join(a.mothead, 'mask/common.arc')}
+    arcs = {b: os.path.join(a.mothead, f.format(code=a.code)) for b, f in P.ARC.items()}  # rotsm, common + motbin-bank throws
     clips = {}
     for k in sorted(need):
         d = json.load(open(os.path.join(a.cache, k + '.json')))
