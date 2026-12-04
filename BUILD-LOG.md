@@ -1,4 +1,4 @@
-## 2026-12-04 (12:20 PM CST) Community T7 pipeline research + King head-to-head (docs + native harness, no game change)
+## 2026-12-04 (11:58 AM CST) Community T7 pipeline research + King head-to-head (docs + native harness, no game change)
 docs/handoffs/COMMUNITY-T7-PIPELINE-2026-12-04.md: TKMovesets2 (Kiloutre, GPL-3.0, 1.3.1) is the community standard; the RE repo already holds all 57 T7 motbins + rotsm.arc it reads, so the full roster runs offline. New tools/anim/tkmovesets2/native/ (build.sh clones upstream and builds tkm_pose on Linux from TAnimUtils::ParseAnimation0x64 + AnimPreview::Pose; compare_bake.py). Head-to-head on King rotsm_574/575 (Kg_FLnage00_n/_y) and rotsm_315 (Kg_rp00): decoder identical (max 0.0001 deg) and mannequin pose identical (max 0.000012 m) to our bake. So the throw-pose mismatch is downstream, in the runtime rig retarget. Includes a roster source table and a one-command batch plan with a time estimate.
 
 ## 2026-12-04 CST — T7 throw reactions: import pass, receiver/escape bake, throw pair table (feat/t7-throw-reactions-20261204)
