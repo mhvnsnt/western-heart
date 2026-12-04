@@ -1,0 +1,4148 @@
+{
+ "clips_to_bake": [
+  "common_45",
+  "common_46",
+  "common_47",
+  "common_48",
+  "common_712",
+  "common_713",
+  "common_714",
+  "rotsm_192",
+  "rotsm_193",
+  "rotsm_545",
+  "rotsm_546",
+  "rotsm_547",
+  "rotsm_548",
+  "rotsm_549",
+  "rotsm_550",
+  "rotsm_551",
+  "rotsm_552",
+  "rotsm_553",
+  "rotsm_554",
+  "rotsm_555",
+  "rotsm_556",
+  "rotsm_557",
+  "rotsm_558",
+  "rotsm_559",
+  "rotsm_560",
+  "rotsm_561",
+  "rotsm_562"
+ ],
+ "format": "wh-t7-graph-reactions/1",
+ "graph_sha256": "8dd66903df91b18b296f6e7e9a4b7812af24b3b01aa4d193b337cfcee8713eff",
+ "moves_to_bake": [
+  233,
+  234,
+  235,
+  236,
+  764,
+  765,
+  766,
+  767,
+  768,
+  769,
+  770,
+  771,
+  772,
+  773,
+  2087,
+  2088,
+  2089,
+  2090,
+  2091,
+  2092,
+  2093,
+  2094,
+  2095,
+  2096,
+  2097,
+  2098,
+  2099,
+  2100,
+  2101,
+  2102,
+  2104,
+  2105
+ ],
+ "semantics": {
+  "damage_props": "[starting_frame_raw, id, value]: 0x821b Enable Scaled Damage (amount), 0x821c Hit with Scaled Damage (Opponent) (percent), 0x821d Hit with Scaled Damage (Self) (percent); TKMovesets2 editor_t7_properties. starting_frame flag bits kept raw.",
+  "path": "throw motion HitCondition -> ReactionList -> receiver move (TekkenMods Reaction List; TKMovesets2 tk_reaction)",
+  "roles": "thrower plays the throw-class move then thrower_motion; the opponent plays receiver; on escape the escaper plays escaper_motion and the thrower thrower_escape",
+  "situations": "TKMovesets2 editor_t7_requirements conditions 3..34 (Throw Hit <dir> (<posture>))"
+ },
+ "source": {
+  "bin_sha256": "76a1696f2c63980332e4c7cc7be1f56680fe8095a7e40d652942e453eb075166",
+  "decoder_refs": [
+   "TKMovesets2 a1b1917a Editor_t7_Commands.cpp (direction bits, specials)",
+   "TekkenMods Input Extradata (button command 0xMMNNHHPP, Tekken 8 doc; T7 values consistent)",
+   "TekkenMovesetExtractor motbinExport.py (alias table 0x28 u16[148])"
+  ],
+  "json": "leemot.json",
+  "json_sha256": "9e711914e21e90932f4dcac81382b22bf41eb7a36170832e409aa95e38a37fed"
+ },
+ "throws": [
+  {
+   "anim": "naco_tukami2l(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 765,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 766,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 765,
+       "key": "common_712",
+       "name": "Co_IFLnage00_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 766,
+       "key": "common_713",
+       "name": "Co_IFLnage00KUMKUM_y"
+      }
+     ],
+     "req": 1641,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 764,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage00_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 770,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 771,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 770,
+       "key": "common_712",
+       "name": "Co_IFLnage11_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 771,
+       "key": "common_713",
+       "name": "Co_IFLnage11KUMKUM_y"
+      }
+     ],
+     "req": 1644,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 769,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage11_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 761,
+   "key": "common_709",
+   "last_active": 14,
+   "name": "ThrmvLB2_00i"
+  },
+  {
+   "anim": "naco_tukami2long(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 765,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 766,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 765,
+       "key": "common_712",
+       "name": "Co_IFLnage00_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 766,
+       "key": "common_713",
+       "name": "Co_IFLnage00KUMKUM_y"
+      }
+     ],
+     "req": 1641,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 764,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage00_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 770,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 771,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 770,
+       "key": "common_712",
+       "name": "Co_IFLnage11_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 771,
+       "key": "common_713",
+       "name": "Co_IFLnage11KUMKUM_y"
+      }
+     ],
+     "req": 1644,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 769,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage11_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    }
+   ],
+   "first_active": 15,
+   "id": 762,
+   "key": "common_710",
+   "last_active": 17,
+   "name": "ThrmvLB2_00Fi"
+  },
+  {
+   "anim": "Yco_BcatchS(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 765,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 767,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage00_n"
+       },
+       "from_receiver": 766,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 768,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage00_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 765,
+       "key": "common_712",
+       "name": "Co_IFLnage00_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 766,
+       "key": "common_713",
+       "name": "Co_IFLnage00KUMKUM_y"
+      }
+     ],
+     "req": 1641,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 764,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage00_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 770,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "coyo_it_cake_nuke_f(DVD)",
+        "bank": "common",
+        "clip": 714,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 772,
+        "key": "common_714",
+        "name": "Esc_Co_IFLnage11_n"
+       },
+       "from_receiver": 771,
+       "req": [
+        [
+         33377,
+         0
+        ],
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "coyo_it_cake_nuke_y(DVD)",
+         "bank": "rotsm",
+         "clip": 193,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 773,
+         "key": "rotsm_193",
+         "name": "Esc_Co_IFLnage11_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "coyo_it_cake_y(DVD)",
+       "bank": "common",
+       "clip": 712,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 770,
+       "key": "common_712",
+       "name": "Co_IFLnage11_y"
+      },
+      {
+       "anim": "coyo_it_cakekmkm_y(DVD)",
+       "bank": "common",
+       "clip": 713,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 771,
+       "key": "common_713",
+       "name": "Co_IFLnage11KUMKUM_y"
+      }
+     ],
+     "req": 1644,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "coyo_it_cake_f(DVD)",
+      "bank": "rotsm",
+      "clip": 192,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 769,
+      "key": "rotsm_192",
+      "name": "Co_IFLnage11_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 763,
+   "key": "common_711",
+   "last_active": 14,
+   "name": "ThrmvBB2_L0i"
+  },
+  {
+   "anim": "naco_altimate2(DVD)",
+   "connects": [],
+   "first_active": 16,
+   "id": 1646,
+   "key": "rotsm_364",
+   "last_active": 16,
+   "name": "Co_runtac00"
+  },
+  {
+   "anim": "naco_tukami2l(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "kjle_neck_y(DVD)",
+       "bank": "rotsm",
+       "clip": 546,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2088,
+       "key": "rotsm_546",
+       "name": "neck_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "kjle_neck_f(DVD)",
+      "bank": "rotsm",
+      "clip": 545,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        35
+       ],
+       [
+        53,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 35,
+      "id": 2087,
+      "key": "rotsm_545",
+      "name": "neck_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 1852,
+   "key": "common_709",
+   "last_active": 14,
+   "name": "ThrmvLB2_00"
+  },
+  {
+   "anim": "naco_tukami2long(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "kjle_neck_y(DVD)",
+       "bank": "rotsm",
+       "clip": 546,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2088,
+       "key": "rotsm_546",
+       "name": "neck_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "kjle_neck_f(DVD)",
+      "bank": "rotsm",
+      "clip": 545,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        35
+       ],
+       [
+        53,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 35,
+      "id": 2087,
+      "key": "rotsm_545",
+      "name": "neck_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    }
+   ],
+   "first_active": 15,
+   "id": 1853,
+   "key": "common_710",
+   "last_active": 17,
+   "name": "ThrmvLB2_00F"
+  },
+  {
+   "anim": "msco_rtukami(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "cble_kubiguri_y(DVD)",
+       "bank": "rotsm",
+       "clip": 550,
+       "damage_props": [
+        [
+         32769,
+         33307,
+         35
+        ],
+        [
+         54,
+         33309,
+         77
+        ],
+        [
+         87,
+         33309,
+         0
+        ]
+       ],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2092,
+       "key": "rotsm_550",
+       "name": "Le_bb_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "cble_kubiguri_f(DVD)",
+      "bank": "rotsm",
+      "clip": 549,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2091,
+      "key": "rotsm_549",
+      "name": "Le_bb_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 1854,
+   "key": "rotsm_543",
+   "last_active": 14,
+   "name": "ThrmvRB2_00"
+  },
+  {
+   "anim": "naco_rtukami(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "cble_kubiguri_y(DVD)",
+       "bank": "rotsm",
+       "clip": 550,
+       "damage_props": [
+        [
+         32769,
+         33307,
+         35
+        ],
+        [
+         54,
+         33309,
+         77
+        ],
+        [
+         87,
+         33309,
+         0
+        ]
+       ],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2092,
+       "key": "rotsm_550",
+       "name": "Le_bb_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "cble_kubiguri_f(DVD)",
+      "bank": "rotsm",
+      "clip": 549,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2091,
+      "key": "rotsm_549",
+      "name": "Le_bb_n"
+     },
+     "window": [
+      15,
+      17
+     ]
+    }
+   ],
+   "first_active": 15,
+   "id": 1855,
+   "key": "common_20",
+   "last_active": 17,
+   "name": "ThrmvRB2_00F"
+  },
+  {
+   "anim": "Tco_ntukami(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      12
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      12
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      12
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "amle_hizanage_f(DVD)",
+        "bank": "rotsm",
+        "clip": 559,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2101,
+        "key": "rotsm_559",
+        "name": "Esc_Le_hiza_n"
+       },
+       "from_receiver": 2100,
+       "req": [
+        [
+         133,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "amle_hizanage_y(DVD)",
+         "bank": "rotsm",
+         "clip": 560,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2102,
+         "key": "rotsm_560",
+         "name": "Esc_Le_hiza_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "amle_hizanagenew_y(DVD)",
+       "bank": "rotsm",
+       "clip": 558,
+       "damage_props": [
+        [
+         32769,
+         33307,
+         10
+        ],
+        [
+         63,
+         33309,
+         100
+        ]
+       ],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2100,
+       "key": "rotsm_558",
+       "name": "hiza_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "amle_hizanagenew_f(DVD)",
+      "bank": "rotsm",
+      "clip": 557,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        20
+       ],
+       [
+        20,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 20,
+      "id": 2099,
+      "key": "rotsm_557",
+      "name": "hiza_n"
+     },
+     "window": [
+      12,
+      12
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 1856,
+   "key": "rotsm_544",
+   "last_active": 12,
+   "name": "Thrmv_B2_00"
+  },
+  {
+   "anim": "Yco_BcatchS(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "nale_non2le_f(DVD)",
+        "bank": "rotsm",
+        "clip": 547,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2089,
+        "key": "rotsm_547",
+        "name": "Esc_neck_n"
+       },
+       "from_receiver": 2088,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "nale_non2le_y(DVD)",
+         "bank": "rotsm",
+         "clip": 548,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2090,
+         "key": "rotsm_548",
+         "name": "Esc_neck_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "kjle_neck_y(DVD)",
+       "bank": "rotsm",
+       "clip": 546,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2088,
+       "key": "rotsm_546",
+       "name": "neck_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "kjle_neck_f(DVD)",
+      "bank": "rotsm",
+      "clip": 545,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        35
+       ],
+       [
+        53,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 35,
+      "id": 2087,
+      "key": "rotsm_545",
+      "name": "neck_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 1857,
+   "key": "common_711",
+   "last_active": 14,
+   "name": "ThrmvBB2_L0"
+  },
+  {
+   "anim": "Yco_BcatchS(DVD)",
+   "connects": [
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Lnuke_n(DVD)",
+        "bank": "common",
+        "clip": 45,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 233,
+        "key": "common_45",
+        "name": "SideEscL_n"
+       },
+       "from_receiver": 2096,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Lnuke_y(DVD)",
+         "bank": "common",
+         "clip": 46,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 234,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "msco_xlelnage_y(DVD)",
+       "bank": "rotsm",
+       "clip": 554,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2096,
+       "key": "rotsm_554",
+       "name": "Xle_Lnage_y"
+      }
+     ],
+     "req": 1635,
+     "situation": "left",
+     "thrower_motion": {
+      "anim": "msle_xnage_l(DVD)",
+      "bank": "rotsm",
+      "clip": 553,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        65,
+        33308,
+        7
+       ],
+       [
+        73,
+        33308,
+        7
+       ],
+       [
+        81,
+        33308,
+        7
+       ],
+       [
+        85,
+        33308,
+        7
+       ],
+       [
+        136,
+        33308,
+        0
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2095,
+      "key": "rotsm_553",
+      "name": "Xle_Lnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "G_Rnuke_n(DVD)",
+        "bank": "common",
+        "clip": 47,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 235,
+        "key": "common_47",
+        "name": "SideEscR_n"
+       },
+       "from_receiver": 2098,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "G_Rnuke_y(DVD)",
+         "bank": "common",
+         "clip": 48,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 236,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        }
+       ],
+       "window": [
+        1,
+        10
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "ykle_Rdc_y(DVD)",
+       "bank": "rotsm",
+       "clip": 556,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2098,
+       "key": "rotsm_556",
+       "name": "Le_Rnage_y"
+      }
+     ],
+     "req": 1637,
+     "situation": "right",
+     "thrower_motion": {
+      "anim": "ykle_Rdc_r(DVD)",
+      "bank": "rotsm",
+      "clip": 555,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        40
+       ],
+       [
+        58,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 40,
+      "id": 2097,
+      "key": "rotsm_555",
+      "name": "Le_Rnage_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [],
+     "receiver": [
+      {
+       "anim": "ganmen_y(DVD)",
+       "bank": "rotsm",
+       "clip": 562,
+       "damage_props": [],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2105,
+       "key": "rotsm_562",
+       "name": "ganmen_y"
+      }
+     ],
+     "req": 1639,
+     "situation": "back",
+     "thrower_motion": {
+      "anim": "ganmen_n(DVD)",
+      "bank": "rotsm",
+      "clip": 561,
+      "damage_props": [
+       [
+        32769,
+        33307,
+        60
+       ],
+       [
+        50,
+        33308,
+        100
+       ]
+      ],
+      "fmt": "0x64",
+      "hitcond_damage": 60,
+      "id": 2104,
+      "key": "rotsm_561",
+      "name": "ganmen_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    },
+    {
+     "escapes": [
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         131,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      },
+      {
+       "button_raw": 0,
+       "buttons": 0,
+       "escaper_motion": {
+        "anim": "kole_kubinuke_f2(DVD)",
+        "bank": "rotsm",
+        "clip": 551,
+        "damage_props": [],
+        "fmt": "0x64",
+        "hitcond_damage": 0,
+        "id": 2093,
+        "key": "rotsm_551",
+        "name": "Esc_Le_bb_n"
+       },
+       "from_receiver": 2092,
+       "req": [
+        [
+         132,
+         0
+        ]
+       ],
+       "thrower_escape": [
+        {
+         "anim": "kole_kubinuke_y2(DVD)",
+         "bank": "rotsm",
+         "clip": 552,
+         "damage_props": [],
+         "fmt": "0x64",
+         "hitcond_damage": 0,
+         "id": 2094,
+         "key": "rotsm_552",
+         "name": "Esc_Le_bb_y"
+        }
+       ],
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "receiver": [
+      {
+       "anim": "cble_kubiguri_y(DVD)",
+       "bank": "rotsm",
+       "clip": 550,
+       "damage_props": [
+        [
+         32769,
+         33307,
+         35
+        ],
+        [
+         54,
+         33309,
+         77
+        ],
+        [
+         87,
+         33309,
+         0
+        ]
+       ],
+       "fmt": "0x64",
+       "hitcond_damage": 0,
+       "id": 2092,
+       "key": "rotsm_550",
+       "name": "Le_bb_y"
+      }
+     ],
+     "req": 2356,
+     "situation": "front",
+     "thrower_motion": {
+      "anim": "cble_kubiguri_f(DVD)",
+      "bank": "rotsm",
+      "clip": 549,
+      "damage_props": [],
+      "fmt": "0x64",
+      "hitcond_damage": 0,
+      "id": 2091,
+      "key": "rotsm_549",
+      "name": "Le_bb_n"
+     },
+     "window": [
+      12,
+      14
+     ]
+    }
+   ],
+   "first_active": 12,
+   "id": 1858,
+   "key": "common_711",
+   "last_active": 14,
+   "name": "ThrmvBB2_R0"
+  }
+ ]
+}
