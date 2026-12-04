@@ -72,7 +72,9 @@ async function run(c) {
     // link presses at the requested parent frame (pairT is seconds of the current motion)
     const L = c.links[linkIdx];
     if (L && s.motion === path[linkIdx] && path.length === linkIdx + 1 && s.p1.pairT * 60 >= L.at) {
-      for (const p of L.presses) await pressOne(p);
+      // presses 4 harness frames (8 T7 frames, ~133 ms) apart: closer presses join one chord in input.js
+      // (CHORD_WINDOW_MS 50) and in the link matcher's chord merge (4 frames), as they would for a player
+      for (const p of L.presses) { await pressOne(p); for (let k = 0; k < 3; k++) await frame(page, S); }
       linkIdx++;
     }
     if (c.breakLink != null && broke == null && path.length === c.breakLink + 1 && s.motion === path[c.breakLink] && f === motionF0 + 1) {
