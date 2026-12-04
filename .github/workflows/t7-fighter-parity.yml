@@ -1,0 +1,95 @@
+# T7 fighter parity, one matrix job per fighter (run by hand). tools/promo-capture/pantera-parity.mjs generalized to a
+# fighter id (fighter-parity.mjs + run-fighter-parity.sh): every damaging input in the fighter's T7 source pack is
+# pressed in the real game and the clips + per-hit damage are checked against T7.
+# Read-only: it never writes into game/ and never wires a moveset. A fighter whose source has no
+# game/assets/anim/t7/<dir>/moves.pack.json yet reports NOT-WIRED (that waits on the retarget fix).
+name: t7-fighter-parity
+on:
+  workflow_dispatch:
+    inputs:
+      fighters:
+        description: 'Comma-separated WH fighter ids (e.g. pantera,yukihyo,zui)'
+        required: true
+        default: 'pantera'
+      opponent:
+        description: 'Opponent fighter id'
+        required: false
+        default: 'zen'
+      shards:
+        description: 'Browsers per fighter'
+        required: false
+        default: '4'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: tools/anim/t7_codes.json
+          sparse-checkout-cone-mode: false
+      - id: m
+        env:
+          FIGHTERS: ${{ inputs.fighters }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          codes = json.load(open('tools/anim/t7_codes.json'))['codes']
+          inc = []
+          for f in [x.strip() for x in os.environ['FIGHTERS'].split(',') if x.strip()]:
+              hit = [(c, e) for c, e in codes.items() if f in e.get('wh', [])]
+              if not hit:
+                  inc.append({'fighter': f, 'code': '', 'dir': '', 'source': 'no T7 source'}); continue
+              c, e = hit[0]
+              inc.append({'fighter': f, 'code': c, 'dir': 'king' if c == 'kin' else e.get('dir', c), 'source': e['name'] + ' T7'})
+          print('matrix=' + json.dumps({'include': inc}))
+          PY
+  parity:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: parity ${{ matrix.fighter }} (${{ matrix.source }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /game
+            !/game/assets/music
+            /tools/promo-capture
+            /tools/anim/t7_pack_graph_fill.py
+            /tools/anim/t7_codes.json
+            /roster/${{ matrix.fighter }}
+            /roster/${{ inputs.opponent }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: cd tools/promo-capture && npm init -y >/dev/null && npm i playwright@1.64.1 && npx playwright install --with-deps chromium
+      - name: Parity (${{ matrix.fighter }} vs ${{ matrix.source }})
+        env:
+          WH_URL: http://127.0.0.1:8811
+          PARITY_OPPONENT: ${{ inputs.opponent }}
+        run: |
+          set -euo pipefail
+          if [ -z "${{ matrix.dir }}" ]; then echo "${{ matrix.fighter }}: no T7 source in tools/anim/t7_codes.json" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          python3 -m http.server 8811 >/tmp/srv.log 2>&1 &
+          sleep 2
+          tools/promo-capture/run-fighter-parity.sh "${{ matrix.fighter }}" "${{ matrix.dir }}" parity-out "${{ inputs.shards }}"
+          if [ -f parity-out/NOT-WIRED ]; then echo "::notice::$(cat parity-out/NOT-WIRED)"; cat parity-out/NOT-WIRED >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          python3 tools/promo-capture/parity_report.py parity-out parity-out/parity-tests.json "${{ matrix.fighter }}" "${{ matrix.source }}" | tee parity-out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-${{ matrix.fighter }}
+          path: parity-out
+          if-no-files-found: ignore
