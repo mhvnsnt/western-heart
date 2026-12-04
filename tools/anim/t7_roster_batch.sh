@@ -27,14 +27,17 @@ while [ $# -gt 0 ]; do case "$1" in
 [ -n "$MOTHEAD" ] && [ -n "$OUT" ] && [ -n "$TKM" ] || { sed -n 2,22p "$0"; exit 2; }
 BAKE="$TKM/tkm_bake"; MANN="$(find "$TKM/TKMovesets" -name mannequin.bin | head -1)"
 [ -x "$BAKE" ] && [ -f "$MANN" ] || { echo "build tkm_bake first: tools/anim/tkmovesets2/native/build.sh $TKM" >&2; exit 2; }
-CACHE_ROOT="${CACHE_ROOT:-$OUT/.tkm-cache}"
+CACHE_ROOT="${CACHE_ROOT:-$OUT/.tkm-cache}"  # pass --cache-root outside the repo when --out is game/assets/anim/t7
 if [ "$CODES" = all ]; then CODES="$(ls "$MOTHEAD/bin" | sed -n 's/^\(.*\)mot\.bin$/\1/p' | grep -v '^test$' | tr '\n' ',')"; fi
 mkdir -p "$OUT"
 fighter_of() { echo "$FIGHTERS" | tr ',' '\n' | sed -n "s/^$1=//p" | head -1; }
 for C in $(echo "$CODES" | tr ',' ' '); do
-  D="$OUT/$C"; K="$CACHE_ROOT/$C"; mkdir -p "$D/graph-clips" "$D/throws" "$K"; T0=$(date +%s)
+  # real name + output dir from tools/anim/t7_codes.json (the dir is never an existing older folder)
+  NAME="$($PY -c "import json,sys;print(json.load(open(sys.argv[1]))['codes'][sys.argv[2]]['name'])" "$HERE/t7_codes.json" "$C" 2>/dev/null)" \
+    || { echo "$C: not in tools/anim/t7_codes.json (add its real name first)" >&2; continue; }
+  DIR="$($PY -c "import json,sys;e=json.load(open(sys.argv[1]))['codes'][sys.argv[2]];print(e.get('dir',sys.argv[2]))" "$HERE/t7_codes.json" "$C")"
+  D="$OUT/$DIR"; K="$CACHE_ROOT/$C"; mkdir -p "$D/graph-clips" "$D/throws" "$K"; T0=$(date +%s)
   F="$(fighter_of "$C")"; F="${F:-t7-$C}"
-  NAME="$($PY -c "import json,sys;d=json.load(open(sys.argv[1]));print(str(d.get('character_name','$C')).strip('[]'))" "$MOTHEAD/json/${C}mot.json" 2>/dev/null || echo "$C")"
   CHAR="$NAME (Tekken 7)"; ERR=""
   run() { "$@" >>"$K/batch.log" 2>&1 || { ERR="$ERR $(basename "$2" 2>/dev/null || echo "$1")"; return 1; }; }
   echo "== $C ($CHAR, fighter $F)" | tee -a "$K/batch.log"
