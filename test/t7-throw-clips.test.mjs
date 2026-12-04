@@ -1,9 +1,9 @@
-// Pantera T7 throw clips: standalone wh-anim/1 files + resolver (Lane 3, 2026-11-20).
-// Node only: no browser, no THREE, no model proof. Run: node --test test/t7-throw-clips.test.mjs
-// Proves the extracted clips are the real T7 motion from the graph bank (byte
-// provenance via throws/index.json), decode clean, and shaped like the
-// verified source: throwers stay on their feet (chest-up ~33.5 deg Suplex /
-// ~38.7 deg Winding Nut, never horizontal); front victims go inverted.
+// Pantera T7 throw pairs: standalone wh-anim/1 clips + pairs.json table + resolver.
+// (Lane 3 2026-11-20; rewritten 2026-12-04 for the role fix: attacker = attempt then *_n, opponent = *_y.)
+// Node only: no browser, no THREE. Run: node --test test/t7-throw-clips.test.mjs
+// Proves the table (tools/anim/t7_throw_pairs_export.py, from King's motbin reaction lists) ties every clip to
+// a file whose bytes/frames/sha256 match, the roles are the motbin's (attacker *_n, receiver *_y, escaper Esc_*_n),
+// the T7 damage / escape data come through, and the side-throw mapping follows the clips' own pair frame.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -54,108 +54,117 @@ function fkShape(rec) {
   return { n, maxPitch, maxPitchF, maxChestUp, maxChestUpF, rootYmin: Math.min(...ys), rootYmax: Math.max(...ys) };
 }
 
-const ALL_KEYS = Object.values(M.T7_THROW_PAIRS).flatMap((p) => [p.thrower.key, ...Object.values(p.victim).map((v) => v.key)]);
-const UNIQUE_KEYS = [...new Set(ALL_KEYS)];
 
-test('manifest: format + provenance hashes tie the clips to the shipped graph bank', () => {
-  assert.equal(manifest.format, 'wh-t7-throw-clips/1');
-  assert.equal(manifest.fighter, 'pantera');
-  assert.equal(manifest.graph_sha256, sha256(readFileSync(join(KING, 'graph.json'))));
-  assert.equal(manifest.bank_index_sha256, sha256(readFileSync(join(KING, 'graph-clips/index.json'))));
-  assert.equal(Object.keys(manifest.clips).length, UNIQUE_KEYS.length);
-  for (const k of UNIQUE_KEYS) assert.ok(manifest.clips[k], `manifest missing ${k}`);
-});
+const T = readJson(join(THROWS, 'pairs.json'));
+M.setT7ThrowTable(T);
+const front = (inp, ctx = {}) => M.resolveT7Throw(inp, 'front', ctx);
 
-test('standalone files: every table clip exists, parses, validates, matches the manifest', () => {
-  for (const k of UNIQUE_KEYS) {
+test('table: format + provenance, every clip file matches bytes/frames/sha256 and validates', () => {
+  assert.equal(T.format, 'wh-t7-throw-pairs/1');
+  assert.equal(T.fighter, 'pantera');
+  assert.equal(T.fps, 60);
+  assert.equal(T.graph_sha256, sha256(readFileSync(join(KING, 'graph.json'))));
+  assert.equal(T.reactions_sha256, sha256(readFileSync(join(KING, 'graph.reactions.json'))));
+  const keys = new Set();
+  for (const list of Object.values(T.inputs)) for (const e of list) for (const k of M.t7ThrowEntryKeys(e)) keys.add(k);
+  assert.deepEqual([...keys].sort(), Object.keys(T.clips).sort());
+  for (const k of keys) {
     const buf = readFileSync(join(THROWS, `${k}.json`));
     const rec = JSON.parse(buf.toString('utf8'));
     const v = M.validateT7ThrowClip(k, rec);
     assert.ok(v.ok, `${k}: ${v.errors.join('; ')}`);
-    assert.equal(sha256(buf), manifest.clips[k].sha256, `${k}: sha256 mismatch vs manifest`);
-    assert.equal(buf.length, manifest.clips[k].bytes, `${k}: byte size mismatch vs manifest`);
-    assert.equal(rec.root_t.length, manifest.clips[k].frames, `${k}: frames mismatch vs manifest`);
-    assert.equal(rec.format, 'wh-anim/1');
-    assert.equal(rec.fps, 60);
+    assert.equal(sha256(buf), T.clips[k].sha256, `${k}: sha256`);
+    assert.equal(buf.length, T.clips[k].bytes, `${k}: bytes`);
+    assert.equal(rec.root_t.length, T.clips[k].frames, `${k}: frames`);
   }
 });
 
-test('thrower shape (FK): Suplex chest-up ~33.5 deg, Winding Nut ~38.7 deg, never horizontal, root stays up', () => {
-  const s534 = fkShape(readJson(join(THROWS, 'rotsm_534.json')));
-  assert.equal(s534.n, 40);
-  assert.ok(Math.abs(s534.maxChestUp - 33.5) < 0.6, `rotsm_534 chest-up max ${s534.maxChestUp.toFixed(1)} != 33.5`);
-  assert.equal(s534.maxChestUpF, 17);
-  assert.ok(s534.maxPitch < 45, `rotsm_534 torso pitch max ${s534.maxPitch.toFixed(1)} >= 45 (horizontal)`);
-  assert.ok(s534.rootYmin >= 0.99, `rotsm_534 rootY min ${s534.rootYmin}`);
-  const s709 = fkShape(readJson(join(THROWS, 'common_709.json')));
-  assert.equal(s709.n, 40);
-  assert.ok(Math.abs(s709.maxChestUp - 38.7) < 0.6, `common_709 chest-up max ${s709.maxChestUp.toFixed(1)} != 38.7`);
-  assert.ok(s709.maxPitch < 45, `common_709 torso pitch max ${s709.maxPitch.toFixed(1)} >= 45 (horizontal)`);
-  assert.ok(s709.rootYmin >= 0.98, `common_709 rootY min ${s709.rootYmin}`);
-});
-
-test('victim shape (FK): front victims go inverted, as a thrown victim should', () => {
-  for (const [key, wantPitch] of [['rotsm_574', 116.3], ['rotsm_578', 108.6]]) {
-    const s = fkShape(readJson(join(THROWS, `${key}.json`)));
-    assert.ok(s.maxPitch > 90, `${key} torso pitch max ${s.maxPitch.toFixed(1)} <= 90 (victim never goes over)`);
-    assert.ok(Math.abs(s.maxPitch - wantPitch) < 1.0, `${key} pitch max ${s.maxPitch.toFixed(1)} != ${wantPitch}`);
-    assert.ok(s.rootYmin < 0.2, `${key} rootY min ${s.rootYmin} (victim never reaches the floor)`);
+test('roles: attacker plays the attempt then the *_n motion, the opponent the *_y receiver (motbin ReactionList)', () => {
+  const a = front('1+3');
+  assert.equal(a.attempt.name, 'ThrmvLB2_00'); assert.equal(a.attempt.key, 'common_709');
+  assert.equal(a.sit.motion.name, 'Kg_FLnage00_n'); assert.equal(a.sit.motion.key, 'rotsm_574');
+  assert.equal(a.sit.receiver.name, 'Kg_FLnage00_y'); assert.equal(a.sit.receiver.key, 'rotsm_575');
+  const b = front('2+4');
+  assert.equal(b.attempt.name, 'ThrmvRB2_00'); assert.equal(b.attempt.key, 'rotsm_534');
+  assert.equal(b.sit.motion.name, 'Kg_FRnage00_n'); assert.equal(b.sit.receiver.name, 'Kg_FRnage00_y');
+  const g = front('f,n,b,d/b,d,f+1');
+  assert.equal(g.attempt.name, 'Thrmv_B0_00');
+  assert.equal(g.sit.motion.name, 'Kg_gsw_00n'); assert.equal(g.sit.receiver.name, 'Kg_gsw_00y');
+  for (const list of Object.values(T.inputs)) for (const e of list) for (const s of Object.values(e.situations)) {
+    assert.match(s.motion.name, /n$/, `${s.motion.name} is not a thrower (_n) motion`);
+    assert.match(s.receiver.name, /y\d?$/, `${s.receiver.name} is not a receiver (_y) motion`);
+    for (const x of s.escapes) { assert.match(x.escaper.name, /^Esc_.*n$/); assert.match(x.thrower.name, /^Esc_.*y$/); }
   }
 });
 
-test('resolver: both throws resolve in all five situations; unknown input/situation -> null', () => {
-  const p13 = M.resolveT7ThrowPair('1+3', 'front');
-  assert.equal(p13.thrower.key, 'common_709');
-  assert.equal(p13.victim.key, 'rotsm_574');
-  assert.equal(p13.thrower.move, 1785);
-  assert.equal(p13.victim.move, 2125);
-  const p24 = M.resolveT7ThrowPair('2+4', 'front');
-  assert.equal(p24.thrower.key, 'rotsm_534');
-  assert.equal(p24.victim.key, 'rotsm_578');
-  assert.equal(p24.thrower.move, 1787);
-  assert.equal(p24.victim.move, 2129);
-  assert.equal(M.resolveT7ThrowPair('1+3').victim.key, 'rotsm_574'); // default situation is front
-  for (const input of ['1+3', '2+4']) {
-    for (const sit of M.T7_THROW_SITUATIONS) {
-      const r = M.resolveT7ThrowPair(input, sit);
-      assert.ok(r, `${input}/${sit} did not resolve`);
-      assert.equal(r.situation, sit);
-    }
+test('T7 damage and escapes: 1+3/2+4 35 and breakable by 1 or 2 in f1-15; Giant Swing 65 breakable by 1 only', () => {
+  for (const inp of ['1+3', '2+4']) {
+    const r = front(inp);
+    assert.equal(r.sit.damage.total, 35);
+    assert.deepEqual(M.t7ThrowBreaks(r.sit).map((b) => [b.input, b.windowSec]), [['1', [0, 0.25]], ['2', [0, 0.25]]]);
   }
-  assert.equal(M.resolveT7ThrowPair('1+3', 'left').victim.key, 'rotsm_588');
-  assert.equal(M.resolveT7ThrowPair('2+4', 'back').victim.key, 'rotsm_594');
-  assert.equal(M.resolveT7ThrowPair('2+4', 'air').victim.key, 'rotsm_716');
-  assert.equal(M.resolveT7ThrowPair('1+2', 'front'), null);
-  assert.equal(M.resolveT7ThrowPair('1+3', 'sideways'), null);
-  assert.equal(M.resolveT7ThrowPair('', 'front'), null);
-  assert.equal(M.resolveT7ThrowPair(null), null);
+  const ev = M.t7ThrowDamageEvents(front('1+3').sit);
+  assert.equal(ev.length, 1); assert.equal(ev[0].amount, 35); assert.equal(ev[0].tSec, 61 / 60);
+  const g = front('f,n,b,d/b,d,f+1');
+  assert.equal(g.sit.damage.total, 65);
+  assert.deepEqual(M.t7ThrowBreaks(g.sit).map((b) => b.input), ['1']);
+  assert.deepEqual(M.t7ThrowDamageEvents(g.sit).map((e) => e.amount), [45, 20]);
 });
 
-test('loader: stub fetch loads both records of a pair; missing/invalid -> null (T3 fallback contract)', async () => {
+test('entry selection: requirements gate (back-turned 1+3, b,n,f+1+2 needs a back-turned opponent)', () => {
+  assert.equal(M.t7ThrowEntry(null, '1+3', {}).attempt.name, 'ThrmvLB2_00');
+  assert.equal(M.t7ThrowEntry(null, '1+3', { selfBackturned: true }).attempt.name, 'ThrmvBB2_L0');
+  assert.equal(M.t7ThrowEntry(null, 'b,n,f+1+2', {}), null);
+  assert.equal(M.t7ThrowEntry(null, 'b,n,f+1+2', { opponentBackturned: true }).attempt.name, 'Thrmv_B0_01');
+  assert.equal(M.t7ThrowEntry(null, 'df+2+3', {}).attempt.name, M.t7ThrowEntry(null, 'd/f+2+3', {}).attempt.name);
+  assert.equal(M.t7ThrowEntry(null, '1+2', {}), null);
+  assert.equal(M.t7ThrowEntry(null, '', {}), null);
+  assert.equal(M.resolveT7Throw('1+3', 'sideways'), null);
+  for (const sit of M.T7_THROW_SITUATIONS) assert.ok(M.resolveT7Throw('1+3', sit), `1+3/${sit}`);
+});
+
+test('situation: attacker position relative to the receiver facing (left = receiver left, three.js frame)', () => {
+  const o = { x: 0, z: 0 }, f = { x: 1, z: 0 }; // receiver faces +x; its left (fz, -fx) = (0, -1)
+  assert.equal(M.t7ThrowSituation(o, f, { x: 1, z: 0 }), 'front');
+  assert.equal(M.t7ThrowSituation(o, f, { x: -1, z: 0 }), 'back');
+  assert.equal(M.t7ThrowSituation(o, f, { x: 0, z: -1 }), 'left');
+  assert.equal(M.t7ThrowSituation(o, f, { x: 0, z: 1 }), 'right');
+});
+
+test('pair frame (from the clips): front thrower starts ahead-negative on the forward axis; left thrower on -lateral', () => {
+  const r13 = readJson(join(THROWS, 'rotsm_574.json')), y13 = readJson(join(THROWS, 'rotsm_575.json'));
+  assert.ok(r13.root_t[0][0] - y13.root_t[0][0] < -0.9, 'front thrower is not in front of the receiver');
+  const rl = readJson(join(THROWS, 'rotsm_588.json')), yl = readJson(join(THROWS, 'rotsm_589.json'));
+  assert.ok(rl.root_t[0][2] - yl.root_t[0][2] < -0.5, 'left thrower is not on the receiver left (-lateral)');
+  // World: a receiver facing +x has its left at -z; t7PairPos puts the left thrower there.
+  const pf = M.t7PairFrame({ x: 1, z: 0 });
+  const p = M.t7PairPos({ x: 0, z: 0 }, pf, rl, 0, yl.root_t[0]);
+  assert.ok(p.z < -0.5, `left thrower world z ${p.z}`);
+  const q = M.t7PairPos({ x: 0, z: 0 }, pf, r13, 0, y13.root_t[0]);
+  assert.ok(q.x > 0.9, `front thrower world x ${q.x} (must stand in front of a +x-facing receiver)`);
+});
+
+test('shape (FK): attempt clips stay on their feet; front receivers go over', () => {
+  for (const k of ['common_709', 'rotsm_534']) {
+    const s = fkShape(readJson(join(THROWS, `${k}.json`)));
+    assert.equal(s.n, 40); assert.ok(s.maxPitch < 45, `${k} pitch ${s.maxPitch}`);
+  }
+  for (const k of ['rotsm_575', 'rotsm_579']) {
+    const s = fkShape(readJson(join(THROWS, `${k}.json`)));
+    assert.ok(s.maxPitch > 90, `${k} receiver pitch max ${s.maxPitch.toFixed(1)} <= 90`);
+  }
+});
+
+test('loader: stub fetch loads a clip; missing/invalid -> null', async () => {
   const stubFetch = async (path) => ({ ok: true, json: async () => readJson(join(ROOT, 'game', path)) });
-  const pair = await M.loadT7ThrowPair('2+4', 'front', stubFetch);
-  assert.ok(pair);
-  assert.equal(pair.throwerRecord.root_t.length, 40);
-  assert.equal(pair.victimRecord.root_t.length, 138);
-  const failFetch = async () => ({ ok: false, json: async () => null });
-  // '1+3' front (common_709 + rotsm_574) has not been cached yet, so the
-  // failing fetch is really exercised here — not the cache.
-  assert.equal(await M.loadT7ThrowPair('1+3', 'front', failFetch), null);
+  const rec = await M.loadT7ThrowClip('rotsm_575', stubFetch);
+  assert.equal(rec.root_t.length, 130);
+  assert.equal(M.getT7ThrowClipRecord('rotsm_575').root_t.length, 130);
   assert.equal(await M.loadT7ThrowClip('rotsm_99999', stubFetch), null);
-  // rotsm_590 has not been cached yet either, so the bad record is really validated.
   const badFetch = async () => ({ ok: true, json: async () => ({ format: 'nope' }) });
   assert.equal(await M.loadT7ThrowClip('rotsm_590', badFetch), null);
-});
-
-test('validator: rejects bad records instead of passing them through', () => {
   const good = readJson(join(THROWS, 'rotsm_534.json'));
-  assert.ok(M.validateT7ThrowClip('rotsm_534', good).ok);
-  const nan = JSON.parse(JSON.stringify(good));
-  nan.rot_xyzw.Hips[0] = [0, 0, 0, NaN];
+  const nan = JSON.parse(JSON.stringify(good)); nan.rot_xyzw.Hips[0] = [0, 0, 0, NaN];
   assert.ok(!M.validateT7ThrowClip('rotsm_534', nan).ok);
-  const wrongFrames = JSON.parse(JSON.stringify(good));
-  wrongFrames.root_t = wrongFrames.root_t.slice(0, 39);
-  assert.ok(!M.validateT7ThrowClip('rotsm_534', wrongFrames).ok);
   assert.ok(!M.validateT7ThrowClip('rotsm_534', null).ok);
-  assert.ok(!M.validateT7ThrowClip('rotsm_534', { format: 'wh-anim/1' }).ok);
 });

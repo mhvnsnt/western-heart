@@ -1,158 +1,186 @@
 /* ============================================================
-   WESTERN HEART — t7-throw-clips.js (Tekken 7 throw-pair clips)
+   WESTERN HEART — t7-throw-clips.js (Tekken 7 throw pairs)
    Pure T7 throw wiring: no THREE, no window, no fetch at import
    time, so node can test it headlessly (same discipline as
-   t3-throw.js). The thrower + victim clips for Pantera's 1+3 /
-   2+4, extracted from the baked T7 graph bank
-   (game/assets/anim/t7/king/graph-clips/, wh-t7-graph-clips/1)
-   into standalone wh-anim/1 files under
-   game/assets/anim/t7/king/throws/ — one file per clip, so the
-   throw path loads two small files instead of the whole 57 MB
-   bank (ensureT7Graph loads all 10 shards; the default game
-   must not).
+   t3-throw.js).
 
-   SOURCE (all from game/assets/anim/t7/king/graph.json,
-   verified 2026-11-20, main 0bc373e0):
-     1+3 -> move 1785 ThrmvLB2_00, bank common, clip 709,
-            anim naco_tukami2l(DVD), 40f @60fps, first_active 12
-     2+4 -> move 1787 ThrmvRB2_00, bank rotsm, clip 534,
-            anim msco_rtukami(DVD), 40f @60fps, first_active 12
-   Both moves are throw-class (damage == 0x4000, the exact throw
-   marker fighter.js uses) and their cancel lists, at the connect
-   window [12, 14], name the VICTIM's reaction move — five rows,
-   one per throw direction. The requirement-list ids behind them
-   (graph.requirements) are:
-     2594 = [[3, 1536]]  -> FRONT reactions (FL/FR nage, dmg 35)
-     1610 = [[5, 1536]]  -> LEFT reactions (Lnage)
-     1612 = [[6, 1536]]  -> RIGHT reactions (Rnage, dmg 42)
-     1614 = [[4, 1536]]  -> BACK reactions (BL/BR nage, dmg 60)
-     2598 = [[27, 2536]] -> AIR reactions (AirDragon/AirHizaj)
-   That mapping is PROVEN from the data, not labelled: across
-   all 43 throw-class moves in the graph, req 2594 always points
-   at a front (*F*nage / throw-specific front) reaction, 1610
-   always at *Lnage*, 1612 always at *Rnage*, 1614 always at
-   *B*nage, 2598 always at *Air*. (The exe note in
-   docs/proof/2026-11-10/t7-requirements/README.md agrees:
-   "Throw-side cases 2..16 compare the id with a computed throw
-   direction".) The front damage 35 on both FL/FR nage moves is
-   the documented front-throw damage. The victim clips are the
-   reactions KING's graph carries for a victim of King's throw;
-   they are King's own rotsm-bank animations (the same bank the
-   thrower clips come from), applied to the victim's rig.
+   SOURCE: game/assets/anim/t7/king/throws/pairs.json
+   (wh-t7-throw-pairs/1), written by
+   tools/anim/t7_throw_pairs_export.py from King's own motbin:
+   graph.json + graph.commands.json (which input reaches which
+   throw attempt) + graph.reactions.json (tools/anim/
+   t7_graph_import.py --reactions: throw motion HitCondition ->
+   ReactionList receiver, TekkenMods 'Reaction List' /
+   TKMovesets2 tk_reaction). Nothing in this file is typed per
+   throw.
 
-   UNPROVEN, flagged not guessed: which physical side "left" /
-   "right" is (the names only say L/R; the engine's computed
-   throw direction is not in the shipped data). The caller maps
-   its quadrant to a situation string; the front default — the
-   only case the live game uses today — needs no left/right call.
-   A playtest must confirm the victim does not mirror on side
-   throws before side situations are trusted live.
+   ROLES (2026-12-04, fixes the Lane 5 inversion): the ATTACKER
+   plays the attempt (e.g. ThrmvLB2_00, common_709) and, on
+   connect, the throw MOTION (Kg_FLnage00_n, rotsm_574); the
+   OPPONENT plays the RECEIVER (Kg_FLnage00_y, rotsm_575) from the
+   same frame. Lane 5 played the attempt on the attacker and the
+   attacker's own throw motion on the opponent. On escape the
+   thrown fighter plays escapes[i].escaper (Esc_*_n) and the
+   attacker escapes[i].thrower (Esc_*_y).
 
-   T7-FIRST RULE: when these clips load, they are the DEFAULT
-   pair for Pantera 1+3 / 2+4. When they do not load (fetch
-   fails, file missing, validation fails), resolution returns
-   null and the caller keeps the T3 pair (rows 415/417 +
-   victims 3018/3051) — the working fallback. Nothing here
-   invents motion: an unknown input or situation returns null.
-
-   TIMING (documented limit, same as the DW Surge Kit swap in
-   fighter.js _bindThrowPair): the pair clock, anchors, damage
-   time and break windows stay the T3 pair's. The T7 thrower
-   clips are 40f; the T7 front victim clips are 130f (1+3) /
-   138f (2+4) — longer than the T3 pair — so frames past the
-   pair duration are cut by the pair clock, and the thrower
-   finishes before the victim. What the thrower does after its
-   clip ends (hold last frame vs blend to idle) is the
-   integration's call, not this module's.
+   PAIR FRAME (from the clips themselves): a throw's two clips are
+   authored in one frame. The receiver starts at the origin facing
+   back along the pair axis (hips yaw ~180); root_t x is the pair
+   forward axis and root_t z the pair lateral axis (the applier's
+   hips track carries travel 90 deg off the body — t3anims.js
+   T7_MOVES). Checked on the data: the 1+3 thrower starts at
+   x = -1.17 facing +forward (receiver ahead of it); the LEFT
+   side throw (requirement 5) thrower starts at z = -0.80 with
+   hips yaw +90 and the RIGHT one (6) at z = +0.80 with yaw -90,
+   both facing the receiver. With body +Z = pair forward and
+   body +X = pair lateral (glTF: faces +Z, character left = +X),
+   the receiver (facing -Z) has its LEFT at -X, so requirement 5
+   'Throw Hit Left Side' = attacker on the receiver's left.
    ============================================================ */
 
-/** Asset dir for the standalone throw clips (page-relative, like t3-throw.js loadThrowTables). */
+/** Asset dir for the throw clips + pair table (page-relative). */
 export const T7_THROW_CLIP_DIR = 'assets/anim/t7/king/throws/';
+export const T7_THROW_TABLE = T7_THROW_CLIP_DIR + 'pairs.json';
+export const T7_THROW_FPS = 60;
 
-/** Situations a T7 throw can connect in (the five cancel rows). */
-export const T7_THROW_SITUATIONS = ['front', 'left', 'right', 'back', 'air'];
+/** Standing throw situations the table carries. */
+export const T7_THROW_SITUATIONS = ['front', 'back', 'left', 'right'];
 
 /** The 21 bones every T7 king clip carries (skeleton.json). */
 export const T7_THROW_BONES = ['Hips', 'Spine', 'Chest', 'Neck', 'Head',
   'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase',
   'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand', 'RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase'];
 
-/*
- * Pair table. Thrower: graph move id + clip key + frames. Victim: per
- * situation, graph move id + clip key + frames + the nage move's own
- * damage (the throw damage T7 books on the reaction; the WH move's own
- * damage still rules — MOD decision 2026-10-24, same as T3).
- */
-export const T7_THROW_PAIRS = {
-  '1+3': {
-    thrower: { key: 'common_709', move: 1785, name: 'ThrmvLB2_00', anim: 'naco_tukami2l(DVD)', bank: 'common', clip: 709, frames: 40, fps: 60, firstActive: 12 },
-    victim: {
-      front: { key: 'rotsm_574', move: 2125, name: 'Kg_FLnage00_n', anim: 'nakg_nagexx0a_f(DVD)', bank: 'rotsm', clip: 574, frames: 130, fps: 60, damage: 35 },
-      left: { key: 'rotsm_588', move: 2135, name: 'Kg_Lnage_n', anim: 'nagexx2d_n(DVD)', bank: 'rotsm', clip: 588, frames: 226, fps: 60, damage: 0 },
-      right: { key: 'rotsm_590', move: 2137, name: 'Kg_Rnage_n', anim: 'V_kgnc_n(DVD)', bank: 'rotsm', clip: 590, frames: 160, fps: 60, damage: 42 },
-      back: { key: 'rotsm_592', move: 2139, name: 'Kg_BLnage_n', anim: 'skkg_kebi_b(DVD)', bank: 'rotsm', clip: 592, frames: 203, fps: 60, damage: 60 },
-      air: { key: 'rotsm_718', move: 2276, name: 'Kg_AirHizaj_n', anim: 'sukg_skyhizaj_n(DVD)', bank: 'rotsm', clip: 718, frames: 155, fps: 60, damage: 30 },
-    },
-  },
-  '2+4': {
-    thrower: { key: 'rotsm_534', move: 1787, name: 'ThrmvRB2_00', anim: 'msco_rtukami(DVD)', bank: 'rotsm', clip: 534, frames: 40, fps: 60, firstActive: 12 },
-    victim: {
-      front: { key: 'rotsm_578', move: 2129, name: 'Kg_FRnage00_n', anim: 'kjkg_brain_f(DVD)', bank: 'rotsm', clip: 578, frames: 138, fps: 60, damage: 35 },
-      left: { key: 'rotsm_588', move: 2135, name: 'Kg_Lnage_n', anim: 'nagexx2d_n(DVD)', bank: 'rotsm', clip: 588, frames: 226, fps: 60, damage: 0 },
-      right: { key: 'rotsm_590', move: 2137, name: 'Kg_Rnage_n', anim: 'V_kgnc_n(DVD)', bank: 'rotsm', clip: 590, frames: 160, fps: 60, damage: 42 },
-      back: { key: 'rotsm_594', move: 2141, name: 'Kg_BRnage_n', anim: 'bk_cob_n(DVD)', bank: 'rotsm', clip: 594, frames: 240, fps: 60, damage: 60 },
-      air: { key: 'rotsm_716', move: 2274, name: 'Kg_AirDragon_n', anim: 'sukg_skydora_n(DVD)', bank: 'rotsm', clip: 716, frames: 90, fps: 60, damage: 0 },
-    },
-  },
-};
+/* ---- table ---- */
+let _table = null, _tableP = null;
+/** The loaded pair table (sync), or null. */
+export function getT7ThrowTable() { return _table; }
+/** Set the table directly (tests / tools). */
+export function setT7ThrowTable(t) { _table = t || null; _tableP = t ? Promise.resolve(t) : null; return _table; }
+/** Load pairs.json once (cached); resolves null on any failure. Never throws. */
+export function loadT7ThrowTable(fetchFn) {
+  if (_tableP) return _tableP;
+  _tableP = (async () => {
+    try {
+      const f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
+      if (!f) return null;
+      const res = await f(T7_THROW_TABLE);
+      if (!res.ok) return null;
+      const t = await res.json();
+      if (!t || t.format !== 'wh-t7-throw-pairs/1' || !t.inputs) return null;
+      _table = t; return t;
+    } catch (e) { return null; }
+  })();
+  _tableP.then((t) => { if (!t) _tableP = null; }).catch(() => { _tableP = null; });
+  return _tableP;
+}
 
-/**
- * Resolve the T7 pair for one throw input + situation.
- * Returns { input, situation, thrower, victim } (table entries,
- * never invented) or null — unknown input, unknown situation, or
- * a missing table entry. Null means "T7 unavailable": the caller
- * keeps the T3 pair. Default situation is 'front' (the live
- * game's front throw).
- */
-export function resolveT7ThrowPair(input, situation = 'front') {
-  const pair = T7_THROW_PAIRS[input];
-  if (!pair) return null;
-  if (!T7_THROW_SITUATIONS.includes(situation)) return null;
-  const victim = pair.victim[situation];
-  if (!victim) return null;
-  return { input, situation, thrower: pair.thrower, victim };
+/** Input notation in the table's spelling: 'df+2+3' / 'D/F+2+3' -> 'd/f+2+3'; '*+1+3' -> '1+3'. */
+export function t7ThrowNorm(input) {
+  let s = String(input || '').toLowerCase().replace(/\s+/g, '');
+  if (s.startsWith('*+')) s = s.slice(2);
+  return s.replace(/(^|[^a-z/])([du])([fb])(?=\+|,|$)/g, '$1$2/$3');
 }
 
 /**
- * WH throw quadrant (t3-throw.js throwQuadrant: 0 front, 1 side1,
- * 2 back, 3 side3) -> T7 situation, or null when this lane does
- * NOT wire the T7 pair for that quadrant. Front and back resolve
- * from the graph bank's own pairing; left/right return null —
- * which physical side "left"/"right" is is UNPROVEN (see the
- * module header), so side throws keep the T3 pair; air has no
- * quadrant signal on the throw path, so it also keeps T3.
+ * The table entry one input fires, or null. ctx: { selfBackturned, opponentBackturned }.
+ * An entry fires only when every requirement it carries holds; among those, the most specific
+ * (most requirements) wins — e.g. 1+3 back-turned (ThrmvBB2_L0) over the plain 1+3 (ThrmvLB2_00).
  */
-export function t7SituationForQuadrant(quadrant) {
-  if (quadrant === 0) return 'front';
-  if (quadrant === 2) return 'back';
-  return null;
+export function t7ThrowEntry(table, input, ctx = {}) {
+  const t = table || _table;
+  const list = t && t.inputs && t.inputs[t7ThrowNorm(input)];
+  if (!list || !list.length) return null;
+  const ok = (e) => (e.requires || []).every((r) => (r === 'self_backturned' ? !!ctx.selfBackturned
+    : r === 'opponent_backturned' ? !!ctx.opponentBackturned : false));
+  const c = list.filter((e) => ok(e) && Object.keys(e.situations || {}).length);
+  if (!c.length) return null;
+  c.sort((a, b) => (b.requires || []).length - (a.requires || []).length);
+  return c[0];
 }
 
-/** Asset path for one standalone throw clip. */
+/**
+ * Which side of the RECEIVER the attacker is on, from world positions and the receiver's facing
+ * vector (unit, x/z). Front/back by the facing cone (|angle| <= 45 deg front, >= 135 back); sides by
+ * the receiver's left vector (cos y, -sin y) for a facing (sin y, cos y), the three.js / glTF frame.
+ */
+export function t7ThrowSituation(receiverPos, receiverFacing, attackerPos) {
+  let dx = attackerPos.x - receiverPos.x, dz = attackerPos.z - receiverPos.z;
+  const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+  const fx = receiverFacing.x, fz = receiverFacing.z;
+  const dot = dx * fx + dz * fz;
+  if (dot >= Math.SQRT1_2) return 'front';
+  if (dot <= -Math.SQRT1_2) return 'back';
+  const left = dx * fz + dz * -fx; // receiver left = (fz, -fx)
+  return left > 0 ? 'left' : 'right';
+}
+
+/** Resolve one throw: { input, entry, attempt, situation, sit } or null (no entry / no such situation). */
+export function resolveT7Throw(input, situation = 'front', ctx = {}, table = null) {
+  const entry = t7ThrowEntry(table, input, ctx);
+  if (!entry) return null;
+  const sit = entry.situations[situation];
+  if (!sit) return null;
+  return { input: t7ThrowNorm(input), entry, attempt: entry.attempt, situation, sit };
+}
+
+/** Break inputs of a situation: [{ input, windowSec: [t0, t1] }] (T7 receiver frames, 60 fps). Empty = unbreakable. */
+export function t7ThrowBreaks(sit) {
+  return ((sit && sit.escapes) || []).filter((e) => e.button).map((e) => ({
+    input: e.button, windowSec: [Math.max(0, (e.window[0] - 1) / T7_THROW_FPS), e.window[1] / T7_THROW_FPS], escape: e }));
+}
+
+/** Damage events [{ tSec, amount, who }] in pair time. A 'hitcond' event (no frame) lands on the receiver's last frame. */
+export function t7ThrowDamageEvents(sit) {
+  if (!sit || !sit.damage) return [];
+  const end = Math.max(sit.motion.frames || 0, sit.receiver.frames || 0) / T7_THROW_FPS;
+  return sit.damage.events.map((e) => ({ tSec: e.frame == null ? end : e.frame / T7_THROW_FPS, amount: e.amount, who: e.who }))
+    .sort((a, b) => a.tSec - b.tSec);
+}
+
+/** Pair duration in seconds (the longer of the two clips). */
+export function t7ThrowDurationSec(a, b) {
+  return Math.max(a.frames || 0, b.frames || 0) / T7_THROW_FPS;
+}
+
+/**
+ * Shared pair frame anchored on the receiver: receiver at `anchor`, facing world vector `receiverFacing`.
+ * Body +Z (pair forward) = -receiverFacing; body +X = (Zw.z, 0, -Zw.x). Returns { Zw, Xw, yaw } where yaw is
+ * the world yaw both fighters' roots take (the clips' own hips yaw turns each body).
+ */
+export function t7PairFrame(receiverFacing) {
+  const Zw = { x: -receiverFacing.x, z: -receiverFacing.z };
+  const Xw = { x: Zw.z, z: -Zw.x };
+  return { Zw, Xw, yaw: Math.atan2(Zw.x, Zw.z) };
+}
+
+/** World x/z of a fighter at clip frame f of record `rec`, in pair frame `pf` anchored at `anchor`; o = receiver root_t[0]. */
+export function t7PairPos(anchor, pf, rec, f, o) {
+  const rt = rec.root_t[Math.max(0, Math.min(f, rec.root_t.length - 1))];
+  const fwd = rt[0] - o[0], lat = rt[2] - o[2];
+  return { x: anchor.x + pf.Zw.x * fwd + pf.Xw.x * lat, z: anchor.z + pf.Zw.z * fwd + pf.Xw.z * lat };
+}
+
+/** Asset path for one throw clip. */
 export function t7ThrowClipPath(key) {
   return `${T7_THROW_CLIP_DIR}${key}.json`;
 }
 
+/** Every clip key one entry can play (attempt, each situation's pair, each escape pair). */
+export function t7ThrowEntryKeys(entry) {
+  const ks = new Set([entry.attempt.key]);
+  for (const s of Object.values(entry.situations || {})) {
+    ks.add(s.motion.key); ks.add(s.receiver.key);
+    for (const e of s.escapes || []) { ks.add(e.escaper.key); ks.add(e.thrower.key); }
+  }
+  return [...ks];
+}
+
 /**
- * Structural validation of one standalone wh-anim/1 throw clip
- * record (the same checks the node probe runs, minus FK shape).
- * Returns { ok: true, errors: [] } or { ok: false, errors: [...] }. Never throws.
- * Shape (FK chest-bend / root-Y) is verified by
- * test/t7-throw-clips.test.mjs, not here: the runtime loader must
- * stay cheap, and a structurally valid record from the bank is
- * already shape-proven at extraction time.
+ * Structural validation of one standalone wh-anim/1 throw clip record.
+ * Returns { ok, errors }. Never throws. Frame count checked against the table when it is loaded.
  */
-export function validateT7ThrowClip(key, rec) {
+export function validateT7ThrowClip(key, rec, table = null) {
   const errors = [];
   if (!rec || typeof rec !== 'object') return { ok: false, errors: ['not an object'] };
   if (rec.format !== 'wh-anim/1') errors.push(`format ${rec.format} != wh-anim/1`);
@@ -187,16 +215,16 @@ export function validateT7ThrowClip(key, rec) {
     const t = rootT[f];
     if (!Array.isArray(t) || t.length !== 3 || t.some((v) => typeof v !== 'number' || !Number.isFinite(v))) { errors.push(`root_t[${f}] is not 3 finite numbers`); break; }
   }
-  const table = Object.values(T7_THROW_PAIRS).flatMap((p) => [p.thrower, ...Object.values(p.victim)]).find((c) => c.key === key);
-  if (table && n !== table.frames) errors.push(`frames ${n} != table ${table.frames} for ${key}`);
-  if (table && rec.t7_source && rec.t7_source.clip !== table.clip) errors.push(`t7_source.clip ${rec.t7_source.clip} != table ${table.clip}`);
+  const t = table || _table;
+  const meta = t && t.clips && t.clips[key];
+  if (meta && n !== meta.frames) errors.push(`frames ${n} != table ${meta.frames} for ${key}`);
   return errors.length ? { ok: false, errors } : { ok: true, errors: [] };
 }
 
-/* ---- loaders (browser fetch; cached; never throw) ---- */
+/* ---- clip loaders (browser fetch; cached; never throw) ---- */
 const _clipCache = new Map();
-const _clipRecords = new Map(); // key -> resolved record (sync read of the async cache)
-/** One standalone throw clip record that already loaded, or null (not loaded yet / failed). Sync read only — never triggers a fetch; the throw bind path (fighter.js _bindThrowPair is sync) swaps the T7 pair in from this cache, and keeps the T3 pair when it is empty. */
+const _clipRecords = new Map();
+/** One clip record that already loaded, or null. Sync read only — never triggers a fetch. */
 export function getT7ThrowClipRecord(key) {
   return _clipRecords.get(key) || null;
 }
@@ -214,19 +242,16 @@ export async function loadT7ThrowClip(key, fetchFn) {
       return rec;
     } catch (e) { return null; }
   })();
-  p.then((rec) => { if (rec) _clipRecords.set(key, rec); }).catch(() => {});
+  p.then((rec) => { if (rec) _clipRecords.set(key, rec); else _clipCache.delete(key); }).catch(() => { _clipCache.delete(key); });
   _clipCache.set(key, p);
   return p;
 }
-
-/** Both records of a resolved T7 pair, or null (unresolved input/situation, or either clip unavailable/invalid). */
-export async function loadT7ThrowPair(input, situation = 'front', fetchFn) {
-  const pair = resolveT7ThrowPair(input, situation);
-  if (!pair) return null;
-  const [thrower, victim] = await Promise.all([
-    loadT7ThrowClip(pair.thrower.key, fetchFn),
-    loadT7ThrowClip(pair.victim.key, fetchFn),
-  ]);
-  if (!thrower || !victim) return null;
-  return { ...pair, throwerRecord: thrower, victimRecord: victim };
+/** Load the table, then every clip of every entry (background preload at fighter bind). Resolves the table or null. */
+export async function preloadT7Throws(fetchFn) {
+  const t = await loadT7ThrowTable(fetchFn);
+  if (!t) return null;
+  const keys = new Set();
+  for (const list of Object.values(t.inputs)) for (const e of list) for (const k of t7ThrowEntryKeys(e)) keys.add(k);
+  await Promise.all([...keys].map((k) => loadT7ThrowClip(k, fetchFn)));
+  return t;
 }

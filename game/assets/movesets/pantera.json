@@ -39858,6 +39858,117 @@
    },
    "note": "Mid; on block -9. Animation UNMAPPED (no verified T3 row; runtime match/donor fallback plays best-available clip). Recovery templated from f,F+4, not MOD.",
    "input_lp": "f,F+LK3"
+  },
+  "1+3~t7.throw": {
+   "name": "KING T7 Kg_FLnage00_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Kg_FLnage00_n",
+    "front_receiver": "Kg_FLnage00_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "KING T7 Kg_FRnage00_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_534",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_534",
+    "requires": [],
+    "front_motion": "Kg_FRnage00_n",
+    "front_receiver": "Kg_FRnage00_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f,n,b,d/b,d,f+1~t7.throw": {
+   "name": "KING T7 Kg_gsw_00n (Thrmv_B0_00)",
+   "input": "f,n,b,d/b,d,f+1",
+   "startup": 0.1667,
+   "active": 0.0167,
+   "recovery": 0.5,
+   "damage": 65,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:rotsm_546",
+   "input_slots": [
+    "f,n,b,d/b,d,f+1"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B0_00",
+    "attempt_key": "rotsm_546",
+    "requires": [],
+    "front_motion": "Kg_gsw_00n",
+    "front_receiver": "Kg_gsw_00y",
+    "front_damage": 65,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -39875,7 +39986,7 @@
   "1+2+3+4": "1+2+3+4",
   "1+2,1": "1+2,1",
   "1+2,3": "1+2,3",
-  "1+3": "1+3~t8.king",
+  "1+3": "1+3~t7.throw",
   "1+3,1": "1+3,1",
   "1+4": "1+4",
   "1+4,1": "1+4,1",
@@ -39892,7 +40003,7 @@
   "2": "2~t8.king",
   "2+3": "2+3_t8",
   "2+3,1": "2+3,1",
-  "2+4": "2+4~t8.king",
+  "2+4": "2+4~t7.throw",
   "2+4,1": "2+4,1",
   "2,1": "2,1~t8.king",
   "3": "3~t8.king",
@@ -40213,7 +40324,7 @@
   "f,f,n,2": "f,f,n,2",
   "f,hcf+1": "f,hcf+1",
   "f,hcf+2": "f,hcf+2",
-  "f,n,b,d/b,d,f+1": "f,n,b,d/b,d,f+1",
+  "f,n,b,d/b,d,f+1": "f,n,b,d/b,d,f+1~t7.throw",
   "f,n,b,d/b,d,f+1,1": "f,n,b,d/b,d,f+1,1",
   "f,n,d,D/F": "f,n,d,D/F",
   "f,n,d,D/F+1": "f,n,d,D/F+1",
@@ -190241,6 +190352,31 @@
       "to_clip": "kgkb_s3_raprk",
       "reason": "leftover_t8_throw_knock",
       "from_knock": 6.5
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t8.king",
+      "from_name": "Winding Nut",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t8.king",
+      "from_name": "Suplex",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "f,n,b,d/b,d,f+1",
+      "from": "f,n,b,d/b,d,f+1",
+      "from_name": "PANTERA f,n,b,d/b,d,f+1 throw (T3 king r280)",
+      "to": "f,n,b,d/b,d,f+1~t7.throw"
      }
     ]
    }
