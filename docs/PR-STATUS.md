@@ -4,7 +4,7 @@
 
 **37 open PRs — 🟢 ready to merge: 1 · 🔴 failing: 16 · ⏳ running: 1 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 37 are drafts)
 
-_Generated 2026-12-04 18:44 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-04 18:52 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -17,8 +17,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 🟢 ready to merge | [#1878](https://github.com/mhvnsnt/western-heart/pull/1878) Pantera: King T7 chain throws, Arm Breaker chain (CD+1+4 > Triple Arm Breaker / Head Jamme | ready | mhvnsnt / `feat/t7-chain-arm-breaker-20261204` | `79318e0` | `main` | ✅ | ✅ | ✅ | ✅ | 11✅ | mergeable (clean) | 2026-12-04 17:54 UTC |
-| ⏳ running | [#1881](https://github.com/mhvnsnt/western-heart/pull/1881) Pantera T7 throws: pose fix (receiver lift in thrower space/scale + hand-contact IK, UE5 C | ready | mhvnsnt / `fix/t7-throw-pose-warp-20261204` | `6d2830b` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 3✅ 8⏳ | mergeable (blocked) | 2026-12-04 18:43 UTC |
-| 🔴 failing | [#1880](https://github.com/mhvnsnt/western-heart/pull/1880) T7 roster batch tooling: native TKMovesets2 bake, King check within 1e-5, fighter parity w | ready | mhvnsnt / `feat/t7-roster-batch-20261204` | `778e1de` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 2⏳ | mergeable (unstable) | 2026-12-04 18:39 UTC |
+| ⏳ running | [#1881](https://github.com/mhvnsnt/western-heart/pull/1881) Pantera T7 throws: pose fix (receiver lift in thrower space/scale + hand-contact IK, UE5 C | ready | mhvnsnt / `fix/t7-throw-pose-warp-20261204` | `f0b130d` | `main` | ✅ | ✅ | ⏳ | ⏳ | 3✅ 4⏳ | mergeable (blocked) | 2026-12-04 18:51 UTC |
+| 🔴 failing | [#1880](https://github.com/mhvnsnt/western-heart/pull/1880) T7 roster batch tooling: native TKMovesets2 bake, King check within 1e-5, fighter parity w | ready | mhvnsnt / `feat/t7-roster-batch-20261204` | `778e1de` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 1⏳ | mergeable (unstable) | 2026-12-04 18:39 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1835](https://github.com/mhvnsnt/western-heart/pull/1835) canon(chordz): Kutz Chordz — one fighter, two names; two halves are one personality; model | ready | mhvnsnt / `lane/kutz-chordz-canon-20261122` | `4cc7135` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (clean) | 2026-11-22 17:13 UTC |
 | 🔴 failing | [#1818](https://github.com/mhvnsnt/western-heart/pull/1818) VM sweep: TNA Impact PS2 (3.5GB rar, split) | ready | mhvnsnt / `muse/vm-sweep-tna-2026-11-21` | `56c358a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-21 18:07 UTC |
