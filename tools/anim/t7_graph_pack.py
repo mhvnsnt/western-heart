@@ -65,7 +65,10 @@ def main():
     os.makedirs(os.path.join(a.cache, 'root'), exist_ok=True)
     missing = [k for k in order if not os.path.exists(os.path.join(a.cache, k + '.json'))]
     if missing: sys.exit('bake cache is missing %d reachable clips (run t7_graph_bake.py first): %s' % (len(missing), missing[:10]))
-    if not os.environ.get('T7_EXE'): sys.exit('T7_EXE=<TekkenGame-Win64-Shipping.exe> is required (0x64 root channels)')
+    need_root = [k for k in order if not os.path.exists(os.path.join(a.cache, 'root', k + '.json'))]
+    if need_root and not os.environ.get('T7_EXE'):
+        sys.exit('T7_EXE=<TekkenGame-Win64-Shipping.exe> is required for %d uncached 0x64 root channels '
+                 '(tools/anim/t7_tkm_bake.py writes them without the exe)' % len(need_root))
     jobs = []
     for k in order:
         bank, clip = k.rsplit('_', 1)
