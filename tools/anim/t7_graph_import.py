@@ -26,7 +26,17 @@ Kept raw on purpose (meaning not decoded, never guessed): cancel_extradata value
 requirement conditions.
 
 usage: python3 tools/anim/t7_graph_import.py --mothead <GRE>/teardown/tekken7-steam/tkdata/mothead --code kin \
-         --out game/assets/anim/t7/king/graph.json [--coverage docs/proof/.../coverage.json]
+         --out game/assets/anim/t7/king/graph.json [--coverage docs/proof/.../coverage.json] \
+         [--reactions game/assets/anim/t7/king/graph.reactions.json]
+
+Reaction-list pass (--reactions, 2026-12-04): graph.json keeps only cancels, so the throw RECEIVER (the move the
+opponent plays) is not in it. T7 delivers it through the throw motion's HitCondition -> ReactionList (TekkenMods
+'Reaction List'; TKMovesets2 tk_reaction; both receiver and throw motion live in the THROWER's moveset). For every
+throw-class move (hit-condition damage 0x4000) this pass records each throw-hit connect cancel (requirement conditions
+3..34, names from TKMovesets2 editor_t7_requirements), the throw motion it reaches, that motion's ReactionList receiver,
+the receiver's escape cancels (Esc_* moves) and the escape's own ReactionList partner, plus the raw damage properties
+(0x821b Enable Scaled Damage amount, 0x821c Hit (Opponent) / 0x821d Hit (Self) with their raw starting frames;
+TKMovesets2 editor_t7_properties). It writes graph.reactions.json and leaves graph.json byte-identical.
 Deterministic: same inputs -> byte-identical output (the source sha256s are recorded in the file)."""
 import argparse, hashlib, json, os, struct, sys
 
@@ -51,7 +61,7 @@ def sha(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--mothead', required=True); ap.add_argument('--code', required=True)
-    ap.add_argument('--out', required=True); ap.add_argument('--coverage')
+    ap.add_argument('--out', required=True); ap.add_argument('--coverage'); ap.add_argument('--reactions')
     a = ap.parse_args()
     mb = Motbin(a.mothead, a.code)
     G = mb.G; raw = mb.js['raw']
@@ -124,6 +134,7 @@ def main():
     print('graph', a.out, 'moves', len(moves), 'cancel rows (groups inlined)', ncan, 'requirements', len(used_reqs),
           'sequences', len(seqs), 'bytes', os.path.getsize(a.out))
     if a.coverage: coverage(graph, a.coverage)
+    if a.reactions: reactions(graph, raw, a.reactions)
 
 
 def resolve(graph, mid):
@@ -173,6 +184,100 @@ def coverage(graph, out):
                                graph['moves'][m]['fmt'] for m in seen}.items(), key=str)]}
     json.dump(rep, open(out, 'w'), indent=1, sort_keys=True)
     print('coverage', json.dumps({k: v for k, v in rep.items() if k not in ('requirement_conditions_used', 'reachable_moves', 'reachable_clips')}))
+
+
+THROW_HIT = {3: 'front', 4: 'back', 5: 'left', 6: 'right', 7: 'front_crouch', 8: 'back_crouch', 9: 'left_crouch',
+             10: 'right_crouch', 11: 'front_faceup', 12: 'back_faceup', 13: 'left_faceup', 14: 'right_faceup',
+             15: 'front_facedown', 16: 'back_facedown', 17: 'left_facedown', 18: 'right_facedown',
+             27: 'air_front_faceup', 28: 'air_back_faceup', 29: 'air_left_faceup', 30: 'air_right_faceup',
+             31: 'air_front_facedown', 32: 'air_back_facedown', 33: 'air_left_facedown', 34: 'air_right_facedown'}
+THROW_CLASS = 0x4000
+REACTION_KEYS = ('default_moveid', 'standing_moveid', 'crouch_moveid', 'counterhit_moveid', 'crouch_counterhit_moveid',
+                 'left_side_moveid', 'crouch_left_side_moveid', 'right_side_moveid', 'crouch_right_side_moveid',
+                 'backturned_moveid', 'crouch_backturned_moveid', 'block_moveid', 'crouch_block_moveid')
+DMG_AMOUNT, DMG_HIT_OPP, DMG_HIT_SELF = 0x821b, 0x821c, 0x821d
+
+
+def reactions(graph, raw, out):
+    """graph.reactions.json: thrower -> throw motion -> receiver (+ escape pair) for every throw-class move."""
+    mv, HC, RX, R, EP = raw['moves'], raw['hit_conditions'], raw['reactions'], raw['requirements'], raw['extra_move_properties']
+    G = graph['moves']
+    placeholder = {i for i, m in enumerate(mv) if set(m['name']) <= {'_'}}  # '___________' empty reaction slot
+
+    def hc_rows(i):
+        rows = []
+        while 0 <= i < len(HC):
+            h = HC[i]; rx = RX[h['reactions_idx']] if 0 <= h['reactions_idx'] < len(RX) else {}
+            got = {k: rx[k] for k in REACTION_KEYS if k in rx and 0 < rx[k] < len(mv) and rx[k] not in placeholder}
+            req = []
+            j = h['requirements_idx']
+            while 0 <= j < len(R) and R[j]['condition'] != REQ_END: req.append([R[j]['condition'], R[j]['param']]); j += 1
+            rows.append({'damage': h['damage'], 'req': req, 'reactions': got})
+            if not req: break
+            i += 1
+        return rows
+
+    def receiver_of(mid):
+        ids = sorted({v for r in hc_rows(mv[mid]['hit_condition_idx']) for v in r['reactions'].values()})
+        return ids
+
+    def props(mid):
+        rows, i = [], mv[mid]['extra_prop_idx']
+        while 0 <= i < len(EP):
+            e = EP[i]
+            if not e['id'] and not e['starting_frame'] and not e['value']: break
+            if e['id'] in (DMG_AMOUNT, DMG_HIT_OPP, DMG_HIT_SELF): rows.append([e['starting_frame'], e['id'], e['value']])
+            i += 1
+        return rows
+
+    def clip(mid):
+        m = G[mid]
+        return {'id': mid, 'name': m['name'], 'anim': m['anim'], 'bank': m['bank'], 'clip': m['clip'], 'fmt': m['fmt'],
+                'key': '%s_%s' % (m['bank'], m['clip']) if m['clip'] is not None else None,
+                'hitcond_damage': m['damage'], 'damage_props': props(mid)}
+
+    throws, need = [], set()
+    for t in G:
+        if t['damage'] != THROW_CLASS: continue
+        conns = []
+        for r in t['cancels']:
+            req = graph['requirements'].get(str(r[5]), [])
+            sit = [THROW_HIT[c] for c, _ in req if c in THROW_HIT]
+            if not sit: continue
+            n = resolve(graph, r[9])
+            if n >= len(G): continue
+            rec = receiver_of(n)
+            row = {'situation': sit[0], 'req': r[5], 'window': [r[6], r[7]], 'thrower_motion': clip(n),
+                   'receiver': [clip(x) for x in rec], 'escapes': []}
+            need.add(n); need.update(rec)
+            for y in rec:
+                for c in G[y]['cancels']:
+                    e = resolve(graph, c[9])
+                    if e < len(G) and G[e]['name'].startswith('Esc'):
+                        ereq = graph['requirements'].get(str(c[5]))
+                        if ereq is None:
+                            j, ereq = c[5], []
+                            while 0 <= j < len(R) and R[j]['condition'] != REQ_END: ereq.append([R[j]['condition'], R[j]['param']]); j += 1
+                        partner = receiver_of(e)
+                        row['escapes'].append({'from_receiver': y, 'req': ereq, 'window': [c[6], c[7]],
+                                               'buttons': c[2], 'button_raw': c[15],
+                                               'escaper_motion': clip(e), 'thrower_escape': [clip(x) for x in partner]})
+                        need.add(e); need.update(partner)
+            conns.append(row)
+        throws.append({'id': t['id'], 'name': t['name'], 'anim': t['anim'], 'key': '%s_%s' % (t['bank'], t['clip']),
+                       'first_active': t['first_active'], 'last_active': t['last_active'], 'connects': conns})
+    rep = {'format': 'wh-t7-graph-reactions/1', 'graph_sha256': hashlib.sha256(json.dumps(graph, separators=(',', ':'), sort_keys=True).encode()).hexdigest(),
+           'source': graph['source'],
+           'semantics': {'path': 'throw motion HitCondition -> ReactionList -> receiver move (TekkenMods Reaction List; TKMovesets2 tk_reaction)',
+                         'situations': 'TKMovesets2 editor_t7_requirements conditions 3..34 (Throw Hit <dir> (<posture>))',
+                         'damage_props': '[starting_frame_raw, id, value]: 0x821b Enable Scaled Damage (amount), 0x821c Hit with Scaled Damage (Opponent) (percent), 0x821d Hit with Scaled Damage (Self) (percent); TKMovesets2 editor_t7_properties. starting_frame flag bits kept raw.',
+                         'roles': 'thrower plays the throw-class move then thrower_motion; the opponent plays receiver; on escape the escaper plays escaper_motion and the thrower thrower_escape'},
+           'throws': throws,
+           'clips_to_bake': sorted({'%s_%s' % (G[m]['bank'], G[m]['clip']) for m in need if G[m]['clip'] is not None}),
+           'moves_to_bake': sorted(need)}
+    with open(out, 'w') as f: json.dump(rep, f, indent=1, sort_keys=True)
+    print('reactions', out, 'throw-class moves', len(throws), 'connects', sum(len(t['connects']) for t in throws),
+          'clips', len(rep['clips_to_bake']))
 
 
 if __name__ == '__main__':
