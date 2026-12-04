@@ -691,6 +691,10 @@ export const T7_STANCES = {
   // bound banks are their own T7-sourced banks (T3_BANKS raven / luckychloe above).
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
+  // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
+  yukihyo: { bank: 'king', dir: 'assets/anim/t7/aki/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
 };
 const _t7stance = {}; // fighterId -> { bank, skelId, clip }
 async function loadT7Stance(fid, def, THREE) {
@@ -737,6 +741,10 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
    0xC8 values, then they take the same proven 0xC8 bake as every stance. Purple Rain and Chordz the same way
    (2026-11-01). */
 export const T7_MOVES = {
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py; <dir>wire.json): Yukihyo <- Armor King,
+  // Demonio <- Jin (shared code: own pack). Same loader, same retarget, same exact-damage path as Pantera.
+  yukihyo: { bank: 'king', dir: 'assets/anim/t7/aki/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.demonio.pack.json' },
   negativo: { bank: 'bryan', dir: 'assets/anim/t7/negan/' },
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   purplerain: { bank: 'jin', dir: 'assets/anim/t7/lee/' },
