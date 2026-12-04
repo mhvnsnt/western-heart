@@ -64,3 +64,18 @@ test('command-throw breaks from the motbin (2026-12-04): receiver cancels gated 
     assert.deepEqual(M.t7ThrowBreaks(e.situations.front).map((b) => b.input), [btn], `${slot}: table break`);
   }
 });
+
+test('part 2B (2026-12-04): u+1+2 / u/b+1+2 neck throw, b,n,f+1+2 only on a back-turned opponent', () => {
+  for (const s of ['u+1+2', 'u/b+1+2']) {
+    const r = MS.moves[MS.slots[s]];
+    assert.equal(r.t7_throw.attempt, 'Thrmv_B3_00', s); assert.equal(r.throw_break, '1+2', s);
+  }
+  const b = MS.moves[MS.slots['b,n,f+1+2']];
+  assert.equal(b.t7_throw.attempt, 'Thrmv_B0_01');
+  assert.deepEqual(b.t7_throw.requires, ['opponent_backturned']); // King motbin req 99 'Opponent facing Backwards'
+  assert.equal(M.t7ThrowEntry(null, 'b,n,f+1+2', {}), null, 'no throw on a facing opponent');
+  const e = M.t7ThrowEntry(null, 'b,n,f+1+2', { opponentBackturned: true });
+  assert.equal(e.situations.back.damage.total, 75); assert.deepEqual(e.situations.back.escapes, []);
+  // the facing fallback (fighter.js T7 throw state gate) plays the last press's own row
+  assert.ok(MS.slots['f+1+2'] && !MS.moves[MS.slots['f+1+2']].t7_throw);
+});
