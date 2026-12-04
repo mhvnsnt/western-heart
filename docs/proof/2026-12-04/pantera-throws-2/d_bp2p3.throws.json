@@ -1,0 +1,109 @@
+{
+ "results": [
+  {
+   "input": "d/b+2+3",
+   "expect": {
+    "attempt": "rotsm_551",
+    "motion": "rotsm_624",
+    "receiver": "rotsm_625",
+    "damage": 15,
+    "escapes": [
+     {
+      "button": "1+2",
+      "escaper": "rotsm_24",
+      "thrower": "rotsm_27"
+     }
+    ]
+   },
+   "land": {
+    "input": "d/b+2+3",
+    "mode": "land",
+    "btn": null,
+    "connectFrame": 5,
+    "broke": null,
+    "hits": [
+     15
+    ],
+    "total": 15,
+    "p1": [
+     "t7throw_pantera_rotsm_551@rig",
+     "t7throw_pantera_rotsm_624@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_625@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/n1/d_bp2p3/d_b+2+3-land.trace.json"
+   },
+   "goodBreaks": [
+    {
+     "input": "d/b+2+3",
+     "mode": "break",
+     "btn": "1+2",
+     "connectFrame": 5,
+     "broke": true,
+     "hits": [],
+     "total": 0,
+     "p1": [
+      "t7throw_pantera_rotsm_551@rig",
+      "t7throw_pantera_rotsm_624@rig",
+      "t7throw_pantera_rotsm_27@rig"
+     ],
+     "p2": [
+      "t7throw_pantera_rotsm_625@rig",
+      "t7throw_pantera_rotsm_24@rig"
+     ],
+     "traceFile": "/workspace/focus-nov27/throws-proof/n1/d_bp2p3/d_b+2+3-break-1+2.trace.json"
+    }
+   ],
+   "goodBreak": {
+    "input": "d/b+2+3",
+    "mode": "break",
+    "btn": "1+2",
+    "connectFrame": 5,
+    "broke": true,
+    "hits": [],
+    "total": 0,
+    "p1": [
+     "t7throw_pantera_rotsm_551@rig",
+     "t7throw_pantera_rotsm_624@rig",
+     "t7throw_pantera_rotsm_27@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_625@rig",
+     "t7throw_pantera_rotsm_24@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/n1/d_bp2p3/d_b+2+3-break-1+2.trace.json"
+   },
+   "wrongBreak": {
+    "input": "d/b+2+3",
+    "mode": "break",
+    "btn": "1",
+    "connectFrame": 5,
+    "broke": false,
+    "hits": [
+     15
+    ],
+    "total": 15,
+    "p1": [
+     "t7throw_pantera_rotsm_551@rig",
+     "t7throw_pantera_rotsm_624@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_625@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/n1/d_bp2p3/d_b+2+3-break-1.trace.json"
+   },
+   "verdict": {
+    "land_pair": true,
+    "land_damage": true,
+    "good_break_escapes": true,
+    "good_break_buttons": [
+     "1+2"
+    ],
+    "wrong_break_lands": true
+   }
+  }
+ ],
+ "logs": [],
+ "errors": []
+}

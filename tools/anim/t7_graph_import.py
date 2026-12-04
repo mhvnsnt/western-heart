@@ -196,6 +196,7 @@ REACTION_KEYS = ('default_moveid', 'standing_moveid', 'crouch_moveid', 'counterh
                  'left_side_moveid', 'crouch_left_side_moveid', 'right_side_moveid', 'crouch_right_side_moveid',
                  'backturned_moveid', 'crouch_backturned_moveid', 'block_moveid', 'crouch_block_moveid')
 DMG_AMOUNT, DMG_HIT_OPP, DMG_HIT_SELF = 0x821b, 0x821c, 0x821d
+ESC_BTN_REQ = (131, 132, 133)  # TKMovesets2 editor_t7_requirements: Pressed ONLY Left / Right / Left + Right Punch
 
 
 def reactions(graph, raw, out):
@@ -253,11 +254,15 @@ def reactions(graph, raw, out):
             for y in rec:
                 for c in G[y]['cancels']:
                     e = resolve(graph, c[9])
-                    if e < len(G) and G[e]['name'].startswith('Esc'):
-                        ereq = graph['requirements'].get(str(c[5]))
-                        if ereq is None:
-                            j, ereq = c[5], []
-                            while 0 <= j < len(R) and R[j]['condition'] != REQ_END: ereq.append([R[j]['condition'], R[j]['param']]); j += 1
+                    if e >= len(G): continue
+                    ereq = graph['requirements'].get(str(c[5]))
+                    if ereq is None:
+                        j, ereq = c[5], []
+                        while 0 <= j < len(R) and R[j]['condition'] != REQ_END: ereq.append([R[j]['condition'], R[j]['param']]); j += 1
+                    # an escape is a receiver cancel into an Esc_* move, or (2026-12-04) one gated on a throw-break
+                    # button requirement (131/132/133 'Pressed ONLY ...'): King's command throws break into the shared
+                    # nuke30_n / nuke36_n escape (Bco_nuke_n), which the name test alone missed
+                    if G[e]['name'].startswith('Esc') or any(cnd in ESC_BTN_REQ for cnd, _ in ereq):
                         partner = receiver_of(e)
                         row['escapes'].append({'from_receiver': y, 'req': ereq, 'window': [c[6], c[7]],
                                                'buttons': c[2], 'button_raw': c[15],
