@@ -20,7 +20,7 @@ Outputs (into --out, e.g. <dir>/throws/):
 
 Damage events (TKMovesets2 editor_t7_properties): 0x821b 'Enable Scaled Damage' sets the amount; 0x821c 'Hit with
 Scaled Damage (Opponent)' on the thrower motion and 0x821d '... (Self)' on the receiver deal amount * value / 100 at
-that frame of that clip. A motion with no such property deals its hit-condition damage at the receiver's last frame
+that frame of that clip; a 0x821c/0x821d row with value 0 deals the remainder of the amount. A motion with no such property deals its hit-condition damage at the receiver's last frame
 (recorded as 'hitcond'). Escape buttons: requirement 131/132/133 ('Pressed ONLY Left Punch' / 'Right Punch' /
 'Left + Right Punch', TKMovesets2 editor_t7_requirements) or the escape cancel's own pressed buttons.
 Stance requirements kept for the runtime: 72 'Character Backturned', 99 'Opponent facing Backwards'. Rows gated on
@@ -49,12 +49,16 @@ def norm(n):
 
 def events(clip, who):
     """[{who, frame, amount}] from the clip's raw damage properties."""
-    out, amt = [], None
+    out, amt, dealt = [], None, 0.0
     for f, pid, val in clip['damage_props']:
-        if pid == AMOUNT: amt = val
-        elif pid in (HIT_OPP, HIT_SELF) and amt is not None and val:
+        if pid == AMOUNT: amt, dealt = val, 0.0
+        elif pid in (HIT_OPP, HIT_SELF) and amt is not None:
+            # value 0 closes the list and deals the REMAINDER of the amount (published T7 data: Argentina Backbreaker
+            # 40 = 50% at f140 + rest at f142; Triple Arm Breaker 30; Rolling Death Cradle 26 + 44 = 70)
+            x = round(amt * val / 100, 3) if val else round(amt - dealt, 3)
+            if x <= 0: continue
             if f >= 0x8000: sys.exit('%s: damage hit on flagged frame 0x%x (not interpreted)' % (clip['name'], f))
-            out.append({'who': who, 'frame': f, 'amount': round(amt * val / 100, 3), 'prop': hex(pid)})
+            out.append({'who': who, 'frame': f, 'amount': x, 'prop': hex(pid)}); dealt += x
     return out
 
 
