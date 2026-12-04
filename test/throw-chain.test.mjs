@@ -129,8 +129,19 @@ function versus(banked = true) {
   return [a, v];
 }
 
-test('paired 1+3 vs banked victim: damage at the file damage frame, ends idle/knockdown', () => {
+// The T3 FILE-pair tests below (paired 1+3, break, wrong break) check the T3 pair mechanics, which other T3-bank
+// fighters still use. Pantera's 1+3 is a King T7 throw row (t7_throw_slot_fix.py --throws, 2026-12-04) and a T7
+// throw row never takes a T3 King pair (owner rule: no T3 King on Pantera), so the attacker here keeps Pantera's
+// moveset and T3 king bank but is not a T7-throw fighter (char id outside T7_THROW_FIGHTERS).
+function t3FilePairVersus() {
   const [a, v] = versus(true);
+  a.char = { id: 'pantera-t3-file-pair-probe' };
+  assert.ok(!F.T7_THROW_FIGHTERS.has(a.char.id));
+  return [a, v];
+}
+
+test('paired 1+3 vs banked victim: damage at the file damage frame, ends idle/knockdown', () => {
+  const [a, v] = t3FilePairVersus();
   const hp0 = v.hp;
   const pair = connectThrow(a, v, '1+3');
   assert.ok(pair.pair, 'pair selected');
@@ -218,7 +229,7 @@ test('AB1 stage chain: first-link damage is NOT dropped when the chain starts (r
 });
 
 test('break inside the window starts the escape pair; no damage either side; thrower knocked down', () => {
-  const [a, v] = versus(true);
+  const [a, v] = t3FilePairVersus();
   const hpA0 = a.hp, hpV0 = v.hp;
   connectThrow(a, v, '1+3');
   seedEscapeActions(v, a, a._throwPair);
@@ -239,7 +250,7 @@ test('break inside the window starts the escape pair; no damage either side; thr
 });
 
 test('wrong break input and correct input outside the window are rejected', () => {
-  const [a, v] = versus(true);
+  const [a, v] = t3FilePairVersus();
   connectThrow(a, v, '1+3');
   assert.equal(v.tryThrowBreak('2'), false, 'wrong break input rejected');
   for (let i = 0; i < 25; i++) tickPair(a, v);

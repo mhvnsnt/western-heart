@@ -20,3 +20,15 @@ Contact sheet: `contact-sheet-pr-a.png` (columns: land +12, land +30, correct br
 Breaks come from the motbin: the receivers cancel into the shared escape `nuke30_n` / `nuke36_n` (Bco_nuke_n) under
 requirement 132 / 133 (TKMovesets2 editor_t7_requirements 'Pressed ONLY Right Punch' / 'Left + Right Punch'), which
 `t7_graph_import.py --reactions` now records (it only looked at Esc_* names before).
+
+## PR B: u/b+1+2, u+1+2, b,n,f+1+2
+
+| Input | T7 move | WH damage | T7 damage | Correct break(s) | Wrong break |
+|---|---|---|---|---|---|
+| u/b+1+2 | Thrmv_B3_00 -> Kg_neck_n / Kg_neck_y (551, 616/617) | 30 | 30 | 1+2 -> nuke36 pair, 0 dmg | 1: lands 30 |
+| u+1+2 | Thrmv_B3_00 neck throw (same motbin row target as u/b+1+2) | 30 | 30 | 1+2 -> nuke36 pair, 0 dmg | 1: lands 30 |
+| b,n,f+1+2 (opponent back-turned) | Thrmv_B0_01 -> back connect Kg_BCnage_n / _y (546, 596/597) | 75 | 75 | none: the back connect has no escape in the motbin | 1: lands 75 |
+| b,n,f+1+2 (opponent facing) | no throw: King's motbin gates Thrmv_B0_01 on req 99 'Opponent facing Backwards' | f+1+2 Shadow Lariat fires (`bnf-facing.gate-probe.json`), no pair, no T3 stand-in | | | |
+
+Harness for the back-turned run: `THROW_OPP_BT=1 THROW_SIT=back`. Contact sheet for all six: `contact-sheet.png`
+(the b,n,f+1+2 "correct break" cell is empty because the data has none).

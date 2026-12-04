@@ -32,6 +32,9 @@ const reset = async (side) => { await page.evaluate((side) => { const g = window
     // side tests: turn Zen so Pantera stands on Zen's left / right / back (Zen's facing vector is what the situation reads)
     if (side === 'left' || side === 'right' || side === 'back') { b._harnessSide = side; }
   }, side);
+  // THROW_OPP_BT=1 (2026-12-04, b,n,f+1+2: King's motbin gates the attempt on req 99 'Opponent facing Backwards'):
+  // the opponent is back-turned when the input is pressed
+  if (process.env.THROW_OPP_BT) await page.evaluate(() => { window.__game.p2._bt = true; });
   for (let i = 0; i < 3; i++) await frame(page, S); };
 async function press(input) {
   const toks = input.split(',');
@@ -70,7 +73,8 @@ async function run(input, mode, btn) {
 const results = [];
 for (const input of INPUTS) {
   const e = (T.inputs[input] || []).find((x) => !(x.requires || []).length) || (T.inputs[input] || [])[0];
-  const fr = e && e.situations.front;
+  const SIT = process.env.THROW_SIT || 'front'; // the situation the data expects for this setup (THROW_OPP_BT: see README)
+  const fr = e && e.situations[SIT];
   const good = fr && fr.escapes.length ? fr.escapes[0].button : null;
   const wrong = ['1', '2', '1+2'].find((b) => !(fr ? fr.escapes.map((x) => x.button) : []).includes(b));
   const exp = fr ? { attempt: e.attempt.key, motion: fr.motion.key, receiver: fr.receiver.key, damage: fr.damage.total,

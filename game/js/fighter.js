@@ -2410,7 +2410,10 @@ export class Fighter {
         console.log(`[WH-THROW] ${attacker.char.id} ${attacker.attackName}: T7 ${situation} pair ${t7 ? 'clips not loaded' : 'not in data'} — legacy lock`);
       }
     }
-    const pair = attacker && !(attacker._t7ThrowEntryFor(attacker.attackName, this, move || attacker.attack))
+    // A T7 throw row (it carries a 't7_throw' block) never takes the T3 file pair, even when its T7 entry does not
+    // resolve here (stance requirement no longer holding): owner rule, no T3 King on a T7 fighter.
+    const t7Row = attacker && T7_THROW_FIGHTERS.has(attacker.char && attacker.char.id) && (move || attacker.attack) && (move || attacker.attack).t7_throw;
+    const pair = attacker && !t7Row && !(attacker._t7ThrowEntryFor(attacker.attackName, this, move || attacker.attack))
       ? attacker._throwPairFor(move, this) : null;
     if (pair && pair.pair && attacker._bindThrowPair(pair.pair, this)) {
       attacker._startThrowPair(pair.pair, this);
@@ -2537,6 +2540,12 @@ export class Fighter {
     if (!t) return null;
     const opp = opponent || this._opp || null;
     return t7ThrowEntry(t, input, { selfBackturned: !!this._bt, opponentBackturned: !!(opp && opp._bt) });
+  }
+  /* Does a T7 throw row's stance requirement (t7_throw.requires, pairs.json STATE_REQ) hold right now? */
+  _t7ThrowReqHolds(move, opponent = null) {
+    const req = (move && move.t7_throw && move.t7_throw.requires) || [];
+    const opp = opponent || this._opp || null;
+    return req.every((r) => (r === 'self_backturned' ? !!this._bt : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
   }
   /* Retarget one T7 throw clip (King skeleton, this fighter's T7 base) onto fighter `f` as 't7throw:<key>'.
      Returns the action name or null (record / skeleton not loaded yet, or no rig). Never throws. */
@@ -3428,6 +3437,16 @@ export class Fighter {
     // holds; otherwise the input plays the fighter's default move for that notation.
     if (move && move.t3Condition != null && !t3ConditionHolds(move.t3Condition, this, this._opp, notation)) {
       move = getRealMove(this._movesetId, notation, { noLoadout: true }) || MOVES[name] || MOVES[notation];
+    }
+    // T7 throw state gate (2026-12-04, Pantera b,n,f+1+2): a T7 throw row whose attempt the motbin gates on a state
+    // (t7_throw.requires; King's b,n,f+1+2 -> Thrmv_B0_01 under req 99 'Opponent facing Backwards') fires only while
+    // that state holds. Otherwise T7 has no throw on the sequence and its last press is read on its own, so the input
+    // plays that press's row (b,n,f+1+2 -> f+1+2). Never a T3 King stand-in (owner rule).
+    if (move && move.t7_throw && !this._t7ThrowReqHolds(move)) {
+      const tail = notation.split(',').pop();
+      const alt = tail !== notation ? getRealMove(this._movesetId, tail) : null;
+      if (!alt || (alt.t7_throw && !this._t7ThrowReqHolds(alt))) return false;
+      move = alt; notation = tail;
     }
     if (!move) {
       // Last resort: moveset JSONs failed to load - map Tekken buttons to base moves
