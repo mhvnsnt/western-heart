@@ -1,0 +1,134 @@
+{
+ "results": [
+  {
+   "input": "2+4",
+   "expect": {
+    "attempt": "rotsm_534",
+    "motion": "rotsm_578",
+    "receiver": "rotsm_579",
+    "damage": 35,
+    "escapes": [
+     {
+      "button": "1",
+      "escaper": "rotsm_582",
+      "thrower": "rotsm_583"
+     },
+     {
+      "button": "2",
+      "escaper": "rotsm_582",
+      "thrower": "rotsm_583"
+     }
+    ]
+   },
+   "land": {
+    "input": "2+4",
+    "mode": "land",
+    "btn": null,
+    "connectFrame": 5,
+    "broke": null,
+    "hits": [
+     35
+    ],
+    "total": 35,
+    "p1": [
+     "t7throw_pantera_rotsm_534@rig",
+     "t7throw_pantera_rotsm_578@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_579@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/r5/2+4/2+4-land.trace.json"
+   },
+   "goodBreaks": [
+    {
+     "input": "2+4",
+     "mode": "break",
+     "btn": "1",
+     "connectFrame": 5,
+     "broke": true,
+     "hits": [],
+     "total": 0,
+     "p1": [
+      "t7throw_pantera_rotsm_534@rig",
+      "t7throw_pantera_rotsm_578@rig",
+      "t7throw_pantera_rotsm_583@rig"
+     ],
+     "p2": [
+      "t7throw_pantera_rotsm_579@rig",
+      "t7throw_pantera_rotsm_582@rig"
+     ],
+     "traceFile": "/workspace/focus-nov27/throws-proof/r5/2+4/2+4-break-1.trace.json"
+    },
+    {
+     "input": "2+4",
+     "mode": "break",
+     "btn": "2",
+     "connectFrame": 5,
+     "broke": true,
+     "hits": [],
+     "total": 0,
+     "p1": [
+      "t7throw_pantera_rotsm_534@rig",
+      "t7throw_pantera_rotsm_578@rig",
+      "t7throw_pantera_rotsm_583@rig"
+     ],
+     "p2": [
+      "t7throw_pantera_rotsm_579@rig",
+      "t7throw_pantera_rotsm_582@rig"
+     ],
+     "traceFile": "/workspace/focus-nov27/throws-proof/r5/2+4/2+4-break-2.trace.json"
+    }
+   ],
+   "goodBreak": {
+    "input": "2+4",
+    "mode": "break",
+    "btn": "1",
+    "connectFrame": 5,
+    "broke": true,
+    "hits": [],
+    "total": 0,
+    "p1": [
+     "t7throw_pantera_rotsm_534@rig",
+     "t7throw_pantera_rotsm_578@rig",
+     "t7throw_pantera_rotsm_583@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_579@rig",
+     "t7throw_pantera_rotsm_582@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/r5/2+4/2+4-break-1.trace.json"
+   },
+   "wrongBreak": {
+    "input": "2+4",
+    "mode": "break",
+    "btn": "1+2",
+    "connectFrame": 5,
+    "broke": false,
+    "hits": [
+     35
+    ],
+    "total": 35,
+    "p1": [
+     "t7throw_pantera_rotsm_534@rig",
+     "t7throw_pantera_rotsm_578@rig"
+    ],
+    "p2": [
+     "t7throw_pantera_rotsm_579@rig"
+    ],
+    "traceFile": "/workspace/focus-nov27/throws-proof/r5/2+4/2+4-break-1+2.trace.json"
+   },
+   "verdict": {
+    "land_pair": true,
+    "land_damage": true,
+    "good_break_escapes": true,
+    "good_break_buttons": [
+     "1",
+     "2"
+    ],
+    "wrong_break_lands": true
+   }
+  }
+ ],
+ "logs": [],
+ "errors": []
+}

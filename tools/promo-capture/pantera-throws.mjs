@@ -90,7 +90,7 @@ for (const input of INPUTS) {
   out.verdict = {
     land_pair: ok(land), land_damage: exp && Math.abs(land.total - exp.damage) < 0.01,
     good_break_escapes: out.goodBreaks.length ? out.goodBreaks.every((g) => { const x = exp.escapes.find((e) => e.button === g.btn);
-      return g.broke === true && g.total === 0 && has(g.p2, x.escaper) && has(g.p1, x.thrower); }) : (goods.length ? null : 'unbreakable in data'),
+      return g.broke === true && g.total === 0 && has(g.p2, x.escaper) && has(g.p1, x.thrower); }) : (process.env.THROW_SKIP_BREAKS ? 'skipped (THROW_SKIP_BREAKS)' : goods.length ? null : 'unbreakable in data'),
     good_break_buttons: out.goodBreaks.map((g) => g.btn),
     wrong_break_lands: out.wrongBreak ? (out.wrongBreak.broke === false && Math.abs(out.wrongBreak.total - exp.damage) < 0.01) : null,
   };
