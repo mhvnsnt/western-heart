@@ -1,4 +1,4 @@
-# T7 fighter parity, one matrix job per fighter (run by hand). tools/promo-capture/pantera-parity.mjs generalized to a
+# T7 fighter parity, one matrix job per fighter (run by hand, or on a pull_request that touches a wired T7 pack). tools/promo-capture/pantera-parity.mjs generalized to a
 # fighter id (fighter-parity.mjs + run-fighter-parity.sh): every damaging input in the fighter's T7 source pack is
 # pressed in the real game and the clips + per-hit damage are checked against T7.
 # Read-only: it never writes into game/ and never wires a moveset. A fighter whose source has no
@@ -19,37 +19,81 @@ on:
         description: 'Browsers per fighter'
         required: false
         default: '4'
+  # Wiring PRs get parity without a dispatch (the PAT may not dispatch workflows): any PR that changes a wired pack
+  # (moves.pack.json / moves.<fighter>.pack.json / throws/) under game/assets/anim/t7/, the generic wiring tool, or
+  # this file. The plan job maps the changed t7 dirs to fighter ids through tools/anim/t7_codes.json; a PR label
+  # 'parity:<fighter id>' adds that fighter. A PR whose changes map to no fighter runs no parity job.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - 'game/assets/anim/t7/*/moves.pack.json'
+      - 'game/assets/anim/t7/*/moves.*.pack.json'
+      - 'game/assets/anim/t7/*/throws/**'
+      - 'game/assets/anim/t7/*/wire.json'
+      - 'tools/moveset-merge/t7_fighter_wire.py'
+      - '.github/workflows/t7-fighter-parity.yml'
 permissions:
   contents: read
+  pull-requests: read
+concurrency:
+  group: t7-fighter-parity-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
           sparse-checkout: tools/anim/t7_codes.json
           sparse-checkout-cone-mode: false
+      - id: files
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/pulls/$PR/files" --jq '.[].filename' > /tmp/changed.txt
+          gh api "repos/${{ github.repository }}/issues/$PR/labels" --jq '.[].name' > /tmp/labels.txt
+          wc -l /tmp/changed.txt /tmp/labels.txt
       - id: m
         env:
           FIGHTERS: ${{ inputs.fighters }}
+          EVENT: ${{ github.event_name }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
+          import json, os, re
           codes = json.load(open('tools/anim/t7_codes.json'))['codes']
+          fighters = [x.strip() for x in (os.environ.get('FIGHTERS') or '').split(',') if x.strip()]
+          if os.environ.get('EVENT') == 'pull_request':
+              # changed game/assets/anim/t7/<dir>/... -> every WH fighter id whose T7 code uses that dir
+              # (moves.<fighter>.pack.json names its own fighter); labels parity:<id> add fighters
+              bydir = {}
+              for c, e in codes.items():
+                  bydir.setdefault('king' if c == 'kin' else e.get('dir', c), []).extend(
+                      w for w in e.get('wh', []) if re.fullmatch(r'[a-z0-9-]+', w))
+              for path in open('/tmp/changed.txt').read().split():
+                  m = re.match(r'game/assets/anim/t7/([^/]+)/(?:moves\.([a-z0-9-]+)\.pack\.json$)?', path)
+                  if not m: continue
+                  fighters += [m.group(2)] if m.group(2) else bydir.get(m.group(1), [])
+              fighters += [l.split(':', 1)[1].strip() for l in open('/tmp/labels.txt').read().split('\n') if l.startswith('parity:')]
+              fighters = list(dict.fromkeys(f for f in fighters if f))
           inc = []
-          for f in [x.strip() for x in os.environ['FIGHTERS'].split(',') if x.strip()]:
+          for f in fighters:
               hit = [(c, e) for c, e in codes.items() if f in e.get('wh', [])]
               if not hit:
                   inc.append({'fighter': f, 'code': '', 'dir': '', 'source': 'no T7 source'}); continue
               c, e = hit[0]
               inc.append({'fighter': f, 'code': c, 'dir': 'king' if c == 'kin' else e.get('dir', c), 'source': e['name'] + ' T7'})
           print('matrix=' + json.dumps({'include': inc}))
+          print('any=' + ('true' if inc else 'false'))
           PY
   parity:
     needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -68,7 +112,7 @@ jobs:
             /tools/anim/t7_pack_graph_fill.py
             /tools/anim/t7_codes.json
             /roster/${{ matrix.fighter }}
-            /roster/${{ inputs.opponent }}
+            /roster/${{ inputs.opponent || 'zen' }}
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -78,13 +122,13 @@ jobs:
       - name: Parity (${{ matrix.fighter }} vs ${{ matrix.source }})
         env:
           WH_URL: http://127.0.0.1:8811
-          PARITY_OPPONENT: ${{ inputs.opponent }}
+          PARITY_OPPONENT: ${{ inputs.opponent || 'zen' }}
         run: |
           set -euo pipefail
           if [ -z "${{ matrix.dir }}" ]; then echo "${{ matrix.fighter }}: no T7 source in tools/anim/t7_codes.json" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           python3 -m http.server 8811 >/tmp/srv.log 2>&1 &
           sleep 2
-          tools/promo-capture/run-fighter-parity.sh "${{ matrix.fighter }}" "${{ matrix.dir }}" parity-out "${{ inputs.shards }}"
+          tools/promo-capture/run-fighter-parity.sh "${{ matrix.fighter }}" "${{ matrix.dir }}" parity-out "${{ inputs.shards || '4' }}"
           if [ -f parity-out/NOT-WIRED ]; then echo "::notice::$(cat parity-out/NOT-WIRED)"; cat parity-out/NOT-WIRED >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           python3 tools/promo-capture/parity_report.py parity-out parity-out/parity-tests.json "${{ matrix.fighter }}" "${{ matrix.source }}" | tee parity-out/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
