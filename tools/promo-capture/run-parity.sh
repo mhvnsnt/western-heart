@@ -6,7 +6,7 @@ OUT=$1; N=$2; mkdir -p "$OUT"
 python3 "$HERE/parity_tests.py" "$HERE/../../game/assets/anim/t7/king/moves.pack.json" > "$HERE/parity-tests.json"
 if [ -n "$3" ]; then
   export WH_OVERRIDE_ROOT=$3
-  export WH_OVERRIDE_FILES=game/js/fighter.js,game/js/t3anims.js,game/js/stagebreaks.js,game/assets/anim/t7/king/moves.pack.json,game/assets/movesets/pantera.json
+  export WH_OVERRIDE_FILES=game/js/fighter.js,game/js/t3anims.js,game/js/stagebreaks.js,game/js/t7-throw-clips.js,game/assets/anim/t7/king/moves.pack.json,game/assets/movesets/pantera.json
 fi
 cd "$HERE"
 # playwright is installed next to earlier capture tooling, or at the repo root
