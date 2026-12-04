@@ -40193,6 +40193,43 @@
      "right"
     ]
    }
+  },
+  "f,n,d,D/F+1+4~t7.throw": {
+   "name": "KING T7 Kg_com01_n (Thrmv_B2_03)",
+   "input": "f,n,d,D/F+1+4",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 20,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:rotsm_551",
+   "input_slots": [
+    "f,n,d,D/F+1+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_03",
+    "attempt_key": "rotsm_551",
+    "requires": [],
+    "front_motion": "Kg_com01_n",
+    "front_receiver": "Kg_com01_y",
+    "front_damage": 20,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -40553,7 +40590,7 @@
   "f,n,d,D/F": "f,n,d,D/F",
   "f,n,d,D/F+1": "f,n,d,D/F+1",
   "f,n,d,D/F+1+2": "f,n,d,D/F+1+2",
-  "f,n,d,D/F+1+4": "f,n,d,D/F+1+4",
+  "f,n,d,D/F+1+4": "f,n,d,D/F+1+4~t7.throw",
   "f,n,d,D/F+2+3": "f,n,d,D/F+2+3",
   "f,n,d,D/F+4": "f,n,d,D/F+4",
   "f,n,d,d/f": "f,n,d,df",
@@ -190651,6 +190688,19 @@
       "from": "u/b+1+2",
       "from_name": "KING u/b+1+2 (T3 king r37)",
       "to": "u/b+1+2~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "f,n,d,D/F+1+4",
+      "from": "f,n,d,D/F+1+4",
+      "from_name": "PANTERA f,n,d,D/F+1+4",
+      "to": "f,n,d,D/F+1+4~t7.throw"
      }
     ]
    }
