@@ -161,6 +161,24 @@ export function t7PairPos(anchor, pf, rec, f, o) {
   return { x: anchor.x + pf.Zw.x * fwd + pf.Xw.x * lat, z: anchor.z + pf.Zw.z * fwd + pf.Xw.z * lat };
 }
 
+/**
+ * Pair frame for an ESCAPE pair, fitted from the fighters' positions at the break. The escape clips (Esc_*_n on the
+ * escaper, Esc_*_y on the attacker) share one frame with Esc_*_y near the origin; it is not the main pair's frame
+ * (checked on the data: 1+3 Esc_n starts at x -0.55, Giant Swing Esc_n at x +0.63, both beside Esc_y). The frame
+ * is the rotation that maps the clip offset (escaper - attacker, frame 0) onto the world offset, same handedness as
+ * t7PairPos. Falls back to `fallback` (the main pair's frame) when either offset is degenerate.
+ */
+export function t7EscapeFrame(escRt0, atkRt0, atkPos, escPos, fallback = null) {
+  const fwd = escRt0[0] - atkRt0[0], lat = escRt0[2] - atkRt0[2];
+  const wx = escPos.x - atkPos.x, wz = escPos.z - atkPos.z;
+  const dd = fwd * fwd + lat * lat;
+  if (dd < 1e-4 || wx * wx + wz * wz < 1e-4) return fallback || t7PairFrame({ x: 0, z: -1 });
+  // w = Zw*fwd + Xw*lat with Xw = (Zw.z, -Zw.x)  =>  solve Zw = (a, b), then normalise.
+  let a = (wx * fwd - wz * lat) / dd, b = (wx * lat + wz * fwd) / dd;
+  const n = Math.hypot(a, b) || 1; a /= n; b /= n;
+  return { Zw: { x: a, z: b }, Xw: { x: b, z: -a }, yaw: Math.atan2(a, b) };
+}
+
 /** Asset path for one throw clip. */
 export function t7ThrowClipPath(key) {
   return `${T7_THROW_CLIP_DIR}${key}.json`;

@@ -168,3 +168,22 @@ test('loader: stub fetch loads a clip; missing/invalid -> null', async () => {
   assert.ok(!M.validateT7ThrowClip('rotsm_534', nan).ok);
   assert.ok(!M.validateT7ThrowClip('rotsm_534', null).ok);
 });
+
+test('escape frame: fitted from the break positions, attacker stays put, escaper lands on its world side', () => {
+  for (const [esc, atk] of [['rotsm_576', 'rotsm_577'], ['rotsm_600', 'rotsm_601'], ['rotsm_582', 'rotsm_583']]) {
+    const e = readJson(join(THROWS, esc + '.json')), a = readJson(join(THROWS, atk + '.json'));
+    for (const [wx, wz] of [[0.9, 0.05], [-0.7, 0.2], [0.1, -0.8]]) {
+      const atkPos = { x: 1, z: 2 }, escPos = { x: 1 + wx, z: 2 + wz };
+      const pf = M.t7EscapeFrame(e.root_t[0], a.root_t[0], atkPos, escPos);
+      assert.ok(Math.abs(Math.hypot(pf.Zw.x, pf.Zw.z) - 1) < 1e-9);
+      const pa = M.t7PairPos(atkPos, pf, a, 0, a.root_t[0]);
+      assert.ok(Math.hypot(pa.x - atkPos.x, pa.z - atkPos.z) < 1e-9, 'attacker does not move at frame 0');
+      const pe = M.t7PairPos(atkPos, pf, e, 0, a.root_t[0]);
+      const dx = pe.x - atkPos.x, dz = pe.z - atkPos.z;
+      // same direction as the world offset (no 180 flip)
+      assert.ok((dx * wx + dz * wz) / (Math.hypot(dx, dz) * Math.hypot(wx, wz)) > 0.999, `${esc} direction`);
+    }
+  }
+  const fb = { Zw: { x: 1, z: 0 }, Xw: { x: 0, z: -1 }, yaw: Math.PI / 2 };
+  assert.equal(M.t7EscapeFrame([0, 0, 0], [0, 0, 0], { x: 0, z: 0 }, { x: 1, z: 0 }, fb), fb);
+});

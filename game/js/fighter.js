@@ -47,7 +47,7 @@ import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor }
 import { selectThrow, resolveThrowClips, throwBreaks, throwDamageTimeSec, throwPairDurationSec,
   escapePairFor, anchorAt, sharedFramePos, throwQuadrant, attemptRowForInput, hexSlot, bankDirOf } from './t3-throw.js';
 import { getT7ThrowTable, preloadT7Throws, t7ThrowEntry, resolveT7Throw, t7ThrowSituation, t7ThrowBreaks,
-  t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, getT7ThrowClipRecord, T7_THROW_FPS } from './t7-throw-clips.js';
+  t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, t7EscapeFrame, getT7ThrowClipRecord, T7_THROW_FPS } from './t7-throw-clips.js';
 import { TekkenBuffer, getFighterMoveset, getMovesetInfo, resolveMove, resolveMoveKey, pressableNotations, hasStrPrefix, variantBase, throwStageTag, throwStageKeys, systemRows, systemTagOf, gameAssetBase } from './movesets.js';
 import { TransformCinematic } from './transform-cinematic.js';
 import { V, vskillFor, vtriggerEnhance, vreversalMove } from './v-system.js';
@@ -2570,8 +2570,8 @@ export class Fighter {
       throwerAction, victimAction, throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 } };
   }
   /* Start a bound T7 pair: anchor on the receiver (the 'victim' role here), pair frame from its facing. */
-  _startT7ThrowPair(pair, victim) {
-    const pf = t7PairFrame(Fighter._facingVec(victim));
+  _startT7ThrowPair(pair, victim, pfIn = null) {
+    const pf = pfIn || t7PairFrame(Fighter._facingVec(victim));
     pair.anchor = { x: victim.root.position.x, z: victim.root.position.z };
     pair.t7Frame = pf; pair.hYaw = pf.yaw;
     pair.t7Origin = pair.t7Recs.victim.root_t[0];
@@ -2608,7 +2608,9 @@ export class Fighter {
      in their own pair frame anchored on the attacker. No damage. Returns true when the escape pair started. */
   _t7ThrowEscape(brk, attacker) {
     const e = brk.escape;
-    const mine = this._t7ThrowAction(e.escaper.key, this), theirs = attacker._t7ThrowAction(e.thrower.key, attacker);
+    // Retarget through the ATTACKER: the clips are on its T7 base skeleton (King), keyed by its char id — the
+    // receiver (e.g. Demonio) has no T7 graph of its own, same as the main pair's receiver clip.
+    const mine = attacker._t7ThrowAction(e.escaper.key, this), theirs = attacker._t7ThrowAction(e.thrower.key, attacker);
     const mRec = getT7ThrowClipRecord(e.escaper.key), tRec = getT7ThrowClipRecord(e.thrower.key);
     if (!mine || !theirs || !mRec || !tRec) return false;
     const old = this._throwPair;
@@ -2618,8 +2620,16 @@ export class Fighter {
       throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 } };
     this._throwPair = null; attacker._throwPair = null;
     this._stopT3 && this._stopT3(); attacker._stopT3 && attacker._stopT3();
-    // roles in the escape frame: escaper = 'thrower' (plays Esc_*_n), original attacker = 'victim' (Esc_*_y)
-    this._startT7ThrowPair(pair, attacker);
+    // roles in the escape frame: escaper = 'thrower' (plays Esc_*_n), original attacker = 'victim' (Esc_*_y).
+    // The escape clips are authored in their own frame (Esc_*_y at the origin, Esc_*_n beside it), which is not the
+    // main pair's frame, so fit it from where both fighters stand at the break: the attacker stays exactly where it
+    // is, the escaper's small start offset is blended out over the first frames (no pop, no 180 flip).
+    const ex = this.root.position.x, ez = this.root.position.z;
+    const pf = t7EscapeFrame(mRec.root_t[0], tRec.root_t[0], attacker.root.position, this.root.position, old && old.t7Frame);
+    this._startT7ThrowPair(pair, attacker, pf);
+    const p0 = t7PairPos(pair.anchor, pf, mRec, 0, pair.t7Origin);
+    pair.t7Fix = { who: this, x: ex - p0.x, z: ez - p0.z, sec: 0.2 };
+    this.root.position.x = p0.x + pair.t7Fix.x; this.root.position.z = p0.z + pair.t7Fix.z;
     this._throwEscaped = true;
     return true;
   }
@@ -4605,7 +4615,8 @@ export class Fighter {
       const rec = pair.thrower === this ? pair.t7Recs.thrower : pair.t7Recs.victim;
       const f = Math.floor((this._throwPairT || 0) * T7_THROW_FPS + 1e-6);
       const pos = t7PairPos(pair.anchor, pair.t7Frame, rec, f, pair.t7Origin);
-      this.root.position.x = pos.x; this.root.position.z = pos.z;
+      const fx = pair.t7Fix && pair.t7Fix.who === this ? Math.max(0, 1 - (this._throwPairT || 0) / pair.t7Fix.sec) : 0;
+      this.root.position.x = pos.x + (fx ? pair.t7Fix.x * fx : 0); this.root.position.z = pos.z + (fx ? pair.t7Fix.z * fx : 0);
       this._faceYaw = pair.hYaw;
       return;
     }

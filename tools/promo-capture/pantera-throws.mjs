@@ -21,7 +21,7 @@ const snap = () => page.evaluate(() => { const g = window.__game; const run = (f
   const s = (f) => ({ hp: +f.hp.toFixed(2), state: f.state, clips: run(f), pairT: f._throwPairT || 0, pair: !!f._throwPair,
     x: +f.root.position.x.toFixed(2), z: +f.root.position.z.toFixed(2), yaw: +((f.root.rotation && f.root.rotation.y) || 0).toFixed(2) });
   return { p1: s(g.p1), p2: s(g.p2) }; });
-const S = { dist: 3.6, yaw: 0.9, height: 1.3 };
+const S = { dist: +(process.env.THROW_CAM_DIST || 3.6), yaw: +(process.env.THROW_CAM_YAW || 0.9), height: 1.3 }; // THROW_CAM_YAW=0 -> side-on stills
 const reset = async (side) => { await page.evaluate((side) => { const g = window.__game, a = g.p1, b = g.p2;
     for (const f of [a, b]) { f.hp = f.maxHp; f.vx = 0; f.vz = 0; f._bt = false; f.stance = null; f._throwPair = null; f.lockVictim = null; f.lockPartner = null; }
     a.root.position.set(-0.75, a.root.position.y, 0); b.root.position.set(0.75, b.root.position.y, 0);
@@ -58,8 +58,8 @@ async function run(input, mode, btn) {
     if (connectF < 0 && s.p2.pair) connectF = f;
     if (mode !== 'land' && connectF >= 0 && f === connectF + 3 && broke == null) broke = await page.evaluate((b) => window.__game.p2.tryThrowBreak(b), btn);
     rows.push({ f, p1: s.p1.state, p2: s.p2.state, p1c: s.p1.clips.filter((c) => /t7throw/.test(c)), p2c: s.p2.clips.filter((c) => /t7throw/.test(c)), hp: s.p2.hp, pairT: +s.p2.pairT.toFixed(3) });
-    if (mode === 'land' && connectF >= 0 && (f === connectF + 12 || f === connectF + 30)) {
-      const png = `${OUT}/${input.replace(/[^a-z0-9+]/gi, '_')}-${f - connectF}.png`; await page.screenshot({ path: png }); rows[rows.length - 1].still = png;
+    if (connectF >= 0 && (mode === 'land' ? (f === connectF + 12 || f === connectF + 30) : f === connectF + 14)) {
+      const png = `${OUT}/${input.replace(/[^a-z0-9+]/gi, '_')}-${mode}${btn ? '-' + btn : ''}-${f - connectF}.png`; await page.screenshot({ path: png }); rows[rows.length - 1].still = png;
     }
     if (f > 20 && connectF >= 0 && !s.p1.pair && !s.p2.pair && s.p1.state === 'idle' && (s.p2.state === 'idle' || s.p2.state === 'down')) break;
     if (f > 60 && connectF < 0 && s.p1.state === 'idle') break;
@@ -77,16 +77,24 @@ for (const input of INPUTS) {
     escapes: fr.escapes.map((x) => ({ button: x.button, escaper: x.escaper.key, thrower: x.thrower.key })) } : null;
   console.log('run', input); const land = await run(input, 'land'); console.log('land', JSON.stringify({c: land.connectFrame, t: land.total, p1: land.p1, p2: land.p2}));
   const out = { input, expect: exp, land };
-  if (good) out.goodBreak = await run(input, 'break', good);
-  if (wrong) out.wrongBreak = await run(input, 'break', wrong);
-  const ok = (r) => r && exp && r.p1.includes('t7throw:' + exp.attempt) && r.p1.includes('t7throw:' + exp.motion) && r.p2.includes('t7throw:' + exp.receiver);
+  // every distinct escape button in the data gets its own break run (1+3 / 2+4: the motbin accepts 1 or 2)
+  const goods = fr ? [...new Set(fr.escapes.map((x) => x.button).filter(Boolean))] : [];
+  if (process.env.THROW_SKIP_BREAKS) goods.length = 0;
+  out.goodBreaks = [];
+  for (const b of goods) out.goodBreaks.push(await run(input, 'break', b));
+  if (good) out.goodBreak = out.goodBreaks[0];
+  if (wrong && !process.env.THROW_SKIP_BREAKS) out.wrongBreak = await run(input, 'break', wrong);
+  // running clip names are 't7throw_<fid>_<key>@rig' (jsonToClip name + retarget suffix)
+  const has = (list, key) => list.some((c) => new RegExp('^t7throw_[a-z0-9]+_' + key + '(@|$)').test(c));
+  const ok = (r) => r && exp && has(r.p1, exp.attempt) && has(r.p1, exp.motion) && has(r.p2, exp.receiver);
   out.verdict = {
     land_pair: ok(land), land_damage: exp && Math.abs(land.total - exp.damage) < 0.01,
-    good_break_escapes: out.goodBreak ? (out.goodBreak.broke === true && out.goodBreak.total === 0
-      && out.goodBreak.p2.includes('t7throw:' + exp.escapes[0].escaper) && out.goodBreak.p1.includes('t7throw:' + exp.escapes[0].thrower)) : 'unbreakable in data',
+    good_break_escapes: out.goodBreaks.length ? out.goodBreaks.every((g) => { const x = exp.escapes.find((e) => e.button === g.btn);
+      return g.broke === true && g.total === 0 && has(g.p2, x.escaper) && has(g.p1, x.thrower); }) : (goods.length ? null : 'unbreakable in data'),
+    good_break_buttons: out.goodBreaks.map((g) => g.btn),
     wrong_break_lands: out.wrongBreak ? (out.wrongBreak.broke === false && Math.abs(out.wrongBreak.total - exp.damage) < 0.01) : null,
   };
-  for (const r of [out.land, out.goodBreak, out.wrongBreak]) if (r) { r.traceFile = `${OUT}/${input.replace(/[^a-z0-9+]/gi, '_')}-${r.mode}${r.btn ? '-' + r.btn : ''}.trace.json`; fs.writeFileSync(r.traceFile, JSON.stringify(r.trace)); delete r.trace; }
+  for (const r of [out.land, ...out.goodBreaks, out.wrongBreak]) if (r && r.trace) { r.traceFile = `${OUT}/${input.replace(/[^a-z0-9+]/gi, '_')}-${r.mode}${r.btn ? '-' + r.btn : ''}.trace.json`; fs.writeFileSync(r.traceFile, JSON.stringify(r.trace)); delete r.trace; }
   results.push(out);
   console.log(input, JSON.stringify(out.verdict), 'land', land.total, land.p1.join(' '), '|', land.p2.join(' '));
 }
