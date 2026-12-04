@@ -51,3 +51,16 @@ test('wiring presence: fighter.js gates T7 throws on the row and never takes the
     '!move || !move.t7_throw || !move.isGrab', '_startT7ThrowPair(pair, this)', '? attacker._throwPairFor(move, this) : null'])
     assert.ok(src.includes(marker), `fighter.js missing: ${marker}`);
 });
+
+test('command-throw breaks from the motbin (2026-12-04): receiver cancels gated on 131/132/133 into nuke30/36', () => {
+  // t7_graph_import.py --reactions now also takes a receiver cancel gated on a 'Pressed ONLY ...' requirement as an
+  // escape (King's command throws break into the shared Bco_nuke_n escape, not an Esc_* move).
+  const want = { 'b+1+2': '1+2', 'd/f+2+3': '2', 'd/b+2+3': '1+2' };
+  for (const [slot, btn] of Object.entries(want)) {
+    const key = MS.slots[slot];
+    if (!key || !MS.moves[key] || !MS.moves[key].t7_throw) continue;
+    assert.equal(MS.moves[key].throw_break, btn, `${slot}: break`);
+    const e = M.t7ThrowEntry(null, slot, {});
+    assert.deepEqual(M.t7ThrowBreaks(e.situations.front).map((b) => b.input), [btn], `${slot}: table break`);
+  }
+});

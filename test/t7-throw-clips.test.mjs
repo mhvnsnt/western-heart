@@ -93,7 +93,9 @@ test('roles: attacker plays the attempt then the *_n motion, the opponent the *_
   for (const list of Object.values(T.inputs)) for (const e of list) for (const s of Object.values(e.situations)) {
     assert.match(s.motion.name, /n$/, `${s.motion.name} is not a thrower (_n) motion`);
     assert.match(s.receiver.name, /y\d?$/, `${s.receiver.name} is not a receiver (_y) motion`);
-    for (const x of s.escapes) { assert.match(x.escaper.name, /^Esc_.*n$/); assert.match(x.thrower.name, /^Esc_.*y$/); }
+    // escapers: Esc_* pairs, the shared command-throw escape nuke30/nuke36 and the side escapes SideEscL/R (receiver
+    // cancels gated on 131/132/133); the escaper is always the _n half, the thrower the _y half (ReactionList partner)
+    for (const x of s.escapes) { assert.match(x.escaper.name, /^(Esc_|SideEsc|nuke\d).*n$/); assert.match(x.thrower.name, /^(Esc_|SideEsc|nuke\d).*y$/); }
   }
 });
 

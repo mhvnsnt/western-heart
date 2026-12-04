@@ -39969,6 +39969,117 @@
      "right"
     ]
    }
+  },
+  "b+1+2~t7.throw": {
+   "name": "KING T7 Kg_rope_n (Thrmv_WD_00)",
+   "input": "b+1+2",
+   "startup": 0.2,
+   "active": 0.1,
+   "recovery": 0.3833,
+   "damage": 0,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_545",
+   "input_slots": [
+    "b+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_WD_00",
+    "attempt_key": "rotsm_545",
+    "requires": [],
+    "front_motion": "Kg_rope_n",
+    "front_receiver": "Kg_rope_y",
+    "front_damage": 0,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/b+2+3~t7.throw": {
+   "name": "KING T7 Kg_leg4_n (Thrmv_B2_00)",
+   "input": "d/b+2+3",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 15,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_551",
+   "input_slots": [
+    "d/b+2+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_00",
+    "attempt_key": "rotsm_551",
+    "requires": [],
+    "front_motion": "Kg_leg4_n",
+    "front_receiver": "Kg_leg4_y",
+    "front_damage": 15,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/f+2+3~t7.throw": {
+   "name": "KING T7 Kg_coco_n (Thrmv_B2_R0)",
+   "input": "d/f+2+3",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 40,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "2",
+   "anim_ref": "t7throw:rotsm_534",
+   "input_slots": [
+    "d/f+2+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_R0",
+    "attempt_key": "rotsm_534",
+    "requires": [],
+    "front_motion": "Kg_coco_n",
+    "front_receiver": "Kg_coco_y",
+    "front_damage": 40,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -40179,7 +40290,7 @@
   "WS.4": "ws4",
   "b": "b",
   "b+1": "b+1",
-  "b+1+2": "b+1+2__main",
+  "b+1+2": "b+1+2~t7.throw",
   "b+1+2,1+2": "b+1+2,1+2",
   "b+1+2,1+3": "b+1+2,1+3",
   "b+1+2,1,1+3": "b+1+2,1,1+3",
@@ -40244,7 +40355,7 @@
   "d/b+1+3": "d/b+1+3",
   "d/b+1+3,1": "d/b+1+3,1",
   "d/b+2": "db+2",
-  "d/b+2+3": "db+2+3",
+  "d/b+2+3": "d/b+2+3~t7.throw",
   "d/b+2+4": "d/b+2+4",
   "d/b+2+4,1": "d/b+2+4,1",
   "d/b+2+4,d/b+1": "d/b+2+4,d/b+1",
@@ -40261,7 +40372,7 @@
   "d/f+1+4": "d/f+1+4",
   "d/f+1,2": "df+1,2",
   "d/f+2": "df+2",
-  "d/f+2+3": "df+2+3",
+  "d/f+2+3": "d/f+2+3~t7.throw",
   "d/f+2+3,1": "d/f+2+3,1",
   "d/f+2+4": "df+2+4",
   "d/f+2,1": "df+2,1",
@@ -190377,6 +190488,31 @@
       "from": "f,n,b,d/b,d,f+1",
       "from_name": "PANTERA f,n,b,d/b,d,f+1 throw (T3 king r280)",
       "to": "f,n,b,d/b,d,f+1~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "b+1+2",
+      "from": "b+1+2__main",
+      "from_name": "Throw Away",
+      "to": "b+1+2~t7.throw"
+     },
+     {
+      "slot": "d/b+2+3",
+      "from": "db+2+3",
+      "from_name": "Figure Four Leg Lock",
+      "to": "d/b+2+3~t7.throw"
+     },
+     {
+      "slot": "d/f+2+3",
+      "from": "df+2+3",
+      "from_name": "Knee Bash",
+      "to": "d/f+2+3~t7.throw"
      }
     ]
    }
