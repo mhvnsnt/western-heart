@@ -55,7 +55,7 @@ def _row(code, name, inp, t7cmd, to, dmg, su, src):
         'move_class': 'strike', 't7_wire': 'tools/moveset-merge/t7_fighter_wire.py (full source moveset)',
     }
 
-def add_string_rows(moveset, commands, graph, code, name, have, starts, max_len=5):
+def add_string_rows(moveset, commands, graph, code, name, have, starts, max_len=5, walked=None):
     """Strings from the motbin: from each neutral press move, follow the FIRST evaluable press cancel per input
     (cancel-list precedence) to a damaging move, up to max_len hits. Row t7_command is the bracketed step form
     t7_move_resolve.py --strings verifies ('(1), (2), 1' = the third hit of 1,2,1)."""
@@ -78,6 +78,7 @@ def add_string_rows(moveset, commands, graph, code, name, have, starts, max_len=
                 if not m or not (m.get('damage') or 0) > 0 or not m.get('first_active') or e['to'] == mv: continue
                 full = ','.join(path + [inp])
                 nxt.append((path + [inp], e['to']))
+                if walked is not None: walked.setdefault(full, e['to'])
                 if full in have: continue
                 key = f'{full}~t7.{code}'
                 if key in moveset['moves'] or key in added: continue
@@ -177,7 +178,9 @@ def main():
     for e in commands.get('stance_press_commands_evaluable', []):  # first row per input wins (precedence)
         inp = norm_notation(e['notation'])
         if SIMPLE.match(inp) and inp not in seen and (e.get('damage') or 0) > 0: seen.add(inp); starts.append((inp, e['to']))
-    added.update(add_string_rows(moveset, commands, graph, code, ent['name'], have, starts))
+    walked = {inp: to for inp, to in starts}
+    added.update(add_string_rows(moveset, commands, graph, code, ent['name'], have, starts, walked=walked))
+    gmoves = {m['name']: m for m in graph['moves']}
     moveset['moves'].update(added)
     rep = {'fighter': a.fighter, 'code': code, 'dir': dname, 'rows_added': len(added), 'rows_kept': len(moveset['moves']) - len(added)}
     with tempfile.TemporaryDirectory() as td:
@@ -188,7 +191,19 @@ def main():
         res = json.load(open(res_p))
     clips, idx = load_clips(t7dir)
     moves, pclips, skipped = {}, {}, {}
+    prec = 0
     for key, r in res['rows'].items():
+        if r.get('status') == 'ambiguous':
+            # the resolver follows every candidate of a bracketed prefix (walk / other-stance moves too); the engine takes
+            # the FIRST evaluable cancel row per input, which the string walk followed: map when that move is verified
+            sk = re.sub(r'[()\s]', '', str(r.get('t7_command') or ''))
+            mv = walked.get(sk)
+            if mv and mv in (r.get('verified_candidates') or []) and mv in gmoves:
+                g = gmoves[mv]
+                r = dict(r, status='mapped', motbin_move=mv, motbin_id=g.get('id'), anim=g.get('anim'),
+                         active_frames=[g.get('first_active'), g.get('last_active')], bank=g.get('bank'), clip=g.get('clip'),
+                         precedence='first evaluable cancel row per input (t7_fighter_wire string walk)')
+                prec += 1
         if r.get('status') != 'mapped': skipped[key] = r.get('status'); continue
         ck = clip_key(r)
         if not ck or ck not in clips: skipped[key] = f'clip {ck} not in graph-clips'; continue
@@ -213,8 +228,8 @@ def main():
         'throws': 'throws/pairs.json' if os.path.exists(os.path.join(throws, 'pairs.json')) else None,
         'chains': 'throws/chains.json' if os.path.exists(os.path.join(throws, 'chains.json')) else None,
         'contacts': 'throws/contacts.json' if os.path.exists(os.path.join(throws, 'contacts.json')) else None,
-        'exact_damage': True, 'rows_added': len(added), 'moves_wired': len(moves), 'clips': len(pclips)}
-    rep.update({'resolve_stats': res.get('stats'), 'moves_wired': len(moves), 'clips': len(pclips), 'skipped': len(skipped), 'pack': os.path.join(dname, pack_name)})
+        'exact_damage': True, 'source_rows_added': sum(1 for r in moveset['moves'].values() if isinstance(r, dict) and r.get('t7_wire')), 'moves_wired': len(moves), 'clips': len(pclips)}
+    rep.update({'resolve_stats': res.get('stats'), 'ambiguous_resolved_by_precedence': prec, 'moves_wired': len(moves), 'clips': len(pclips), 'skipped': len(skipped), 'pack': os.path.join(dname, pack_name)})
     if not a.dry:
         json.dump(pack, open(os.path.join(t7dir, pack_name), 'w'), separators=(',', ':'))
         json.dump(wire, open(wire_p, 'w'), indent=1)

@@ -39,7 +39,7 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
 - #1875 (T7 throws part 2 PR A: b+1+2, d/f+2+3, d/b+2+3) merged as a670e0048b3430c428597474efec16c41c64609b; https://western-heart.pages.dev/deploy-manifest.json ref = a670e0048b3430c428597474efec16c41c64609b (verified). Parity before merge: 78/78 PASS (parity-throws-2, 3 shards).
 - #1876 (chain-throw inventory, docs only) merged as 0bfbcb7491bb5ea222a2d28acced1c4ab73aa6bb.
 
-## 2026-12-04 (1:35 PM CST) T7 roster wiring pilot: Yukihyo (Armor King), Demonio (Jin)
+## 2026-12-04 (1:28 PM CST) T7 roster wiring pilot: Yukihyo (Armor King), Demonio (Jin)
 - New `tools/moveset-merge/t7_fighter_wire.py` generalizes the Pantera <- King wiring for any code in `tools/anim/t7_codes.json`. It adds the base's missing neutral presses and motbin-walked strings as rows with exact T7 damage and first active frame (existing rows and canon extras unchanged, appended as text so every old byte stays). It resolves with `t7_move_resolve.py --strings --motions`, packs clips from the roster batch `graph-clips/` (no rebake), and writes `<dir>/wire.json`.
-- Yukihyo: +25 rows, 65 moves wired, 45 clips (`aki/moves.pack.json`). Demonio: +34 rows, 75 moves, 52 clips (`jin/moves.demonio.pack.json`).
+- Yukihyo: +25 rows, 68 moves wired, 47 clips (`aki/moves.pack.json`). Demonio: +34 rows, 76 moves, 53 clips (`jin/moves.demonio.pack.json`).
 - Runtime (generic tables only): T7_STANCES and T7_MOVES entries, T7_EXACT_DAMAGE ids. Throws stay on the existing path until the King-only `t7-throw-clips.js` table is made per fighter (after #1881 and #1878, Pantera lane).
