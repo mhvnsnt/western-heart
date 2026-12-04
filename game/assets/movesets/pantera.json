@@ -40086,7 +40086,7 @@
   "b+2+4:3+4": "b+2+4:3+4",
   "b+2,1": "b+2,1",
   "b+2,1+2": "b+2,1+2",
-  "b+2,4": "b+2,4",
+  "b+2,4": "b+2,4~t7.king",
   "b+3": "b+3",
   "b+3+4": "b+3+4",
   "b+4": "b+4",
@@ -190213,6 +190213,36 @@
     "to": "u/f+1+2~t7.king",
     "to_motbin": "Kg_sjplrp",
     "to_clip": "k_sjprl00_DVD"
+   },
+   {
+    "slot": "b+2,4",
+    "from": "b+2,4",
+    "from_name": "Olympia Slam",
+    "from_hit_level": null,
+    "to": "b+2,4~t7.king",
+    "to_motbin": "Kg_AmericaRK",
+    "to_clip": "kgkb_s3_raprk",
+    "reason": "leftover_t8_throw_knock",
+    "from_knock": 6.5
+   }
+  ],
+  "passes": [
+   {
+    "date": "2026-11-27",
+    "why": "a T8 throw row had its throw/isGrab flags cleared but kept slam-class knock (>= 6), so a T7 strike on this input still awarded FLOOR_BREAK_BONUS; the slot now fires the fighter's own T7 pack strike on the same input",
+    "reslotted": [
+     {
+      "slot": "b+2,4",
+      "from": "b+2,4",
+      "from_name": "Olympia Slam",
+      "from_hit_level": null,
+      "to": "b+2,4~t7.king",
+      "to_motbin": "Kg_AmericaRK",
+      "to_clip": "kgkb_s3_raprk",
+      "reason": "leftover_t8_throw_knock",
+      "from_knock": 6.5
+     }
+    ]
    }
   ]
  }
