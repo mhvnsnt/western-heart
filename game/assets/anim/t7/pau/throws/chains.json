@@ -1,0 +1,763 @@
+[
+ {
+  "root": {
+   "id": 2018,
+   "name": "Ul_tacF_n",
+   "anim": "kmco_tac_takedown_f_f(DVD)",
+   "receiver": [
+    "Ul_tacF_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2024,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2024,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2043,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         95
+        ],
+        "cancel_frame": 95,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2043,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2034,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2034,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2045,
+        "input": "1+2",
+        "cancel_window": [
+         68,
+         70
+        ],
+        "cancel_frame": 90,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2045,
+         "name": "Ul_tacArmf_n",
+         "anim": "kmco_tacwk_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArmf_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 55.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2022,
+   "name": "Ul_tacFEscRol_n",
+   "anim": "kmco_tgaesi_f(DVD)",
+   "receiver": [
+    "Ul_tacFEscRol_y"
+   ],
+   "damage": 0,
+   "damage_source": "hitcond",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2024,
+     "input": "1+2",
+     "cancel_window": [
+      30,
+      55
+     ],
+     "cancel_frame": 55,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2024,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2043,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         95
+        ],
+        "cancel_frame": 95,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2043,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 35.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    },
+    {
+     "to": 2034,
+     "input": "3+4",
+     "cancel_window": [
+      30,
+      55
+     ],
+     "cancel_frame": 55,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2034,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2045,
+        "input": "1+2",
+        "cancel_window": [
+         68,
+         70
+        ],
+        "cancel_frame": 90,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2045,
+         "name": "Ul_tacArmf_n",
+         "anim": "kmco_tacwk_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArmf_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 50.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 20.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    }
+   ],
+   "path_total_if_finished": 0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2026,
+   "name": "Ul_tp_L_Udeh_n",
+   "anim": "kmco_taclrlw_f(DVD)",
+   "receiver": [
+    "Ul_tp_L_Udeh_y"
+   ],
+   "damage": 25.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2043,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      79
+     ],
+     "cancel_frame": 79,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2043,
+      "name": "Ul_tacArml_n",
+      "anim": "kmco_tacwp_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArml_y"
+      ],
+      "damage": 10.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 25.0
+    }
+   ],
+   "path_total_if_finished": 25.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2028,
+   "name": "Ul_tp_R_Udeh_n",
+   "anim": "kmco_tacrlrw_f(DVD)",
+   "receiver": [
+    "Ul_tp_R_Udeh_y"
+   ],
+   "damage": 25.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2043,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      79
+     ],
+     "cancel_frame": 79,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2043,
+      "name": "Ul_tacArml_n",
+      "anim": "kmco_tacwp_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArml_y"
+      ],
+      "damage": 10.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 25.0
+    }
+   ],
+   "path_total_if_finished": 25.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2036,
+   "name": "Ul_tp_L_Hiza_n",
+   "anim": "kmco_taclrlwk_f(DVD)",
+   "receiver": [],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2045,
+     "input": "1+2",
+     "cancel_window": [
+      65,
+      67
+     ],
+     "cancel_frame": 80,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2045,
+      "name": "Ul_tacArmf_n",
+      "anim": "kmco_tacwk_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArmf_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2037,
+   "name": "Ul_tp_R_Hiza_n",
+   "anim": "kmco_tacrlrwk_f(DVD)",
+   "receiver": [
+    "Ul_tp_R_Hiza_y"
+   ],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2045,
+     "input": "1+2",
+     "cancel_window": [
+      65,
+      67
+     ],
+     "cancel_frame": 80,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2045,
+      "name": "Ul_tacArmf_n",
+      "anim": "kmco_tacwk_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArmf_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2047,
+   "name": "Co_tacF_n",
+   "anim": "kmco_tac_takedown_f_f(DVD)",
+   "receiver": [
+    "Co_tacF_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2024,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2024,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2043,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         95
+        ],
+        "cancel_frame": 95,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2043,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2034,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2034,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2045,
+        "input": "1+2",
+        "cancel_window": [
+         68,
+         70
+        ],
+        "cancel_frame": 90,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2045,
+         "name": "Ul_tacArmf_n",
+         "anim": "kmco_tacwk_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArmf_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 55.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2051,
+   "name": "Co_tacL_n",
+   "anim": "kmco_tac_takedown_l_f(DVD)",
+   "receiver": [
+    "Co_tacL_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2024,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2024,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2043,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         95
+        ],
+        "cancel_frame": 95,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2043,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2034,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2034,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2045,
+        "input": "1+2",
+        "cancel_window": [
+         68,
+         70
+        ],
+        "cancel_frame": 90,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2045,
+         "name": "Ul_tacArmf_n",
+         "anim": "kmco_tacwk_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArmf_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 55.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2053,
+   "name": "Co_tacR_n",
+   "anim": "kmco_tac_takedown_r_f(DVD)",
+   "receiver": [
+    "Co_tacR_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2024,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2024,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2043,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         95
+        ],
+        "cancel_frame": 95,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2043,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2034,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2034,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2045,
+        "input": "1+2",
+        "cancel_window": [
+         68,
+         70
+        ],
+        "cancel_frame": 90,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2045,
+         "name": "Ul_tacArmf_n",
+         "anim": "kmco_tacwk_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArmf_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 55.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ }
+]
