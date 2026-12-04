@@ -38,3 +38,8 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
 ## 2026-12-04 (10:00 AM CST) Merges + live deploy check (Pantera T7 throws)
 - #1875 (T7 throws part 2 PR A: b+1+2, d/f+2+3, d/b+2+3) merged as a670e0048b3430c428597474efec16c41c64609b; https://western-heart.pages.dev/deploy-manifest.json ref = a670e0048b3430c428597474efec16c41c64609b (verified). Parity before merge: 78/78 PASS (parity-throws-2, 3 shards).
 - #1876 (chain-throw inventory, docs only) merged as 0bfbcb7491bb5ea222a2d28acced1c4ab73aa6bb.
+
+## 2026-12-04 (12:45 PM CST) Pantera T7 throw pose fix (receiver lift + hand contact)
+- Cause (measured, docs/proof/2026-12-04/pantera-throw-pose-fix/README.md): the retarget scales each clip's hips-height track by that rig's own hip ratio, so a receiver lifted by Pantera sat 0.4-0.5 m under the T7 lift and Pantera's hands missed the receiver (Giant Swing gap 0.28 vs T7 0.15 m). Decoder/pose layer ruled out (TKMovesets2 head-to-head identical).
+- Fix (UE5 Contextual Animation / Motion Warping method + Two Bone IK contact): `fighter.js _applyT7PairWarp` drives the receiver's hips height in the thrower's space at the thrower's scale while the T7 receiver hips are above standing (smoothstep over 0.15 m), own scale when grounded; thrower hands pulled to the receiver's T7-relative grab joint on T7 contact frames, capped 0.15 m (`throws/contacts.json` from `tools/anim/t7_throw_contacts.py`). No model/bone/arena change.
+- Before -> after: 2+4 lift receiver hips median 0.41 -> 0.14 m, head 0.44 -> 0.19; Giant Swing lift hips 0.39 -> 0.19, hand gap |WH-T7| 0.145 -> 0.052; 1+3 hand gap |WH-T7| 0.048 -> 0.016. Side-by-side MP4s + reel in the proof dir.
