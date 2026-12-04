@@ -303,6 +303,12 @@ Never hand-tool or build from scratch anything that already exists. Before writi
 
 Main focus set by the owner 2026-11-27: perfect Bannon and Western Heart character models and animations from the already extracted commercial game data (WWE 2K26 and other wrestling games for Bannon; Tekken 7/3, DOA, VF5 and the rest for Western Heart), then capture in-game stills, clips and promo videos that show them working. MoneyManBusch (Grok Bot) owns the Western Heart model/anim/promo lane and coordinates the Bannon model/anim/promo push; Claude keeps the Bannon engine lane; Muse and the others continue their lanes. Private projects: commercial data is the base, nothing sold yet. Pull-in-first, never hand-build. Full section: `HANDOFF.md`.
 
+## STUDY-REAL-GAMES-FIRST LAW (owner 2026-11-29 ~11:20 CST — "study actual games bro and do everything you do off of real study unless you're doing innovative stuff")
+Study the REAL thing before building anything. Menu art, UI, HUD, screens, aspect ratios, submenu pieces — study them from the actual games (Tekken, Bandai Namco, Sega, Capcom — the real front-ends), not from imagination. Build off real study unless the work is deliberately innovative, and then say so. Never ship flat same-ratio images and call them a menu: a real menu is different pieces — different aspect ratios, cards, headers, HUD parts, submenu elements, each shaped for its job. And EXPERIENCE it like a human: play it, look at it, feel whether it's nice to use and whether it hits — if it reads like a robot's terminal, it's wrong. The test is the human experience, not the checklist. (Applies to every lane, every build, every time — UI most of all.)
+
+## REAL-LIKENESS LAW (owner 2026-11-29 ~11:22 CST — companion to STUDY-REAL-GAMES-FIRST)
+Art for our game uses ACTUAL LIKENESSES from characters in our game, stuff being put into our game, and stuff that is going to be in our game — rendered from the real models, the real files, the real references. Never things you would never see or experience in our game. No random AI-slop characters with no close likeness to anything in our game at all. If the face/body in the art is not recognizably one of our fighters (or a real thing from the game), the art is wrong, however pretty it is. This applies to key art, cards, screens, promos, thumbnails — everything visual, every time.
+
 ## How we talk on these shows — PERMANENT (owner, 2026-11-29)
 
 The owner is an artist and creative, not a developer. Talk to him the way the work is actually made:

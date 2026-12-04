@@ -1,0 +1,78 @@
+# Law art-provenance — every new/changed game image must name its source model
+#
+# REAL-LIKENESS law (owner 2026-11-29): art for our game shows ACTUAL
+# likenesses from characters in our game — real models, real files, real
+# references. No random AI-slop characters with no close likeness to anything
+# in our game. If it is not recognizably one of our fighters, it is wrong,
+# however pretty it is.
+#
+# What this check does: on a pull request, it lists every NEW or CHANGED
+# image under game/assets/ and requires a matching entry in
+# docs/ART-PROVENANCE.md naming the source roster GLB/model the image was
+# rendered from (one row per image: image path, source model, how it was made).
+#
+# Mode: WARN, not fail. Old art already in the repo has no manifest yet, and
+# a hard fail would block unrelated work. The check posts a plain-language
+# warning listing the images missing provenance, and exits 0. When the
+# manifest covers the live art set, the owner may flip this to fail — flip
+# the WARN_ONLY value below to "false".
+#
+# Scope: only files changed in THIS pull request (never fails on old art).
+
+name: law-art-provenance
+
+on:
+  pull_request:
+    branches: ["**"]
+    paths:
+      - "game/assets/**"
+      - "docs/ART-PROVENANCE.md"
+
+jobs:
+  art-provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check provenance for new/changed images
+        shell: bash
+        run: |
+          set -euo pipefail
+          WARN_ONLY="true"   # flip to "false" to make missing provenance fail the PR
+          MANIFEST="docs/ART-PROVENANCE.md"
+          echo "REAL-LIKENESS law: every new/changed image under game/assets/"
+          echo "must name the roster GLB/model it was rendered from."
+          echo ""
+          CHANGED=$(git diff --name-only --diff-filter=ACMRT "origin/${{ github.base_ref }}"...HEAD -- 'game/assets/*.png' 'game/assets/*.jpg' 'game/assets/*.jpeg' 'game/assets/*.webp' 'game/assets/*.gif' || true)
+          if [ -z "$CHANGED" ]; then
+            echo "No new or changed images under game/assets/ in this PR. Nothing to check."
+            exit 0
+          fi
+          echo "New/changed images in this PR:"
+          echo "$CHANGED"
+          echo ""
+          MISSING=""
+          for IMG in $CHANGED; do
+            if [ ! -f "$MANIFEST" ] || ! grep -qF "$IMG" "$MANIFEST"; then
+              MISSING="$MISSING
+          $IMG"
+            fi
+          done
+          if [ -n "$MISSING" ]; then
+            echo "WARNING — images missing a provenance entry in $MANIFEST:$MISSING"
+            echo ""
+            echo "Add one row per image to $MANIFEST: image path, source roster"
+            echo "GLB/model it was rendered from, and how it was made (Blender render,"
+            echo "in-engine capture, etc.). No random AI-slop characters: if the image"
+            echo "does not show a recognizable fighter from our game, it does not belong."
+            if [ "$WARN_ONLY" = "false" ]; then
+              echo "FAIL: missing provenance."
+              exit 1
+            fi
+            echo "Warn-only mode: not failing this PR."
+          else
+            echo "PASS: every new/changed image has a provenance entry."
+          fi

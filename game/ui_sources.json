@@ -54,7 +54,8 @@
         "game/js/mainmenu.js",
         "game/mainmenu.css",
         "game/js/ui-gaps.js",
-        "game/ui-gaps.css"
+        "game/ui-gaps.css",
+        "game/menu-art.css"
       ],
       "note": "T7 main menu (Base_OnlineMenu column 29.8% W, MainMenu_mc Main0..13 slot pitch), mode select (SubMenu_mc Sub0..9, Cursor_Sub 688x80 rows) and options (SW_UI_Option ListArea: Name|Value rows, PanelBase1 40px). Ratios in docs/select-redesign/T7-PROPORTIONS.md 'Menus'. CITATION FLAG 2026-10-24: Cursor_Sub.png, NavigationBar_Waku.png (SW_UI_PauseMenu_Replay), PanelBase1.png (SW_UI_ControllerSetup), Win_3line.png (SW_UI_StoryMode_Option) are NOT in pakchunk0 (verified: absent from the pakchunk0 manifest and from the #863 branch files, and absent from the whole repo by code search) — their citations above are kept verbatim and flagged, not re-pointed to an unverified path. Follow-up: pakchunkN extraction or gre-tree verification."
     },
@@ -114,7 +115,8 @@
       ],
       "files": [
         "game/index.html",
-        "game/js/modes.js"
+        "game/js/modes.js",
+        "game/godwithin-art.css"
       ],
       "note": "Vessel cards (portrait + name + style + reincarnation reason) follow the T7 select-card structure (T7-UI-LAYOUT.md: 96x148 portrait cards, number bottom-right). CONTENT is Western Heart canon, not Tekken: Nine Souls death-and-rebirth (CANON.md) — death is not failure, the Trial picks vessels from how you fought, forces carry over. No Tekken equivalent is claimed for the mechanic."
     },
@@ -185,9 +187,15 @@
       "files": []
     },
     "screen-stage-intro": {
-      "status": "legacy-unsourced",
-      "sources": [],
-      "files": []
+      "status": "sourced",
+      "sources": [
+        "teardown/TEARDOWN-PART-B-DEVIL-WITHIN.md",
+        "teardown/tekken5/ui/UI-EXTRACTION-STATUS.md"
+      ],
+      "files": [
+        "game/godwithin-art.css"
+      ],
+      "note": "Stage-intro card (CHAPTER — stage — guardian boss — ENTER) follows the Devil Within stage presentation documented in TEARDOWN-PART-B-DEVIL-WITHIN.md section 2: five stages, a boss fight at the end of each stage, Result screen after a stage is cleared (T5 manual, quoted there). T5 menu art including Devil Within UI is TIM2 textures per teardown/tekken5/ui/UI-EXTRACTION-STATUS.md ('The Devil Within mode's UI lives here too'). CONTENT is Western Heart canon, not Tekken: the chapter/stage names (Helix Palace), guardians (Tou — Guardian) and rewards are ours; the presentation pattern (chapter card, stage, boss, enter) is Devil Within's."
     },
     "screen-trader": {
       "status": "legacy-unsourced",

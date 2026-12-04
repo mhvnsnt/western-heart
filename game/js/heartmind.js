@@ -502,6 +502,9 @@ export class HeartmindController {
       kind === 'shadow' ? story.bossName : def;
     this._brawler = brawler;
     brawler.begin(fighterId, {
+      // Test-only deterministic echo cast: Playwright sets window.__WH_CAST_SEED
+      // (heartmind.e2e.mjs); never set in production, so casts stay random there.
+      castSeed: (typeof window !== 'undefined' && window.__WH_CAST_SEED != null) ? window.__WH_CAST_SEED : undefined,
       onStageIntro: (i, done) => {
         const st = stages[i];
         const beat = story.beats[st.key];

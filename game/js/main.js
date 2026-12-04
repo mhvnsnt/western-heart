@@ -453,6 +453,41 @@ function getModes() {
   }
   return _modesPromise;
 }
+/* ---- Heart and Mind Within (2026-11-29, god-within proof lane): the
+   HEART AND MIND WITHIN card was dead — no router branch, and the
+   HeartmindController was never instantiated (window.__heartmind never
+   set), so the free-roam brawler could not be reached from the menu
+   at all. Same lazy pattern as getModes; the lazy.js heartmind
+   importer already existed, it was just never called. */
+let heartmind = null;
+let _heartmindPromise = null;
+function getHeartmind() {
+  if (heartmind) return Promise.resolve(heartmind);
+  if (!_heartmindPromise) {
+    const buildHeartmind = () => {
+      dropLazy('heartmind');
+      return lazy.heartmind().then(({ HeartmindController }) => {
+        heartmind = new HeartmindController({
+          game, ui, show, startFight: startFightViaStage,
+          roster: ROSTER, getChar: getCharacterWithCustom, audio,
+        });
+        window.__heartmind = heartmind;
+        return heartmind;
+      });
+    };
+    _heartmindPromise = loadWithRetry(buildHeartmind, {
+      timeoutMs: MODES_LOAD_TIMEOUT_MS,
+      retryDelayMs: MODES_LOAD_RETRY_DELAY_MS,
+      retries: 1,
+      label: 'heartmind.js',
+    }).catch((err) => {
+      _heartmindPromise = null;
+      dropLazy('heartmind');
+      throw err;
+    });
+  }
+  return _heartmindPromise;
+}
 /* ---- Rank battle (worker 30): offline ranked ladder, lazy like modes ----
    RankBattleController lives in js/ranks.js and mirrors ModeController's
    deps. rankBattleSelect routes the select-screen confirm into it. */
@@ -898,6 +933,22 @@ document.addEventListener('click', (e) => {
     else if (a === 'mode-story') {
       getModes().then(m => m.startMode('story')).catch(() => menuFail('Could not load STORY — tap again'));
     }
+    else if (a === 'mode-godwithin') {
+      // God Within (branch godwithin/wiring-20261126): the GOD WITHIN
+      // card routes here — without this branch the card would be dead
+      // (the same gap the mode-heartmind card had until the 2026-11-29
+      // brawler wiring below).
+      getModes().then(m => m.startMode('godwithin')).catch(() => menuFail('Could not load GOD WITHIN — tap again'));
+    }
+    else if (a === 'mode-heartmind') {
+      // Heart and Mind Within (2026-11-29, god-within proof lane):
+      // the free-roam brawler. The card was dead — no branch here and
+      // the controller was never instantiated. Modes load first because
+      // HeartmindController.beginSelect sets __modes.mode='heartmind'
+      // and confirmSelection routes on it; getHeartmind builds the
+      // controller on first tap, then beginSelect opens the soul-pick.
+      getModes().then(() => getHeartmind()).then(h => h.beginSelect()).catch(() => menuFail('Could not load HEART AND MIND WITHIN — tap again'));
+    }
     else if (a === 'mode-training') {
       getModes().then(m => m.startMode('training')).catch(() => menuFail('Could not load TRAINING — tap again'));
     }
@@ -1066,6 +1117,14 @@ async function confirmSelection() {
     rankBattleSelect = false;
     (await getRankBattle()).onConfirm(id);
     return;
+  }
+  if (window.__heartmind && window.__modes && window.__modes.mode === 'heartmind') {
+    // Heart and Mind Within (2026-11-29): the brawler's controller
+    // owns its select flow — trackCard feeds onConfirm's _lastCard.
+    // modes.onConfirm has no heartmind branch, so route here first
+    // and return; do not let the mode controller see this confirm.
+    window.__heartmind.trackCard(id);
+    if (window.__heartmind.onConfirm(id)) return;
   }
   (await getModes()).onConfirm(id);
 }

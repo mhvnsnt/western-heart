@@ -4,7 +4,7 @@
  "repo": "mhvnsnt/western-heart",
  "purpose": "Keys the western-heart-assets Cloudflare Worker serves from GitHub Releases instead of Backblaze B2 (B2 no-card storage cap bypass, owner decision 2026-11-06).",
  "asset_name_rule": "bucket key with '/' replaced by '__'",
- "source_note": "Model bytes fetched from western-heart main (branch tip 2026-11-06/07, HEAD b6add3fa at fetch start) except negativo-a1-refit.glb and purplerain model-rerig.glb, which came from the hash-verified staged copies in _b2-upload-20261031/reupload-20261101 (identical to main). Every sha256 below was computed on the exact bytes uploaded and re-verified against the release API digest for all 58 assets.",
+ "source_note": "Model bytes fetched from western-heart main (branch tip 2026-11-06/07, HEAD b6add3fa at fetch start) except negativo-a1-refit.glb and purplerain model-rerig.glb, which came from the hash-verified staged copies in _b2-upload-20261031/reupload-20261101 (identical to main). Every sha256 below was computed on the exact bytes uploaded and re-verified against the release API digest for all 58 assets. Batch 2 (2026-11-29, heartmind fix lane): 56 more keys staged the same way \u2014 bytes fetched from western-heart main, size-verified against the contents API, sha256 computed on the exact bytes uploaded to assets-cdn-v1 (374,545,812 B total). This closes the worker-mirror audit: all 191 MODEL_URLS worker paths probed 2026-11-29; every 404 that existed on main is now in this manifest.",
  "entries": [
   {
    "key": "game/assets/accessories/tripo-demo-prop/source/tripo-demo-model.glb",
@@ -353,6 +353,348 @@
    "asset": "roster__zui__imports__base_v1.glb",
    "size": 23311408,
    "sha256": "9b5ff2a1086b837c0bf652ac245d74767fbc23516ed211039cfbe7a727941349"
+  },
+  {
+   "key": "customization/templates/meshes/athletic-w.glb",
+   "asset": "customization__templates__meshes__athletic-w.glb",
+   "size": 2039704,
+   "sha256": "77015a767f8c3447e1b17fcada6bbaf52827956815ad307e6be430d5a2320ba5"
+  },
+  {
+   "key": "customization/templates/meshes/highflyer.glb",
+   "asset": "customization__templates__meshes__highflyer.glb",
+   "size": 2064552,
+   "sha256": "db39a9215194e32d2cd1cbf5a0907f13f881d3990818d81f2fbdf9d94f47bd31"
+  },
+  {
+   "key": "customization/templates/meshes/luchador.glb",
+   "asset": "customization__templates__meshes__luchador.glb",
+   "size": 2052160,
+   "sha256": "e18dd5d902ac3a4532fcfe91ca56211a79b3c26d1674f9caf3f7404d90353544"
+  },
+  {
+   "key": "customization/templates/meshes/powerhouse-w.glb",
+   "asset": "customization__templates__meshes__powerhouse-w.glb",
+   "size": 2036976,
+   "sha256": "a147f7754bca1a910062c342cea5cbb3334c303199bdf7690c4de3699e26094a"
+  },
+  {
+   "key": "customization/templates/meshes/powerhouse.glb",
+   "asset": "customization__templates__meshes__powerhouse.glb",
+   "size": 2071032,
+   "sha256": "c0b2cd6e38f0546c8158624f20ef778a748f8b6eaeb00c143c5cd129194510bb"
+  },
+  {
+   "key": "customization/templates/meshes/showman.glb",
+   "asset": "customization__templates__meshes__showman.glb",
+   "size": 2067892,
+   "sha256": "b7261d2ffc165bf985c42623b6da2b3c19ced4e3f809eb995dc573b21ab70e06"
+  },
+  {
+   "key": "customization/templates/meshes/striker-w.glb",
+   "asset": "customization__templates__meshes__striker-w.glb",
+   "size": 2028340,
+   "sha256": "ce8a58f5cc37a214f6d140dbbaf6698e363e1b87f5e42e97a6a341f05f485b48"
+  },
+  {
+   "key": "customization/templates/meshes/super-heavyweight.glb",
+   "asset": "customization__templates__meshes__super-heavyweight.glb",
+   "size": 2099592,
+   "sha256": "50bb4a8079319565d2fff512127ea864aba344ef1e394f6cd25322951cfdd11e"
+  },
+  {
+   "key": "customization/templates/meshes/technician.glb",
+   "asset": "customization__templates__meshes__technician.glb",
+   "size": 2063732,
+   "sha256": "9e85bc4a09da92753e48ac19b2dc1665cb0fc30471d3df8d8e594fe5c69f92fc"
+  },
+  {
+   "key": "game/assets/models/cyborg-x-cdn.glb",
+   "asset": "game__assets__models__cyborg-x-cdn.glb",
+   "size": 8343724,
+   "sha256": "115cf2451111c28e0529688bd77e0e0a0527422fb9582ee03e482c4d5e49966b"
+  },
+  {
+   "key": "game/assets/models/kai-soul-tex.glb",
+   "asset": "game__assets__models__kai-soul-tex.glb",
+   "size": 1834764,
+   "sha256": "c6794dadad890732b426552fb02157dc03d4122cba8a02877d3491e531d339b4"
+  },
+  {
+   "key": "game/assets/models/sha-body-hairfix-cdn.glb",
+   "asset": "game__assets__models__sha-body-hairfix-cdn.glb",
+   "size": 14005648,
+   "sha256": "c58612f3cd46eb45c073803c9974b76361ed23754bdb893e52cb959cc94681ff"
+  },
+  {
+   "key": "game/assets/models/tou-soul-tex.glb",
+   "asset": "game__assets__models__tou-soul-tex.glb",
+   "size": 1616136,
+   "sha256": "dca868cf454245d6935ccbf45d2b336dcb1b8239b8fd1e7263bad4a64c51fbcd"
+  },
+  {
+   "key": "roster/bf-aaron-ruben/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-aaron-ruben__attires__attire1__model-rigged.glb",
+   "size": 483820,
+   "sha256": "34fb299cdbf547d38c67edf40863f3ab3786e8e39e84be07086f9c85a214d3fa"
+  },
+  {
+   "key": "roster/bf-bannon/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-bannon__attires__attire1__model-rigged.glb",
+   "size": 4203544,
+   "sha256": "1394c3dc9c6b1e8e004afb9224299cc9e0fbe2a3fd17acfb78f68daa5a91a458"
+  },
+  {
+   "key": "roster/bf-brutus/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-brutus__attires__attire1__model-rigged.glb",
+   "size": 625560,
+   "sha256": "6bf045c02ef7514af452f6881528f79639870753c0a135856b9bc03e5606e3c9"
+  },
+  {
+   "key": "roster/bf-cipher/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-cipher__attires__attire1__model-rigged.glb",
+   "size": 496812,
+   "sha256": "213838eaac6538fab4be6aaee061785965c22d67eb0a7fb4ea7b95a32ec16bb1"
+  },
+  {
+   "key": "roster/bf-cody/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-cody__attires__attire1__model-rigged.glb",
+   "size": 561388,
+   "sha256": "385ed87b86b4a19da21ccf6522c6e57225dddddeb8952c68274de44b2b520f41"
+  },
+  {
+   "key": "roster/bf-echo/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-echo__attires__attire1__model-rigged.glb",
+   "size": 664240,
+   "sha256": "db4772bc5ea7f8742a28f948bfcb04d1489e819b530d2f34d1ece5fd63b8ffe5"
+  },
+  {
+   "key": "roster/bf-edwin-kennedy/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-edwin-kennedy__attires__attire1__model-rigged.glb",
+   "size": 476892,
+   "sha256": "06e18bc3e5af5fd59be0d40543a28836cb8ac32d140b48c55c4eecae391f3d54"
+  },
+  {
+   "key": "roster/bf-el-toro-de-oro/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-el-toro-de-oro__attires__attire1__model-rigged.glb",
+   "size": 660764,
+   "sha256": "f60fe38027aa1f9468b0f1fafecf35b17ac0d067564b8c6df839baa2645aba71"
+  },
+  {
+   "key": "roster/bf-finxsse/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-finxsse__attires__attire1__model-rigged.glb",
+   "size": 559896,
+   "sha256": "ddeb956661662acdc3039411ddcd376997e7045e8d91ce797f8748c6dbca7e25"
+  },
+  {
+   "key": "roster/bf-hall-nighter/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-hall-nighter__attires__attire1__model-rigged.glb",
+   "size": 645920,
+   "sha256": "fc22cc3a4b99a1f77636ab82102df8217af4e8f0af0a44f092cee4203cf9e64f"
+  },
+  {
+   "key": "roster/bf-hollow/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-hollow__attires__attire1__model-rigged.glb",
+   "size": 536692,
+   "sha256": "b75cb0451d41a9c8ee2baa6d8c1a6ff8588fb223665269e7c50dca42f49dd48e"
+  },
+  {
+   "key": "roster/bf-jager/attires/attire1/model-rigged-realigned.glb",
+   "asset": "roster__bf-jager__attires__attire1__model-rigged-realigned.glb",
+   "size": 4808860,
+   "sha256": "681e64f77cf64886cd90755984dcc788864df757fbf7a5d25d14c4fbba37f32d"
+  },
+  {
+   "key": "roster/bf-kobra/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-kobra__attires__attire1__model-rigged.glb",
+   "size": 588676,
+   "sha256": "1751374a7ccd4fe4692776532a17650fafdeb3f3a21ada90ee29afe18e97b624"
+  },
+  {
+   "key": "roster/bf-maime/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-maime__attires__attire1__model-rigged.glb",
+   "size": 728172,
+   "sha256": "f9e52a3a3c619d6a7f9da7147dcd435c04eb0df600ac473f150af0fdab7e34a2"
+  },
+  {
+   "key": "roster/bf-master-sensei/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-master-sensei__attires__attire1__model-rigged.glb",
+   "size": 592608,
+   "sha256": "86130d8f37033dfc26543c2d41a46a0c99673850217e044c0853a663a7a81f22"
+  },
+  {
+   "key": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-onyx__attires__attire1__model-rigged.glb",
+   "size": 657372,
+   "sha256": "9b9ffae453ba1ad75cb6390d6aa6edfb439a869ec3ad24b04861a6199c24ea22"
+  },
+  {
+   "key": "roster/bf-pablo/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-pablo__attires__attire1__model-rigged.glb",
+   "size": 671872,
+   "sha256": "70db8690180b229e27cbcf380a524d50c36898eca4cddc0f0f3b1e591a19ca89"
+  },
+  {
+   "key": "roster/bf-stan-combs/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-stan-combs__attires__attire1__model-rigged.glb",
+   "size": 488448,
+   "sha256": "14bd77694922aed24e5ed790cd5ea21c0788d57fe277ec88d0a8990930c02174"
+  },
+  {
+   "key": "roster/bf-static/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-static__attires__attire1__model-rigged.glb",
+   "size": 626396,
+   "sha256": "0208426483df61a6e147853d5d51bf4ac937889ed8233dd2237727e40eb5bd68"
+  },
+  {
+   "key": "roster/bf-stick-up/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-stick-up__attires__attire1__model-rigged.glb",
+   "size": 497092,
+   "sha256": "6c5fc8a41298e60e03e33a27986185ee91408c8184b84655397f669482ba89df"
+  },
+  {
+   "key": "roster/bf-tarzanian-devil/attires/attire1/model-rigged-realigned.glb",
+   "asset": "roster__bf-tarzanian-devil__attires__attire1__model-rigged-realigned.glb",
+   "size": 780428,
+   "sha256": "1d922edd63d5c2ca66fc4022d759ce2ff2c893d5c69931249ec8f1aac4e1664e"
+  },
+  {
+   "key": "roster/bf-titan/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-titan__attires__attire1__model-rigged.glb",
+   "size": 602712,
+   "sha256": "8455886fdd386bd1722d5145642baad64d48d65a76d957caf2540ac300227ad2"
+  },
+  {
+   "key": "roster/bf-triple-xxx/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-triple-xxx__attires__attire1__model-rigged.glb",
+   "size": 526004,
+   "sha256": "f82028958ee112ae75a6b82d28875c8246e41077f06365502f0fed6db77df158"
+  },
+  {
+   "key": "roster/bf-tyneshia/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-tyneshia__attires__attire1__model-rigged.glb",
+   "size": 696852,
+   "sha256": "83917b89aedae3e7632481aeb21478b6a7aa7e6f2ae5738fb6fb98300f1d64a7"
+  },
+  {
+   "key": "roster/bf-viper/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-viper__attires__attire1__model-rigged.glb",
+   "size": 564960,
+   "sha256": "844a020d4c8febb1c43253a85b9554dc83b4f2407ca30febc1dc0dcf98252b9a"
+  },
+  {
+   "key": "roster/bf-wreck-patterson/attires/attire1/model-rigged.glb",
+   "asset": "roster__bf-wreck-patterson__attires__attire1__model-rigged.glb",
+   "size": 537932,
+   "sha256": "d05a2ea2440bee8f0ca3c4f88981c063e3cfde118f3676e4edd21fda0ae0b37f"
+  },
+  {
+   "key": "roster/cain-elias/attires/attire1/model-rigged-cdn.glb",
+   "asset": "roster__cain-elias__attires__attire1__model-rigged-cdn.glb",
+   "size": 16373968,
+   "sha256": "f669e371e1d073a5a76ea2c6415cc95c97aae8e4d353960c34b8779ec307a5d0"
+  },
+  {
+   "key": "roster/cyborg-x/attires/attire1/model-rigged-refit.glb",
+   "asset": "roster__cyborg-x__attires__attire1__model-rigged-refit.glb",
+   "size": 14014968,
+   "sha256": "0428ecac83b805d1629b08fae286937ae16b3b53ebacfd7b959400aef4a971de"
+  },
+  {
+   "key": "roster/dio/attires/attire1/source/dio-a1-jade-god-rigged-refit.glb",
+   "asset": "roster__dio__attires__attire1__source__dio-a1-jade-god-rigged-refit.glb",
+   "size": 18790200,
+   "sha256": "1bd04c8925a102278cae4df3354a978b9c461cdde506ac4e014c34494065af84"
+  },
+  {
+   "key": "roster/dxmmii/attires/attire1/model-rigged-cdn.glb",
+   "asset": "roster__dxmmii__attires__attire1__model-rigged-cdn.glb",
+   "size": 17741924,
+   "sha256": "66d4ef13718399e843ab9e0f0abd8c076c106edab59627a229a608e328e267a6"
+  },
+  {
+   "key": "roster/gyou/spirit-body/model-gamerig-cdn.glb",
+   "asset": "roster__gyou__spirit-body__model-gamerig-cdn.glb",
+   "size": 19829004,
+   "sha256": "31ef7edb93c4bf515a318dffa5522f885bc8d2acc49d2586906de3acbfbca743"
+  },
+  {
+   "key": "roster/king-tyrant/attires/attire1/model-rigged-cdn.glb",
+   "asset": "roster__king-tyrant__attires__attire1__model-rigged-cdn.glb",
+   "size": 15083972,
+   "sha256": "b4dfcfee81fa9f16be957269d4ce7ae511db2ac1d6102460eb967740df311c40"
+  },
+  {
+   "key": "roster/kuma/attires/attire1/source/gashadokuro-a1-rigged-cdn.glb",
+   "asset": "roster__kuma__attires__attire1__source__gashadokuro-a1-rigged-cdn.glb",
+   "size": 18600856,
+   "sha256": "d6a4866e38c4f0afdd1d80c016ff4013084970ab3c5fac7a159e2ace0c94ce56"
+  },
+  {
+   "key": "roster/madelyn/attires/attire1/model.glb",
+   "asset": "roster__madelyn__attires__attire1__model.glb",
+   "size": 3827096,
+   "sha256": "b80095f83d72d1f71e1ea7bb1949e35c150d1614b37a97ef61b299b9be8a49b8"
+  },
+  {
+   "key": "roster/negativo/attires/attire2/source/negativo-a2-refit.glb",
+   "asset": "roster__negativo__attires__attire2__source__negativo-a2-refit.glb",
+   "size": 19382612,
+   "sha256": "c63f3e34458a0015f9bc568bdaacbd5b95485ce03340a5c3bef5a7d60e3e733c"
+  },
+  {
+   "key": "roster/nightwolf/attires/attire1/model-rigged.glb",
+   "asset": "roster__nightwolf__attires__attire1__model-rigged.glb",
+   "size": 28745068,
+   "sha256": "96453e9b6380df225166cba5e42b59ac47237dc53d67897eb80c884fe6435fb9"
+  },
+  {
+   "key": "roster/parvati/attires/attire1/model-rigged-cdn.glb",
+   "asset": "roster__parvati__attires__attire1__model-rigged-cdn.glb",
+   "size": 17528996,
+   "sha256": "8fdeeb5b971db2452eec1f166b1da3d31c5bd9b6e490da6079d594bdca1edd72"
+  },
+  {
+   "key": "roster/scimitar/attires/attire1/source/scimitar-a1-rigged.glb",
+   "asset": "roster__scimitar__attires__attire1__source__scimitar-a1-rigged.glb",
+   "size": 23206904,
+   "sha256": "9a14cba83a95f28d78c5a814930113da6637ab77fdfdc86b08cd52c990513c6d"
+  },
+  {
+   "key": "roster/star/attires/attire1/model-rigged.glb",
+   "asset": "roster__star__attires__attire1__model-rigged.glb",
+   "size": 26151176,
+   "sha256": "facf7bac2f2942370499896889e2eeddcf861d32586965f14857619dcfa7b290"
+  },
+  {
+   "key": "roster/thor/attires/attire1/model-pelvisfix-cdn.glb",
+   "asset": "roster__thor__attires__attire1__model-pelvisfix-cdn.glb",
+   "size": 19386208,
+   "sha256": "09daea6edd19a3b99ad3d6133cf09efef67b650405d51b81576072e427ea2b4c"
+  },
+  {
+   "key": "roster/vixen/attires/attire1/model-rigged-noplane-cdn.glb",
+   "asset": "roster__vixen__attires__attire1__model-rigged-noplane-cdn.glb",
+   "size": 13659760,
+   "sha256": "fd037c8c839c72c91f79d69c59b42e5b047922331217608a8a99df1381abb3d2"
+  },
+  {
+   "key": "roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged-cdn.glb",
+   "asset": "roster__yukihyo__attires__attire2__source__yukihyo-a2-bobcat-pride-rigged-cdn.glb",
+   "size": 17430768,
+   "sha256": "31cd44fef59a985434fd6cfbcbe5cda636e41b0905bcc057b2d11421589d68bc"
+  },
+  {
+   "key": "roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged-cdn.glb",
+   "asset": "roster__yukihyo__attires__attire3__source__yukihyo-a3-tiger-king-rigged-cdn.glb",
+   "size": 17184168,
+   "sha256": "a545f55a58658bf0f3f39669ca6deeed780087f0b61ed269cff4e9877755d729"
+  },
+  {
+   "key": "game/assets/models/pantera.glb",
+   "asset": "game__assets__models__pantera.glb",
+   "size": 7625912,
+   "sha256": "7085ce665a6e1dcebb40af4783a1f6661669fb98379b1310871e74f82d736ab6"
   }
  ]
 }

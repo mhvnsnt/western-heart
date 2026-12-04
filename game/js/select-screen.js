@@ -491,7 +491,7 @@ export function createSelectScreen(deps) {
   // holdings offer him.
   const SELECT_HIDDEN = new Set([
     'byou', 'jin_soul', 'zen',
-    'ryuji', 'doc-frank-machine-shop',
+    'doc-frank-machine-shop',
 
   ]);
   // Milestone 1 (2026-10-29) showed the core 8 by default; the owner

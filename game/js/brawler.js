@@ -37,7 +37,10 @@ import { loadT3Clips, ensureDwKindMoves } from './t3anims.js';
 import { scaledAi } from './modes.js';
 import { audio } from './audio.js';
 import { applyFighterProfile } from './customization-consumer.js';
+import { attachCharacterRig } from './lighting-rig.js';
 import { showLoading, hideLoading } from './menus.js';
+import { testSweptHit } from './hitbox.js';
+import { moveReach } from './combat-core.js';
 
 const FIXED_DT = 1 / 120;
 const MAX_ALIVE = 5;          // simultaneous enemies (Devil Within density)
@@ -362,6 +365,8 @@ export class BrawlerGame {
 
       // Model + moveset preload: the player, every stage's echo cast,
       // and the player's transform targets (mid-match forms).
+      // REQUIRED models (the run cannot happen without them): the player
+      // + transform targets. ECHO models are OPTIONAL (see below).
       const needModels = new Set([char.model].filter(Boolean)); // no-wrong-body: never fall back to another fighter's model
       const needMoves = new Set([char.id]);
       if (char.transform && char.transform.targetModel) needModels.add(char.transform.targetModel);
@@ -372,18 +377,79 @@ export class BrawlerGame {
           if (t.moveset) needMoves.add(t.moveset);
         }
       }
+      // Deterministic cast for tests: hooks.castSeed (a number) makes the
+      // echo draw repeatable, so one missing model can't make WHICH model
+      // kills the run vary run to run (e2e: pass castSeed).
+      this._seedState = (this.hooks && this.hooks.castSeed != null) ? (this.hooks.castSeed >>> 0) : null;
       this._casts = [];
+      const echoModels = new Set();
       for (let s = 0; s < this.content.stages.length; s++) {
         const cast = this._buildCast(char.id, 5);
         this._casts.push(cast);
         for (const base of cast) {
-          if (base.model) needModels.add(base.model); // no-wrong-body: never fall back to another fighter's model
+          if (base.model) echoModels.add(base.model); // no-wrong-body: never fall back to another fighter's model
           needMoves.add(base.id);
         }
       }
       await assets.loadModels([...needModels], (p) => {
         showLoading(`ENTERING… ${Math.round(p * 100)}%`);
       });
+      // Echo models load BOUNDED-PARALLEL (4 at a time), and a failed
+      // echo is SKIPPED, never fatal: one missing file on the asset
+      // worker (e.g. king-tyrant-attire1 model-rigged-cdn.glb 404 in
+      // heartmind-e2e run 46289725655) used to throw out of the shared
+      // loadModels call and kill the whole descent. Strictly one at a
+      // time was the 2026-11-29 fix for that — but the diagnostic run
+      // 46302395867 proved the sequential loop is the ~2 min hang
+      // (Tou: beats end 19:55:33 → T3 flood 19:58:09, ~156 s in echo
+      // loads, the ENTERING… bar frozen at 4%). Four in flight keeps
+      // the worker load bounded (no 25-wide burst) while cutting the
+      // wait ~4x, and the loading text moves so the descent never
+      // looks stuck on the versus screen. Skipping is NOT
+      // substituting — the cast just has one fewer demon in it; no
+      // fighter ever wears another fighter's body.
+      const failedEcho = new Set();
+      const echoList = [...echoModels];
+      let echoDone = 0;
+      showLoading(`SUMMONING ECHOES 0/${echoList.length}`);
+      const loadEcho = async (m) => {
+        try { await assets.loadModels([m]); }
+        catch (e) { failedEcho.add(m); console.warn('[WH] brawler: echo model unavailable, skipping:', m, e.message || e); }
+        echoDone++;
+        showLoading(`SUMMONING ECHOES ${echoDone}/${echoList.length}`);
+      };
+      {
+        let next = 0;
+        const workers = [];
+        for (let w = 0; w < Math.min(4, echoList.length); w++) {
+          workers.push((async () => {
+            for (;;) {
+              const i = next++;
+              if (i >= echoList.length) return;
+              await loadEcho(echoList[i]);
+            }
+          })());
+        }
+        await Promise.all(workers);
+      }
+      if (failedEcho.size) {
+        const byModel = new Map();
+        for (const cast of this._casts) for (const b of cast) if (b.model) byModel.set(b.model, b);
+        const survivors = [...echoModels].filter((m) => !failedEcho.has(m)).map((m) => byModel.get(m)).filter(Boolean);
+        for (let s = 0; s < this._casts.length; s++) {
+          let cast = this._casts[s].filter((b) => !b.model || !failedEcho.has(b.model));
+          // Refill an emptied cast from the surviving echo pool (still
+          // echo-pool members only — a different demon, never a wrong body).
+          for (const b of survivors) {
+            if (cast.length >= 5) break;
+            if (!cast.some((c) => c.id === b.id)) cast.push(b);
+          }
+          this._casts[s] = cast;
+        }
+        if (this._casts.every((c) => c.length === 0)) {
+          throw new Error('[WH] brawler: no echo models loaded — the asset worker is missing the whole echo set (' + [...failedEcho].join(', ') + ')');
+        }
+      }
       await ensureMovesets([...needMoves]);
       try {
         const banks = [...new Set([...needMoves].flatMap((id) => [bankIdFor(id), ownSlotBankFor(id)]).filter(Boolean))];
@@ -419,6 +485,12 @@ export class BrawlerGame {
       this.game.arena.camOverride = (dt, cam, sh) => this._camera(dt, cam, sh);
       this.game.brawler = this;
       this.state = 'play';
+      // The brawler owns the sim now: begin() called resetFightState(),
+      // which leaves game.paused = true, and the versus unpause
+      // (startMatch/startFight) never runs on this path. Without this,
+      // Game._loop never calls brawler.frame() — 0.00m walked, 0 spawns
+      // (heartmind-e2e run 46289725655).
+      this.game.paused = false;
       this.input.enable(true);
       hideLoading();
       this._startStage(0);
@@ -429,6 +501,17 @@ export class BrawlerGame {
       console.error('[WH] brawler begin failed:', e);
       throw e;
     }
+  }
+
+  // Seeded draw for the echo cast (see begin(): hooks.castSeed).
+  // mulberry32 — small, deterministic, good enough for a cast draw.
+  _rng() {
+    if (this._seedState == null) return Math.random();
+    this._seedState = (this._seedState + 0x6D2B79F5) >>> 0;
+    let t = this._seedState;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
   _buildCast(playerId, n) {
@@ -445,7 +528,7 @@ export class BrawlerGame {
     const used = new Set();
     let guard = 0;
     while (cast.length < Math.min(n, list.length) && guard++ < 200) {
-      const c = list[Math.floor(Math.random() * list.length)];
+      const c = list[Math.floor(this._rng() * list.length)];
       if (!c || used.has(c.id)) continue;
       used.add(c.id);
       cast.push(c);
@@ -474,6 +557,13 @@ export class BrawlerGame {
     p.root.position.set(z0.cx - z0.r * 0.4, 0, z0.cz);
     p.yaw = Math.PI / 2;
     this.camYaw = Math.PI / 2;
+    // Character rig (lighting-rig.js): versus attaches each fighter's own
+    // key light + soul glow in startMatch — the brawler never did, so in
+    // the darkest stage (tong-nou) the fighter had no light of his own
+    // (heartmind-e2e run 46289725655: arena + motes render, fighter
+    // invisible). Once only (attachCharacterRig stores fighter._charKey);
+    // fail-silent inside, never blocks the run.
+    if (!p._charKey) { try { attachCharacterRig(p, arenaStage); } catch (e) { /* fail-silent */ } }
     const done = () => {
       this.ui.hudNote(st.name);
       this._startZone(0);
@@ -574,6 +664,9 @@ export class BrawlerGame {
     f.maxHp = Math.round(hp * statMul);
     f.hp = f.maxHp;
     f._sceneRef = this.game.arena;
+    // Character rig, same as the player (see _startStage): an echo with
+    // no key light of its own is unreadable in the dark stages.
+    try { attachCharacterRig(f, getStage(st.stage)); } catch (e) { /* fail-silent */ }
     applyFighterProfile(f);
     this.game.arena.scene.add(f.root);
     const e = {
@@ -626,6 +719,8 @@ export class BrawlerGame {
     f.maxHp = Math.round((o.hp || 300) * statMul);
     f.hp = f.maxHp;
     f._sceneRef = this.game.arena;
+    // Character rig, same as the player (see _startStage).
+    try { attachCharacterRig(f, getStage(this.stageDef.stage)); } catch (e) { /* fail-silent */ }
     applyFighterProfile(f);
     this.game.arena.scene.add(f.root);
     const e = {
@@ -746,6 +841,23 @@ export class BrawlerGame {
   /* ---------------- main loop (driven by Game._loop) ---------------- */
   frame(dt) {
     if (this.state !== 'play') return;
+    // CAMERA (Defect 3, run 46308027299): the third-person camera is
+    // STILL frozen at the versus default (0, 1.8, 7) in every snapshot
+    // even with this direct frame() drive — static analysis of the tip
+    // code exhausted every cause (stop(), setStage, free-camera gate,
+    // camera swap, xray, camdirector, hitfx, a second game/arena — all
+    // ruled out). Two changes for the next run: (1) the catch now LOGS
+    // (console.warn reaches the CI log) instead of swallowing — if
+    // something throws inside this block every frame, the log will
+    // finally name it; (2) the drive passes a literal {ox:0, oy:0}
+    // shake instead of arena.shakeOffset(0), removing the one call
+    // whose runtime behaviour was assumed (impact shake still flows
+    // through Arena.update's camOverride path). The camOverride
+    // assignment in begin() stays as a fallback.
+    try {
+      const arena = this.game && this.game.arena;
+      if (arena && arena.camera) this._camera(dt, arena.camera, { ox: 0, oy: 0 });
+    } catch (e) { console.warn('[WH] brawler camera drive failed:', e && e.message); }
     // Tekken hitstop freezes the sim (hitfx already keys off game._hitStop).
     if (this.game._hitStop > 0) { this.game._hitStop -= dt; return; }
     this._acc += dt;
@@ -985,12 +1097,45 @@ export class BrawlerGame {
 
   _hitFighterVs(attacker, defender, hb) {
     const hurts = defender.getHurtboxes();
-    for (const hu of hurts) {
-      const dx = hb.x - hu.x, dy = hb.y - hu.y, dz = hb.z - hu.z;
-      const rr = hb.r + hu.r;
-      if (dx * dx + dy * dy + dz * dz > rr * rr) continue;
-      if (!defender.canBeHitBy(hb.move)) return null;
-      attacker.registerHit();
+    // CONTACT (Defect 3, heartmind-e2e run 46302395867): the old code
+    // tested ONE point (the fist end) against each hurt MIDPOINT — a
+    // sphere test that ignores the limb segment, the swept travel,
+    // and the move's range class. The diagnostic run proved it: hit-
+    // boxes appear at the right rate (hbN 14/492 Pantera, 66/1225 Tou
+    // ≈ the 17 ms active window) but the test connected 1/92
+    // (Pantera) / 2/213 (Tou). Mirror the versus resolution in game.js
+    // _resolveCombat — TWO paths, either connects: (1) GEOMETRY:
+    // testSweptHit, the weapon limb segment + travel against all 14
+    // hurt capsules; (2) RANGE fallback: root spacing vs the move's
+    // range class. Geometry can only ADD hits the fallback missed,
+    // never remove one. Posture / hit-level gating still happens in
+    // canBeHitBy below, for both paths.
+    // BRAWLER DIFFERENCE — facing: Fighter.update re-faces ONLY when
+    // !brawler (fighter.js:4198), so in the brawler `facing` is frozen
+    // at its constructor value and the versus 1D inReach (which reads
+    // facing) would whiff whenever the foe stands on the fighter's
+    // -x side. The fallback here is the 3D equivalent: root spacing
+    // vs moveReach, with the defender inside a ~60° cone of the
+    // attacker's live yaw (forward = (sin yaw, cos yaw)).
+    const geo = testSweptHit(hb, hurts);
+    const ap = attacker.root.position, dp = defender.root.position;
+    const reachMult = hb.reach > 0
+      ? hb.reach / Math.max(0.01, moveReach(hb.move, String(attacker.attackName || '')))
+      : 1;
+    let reachHit = false;
+    if (hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6) {
+      const dx = dp.x - ap.x, dz = dp.z - ap.z;
+      const dist = Math.hypot(dx, dz);
+      const reach = moveReach(hb.move, String(attacker.attackName || '')) * reachMult;
+      if (dist <= reach) {
+        const fx = Math.sin(attacker.yaw), fz = Math.cos(attacker.yaw);
+        const dot = (dx * fx + dz * fz) / Math.max(1e-6, dist);
+        reachHit = dot > 0.5; // within ~60° of the attacker's facing
+      }
+    }
+    if (!geo.hit && !reachHit) return null;
+    if (!defender.canBeHitBy(hb.move)) return null;
+    attacker.registerHit();
       // Throws enter the breakable lock (both directions).
       if (hb.move.isGrab && defender.onGround &&
           defender.state !== 'thrown' && defender.state !== 'throwing') {
@@ -1036,8 +1181,6 @@ export class BrawlerGame {
         if (result === 'ko') this._playerDown();
       }
       return result;
-    }
-    return null;
   }
 
   _resolveThrowLocks() {
