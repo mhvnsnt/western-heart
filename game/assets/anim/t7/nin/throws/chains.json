@@ -1,0 +1,1667 @@
+[
+ {
+  "root": {
+   "id": 2115,
+   "name": "izori_n",
+   "anim": "hani_izori_f(DVD)",
+   "receiver": [
+    "izori_y"
+   ],
+   "damage": 35.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Esc_izori_n"
+    },
+    {
+     "button": "2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Esc_izori_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2119,
+     "input": "1, 2, 1",
+     "cancel_window": [
+      1,
+      29
+     ],
+     "cancel_frame": 30,
+     "seq_window": 40,
+     "req": 0,
+     "node": {
+      "id": 2119,
+      "name": "izori2_n",
+      "anim": "hani_izori_2_f(DVD)",
+      "receiver": [
+       "izori2_y"
+      ],
+      "damage": 35.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2122,
+        "input": "2, 1, 2, 1, 3",
+        "cancel_window": [
+         1,
+         49
+        ],
+        "cancel_frame": 50,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2122,
+         "name": "izori3_n",
+         "anim": "hani_izori_3_f(DVD)",
+         "receiver": [
+          "izori3_y"
+         ],
+         "damage": 7.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 42.0
+        },
+        "parent_damage_dealt_before_cancel": 35.0
+       }
+      ],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    }
+   ],
+   "path_total_if_finished": 35.0
+  },
+  "reached_by": [
+   {
+    "attempt": "ThrmvRB2_00",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvRB2_00F",
+    "situation": "front",
+    "commands": [
+     "f+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvBB2_R0",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2166,
+   "name": "Ni_shoaku_n",
+   "anim": "amni_syoaku_f(DVD)",
+   "receiver": [
+    "Ni_shoaku_y"
+   ],
+   "damage": 15.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "nuke30_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2174,
+     "input": "1, 3, 2, 1",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2174,
+      "name": "tatiwa_n",
+      "anim": "amni_tatigyaku_f(DVD)",
+      "receiver": [
+       "tatiwa_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2178,
+        "input": "3, 1, 4, 1+2, 1+2",
+        "cancel_window": [
+         1,
+         124
+        ],
+        "cancel_frame": 125,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2178,
+         "name": "takaba_n",
+         "anim": "amni_urakan_f(DVD)",
+         "receiver": [
+          "takaba_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takabaESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2176,
+        "input": "2, 1, 3, 4, 1+2",
+        "cancel_window": [
+         1,
+         124
+        ],
+        "cancel_frame": 125,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2176,
+         "name": "sutewa_n",
+         "anim": "amni_sutegyaku_f(DVD)",
+         "receiver": [
+          "sutewa_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takabaESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 33.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2180,
+     "input": "2, 3, 4, 2, 2",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2180,
+      "name": "udehara_n",
+      "anim": "amni_udehisigi_f(DVD)",
+      "receiver": [
+       "udehara_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2182,
+        "input": "1, 3+4, 1, 2, 1+2",
+        "cancel_window": [
+         1,
+         125
+        ],
+        "cancel_frame": 126,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2182,
+         "name": "harakao_n",
+         "anim": "amni_kubihineri_f(DVD)",
+         "receiver": [
+          "harakao_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "harakaoESCn"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 65.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       },
+       {
+        "to": 2184,
+        "input": "1, 2, 4, 3, 1+2+3",
+        "cancel_window": [
+         1,
+         125
+        ],
+        "cancel_frame": 126,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2184,
+         "name": "matasaki_n",
+         "anim": "amni_matasaki_f(DVD)",
+         "receiver": [
+          "matasaki_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "harakaoESCn"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 70.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 40.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2170,
+     "input": "3, 4, 3, 1+2",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2170,
+      "name": "ippon_n",
+      "anim": "hani_ippon_f(DVD)",
+      "receiver": [
+       "ippon_y"
+      ],
+      "damage": 0,
+      "damage_source": "hitcond",
+      "escapes": [
+       {
+        "button": "1+2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 15.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    }
+   ],
+   "path_total_if_finished": 15.0
+  },
+  "reached_by": [
+   {
+    "attempt": "Thrmv_B1_R0",
+    "situation": "front",
+    "commands": [
+     "*",
+     "*+1+2"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2168,
+   "name": "Ate_shoaku_n",
+   "anim": "amni_syoaku_f(DVD)",
+   "receiver": [
+    "Ate_shoaku_y"
+   ],
+   "damage": 15.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2174,
+     "input": "1, 3, 2, 1",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2174,
+      "name": "tatiwa_n",
+      "anim": "amni_tatigyaku_f(DVD)",
+      "receiver": [
+       "tatiwa_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2178,
+        "input": "3, 1, 4, 1+2, 1+2",
+        "cancel_window": [
+         1,
+         124
+        ],
+        "cancel_frame": 125,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2178,
+         "name": "takaba_n",
+         "anim": "amni_urakan_f(DVD)",
+         "receiver": [
+          "takaba_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takabaESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2176,
+        "input": "2, 1, 3, 4, 1+2",
+        "cancel_window": [
+         1,
+         124
+        ],
+        "cancel_frame": 125,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2176,
+         "name": "sutewa_n",
+         "anim": "amni_sutegyaku_f(DVD)",
+         "receiver": [
+          "sutewa_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takabaESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 33.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2180,
+     "input": "2, 3, 4, 2, 2",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2180,
+      "name": "udehara_n",
+      "anim": "amni_udehisigi_f(DVD)",
+      "receiver": [
+       "udehara_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2182,
+        "input": "1, 3+4, 1, 2, 1+2",
+        "cancel_window": [
+         1,
+         125
+        ],
+        "cancel_frame": 126,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2182,
+         "name": "harakao_n",
+         "anim": "amni_kubihineri_f(DVD)",
+         "receiver": [
+          "harakao_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "harakaoESCn"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 65.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       },
+       {
+        "to": 2184,
+        "input": "1, 2, 4, 3, 1+2+3",
+        "cancel_window": [
+         1,
+         125
+        ],
+        "cancel_frame": 126,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2184,
+         "name": "matasaki_n",
+         "anim": "amni_matasaki_f(DVD)",
+         "receiver": [
+          "matasaki_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "harakaoESCn"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 70.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 40.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2170,
+     "input": "3, 4, 3, 1+2",
+     "cancel_window": [
+      1,
+      59
+     ],
+     "cancel_frame": 60,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2170,
+      "name": "ippon_n",
+      "anim": "hani_ippon_f(DVD)",
+      "receiver": [
+       "ippon_y"
+      ],
+      "damage": 0,
+      "damage_source": "hitcond",
+      "escapes": [
+       {
+        "button": "1+2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "shoaku_en"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 15.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    }
+   ],
+   "path_total_if_finished": 15.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2186,
+   "name": "sthiza_n",
+   "anim": "amni_fromspider_f(DVD)",
+   "receiver": [
+    "sthiza_y"
+   ],
+   "damage": 10.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2188,
+     "input": "1, 3+4, 1, 2, 1+2",
+     "cancel_window": [
+      1,
+      82
+     ],
+     "cancel_frame": 82,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2188,
+      "name": "Spharakao_n",
+      "anim": "amni_spkubi_f(DVD)",
+      "receiver": [
+       "Spharakao_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         9
+        ],
+        "to": "harakaoESCn"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 10.0
+    },
+    {
+     "to": 2190,
+     "input": "1, 2, 4, 3, 1+2+3",
+     "cancel_window": [
+      1,
+      82
+     ],
+     "cancel_frame": 82,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 2190,
+      "name": "Spmatasaki_n",
+      "anim": "amni_spmata_f(DVD)",
+      "receiver": [
+       "Spmatasaki_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "harakaoESCn"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 40.0
+     },
+     "parent_damage_dealt_before_cancel": 10.0
+    }
+   ],
+   "path_total_if_finished": 10.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2200,
+   "name": "kani00_n",
+   "anim": "kani00_n(DVD)",
+   "receiver": [
+    "kani00_y"
+   ],
+   "damage": 15.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1",
+     "window": [
+      1,
+      15
+     ],
+     "to": "nuke30_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2206,
+     "input": "3+4, 3, 4, 1+2",
+     "cancel_window": [
+      1,
+      44
+     ],
+     "cancel_frame": 44,
+     "seq_window": 43,
+     "req": 0,
+     "node": {
+      "id": 2206,
+      "name": "kani03_n",
+      "anim": "kani03_n(DVD)",
+      "receiver": [
+       "kani03_y"
+      ],
+      "damage": 35.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         9
+        ],
+        "to": "kani03ESC_n"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2202,
+     "input": "3+4, 4, 2, 1+2",
+     "cancel_window": [
+      1,
+      41
+     ],
+     "cancel_frame": 41,
+     "seq_window": 40,
+     "req": 0,
+     "node": {
+      "id": 2202,
+      "name": "kani01_n",
+      "anim": "Mni_PSkani01_n(DVD)",
+      "receiver": [
+       "kani01_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "kani03ESC_n"
+       }
+      ],
+      "next": [
+       {
+        "to": 2204,
+        "input": "3, 1, 4, 2+4",
+        "cancel_window": [
+         1,
+         114
+        ],
+        "cancel_frame": 114,
+        "seq_window": 110,
+        "req": 0,
+        "node": {
+         "id": 2204,
+         "name": "kani02_n",
+         "anim": "nikb_kani02_n_cs(DVD)",
+         "receiver": [
+          "kani02_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "kani01_en"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 63.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2210,
+        "input": "1, 3, 2+4, 3+4, 1+2",
+        "cancel_window": [
+         1,
+         114
+        ],
+        "cancel_frame": 114,
+        "seq_window": 110,
+        "req": 0,
+        "node": {
+         "id": 2210,
+         "name": "kani04_n",
+         "anim": "Gni_kani04R_n(DVD)",
+         "receiver": [
+          "kani04_y"
+         ],
+         "damage": 35.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "kani01_en"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 68.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 33.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    }
+   ],
+   "path_total_if_finished": 15.0
+  },
+  "reached_by": [
+   {
+    "attempt": "Thrmv_B1_L0",
+    "situation": "front",
+    "commands": [
+     "*",
+     "*+3+4"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2214,
+   "name": "sikyak_n",
+   "anim": "Jni_sikkyaku_n(DVD)",
+   "receiver": [
+    "sikyak_y"
+   ],
+   "damage": 15.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2222,
+     "input": "1, 3, 2, 1",
+     "cancel_window": [
+      1,
+      42
+     ],
+     "cancel_frame": 42,
+     "seq_window": 40,
+     "req": 0,
+     "node": {
+      "id": 2222,
+      "name": "tatigyak_n",
+      "anim": "I_SKtoTW_n(DVD)",
+      "receiver": [
+       "tatigyak_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         9
+        ],
+        "to": "sikyak_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2226,
+        "input": "3, 1, 4, 1+2, 1+2",
+        "cancel_window": [
+         1,
+         119
+        ],
+        "cancel_frame": 120,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2226,
+         "name": "tatitaka_n",
+         "anim": "I_takaba_n(DVD)",
+         "receiver": [
+          "tatitaka_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takaba2ESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2224,
+        "input": "2, 1, 3, 4, 1+2",
+        "cancel_window": [
+         1,
+         119
+        ],
+        "cancel_frame": 120,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2224,
+         "name": "tatisute_n",
+         "anim": "I_sutewa_n(DVD)",
+         "receiver": [
+          "tatisute_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "takaba2ESC_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 58.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 33.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    },
+    {
+     "to": 2216,
+     "input": "2, 1, 1+2, 1+2+3",
+     "cancel_window": [
+      1,
+      42
+     ],
+     "cancel_frame": 42,
+     "seq_window": 41,
+     "req": 0,
+     "node": {
+      "id": 2216,
+      "name": "banzai_n",
+      "anim": "Jni_banzai_n(DVD)",
+      "receiver": [
+       "banzai_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         9
+        ],
+        "to": "sikyak_en"
+       }
+      ],
+      "next": [
+       {
+        "to": 2220,
+        "input": "1, 3+4, 1, 2, 1+2",
+        "cancel_window": [
+         1,
+         143
+        ],
+        "cancel_frame": 144,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2220,
+         "name": "bankao_n",
+         "anim": "Jni_kaote_n(DVD)",
+         "receiver": [
+          "bankao_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            9
+           ],
+           "to": "banzai_en"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 60.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       },
+       {
+        "to": 2218,
+        "input": "1, 2, 4, 3, 1+2+3",
+        "cancel_window": [
+         1,
+         143
+        ],
+        "cancel_frame": 144,
+        "seq_window": 59,
+        "req": 0,
+        "node": {
+         "id": 2218,
+         "name": "banmat_n",
+         "anim": "I_BANtoUAK_n(DVD)",
+         "receiver": [
+          "banmat_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            9
+           ],
+           "to": "banzai_en"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 65.0
+        },
+        "parent_damage_dealt_before_cancel": 20.0
+       }
+      ],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 15.0
+    }
+   ],
+   "path_total_if_finished": 15.0
+  },
+  "reached_by": [
+   {
+    "attempt": "ThrC_moveN0",
+    "situation": "front",
+    "commands": [
+     "*+1+4"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2234,
+   "name": "Ul_tacFEscRol_n",
+   "anim": "kmco_tgaesi_f(DVD)",
+   "receiver": [
+    "Ul_tacFEscRol_y"
+   ],
+   "damage": 0,
+   "damage_source": "hitcond",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2236,
+     "input": "1+2",
+     "cancel_window": [
+      30,
+      55
+     ],
+     "cancel_frame": 55,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2236,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2255,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         121
+        ],
+        "cancel_frame": 122,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2255,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 35.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    },
+    {
+     "to": 2246,
+     "input": "3+4",
+     "cancel_window": [
+      30,
+      55
+     ],
+     "cancel_frame": 55,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2246,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 20.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    }
+   ],
+   "path_total_if_finished": 0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2238,
+   "name": "Ul_tp_L_Udeh_n",
+   "anim": "kmco_taclrlw_f(DVD)",
+   "receiver": [
+    "Ul_tp_L_Udeh_y"
+   ],
+   "damage": 25.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2255,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      105
+     ],
+     "cancel_frame": 106,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2255,
+      "name": "Ul_tacArml_n",
+      "anim": "kmco_tacwp_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArml_y"
+      ],
+      "damage": 10.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 25.0
+    }
+   ],
+   "path_total_if_finished": 25.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2240,
+   "name": "Ul_tp_R_Udeh_n",
+   "anim": "kmco_tacrlrw_f(DVD)",
+   "receiver": [
+    "Ul_tp_R_Udeh_y"
+   ],
+   "damage": 25.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2255,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      106
+     ],
+     "cancel_frame": 106,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2255,
+      "name": "Ul_tacArml_n",
+      "anim": "kmco_tacwp_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArml_y"
+      ],
+      "damage": 10.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 25.0
+    }
+   ],
+   "path_total_if_finished": 25.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2248,
+   "name": "Ul_tp_L_Hiza_n",
+   "anim": "kmco_taclrlwk_f(DVD)",
+   "receiver": [],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2257,
+     "input": "1+2",
+     "cancel_window": [
+      70,
+      80
+     ],
+     "cancel_frame": 80,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2257,
+      "name": "Ul_tacArmf_n",
+      "anim": "kmco_tacwk_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArmf_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2249,
+   "name": "Ul_tp_R_Hiza_n",
+   "anim": "kmco_tacrlrwk_f(DVD)",
+   "receiver": [
+    "Ul_tp_R_Hiza_y"
+   ],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2257,
+     "input": "1+2",
+     "cancel_window": [
+      70,
+      80
+     ],
+     "cancel_frame": 80,
+     "seq_window": null,
+     "req": 155,
+     "node": {
+      "id": 2257,
+      "name": "Ul_tacArmf_n",
+      "anim": "kmco_tacwk_kgwp_f(DVD)",
+      "receiver": [
+       "Ul_tacArmf_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2259,
+   "name": "Co_tacF_n",
+   "anim": "kmco_tac_takedown_f_f(DVD)",
+   "receiver": [
+    "Co_tacF_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2236,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2236,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2255,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         121
+        ],
+        "cancel_frame": 122,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2255,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2246,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2246,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2263,
+   "name": "Co_tacL_n",
+   "anim": "kmco_tac_takedown_l_f(DVD)",
+   "receiver": [
+    "Co_tacL_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2236,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2236,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2255,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         121
+        ],
+        "cancel_frame": 122,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2255,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2246,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2246,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ },
+ {
+  "root": {
+   "id": 2265,
+   "name": "Co_tacR_n",
+   "anim": "kmco_tac_takedown_r_f(DVD)",
+   "receiver": [
+    "Co_tacR_y"
+   ],
+   "damage": 5.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2236,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 149,
+     "node": {
+      "id": 2236,
+      "name": "Ul_tacUdeh_n",
+      "anim": "kmco_tacwp_f(DVD)",
+      "receiver": [
+       "Ul_tacUdeh_y"
+      ],
+      "damage": 25.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [
+       {
+        "to": 2255,
+        "input": "1+2",
+        "cancel_window": [
+         1,
+         121
+        ],
+        "cancel_frame": 122,
+        "seq_window": null,
+        "req": 155,
+        "node": {
+         "id": 2255,
+         "name": "Ul_tacArml_n",
+         "anim": "kmco_tacwp_kgwp_f(DVD)",
+         "receiver": [
+          "Ul_tacArml_y"
+         ],
+         "damage": 10.0,
+         "damage_source": "props",
+         "escapes": [],
+         "next": [],
+         "path_total_if_finished": 40.0
+        },
+        "parent_damage_dealt_before_cancel": 25.0
+       }
+      ],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    },
+    {
+     "to": 2246,
+     "input": "3+4",
+     "cancel_window": [
+      1,
+      55
+     ],
+     "cancel_frame": 25,
+     "seq_window": null,
+     "req": 153,
+     "node": {
+      "id": 2246,
+      "name": "Ul_tacHiza_n",
+      "anim": "kmco_tacwk_f(DVD)",
+      "receiver": [
+       "Ul_tacHiza_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 25.0
+     },
+     "parent_damage_dealt_before_cancel": 5.0
+    }
+   ],
+   "path_total_if_finished": 5.0
+  },
+  "reached_by": []
+ }
+]
