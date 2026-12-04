@@ -44,8 +44,13 @@ for (const t of TESTS) {
   for (let si = 0; si < t.steps.length; si++) {
     const m = t.steps[si].match(/^(?:(d\/f|d\/b|u\/f|u\/b|f|b|d|u)\+)?([1-4](?:\+[1-4])*)$/);
     const dirs = m[1] ? DIR[m[1]] : [], btns = m[2].split('+').map(x => BTN[x]);
+    // Jump directions (u / u/f / u/b) must be pressed with the buttons on the same
+    // frame. A dir-only lead frame starts a forward jump, so T7 mid (TJ) inputs
+    // like u/f+1+2 (Capital Punishment, i35) can come out mid-jump and miss.
+    // Grounded dirs still get a one-frame lead so walk/crouch buffering is unchanged.
+    const jumpDir = m[1] && /^(u|u\/f|u\/b)$/.test(m[1]);
     for (const k of dirs) await down(k);
-    if (dirs.length) await step();
+    if (dirs.length && !jumpDir) await step();
     for (const k of btns) await down(k);
     await step();
     for (const k of btns) await up(k);
