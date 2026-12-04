@@ -4,7 +4,7 @@
 
 **35 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 15 · ⏳ running: 1 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 35 are drafts)
 
-_Generated 2026-12-04 16:58 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-04 17:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1878](https://github.com/mhvnsnt/western-heart/pull/1878) Pantera: King T7 chain throws, Arm Breaker chain (CD+1+4 > Triple Arm Breaker / Head Jamme | ready | mhvnsnt / `feat/t7-chain-arm-breaker-20261204` | `6ad75a8` | `main` | ✅ | ✅ | ✅ | ✅ | 7✅ 4⏳ | mergeable (unstable) | 2026-12-04 16:55 UTC |
+| ⏳ running | [#1878](https://github.com/mhvnsnt/western-heart/pull/1878) Pantera: King T7 chain throws, Arm Breaker chain (CD+1+4 > Triple Arm Breaker / Head Jamme | ready | mhvnsnt / `feat/t7-chain-arm-breaker-20261204` | `79318e0` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 1✅ 10⏳ | mergeable (blocked) | 2026-12-04 17:23 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1835](https://github.com/mhvnsnt/western-heart/pull/1835) canon(chordz): Kutz Chordz — one fighter, two names; two halves are one personality; model | ready | mhvnsnt / `lane/kutz-chordz-canon-20261122` | `4cc7135` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (clean) | 2026-11-22 17:13 UTC |
 | 🔴 failing | [#1818](https://github.com/mhvnsnt/western-heart/pull/1818) VM sweep: TNA Impact PS2 (3.5GB rar, split) | ready | mhvnsnt / `muse/vm-sweep-tna-2026-11-21` | `56c358a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-21 18:07 UTC |
