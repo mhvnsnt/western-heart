@@ -48,7 +48,8 @@ import { selectThrow, resolveThrowClips, throwBreaks, throwDamageTimeSec, throwP
   escapePairFor, anchorAt, sharedFramePos, throwQuadrant, attemptRowForInput, hexSlot, bankDirOf } from './t3-throw.js';
 import { getT7ThrowTable, preloadT7Throws, t7ThrowEntry, resolveT7Throw, t7ThrowSituation, t7ThrowBreaks,
   t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, t7EscapeFrame, getT7ThrowClipRecord, T7_THROW_FPS,
-  t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M } from './t7-throw-clips.js';
+  t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M,
+  t7ChainLinks, t7ChainPressMatch, t7ChainEndLink } from './t7-throw-clips.js';
 import { TekkenBuffer, getFighterMoveset, getMovesetInfo, resolveMove, resolveMoveKey, pressableNotations, hasStrPrefix, variantBase, throwStageTag, throwStageKeys, systemRows, systemTagOf, gameAssetBase } from './movesets.js';
 import { TransformCinematic } from './transform-cinematic.js';
 import { V, vskillFor, vtriggerEnhance, vreversalMove } from './v-system.js';
@@ -2577,7 +2578,51 @@ export class Fighter {
     return { t7, t7Recs: { thrower: mRec, victim: rRec }, throw: null, clips: null,
       breaks: t7ThrowBreaks(sit), damageTimeSec: null, t7Events: t7ThrowDamageEvents(sit), t7EventIdx: 0,
       durationSec: t7ThrowDurationSec(sit.motion, sit.receiver), whMove: move, isEscape: false, hitDone: false,
-      throwerAction, victimAction, throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 } };
+      throwerAction, victimAction, throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 },
+      t7MotionId: sit.motion.id, t7Presses: [], t7Link: null, t7Path: [...((t7.path) || []), sit.motion.name] };
+  }
+  /* T7 chain throws (2026-12-04): a press while this fighter plays a T7 throw motion is recorded at the motion's
+     frame; when the presses complete one of the motion's links (pairs.json 'chains': input sequence, parent frame
+     window, sequence window) the link is queued (first complete link wins, as T7 locks a satisfied cancel). Every
+     press during a T7 pair is consumed here: no strike, no legacy stage row, no hit-condition fallback. */
+  _t7ChainPress(name) {
+    const pair = this._throwPair;
+    if (!pair || pair.isEscape || pair.t7Link) return true;
+    const f = Math.floor((this._throwPairT || 0) * T7_THROW_FPS) + 1;
+    const ps = pair.t7Presses, tail = ps[ps.length - 1];
+    // input.js emits '1' then '1+2' (then '1+2+3') for one chord press: a chord replaces the press just before it when
+    // that press's buttons are a strict subset of the chord's, within 4 frames (same rule as _throwChainPress, widened
+    // to 3- and 4-button chords: King's links use 1+2+3 / 1+2+4)
+    const bt = (x) => x.split('+'), sub = tail && bt(tail.input).every((b) => bt(name).includes(b)) && bt(tail.input).length < bt(name).length;
+    if (sub && f - tail.f <= 4) ps.pop();
+    ps.push({ input: name, f });
+    const link = t7ChainPressMatch(t7ChainLinks(pair.t7MotionId), ps);
+    if (link) pair.t7Link = link;
+    return true;
+  }
+  /* Fire a due chain link on the shared pair (either fighter's tick may get there first; the pair is shared). A
+     queued press link fires at its cancel frame; an 'end' link when the parent clip ends. The parent's damage events
+     up to the cancel frame land first, the rest are dropped (T7: the cancel cuts the motion). Returns true when the
+     link pair started. */
+  _t7ChainTick() {
+    const pair = this._throwPair;
+    if (!pair || !pair.t7 || pair.isEscape || !pair.thrower || !pair.victim) return false;
+    const atk = pair.thrower, vic = pair.victim, t = Math.max(atk._throwPairT || 0, vic._throwPairT || 0);
+    let link = pair.t7Link, at = link ? link.cancel_frame / T7_THROW_FPS : null;
+    if (!link) {
+      if (t < pair.durationSec) return false;
+      link = t7ChainEndLink(t7ChainLinks(pair.t7MotionId)); at = pair.durationSec;
+      if (!link) return false;
+    } else if (t < at) return false;
+    if (vic.dead || atk.dead) return false;
+    vic._throwPairT = Math.max(vic._throwPairT || 0, at);
+    if (!pair.hitDone && vic._t7ThrowDamage(false) === 'ko') return false;
+    const next = atk._t7ThrowPair({ ...pair.t7, sit: link, path: pair.t7Path }, vic, pair.whMove);
+    if (!next) return false; // a clip not loaded: the parent plays out as a single throw
+    atk._stopT3 && atk._stopT3(); vic._stopT3 && vic._stopT3();
+    atk._startT7ThrowPair(next, vic, pair.t7Frame);
+    next.t7Link = null;
+    return true;
   }
   /* Start a bound T7 pair: anchor on the receiver (the 'victim' role here), pair frame from its facing. */
   _startT7ThrowPair(pair, victim, pfIn = null) {
@@ -2877,6 +2922,9 @@ export class Fighter {
       Object.assign(this, sv);
     }
     // Chain throws: buttons during a throw pick the next stage (Tekken multi-part throws).
+    // A T7 throw pair takes its links from the motbin (pairs.json 'chains'), never the legacy stage rows.
+    if ((this.state === 'throwing' || this.state === 'throwExec') && /^[1234](\+[1234])*$/.test(name)
+      && this._throwPair && this._throwPair.t7 && this._throwPair.thrower === this) return this._t7ChainPress(name);
     if ((this.state === 'throwing' || this.state === 'throwExec') && /^[1234](\+[1234])*$/.test(name)) return this._throwChainPress(name);
     // A press during a string-capable move buffers the next hit (Tekken input buffer):
     // it fires when the current hit's active frames end.
@@ -4771,6 +4819,7 @@ export class Fighter {
           // twin; _throwPairT is the logic clock and is NOT reset
           // by _enter, so damage/end timing survives the switch).
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
           if (this._throwPair.t7Events && this.state === 'thrown' && !this._throwPair.hitDone && this._t7ThrowDamage(false) === 'ko') break;
           const brk = this._throwPair.breaks && this._throwPair.breaks[0];
@@ -4788,6 +4837,7 @@ export class Fighter {
       case 'throwExec': {
         if (this._throwPair) {
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
           if (this._throwPairT >= this._throwPair.durationSec) {
             if (this._chainNext && this._startThrowChain(this._throwPair.victim)) break;
@@ -4809,6 +4859,7 @@ export class Fighter {
       case 'thrownExec': {
         if (this._throwPair) {
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
           const pair = this._throwPair;
           if (pair.t7Events) { if (!pair.hitDone) this._t7ThrowDamage(false); }

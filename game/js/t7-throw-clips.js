@@ -89,7 +89,9 @@ export function t7ThrowNorm(input) {
  */
 export function t7ThrowEntry(table, input, ctx = {}) {
   const t = table || _table;
-  const list = t && t.inputs && t.inputs[t7ThrowNorm(input)];
+  // exact spelling first: a throw reached through a non-neutral move keeps the moveset's command spelling
+  // ('f,n,d,D/F+1+4': King's crouch dash, D/F held), which the plain normaliser would fold to 'd/f'
+  const list = t && t.inputs && (t.inputs[String(input || '')] || t.inputs[t7ThrowNorm(input)]);
   if (!list || !list.length) return null;
   const ok = (e) => (e.requires || []).every((r) => (r === 'self_backturned' ? !!ctx.selfBackturned
     : r === 'opponent_backturned' ? !!ctx.opponentBackturned : false));
@@ -177,6 +179,45 @@ export function t7EscapeFrame(escRt0, atkRt0, atkPos, escPos, fallback = null) {
   let a = (wx * fwd - wz * lat) / dd, b = (wx * lat + wz * fwd) / dd;
   const n = Math.hypot(a, b) || 1; a /= n; b /= n;
   return { Zw: { x: a, z: b }, Xw: { x: b, z: -a }, yaw: Math.atan2(a, b) };
+}
+
+/* ---- chain throws (pairs.json 'chains', t7_throw_pairs_export.py --chain-roots) ---- */
+/** Chain links the attacker can take out of throw motion `motionId` (T7 motbin cancels), or []. */
+export function t7ChainLinks(motionId, table = null) {
+  const t = table || _table;
+  const c = t && t.chains && t.chains[String(motionId)];
+  return (c && c.links) || [];
+}
+/**
+ * The link a press list completes, or null. presses: [{ input, f }] in order, f = the parent motion's frame
+ * (1-based, 60 fps) at the press. A link fires when its last presses equal the link's presses in order, the
+ * first and last of them fall inside the link's cancel window (parent frames) and they span no more than the
+ * sequence window. An 'end' link (no input) never matches a press. First link in motbin order wins.
+ */
+export function t7ChainPressMatch(links, presses) {
+  for (const l of links || []) {
+    const want = l.presses || [];
+    if (l.kind === 'end' || !want.length || presses.length < want.length) continue;
+    const tail = presses.slice(-want.length);
+    if (!tail.every((p, i) => p.input === want[i])) continue;
+    if (tail[0].f < l.cancel_window[0] || tail[tail.length - 1].f > l.cancel_window[1]) continue;
+    if (l.seq_window && tail[tail.length - 1].f - tail[0].f > l.seq_window) continue;
+    return l;
+  }
+  return null;
+}
+/** The input-less link a motion flows into when its clip ends (e.g. Rolling Death Cradle part 2), or null. */
+export function t7ChainEndLink(links) {
+  return (links || []).find((l) => l.kind === 'end') || null;
+}
+/** Every clip key the chain links reachable in the table use (preload). */
+export function t7ChainKeys(table = null) {
+  const t = table || _table, ks = new Set();
+  for (const c of Object.values((t && t.chains) || {})) for (const l of c.links || []) {
+    ks.add(l.motion.key); ks.add(l.receiver.key);
+    for (const e of l.escapes || []) { ks.add(e.escaper.key); ks.add(e.thrower.key); }
+  }
+  return [...ks];
 }
 
 /** Asset path for one throw clip. */
@@ -342,6 +383,7 @@ export async function preloadT7Throws(fetchFn) {
   const keys = new Set();
   for (const list of Object.values(t.inputs)) for (const e of list) for (const k of t7ThrowEntryKeys(e)) keys.add(k);
   loadT7ThrowContacts(fetchFn).catch(() => {});
+  for (const k of t7ChainKeys(t)) keys.add(k);
   await Promise.all([...keys].map((k) => loadT7ThrowClip(k, fetchFn)));
   return t;
 }
