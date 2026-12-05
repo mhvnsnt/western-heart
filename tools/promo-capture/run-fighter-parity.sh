@@ -5,6 +5,7 @@
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 F=$1; DIR=$2; OUT=$3; N=${4:-4}; mkdir -p "$OUT"
+OUT=$(cd "$OUT" && pwd)
 PACK="$HERE/../../game/assets/anim/t7/$DIR/moves.pack.json"
 if [ ! -f "$PACK" ]; then echo "$F: no game/assets/anim/t7/$DIR/moves.pack.json (not wired yet)" | tee "$OUT/NOT-WIRED"; exit 0; fi
 python3 "$HERE/parity_tests.py" "$PACK" > "$OUT/parity-tests.json"
