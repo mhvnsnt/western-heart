@@ -4,7 +4,7 @@
 
 **41 open PRs — 🟢 ready to merge: 2 · 🔴 failing: 19 · ⏳ running: 0 · ⚔️ conflicted: 19** (also 🟠 blocked: 1 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 41 are drafts)
 
-_Generated 2026-12-05 02:59 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-05 03:04 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -19,7 +19,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟢 ready to merge | [#1885](https://github.com/mhvnsnt/western-heart/pull/1885) T7 roster data 4/5: Miguel Caballero Rojo, Negan, Ganryu, Sergei Dragunov, Zafina, Lei Wul | ready | mhvnsnt / `feat/t7-roster-data-4-20261204` | `2608075` | `main` | ✅ | ✅ | ✅ | ✅ | 11✅ | mergeable (clean) | 2026-12-04 19:59 UTC |
 | 🟢 ready to merge | [#1878](https://github.com/mhvnsnt/western-heart/pull/1878) Pantera: King T7 chain throws, Arm Breaker chain (CD+1+4 > Triple Arm Breaker / Head Jamme | ready | mhvnsnt / `feat/t7-chain-arm-breaker-20261204` | `79318e0` | `main` | ✅ | ✅ | ✅ | ✅ | 11✅ | mergeable (clean) | 2026-12-04 17:54 UTC |
 | 🟠 blocked | [#1881](https://github.com/mhvnsnt/western-heart/pull/1881) Pantera T7 throws: pose fix (receiver lift in thrower space/scale + hand-contact IK, UE5 C | ready | mhvnsnt / `fix/t7-throw-pose-warp-20261204` | `f0b130d` | `main` | ✅ | ✅ | ✅ | ⊘ | 11✅ | mergeable (clean) | 2026-12-04 18:51 UTC |
-| 🔴 failing | [#1889](https://github.com/mhvnsnt/western-heart/pull/1889) Workshop/studio system: control room, claim board, queue, pipelines, toolchain, agent work | ready | mhvnsnt / `docs/workshop-studio-system` | `feb6d71` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-05 02:59 UTC |
+| 🔴 failing | [#1889](https://github.com/mhvnsnt/western-heart/pull/1889) Workshop/studio system: control room, claim board, queue, pipelines, toolchain, agent work | ready | mhvnsnt / `docs/workshop-studio-system` | `feb6d71` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (unstable) | 2026-12-05 03:03 UTC |
 | 🔴 failing | [#1888](https://github.com/mhvnsnt/western-heart/pull/1888) t7-fighter-parity: run on pull_request (paths filter + parity:<id> labels) so wiring PRs g | ready | mhvnsnt / `ci/t7-parity-on-pr-20261204` | `c6baa2c` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (clean) | 2026-12-04 19:28 UTC |
 | 🔴 failing | [#1887](https://github.com/mhvnsnt/western-heart/pull/1887) t7_codes.json: fighter ids as in roster-full.js (parity workflow keys) | ready | mhvnsnt / `fix/t7-codes-wh-ids-20261204` | `2f0483f` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (clean) | 2026-12-04 18:58 UTC |
 | 🔴 failing | [#1886](https://github.com/mhvnsnt/western-heart/pull/1886) T7 roster data 5/5: Lars Alexandersson, Kuma, Panda, Lili, Master Raven, Lucky Chloe, Hwoa | ready | mhvnsnt / `feat/t7-roster-data-5-20261204` | `1444181` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (clean) | 2026-12-04 19:17 UTC |
