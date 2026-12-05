@@ -1,4 +1,541 @@
 {
+ "chain_roles": "chains[<motion id>].links: while the attacker plays that throw motion, the presses completed in order inside cancel_window (parent frames) queue the link; at cancel_frame both fighters cut to the link pair (motion / receiver) in the same pair frame. kind 'end' links fire with no input when the parent clip ends. Damage = events only, no hit-condition fallback.",
+ "chains": {
+  "2323": {
+   "from": "Kg_com01_n",
+   "links": [
+    {
+     "cancel_frame": 67,
+     "cancel_window": [
+      1,
+      67
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 12.0,
+        "frame": 33,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 18.0,
+        "frame": 100,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 30.0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 77,
+        "id": 2339,
+        "key": "rotsm_779",
+        "name": "Kg_comESC1n"
+       },
+       "thrower": {
+        "frames": 77,
+        "id": 2340,
+        "key": "rotsm_780",
+        "name": "Kg_comESC1y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kabs_n(DVD)",
+      "frames": 198,
+      "id": 2325,
+      "key": "rotsm_765",
+      "name": "Kg_com02_n"
+     },
+     "presses": [
+      "1+2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "V_kabs_y(DVD)",
+      "frames": 199,
+      "id": 2326,
+      "key": "rotsm_766",
+      "name": "Kg_com02_y"
+     },
+     "req": 0,
+     "seq_window": 57
+    },
+    {
+     "cancel_frame": 67,
+     "cancel_window": [
+      1,
+      67
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 20.0,
+        "frame": 116,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 20.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 77,
+        "id": 2339,
+        "key": "rotsm_779",
+        "name": "Kg_comESC1n"
+       },
+       "thrower": {
+        "frames": 77,
+        "id": 2340,
+        "key": "rotsm_780",
+        "name": "Kg_comESC1y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgko_n(DVD)",
+      "frames": 190,
+      "id": 2327,
+      "key": "rotsm_767",
+      "name": "Kg_com03_n"
+     },
+     "presses": [
+      "1+2",
+      "4",
+      "2+4"
+     ],
+     "receiver": {
+      "anim": "V_kgko_y(DVD)",
+      "frames": 190,
+      "id": 2328,
+      "key": "rotsm_768",
+      "name": "Kg_com03_y"
+     },
+     "req": 0,
+     "seq_window": 57
+    },
+    {
+     "cancel_frame": 67,
+     "cancel_window": [
+      1,
+      67
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 20.0,
+        "frame": 138,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 20.0
+     },
+     "escapes": [
+      {
+       "button": "1+2",
+       "escaper": {
+        "frames": 77,
+        "id": 2339,
+        "key": "rotsm_779",
+        "name": "Kg_comESC1n"
+       },
+       "thrower": {
+        "frames": 77,
+        "id": 2340,
+        "key": "rotsm_780",
+        "name": "Kg_comESC1y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgcf_n(DVD)",
+      "frames": 194,
+      "id": 2329,
+      "key": "rotsm_769",
+      "name": "Kg_com05_n"
+     },
+     "presses": [
+      "2",
+      "1",
+      "1+2+3"
+     ],
+     "receiver": {
+      "anim": "V_kgcf_y(DVD)",
+      "frames": 194,
+      "id": 2330,
+      "key": "rotsm_770",
+      "name": "Kg_com05_y"
+     },
+     "req": 0,
+     "seq_window": 57
+    }
+   ]
+  },
+  "2327": {
+   "from": "Kg_com03_n",
+   "links": [
+    {
+     "cancel_frame": 156,
+     "cancel_window": [
+      1,
+      156
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 25.0,
+        "frame": 174,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 25.0
+     },
+     "escapes": [],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgsh_n(DVD)",
+      "frames": 254,
+      "id": 2331,
+      "key": "rotsm_771",
+      "name": "Kg_com04_n"
+     },
+     "presses": [
+      "4",
+      "3",
+      "4",
+      "3+4",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "V_kgsh_y(DVD)",
+      "frames": 254,
+      "id": 2332,
+      "key": "rotsm_772",
+      "name": "Kg_com04_y"
+     },
+     "req": 0,
+     "seq_window": 146
+    }
+   ]
+  },
+  "2329": {
+   "from": "Kg_com05_n",
+   "links": [
+    {
+     "cancel_frame": 138,
+     "cancel_window": [
+      1,
+      138
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 30.0,
+        "frame": 104,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 30.0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 85,
+        "id": 2341,
+        "key": "rotsm_781",
+        "name": "Kg_comESC2n"
+       },
+       "thrower": {
+        "frames": 85,
+        "id": 2342,
+        "key": "rotsm_782",
+        "name": "Kg_comESC2y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgds_n(DVD)",
+      "frames": 170,
+      "id": 2333,
+      "key": "rotsm_773",
+      "name": "Kg_com06_n"
+     },
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "1+2+4",
+      "1+2+4"
+     ],
+     "receiver": {
+      "anim": "V_kgds_y(DVD)",
+      "frames": 170,
+      "id": 2334,
+      "key": "rotsm_774",
+      "name": "Kg_com06_y"
+     },
+     "req": 0,
+     "seq_window": 128
+    },
+    {
+     "cancel_frame": 138,
+     "cancel_window": [
+      1,
+      138
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 0.78,
+        "frame": 85,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 0.78,
+        "frame": 110,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 1.82,
+        "frame": 125,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 1.82,
+        "frame": 140,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 1.82,
+        "frame": 155,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 2.86,
+        "frame": 165,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 2.86,
+        "frame": 180,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 2.86,
+        "frame": 195,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 2.86,
+        "frame": 210,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 2.86,
+        "frame": 225,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 4.68,
+        "frame": 240,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 26.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 85,
+        "id": 2341,
+        "key": "rotsm_781",
+        "name": "Kg_comESC2n"
+       },
+       "thrower": {
+        "frames": 85,
+        "id": 2342,
+        "key": "rotsm_782",
+        "name": "Kg_comESC2y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgrc1_n(DVD)",
+      "frames": 250,
+      "id": 2335,
+      "key": "rotsm_775",
+      "name": "Kg_com07_n"
+     },
+     "presses": [
+      "1+3",
+      "3+4",
+      "2+4",
+      "1+2",
+      "1+2+3"
+     ],
+     "receiver": {
+      "anim": "V_kgrc1_y(DVD)",
+      "frames": 250,
+      "id": 2336,
+      "key": "rotsm_776",
+      "name": "Kg_com07_y"
+     },
+     "req": 0,
+     "seq_window": 128
+    }
+   ]
+  },
+  "2335": {
+   "from": "Kg_com07_n",
+   "links": [
+    {
+     "cancel_frame": 0,
+     "cancel_window": [
+      0,
+      0
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 3.96,
+        "frame": 2,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 15,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 30,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 45,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 60,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 75,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 90,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 105,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 120,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 3.96,
+        "frame": 135,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 4.4,
+        "frame": 150,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 44.0
+     },
+     "escapes": [],
+     "kind": "end",
+     "motion": {
+      "anim": "V_kgrc2_n(DVD)",
+      "frames": 220,
+      "id": 2337,
+      "key": "rotsm_777",
+      "name": "Kg_com08_n"
+     },
+     "presses": [],
+     "receiver": {
+      "anim": "V_kgrc2_y(DVD)",
+      "frames": 220,
+      "id": 2338,
+      "key": "rotsm_778",
+      "name": "Kg_com08_y"
+     },
+     "req": 0,
+     "seq_window": null
+    }
+   ]
+  }
+ },
  "clips": {
   "common_20": {
    "anim": "naco_rtukami(DVD)",
@@ -521,6 +1058,186 @@
     "Esc_rope_y"
    ],
    "sha256": "cf8f5b8025edd651ccc7c2b460af7e0dca0b2b30ed45adfa1320cf199abf5762"
+  },
+  "rotsm_763": {
+   "anim": "V_kgab_n(DVD)",
+   "bytes": 96861,
+   "frames": 130,
+   "moves": [
+    "Kg_com01_n"
+   ],
+   "sha256": "21627c30b2a2020b301e216208782e4999d7c1a19996583295f4fc00ef78511c"
+  },
+  "rotsm_764": {
+   "anim": "V_kgab_y(DVD)",
+   "bytes": 98224,
+   "frames": 130,
+   "moves": [
+    "Kg_com01_y"
+   ],
+   "sha256": "48f0aa6bff9c6bcbb5f69c9336667e9447e9fb5aee4a3883b49fe61cdc1f83d6"
+  },
+  "rotsm_765": {
+   "anim": "V_kabs_n(DVD)",
+   "bytes": 146546,
+   "frames": 198,
+   "moves": [
+    "Kg_com02_n"
+   ],
+   "sha256": "3237312115754f65b19ea20ab1efa7bbcd06a1168947baa92861d5a706f2afee"
+  },
+  "rotsm_766": {
+   "anim": "V_kabs_y(DVD)",
+   "bytes": 149218,
+   "frames": 199,
+   "moves": [
+    "Kg_com02_y"
+   ],
+   "sha256": "0b479642ec2c719e42f6284f41d3231b41518361676115dd353c16296704d118"
+  },
+  "rotsm_767": {
+   "anim": "V_kgko_n(DVD)",
+   "bytes": 143520,
+   "frames": 190,
+   "moves": [
+    "Kg_com03_n"
+   ],
+   "sha256": "0962b710a8d21e401ae83b5310ba126c0b9512a1906faceac061a442daa480d5"
+  },
+  "rotsm_768": {
+   "anim": "V_kgko_y(DVD)",
+   "bytes": 143248,
+   "frames": 190,
+   "moves": [
+    "Kg_com03_y"
+   ],
+   "sha256": "e20e43bd02bcfcbd70f3d351711c1e9344b3d0b60e55bba0a2f9cd967649b210"
+  },
+  "rotsm_769": {
+   "anim": "V_kgcf_n(DVD)",
+   "bytes": 146431,
+   "frames": 194,
+   "moves": [
+    "Kg_com05_n"
+   ],
+   "sha256": "6eba44ffd38904314932eb9dee30340ed1a6e45527e2e99512396c73defb4da6"
+  },
+  "rotsm_770": {
+   "anim": "V_kgcf_y(DVD)",
+   "bytes": 145888,
+   "frames": 194,
+   "moves": [
+    "Kg_com05_y"
+   ],
+   "sha256": "b081066043987e2bd2bced6978c4c9418e363e46d81d05f92ae462658bd88a60"
+  },
+  "rotsm_771": {
+   "anim": "V_kgsh_n(DVD)",
+   "bytes": 196630,
+   "frames": 254,
+   "moves": [
+    "Kg_com04_n"
+   ],
+   "sha256": "73b25f555995836f55157c060a42afabcee59f95a139fae0286aedd34709374c"
+  },
+  "rotsm_772": {
+   "anim": "V_kgsh_y(DVD)",
+   "bytes": 185247,
+   "frames": 254,
+   "moves": [
+    "Kg_com04_y"
+   ],
+   "sha256": "e76e311ea0de17bdcd5b517dff9fb7c0b0cac69c4949f4088dabb4d54e8590ac"
+  },
+  "rotsm_773": {
+   "anim": "V_kgds_n(DVD)",
+   "bytes": 126151,
+   "frames": 170,
+   "moves": [
+    "Kg_com06_n"
+   ],
+   "sha256": "6cb135aa09ce5a86e262d61ac0676d9ab42f40ac238eda78e06e8f15708bd64a"
+  },
+  "rotsm_774": {
+   "anim": "V_kgds_y(DVD)",
+   "bytes": 128030,
+   "frames": 170,
+   "moves": [
+    "Kg_com06_y"
+   ],
+   "sha256": "987fce6aa02df27905e35da4bc04f2906ea8e8928b44d2212ebd711007e23bb0"
+  },
+  "rotsm_775": {
+   "anim": "V_kgrc1_n(DVD)",
+   "bytes": 184585,
+   "frames": 250,
+   "moves": [
+    "Kg_com07_n"
+   ],
+   "sha256": "26c161a5c093585994b4e0c72b5f82283ae40b4aa4a572a21a72c356894da4d5"
+  },
+  "rotsm_776": {
+   "anim": "V_kgrc1_y(DVD)",
+   "bytes": 188964,
+   "frames": 250,
+   "moves": [
+    "Kg_com07_y"
+   ],
+   "sha256": "6802fc724b90fc635ff510cac7adf44d1e1c0c3c5cbf2a98abe959aea2a70f3d"
+  },
+  "rotsm_777": {
+   "anim": "V_kgrc2_n(DVD)",
+   "bytes": 162785,
+   "frames": 220,
+   "moves": [
+    "Kg_com08_n"
+   ],
+   "sha256": "81b856c8caae2d7f0cc58ca8fb549b4d703b16bae3bd21934f2785dc1a41e995"
+  },
+  "rotsm_778": {
+   "anim": "V_kgrc2_y(DVD)",
+   "bytes": 165804,
+   "frames": 220,
+   "moves": [
+    "Kg_com08_y"
+   ],
+   "sha256": "85b55b370aa73f481d7ae1f622c58caf9bc261e173098b0960e488688b2cbbe9"
+  },
+  "rotsm_779": {
+   "anim": "V_abnn_n(DVD)",
+   "bytes": 59717,
+   "frames": 77,
+   "moves": [
+    "Kg_comESC1n"
+   ],
+   "sha256": "07b9c6e7d67075eace4a47124da7d255db5df8706840937389f4a59a401dd05d"
+  },
+  "rotsm_780": {
+   "anim": "V_abnn_y(DVD)",
+   "bytes": 57768,
+   "frames": 77,
+   "moves": [
+    "Kg_comESC1y"
+   ],
+   "sha256": "80e7e8320badbcf6099f3e90e4995daaa250f750c9a096d13f6609820eb2a121"
+  },
+  "rotsm_781": {
+   "anim": "V_cfnn_n(DVD)",
+   "bytes": 64473,
+   "frames": 85,
+   "moves": [
+    "Kg_comESC2n"
+   ],
+   "sha256": "37add199f582df5535597f3816f1b32ef7e92da952646df4b32be55b43a4a447"
+  },
+  "rotsm_782": {
+   "anim": "V_cfnn_y(DVD)",
+   "bytes": 63896,
+   "frames": 85,
+   "moves": [
+    "Kg_comESC2y"
+   ],
+   "sha256": "7859493f5e9845b2895bdc3ce31cb23899c32dce00dab759efae2d0ccada164c"
   }
  },
  "fighter": "pantera",
@@ -3461,6 +4178,450 @@
     }
    }
   ],
+  "f,n,d,D/F+1+4": [
+   {
+    "attempt": {
+     "first_active": 12,
+     "frames": 40,
+     "id": 1811,
+     "key": "rotsm_551",
+     "last_active": 12,
+     "name": "Thrmv_B2_03"
+    },
+    "requires": [],
+    "row": 2,
+    "situations": {
+     "back": {
+      "damage": {
+       "events": [
+        {
+         "amount": 60.0,
+         "frame": 125,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 60.0
+      },
+      "escapes": [],
+      "motion": {
+       "anim": "skkg_kebi_b(DVD)",
+       "frames": 203,
+       "id": 2139,
+       "key": "rotsm_592",
+       "name": "Kg_BLnage_n"
+      },
+      "receiver": {
+       "anim": "ozkg_kebi_y(DVD)",
+       "frames": 202,
+       "id": 2140,
+       "key": "rotsm_593",
+       "name": "Kg_BLnage_y"
+      },
+      "req": 1614,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "front": {
+      "damage": {
+       "events": [
+        {
+         "amount": 20.0,
+         "frame": 67,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 20.0
+      },
+      "escapes": [
+       {
+        "button": "1",
+        "escaper": {
+         "frames": 30,
+         "id": 233,
+         "key": "rotsm_24",
+         "name": "nuke30_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 234,
+         "key": "rotsm_25",
+         "name": "nuke30_y"
+        },
+        "window": [
+         1,
+         15
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgab_n(DVD)",
+       "frames": 130,
+       "id": 2323,
+       "key": "rotsm_763",
+       "name": "Kg_com01_n"
+      },
+      "receiver": {
+       "anim": "V_kgab_y(DVD)",
+       "frames": 130,
+       "id": 2324,
+       "key": "rotsm_764",
+       "name": "Kg_com01_y"
+      },
+      "req": 2594,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "left": {
+      "damage": {
+       "events": [
+        {
+         "amount": 20.0,
+         "frame": 140,
+         "prop": "0x821c",
+         "who": "thrower"
+        },
+        {
+         "amount": 20.0,
+         "frame": 142,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 40.0
+      },
+      "escapes": [
+       {
+        "button": "1",
+        "escaper": {
+         "frames": 30,
+         "id": 237,
+         "key": "common_45",
+         "name": "SideEscL_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 238,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "nagexx2d_n(DVD)",
+       "frames": 226,
+       "id": 2135,
+       "key": "rotsm_588",
+       "name": "Kg_Lnage_n"
+      },
+      "receiver": {
+       "anim": "nagexx2d_y(DVD)",
+       "frames": 241,
+       "id": 2136,
+       "key": "rotsm_589",
+       "name": "Kg_Lnage_y"
+      },
+      "req": 1610,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "right": {
+      "damage": {
+       "events": [
+        {
+         "amount": 42.0,
+         "frame": 109,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 42.0
+      },
+      "escapes": [
+       {
+        "button": "2",
+        "escaper": {
+         "frames": 30,
+         "id": 239,
+         "key": "common_47",
+         "name": "SideEscR_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 240,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgnc_n(DVD)",
+       "frames": 160,
+       "id": 2137,
+       "key": "rotsm_590",
+       "name": "Kg_Rnage_n"
+      },
+      "receiver": {
+       "anim": "V_kgnc_y(DVD)",
+       "frames": 160,
+       "id": 2138,
+       "key": "rotsm_591",
+       "name": "Kg_Rnage_y"
+      },
+      "req": 1612,
+      "window": [
+       12,
+       12
+      ]
+     }
+    },
+    "via": {
+     "from": "Kg_shoryu01",
+     "press": "1+4",
+     "window": [
+      1,
+      19
+     ]
+    }
+   }
+  ],
+  "f,n,d,df+1+4": [
+   {
+    "attempt": {
+     "first_active": 12,
+     "frames": 40,
+     "id": 1811,
+     "key": "rotsm_551",
+     "last_active": 12,
+     "name": "Thrmv_B2_03"
+    },
+    "requires": [],
+    "row": 2,
+    "situations": {
+     "back": {
+      "damage": {
+       "events": [
+        {
+         "amount": 60.0,
+         "frame": 125,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 60.0
+      },
+      "escapes": [],
+      "motion": {
+       "anim": "skkg_kebi_b(DVD)",
+       "frames": 203,
+       "id": 2139,
+       "key": "rotsm_592",
+       "name": "Kg_BLnage_n"
+      },
+      "receiver": {
+       "anim": "ozkg_kebi_y(DVD)",
+       "frames": 202,
+       "id": 2140,
+       "key": "rotsm_593",
+       "name": "Kg_BLnage_y"
+      },
+      "req": 1614,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "front": {
+      "damage": {
+       "events": [
+        {
+         "amount": 20.0,
+         "frame": 67,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 20.0
+      },
+      "escapes": [
+       {
+        "button": "1",
+        "escaper": {
+         "frames": 30,
+         "id": 233,
+         "key": "rotsm_24",
+         "name": "nuke30_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 234,
+         "key": "rotsm_25",
+         "name": "nuke30_y"
+        },
+        "window": [
+         1,
+         15
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgab_n(DVD)",
+       "frames": 130,
+       "id": 2323,
+       "key": "rotsm_763",
+       "name": "Kg_com01_n"
+      },
+      "receiver": {
+       "anim": "V_kgab_y(DVD)",
+       "frames": 130,
+       "id": 2324,
+       "key": "rotsm_764",
+       "name": "Kg_com01_y"
+      },
+      "req": 2594,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "left": {
+      "damage": {
+       "events": [
+        {
+         "amount": 20.0,
+         "frame": 140,
+         "prop": "0x821c",
+         "who": "thrower"
+        },
+        {
+         "amount": 20.0,
+         "frame": 142,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 40.0
+      },
+      "escapes": [
+       {
+        "button": "1",
+        "escaper": {
+         "frames": 30,
+         "id": 237,
+         "key": "common_45",
+         "name": "SideEscL_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 238,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "nagexx2d_n(DVD)",
+       "frames": 226,
+       "id": 2135,
+       "key": "rotsm_588",
+       "name": "Kg_Lnage_n"
+      },
+      "receiver": {
+       "anim": "nagexx2d_y(DVD)",
+       "frames": 241,
+       "id": 2136,
+       "key": "rotsm_589",
+       "name": "Kg_Lnage_y"
+      },
+      "req": 1610,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "right": {
+      "damage": {
+       "events": [
+        {
+         "amount": 42.0,
+         "frame": 109,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 42.0
+      },
+      "escapes": [
+       {
+        "button": "2",
+        "escaper": {
+         "frames": 30,
+         "id": 239,
+         "key": "common_47",
+         "name": "SideEscR_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 240,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgnc_n(DVD)",
+       "frames": 160,
+       "id": 2137,
+       "key": "rotsm_590",
+       "name": "Kg_Rnage_n"
+      },
+      "receiver": {
+       "anim": "V_kgnc_y(DVD)",
+       "frames": 160,
+       "id": 2138,
+       "key": "rotsm_591",
+       "name": "Kg_Rnage_y"
+      },
+      "req": 1612,
+      "window": [
+       12,
+       12
+      ]
+     }
+    },
+    "via": {
+     "from": "Kg_shoryu01",
+     "press": "1+4",
+     "window": [
+      1,
+      19
+     ]
+    }
+   }
+  ],
   "n,d,d/b,b+1+2": [
    {
     "attempt": {
@@ -4367,7 +5528,7 @@
    }
   ]
  },
- "reactions_sha256": "9c2f1ee37bff91d852435e2d91cdb312dc2845e096c537d0c14a85f1506cebe1",
+ "reactions_sha256": "3820b6107e12c9cbd4a06133bc7704d6340440bafd0e1071cd2f116348cfd1a2",
  "roles": "attacker plays attempt, then (on connect) situations[s].motion; the opponent plays situations[s].receiver from the same frame, both in the shared pair frame (root_t x = pair forward axis, receiver at the origin facing the thrower). On escape the escaper (the thrown fighter) plays escapes[i].escaper and the attacker escapes[i].thrower.",
  "skipped": [
   {

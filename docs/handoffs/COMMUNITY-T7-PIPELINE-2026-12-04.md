@@ -68,8 +68,8 @@ T7 code from the motbin `character_name` (RE repo json). "(verify)" = confirm vi
 | Diablo | Heihachi | hei (yhe = young Heihachi) | Zen lists base Dural (not T7) |
 | Kai, King Tyrant | Eddy Gordo | edd | |
 | Phantom | Yoshimitsu | yos | |
-| Sam-ur-A1 | Jack-7 | ja4 / jac (verify which is Jack-7) | |
-| Saku Ra, Sha | Xiaoyu | xia | Star: base Christie, moves Xiaoyu; owner must confirm |
+| Sam-ur-A1 | Jack-7 | jac (confirmed: ja4 is non-roster per TKMovesets2 `T7DiskMoveset.cpp:221`) | |
+| Saku Ra, Sha | Xiaoyu | xia | Star: base Christie, moves Xiaoyu; owner must confirm. Christie is not in the T7 files (no code in the 57 motbins; TTT2 source) |
 | Kinpo | Asuka | ask | |
 | Waterfall | Josie | mut | |
 | Burger | Bob | bob | |
@@ -77,7 +77,7 @@ T7 code from the motbin `character_name` (RE repo json). "(verify)" = confirm vi
 | Scimitar | Shaheen | arb | |
 | Purple Rain | Lee | lee | |
 | Nightwolf | Julia | jul | |
-| Dio | Akuma | (verify; not found by name) | |
+| Dio | Akuma | mrx (confirmed: TKMovesets2 aliases "Akuma (Mr.X)"; move list "Wrath of the Raging Demon") | |
 | Cape Jones | Alisa | asa | |
 | Michiko | Katarina | ltn | |
 | Torch | Anna | ann | |
@@ -95,8 +95,8 @@ T7 code from the motbin `character_name` (RE repo json). "(verify)" = confirm vi
 | Kevin | Kevin (Baek donor) | — | Baek not in T7 |
 | DXMMII | Mokujin | — | T7 Mokujin copies others |
 | **SmutBase 6** | | | full live rigs from their base .blend files |
-| Pond | Raven (Master Raven) | (verify: nsb/nsc/dnc/frv unresolved) | WH has `anim/t7/raven` |
-| Ryusan | Lucky Chloe | (verify) | WH has `anim/t7/luckychloe` |
+| Pond | Raven (Master Raven) | frv (confirmed: move list Haze stance; nsb = Leroy, nsc = Fahkumram) | WH has `anim/t7/raven` |
+| Ryusan | Lucky Chloe | dnc (confirmed: motbin name [Chloe]) | WH has `anim/t7/luckychloe` |
 | Tobi | Hwoarang | hwo | |
 | Chatur | True Ogre | — | T7 has no True Ogre (TTT2 → TKMovesets2 converts TTT2 → T7) |
 | Megami | Jun Kazama | — | not in T7 (TTT2/T8 source) |

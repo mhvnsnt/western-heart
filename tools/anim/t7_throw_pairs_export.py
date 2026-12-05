@@ -62,6 +62,25 @@ def events(clip, who):
     return out
 
 
+PRESS = {1: '1', 2: '2', 4: '3', 8: '4'}   # input-sequence / cancel button bits (TKMovesets2 layout)
+DIRS = {2: 'd/b', 4: 'd', 8: 'd/f', 16: 'b', 32: '', 64: 'f', 128: 'u/b', 256: 'u', 512: 'u/f'}
+
+
+def chord(b):
+    return '+'.join(PRESS[k] for k in (1, 2, 4, 8) if b & k)
+
+
+def seq_presses(seq):
+    """input sequence -> chronological press list ('1+2', '4', 'd/f+1'); mode 128 = release step (skipped),
+    0 = intermediate press, 64 = final press (TekkenMovesetExtractor / TKMovesets2 input-sequence layout)."""
+    out = []
+    for d, b, mode, *_ in seq['inputs']:
+        if mode == 128 and not b: continue
+        dt, t = DIRS.get(d, str(d)), chord(b)
+        out.append((dt + '+' + t) if dt and t else (dt or t))
+    return out
+
+
 def esc_button(e):
     b = [BTN[c] for c, _ in e['req'] if c in BTN]
     if b: return b[0]
@@ -69,10 +88,23 @@ def esc_button(e):
     return '+'.join(str(i + 1) for i in range(4) if m & (1 << i)) or None
 
 
+def R_name(R, mid):
+    for l in R.get('chains', []):
+        if l['from'] == mid: return l['from_name']
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for k in ('--dir', '--cache', '--mothead', '--code', '--out'): ap.add_argument(k, required=True)
     ap.add_argument('--fighter', default='pantera'); ap.add_argument('--stance', default=None)
+    ap.add_argument('--via', action='append', default=[],
+                    help="MOVE=NOTATION: also ship the throw a non-neutral move cancels into on that press (e.g. "
+                         "'Kg_shoryu01=*+1+4', King's Arm Breaker from crouch dash); the input is the move's own "
+                         'command from --pack (moves.pack.json input path) + the press')
+    ap.add_argument('--pack', default=None, help='moves.pack.json (input path of each motbin move, for --via)')
+    ap.add_argument('--chain-roots', default='', help="comma list of throw motions whose chain links "
+                    "(graph.reactions.json 'chains') ship, e.g. Kg_com01_n (Arm Breaker chain)")
     a = ap.parse_args()
     gb = open(os.path.join(a.dir, 'graph.json'), 'rb').read(); g = json.loads(gb)
     rb = open(os.path.join(a.dir, 'graph.reactions.json'), 'rb').read(); R = json.loads(rb)
@@ -81,16 +113,30 @@ def main():
     stance = a.stance or C['stance']
     T = {t['name']: t for t in R['throws']}
     need, inputs, skipped = set(), {}, []
+    via = {}
+    for v in a.via:
+        mvn, nt = v.split('=', 1); via.setdefault(mvn, set()).add(nt)
+    pack_inputs = {}
+    if via:
+        PK = json.load(open(a.pack))['moves']
+        for m in PK.values():
+            if m.get('motbin_move') in via: pack_inputs.setdefault(m['motbin_move'], set()).add(m['input'])
+    rows = []
     for row in C['all']:
-        if row['from'] != stance or row['to'] not in T or row['status'] == 'known-false': continue
+        if row['from'] == stance: rows.append((row, norm(row['notation'])))
+        elif row['notation'] in via.get(row['from'], ()):
+            for pi in sorted(pack_inputs.get(row['from'], ())):
+                rows.append((row, pi + '+' + norm(row['notation'])))
+    for row, notation in rows:
+        if row['to'] not in T or row['status'] == 'known-false': continue
         req = g['requirements'].get(str(row['req']), [])
         conds = {c for c, _ in req}
         if conds & set(SKIP_REQ):
-            skipped.append({'row': row['row'], 'input': norm(row['notation']), 'to': row['to'],
+            skipped.append({'row': row['row'], 'input': notation, 'to': row['to'],
                             'why': [SKIP_REQ[c] for c in conds & set(SKIP_REQ)]}); continue
         unknown = set(row.get('unknown') or []) - set(STATE_REQ)
         if row['status'] == 'unknown' and unknown:
-            skipped.append({'row': row['row'], 'input': norm(row['notation']), 'to': row['to'],
+            skipped.append({'row': row['row'], 'input': notation, 'to': row['to'],
                             'why': ['unknown condition %s' % sorted(unknown)]}); continue
         t = T[row['to']]
         sits = {}
@@ -123,11 +169,53 @@ def main():
         need.add(t['key'])
         state = sorted({STATE_REQ[c] for c in conds if c in STATE_REQ})
         ent = {'row': row['row'], 'attempt': att, 'requires': state, 'situations': sits}
-        lst = inputs.setdefault(norm(row['notation']), [])
+        if row['from'] != stance: ent['via'] = {'from': row['from'], 'press': norm(row['notation']), 'window': row['window']}
+        lst = inputs.setdefault(notation, [])
         if not any(x['attempt']['id'] == att['id'] and x['requires'] == state for x in lst): lst.append(ent)
+    # chain links (graph.reactions.json 'chains', t7_graph_import.py --reactions): from each --chain-roots motion,
+    # every link the motbin has, keyed by the motion it cancels. Per link: the presses in order (input sequence) or
+    # the button, the parent frame window the presses must fall in, the frame the link fires, the next pair (motion +
+    # receiver), its T7 damage events (same rules as a throw; NO hit-condition fallback: a link with no damage
+    # property deals 0, e.g. King's rope Feint) and its escapes.
+    chains = {}
+    roots = [x for x in a.chain_roots.split(',') if x]
+    if roots:
+        by_from = {}
+        for l in R.get('chains', []): by_from.setdefault(l['from'], []).append(l)
+        names = {l['from_name']: l['from'] for l in R.get('chains', [])}
+        todo = [names[r] for r in roots if r in names]
+        missing = [r for r in roots if r not in names]
+        if missing: sys.exit('chain roots with no links: %s' % missing)
+        while todo:
+            n = todo.pop(0)
+            if str(n) in chains or n not in by_from: continue
+            out = []
+            for l in by_from[n]:
+                if len(l['receiver']) != 1: continue
+                mo, rc = l['motion'], l['receiver'][0]
+                ev = events(mo, 'thrower') + events(rc, 'receiver')
+                escs, seen = [], set()
+                for e in l['escapes']:
+                    if len(e['thrower_escape']) != 1: continue
+                    b = esc_button(e)
+                    if (b, e['escaper_motion']['key']) in seen: continue
+                    seen.add((b, e['escaper_motion']['key']))
+                    escs.append({'button': b, 'window': e['window'],
+                                 'escaper': {k: e['escaper_motion'][k] for k in ('id', 'name', 'key')},
+                                 'thrower': {k: e['thrower_escape'][0][k] for k in ('id', 'name', 'key')}})
+                    need.update([e['escaper_motion']['key'], e['thrower_escape'][0]['key']])
+                ent = {'kind': l['kind'], 'req': l['req'], 'cancel_window': l['cancel_window'],
+                       'cancel_frame': l['cancel_frame'],
+                       'presses': seq_presses(l['sequence']) if l['sequence'] else ([chord(l['buttons'])] if l['kind'] == 'button' else []),
+                       'seq_window': l['sequence']['window'] if l['sequence'] else None,
+                       'motion': {k: mo[k] for k in ('id', 'name', 'key', 'anim')},
+                       'receiver': {k: rc[k] for k in ('id', 'name', 'key', 'anim')},
+                       'damage': {'total': round(sum(x['amount'] for x in ev), 3), 'events': ev}, 'escapes': escs}
+                need.update([mo['key'], rc['key']]); out.append(ent); todo.append(mo['id'])
+            chains[str(n)] = {'from': R_name(R, n), 'links': out}
     os.makedirs(a.out, exist_ok=True)
     import t7_graph_pack as P
-    arcs = {'rotsm': os.path.join(a.mothead, 'mask/%srotsm.arc' % a.code), 'common': os.path.join(a.mothead, 'mask/common.arc')}
+    arcs = {b: os.path.join(a.mothead, f.format(code=a.code)) for b, f in P.ARC.items()}  # rotsm, common + motbin-bank throws
     clips = {}
     for k in sorted(need):
         d = json.load(open(os.path.join(a.cache, k + '.json')))
@@ -146,6 +234,11 @@ def main():
         clips[k] = {'frames': len(d['root_t']), 'bytes': len(body), 'sha256': sha(body),
                     'anim': d['t7_source'].get('anim'), 'moves': d['t7_source'].get('moves')}
     # frame counts onto the table
+    for ch in chains.values():
+        for l in ch['links']:
+            for r in ('motion', 'receiver'): l[r]['frames'] = clips[l[r]['key']]['frames']
+            for x in l['escapes']:
+                for r in ('escaper', 'thrower'): x[r]['frames'] = clips[x[r]['key']]['frames']
     for lst in inputs.values():
         for e in lst:
             e['attempt']['frames'] = clips[e['attempt']['key']]['frames']
@@ -160,6 +253,13 @@ def main():
                     'forward axis, receiver at the origin facing the thrower). On escape the escaper (the thrown '
                     'fighter) plays escapes[i].escaper and the attacker escapes[i].thrower.',
            'inputs': dict(sorted(inputs.items())), 'skipped': skipped, 'clips': clips}
+    if chains:
+        out['chains'] = dict(sorted(chains.items()))
+        out['chain_roles'] = ('chains[<motion id>].links: while the attacker plays that throw motion, the presses '
+                              'completed in order inside cancel_window (parent frames) queue the link; at cancel_frame '
+                              'both fighters cut to the link pair (motion / receiver) in the same pair frame. kind '
+                              "'end' links fire with no input when the parent clip ends. Damage = events only, no "
+                              'hit-condition fallback.')
     json.dump(out, open(os.path.join(a.out, 'pairs.json'), 'w'), indent=1, sort_keys=True)
     print('THROW_PAIRS inputs', len(inputs), 'entries', sum(len(v) for v in inputs.values()), 'clips', len(clips),
           'bytes', sum(c['bytes'] for c in clips.values()), 'skipped', len(skipped))

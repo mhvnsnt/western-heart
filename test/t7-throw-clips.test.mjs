@@ -67,6 +67,7 @@ test('table: format + provenance, every clip file matches bytes/frames/sha256 an
   assert.equal(T.reactions_sha256, sha256(readFileSync(join(KING, 'graph.reactions.json'))));
   const keys = new Set();
   for (const list of Object.values(T.inputs)) for (const e of list) for (const k of M.t7ThrowEntryKeys(e)) keys.add(k);
+  for (const k of M.t7ChainKeys(T)) keys.add(k); // chain-throw link clips (pairs.json 'chains')
   assert.deepEqual([...keys].sort(), Object.keys(T.clips).sort());
   for (const k of keys) {
     const buf = readFileSync(join(THROWS, `${k}.json`));
