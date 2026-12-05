@@ -4,7 +4,7 @@
 
 **36 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 17 · ⏳ running: 0 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 36 are drafts)
 
-_Generated 2026-12-05 19:48 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-05 22:58 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1890](https://github.com/mhvnsnt/western-heart/pull/1890) Fix parity harness: resolve OUT to absolute path before cd (unblocks #1881 parity) | ready | mhvnsnt / `fix/parity-outdir-absolute-20261205` | `f0dafa3` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 3⏳ | mergeable (blocked) | 2026-12-05 19:48 UTC |
+| 🔴 failing | [#1890](https://github.com/mhvnsnt/western-heart/pull/1890) Fix parity harness: resolve OUT to absolute path before cd (unblocks #1881 parity) | ready | mhvnsnt / `fix/parity-outdir-absolute-20261205` | `f0dafa3` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-05 22:58 UTC |
 | 🔴 failing | [#1881](https://github.com/mhvnsnt/western-heart/pull/1881) Pantera T7 throws: pose fix (receiver lift in thrower space/scale + hand-contact IK, UE5 C | ready | mhvnsnt / `fix/t7-throw-pose-warp-20261204` | `49bcf83` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ 1❌ | mergeable (unstable) | 2026-12-05 17:34 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1835](https://github.com/mhvnsnt/western-heart/pull/1835) canon(chordz): Kutz Chordz — one fighter, two names; two halves are one personality; model | ready | mhvnsnt / `lane/kutz-chordz-canon-20261122` | `4cc7135` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (clean) | 2026-11-22 17:13 UTC |
