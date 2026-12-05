@@ -1,0 +1,41 @@
+# BOARD — who is working on what in Western Heart right now
+
+**Repo:** `mhvnsnt/western-heart` (PUBLIC) · **Purpose of this file:** the claim board. It stops two agents from working the same files at the same time without knowing it. · **Set up:** 2026-12-04
+
+---
+
+**Read this file before you touch game code, models, rigs, or the animation pipeline.** This repo has already lived the failure this board prevents: on 2026-10-17, commit `cd3bf38` (PR #221) deleted 54,456 files against 105 additions and nobody read the deletion list before merging (the full story is the Anti-Clobber Laws at the top of `AGENTS.md`). Today the same risk wears a different face: **40 open PRs, 19 of them conflicted** (PR Status Board, issue #1545, 2026-12-04). Claims and triage ownership are how that stops growing.
+
+Note: `docs/team/TASKBOARD.md` already exists in this repo. This root `BOARD.md` is the claim board for agent work; if the two ever disagree, stop and reconcile them in a PR — do not run two competing boards.
+
+## The rules
+
+1. **Look before you start.** Read the Active Claims table below, then read the recent commits on the area you are about to touch and check the open PR list (the PR Status Board in issue #1545 is generated for exactly this). If someone is mid-work in your area, do not start a second, conflicting edit — coordinate in your claim line or pick a different area.
+2. **Claim before you edit.** Add one row to Active Claims: today's date, your agent/session name, the exact files or area, and one plain sentence on what you are doing. One claim per work item.
+3. **Branch → PR → merge.** All work lands through a feature branch and a PR (see `AGENT_WORKFLOW.md`). Never push work-in-progress to `main`.
+4. **Close your claim when you stop**, finished or not, and say the state you left behind (checks green/red, PR number, what is still open). A stale claim older than a day with no commits is free for the next agent to take over — note the takeover in the row.
+5. **Deletions are named, never silent.** Before every commit and every merge, read the deletion list. Every deleted file must be one your task meant to delete. The `deletion-guard`, `clobber-guard`, and `no-deletion-guard` workflows enforce this on PRs; the Anti-Clobber Laws in `AGENTS.md` are the full text.
+6. **No sparse or partial checkouts for commits.** A commit made from a tree that cannot see the whole repo silently deletes what it cannot see. Verify your tree matches the branch before you commit. If the trees do not match, stop.
+7. **Do not touch another lane's work.** Never delete or overwrite work another agent left in progress. If it blocks you, say so on this board and in your report.
+
+## Active claims
+
+| Date | Agent | Files / area | Doing what | State left behind |
+| --- | --- | --- | --- | --- |
+| 2026-12-04 | Muse (boss's session) | Docs only: `WORKSHOP.md`, `BOARD.md`, `WORK_QUEUE.md`, `PIPELINES.md`, `TOOLCHAIN.md`, `AGENT_WORKFLOW.md`, `INDUSTRY_STANDARD.md` (new files, repo root) | Setting up the workshop/studio document set for this repo, matched to its real state | Game files untouched by this change; no deletions |
+
+## Standing ownership (from `HANDOFF.md`, until triage says otherwise)
+
+| Area | Owner / state | Note |
+| --- | --- | --- |
+| Western Heart models / animations / promo clips | MoneyManBusch (Grok Bot), per `HANDOFF.md` owner focus 2026-11-27 | Pantera first (King T7 parity), then the 2–3 strongest fighters. The separate Pantera attire-wiring lane keeps running; do not collide with it |
+| Open PR backlog (40 PRs) | **Unclaimed — needs a triage owner** | 19 conflicted, 18 failing, 1 blocked, 7 drafts, only 1 ready (#1878 at last board generation). First queue item; see `WORK_QUEUE.md` |
+| Pantera paired-throw range decision | **Owner's call — not a lane decision** | `HANDOFF.md` §6: the fix that trusts the grab changes throw selection for every fighter. Do not decide this in a lane |
+
+## Recently closed
+
+| Date | What happened |
+| --- | --- |
+| 2026-12-04 | PRs #1880 (T7 roster batch tooling), #1882 (T7 roster data 1/5), #1883 (2/5), #1884 (3/5) merged — roster data landed, explicitly "not wired" |
+| 2026-12-04 | Pantera King T7 throws wired and proven on the live build (parity 78/78 PASS) — see `BUILD-LOG.md` |
+| 2026-11-23 | `HANDOFF.md` last refreshed (main tip then `32ec401`) — now stale, refresh is queue item #2 |
