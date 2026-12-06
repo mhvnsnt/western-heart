@@ -11,7 +11,7 @@
 // fighter is playing and its Hips / Head / hands / feet world positions (a quick numeric check of orientation and
 // skeleton). Point <game-url> at the live site to see what players get (models then come from the asset bucket).
 //
-// usage: NO_REMOTE=1 [AS_OF=<git rev>] [POSES=a,b] node tools/anim/ab_pose_probe.mjs <game-url> <out-dir> [p1] [p2] [stage] [w] [h]
+// usage: NO_REMOTE=1 [AS_OF=<git rev>] [POSES=a,b] [SWAP=<repo path>=<file>] node tools/anim/ab_pose_probe.mjs <game-url> <out-dir> [p1] [p2] [stage] [w] [h]
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -40,6 +40,15 @@ if (asOf) {
     return route.fulfill({ status: 200, contentType: typeOf(rel), body });
   });
   console.log(`AS_OF ${asOf}: ${changed.size} changed files under game/ and roster/ served from git`);
+}
+// SWAP=<repo path>=<local file>[,...]: serve a different file for one repo path (e.g. another repo's build of the same
+// fighter), so two builds of a model can be compared in the same fight without rewiring anything.
+for (const pair of (process.env.SWAP || '').split(',').filter(Boolean)) {
+  const [rel, file] = pair.split('=');
+  const body = fs.readFileSync(file);
+  await page.route((u) => { try { return decodeURIComponent(new URL(u).pathname).replace(/^\//, '') === rel; } catch (e) { return false; } },
+    (route) => route.fulfill({ status: 200, contentType: 'model/gltf-binary', body }));
+  console.log(`SWAP ${rel} <- ${file} (${body.length} B)`);
 }
 await page.goto(`${base}?quick=${p1},${p2},${stage}`, { waitUntil: 'load', timeout: 180000 });
 const t0 = Date.now();
