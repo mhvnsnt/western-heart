@@ -305,12 +305,84 @@ export async function loadT7ThrowClip(key, fetchFn) {
   _clipCache.set(key, p);
   return p;
 }
+/* ---- paired-animation warp (2026-12-04, throw pose fix) ----
+   Industry method for one paired animation on two differently sized bodies: Unreal Engine 5 Contextual Animation
+   (one shared scene/pair frame, each actor's track authored relative to it) + Motion Warping (the root track is
+   warped toward a sync point) + a hand-contact IK pass (Control Rig / Full Body IK two-bone limb solve toward the
+   partner's contact point). Here the pair frame is t7PairPos; the warps are:
+   1) receiver lift: while the T7 receiver's hips are ABOVE their standing height (the receiver is being carried by
+      the thrower's arms), its hips height is driven in the THROWER's space at the THROWER's scale; grounded frames keep
+      the receiver's own scale. Blended by t7LiftWeight (smoothstep over the first 0.15 m of T7 lift, no pop).
+   2) thrower hands: on the T7 contact frames (throws/contacts.json, tools/anim/t7_throw_contacts.py) each hand is
+      pulled toward receiver joint + its T7-relative offset, correction capped at T7_HAND_IK_MAX_M. */
+export const T7_THROW_CONTACTS = T7_THROW_CLIP_DIR + 'contacts.json';
+export const T7_HAND_IK_MAX_M = 0.15;
+let _contacts = null, _contactsP = null;
+/** Loaded contact table (sync) or null. */
+export function getT7ThrowContacts() { return _contacts; }
+/** Set the contact table directly (tests / tools). */
+export function setT7ThrowContacts(t) { _contacts = t || null; _contactsP = t ? Promise.resolve(t) : null; return _contacts; }
+/** Load contacts.json once (cached); resolves null on failure. Never throws. */
+export function loadT7ThrowContacts(fetchFn) {
+  if (_contactsP) return _contactsP;
+  _contactsP = (async () => {
+    try {
+      const f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
+      if (!f) return null;
+      const res = await f(T7_THROW_CONTACTS);
+      if (!res.ok) return null;
+      const t = await res.json();
+      if (!t || t.format !== 'wh-t7-throw-contacts-1' || !t.pairs) return null;
+      // index rows by frame for O(1) lookup
+      for (const hands of Object.values(t.pairs)) for (const h of Object.keys(hands)) {
+        const m = new Map(); for (const r of hands[h]) m.set(r[0], r); hands[h] = m;
+      }
+      _contacts = t; return t;
+    } catch (e) { return null; }
+  })();
+  _contactsP.then((t) => { if (!t) _contactsP = null; }).catch(() => { _contactsP = null; });
+  return _contactsP;
+}
+/** T7 contact row for one hand at T7 frame f of pair (motionKey, receiverKey): {joint, off:[fwd,up,lat], gap, w} or null.
+    w ramps 1 -> 0 as the T7 gap goes 0.22 -> contact_max (so the IK fades in/out at contact edges). */
+export function t7ThrowContact(motionKey, receiverKey, hand, f, table = null) {
+  const t = table || _contacts;
+  const p = t && t.pairs && t.pairs[motionKey + '|' + receiverKey];
+  const m = p && p[hand];
+  if (!m) return null;
+  const r = m instanceof Map ? m.get(f) : (Array.isArray(m) ? m.find((x) => x[0] === f) : null);
+  if (!r) return null;
+  const max = t.contact_max_m || 0.3, gap = r[5];
+  const w = gap <= 0.22 ? 1 : Math.max(0, Math.min(1, (max - gap) / (max - 0.22)));
+  return { joint: r[1], off: [r[2], r[3], r[4]], gap, w };
+}
+/** Lifted weight 0..1 of a T7 receiver: 0 at / below its standing hips height h7Stand, smoothstep to 1 at
+    h7Stand + ramp (T7 metres). Grounded frames (0) keep the receiver's own scale; lifted frames (1) use the thrower's. */
+export const T7_LIFT_RAMP_M = 0.15;
+export function t7LiftWeight(h7, h7Stand, ramp = T7_LIFT_RAMP_M) {
+  if (!(h7 > h7Stand) || !(ramp > 0)) return 0;
+  const x = Math.min(1, (h7 - h7Stand) / ramp);
+  return x * x * (3 - 2 * x);
+}
+/** Receiver lift warp: world metres to ADD to the receiver's hips height = w x (target - current), where target is
+    the hips height in the thrower's space at the thrower's scale and w = t7LiftWeight. 0 when w is 0 or inputs bad. */
+export function t7LiftWarp(current, target, w) {
+  if (!(w > 0) || !Number.isFinite(current) || !Number.isFinite(target)) return 0;
+  return Math.min(1, w) * (target - current);
+}
+/** Clamp a correction vector {x,y,z} to length max (in place). */
+export function t7ClampVec(v, max = T7_HAND_IK_MAX_M) {
+  const l = Math.hypot(v.x, v.y, v.z);
+  if (l > max && l > 0) { const k = max / l; v.x *= k; v.y *= k; v.z *= k; }
+  return v;
+}
 /** Load the table, then every clip of every entry (background preload at fighter bind). Resolves the table or null. */
 export async function preloadT7Throws(fetchFn) {
   const t = await loadT7ThrowTable(fetchFn);
   if (!t) return null;
   const keys = new Set();
   for (const list of Object.values(t.inputs)) for (const e of list) for (const k of t7ThrowEntryKeys(e)) keys.add(k);
+  loadT7ThrowContacts(fetchFn).catch(() => {});
   for (const k of t7ChainKeys(t)) keys.add(k);
   await Promise.all([...keys].map((k) => loadT7ThrowClip(k, fetchFn)));
   return t;
