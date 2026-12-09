@@ -16,6 +16,8 @@ await page.waitForFunction(() => !!(window.__game.p1 && window.__game.p1._t7Thro
 await page.waitForTimeout(6000);
 for (let i = 0; i < 40; i++) await frame(page, S);
 await page.evaluate(() => { const g = window.__game; g.p1.root.position.set(-0.75, g.p1.root.position.y, 0); g.p2.root.position.set(0.75, g.p2.root.position.y, 0); });
+// THROW_OPP_BT=1: opponent back-turned when the input is pressed (b,n,f+1+2: King's motbin req 99), same as pantera-throws.mjs
+if (process.env.THROW_OPP_BT) await page.evaluate(() => { window.__game.p2._bt = true; });
 for (let i = 0; i < 20; i++) await frame(page, S);
 const body = () => page.evaluate(() => { const g = window.__game;
   const run = (f) => { const out = []; const m = f.mixer; if (m && m._actions) for (const a of m._actions) if (a.isRunning() && a.getEffectiveWeight() > 0.05) out.push([a.getClip().name, +a.time.toFixed(4), +a.getEffectiveWeight().toFixed(3)]); return out; };
