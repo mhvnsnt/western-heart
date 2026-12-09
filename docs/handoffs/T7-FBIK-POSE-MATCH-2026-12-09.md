@@ -39,16 +39,18 @@ See docs/proof/2026-12-09/pantera-throw-fbik/metrics/*.fbik.json for the per-joi
 | d/b+2+3 | 0.0001 m | 1.38 / 0.36 m |
 | u/b+1+2 | 0.0001 m | 1.57 / 0.51 m |
 | u+1+2 | 0.0001 m | 1.60 / 0.51 m |
-
-The b,n,f+1+2, Arm Breaker chain and RAS chain rows are added in the proof README once their reruns finish.
+| b,n,f+1+2 | 0.0001 m | n/a: back pair frame; the offline rebuild assumes the front one |
+| Arm Breaker > Chicken Wing > Rolling Death Cradle | 0.0001 m | 1.45 / 0.36 m |
+| RAS > Backdrop > German > Power Bomb > Giant Swing | 0.0001 m | 1.83 / 0.43 m |
 
 ## Honest caveats
 - The "before" numbers use the same per-rig reference. They include pre-snap first frames and the scene-scale
   difference, so they are larger than #1881's published numbers against raw T7 (0.09-0.36 m).
 - The reference is the T7 pose at each WH rig's own proportions. Against the raw T7 scene (grey lines in the
-  overlays), the receiver is off by 0.17-0.39 m because Demonio is smaller (kR 0.73 vs s 0.85).
+  overlays), the receiver's worst joint is 0.39-0.62 m off because Demonio is smaller (kR 0.73 vs s 0.85).
 - For the same reason, the thrower's hands miss the receiver's grab points by about 0.29-0.35 m on 2+4.
   __whT7Contact closes part of that gap, but it pulls the hands off the T7 lines.
+- There is no floor fix-up yet: a few Rolling Death Cradle ground frames put the receiver's feet slightly below the floor.
 
 ## Reproduce
 - tools/promo-capture/pantera-throw-pose-probe.mjs <out.json> <input> (FBIK=0|1, POSE_SHOTS=1, THROW_OPP_BT=1)
