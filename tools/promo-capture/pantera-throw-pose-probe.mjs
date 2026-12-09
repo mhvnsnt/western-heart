@@ -40,7 +40,7 @@ for (const t of INPUT.split(',')) { const m = t.match(/^(d\/f|d\/b|u\/f|u\/b|f|b
   for (const k of btns) await key(page, k, false); for (const k of dirs) await key(page, k, false); }
 const rows = []; let c = -1;
 for (let f = 0; f < 260; f++) { await frame(page, S); const b = await body(); b.f = f; rows.push(b);
-  if (c < 0 && b.p2.state === 'thrown') c = f;
+  if (c < 0 && (b.p2.state === 'thrown' || b.p2.state === 'thrownExec')) c = f; // back throws go straight to thrownExec
   if (c >= 0 && process.env.POSE_SHOTS && (f - c) % (+process.env.POSE_SHOT_EVERY || 4) === 0) await page.screenshot({ path: OUT.replace(/\.json$/, `-${f - c}.png`) });
   if (c >= 0 && f > c + 10 && !b.motion && b.p1.state !== 'throwExec') break; }
 fs.writeFileSync(OUT, JSON.stringify({ input: INPUT, idle, connect: c, rows }));
