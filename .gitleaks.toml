@@ -15,4 +15,6 @@ regexes = [
   '''"?key"?\s*:\s*"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\.\d+"''',
   # donor-bank move ids in the same files, e.g. "key": "donor.docfrank.bp_3"
   '''"?key"?\s*:\s*"donor(?:\.[a-z0-9]+)+_[a-z0-9_]+"''',
+  # T7 hop attempt clip ids, e.g. "attempt_key": "hop_rotsm_237_f20_rotsm_551" (tools/anim/t7_throw_pairs_export.py --hop)
+  '''"?\w*key"?\s*[:=]\s*["']hop_[a-z0-9]+_\d+_f\d+_[a-z0-9]+_\d+["']''',
 ]

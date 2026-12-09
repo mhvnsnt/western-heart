@@ -1,0 +1,16 @@
+[
+ {"name":"ras-starter","start":"d/f+1+3","links":[],"expect":{"path":["Kg_Wgyak_n"],"total":22}},
+ {"name":"ras-backdrop","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n"],"total":37}},
+ {"name":"ras-german-powerbomb-giantswing","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["3+4","1+2"],"at":60},{"presses":["1","2","3+4"],"at":60},{"presses":["2","1","3","4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_Wgm3_n","Kg_Wpb4_n","Kg_Wgs5A_n","Kg_Wgs5B_n"],"total":99}},
+ {"name":"ras-german-powerbomb-musclebuster","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["3+4","1+2"],"at":60},{"presses":["1","2","3+4"],"at":60},{"presses":["3","1","2","3+4","1+2+3+4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_Wgm3_n","Kg_Wpb4_n","Kg_Wbus5_n"],"total":104}},
+ {"name":"ras-cannonball-manhattan-victory-giantswing","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["2","2","1+2"],"at":60},{"presses":["3+4","1+2","1+2+4"],"at":60},{"presses":["1","2","3+4","1+2"],"at":60},{"presses":["2","1","3","4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_MEX2_1_n","Kg_MEX232_n","Kg_MEX233_n","Kg_MEX235_n","Kg_MEX236_n"],"total":110}},
+ {"name":"ras-cannonball-manhattan-victory-musclebuster","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["2","2","1+2"],"at":60},{"presses":["3+4","1+2","1+2+4"],"at":60},{"presses":["1","2","3+4","1+2"],"at":60},{"presses":["3","1","2","3+4","1+2+3+4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_MEX2_1_n","Kg_MEX232_n","Kg_MEX233_n","Kg_MEX234_n"],"total":115}},
+ {"name":"ras-cannonball-powerbomb-giantswing","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["2","2","1+2"],"at":60},{"presses":["1","2","3+4"],"at":60},{"presses":["2","1","3","4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_MEX2_1_n","Kg_MEX331_n","Kg_MEX333_n","Kg_MEX334_n"],"total":99}},
+ {"name":"ras-cannonball-powerbomb-musclebuster","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30},{"presses":["2","2","1+2"],"at":60},{"presses":["1","2","3+4"],"at":60},{"presses":["3","1","2","3+4","1+2+3+4"],"at":60}],"expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n","Kg_MEX2_1_n","Kg_MEX331_n","Kg_MEX332_n"],"total":104}},
+ {"name":"ras-wrong-input","start":"d/f+1+3","links":[{"presses":["2","2"],"at":30}],"expect":{"path":["Kg_Wgyak_n"],"total":22}},
+ {"name":"ras-late-input","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":70}],"expect":{"path":["Kg_Wgyak_n"],"total":22}},
+ {"name":"ras-escape-1","start":"d/f+1+3","links":[],"breakLink":0,"breakBtn":"1","expect":{"path":["Kg_Wgyak_n"],"escaped":true,"total":0}},
+ {"name":"ras-wrong-break-2","start":"d/f+1+3","links":[],"breakLink":0,"breakBtn":"2","expect":{"path":["Kg_Wgyak_n"],"escaped":false,"total":22}},
+ {"name":"ras-backdrop-escape-1","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30}],"breakLink":1,"breakBtn":"1","expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n"],"escaped":true,"total":22}},
+ {"name":"ras-backdrop-wrong-break-2","start":"d/f+1+3","links":[{"presses":["2","1","1+2"],"at":30}],"breakLink":1,"breakBtn":"2","expect":{"path":["Kg_Wgyak_n","Kg_Wbd2_n"],"escaped":false,"total":37}}
+]
