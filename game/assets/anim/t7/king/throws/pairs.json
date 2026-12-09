@@ -1,6 +1,314 @@
 {
  "chain_roles": "chains[<motion id>].links: while the attacker plays that throw motion, the presses completed in order inside cancel_window (parent frames) queue the link; at cancel_frame both fighters cut to the link pair (motion / receiver) in the same pair frame. kind 'end' links fire with no input when the parent clip ends. Damage = events only, no hit-condition fallback.",
  "chains": {
+  "2151": {
+   "from": "Kg_tiger_n",
+   "links": [
+    {
+     "cancel_frame": 90,
+     "cancel_window": [
+      1,
+      89
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 35.0,
+        "frame": 144,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 35.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 63,
+        "id": 2153,
+        "key": "rotsm_604",
+        "name": "Esc_tiger_n"
+       },
+       "thrower": {
+        "frames": 70,
+        "id": 2154,
+        "key": "rotsm_605",
+        "name": "Esc_tiger_y"
+       },
+       "window": [
+        1,
+        9
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "Fkg_tg2fb_n(DVD)",
+      "frames": 10,
+      "id": 2155,
+      "key": "rotsm_606",
+      "name": "tigerEX_n"
+     },
+     "presses": [
+      "1+2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "Fkg_tg2fb_y(DVD)",
+      "frames": 10,
+      "id": 2156,
+      "key": "rotsm_607",
+      "name": "tigerEX_y"
+     },
+     "req": 0,
+     "seq_window": 30
+    },
+    {
+     "cancel_frame": 90,
+     "cancel_window": [
+      1,
+      89
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 30.0,
+        "frame": 54,
+        "prop": "0x821c",
+        "who": "thrower"
+       },
+       {
+        "amount": 15.0,
+        "frame": 204,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 45.0
+     },
+     "escapes": [
+      {
+       "button": "1+2",
+       "escaper": {
+        "frames": 63,
+        "id": 2161,
+        "key": "rotsm_612",
+        "name": "Esc_boston_n"
+       },
+       "thrower": {
+        "frames": 70,
+        "id": 2162,
+        "key": "rotsm_613",
+        "name": "Esc_boston_y"
+       },
+       "window": [
+        1,
+        9
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "sukg_conbostn_n(DVD)",
+      "frames": 274,
+      "id": 2159,
+      "key": "rotsm_610",
+      "name": "boston_n"
+     },
+     "presses": [
+      "1+2",
+      "3",
+      "4",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "sukg_conbostn_y(DVD)",
+      "frames": 274,
+      "id": 2160,
+      "key": "rotsm_611",
+      "name": "boston_y"
+     },
+     "req": 0,
+     "seq_window": 50
+    }
+   ]
+  },
+  "2155": {
+   "from": "tigerEX_n",
+   "links": [
+    {
+     "cancel_frame": 0,
+     "cancel_window": [
+      0,
+      0
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 35.0,
+        "frame": 56,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 35.0
+     },
+     "escapes": [],
+     "kind": "end",
+     "motion": {
+      "anim": "tiger2_n(DVD)",
+      "frames": 120,
+      "id": 2157,
+      "key": "rotsm_608",
+      "name": "tiger2_n"
+     },
+     "presses": [],
+     "receiver": {
+      "anim": "tiger2_y(DVD)",
+      "frames": 90,
+      "id": 2158,
+      "key": "rotsm_609",
+      "name": "tiger2_y"
+     },
+     "req": 0,
+     "seq_window": null
+    }
+   ]
+  },
+  "2282": {
+   "from": "Kg_AirWaki_n",
+   "links": [
+    {
+     "cancel_frame": 50,
+     "cancel_window": [
+      1,
+      50
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 15.0,
+        "frame": 64,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 15.0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 71,
+        "id": 2289,
+        "key": "rotsm_730",
+        "name": "Esc_AirCombo_n"
+       },
+       "thrower": {
+        "frames": 71,
+        "id": 2290,
+        "key": "rotsm_731",
+        "name": "Esc_AirCombo_y"
+       },
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "sukg_skywakifu_n(DVD)",
+      "frames": 140,
+      "id": 2284,
+      "key": "rotsm_726",
+      "name": "Kg_AirFlap_n"
+     },
+     "presses": [
+      "1+2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "sukg_skywakifu_y(DVD)",
+      "frames": 140,
+      "id": 2285,
+      "key": "rotsm_727",
+      "name": "Kg_AirFlap_y"
+     },
+     "req": 0,
+     "seq_window": 30
+    },
+    {
+     "cancel_frame": 50,
+     "cancel_window": [
+      1,
+      50
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 12.0,
+        "frame": 175,
+        "prop": "0x821d",
+        "who": "receiver"
+       },
+       {
+        "amount": 13.0,
+        "frame": 177,
+        "prop": "0x821d",
+        "who": "receiver"
+       }
+      ],
+      "total": 25.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 71,
+        "id": 2289,
+        "key": "rotsm_730",
+        "name": "Esc_AirCombo_n"
+       },
+       "thrower": {
+        "frames": 71,
+        "id": 2290,
+        "key": "rotsm_731",
+        "name": "Esc_AirCombo_y"
+       },
+       "window": [
+        1,
+        15
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "sukg_skywakigs_n(DVD)",
+      "frames": 215,
+      "id": 2286,
+      "key": "rotsm_728",
+      "name": "Kg_AirGsw_n"
+     },
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "receiver": {
+      "anim": "sukg_skywakigs_y(DVD)",
+      "frames": 207,
+      "id": 2287,
+      "key": "rotsm_729",
+      "name": "Kg_AirGsw_y"
+     },
+     "req": 0,
+     "seq_window": 45
+    }
+   ]
+  },
   "2300": {
    "from": "Kg_Wgyak_n",
    "links": [
@@ -938,6 +1246,648 @@
     }
    ]
   },
+  "2343": {
+   "from": "Kgnewco_1_n",
+   "links": [
+    {
+     "cancel_frame": 170,
+     "cancel_window": [
+      1,
+      170
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 15.0,
+        "frame": 138,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 15.0
+     },
+     "escapes": [],
+     "kind": "seq",
+     "motion": {
+      "anim": "Zkg_PSkgcbt_n(DVD)",
+      "frames": 202,
+      "id": 2349,
+      "key": "rotsm_789",
+      "name": "Kgnewco_2_n"
+     },
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "V_kgcbt_y(DVD)",
+      "frames": 202,
+      "id": 2350,
+      "key": "rotsm_790",
+      "name": "Kgnewco_2_y"
+     },
+     "req": 0,
+     "seq_window": 155
+    }
+   ]
+  },
+  "2345": {
+   "from": "KgnewcoL_1Bn",
+   "links": [
+    {
+     "cancel_frame": 157,
+     "cancel_window": [
+      1,
+      157
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 15.0,
+        "frame": 138,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 15.0
+     },
+     "escapes": [],
+     "kind": "seq",
+     "motion": {
+      "anim": "Zkg_PSkgcbt_n(DVD)",
+      "frames": 202,
+      "id": 2349,
+      "key": "rotsm_789",
+      "name": "Kgnewco_2_n"
+     },
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "V_kgcbt_y(DVD)",
+      "frames": 202,
+      "id": 2350,
+      "key": "rotsm_790",
+      "name": "Kgnewco_2_y"
+     },
+     "req": 0,
+     "seq_window": 155
+    }
+   ]
+  },
+  "2347": {
+   "from": "KgnewcoR_1Bn",
+   "links": [
+    {
+     "cancel_frame": 157,
+     "cancel_window": [
+      1,
+      157
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 15.0,
+        "frame": 138,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 15.0
+     },
+     "escapes": [],
+     "kind": "seq",
+     "motion": {
+      "anim": "Zkg_PSkgcbt_n(DVD)",
+      "frames": 202,
+      "id": 2349,
+      "key": "rotsm_789",
+      "name": "Kgnewco_2_n"
+     },
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "V_kgcbt_y(DVD)",
+      "frames": 202,
+      "id": 2350,
+      "key": "rotsm_790",
+      "name": "Kgnewco_2_y"
+     },
+     "req": 0,
+     "seq_window": 155
+    }
+   ]
+  },
+  "2349": {
+   "from": "Kgnewco_2_n",
+   "links": [
+    {
+     "cancel_frame": 139,
+     "cancel_window": [
+      1,
+      139
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 22.0,
+        "frame": 125,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 22.0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 51,
+        "id": 2371,
+        "key": "rotsm_809",
+        "name": "KgnewEsc77n"
+       },
+       "thrower": {
+        "frames": 51,
+        "id": 2372,
+        "key": "rotsm_810",
+        "name": "KgnewEsc77y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgcbplz_n(DVD)",
+      "frames": 185,
+      "id": 2353,
+      "key": "rotsm_793",
+      "name": "Kgnewcok3_n"
+     },
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ],
+     "receiver": {
+      "anim": "V_kgcbplz_y(DVD)",
+      "frames": 185,
+      "id": 2354,
+      "key": "rotsm_794",
+      "name": "Kgnewcok3_y"
+     },
+     "req": 0,
+     "seq_window": 100
+    },
+    {
+     "cancel_frame": 139,
+     "cancel_window": [
+      1,
+      139
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 15.0,
+        "frame": 140,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 15.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 51,
+        "id": 2371,
+        "key": "rotsm_809",
+        "name": "KgnewEsc77n"
+       },
+       "thrower": {
+        "frames": 51,
+        "id": 2372,
+        "key": "rotsm_810",
+        "name": "KgnewEsc77y"
+       },
+       "window": [
+        1,
+        5
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgmdz_n(DVD)",
+      "frames": 215,
+      "id": 2351,
+      "key": "rotsm_791",
+      "name": "Kgnewcok2Bn"
+     },
+     "presses": [
+      "3+4",
+      "1+2",
+      "1+2+4"
+     ],
+     "receiver": {
+      "anim": "V_kgmdz_y(DVD)",
+      "frames": 215,
+      "id": 2352,
+      "key": "rotsm_792",
+      "name": "Kgnewcok2By"
+     },
+     "req": 0,
+     "seq_window": 100
+    }
+   ]
+  },
+  "2351": {
+   "from": "Kgnewcok2Bn",
+   "links": [
+    {
+     "cancel_frame": 141,
+     "cancel_window": [
+      1,
+      141
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 18.0,
+        "frame": 145,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 18.0
+     },
+     "escapes": [],
+     "kind": "seq",
+     "motion": {
+      "anim": "P_smdb3_n(DVD)",
+      "frames": 210,
+      "id": 2355,
+      "key": "rotsm_795",
+      "name": "Kgnewcok3Bn"
+     },
+     "presses": [
+      "1",
+      "2",
+      "3+4",
+      "1+2"
+     ],
+     "receiver": {
+      "anim": "P_smdb3_y(DVD)",
+      "frames": 210,
+      "id": 2356,
+      "key": "rotsm_796",
+      "name": "Kgnewcok3By"
+     },
+     "req": 0,
+     "seq_window": 130
+    }
+   ]
+  },
+  "2353": {
+   "from": "Kgnewcok3_n",
+   "links": [
+    {
+     "cancel_frame": 138,
+     "cancel_window": [
+      1,
+      138
+     ],
+     "damage": {
+      "events": [],
+      "total": 0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 73,
+        "id": 2391,
+        "key": "rotsm_829",
+        "name": "KgnewEsc_Jn"
+       },
+       "thrower": {
+        "frames": 73,
+        "id": 2392,
+        "key": "rotsm_830",
+        "name": "KgnewEsc_Jy"
+       },
+       "window": [
+        1,
+        11
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgpbglz1_n(DVD)",
+      "frames": 200,
+      "id": 2357,
+      "key": "rotsm_797",
+      "name": "Kgnewcok4_n"
+     },
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "receiver": {
+      "anim": "V_kgpbglz1_y(DVD)",
+      "frames": 200,
+      "id": 2358,
+      "key": "rotsm_798",
+      "name": "Kgnewcok4_y"
+     },
+     "req": 0,
+     "seq_window": 120
+    },
+    {
+     "cancel_frame": 131,
+     "cancel_window": [
+      1,
+      131
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 30.0,
+        "frame": 151,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 30.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 67,
+        "id": 2389,
+        "key": "rotsm_827",
+        "name": "KgnewEsc_In"
+       },
+       "thrower": {
+        "frames": 67,
+        "id": 2390,
+        "key": "rotsm_828",
+        "name": "KgnewEsc_Iy"
+       },
+       "window": [
+        1,
+        25
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "J_rvpbbus_n(DVD)",
+      "frames": 225,
+      "id": 2367,
+      "key": "rotsm_805",
+      "name": "Kgnewco_6_n"
+     },
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ],
+     "receiver": {
+      "anim": "J_rvpbkg_y(DVD)",
+      "frames": 225,
+      "id": 2368,
+      "key": "rotsm_806",
+      "name": "Kgnewcok6_y"
+     },
+     "req": 0,
+     "seq_window": 121
+    }
+   ]
+  },
+  "2355": {
+   "from": "Kgnewcok3Bn",
+   "links": [
+    {
+     "cancel_frame": 165,
+     "cancel_window": [
+      1,
+      165
+     ],
+     "damage": {
+      "events": [],
+      "total": 0
+     },
+     "escapes": [
+      {
+       "button": "1",
+       "escaper": {
+        "frames": 73,
+        "id": 2377,
+        "key": "rotsm_815",
+        "name": "KgnewEsc_3n"
+       },
+       "thrower": {
+        "frames": 73,
+        "id": 2378,
+        "key": "rotsm_816",
+        "name": "KgnewEsc_3y"
+       },
+       "window": [
+        1,
+        11
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "V_kgcmdgz1_n(DVD)",
+      "frames": 200,
+      "id": 2362,
+      "key": "rotsm_801",
+      "name": "Kgnewcok4Bn"
+     },
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "receiver": {
+      "anim": "V_kgcmdgz1_y(DVD)",
+      "frames": 200,
+      "id": 2363,
+      "key": "rotsm_802",
+      "name": "Kgnewcok4By"
+     },
+     "req": 0,
+     "seq_window": 120
+    },
+    {
+     "cancel_frame": 150,
+     "cancel_window": [
+      1,
+      150
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 30.0,
+        "frame": 147,
+        "prop": "0x821c",
+        "who": "thrower"
+       }
+      ],
+      "total": 30.0
+     },
+     "escapes": [
+      {
+       "button": "2",
+       "escaper": {
+        "frames": 67,
+        "id": 2373,
+        "key": "rotsm_811",
+        "name": "KgnewEsc_2n"
+       },
+       "thrower": {
+        "frames": 67,
+        "id": 2374,
+        "key": "rotsm_812",
+        "name": "KgnewEsc_2y"
+       },
+       "window": [
+        1,
+        20
+       ]
+      }
+     ],
+     "kind": "seq",
+     "motion": {
+      "anim": "J_rvdrbkg_n(DVD)",
+      "frames": 218,
+      "id": 2369,
+      "key": "rotsm_807",
+      "name": "Kgnewcok6Bn"
+     },
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ],
+     "receiver": {
+      "anim": "J_rvdrbkg_y(DVD)",
+      "frames": 218,
+      "id": 2370,
+      "key": "rotsm_808",
+      "name": "Kgnewcok6By"
+     },
+     "req": 0,
+     "seq_window": 121
+    }
+   ]
+  },
+  "2357": {
+   "from": "Kgnewcok4_n",
+   "links": [
+    {
+     "cancel_frame": 0,
+     "cancel_window": [
+      0,
+      0
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 25.0,
+        "frame": 30,
+        "prop": "0x821d",
+        "who": "receiver"
+       }
+      ],
+      "total": 25.0
+     },
+     "escapes": [],
+     "kind": "end",
+     "motion": {
+      "anim": "V_kgpbglz2_n(DVD)",
+      "frames": 87,
+      "id": 2359,
+      "key": "rotsm_799",
+      "name": "Kgnewcok5_n"
+     },
+     "presses": [],
+     "receiver": {
+      "anim": "V_kgpbglz2_y(DVD)",
+      "frames": 87,
+      "id": 2360,
+      "key": "rotsm_800",
+      "name": "Kgnewcok5_y"
+     },
+     "req": 0,
+     "seq_window": null
+    }
+   ]
+  },
+  "2362": {
+   "from": "Kgnewcok4Bn",
+   "links": [
+    {
+     "cancel_frame": 0,
+     "cancel_window": [
+      0,
+      0
+     ],
+     "damage": {
+      "events": [
+       {
+        "amount": 25.0,
+        "frame": 21,
+        "prop": "0x821d",
+        "who": "receiver"
+       }
+      ],
+      "total": 25.0
+     },
+     "escapes": [],
+     "kind": "end",
+     "motion": {
+      "anim": "V_kgcmdgz2_n(DVD)",
+      "frames": 78,
+      "id": 2364,
+      "key": "rotsm_803",
+      "name": "Kgnewcok5Bn"
+     },
+     "presses": [],
+     "receiver": {
+      "anim": "V_kgcmdgz2_y(DVD)",
+      "frames": 78,
+      "id": 2365,
+      "key": "rotsm_804",
+      "name": "Kgnewcok5By"
+     },
+     "req": 0,
+     "seq_window": null
+    }
+   ]
+  },
   "2395": {
    "from": "Kg_MEX2_1_n",
    "links": [
@@ -1837,6 +2787,78 @@
    ],
    "sha256": "803eb86f90985df73aeabae84781c8e067d30c542de3a882fcae434b33659167"
   },
+  "rotsm_606": {
+   "anim": "Fkg_tg2fb_n(DVD)",
+   "bytes": 9226,
+   "frames": 10,
+   "moves": [
+    "tigerEX_n"
+   ],
+   "sha256": "db9dd400384406101fc01053c2a2ea49e6e8c6ce7c3c87b62455076d593eb82f"
+  },
+  "rotsm_607": {
+   "anim": "Fkg_tg2fb_y(DVD)",
+   "bytes": 9301,
+   "frames": 10,
+   "moves": [
+    "tigerEX_y"
+   ],
+   "sha256": "d16270cb0ae13f2df6119080f5a9a3f08df46fbdfdc8302a1ddea234760e8c10"
+  },
+  "rotsm_608": {
+   "anim": "tiger2_n(DVD)",
+   "bytes": 93131,
+   "frames": 120,
+   "moves": [
+    "tiger2_n"
+   ],
+   "sha256": "17a7d62ac795142ad521107c5e1aaa38b784136f01e8a80f119c06fa9a6461d3"
+  },
+  "rotsm_609": {
+   "anim": "tiger2_y(DVD)",
+   "bytes": 70956,
+   "frames": 90,
+   "moves": [
+    "tiger2_y"
+   ],
+   "sha256": "e6ec4a4037a900546f36d788c27cfdc7d68aa4ba79be3013c83dfcf0ba003375"
+  },
+  "rotsm_610": {
+   "anim": "sukg_conbostn_n(DVD)",
+   "bytes": 211412,
+   "frames": 274,
+   "moves": [
+    "boston_n"
+   ],
+   "sha256": "338eaba7fcf10adef5072514f6c6fabdc74ed0c04c0c73be486db1a9141f1e4d"
+  },
+  "rotsm_611": {
+   "anim": "sukg_conbostn_y(DVD)",
+   "bytes": 210972,
+   "frames": 274,
+   "moves": [
+    "boston_y"
+   ],
+   "sha256": "3ff38f5e9c9a2da6c6299a8134b9cb88e014e73cdf996b447db557f2ead7fa9f"
+  },
+  "rotsm_612": {
+   "anim": "sukg_conbostnnu_n(DVD)",
+   "bytes": 49258,
+   "frames": 63,
+   "moves": [
+    "Esc_boston_n"
+   ],
+   "sha256": "f2073c45d3e4cdd6a3e1aa655ce58aaf60aad59277e70c99d05a51e64fb89948"
+  },
+  "rotsm_613": {
+   "anim": "sukg_conbostnnu_y(DVD)",
+   "bytes": 55200,
+   "frames": 70,
+   "moves": [
+    "Esc_boston_y"
+   ],
+   "sha256": "3e40a43176c07d4057a587f06aab744e75404f0b54123fcb2320863baf07827d"
+  },
   "rotsm_614": {
    "anim": "kjkg_nagexxle_f(DVD)",
    "bytes": 179039,
@@ -1980,6 +3002,60 @@
     "Esc_rope_y"
    ],
    "sha256": "cf8f5b8025edd651ccc7c2b460af7e0dca0b2b30ed45adfa1320cf199abf5762"
+  },
+  "rotsm_726": {
+   "anim": "sukg_skywakifu_n(DVD)",
+   "bytes": 109765,
+   "frames": 140,
+   "moves": [
+    "Kg_AirFlap_n"
+   ],
+   "sha256": "830ea503835fa98046dd99022ee2348597bedb82c1a09d530b004a1f980e6370"
+  },
+  "rotsm_727": {
+   "anim": "sukg_skywakifu_y(DVD)",
+   "bytes": 107982,
+   "frames": 140,
+   "moves": [
+    "Kg_AirFlap_y"
+   ],
+   "sha256": "84969cc90c43fdf1b140be8891f19582a7ad61c6dd787c611b87183da1cc4d90"
+  },
+  "rotsm_728": {
+   "anim": "sukg_skywakigs_n(DVD)",
+   "bytes": 165423,
+   "frames": 215,
+   "moves": [
+    "Kg_AirGsw_n"
+   ],
+   "sha256": "0ed007fe3c78e7feed2a7022b69368062c80c8fed633360a192d52c530887153"
+  },
+  "rotsm_729": {
+   "anim": "sukg_skywakigs_y(DVD)",
+   "bytes": 157742,
+   "frames": 207,
+   "moves": [
+    "Kg_AirGsw_y"
+   ],
+   "sha256": "52c3b4d73c828009699f0cf73b925fd90be45b1236662922b821e2a431cf71c6"
+  },
+  "rotsm_730": {
+   "anim": "sukg_skywakigsnu_n(DVD)",
+   "bytes": 56186,
+   "frames": 71,
+   "moves": [
+    "Esc_AirCombo_n"
+   ],
+   "sha256": "995257ca29d7eab05cce41e79c08958ef40f219705d6777967b11bce1cce4da4"
+  },
+  "rotsm_731": {
+   "anim": "sukg_skywakigsnu_y(DVD)",
+   "bytes": 55996,
+   "frames": 71,
+   "moves": [
+    "Esc_AirCombo_y"
+   ],
+   "sha256": "d49106f30967b298a16605dadbe11c8519d5805c5443f8b7747a49c43d760d11"
   },
   "rotsm_741": {
    "anim": "gyaku_nxt(DVD)",
@@ -2359,6 +3435,240 @@
    ],
    "sha256": "7859493f5e9845b2895bdc3ce31cb23899c32dce00dab759efae2d0ccada164c"
   },
+  "rotsm_783": {
+   "anim": "V_kgrgz_n(DVD)",
+   "bytes": 178376,
+   "frames": 242,
+   "moves": [
+    "Kgnewco_1_n"
+   ],
+   "sha256": "ed907a9411eeef944052e1dcfacbb7b12992801fb2d2d23a614885c1b8c8ba1c"
+  },
+  "rotsm_784": {
+   "anim": "V_kgrgz_y(DVD)",
+   "bytes": 178475,
+   "frames": 242,
+   "moves": [
+    "Kgnewco_1_y"
+   ],
+   "sha256": "e7e1ae57c7344b07a68542e7ca75317176e7fcdf069b7cbeabfc904b917f3af7"
+  },
+  "rotsm_789": {
+   "anim": "Zkg_PSkgcbt_n(DVD)",
+   "bytes": 149707,
+   "frames": 202,
+   "moves": [
+    "Kgnewco_2_n"
+   ],
+   "sha256": "cf36a49258c38bca2a21d0cb45489958788081d17f9510949e671045e7fecce2"
+  },
+  "rotsm_790": {
+   "anim": "V_kgcbt_y(DVD)",
+   "bytes": 149604,
+   "frames": 202,
+   "moves": [
+    "Kgnewco_2_y"
+   ],
+   "sha256": "df2abc1f136ca39abdffdb8a49873a4cefd7c472df4f6db7d5de09ecf5224cbd"
+  },
+  "rotsm_791": {
+   "anim": "V_kgmdz_n(DVD)",
+   "bytes": 158892,
+   "frames": 215,
+   "moves": [
+    "Kgnewcok2Bn"
+   ],
+   "sha256": "3e8f5dee991648d42275cf1833b6b3eeecb3d493b5d2ccdae13391c8caabb671"
+  },
+  "rotsm_792": {
+   "anim": "V_kgmdz_y(DVD)",
+   "bytes": 158842,
+   "frames": 215,
+   "moves": [
+    "Kgnewcok2By"
+   ],
+   "sha256": "7b8f0a251aaf994afc1c91729e454cd068618ae76f58dff7e4549260ab82d959"
+  },
+  "rotsm_793": {
+   "anim": "V_kgcbplz_n(DVD)",
+   "bytes": 137308,
+   "frames": 185,
+   "moves": [
+    "Kgnewcok3_n"
+   ],
+   "sha256": "9c388e18df3c402f8aa34cad588f8cab08cd5ba177166f80628589211f7a3b1f"
+  },
+  "rotsm_794": {
+   "anim": "V_kgcbplz_y(DVD)",
+   "bytes": 137022,
+   "frames": 185,
+   "moves": [
+    "Kgnewcok3_y"
+   ],
+   "sha256": "4d0ba032c793c3fba69f3df2fd8ae2b86aa8178d3e89f284a018c34e3ede788d"
+  },
+  "rotsm_795": {
+   "anim": "P_smdb3_n(DVD)",
+   "bytes": 155066,
+   "frames": 210,
+   "moves": [
+    "Kgnewcok3Bn"
+   ],
+   "sha256": "29aba19b76ebd04be5bbc02df52305ec65b7edf56ec2f21bf17cbf5cb13d6c4e"
+  },
+  "rotsm_796": {
+   "anim": "P_smdb3_y(DVD)",
+   "bytes": 154088,
+   "frames": 210,
+   "moves": [
+    "Kgnewcok3By"
+   ],
+   "sha256": "be112a94471d60facc69ec4125b7fb8d97ea7ddc9aa7b744155cc6c542270525"
+  },
+  "rotsm_797": {
+   "anim": "V_kgpbglz1_n(DVD)",
+   "bytes": 147362,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4_n"
+   ],
+   "sha256": "c8ec9dd2f8ce5e439dda3ccf4aa644e75d2ba168a703fae7d146fbebd294859c"
+  },
+  "rotsm_798": {
+   "anim": "V_kgpbglz1_y(DVD)",
+   "bytes": 146746,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4_y"
+   ],
+   "sha256": "966d4c382c740e38d369e843aaab169bbdcebfc1dd2a8a3db1dc5d447719ab97"
+  },
+  "rotsm_799": {
+   "anim": "V_kgpbglz2_n(DVD)",
+   "bytes": 65386,
+   "frames": 87,
+   "moves": [
+    "Kgnewcok5_n"
+   ],
+   "sha256": "010885a95e1c1072fcb7825bd361ce9f4c8c96ac23ccab63b135082a604d7199"
+  },
+  "rotsm_800": {
+   "anim": "V_kgpbglz2_y(DVD)",
+   "bytes": 65215,
+   "frames": 87,
+   "moves": [
+    "Kgnewcok5_y"
+   ],
+   "sha256": "37b719e589c940a0200aa9392d45cd0b8b49ce2e9b59f440ea8ea295ec5aa1a6"
+  },
+  "rotsm_801": {
+   "anim": "V_kgcmdgz1_n(DVD)",
+   "bytes": 147507,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4Bn"
+   ],
+   "sha256": "7be2853c0a90b492b924df0d89e314f37f8d2a05406eaa9e77486e2cfc5964fb"
+  },
+  "rotsm_802": {
+   "anim": "V_kgcmdgz1_y(DVD)",
+   "bytes": 146572,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4By"
+   ],
+   "sha256": "2070e95ec04ede6242c8136260d4aa8e861f816bb059a894ec40164015283026"
+  },
+  "rotsm_803": {
+   "anim": "V_kgcmdgz2_n(DVD)",
+   "bytes": 58688,
+   "frames": 78,
+   "moves": [
+    "Kgnewcok5Bn"
+   ],
+   "sha256": "775f8ea510832f1f6d673769ddf9052c793c34d5e398dce64547544491ec18d2"
+  },
+  "rotsm_804": {
+   "anim": "V_kgcmdgz2_y(DVD)",
+   "bytes": 58969,
+   "frames": 78,
+   "moves": [
+    "Kgnewcok5By"
+   ],
+   "sha256": "a9933ecb2af352aee3797f5635d847f18efbd5779b139a7f01500160099f772f"
+  },
+  "rotsm_805": {
+   "anim": "J_rvpbbus_n(DVD)",
+   "bytes": 165420,
+   "frames": 225,
+   "moves": [
+    "Kgnewco_6_n"
+   ],
+   "sha256": "bfbaa7b8a6e298ac6e4088c6551920e5219e11b7a7f1b2ee24417c6750ae04cd"
+  },
+  "rotsm_806": {
+   "anim": "J_rvpbkg_y(DVD)",
+   "bytes": 165004,
+   "frames": 225,
+   "moves": [
+    "Kgnewcok6_y"
+   ],
+   "sha256": "d9ab32b9cdc955522d2e987f86814929118e5fb59b12389770323049097651eb"
+  },
+  "rotsm_807": {
+   "anim": "J_rvdrbkg_n(DVD)",
+   "bytes": 161181,
+   "frames": 218,
+   "moves": [
+    "Kgnewcok6Bn"
+   ],
+   "sha256": "e389a39e8f4f2e715c36291207c7934040fadde46dcdd3d71a88c100bf9b7178"
+  },
+  "rotsm_808": {
+   "anim": "J_rvdrbkg_y(DVD)",
+   "bytes": 160683,
+   "frames": 218,
+   "moves": [
+    "Kgnewcok6By"
+   ],
+   "sha256": "cda44f3aa3edc4158a9775e3b5282599f9c9851d8cf3c6e1e18c19a0f5b01a1d"
+  },
+  "rotsm_809": {
+   "anim": "V_cbnm_n(DVD)",
+   "bytes": 38960,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc77n"
+   ],
+   "sha256": "d6d7b50f9d6162a3ac5ce0d29e3fb48427417699c9be5e190925425a0b011591"
+  },
+  "rotsm_810": {
+   "anim": "V_cbnm_y(DVD)",
+   "bytes": 39103,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc77y"
+   ],
+   "sha256": "d900cb67b1b9e7d8fc6b9f34e5a2c2871b14411b166e443efe3e3527cfd62f97"
+  },
+  "rotsm_811": {
+   "anim": "V_dkbnk_n(DVD)",
+   "bytes": 50632,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_2n"
+   ],
+   "sha256": "4afd7a72cfb7c8e674c32583c327ac1cbb80c66931bc5211246bec62ddfc6f01"
+  },
+  "rotsm_812": {
+   "anim": "V_dkbnk_y(DVD)",
+   "bytes": 50624,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_2y"
+   ],
+   "sha256": "67271201d3ce72de0fb17f750ac0ce9b57e94c7cd792c56ef3c5864a60f52f6d"
+  },
   "rotsm_813": {
    "anim": "V_dkbnm_n(DVD)",
    "bytes": 50648,
@@ -2376,6 +3686,24 @@
     "KgnewEsc99y"
    ],
    "sha256": "6d19cd0f4eac2ccd2f1507f87d54a7327cd1ccfde6a074899c8685b1d1f6f924"
+  },
+  "rotsm_815": {
+   "anim": "V_dgsnn_n(DVD)",
+   "bytes": 54871,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_3n"
+   ],
+   "sha256": "b60bfd9e7a98ee660aaa2b09d4554dbca8de16f7c40b6affee9a1f54a6ef3443"
+  },
+  "rotsm_816": {
+   "anim": "V_dgsnn_y(DVD)",
+   "bytes": 55111,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_3y"
+   ],
+   "sha256": "ec4dc1f95587b71825c94f9f7d653361b0dd029a3aea1726d2e29aaf0528d842"
   },
   "rotsm_817": {
    "anim": "V_pkbnn_n(DVD)",
@@ -2448,6 +3776,42 @@
     "KgnewEsc_Hy"
    ],
    "sha256": "1c9bfdc8c64c187d0770214463648605698900828f62c3e156b1401a61142105"
+  },
+  "rotsm_827": {
+   "anim": "V_pkbnk_n(DVD)",
+   "bytes": 50601,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_In"
+   ],
+   "sha256": "da45b3a1c02d60054e0fc6beb0780909fc3f9422e77217a6a4b7cf7297879fa0"
+  },
+  "rotsm_828": {
+   "anim": "V_pkbnk_y(DVD)",
+   "bytes": 50752,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_Iy"
+   ],
+   "sha256": "7b58e9f1305e6f3f851da9c5a9b87300ff781b035db6805643c2251555671a74"
+  },
+  "rotsm_829": {
+   "anim": "V_pgsnm_n(DVD)",
+   "bytes": 54946,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Jn"
+   ],
+   "sha256": "d09ef0ac65e69e7bb212fa67ff2851c8ca456b08e191bc1a959369cd86a41b7b"
+  },
+  "rotsm_830": {
+   "anim": "V_pgsnm_y(DVD)",
+   "bytes": 54871,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Jy"
+   ],
+   "sha256": "135e2b11ddf4c385120f94f462be72efe1cd214c9f82268428fc2df57770ceaa"
   },
   "rotsm_831": {
    "anim": "V_kbdn_n(DVD)",
@@ -4784,6 +6148,232 @@
        "id": 2184,
        "key": "rotsm_635",
        "name": "Kg_coco_y"
+      },
+      "req": 2594,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "left": {
+      "damage": {
+       "events": [
+        {
+         "amount": 20.0,
+         "frame": 140,
+         "prop": "0x821c",
+         "who": "thrower"
+        },
+        {
+         "amount": 20.0,
+         "frame": 142,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 40.0
+      },
+      "escapes": [
+       {
+        "button": "1",
+        "escaper": {
+         "frames": 30,
+         "id": 237,
+         "key": "common_45",
+         "name": "SideEscL_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 238,
+         "key": "common_46",
+         "name": "SideEscL_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "nagexx2d_n(DVD)",
+       "frames": 226,
+       "id": 2135,
+       "key": "rotsm_588",
+       "name": "Kg_Lnage_n"
+      },
+      "receiver": {
+       "anim": "nagexx2d_y(DVD)",
+       "frames": 241,
+       "id": 2136,
+       "key": "rotsm_589",
+       "name": "Kg_Lnage_y"
+      },
+      "req": 1610,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "right": {
+      "damage": {
+       "events": [
+        {
+         "amount": 42.0,
+         "frame": 109,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 42.0
+      },
+      "escapes": [
+       {
+        "button": "2",
+        "escaper": {
+         "frames": 30,
+         "id": 239,
+         "key": "common_47",
+         "name": "SideEscR_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 240,
+         "key": "common_48",
+         "name": "SideEscR_y"
+        },
+        "window": [
+         1,
+         10
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgnc_n(DVD)",
+       "frames": 160,
+       "id": 2137,
+       "key": "rotsm_590",
+       "name": "Kg_Rnage_n"
+      },
+      "receiver": {
+       "anim": "V_kgnc_y(DVD)",
+       "frames": 160,
+       "id": 2138,
+       "key": "rotsm_591",
+       "name": "Kg_Rnage_y"
+      },
+      "req": 1612,
+      "window": [
+       12,
+       12
+      ]
+     }
+    }
+   }
+  ],
+  "d/f+2+4": [
+   {
+    "attempt": {
+     "first_active": 32,
+     "frames": 60,
+     "hop": {
+      "anim": "hadoh02(DVD)",
+      "cancel_frame": 20,
+      "id": 1461,
+      "key": "rotsm_237",
+      "name": "Kg_hadoh02D",
+      "window": [
+       20,
+       20
+      ]
+     },
+     "id": 1813,
+     "key": "hop_rotsm_237_f20_rotsm_551",
+     "last_active": 32,
+     "name": "Thrmv_B2_06",
+     "throw_move_key": "rotsm_551"
+    },
+    "requires": [],
+    "row": 262,
+    "situations": {
+     "back": {
+      "damage": {
+       "events": [
+        {
+         "amount": 60.0,
+         "frame": 125,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 60.0
+      },
+      "escapes": [],
+      "motion": {
+       "anim": "skkg_kebi_b(DVD)",
+       "frames": 203,
+       "id": 2139,
+       "key": "rotsm_592",
+       "name": "Kg_BLnage_n"
+      },
+      "receiver": {
+       "anim": "ozkg_kebi_y(DVD)",
+       "frames": 202,
+       "id": 2140,
+       "key": "rotsm_593",
+       "name": "Kg_BLnage_y"
+      },
+      "req": 1614,
+      "window": [
+       12,
+       12
+      ]
+     },
+     "front": {
+      "damage": {
+       "events": [
+        {
+         "amount": 25.0,
+         "frame": 170,
+         "prop": "0x821c",
+         "who": "thrower"
+        }
+       ],
+       "total": 25.0
+      },
+      "escapes": [
+       {
+        "button": "2",
+        "escaper": {
+         "frames": 30,
+         "id": 233,
+         "key": "rotsm_24",
+         "name": "nuke30_n"
+        },
+        "thrower": {
+         "frames": 30,
+         "id": 234,
+         "key": "rotsm_25",
+         "name": "nuke30_y"
+        },
+        "window": [
+         1,
+         15
+        ]
+       }
+      ],
+      "motion": {
+       "anim": "V_kgrgz_n(DVD)",
+       "frames": 242,
+       "id": 2343,
+       "key": "rotsm_783",
+       "name": "Kgnewco_1_n"
+      },
+      "receiver": {
+       "anim": "V_kgrgz_y(DVD)",
+       "frames": 242,
+       "id": 2344,
+       "key": "rotsm_784",
+       "name": "Kgnewco_1_y"
       },
       "req": 2594,
       "window": [
