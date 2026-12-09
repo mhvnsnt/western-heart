@@ -53,3 +53,26 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
 - d/f+1+3 = T7 Reverse Arm Slam (Kg_hadoh02B lunge, f20 state-cancel into Thrmv_B2_04, T7 32F, 22 dmg) via `t7_throw_pairs_export.py --hop`; 11 chain links from Kg_Wgyak_n (Backdrop / German Suplex / Power Bomb / Cannonball Buster / Manhattan Drop / Victory Bomb / Giant Swing / Muscle Buster).
 - Harness 14/14 PASS (damage paths 22/37/99/104/110/115/99/104 = geppopotamus; wrong + late input stay on RAS; break 1 escapes, wrong break keeps it). Proof: docs/proof/2026-12-04/pantera-chain-ras/ (results.json, 2 HUD-off stills sheets, 2 T7-vs-WH MP4s, SHA256SUMS). Tools: tools/promo-capture/pantera-chain-pose-probe.mjs, tools/promo-capture/throw-pose/make_chain_video.py.
 - Side-by-sides are on the #1881 pose path; the full-body pose match is the next PR (feat/t7-throw-fbik-20261209). No arena, lighting, model or bone changes; no T3 King on Pantera.
+
+## 2026-12-09 (5:30 PM CST) T7 throws: full-body pose match (UE5 IK Retargeter global chains + Full Body IK, Contextual Animation pairing) (feat/t7-throw-fbik-20261209)
+- **New solver:** game/js/t7-fbik.js. solveT7FullBody(bones, t7World, { hips }) is a generic per-rig solve that any
+  fighter can call. The reference per rig is King's T7 FK in the shared pair scene at the thrower's scale, with each
+  bone at the WH rig's own length. Pelvis and chest groups are carried by the T7 group frame. The receiver's hips use
+  its own scale while grounded and the thrower's while lifted.
+- **Wiring:** fighter.js runs the solve after every fighter update. An earlier once-per-pair gate drifted out of
+  phase on chain links, which left the receiver 0.2-0.5 m off; this is fixed. Roots are driven at the thrower scale
+  (t7PairPos(..., s)). Toggles: window.__whT7Fbik = false gives the old path; window.__whT7Contact = true applies
+  the hand IK, which by default is measure-only.
+- **Gate:** every joint of both fighters ≤ 0.03 m on every pair frame. Worst joint is 0.0001 m on 1+3, 2+4, d/f+2+3,
+  d/b+2+3, u/b+1+2, u+1+2, Giant Swing, b,n,f+1+2, the Arm Breaker > Chicken Wing > RDC chain and the RAS > Backdrop >
+  German > Power Bomb > Giant Swing chain. The #1881 path measured 1.33-2.66 m max and 0.36-0.51 m median on the
+  same reference.
+- **Proof:** docs/proof/2026-12-09/pantera-throw-fbik/ (README, summary.json, per-joint metrics JSON, overlays,
+  T7-vs-WH MP4s, SHA256SUMS). Tools: tools/promo-capture/throw-pose/fbik_compare.py, plus FBIK and fb support in both
+  pose probes. Tests: test/t7-fbik.test.mjs (6/6).
+- **Caveats:**
+  - The receiver's worst joint is 0.39-0.62 m off against the raw T7 scene, because of rig proportions.
+  - The thrower's hands miss the grab points by about 0.3 m on 2+4.
+  - There is no floor fix-up yet.
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
+
