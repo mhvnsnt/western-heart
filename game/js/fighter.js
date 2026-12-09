@@ -5728,8 +5728,11 @@ export class Fighter {
     const resT = solveT7FullBody(thr.bones, wT, {});
     const resV = solveT7FullBody(vic.bones, wV, { hips: hipsV });
     if (!resV || !resT) return;
+    // Lines first (owner, 2026-12-09: the dashed WH skeleton must sit ON the T7 lines): the thrower's hand-contact IK
+    // would pull hands/forearms off the T7 pose wherever the two rigs' sizes differ, so under the full-body solve it
+    // only MEASURES the hand -> grab-point gap; window.__whT7Contact = true applies it (two-bone IK, <= 0.15 m).
     let hand = null;
-    if (!pair.isEscape) hand = thr._t7HandContacts(pair, fT, s);
+    if (!pair.isEscape) hand = thr._t7HandContacts(pair, fT, s, globalThis.__whT7Contact === true);
     const eT = hand ? t7FbikError(thr.bones, resT.targets) : resT;
     const pick = (P) => { const out = {}; for (const j of T7_FBIK_JOINTS) if (P[j]) out[j] = [+P[j][0].toFixed(4), +P[j][1].toFixed(4), +P[j][2].toFixed(4)]; return out; };
     pair.t7Fbik = { fT, fV, s: +s.toFixed(4), kR: +kR.toFixed(4), lift: +w.toFixed(3), hand,
@@ -5737,7 +5740,7 @@ export class Fighter {
   }
   /* Thrower hand contacts (T7 contact frames, throws/contacts.json): two-bone pull of each hand onto the receiver
      joint + its T7-relative offset (scaled to the pair scene), correction capped at T7_HAND_IK_MAX_M. */
-  _t7HandContacts(pair, f, s = 1) {
+  _t7HandContacts(pair, f, s = 1, apply = true) {
     const vic = pair.victim, pf = pair.t7Frame;
     const mk = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rk = pair.t7Recs.victim && pair.t7Recs.victim.key;
     const sit = pair.t7 && pair.t7.sit;
@@ -5758,6 +5761,7 @@ export class Fighter {
       const corr = t7ClampVec({ x: (_ikV2.x - _ikV1.x) * c.w, y: (_ikV2.y - _ikV1.y) * c.w, z: (_ikV2.z - _ikV1.z) * c.w }, T7_HAND_IK_MAX_M);
       const side = hand.startsWith('Left') ? 'Left' : 'Right';
       const gx = _ikV2.x, gy = _ikV2.y, gz = _ikV2.z; // _ik reuses the _ikV scratch vectors
+      if (!apply) { (log || (log = {}))[hand] = { corr: 0, gap: +Math.hypot(_ikV1.x - gx, _ikV1.y - gy, _ikV1.z - gz).toFixed(4) }; continue; }
       _v2.set(_ikV1.x + corr.x, _ikV1.y + corr.y, _ikV1.z + corr.z);
       this._ik([side + 'Arm', side + 'ForeArm'], hand, _v2, 1);
       hb.updateWorldMatrix(true, false); hb.getWorldPosition(_ikV1);
