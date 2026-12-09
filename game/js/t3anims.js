@@ -2714,6 +2714,8 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     if (hipPos) tracks.push(new THREE.VectorKeyframeTrack(`${rig.trackName(hips)}.position`, times, hipPos));
     const rc = new THREE.AnimationClip(`${clip.name}@${instanceKey || 'rig'}`, n / raw.fps, tracks);
     rc.userData = { ...clip.userData, raw: undefined, retargeted: true, rigFacesNegZ: rig.facesNegZ, rigSwapLR: rig.swapLR };
+    // Paired-throw warp input (fighter.js _applyT7PairWarp): model-space metres per source metre of hips travel.
+    rc.userData.hipScale = hipScale; rc.userData.srcRootY = src.rootY;
     if (action === 'stance') {
       // Intrinsic clavicle swing of the SOURCE clip at the select fit
       // gate's sample time (0.05 s): each shoulder's world orientation

@@ -271,18 +271,66 @@ def reactions(graph, raw, out):
             conns.append(row)
         throws.append({'id': t['id'], 'name': t['name'], 'anim': t['anim'], 'key': '%s_%s' % (t['bank'], t['clip']),
                        'first_active': t['first_active'], 'last_active': t['last_active'], 'connects': conns})
+
+    # Chain throws (2026-12-04): a link is a cancel on a throw motion (or on a link motion) into another move that
+    # has its OWN ReactionList receiver (raw HitCondition -> ReactionList, same test as the connects above), fired by
+    # an input sequence (cmd 0x800D + seq index; TKMovesets2 / TekkenMovesetExtractor layout) or a direct button
+    # press. A motion's end transition (cmd 0x8000, no requirement) into a non-alias move with its own receiver
+    # (e.g. Rolling Death Cradle Kg_com07_n -> Kg_com08_n) is kept as an input-less link ('kind': 'end'), so the
+    # runtime plays both parts the same way. Aliases (>= 0x8000) are the generic end states and stop the walk.
+    def escapes_of(recv):
+        out = []
+        for y in recv:
+            for c in G[y]['cancels']:
+                e = resolve(graph, c[9])
+                if e >= len(G): continue
+                ereq = graph['requirements'].get(str(c[5]))
+                if ereq is None:
+                    j, ereq = c[5], []
+                    while 0 <= j < len(R) and R[j]['condition'] != REQ_END: ereq.append([R[j]['condition'], R[j]['param']]); j += 1
+                if G[e]['name'].startswith('Esc') or any(cnd in ESC_BTN_REQ for cnd, _ in ereq):
+                    partner = receiver_of(e)
+                    out.append({'from_receiver': y, 'req': ereq, 'window': [c[6], c[7]], 'buttons': c[2],
+                                'button_raw': c[15], 'escaper_motion': clip(e), 'thrower_escape': [clip(x) for x in partner]})
+                    need.add(e); need.update(partner)
+        return out
+
+    chains, todo, walked = [], sorted({c['thrower_motion']['id'] for t in throws for c in t['connects']}), set()
+    while todo:
+        n = todo.pop(0)
+        if n in walked: continue
+        walked.add(n)
+        for r in G[n]['cancels']:
+            cmd = r[0]
+            if 0x800D <= cmd < 0x9000: kind = 'seq'
+            elif cmd == 0x8000 and r[5] == 0 and r[9] < 0x8000: kind = 'end'
+            elif cmd == 0 and r[2]: kind = 'button'
+            else: continue
+            to = resolve(graph, r[9])
+            if to >= len(G) or to == n: continue
+            if kind != 'end' and G[to]['damage'] == THROW_CLASS: continue  # a new throw attempt, not a link
+            rec = receiver_of(to)
+            if not rec: continue
+            req = graph['requirements'].get(str(r[5]), [])
+            seq = graph['sequences'][cmd - 0x800D] if kind == 'seq' and cmd - 0x800D < len(graph['sequences']) else None
+            chains.append({'from': n, 'from_name': G[n]['name'], 'kind': kind, 'req': r[5], 'req_conds': req,
+                           'cancel_window': [r[6], r[7]], 'cancel_frame': r[8], 'buttons': r[2],
+                           'sequence': ({'index': cmd - 0x800D, **seq} if seq else None),
+                           'motion': clip(to), 'receiver': [clip(x) for x in rec], 'escapes': escapes_of(rec)})
+            need.add(to); need.update(rec)
+            todo.append(to)
     rep = {'format': 'wh-t7-graph-reactions/1', 'graph_sha256': hashlib.sha256(json.dumps(graph, separators=(',', ':'), sort_keys=True).encode()).hexdigest(),
            'source': graph['source'],
            'semantics': {'path': 'throw motion HitCondition -> ReactionList -> receiver move (TekkenMods Reaction List; TKMovesets2 tk_reaction)',
                          'situations': 'TKMovesets2 editor_t7_requirements conditions 3..34 (Throw Hit <dir> (<posture>))',
                          'damage_props': '[starting_frame_raw, id, value]: 0x821b Enable Scaled Damage (amount), 0x821c Hit with Scaled Damage (Opponent) (percent), 0x821d Hit with Scaled Damage (Self) (percent); TKMovesets2 editor_t7_properties. starting_frame flag bits kept raw.',
                          'roles': 'thrower plays the throw-class move then thrower_motion; the opponent plays receiver; on escape the escaper plays escaper_motion and the thrower thrower_escape'},
-           'throws': throws,
+           'throws': throws, 'chains': chains,
            'clips_to_bake': sorted({'%s_%s' % (G[m]['bank'], G[m]['clip']) for m in need if G[m]['clip'] is not None}),
            'moves_to_bake': sorted(need)}
     with open(out, 'w') as f: json.dump(rep, f, indent=1, sort_keys=True)
     print('reactions', out, 'throw-class moves', len(throws), 'connects', sum(len(t['connects']) for t in throws),
-          'clips', len(rep['clips_to_bake']))
+          'chain links', len(chains), 'clips', len(rep['clips_to_bake']))
 
 
 if __name__ == '__main__':

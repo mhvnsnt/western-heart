@@ -1,0 +1,90 @@
+{
+ "1+3": {
+  "before": {
+   "label": "before",
+   "motion": "rotsm_574",
+   "receiver": "rotsm_575",
+   "frames": 63,
+   "lift_frames": 0,
+   "contact_frames": 29,
+   "contact_gap_t7_median": 0.109,
+   "contact_gap_wh_median": 0.134,
+   "contact_gap_diff_median": 0.048
+  },
+  "after": {
+   "label": "after",
+   "motion": "rotsm_574",
+   "receiver": "rotsm_575",
+   "frames": 63,
+   "lift_frames": 0,
+   "contact_frames": 29,
+   "contact_gap_t7_median": 0.109,
+   "contact_gap_wh_median": 0.103,
+   "contact_gap_diff_median": 0.016
+  }
+ },
+ "2+4": {
+  "before": {
+   "label": "before",
+   "motion": "rotsm_578",
+   "receiver": "rotsm_579",
+   "frames": 67,
+   "lift_frames": 14,
+   "lift_rcv_hips_median": 0.406,
+   "lift_rcv_hips_max": 0.439,
+   "lift_rcv_head_median": 0.441,
+   "lift_rcv_head_max": 0.503,
+   "contact_frames": 38,
+   "contact_gap_t7_median": 0.144,
+   "contact_gap_wh_median": 0.129,
+   "contact_gap_diff_median": 0.057
+  },
+  "after": {
+   "label": "after",
+   "motion": "rotsm_578",
+   "receiver": "rotsm_579",
+   "frames": 67,
+   "lift_frames": 14,
+   "lift_rcv_hips_median": 0.138,
+   "lift_rcv_hips_max": 0.239,
+   "lift_rcv_head_median": 0.19,
+   "lift_rcv_head_max": 0.29,
+   "contact_frames": 38,
+   "contact_gap_t7_median": 0.144,
+   "contact_gap_wh_median": 0.132,
+   "contact_gap_diff_median": 0.028
+  }
+ },
+ "giant-swing": {
+  "before": {
+   "label": "before",
+   "motion": "rotsm_598",
+   "receiver": "rotsm_599",
+   "frames": 148,
+   "lift_frames": 16,
+   "lift_rcv_hips_median": 0.388,
+   "lift_rcv_hips_max": 0.543,
+   "lift_rcv_head_median": 0.372,
+   "lift_rcv_head_max": 0.518,
+   "contact_frames": 112,
+   "contact_gap_t7_median": 0.153,
+   "contact_gap_wh_median": 0.278,
+   "contact_gap_diff_median": 0.145
+  },
+  "after": {
+   "label": "after",
+   "motion": "rotsm_598",
+   "receiver": "rotsm_599",
+   "frames": 148,
+   "lift_frames": 16,
+   "lift_rcv_hips_median": 0.187,
+   "lift_rcv_hips_max": 0.229,
+   "lift_rcv_head_median": 0.198,
+   "lift_rcv_head_max": 0.242,
+   "contact_frames": 112,
+   "contact_gap_t7_median": 0.153,
+   "contact_gap_wh_median": 0.189,
+   "contact_gap_diff_median": 0.052
+  }
+ }
+}
