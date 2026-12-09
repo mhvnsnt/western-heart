@@ -2052,7 +2052,12 @@ export class Fighter {
     const p = this._atkPlan;
     // Decoded move rows ('row:*') and real T7 move clips ('t7:*', raw T7 root channel) carry the move's travel.
     const isT7 = !!(p && p.name && String(p.name).startsWith('t7:'));
-    if (!p || p.id !== this._attackId || !p.name || !(String(p.name).startsWith('row:') || isT7)) { this._rmPrev = null; return; }
+    // T7 HOP THROW ATTEMPT (2026-12-04, King's Reverse Arm Slam d/f+1+3): the attempt clip is a non-throw move
+    // (Kg_hadoh02B, a 0.89 m lunge) that state-cancels into the throw-class move at f20 (t7_throw_pairs_export.py
+    // --hop); its raw T7 root channel IS the throw's reach, so it moves the fighter like a T7 move clip. Plain T7
+    // throw attempts keep no root motion (unchanged).
+    const isHop = !!(p && p.name && String(p.name).startsWith('t7throw:hop_'));
+    if (!p || p.id !== this._attackId || !p.name || !(String(p.name).startsWith('row:') || isT7 || isHop)) { this._rmPrev = null; return; }
     // T3 throw-situation rows (conditions 2-0x17) are throw executions: like the row-230
     // clip, their travel positions the thrown pair and belongs to the throw, not the attempt.
     const tc = this.attack && this.attack.t3Condition;
@@ -2066,6 +2071,10 @@ export class Fighter {
     } else if (isT7) {
       const mc = t7MoveClip(this.char.id, this._t3 && this._t3.bank, String(p.name).slice(3));
       clip = mc ? mc.clip : null;
+    } else if (isHop) {
+      const rec = getT7ThrowClipRecord(String(p.name).slice('t7throw:'.length));
+      const fw = rec && Array.isArray(rec.root_motion_fwd_m) ? rec.root_motion_fwd_m : null;
+      clip = fw ? { userData: { raw: { root_t: fw.map((f) => [0, 0, f]), fps: 60 } } } : null; // read like a row clip's raw root channel
     } else clip = this._t3 && this._t3.clips ? this._t3.clips[String(p.name).split('#')[0]] : null; // '#l2' layered variants read the base row's travel
     const raw = clip && clip.userData && clip.userData.raw;
     const rt = isT7 ? (clip && clip.userData && clip.userData.rootMotionT) : (raw && raw.root_t);
