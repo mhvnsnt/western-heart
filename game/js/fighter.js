@@ -5646,17 +5646,17 @@ export class Fighter {
     if (!pair || !pair.t7Frame || !pair.t7Recs || !this.bones) return;
     const thr = pair.thrower, vic = pair.victim;
     if (!thr || !vic || (this !== thr && this !== vic)) return;
-    // FULL-BODY PAIR SOLVE (2026-12-09, t7-fbik.js): both fighters onto the T7 pose at their own proportions, once
-    // both have been posed by their mixers this tick (whichever updates second runs it), receiver first, then the
+    // FULL-BODY PAIR SOLVE (2026-12-09, t7-fbik.js): both fighters onto the T7 pose at their own proportions, after
+    // each fighter's mixer pose (every update; the last one in the tick wins), receiver first, then the
     // thrower, then the thrower's hand contacts on the solved receiver. window.__whT7Fbik = false -> old warp below.
     const skel = globalThis.__whT7Fbik !== false &&
       (getT7ThrowSkeleton(thr.char && thr.char.id) || getT7ThrowSkeleton(vic.char && vic.char.id));
     if (skel) {
       pair.t7FbikOn = true;
-      const seen = pair._fbSeen || (pair._fbSeen = new Set());
-      seen.add(this);
-      if (!seen.has(thr) || !seen.has(vic)) return;
-      seen.clear();
+      // Solve on EVERY fighter's update, not once per "both seen" pair: a seen-set drifts out of phase when a chain
+      // link starts on the receiver's update (the solve then ran on the thrower's next update and the receiver's
+      // mixer overwrote it, 0.2-0.5 m off on Arm Breaker > Chicken Wing). The solve sets absolute targets, so a
+      // repeat is idempotent and whichever fighter updates last in the tick leaves both on the reference.
       this._t7PairFullBody(pair, skel);
       return;
     }

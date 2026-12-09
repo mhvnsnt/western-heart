@@ -135,7 +135,8 @@ def video(label, probe, shots, out):
     tmp = tempfile.mkdtemp(prefix='fbsbs_'); n = 0
     for r in d['rows']:
         if r['f'] < c or r['f'] not in fr: continue
-        shot = os.path.join(shots, os.path.basename(probe).replace('.json', '-%d.png' % (r['f'] - c)))
+        sn = r['shot'] if 'shot' in r else r['f'] - c  # chain probe numbers its shots; throw probe by frame since connect
+        shot = os.path.join(shots, os.path.basename(probe).replace('.json', '-%d.png' % sn))
         if not os.path.exists(shot): continue
         r, tT, tV, wT, wV = fr[r['f']]
         fig = plt.figure(figsize=(6.4, 5.4), dpi=100); a = fig.add_axes([0.06, 0.06, 0.92, 0.80]); draw(a, r, tT, tV, wT, wV, 0)
