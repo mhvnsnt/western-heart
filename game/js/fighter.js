@@ -5725,18 +5725,51 @@ export class Fighter {
     const kR = pair.t7KR || (pair.t7KR = this._t7ClipHipK(vic, pair.victimAction)) || s;
     const yOwn = gy + kR * h7, yThr = gy + s * h7;
     const hipsV = [wV.Hips[0], yOwn + w * (yThr - yOwn), wV.Hips[2]];
-    const resV = solveT7FullBody(vic.bones, wV, { hips: hipsV });
     const resT = solveT7FullBody(thr.bones, wT, {});
+    let resV = solveT7FullBody(vic.bones, wV, { hips: hipsV });
     if (!resV || !resT) return;
+    // Contact alignment (Contextual Animation warp): where the thrower's solved hands and the receiver's T7 grab
+    // points disagree (the two rigs have different proportions), move the RECEIVER as a whole onto the thrower's
+    // hands (horizontal always, vertical only while T7 lifts it, so grounded feet stay down), re-solve it, then
+    // the thrower's arm IK takes what is left. The receiver's reference moves with it (same T7 pose, aligned).
+    let align = null;
+    if (!pair.isEscape) {
+      const d = thr._t7ContactDelta(pair, fT, s);
+      if (d) {
+        align = [d[0], d[1] * w, d[2]];
+        resV = solveT7FullBody(vic.bones, wV, { hips: [hipsV[0] + align[0], hipsV[1] + align[1], hipsV[2] + align[2]] }) || resV;
+      }
+    }
     let hand = null;
     if (!pair.isEscape) hand = thr._t7HandContacts(pair, fT, s);
     const eT = hand ? t7FbikError(thr.bones, resT.targets) : resT;
     const pick = (P) => { const out = {}; for (const j of T7_FBIK_JOINTS) if (P[j]) out[j] = [+P[j][0].toFixed(4), +P[j][1].toFixed(4), +P[j][2].toFixed(4)]; return out; };
-    pair.t7Fbik = { fT, fV, s: +s.toFixed(4), kR: +kR.toFixed(4), lift: +w.toFixed(3), hand,
+    pair.t7Fbik = { fT, fV, s: +s.toFixed(4), kR: +kR.toFixed(4), lift: +w.toFixed(3), hand, align: align && align.map((v) => +v.toFixed(4)),
       thr: { tgt: pick(resT.targets), t7: pick(wT), max: +eT.max.toFixed(4) }, vic: { tgt: pick(resV.targets), t7: pick(wV), max: +resV.max.toFixed(4) } };
   }
   /* Thrower hand contacts (T7 contact frames, throws/contacts.json): two-bone pull of each hand onto the receiver
      joint + its T7-relative offset (scaled to the pair scene), correction capped at T7_HAND_IK_MAX_M. */
+  /* Weighted mean (contact weight) of receiver grab point (joint + T7 offset at scene scale) minus the thrower's
+     hand, over the hands in contact at T7 frame f; null when no hand is in contact. World [dx, dy, dz]. */
+  _t7ContactDelta(pair, f, s = 1) {
+    const vic = pair.victim, pf = pair.t7Frame;
+    const mKey = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rKey = pair.t7Recs.victim && pair.t7Recs.victim.key;
+    if (!mKey || !rKey || !vic || !vic.bones) return null;
+    let sw = 0; const acc = [0, 0, 0];
+    for (const hand of ['LeftHand', 'RightHand']) {
+      const c = t7ThrowContact(mKey, rKey, hand, f);
+      if (!c || c.w <= 0) continue;
+      const jb = vic.bones[c.joint] || (c.joint === 'Chest' ? vic.bones.Spine2 || vic.bones.Spine1 : null), hb = this.bones[hand];
+      if (!jb || !hb) continue;
+      jb.updateWorldMatrix(true, false); hb.updateWorldMatrix(true, false);
+      jb.getWorldPosition(_ikV2); hb.getWorldPosition(_ikV1);
+      const gx = _ikV2.x + s * (pf.Zw.x * c.off[0] + pf.Xw.x * c.off[2]), gy = _ikV2.y + s * c.off[1], gz = _ikV2.z + s * (pf.Zw.z * c.off[0] + pf.Xw.z * c.off[2]);
+      acc[0] += c.w * (_ikV1.x - gx); acc[1] += c.w * (_ikV1.y - gy); acc[2] += c.w * (_ikV1.z - gz); sw += c.w;
+    }
+    if (!(sw > 0)) return null;
+    const k = Math.min(1, sw) / sw; // full shift once any hand is fully in contact; ramps in with the contact weight
+    return [acc[0] * k, acc[1] * k, acc[2] * k];
+  }
   _t7HandContacts(pair, f, s = 1) {
     const vic = pair.victim, pf = pair.t7Frame;
     const mk = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rk = pair.t7Recs.victim && pair.t7Recs.victim.key;
@@ -5757,10 +5790,11 @@ export class Fighter {
       hb.getWorldPosition(_ikV1);
       const corr = t7ClampVec({ x: (_ikV2.x - _ikV1.x) * c.w, y: (_ikV2.y - _ikV1.y) * c.w, z: (_ikV2.z - _ikV1.z) * c.w }, T7_HAND_IK_MAX_M);
       const side = hand.startsWith('Left') ? 'Left' : 'Right';
+      const gx = _ikV2.x, gy = _ikV2.y, gz = _ikV2.z; // _ik reuses the _ikV scratch vectors
       _v2.set(_ikV1.x + corr.x, _ikV1.y + corr.y, _ikV1.z + corr.z);
       this._ik([side + 'Arm', side + 'ForeArm'], hand, _v2, 1);
-      hb.getWorldPosition(_ikV1);
-      (log || (log = {}))[hand] = { corr: +Math.hypot(corr.x, corr.y, corr.z).toFixed(4), gap: +_ikV1.distanceTo(_ikV2).toFixed(4) };
+      hb.updateWorldMatrix(true, false); hb.getWorldPosition(_ikV1);
+      (log || (log = {}))[hand] = { corr: +Math.hypot(corr.x, corr.y, corr.z).toFixed(4), gap: +Math.hypot(_ikV1.x - gx, _ikV1.y - gy, _ikV1.z - gz).toFixed(4) };
     }
     pair.t7HandIk = log;
     return log;
