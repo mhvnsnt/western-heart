@@ -2282,14 +2282,23 @@ export class Fighter {
     if (this.dead || this.invuln > 0) return false;
     const posture = this._postureBits();
     if (move.isGrab) {
-      if (!this.onGround) return false;
-      if (posture === 1) return /^(d\+|d\/[fb]\+|FC\.|CROUCHING\.)/.test(move.tekkenInput || '');
+      if (!this.onGround) return this._t7AirThrowable(move); // T7 air throws (Kg_AirWaki etc.), else throws whiff airborne
+      const sits = move.t7_throw && move.t7_throw.situations; // T7 throw rows: the T7 table says which postures it grabs
+      if (posture === 1) return (sits && sits.includes('front_crouch')) || /^(d\+|d\/[fb]\+|FC\.|CROUCHING\.)/.test(move.tekkenInput || '');
+      if (sits && !sits.includes('front') && (sits.includes('front_crouch') || sits.includes('air_front_faceup'))) return false; // crouch / air-only T7 throw
       return posture === 2;
     }
     const word = move.hitWord ?? Fighter.defaultWord(move);
     if (!(word & 7 & posture)) return false;
     if ((word & 0x18) === 0x08 && (word & 7) === 7 && !this.onGround) return false; // lows vs airborne
     return true;
+  }
+  /* T7 AIR THROW (2026-12-09): a T7 throw row whose table entry has the 'air_front_faceup' situation (requirement
+     condition 27 alone, t7_throw_pairs_export.py) connects on an airborne receiver, e.g. King's d+1+3 / d+2+4 ->
+     Double Heel Hold (Kg_AirWaki_n). Any airborne receiver counts (WH has no face-up / face-down air flag). */
+  _t7AirThrowable(move) {
+    if (this.onGround || !move || !move.t7_throw) return false;
+    return !!resolveT7Throw(move.input || '', 'air_front_faceup', {});
   }
   tryJump() { if (this.canAct() && this.onGround) { this._bt = false; this.vy = this.stats.jump; this.onGround = false; this._enter('jump'); } } // a jump turns you around (Tekken)
   tryBlock(on) {
@@ -2413,9 +2422,14 @@ export class Fighter {
     if (attacker && !attacker.surgeForm) {
       const te = attacker._t7ThrowEntryFor(attacker.attackName, this, move || attacker.attack);
       if (te) {
-        const situation = t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
+        const air = !this.onGround && this._t7AirThrowable(move || attacker.attack);
+        let situation = air ? 'air_front_faceup' : t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
+        // crouching receiver in front: the T7 'front_crouch' pair when the throw has one (Knuckle Bomb, RSSB crouch starters)
+        if (!air && situation === 'front' && this._postureBits() === 1 &&
+          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt })) situation = 'front_crouch';
         const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt });
         const pair = t7 && attacker._t7ThrowPair(t7, this, move);
+        if (pair && air) pair.t7AirSit = true;
         if (pair) { attacker._startT7ThrowPair(pair, this); return; }
         // No T3 King on a T7 fighter (owner rule): a T7 throw row whose pair is not loaded / not in the data takes
         // the plain legacy lock below, never the T3 file pair.
@@ -2637,6 +2651,8 @@ export class Fighter {
   /* Start a bound T7 pair: anchor on the receiver (the 'victim' role here), pair frame from its facing. */
   _startT7ThrowPair(pair, victim, pfIn = null) {
     const pf = pfIn || t7PairFrame(Fighter._facingVec(victim));
+    // air situation: the T7 scene stands on the floor (the receiver clip's root_t carries its own height off it)
+    if (pair.t7AirSit) { victim.root.position.y = GROUND_Y; victim.onGround = true; }
     pair.anchor = { x: victim.root.position.x, z: victim.root.position.z, y: victim.root.position.y };
     pair.t7Frame = pf; pair.hYaw = pf.yaw;
     pair.t7Origin = pair.t7Recs.victim.root_t[0];

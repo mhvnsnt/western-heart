@@ -92,11 +92,11 @@ test('roles: attacker plays the attempt then the *_n motion, the opponent the *_
   assert.equal(g.attempt.name, 'Thrmv_B0_00');
   assert.equal(g.sit.motion.name, 'Kg_gsw_00n'); assert.equal(g.sit.receiver.name, 'Kg_gsw_00y');
   for (const list of Object.values(T.inputs)) for (const e of list) for (const s of Object.values(e.situations)) {
-    assert.match(s.motion.name, /n$/, `${s.motion.name} is not a thrower (_n) motion`);
+    assert.match(s.motion.name, /n\d?$/, `${s.motion.name} is not a thrower (_n) motion`);
     assert.match(s.receiver.name, /y\d?$/, `${s.receiver.name} is not a receiver (_y) motion`);
     // escapers: Esc_* pairs, the shared command-throw escape nuke30/nuke36 and the side escapes SideEscL/R (receiver
-    // cancels gated on 131/132/133); the escaper is always the _n half, the thrower the _y half (ReactionList partner)
-    for (const x of s.escapes) { assert.match(x.escaper.name, /^(Esc_|SideEsc|nuke\d).*n$/); assert.match(x.thrower.name, /^(Esc_|SideEsc|nuke\d).*y$/); }
+    // cancels gated on 131/132/133; Kg_CREsc = King's crouch-throw escape, 2026-12-09); the escaper is always the _n half, the thrower the _y half (ReactionList partner)
+    for (const x of s.escapes) { assert.match(x.escaper.name, /^(Esc_|SideEsc|nuke\d|Kg_CREsc).*n$/); assert.match(x.thrower.name, /^(Esc_|SideEsc|nuke\d|Kg_CREsc).*y$/); }
   }
 });
 

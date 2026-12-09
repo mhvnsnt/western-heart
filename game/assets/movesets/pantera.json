@@ -39889,6 +39889,7 @@
     "front_receiver": "Kg_FLnage00_y",
     "front_damage": 35,
     "situations": [
+     "air_front_faceup",
      "back",
      "front",
      "left",
@@ -39926,6 +39927,7 @@
     "front_receiver": "Kg_FRnage00_y",
     "front_damage": 35,
     "situations": [
+     "air_front_faceup",
      "back",
      "front",
      "left",
@@ -39963,6 +39965,7 @@
     "front_receiver": "Kg_gsw_00y",
     "front_damage": 65,
     "situations": [
+     "air_front_faceup",
      "back",
      "front",
      "left",
@@ -40335,6 +40338,7 @@
     "front_receiver": "Kg_TTT1a_y",
     "front_damage": 20,
     "situations": [
+     "air_front_faceup",
      "back",
      "front",
      "left",
@@ -40371,6 +40375,182 @@
     "front_motion": "Kg_TTT1b_n",
     "front_receiver": "Kg_TTT1b_y",
     "front_damage": 20,
+    "situations": [
+     "air_front_faceup",
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d+1+3~t7.throw": {
+   "name": "KING T7 Kg_Knuckle_n (ThrmvLOW_00)",
+   "input": "d+1+3",
+   "startup": 0.2,
+   "active": 0.0333,
+   "recovery": 0.65,
+   "damage": 15,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:rotsm_539",
+   "input_slots": [
+    "d+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvLOW_00",
+    "attempt_key": "rotsm_539",
+    "requires": [],
+    "front_motion": "Kg_Knuckle_n",
+    "front_receiver": "Kg_Knuckle_y",
+    "front_damage": 15,
+    "situations": [
+     "air_front_faceup",
+     "front_crouch"
+    ]
+   }
+  },
+  "d+2+4~t7.throw": {
+   "name": "KING T7 Kg_bd_n (ThrmvLOW_01)",
+   "input": "d+2+4",
+   "startup": 0.2,
+   "active": 0.0333,
+   "recovery": 0.65,
+   "damage": 45,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "2",
+   "anim_ref": "t7throw:rotsm_539",
+   "input_slots": [
+    "d+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvLOW_01",
+    "attempt_key": "rotsm_539",
+    "requires": [],
+    "front_motion": "Kg_bd_n",
+    "front_receiver": "Kg_bd_y",
+    "front_damage": 45,
+    "situations": [
+     "air_front_faceup",
+     "front_crouch"
+    ]
+   }
+  },
+  "n,d/f,n,d/f+1+3~t7.throw": {
+   "name": "KING T7 KgnewcoL_1Bn (ThrmvLOW_02)",
+   "input": "n,d/f,n,d/f+1+3",
+   "startup": 0.2,
+   "active": 0.0333,
+   "recovery": 0.65,
+   "damage": 25,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:rotsm_539",
+   "input_slots": [
+    "n,d/f,n,d/f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvLOW_02",
+    "attempt_key": "rotsm_539",
+    "requires": [],
+    "front_motion": "KgnewcoL_1Bn",
+    "front_receiver": "KgnewcoL_1By",
+    "front_damage": 25,
+    "situations": [
+     "front_crouch"
+    ]
+   }
+  },
+  "n,d/f,n,d/f+2+4~t7.throw": {
+   "name": "KING T7 KgnewcoR_1Bn (ThrmvLOW_03)",
+   "input": "n,d/f,n,d/f+2+4",
+   "startup": 0.2,
+   "active": 0.0333,
+   "recovery": 0.65,
+   "damage": 25,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "2",
+   "anim_ref": "t7throw:rotsm_539",
+   "input_slots": [
+    "n,d/f,n,d/f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "ThrmvLOW_03",
+    "attempt_key": "rotsm_539",
+    "requires": [],
+    "front_motion": "KgnewcoR_1Bn",
+    "front_receiver": "KgnewcoR_1By",
+    "front_damage": 25,
+    "situations": [
+     "front_crouch"
+    ]
+   }
+  },
+  "n,d,d/f,f+1~t7.throw": {
+   "name": "KING T7 Kg_tiger_n (Thrmv_B1_L0)",
+   "input": "n,d,d/f,f+1",
+   "startup": 0.1833,
+   "active": 0.0167,
+   "recovery": 0.4833,
+   "damage": 30,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "n,d,d/f,f+1"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B1_L0",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Kg_tiger_n",
+    "front_receiver": "Kg_tiger_y",
+    "front_damage": 30,
     "situations": [
      "back",
      "front",
@@ -40621,13 +40801,13 @@
   "d+1+2,2,1,1,2,4": "d+1+2,2,1,1,2,4",
   "d+1+2,2,1,1,3": "d+1+2,2,1,1,3",
   "d+1+2,2,1,1,3,3": "d+1+2,2,1,1,3,3",
-  "d+1+3": "d+1+3",
+  "d+1+3": "d+1+3~t7.throw",
   "d+1+3,1": "d+1+3,1",
   "d+1+4": "d+1+4",
   "d+1,2": "d+1,2",
   "d+2": "d+2",
   "d+2+3": "d+2+3",
-  "d+2+4": "d+2+4",
+  "d+2+4": "d+2+4~t7.throw",
   "d+3": "d+3",
   "d+3+4": "d+3+4",
   "d+3+4,2": "d+3+4,2",
@@ -40745,10 +40925,10 @@
   "hFC.1+2": "hFC.1+2",
   "hFC.3": "hFC.3",
   "n,d,d/b+1+3": "n,d,d/b+1+3",
-  "n,d,d/f,f+1": "n,d,d/f,f+1",
+  "n,d,d/f,f+1": "n,d,d/f,f+1~t7.throw",
   "n,d,d/f,f+1,1": "n,d,d/f,f+1,1",
   "n,d,d/f,f+1,1,1+2": "n,d,d/f,f+1,1,1+2",
-  "n,d/f,n,d/f+2+4": "n,d/f,n,d/f+2+4",
+  "n,d/f,n,d/f+2+4": "n,d/f,n,d/f+2+4~t7.throw",
   "n,d/f,n,d/f+2+4,1": "n,d/f,n,d/f+2+4,1",
   "qcb+1+2": "qcb+1+2",
   "qcb+1+3": "qcb+1+3",
@@ -40794,7 +40974,8 @@
   "df+4,3,d/b+4": "df+4,3,d+4",
   "d/f+4,3,d/b+4": "df+4,3,d+4",
   "WS+2,2": "ws2,2",
-  "3+4,2+3": "3+4,2+3~t7.throw"
+  "3+4,2+3": "3+4,2+3~t7.throw",
+  "n,d/f,n,d/f+1+3": "n,d/f,n,d/f+1+3~t7.throw"
  },
  "merge_sources": {
   "date": "2026-10-21",
@@ -190895,6 +191076,80 @@
       "from": null,
       "from_name": null,
       "to": "3+4,2+3~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t7.throw",
+      "from_name": "KING T7 Kg_FLnage00_n (ThrmvLB2_00)",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t7.throw",
+      "from_name": "KING T7 Kg_FRnage00_n (ThrmvRB2_00)",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "3+4,1+4",
+      "from": "3+4,1+4~t7.throw",
+      "from_name": "KING T7 Kg_TTT1a_n (Thrmv_B2_07)",
+      "to": "3+4,1+4~t7.throw"
+     },
+     {
+      "slot": "3+4,2+3",
+      "from": "3+4,2+3~t7.throw",
+      "from_name": "KING T7 Kg_TTT1b_n (Thrmv_B2_08)",
+      "to": "3+4,2+3~t7.throw"
+     },
+     {
+      "slot": "d+1+3",
+      "from": "d+1+3",
+      "from_name": "Iron Lariat",
+      "to": "d+1+3~t7.throw"
+     },
+     {
+      "slot": "d+2+4",
+      "from": "d+2+4",
+      "from_name": "V Driver",
+      "to": "d+2+4~t7.throw"
+     },
+     {
+      "slot": "f,n,b,d/b,d,f+1",
+      "from": "f,n,b,d/b,d,f+1~t7.throw",
+      "from_name": "KING T7 Kg_gsw_00n (Thrmv_B0_00)",
+      "to": "f,n,b,d/b,d,f+1~t7.throw"
+     },
+     {
+      "slot": "n,d/f,n,d/f+1+3",
+      "from": null,
+      "from_name": null,
+      "to": "n,d/f,n,d/f+1+3~t7.throw"
+     },
+     {
+      "slot": "n,d/f,n,d/f+2+4",
+      "from": "n,d/f,n,d/f+2+4",
+      "from_name": "PANTERA n,d/f,n,d/f+2+4 throw (T3 king r276)",
+      "to": "n,d/f,n,d/f+2+4~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "n,d,d/f,f+1",
+      "from": "n,d,d/f,f+1",
+      "from_name": "KING n,d,d/f,f+1_r4 (T3 king r282)",
+      "to": "n,d,d/f,f+1~t7.throw"
      }
     ]
    }

@@ -30,7 +30,9 @@ test('re-pointed slots: each fires its T7 attempt with the attempt frame data an
     assert.equal(e.attempt.name, row.t7_throw.attempt);
     assert.equal(row.startup, +(e.attempt.first_active / 60).toFixed(4));
     assert.equal(row.active, +((e.attempt.last_active - e.attempt.first_active + 1) / 60).toFixed(4));
-    assert.equal(row.damage, e.situations.front.damage.total);
+    // front pair, else the crouching / air pair a crouch- or air-only throw slots on (t7_throw_slot_fix.py, 2026-12-09)
+    const rep = e.situations.front || e.situations.front_crouch || e.situations.air_front_faceup;
+    assert.equal(row.damage, rep.damage.total);
   }
 });
 

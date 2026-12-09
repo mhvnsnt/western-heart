@@ -33,7 +33,10 @@ import argparse, hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-SITS = ('front', 'back', 'left', 'right')
+# air_front_faceup (2026-12-09): requirement condition 27 'Throw Hit Air Front (face up)', King's Double Heel Hold
+# (Kg_AirWaki_n) from d+1+3 / d+2+4 on an airborne opponent; fighter.js picks it while the receiver is off the ground
+# front_crouch (2026-12-09): condition 7 'Throw Hit Front (crouching)', King's d+1+3 Knuckle Bomb / d+2+4 vs a croucher
+SITS = ('front', 'back', 'left', 'right', 'front_crouch', 'air_front_faceup')
 STATE_REQ = {72: 'self_backturned', 99: 'opponent_backturned'}
 SKIP_REQ = {609: 'has item', 126: 'opponent downed'}
 BTN = {131: '1', 132: '2', 133: '1+2'}
@@ -167,6 +170,9 @@ def main():
         sits = {}
         for c in t['connects']:
             if c['situation'] not in SITS or c['situation'] in sits or len(c['receiver']) != 1: continue
+            # an air / crouch connect ships only when its requirement is that condition alone: King's Kg_AirWallF (req 2618 =
+            # 27 + conditions 201 / 163, a wall air throw) needs more than "opponent airborne" -> not shipped
+            if (c['situation'].startswith('air_') or c['situation'].endswith('_crouch')) and len(g['requirements'].get(str(c['req']), [])) != 1: continue
             mo, rc = c['thrower_motion'], c['receiver'][0]
             ev = events(mo, 'thrower') + events(rc, 'receiver')
             if not ev and mo['hitcond_damage']:
