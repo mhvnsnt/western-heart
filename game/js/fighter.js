@@ -5753,7 +5753,9 @@ export class Fighter {
      hand, over the hands in contact at T7 frame f; null when no hand is in contact. World [dx, dy, dz]. */
   _t7ContactDelta(pair, f, s = 1) {
     const vic = pair.victim, pf = pair.t7Frame;
-    const mKey = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rKey = pair.t7Recs.victim && pair.t7Recs.victim.key;
+    const sit = pair.t7 && pair.t7.sit;
+    const mKey = (pair.t7Recs.thrower && pair.t7Recs.thrower.key) || (sit && sit.motion && sit.motion.key);
+    const rKey = (pair.t7Recs.victim && pair.t7Recs.victim.key) || (sit && sit.receiver && sit.receiver.key);
     if (!mKey || !rKey || !vic || !vic.bones) return null;
     let sw = 0; const acc = [0, 0, 0];
     for (const hand of ['LeftHand', 'RightHand']) {
