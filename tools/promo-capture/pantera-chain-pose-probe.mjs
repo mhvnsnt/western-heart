@@ -10,6 +10,8 @@ const DIR = { f: ['KeyD'], b: ['KeyA'], d: ['KeyS'], u: ['KeyW'], 'd/f': ['KeyS'
 const BTN = { 1: 'Digit1', 2: 'Digit2', 3: 'Digit3', 4: 'Digit4' };
 const S = { dist: +(process.env.THROW_CAM_DIST || 3.6), yaw: +(process.env.THROW_CAM_YAW || 0), height: 1.3 };
 const { browser, page } = await launch({ width: 960, height: 540 });
+// FBIK=0 -> window.__whT7Fbik = false (pre-2026-12-09 path) for before/after runs; rows carry the runtime solve record 'fb'
+if (process.env.FBIK === '0') await page.evaluate(() => { window.__whT7Fbik = false; });
 await startFight(page, 'pantera', process.env.THROW_OPP || 'demonio');
 await page.waitForFunction(() => { const f = window.__game.p1; return !!(f && f._t7ThrowEntryFor && f._t7ChainPress); }, null, { timeout: 60000 });
 await page.waitForTimeout(8000);
@@ -23,7 +25,7 @@ const body = () => page.evaluate(() => { const g = window.__game;
     return { x: +f.root.position.x.toFixed(4), y: +f.root.position.y.toFixed(4), z: +f.root.position.z.toFixed(4), hp: +f.hp.toFixed(3), state: f.state,
       pairT: +(f._throwPairT || 0).toFixed(4), pair: !!f._throwPair, clips: run(f), bones }; };
   const pr = g.p1._throwPair;
-  return { p1: s(g.p1), p2: s(g.p2), esc: !!(pr && pr.isEscape), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.name : null }; });
+  return { fb: pr && pr.t7Fbik ? pr.t7Fbik : null, p1: s(g.p1), p2: s(g.p2), esc: !!(pr && pr.isEscape), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.name : null }; });
 async function pressOne(tok) {
   const m = tok.match(/^(d\/f|d\/b|u\/f|u\/b|f|b|d|u|n)?\+?([1-4](?:\+[1-4])*)?$/i); const d = m[1] ? m[1].toLowerCase() : null;
   const dirs = d ? DIR[d] : [], btns = m[2] ? m[2].split('+').map((x) => BTN[x]) : [];
