@@ -1,0 +1,81 @@
+[
+ {
+  "root": {
+   "id": 2213,
+   "name": "Aa_chain_n",
+   "anim": "koaa_killer_n(DVD)",
+   "receiver": [
+    "Aa_chain_y"
+   ],
+   "damage": 35.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Esc_chain_n"
+    },
+    {
+     "button": "2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Esc_chain_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2214,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      160
+     ],
+     "cancel_frame": 160,
+     "seq_window": null,
+     "req": 0,
+     "node": {
+      "id": 2214,
+      "name": "Aa_chain2_n",
+      "anim": "koaa_killer_n(DVD)",
+      "receiver": [],
+      "damage": 35.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 70.0
+     },
+     "parent_damage_dealt_before_cancel": 35.0
+    }
+   ],
+   "path_total_if_finished": 35.0
+  },
+  "reached_by": [
+   {
+    "attempt": "ThrmvRB2_00",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvRB2_00F",
+    "situation": "front",
+    "commands": [
+     "f+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvBB2_R0",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   }
+  ]
+ }
+]

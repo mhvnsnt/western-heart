@@ -1,0 +1,621 @@
+{
+ "batch_only": [
+  "throws/chains.json"
+ ],
+ "files": {
+  "graph-clips/* (per clip)": {
+   "byte_identical": false,
+   "clips": 772,
+   "differing_numbers": 93368,
+   "max_abs_diff": 1.0000000000065512e-05,
+   "numbers": 6473856,
+   "problem_count": 0,
+   "problems": []
+  },
+  "graph.commands.json": {
+   "byte_identical": true
+  },
+  "graph.coverage.json": {
+   "byte_identical": true
+  },
+  "graph.json": {
+   "byte_identical": true
+  },
+  "graph.props.json": {
+   "byte_identical": true
+  },
+  "graph.reactions.json": {
+   "byte_identical": true
+  },
+  "skeleton.json": {
+   "byte_identical": false,
+   "differing_numbers": 0,
+   "max_abs_diff": 0.0,
+   "numbers": 64,
+   "problem_count": 0,
+   "problems": []
+  },
+  "stance.json": {
+   "byte_identical": false,
+   "differing_numbers": 37,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 5222,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_20.json": {
+   "byte_identical": false,
+   "differing_numbers": 71,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 4842,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_45.json": {
+   "byte_identical": false,
+   "differing_numbers": 38,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_46.json": {
+   "byte_identical": false,
+   "differing_numbers": 38,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_47.json": {
+   "byte_identical": false,
+   "differing_numbers": 32,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_48.json": {
+   "byte_identical": false,
+   "differing_numbers": 31,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_709.json": {
+   "byte_identical": false,
+   "differing_numbers": 60,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 3522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_710.json": {
+   "byte_identical": false,
+   "differing_numbers": 71,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 4930,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/common_711.json": {
+   "byte_identical": false,
+   "differing_numbers": 46,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 4402,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/pairs.json": {
+   "byte_identical": false,
+   "differing_numbers": 0,
+   "max_abs_diff": 0.0,
+   "numbers": 1236,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_24.json": {
+   "byte_identical": false,
+   "differing_numbers": 34,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_25.json": {
+   "byte_identical": false,
+   "differing_numbers": 39,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 2642,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_27.json": {
+   "byte_identical": false,
+   "differing_numbers": 55,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 3170,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_534.json": {
+   "byte_identical": false,
+   "differing_numbers": 37,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 3522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_539.json": {
+   "byte_identical": false,
+   "differing_numbers": 68,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 4578,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_545.json": {
+   "byte_identical": false,
+   "differing_numbers": 51,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 3522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_546.json": {
+   "byte_identical": false,
+   "differing_numbers": 52,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 3522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_551.json": {
+   "byte_identical": false,
+   "differing_numbers": 45,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 3522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_574.json": {
+   "byte_identical": false,
+   "differing_numbers": 176,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 11442,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_575.json": {
+   "byte_identical": false,
+   "differing_numbers": 148,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 11442,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_576.json": {
+   "byte_identical": false,
+   "differing_numbers": 87,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 6162,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_577.json": {
+   "byte_identical": false,
+   "differing_numbers": 84,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 6162,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_578.json": {
+   "byte_identical": false,
+   "differing_numbers": 173,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 12146,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_579.json": {
+   "byte_identical": false,
+   "differing_numbers": 212,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 12146,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_582.json": {
+   "byte_identical": false,
+   "differing_numbers": 83,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 5722,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_583.json": {
+   "byte_identical": false,
+   "differing_numbers": 94,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 5722,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_588.json": {
+   "byte_identical": false,
+   "differing_numbers": 287,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 19890,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_589.json": {
+   "byte_identical": false,
+   "differing_numbers": 304,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 21210,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_590.json": {
+   "byte_identical": false,
+   "differing_numbers": 171,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 14082,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_591.json": {
+   "byte_identical": false,
+   "differing_numbers": 189,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 14082,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_592.json": {
+   "byte_identical": false,
+   "differing_numbers": 253,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 17866,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_593.json": {
+   "byte_identical": false,
+   "differing_numbers": 202,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 17778,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_594.json": {
+   "byte_identical": false,
+   "differing_numbers": 279,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 21122,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_595.json": {
+   "byte_identical": false,
+   "differing_numbers": 264,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 21034,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_596.json": {
+   "byte_identical": false,
+   "differing_numbers": 208,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 14522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_597.json": {
+   "byte_identical": false,
+   "differing_numbers": 171,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 14522,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_598.json": {
+   "byte_identical": false,
+   "differing_numbers": 444,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 28426,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_599.json": {
+   "byte_identical": false,
+   "differing_numbers": 362,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 26402,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_600.json": {
+   "byte_identical": false,
+   "differing_numbers": 159,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 9682,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_601.json": {
+   "byte_identical": false,
+   "differing_numbers": 152,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 9682,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_602.json": {
+   "byte_identical": false,
+   "differing_numbers": 264,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 18746,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_603.json": {
+   "byte_identical": false,
+   "differing_numbers": 259,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 19450,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_604.json": {
+   "byte_identical": false,
+   "differing_numbers": 80,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 5546,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_605.json": {
+   "byte_identical": false,
+   "differing_numbers": 81,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 6162,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_614.json": {
+   "byte_identical": false,
+   "differing_numbers": 278,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 21474,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_615.json": {
+   "byte_identical": false,
+   "differing_numbers": 350,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 21474,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_616.json": {
+   "byte_identical": false,
+   "differing_numbers": 140,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 11442,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_617.json": {
+   "byte_identical": false,
+   "differing_numbers": 150,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 12322,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_620.json": {
+   "byte_identical": false,
+   "differing_numbers": 239,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 18834,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_621.json": {
+   "byte_identical": false,
+   "differing_numbers": 267,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 19362,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_624.json": {
+   "byte_identical": false,
+   "differing_numbers": 165,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 13202,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_625.json": {
+   "byte_identical": false,
+   "differing_numbers": 198,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 13202,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_632.json": {
+   "byte_identical": false,
+   "differing_numbers": 320,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 18922,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_633.json": {
+   "byte_identical": false,
+   "differing_numbers": 261,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 18922,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_634.json": {
+   "byte_identical": false,
+   "differing_numbers": 182,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 11442,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_635.json": {
+   "byte_identical": false,
+   "differing_numbers": 131,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "numbers": 11442,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_636.json": {
+   "byte_identical": false,
+   "differing_numbers": 161,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 10210,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_637.json": {
+   "byte_identical": false,
+   "differing_numbers": 162,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 11002,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_638.json": {
+   "byte_identical": false,
+   "differing_numbers": 86,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 5722,
+   "problem_count": 0,
+   "problems": []
+  },
+  "throws/rotsm_639.json": {
+   "byte_identical": false,
+   "differing_numbers": 91,
+   "max_abs_diff": 1.000000000139778e-06,
+   "numbers": 5722,
+   "problem_count": 0,
+   "problems": []
+  }
+ },
+ "format": "wh-t7-roster-compare/1",
+ "ok": true,
+ "problems": [],
+ "provenance_keys_ignored": [
+  "applier",
+  "bytes",
+  "sha256",
+  "shard",
+  "source_skeleton",
+  "t7_source"
+ ],
+ "shipped_dir": "game/assets/anim/t7/king",
+ "shipped_only": {
+  "moves.pack.json": "Pantera pack fill (t7_pack_graph_fill.py), not part of the per-character layout",
+  "throws/index.json": "Pantera 1+3/2+4 throw lane (2026-11-20, be690342), superseded by throws/pairs.json",
+  "throws/rotsm_716.json": "same 2026-11-20 Pantera throw lane",
+  "throws/rotsm_718.json": "same 2026-11-20 Pantera throw lane"
+ },
+ "shipped_sha256": {
+  "graph-clips/clips.00.json": "790c4dce1c894ca529c4e99affab702af07d8194764913ded6fe1c363e842f77",
+  "graph-clips/clips.01.json": "2782a0484540a9c612a45160999a354c71b2e889484bbb9c7b26cb1054f63d71",
+  "graph-clips/clips.02.json": "b07ad2a806271f82f4c4bdc880e6bfd575a39b162dd9eb92d90dcabad5fbe40c",
+  "graph-clips/clips.03.json": "f60f4229fd8493a9790a9562076ca390781a6bd6f492210537c23307faa6f2d3",
+  "graph-clips/clips.04.json": "a95d8bd6ed19260e909f577cf3ea09cdd8275cbf90431273f498948bb32106b4",
+  "graph-clips/clips.05.json": "0bda8c8703558eb3d64b392ac2ae387a615bafb8df6e0c0d96376eaf3ba01dd8",
+  "graph-clips/clips.06.json": "e3069578bca56b6dba957fc76646d7202b00b8d7ef0482d2d4413d2f5bd92297",
+  "graph-clips/clips.07.json": "ef2aef8556bf07ebd1230aef22d3be396bfe5815d9ad63d3582e96300b0a7e2d",
+  "graph-clips/clips.08.json": "2f0d850a97c99dd923503b1921c3acd628ce8d38d153f5d8f015f4dae6ef6715",
+  "graph-clips/clips.09.json": "07e5fa25f587fc9f9d7e2df7668fb2442c8145666428627bd6a9057320837645",
+  "graph-clips/index.json": "38f8befac4186566e8684e6703ecdd52e87407f517cad8d6a53df527417368b5",
+  "graph.commands.json": "2b4910c997cc9fa8439e5ae5440b64134b28850a061339218f127fe6841f24d1",
+  "graph.coverage.json": "7858e0e947032cd4e41c4c902345921527f616595f4b29400c5ef3db72a76caf",
+  "graph.json": "5f58b79388072e57b809514bcfd074612dbbe0d4a200fc996ab53a3179e03c3c",
+  "graph.props.json": "2c692bcad651bb4946b49ab33a33c5e96598054911e2072cb5568992fb50af75",
+  "graph.reactions.json": "9c2f1ee37bff91d852435e2d91cdb312dc2845e096c537d0c14a85f1506cebe1",
+  "moves.pack.json": "0236bf89a6d135cf3c1df4c1db7c21872fcad01d80e9ca01f501b195f8bed458",
+  "skeleton.json": "70ff3a2dd17260255b4573def292ac3b11d7ba5b5babdd875030cbe344b8780b",
+  "stance.json": "ebf47e3662c0a535db1fdd9ac947fb01459c79ad7ab7839031437dc5a9502d24",
+  "throws/common_20.json": "001d8cb0dd46a8ed9cda6bec59ecd6caa94965d4465d602bdb43284954661741",
+  "throws/common_45.json": "51dca0bf66fb26f9b595fd2c2731ad03249ab4b47d6fbcae1dfc51aa3c3a9dc0",
+  "throws/common_46.json": "e8552147049ed66586bd948f4251fa2e4546fdbf4ec65fb4ee1fc45a604bfee9",
+  "throws/common_47.json": "801555034a2d3705a73694c81a6624c82db3621a7bbc893da47d006b1b5f152f",
+  "throws/common_48.json": "2d747c4a32ae1688cf43b9e5c652649b0ca0ba31d479a3d899c24e80ad4c419c",
+  "throws/common_709.json": "e3eacef06a063928aee143483b175b02be1720f6e21f40164c6e3a072fc6a8d2",
+  "throws/common_710.json": "9a76e9c13484bfcf960ff98d87b7f785bb7bf72a22647465ada1d58df4336866",
+  "throws/common_711.json": "8ac84eb031a5a5a519afe57beb2b9a41a73b9a9ece95f317199b3ce92d4c8ce5",
+  "throws/index.json": "aceac35ae42ca804f2c6d5d68ea5fc221f0580251d11f690d24102f98a84d8b9",
+  "throws/pairs.json": "03340e7f0b755b454ae7d9a2252969e69e2251876fee3b395789e83835c3b7a2",
+  "throws/rotsm_24.json": "02c13901097875d996353732bdc92db463b28d37427657b0cf0849feb15e2e12",
+  "throws/rotsm_25.json": "3585c7a7aef8d9d8fd41bb94790e9dc32853bb1c882c76e935528e4dbbec6a22",
+  "throws/rotsm_27.json": "fbab9b619b59fab72ea5a34fe8cab88c4d00a70d7072b3d599d61843ad902bd2",
+  "throws/rotsm_534.json": "438c8d9ca239ca7e8b82e92ba2e765c073e95d5897a65fa868aa44843428b027",
+  "throws/rotsm_539.json": "b3a639b3e25f2d422756e4e8b905c9cc824c485f76d8e5707b471e6d0f6e6433",
+  "throws/rotsm_545.json": "3a99d012dff67eb45d82b8f0585c951f7df3f53844d2aadd1338642735b6f9f4",
+  "throws/rotsm_546.json": "2fa67695ea59398b63af1a2ca57ed64d440acab2d28034e4acba96b24c096b25",
+  "throws/rotsm_551.json": "ba67e95f59b5659b90cd14785ff8d6bd9386ddd9a5fd1bd214b9a0d8de4d8246",
+  "throws/rotsm_574.json": "7bd2071234a3758b46614f5ebfebc3fd123a04f9fcc15afab609af3916f4418a",
+  "throws/rotsm_575.json": "a3da6c21cb9c4b89644cdfb87bf9c73199a73218d2a4fed88a72c1ee489dd6a5",
+  "throws/rotsm_576.json": "f1a61e98683d7fc736fce7778d56d1186c16b063a13540b998af570ff4901280",
+  "throws/rotsm_577.json": "76f1ffa140c189d068bed41d0488bf05efb461b9183a9fba7e1d9940702f4706",
+  "throws/rotsm_578.json": "6c152608ff1a5aaaac41c22d8374d4b56acc5e2c2900febaae0a060bc8ad4646",
+  "throws/rotsm_579.json": "bbbd5c6b8aae21ec05fac5e6ad143e190a065ed9203d56ae867de6b39316e7ea",
+  "throws/rotsm_582.json": "edc047707ab065c1bb1bd4d638f270f0f98d8d8677a75136b40ad836388e2ebd",
+  "throws/rotsm_583.json": "fe46d287ce8e5e0ed8d0c615aaba35fd0a4129dbd9fef0b7730eaa6421984c43",
+  "throws/rotsm_588.json": "4dac8d118f20db1272aa7f6b300df8f88a7ac457e952852d6cc2539931b3ef1e",
+  "throws/rotsm_589.json": "c0c51aedf6eb0dc9e888698ccc4931d435223dd5a155b30d6ee197ec64e2ae98",
+  "throws/rotsm_590.json": "9a5094a0c5ec3c5cf5e38c3cf07206668006f3c5c437c78fbae07001c7928f6e",
+  "throws/rotsm_591.json": "72f4103ddb9ec6b83c9acc3ed90b8e253ebad788946c3781a6ba9abf1f06ca0b",
+  "throws/rotsm_592.json": "e7a4a80e84c50571054f2f91c8830450cf082e3a00428bb3b45e3b46d6f7082c",
+  "throws/rotsm_593.json": "ceb5b52daafaeaff2b5c1a6750d437576f3886bced230ded00ea0665b169a472",
+  "throws/rotsm_594.json": "38e76045afd8c48479a79f7a1132833c07906b2c733e33ec7257ec45e3336b67",
+  "throws/rotsm_595.json": "694b5c02a948d04d7234a7ce3ba8c7c3056860708c29a25de271bec726216bde",
+  "throws/rotsm_596.json": "b10cfe667c8c3f4887e9e757c1afc49817e30eb9c169f64ef1bb57d88c5dbac3",
+  "throws/rotsm_597.json": "3d3cd7baf51194d1060a62c63e26c89dd627dc288134f2f07f16f05a46503b27",
+  "throws/rotsm_598.json": "62f4fbf5d84eeb17255e0a136b92c7476e1a5f65cc46ce03f76024e62fbfea47",
+  "throws/rotsm_599.json": "9bfcee2dd1a94fbd3f861bea8f47d592fde942556631e5926f52a9ea56243ee5",
+  "throws/rotsm_600.json": "ccff93f66959179f33a07e8bf76029760eff260c3d99ee50a30cb906df127183",
+  "throws/rotsm_601.json": "da23bd0e654b209d479e3bcf0d86aa06972b29f348bacb8c296b974468ec0b02",
+  "throws/rotsm_602.json": "0d59dcbdc76ebbe8e06219e729a4a0a1cf8553ad8d99e81d01287d9c072fb84d",
+  "throws/rotsm_603.json": "b42e369e9c26982d48e23192c64492d6be11ba12d3b21c250ff7878e5526dbb8",
+  "throws/rotsm_604.json": "a09766677dd8948a9614cb1f51575b9db58de38a447f926c28b8b9262b8437c2",
+  "throws/rotsm_605.json": "803eb86f90985df73aeabae84781c8e067d30c542de3a882fcae434b33659167",
+  "throws/rotsm_614.json": "f90fb5303a5c54f9e945d67a48af4e3015db4b09b5f0956ac39b73261454c021",
+  "throws/rotsm_615.json": "05d7f0c9d544f3874b172054602fffd19067db1f9d62779e2fd966220cb7e039",
+  "throws/rotsm_616.json": "e444da75335d8f3a15e8fe524143363c766a9c3350a4beed828f62f94efda863",
+  "throws/rotsm_617.json": "7b887752edc8af7552cd6e8733bf5eca93df3b9b4aae381577eea56ca6fade12",
+  "throws/rotsm_620.json": "496f5bda95903ba791e8fdf6551f052cf6fdbec350497134649ea75e4ce55fea",
+  "throws/rotsm_621.json": "477e8691f7f5bb39e0c9e424d3981972c46f01e74e3ab7bafccbcede5ef6dc3e",
+  "throws/rotsm_624.json": "f1ee011c70c59cdfd6afa71b8010e19960c30f170fff2c76fdfbccb043b92280",
+  "throws/rotsm_625.json": "d554ef07876841909ea0ecbd81699e44183237132946dff4b72246dbb56c9143",
+  "throws/rotsm_632.json": "df3c078939cb67f36cdf55a5598b77adf2091ff74bed5cf5172d176dde9fc4b3",
+  "throws/rotsm_633.json": "bde9f353a5ec818680e1fb2a6e959549a7907473c0ea064e7f82081f0cac1bd0",
+  "throws/rotsm_634.json": "2963a811b67fbea61093b11d2e0272f67c4e74fc94b293458d971f49b4a507cf",
+  "throws/rotsm_635.json": "edd6484813b164b8f03794eafd56d4401776d7ac5e2871625b34a1dc7d38bd1b",
+  "throws/rotsm_636.json": "9816d4e87ad9d1314e10a329159dbef04c0138cbcee6c0fe3a1d2bb5e6806c1a",
+  "throws/rotsm_637.json": "42525716227b63b2e66ef11335d920a3bc76158f4b248e6da31fe2bcf75e5c03",
+  "throws/rotsm_638.json": "7274e49542907eeaa19c9c7e1a3de859ecdd2f6cd7438a19712a46936e8437cf",
+  "throws/rotsm_639.json": "cf8f5b8025edd651ccc7c2b460af7e0dca0b2b30ed45adfa1320cf199abf5762",
+  "throws/rotsm_716.json": "06b2ab4b08b0ef574f122513c7b18f12ec8be558ffcbab3e7788eb61b2dfa89c",
+  "throws/rotsm_718.json": "b4a692275d7ac1ba9a541054e4d1ac06d7c194e0f34656e73b3bcee7e5be7a49"
+ },
+ "tolerance": 1e-05
+}
