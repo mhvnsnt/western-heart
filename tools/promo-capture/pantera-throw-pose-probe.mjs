@@ -29,6 +29,7 @@ const body = () => page.evaluate(() => { const g = window.__game;
   const warp = pr ? { liftDy: pr.t7LiftDy == null ? null : +pr.t7LiftDy.toFixed(4), handIk: pr.t7HandIk || null, kT: pr.t7KT || null, kR: pr.t7KR || null } : null;
   return { warp, fb: pr && pr.t7Fbik ? pr.t7Fbik : null, p1: s(g.p1), p2: s(g.p2), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.key : null, receiver: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.receiver.key : null }; });
 const idle = await body();
+if (process.env.THROW_OPP_BT) await page.evaluate(() => { window.__game.p2._bt = true; }); // re-assert right before the press
 for (const t of INPUT.split(',')) { const m = t.match(/^(d\/f|d\/b|u\/f|u\/b|f|b|d|u|n)?\+?([1-4](?:\+[1-4])*)?$/);
   const dirs = m[1] ? DIR[m[1]] : [], btns = m[2] ? m[2].split('+').map((x) => BTN[x]) : [];
   for (const k of dirs) await key(page, k, true); if (dirs.length && btns.length) await frame(page, S);
