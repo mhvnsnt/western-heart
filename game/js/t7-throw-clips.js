@@ -156,10 +156,11 @@ export function t7PairFrame(receiverFacing) {
   return { Zw, Xw, yaw: Math.atan2(Zw.x, Zw.z) };
 }
 
-/** World x/z of a fighter at clip frame f of record `rec`, in pair frame `pf` anchored at `anchor`; o = receiver root_t[0]. */
-export function t7PairPos(anchor, pf, rec, f, o) {
+/** World x/z of a fighter at clip frame f of record `rec`, in pair frame `pf` anchored at `anchor`; o = receiver root_t[0];
+    s = pair scene scale (the thrower's model metres per T7 metre, Contextual Animation scene at the thrower's size; 1 = T7 metres). */
+export function t7PairPos(anchor, pf, rec, f, o, s = 1) {
   const rt = rec.root_t[Math.max(0, Math.min(f, rec.root_t.length - 1))];
-  const fwd = rt[0] - o[0], lat = rt[2] - o[2];
+  const fwd = s * (rt[0] - o[0]), lat = s * (rt[2] - o[2]);
   return { x: anchor.x + pf.Zw.x * fwd + pf.Xw.x * lat, z: anchor.z + pf.Zw.z * fwd + pf.Xw.z * lat };
 }
 

@@ -9,6 +9,8 @@ const DIR = { f: ['KeyD'], b: ['KeyA'], d: ['KeyS'], u: ['KeyW'], 'd/f': ['KeyS'
 const BTN = { 1: 'Digit1', 2: 'Digit2', 3: 'Digit3', 4: 'Digit4' };
 const S = { dist: +(process.env.THROW_CAM_DIST || 3.6), yaw: +(process.env.THROW_CAM_YAW || 0), height: 1.3 };
 const { browser, page } = await launch({ width: 960, height: 540 });
+// FBIK=0 -> the pre-2026-12-09 path (window.__whT7Fbik = false: #1881 lift warp + hand IK only) for before/after runs
+if (process.env.FBIK === '0') await page.evaluate(() => { window.__whT7Fbik = false; });
 await startFight(page, 'pantera', process.env.THROW_OPP || 'demonio');
 await page.waitForFunction(() => !!(window.__game.p1 && window.__game.p1._t7ThrowEntryFor), null, { timeout: 60000 });
 await page.waitForTimeout(6000);
@@ -23,7 +25,7 @@ const body = () => page.evaluate(() => { const g = window.__game;
       rootYaw: +((f.root.rotation && f.root.rotation.y) || 0).toFixed(4), state: f.state, pairT: +(f._throwPairT || 0).toFixed(4), clips: run(f), bones }; };
   const pr = g.p1._throwPair;
   const warp = pr ? { liftDy: pr.t7LiftDy == null ? null : +pr.t7LiftDy.toFixed(4), handIk: pr.t7HandIk || null, kT: pr.t7KT || null, kR: pr.t7KR || null } : null;
-  return { warp, p1: s(g.p1), p2: s(g.p2), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.key : null, receiver: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.receiver.key : null }; });
+  return { warp, fb: pr && pr.t7Fbik ? pr.t7Fbik : null, p1: s(g.p1), p2: s(g.p2), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.key : null, receiver: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.receiver.key : null }; });
 const idle = await body();
 for (const t of INPUT.split(',')) { const m = t.match(/^(d\/f|d\/b|u\/f|u\/b|f|b|d|u|n)?\+?([1-4](?:\+[1-4])*)?$/);
   const dirs = m[1] ? DIR[m[1]] : [], btns = m[2] ? m[2].split('+').map((x) => BTN[x]) : [];
