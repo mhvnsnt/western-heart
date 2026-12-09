@@ -1,0 +1,294 @@
+[
+ {
+  "name": "ras-starter",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n"
+  ],
+  "total": 22,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n"
+   ],
+   "total": 22
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-backdrop",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n"
+  ],
+  "total": 37,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n"
+   ],
+   "total": 37
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-german-powerbomb-giantswing",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_Wgm3_n",
+   "Kg_Wpb4_n",
+   "Kg_Wgs5A_n",
+   "Kg_Wgs5B_n"
+  ],
+  "total": 99,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_Wgm3_n",
+    "Kg_Wpb4_n",
+    "Kg_Wgs5A_n",
+    "Kg_Wgs5B_n"
+   ],
+   "total": 99
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-german-powerbomb-musclebuster",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_Wgm3_n",
+   "Kg_Wpb4_n",
+   "Kg_Wbus5_n"
+  ],
+  "total": 104,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_Wgm3_n",
+    "Kg_Wpb4_n",
+    "Kg_Wbus5_n"
+   ],
+   "total": 104
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-cannonball-manhattan-victory-giantswing",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_MEX2_1_n",
+   "Kg_MEX232_n",
+   "Kg_MEX233_n",
+   "Kg_MEX235_n",
+   "Kg_MEX236_n"
+  ],
+  "total": 110,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_MEX2_1_n",
+    "Kg_MEX232_n",
+    "Kg_MEX233_n",
+    "Kg_MEX235_n",
+    "Kg_MEX236_n"
+   ],
+   "total": 110
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-cannonball-manhattan-victory-musclebuster",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_MEX2_1_n",
+   "Kg_MEX232_n",
+   "Kg_MEX233_n",
+   "Kg_MEX234_n"
+  ],
+  "total": 115,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_MEX2_1_n",
+    "Kg_MEX232_n",
+    "Kg_MEX233_n",
+    "Kg_MEX234_n"
+   ],
+   "total": 115
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-cannonball-powerbomb-giantswing",
+  "run": "run1",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_MEX2_1_n",
+   "Kg_MEX331_n",
+   "Kg_MEX333_n",
+   "Kg_MEX334_n"
+  ],
+  "total": 99,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_MEX2_1_n",
+    "Kg_MEX331_n",
+    "Kg_MEX333_n",
+    "Kg_MEX334_n"
+   ],
+   "total": 99
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-cannonball-powerbomb-musclebuster",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n",
+   "Kg_MEX2_1_n",
+   "Kg_MEX331_n",
+   "Kg_MEX332_n"
+  ],
+  "total": 104,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n",
+    "Kg_MEX2_1_n",
+    "Kg_MEX331_n",
+    "Kg_MEX332_n"
+   ],
+   "total": 104
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-wrong-input",
+  "run": "run3",
+  "path": [
+   "Kg_Wgyak_n"
+  ],
+  "total": 22,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n"
+   ],
+   "total": 22
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-late-input",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n"
+  ],
+  "total": 22,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n"
+   ],
+   "total": 22
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-escape-1",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n"
+  ],
+  "total": 0,
+  "escaped": true,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n"
+   ],
+   "escaped": true,
+   "total": 0
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-wrong-break-2",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n"
+  ],
+  "total": 22,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n"
+   ],
+   "escaped": false,
+   "total": 22
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-backdrop-escape-1",
+  "run": "run2",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n"
+  ],
+  "total": 22,
+  "escaped": true,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n"
+   ],
+   "escaped": true,
+   "total": 22
+  },
+  "pass": true
+ },
+ {
+  "name": "ras-backdrop-wrong-break-2",
+  "run": "run3",
+  "path": [
+   "Kg_Wgyak_n",
+   "Kg_Wbd2_n"
+  ],
+  "total": 37,
+  "escaped": false,
+  "expect": {
+   "path": [
+    "Kg_Wgyak_n",
+    "Kg_Wbd2_n"
+   ],
+   "escaped": false,
+   "total": 37
+  },
+  "pass": true
+ }
+]
