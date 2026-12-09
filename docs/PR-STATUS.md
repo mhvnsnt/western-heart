@@ -4,7 +4,7 @@
 
 **42 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 23 · ⏳ running: 0 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 42 are drafts)
 
-_Generated 2026-12-09 23:30 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-09 23:34 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1902](https://github.com/mhvnsnt/western-heart/pull/1902) feat(pantera): T7 throws full-body pose match (IK Retargeter global chains + FBIK), every  | ready | mhvnsnt / `feat/t7-throw-fbik-20261209` | `4aadfc9` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-09 23:29 UTC |
+| 🔴 failing | [#1902](https://github.com/mhvnsnt/western-heart/pull/1902) feat(pantera): T7 throws full-body pose match (IK Retargeter global chains + FBIK), every  | ready | mhvnsnt / `feat/t7-throw-fbik-20261209` | `4aadfc9` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 4⏳ | mergeable (blocked) | 2026-12-09 23:34 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
 | 🔴 failing | [#1896](https://github.com/mhvnsnt/western-heart/pull/1896) Land Tekken 6 native-online sources | ready | mhvnsnt / `muse/land-tekken6-native-online` | `3baef01` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
