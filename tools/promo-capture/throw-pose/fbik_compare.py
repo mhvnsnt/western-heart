@@ -74,7 +74,7 @@ def frames(d, s=None, kR=None):
         if r.get('fb'):
             fb = r['fb']; g = lambda D: {k: np.array(v) for k, v in D.items()}
             out.append((r, g(fb['thr']['tgt']), g(fb['vic']['tgt']), g(fb['thr']['t7']), g(fb['vic']['t7']))); continue
-        if not a or not b or s is None or r['p2']['state'] != 'thrown' and r['p1']['state'] not in ('throwing',): continue
+        if not a or not b or s is None or r['p2']['state'] not in ('thrown', 'thrownExec'): continue
         if (a[0], b[0]) != pair: pair = (a[0], b[0]); anchor = (r['p2']['x'], r['p2']['z']); o = clip(b[0])['root_t'][0]
         f = int(np.floor(r['p1']['pairT'] * 60 + 1e-6)); A, B = clip(a[0]), clip(b[0])
         wT, wV = t7world(A, f, anchor, o, s), t7world(B, f, anchor, o, s)
