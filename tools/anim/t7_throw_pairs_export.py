@@ -132,7 +132,12 @@ def main():
         if row['from'] == stance: rows.append((row, norm(row['notation'])))
         elif row['notation'] in via.get(row['from'], ()):
             for pi in sorted(pack_inputs.get(row['from'], ())):
-                rows.append((row, pi + '+' + norm(row['notation'])))
+                # a pack input that ends on a button press (Jaguar Step '3+4') is a separate press before the throw
+                # press -> ',' ('3+4,1+4'); one that ends on a direction (crouch dash 'f,n,d,D/F') takes the buttons
+                # on that direction -> '+' ('f,n,d,D/F+1+4'). BT.* pack inputs (back-turned variants) are not shipped.
+                if pi.startswith('BT.'): continue
+                last = pi.split(',')[-1]
+                rows.append((row, pi + (',' if last[-1:].isdigit() else '+') + norm(row['notation'])))
     # hop moves (--hop): the neutral row's target state-cancels into a throw-class move (graph.commands.json 'state'
     # row from the hop move, req 0, evaluable) -> treat the row as reaching that throw, via the hop
     hops = {}

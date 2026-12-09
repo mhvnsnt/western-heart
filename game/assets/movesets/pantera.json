@@ -40304,6 +40304,80 @@
      "right"
     ]
    }
+  },
+  "3+4,1+4~t7.throw": {
+   "name": "KING T7 Kg_TTT1a_n (Thrmv_B2_07)",
+   "input": "3+4,1+4",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 20,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:rotsm_551",
+   "input_slots": [
+    "3+4,1+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_07",
+    "attempt_key": "rotsm_551",
+    "requires": [],
+    "front_motion": "Kg_TTT1a_n",
+    "front_receiver": "Kg_TTT1a_y",
+    "front_damage": 20,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "3+4,2+3~t7.throw": {
+   "name": "KING T7 Kg_TTT1b_n (Thrmv_B2_08)",
+   "input": "3+4,2+3",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 20,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "2",
+   "anim_ref": "t7throw:rotsm_551",
+   "input_slots": [
+    "3+4,2+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/king/throws/pairs.json",
+    "attempt": "Thrmv_B2_08",
+    "attempt_key": "rotsm_551",
+    "requires": [],
+    "front_motion": "Kg_TTT1b_n",
+    "front_receiver": "Kg_TTT1b_y",
+    "front_damage": 20,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -40343,7 +40417,7 @@
   "2,1": "2,1~t8.king",
   "3": "3~t8.king",
   "3+4": "3+4_t8",
-  "3+4,1+4": "3+4,1+4",
+  "3+4,1+4": "3+4,1+4~t7.throw",
   "3,2": "3,2",
   "3,2,2": "3,2,2",
   "3,2,2*": "3,2,2*",
@@ -40719,7 +40793,8 @@
   "3+4,3,2+3": "JGS.3,2+3",
   "df+4,3,d/b+4": "df+4,3,d+4",
   "d/f+4,3,d/b+4": "df+4,3,d+4",
-  "WS+2,2": "ws2,2"
+  "WS+2,2": "ws2,2",
+  "3+4,2+3": "3+4,2+3~t7.throw"
  },
  "merge_sources": {
   "date": "2026-10-21",
@@ -190801,6 +190876,25 @@
       "from": "df+2+4",
       "from_name": "Reverse Special Stretch Bomb (RSSB1)",
       "to": "d/f+2+4~t7.throw"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "3+4,1+4",
+      "from": "3+4,1+4",
+      "from_name": "Cobra Clutch",
+      "to": "3+4,1+4~t7.throw"
+     },
+     {
+      "slot": "3+4,2+3",
+      "from": null,
+      "from_name": null,
+      "to": "3+4,2+3~t7.throw"
      }
     ]
    }
