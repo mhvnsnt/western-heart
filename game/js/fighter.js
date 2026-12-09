@@ -2074,11 +2074,11 @@ export class Fighter {
     } else if (isHop) {
       const rec = getT7ThrowClipRecord(String(p.name).slice('t7throw:'.length));
       const fw = rec && Array.isArray(rec.root_motion_fwd_m) ? rec.root_motion_fwd_m : null;
-      clip = fw ? { userData: { rootMotionT: fw.map((f) => [0, 0, f]) } } : null;
+      clip = fw ? { userData: { raw: { root_t: fw.map((f) => [0, 0, f]), fps: 60 } } } : null; // read like a row clip's raw root channel
     } else clip = this._t3 && this._t3.clips ? this._t3.clips[String(p.name).split('#')[0]] : null; // '#l2' layered variants read the base row's travel
     const raw = clip && clip.userData && clip.userData.raw;
-    const rt = (isT7 || isHop) ? (clip && clip.userData && clip.userData.rootMotionT) : (raw && raw.root_t);
-    const rfps = (isT7 || isHop) ? 60 : ((raw && raw.fps) || 30);
+    const rt = isT7 ? (clip && clip.userData && clip.userData.rootMotionT) : (raw && raw.root_t);
+    const rfps = isT7 ? 60 : ((raw && raw.fps) || 30);
     if (!rt || rt.length < 2) { this._rmPrev = null; return; }
     let clipTime = null;
     if (p.timing) clipTime = attackClipTime(p.timing, this.stateT);
