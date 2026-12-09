@@ -922,6 +922,11 @@ export function ensureT7ThrowSkeleton(fid) {
   }
   return _t7throwSkelLoading[skelId];
 }
+/** The cached T7 king skeleton for fighter fid's throw path (wh-anim-skel/1), or null — sync read, never fetches (t7-fbik.js full-body pair solve). */
+export function getT7ThrowSkeleton(fid) {
+  const def = T7_GRAPHS[fid];
+  return def ? (_t3skelCache['t7:' + def.dir] || null) : null;
+}
 /** Synchronous twin of t7ThrowClipRetarget for the throw bind path (fighter.js _bindThrowPair is sync — the DW swap precedent: packs preload at bind, the swap reads the cache). Same clip naming ('t7throw:<key>'), same jsonToClip + retargetT3Clips, so the two can never drift apart in output. Returns the retargeted clips or null: null when the T7 king skeleton is not cached yet (the skeleton load is kicked off for the next throw and the caller keeps the T3 pair), when the record/model is missing, or when the clip fails to build. */
 export function t7ThrowClipRetargetSync(fid, key, record, model, THREE) {
   const def = T7_GRAPHS[fid];
