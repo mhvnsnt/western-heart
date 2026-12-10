@@ -1,8 +1,10 @@
 # Synced side-by-side MP4 for one back-turned strike (2026-12-09, Pantera turnaround): LEFT = King T7 FK of the clip
 # frames the WH attacker is playing (moves.pack.json clips, frame = action time x 60; side view, solid orange) with the
 # WH attacker's joints dashed on top; RIGHT = WH live side camera (HUD off) at the same virtual frame.
-# Alignment: ONE rigid transform taken at the first clip frame (yaw from the hips' leg line, hips xz to T7 hips xz,
-# uniform scale = T7 / WH hips height) and kept for the whole move; the per-frame worst joint is reported after it.
+# Alignment, per frame: uniform scale = T7 / WH body height (rig proportions differ), then the best yaw about the
+# vertical + translation (2D Procrustes in the ground plane, centroids matched; no pitch/roll, no mirroring), so the
+# reported per-joint error is the pose difference only (strikes have no full-body IK; WH plays the T7 rotations on
+# its own bone lengths).
 # usage: make_strike_video.py probe.json kingdir out.mp4 "title" [metrics.json]
 import json, sys, os, subprocess, tempfile, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from PIL import Image
@@ -25,13 +27,14 @@ for r in rows:
     if k[0] != key0: continue
     clip = pack[k[0]]; f = int(round(k[1] * 60)); t7 = C.fk(clip, f); b = r['p1']['bones']
     wh = {j: C.wh_j(b, j) for j in C.JOINTS}
-    if X is None:
-        th = yaw(t7['LeftUpLeg'], t7['RightUpLeg']) - yaw(wh['LeftUpLeg'], wh['RightUpLeg'])
-        Rm = roty(th); s = t7['Hips'][1] / max(1e-6, wh['Hips'][1]); h0 = np.array(wh['Hips'], float)
-        X = (Rm, s, h0, np.array([t7['Hips'][0], 0, t7['Hips'][2]]))
-    Rm, s, h0, o = X
-    W = {j: (None if v is None else o + s * (Rm @ (np.array(v, float) - np.array([h0[0], 0, h0[2]])))) for j, v in wh.items()}
-    errs = {j: float(np.linalg.norm(W[j] - t7[j])) for j in C.JOINTS if W.get(j) is not None and j in t7}
+    J = [j for j in C.JOINTS if wh.get(j) is not None and j in t7]
+    Wa = np.array([wh[j] for j in J], float); Ta = np.array([t7[j] for j in J], float)
+    sc = (Ta[:, 1].max() - Ta[:, 1].min()) / max(1e-6, Wa[:, 1].max() - Wa[:, 1].min()); Wa = Wa * sc
+    cw, ct = Wa.mean(0), Ta.mean(0); a, b = Wa - cw, Ta - ct
+    th = np.arctan2((a[:, 2] * b[:, 0] - a[:, 0] * b[:, 2]).sum(), (a[:, 0] * b[:, 0] + a[:, 2] * b[:, 2]).sum())
+    Rm = roty(th); A = (Rm @ a.T).T + ct
+    W = {j: A[i] for i, j in enumerate(J)}
+    errs = {j: float(np.linalg.norm(W[j] - t7[j])) for j in J}
     worst = max(errs.items(), key=lambda x: x[1]); per.append({'f': r['f'], 't7_frame': f, 'clip': k[0], 'worst_joint': worst[0], 'worst_m': round(worst[1], 4), 'mean_m': round(float(np.mean(list(errs.values()))), 4)})
     shot = os.path.join(shots, os.path.basename(probe).replace('.json', '-%d.png' % r.get('shot', -1)))
     if not os.path.exists(shot): continue
@@ -40,7 +43,7 @@ for r in rows:
         if p in t7 and q in t7: a.plot([t7[p][2], t7[q][2]], [t7[p][1], t7[q][1]], '-', color='#e67e22', lw=3)
         if W.get(p) is not None and W.get(q) is not None: a.plot([W[p][2], W[q][2]], [W[p][1], W[q][1]], '--', color='#222', lw=1.4)
     m = t7['Hips'][2]; a.set_xlim(m - 1.4, m + 1.4); a.set_ylim(-0.05, 2.3); a.set_aspect('equal'); a.axhline(0, color='#888', lw=1); a.tick_params(labelsize=6)
-    a.set_title('%s  T7 %s frame %d  worst joint %.3f m (%s)\nsolid orange: King T7 FK   dashed: WH (one rigid align at frame 0)' % (title, k[0], f, worst[1], worst[0]), fontsize=7)
+    a.set_title('%s  T7 %s frame %d  worst joint %.3f m (%s)\nsolid orange: King T7 FK   dashed: WH (per-frame yaw+translation fit, height-scaled)' % (title, k[0], f, worst[1], worst[0]), fontsize=7)
     fig.savefig(os.path.join(tmp, 'l.png')); plt.close(fig)
     L = Image.open(os.path.join(tmp, 'l.png')).convert('RGB'); Rr = Image.open(shot).convert('RGB').resize((960, 540))
     cv = Image.new('RGB', (1600, 540), 'white'); cv.paste(L, (0, 0)); cv.paste(Rr, (640, 0)); cv.save(os.path.join(tmp, 'f%05d.png' % n)); n += 1
