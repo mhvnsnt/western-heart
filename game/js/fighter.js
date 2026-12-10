@@ -40,7 +40,7 @@ import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOUR
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
   applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
-  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton } from './t3anims.js';
+  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
 import { buttonsMask as t7ButtonsMask } from './t7graph.js';
 import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor } from './step-plan-bank.js';
@@ -50,7 +50,7 @@ import { getT7ThrowTable, preloadT7Throws, t7ThrowEntry, resolveT7Throw, t7Throw
   t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, t7EscapeFrame, getT7ThrowClipRecord, T7_THROW_FPS,
   t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M,
   t7ChainLinks, t7ChainPressMatch, t7ChainEndLink } from './t7-throw-clips.js';
-import { solveT7FullBody, t7PairWorldJoints, t7FbikError, T7_FBIK_JOINTS } from './t7-fbik.js';
+import { solveT7FullBody, t7PairWorldJoints, t7FbikError, T7_FBIK_JOINTS, t7BodyWorldJoints, t7PoseSnapshot, t7PoseBlend, t7FootContact } from './t7-fbik.js';
 import { TekkenBuffer, getFighterMoveset, getMovesetInfo, resolveMove, resolveMoveKey, pressableNotations, hasStrPrefix, variantBase, throwStageTag, throwStageKeys, systemRows, systemTagOf, gameAssetBase } from './movesets.js';
 import { TransformCinematic } from './transform-cinematic.js';
 import { V, vskillFor, vtriggerEnhance, vreversalMove } from './v-system.js';
@@ -677,6 +677,10 @@ export const T7_EXACT_DAMAGE = new Set(['pantera']);
 /* T7 THROW PAIRS (2026-12-04): fighters whose throw inputs play their T7 base's real throw pairs (t7-throw-clips.js).
    Pantera <- King T7 (owner: every input triggers exactly King T7's move and animation, opponent reaction included). */
 export const T7_THROW_FIGHTERS = new Set(['pantera']);
+// STEP7 (2026-12-09): fighters whose single-fighter T7 clips (strikes, strings, stances, locomotion, show clips) take
+// the full-body pose match + foot contacts every frame (fighter.js _applyT7BodyFbik). The solver itself is generic.
+export const T7_BODY_FBIK_FIGHTERS = new Set(['pantera']);
+const _fbV1 = new THREE.Vector3(), _fbV2 = new THREE.Vector3(), _fbQ1 = new THREE.Quaternion(), _fbQ2 = new THREE.Quaternion(), _fbY = new THREE.Vector3(0, 1, 0);
 export function t7GraphDevEnabled() {
   if (globalThis.WH_T7GRAPH != null) return !!globalThis.WH_T7GRAPH;
   try {
@@ -5609,8 +5613,104 @@ export class Fighter {
     // Throw states only (+ 0.25 s tail); a no-op everywhere else.
     // 8b) PAIRED-THROW WARP (2026-12-04): receiver lift at the thrower's scale + thrower hand-contact IK, T7 pairs only.
     this._applyT7PairWarp();
+    // 8c) FULL-BODY POSE MATCH on the fighter's own T7 clip (strikes, strings, stances; STEP7), with foot contacts.
+    const bodyFbik = this._applyT7BodyFbik();
     // the full-body pair solve (t7-fbik.js) sets every leg joint itself; the knee pole would undo it
-    if (!(this._throwPair && this._throwPair.t7FbikOn)) this._applyKneePole(dt, opponent);
+    if (!(this._throwPair && this._throwPair.t7FbikOn) && !bodyFbik) this._applyKneePole(dt, opponent);
+  }
+
+  /* FULL-BODY POSE MATCH ON SINGLE-FIGHTER T7 CLIPS (STEP7, 2026-12-09; owner: the WH body must match Tekken's
+     motion exactly). The same generic solver as the throw pairs (t7-fbik.js, #1902), run on whatever T7-data clip
+     owns the body (this._t3current: a strike / string step from moves.pack.json, the T7 stance, walk / dash / crouch,
+     intro / win): King T7 FK of the exact frame the mixer plays (action time x fps), carried into the world in the
+     retarget's own frame (facing F x model rotation, rig hip scale), placed on the rig's posed hips; every joint is then
+     solved onto that pose at the rig's own bone lengths. Foot contacts: a foot whose T7 foot is planted (within 3 cm
+     of its rest height and moving under 1 cm per T7 frame) is held on the floor at the T7 height x scale and locked in
+     place for the contact (no foot slide), by a two-bone leg IK that keeps the solved knee plane and foot rotation.
+     During a crossfade the solve is weighted by the clip's mixer weight. Throw pairs keep their own pair solve.
+     window.__whT7Fbik = false or __whT7BodyFbik = false -> mixer pose only. Returns true when it ran. */
+  _applyT7BodyFbik() {
+    this._t7BodyFbikLast = null;
+    if (globalThis.__whT7Fbik === false || globalThis.__whT7BodyFbik === false) return false;
+    const measureOnly = globalThis.__whT7BodyFbik === 'measure'; // proof: error of the mixer pose to the same targets, pose untouched
+    if (this._throwPair || !this.bones || !this.bones.Hips || !this._t3 || !this._t3.model) return false;
+    if (!T7_BODY_FBIK_FIGHTERS.has(this.char && this.char.id)) return false;
+    const a = this._t3current;
+    if (!a || !a.getClip) return false;
+    const c = a.getClip(), u = c.userData || {}, src = u.fbikSrc;
+    const skel = u.fbikSkelId ? getT3Skeleton(u.fbikSkelId) : null;
+    if (!src || !src.rot || !src.root_t || !src.root_t.length || !skel || !skel.joints) return false;
+    const w = Math.min(1, a.getEffectiveWeight ? a.getEffectiveWeight() : 1);
+    if (!(w > 0.01)) return false;
+    const fps = src.fps || 60, n = src.root_t.length;
+    const f = Math.max(0, Math.min(n - 1, Math.round(a.time * fps)));
+    const m = this._t3.model;
+    m.updateWorldMatrix(true, false);
+    const mp = _fbV1.set(0, 0, 0), mq = _fbQ1.identity(), ms = _fbV2.set(1, 1, 1);
+    m.matrixWorld.decompose(mp, mq, ms);
+    if (u.rigFacesNegZ) mq.multiply(_fbQ2.setFromAxisAngle(_fbY, Math.PI)); // the retarget's F (180 deg yaw, -Z rigs)
+    const s = (u.hipScale > 0 ? u.hipScale : 1) * ms.x;
+    const hb = this.bones.Hips;
+    hb.updateWorldMatrix(true, false);
+    const he = hb.matrixWorld.elements, hipsW = [he[12], he[13], he[14]];
+    const rec = { rot_xyzw: src.rot, root_t: src.root_t };
+    const { world: t7w, src: p7 } = t7BodyWorldJoints(skel, rec, f, [mq.x, mq.y, mq.z, mq.w], s, hipsW);
+    const snap = (w < 0.999 || measureOnly) ? t7PoseSnapshot(this.bones) : null;
+    const res = solveT7FullBody(this.bones, t7w, { hips: hipsW });
+    if (!res) return false;
+    if (measureOnly) {
+      t7PoseBlend(snap, 0);
+      const pre = t7FbikError(this.bones, res.targets);
+      this._t7BodyFbikLast = { measure: true, clip: c.name, f, w: +w.toFixed(3), max: +pre.max.toFixed(4),
+        err: Object.fromEntries(Object.entries(pre.err).map(([k, v]) => [k, +v.toFixed(4)])), feet: {},
+        targets: Object.fromEntries(Object.entries(res.targets).map(([k, v]) => [k, v.map(x => +x.toFixed(4))])) };
+      return false;
+    }
+    // foot contacts: which T7 feet are planted this frame (within 3 cm of rest height, under 1 cm per frame)
+    const prev = f > 0 ? t7BodyWorldJoints(skel, rec, f - 1, [mq.x, mq.y, mq.z, mq.w], s, hipsW).src : null;
+    const rest = this._t7FootRest || (this._t7FootRest = {});
+    const gy = this.root.position.y;
+    const planted = {};
+    for (const S of ['Left', 'Right']) {
+      const j = S + 'Foot';
+      if (!this.bones[j] || !p7[j]) continue;
+      if (rest[j] == null) { const sj = skel.joints.find(x => x.name === j); rest[j] = sj ? sj.rest[1] : p7[j][1]; }
+      if (p7[j][1] <= rest[j] + 0.03 && (!prev || Math.hypot(p7[j][0] - prev[j][0], p7[j][1] - prev[j][1], p7[j][2] - prev[j][2]) < 0.01)) planted[S] = gy + s * p7[j][1];
+    }
+    // the planted feet's floor height decides the hips height: the whole solved body moves up / down together so the
+    // planted T7 feet land on the floor in T7's own leg shape (the rig's legs are not T7's length), then re-solve
+    let res2 = res, hipsUsed = hipsW;
+    const ps = Object.keys(planted);
+    if (ps.length) {
+      // the lowest demand wins: no planted leg is asked to reach past its own length (the other foot bends onto the floor)
+      const dy = Math.min(...ps.map(S => planted[S] - res.targets[S + 'Foot'][1]));
+      if (Math.abs(dy) > 1e-4) {
+        hipsUsed = [hipsW[0], hipsW[1] + dy, hipsW[2]];
+        const t7w2 = {}; for (const k in t7w) t7w2[k] = [t7w[k][0], t7w[k][1] + dy, t7w[k][2]];
+        res2 = solveT7FullBody(this.bones, t7w2, { hips: hipsUsed }) || res;
+      }
+    }
+    const feet = {};
+    const locks = this._t7FootLock || (this._t7FootLock = {});
+    for (const S of ['Left', 'Right']) {
+      if (planted[S] == null) { locks[S] = null; feet[S] = { planted: false }; continue; }
+      const T = res2.targets[S + 'Foot'];
+      let L = locks[S];
+      if (!L || L.clip !== c.name) L = locks[S] = { clip: c.name, x: T[0], z: T[2] }; // locked where T7 put it at contact
+      // T7's own planted feet creep a little (stance shuffles): the lock follows once it is more than 1.5 cm from where
+      // T7 puts the foot, so a contact never slides visibly and never drifts away from the T7 pose
+      const dr = Math.hypot(L.x - T[0], L.z - T[2]);
+      if (dr > 0.015) { const k = (dr - 0.015) / dr; L.x += (T[0] - L.x) * k; L.z += (T[2] - L.z) * k; }
+      const tgt = [L.x, planted[S], L.z];
+      const miss = t7FootContact(this.bones, S, tgt);
+      feet[S] = { planted: true, tgt: tgt.map(v => +v.toFixed(4)), lock_drift: +Math.hypot(L.x - T[0], L.z - T[2]).toFixed(4), miss: miss == null ? null : +miss.toFixed(4) };
+    }
+    if (snap) t7PoseBlend(snap, w);
+    const fin = t7FbikError(this.bones, res2.targets);
+    this._t7BodyFbikLast = { clip: c.name, f, w: +w.toFixed(3), s: +s.toFixed(4), hips_dy: +(hipsUsed[1] - hipsW[1]).toFixed(4), max: +fin.max.toFixed(4),
+      err: Object.fromEntries(Object.entries(fin.err).map(([k, v]) => [k, +v.toFixed(4)])), feet,
+      targets: Object.fromEntries(Object.entries(res2.targets).map(([k, v]) => [k, v.map(x => +x.toFixed(4))])) };
+    return true;
   }
 
   /* World-space forward vector (brawler: from yaw; versus: from x-facing).

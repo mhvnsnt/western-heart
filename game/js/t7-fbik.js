@@ -231,6 +231,67 @@ export function solveT7FullBody(bones, t7w, opts = {}) {
   }
   return { targets: T, ...t7FbikError(bones, T) };
 }
+/* ---------- single-fighter clips (STEP7, 2026-12-09): strikes, strings, stances ---------- */
+/**
+ * T7 world joints of ONE fighter playing a T7 clip, for the full-body solve: King T7 FK of rec at frame f (skeleton
+ * space), every joint's offset from the T7 hips carried into the WH world by rotation q (xyzw: the retarget's facing
+ * F composed with the model's world rotation, i.e. exactly the frame the mixer's retarget wrote the clip in) and
+ * scale s (rig metres per T7 metre), placed on the rig's own posed hips hipsW. Directions are T7's; t7RigTargets then
+ * puts them at the rig's own bone lengths.
+ */
+export function t7BodyWorldJoints(skel, rec, f, q, s, hipsW) {
+  const p = t7FkPose(skel, rec, f), h = p.Hips, out = {};
+  for (const k in p) out[k] = add(hipsW, scl(qrot(q, sub(p[k], h)), s));
+  return { world: out, src: p };
+}
+/** Local pose snapshot of the bones the full-body solve and the foot contacts write (quaternion + hips position). */
+export function t7PoseSnapshot(bones) {
+  const snap = [];
+  for (const n of FBIK_WRITTEN) {
+    const b = bones[n] || rigBone(bones, n);
+    if (b && !snap.some(x => x.b === b)) snap.push({ b, q: [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w], p: n === 'Hips' ? [b.position.x, b.position.y, b.position.z] : null });
+  }
+  return snap;
+}
+/** Blend the solved pose back toward a snapshot: weight w of the solve (crossfades between clips), slerp / lerp. */
+export function t7PoseBlend(snap, w) {
+  if (w >= 0.999) return;
+  for (const { b, q, p } of snap) {
+    let c = [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
+    if (dot4(c, q) < 0) c = c.map(v => -v);
+    const r = qnorm([q[0] + (c[0] - q[0]) * w, q[1] + (c[1] - q[1]) * w, q[2] + (c[2] - q[2]) * w, q[3] + (c[3] - q[3]) * w]);
+    b.quaternion.set(r[0], r[1], r[2], r[3]);
+    if (p) b.position.set(p[0] + (b.position.x - p[0]) * w, p[1] + (b.position.y - p[1]) * w, p[2] + (b.position.z - p[2]) * w);
+  }
+  let top = snap.length ? snap[0].b : null; while (top && top.parent) top = top.parent;
+  if (top) top.updateWorldMatrix(true, true);
+}
+const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+const FBIK_WRITTEN = ['Hips', 'Spine', 'Chest', 'Neck', 'LeftShoulder', 'LeftArm', 'LeftForeArm', 'RightShoulder', 'RightArm', 'RightForeArm',
+  'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
+/**
+ * Foot contact (two-bone leg IK, the "Leg IK" / foot-placement step every engine runs after a full-body retarget):
+ * the side's UpLeg -> Leg -> Foot chain reaches world point tgt, knee bent in the plane of the solved knee (its pole),
+ * thigh / shin lengths kept, the foot's solved world rotation kept. Returns the remaining foot distance (m).
+ */
+export function t7FootContact(bones, side, tgt) {
+  const up = bones[side + 'UpLeg'], lg = bones[side + 'Leg'], ft = bones[side + 'Foot'];
+  if (!up || !lg || !ft || !tgt) return null;
+  const fq = wrot(ft);
+  const hp = wpos(up), kp = wpos(lg), fp = wpos(ft);
+  const a = len(sub(kp, hp)), b = len(sub(fp, kp));
+  const toT = sub(tgt, hp), c0 = len(toT), d = nrm(toT);
+  if (!d || a < 1e-6 || b < 1e-6) return null;
+  const c = Math.max(Math.abs(a - b) + 1e-4, Math.min(a + b - 1e-4, c0));
+  let pole = sub(sub(kp, hp), scl(d, dot(sub(kp, hp), d)));
+  pole = nrm(pole) || nrm(cross(d, [1, 0, 0])) || [0, 0, 1];
+  const ca = Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c))), sa = Math.sqrt(1 - ca * ca);
+  const knee = add(hp, add(scl(d, a * ca), scl(pole, a * sa)));
+  swing(up, lg, knee);
+  swing(lg, ft, add(hp, scl(d, c)));
+  setWorldRot(ft, fq);
+  return len(sub(wpos(ft), tgt));
+}
 /** Per-joint distance (m) of the rig's posed joints to targets T. */
 export function t7FbikError(bones, T) {
   const err = {}; let max = 0;
