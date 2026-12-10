@@ -2,7 +2,7 @@
 // (Pantera vs a passive opponent), wait for the T7 pair, then press each link's buttons with real keys at a chosen
 // frame of the motion it cancels; record both fighters' running t7throw clips, every HP drop on the opponent and the
 // motion the attacker's pair is on. Cases (CHAIN_CASES env, JSON, else the Arm Breaker set below):
-//   { name, start, links: [{ presses: [...], at: <parent frame> }], breakLink: <index>, breakBtn, oppCrouch, oppAir, startGap, expect: {...} }
+//   { name, start, links: [{ presses: [...], at: <parent frame> }], breakLink: <index>, breakBtn, oppCrouch, oppAir, startGap, selfBT, expect: {...} }
 // expect.path: motion names the attacker must reach in order; expect.hits: the T7 damage per event (summed per link)
 // expect.total: total damage. HUD-off stills at the middle of each reached link.
 // usage: node pantera-chain-throws.mjs <outDir>
@@ -61,6 +61,8 @@ async function run(c) {
   const rows = [], hits = [], path = [], stills = []; let hp = null, f = 0, linkIdx = 0, broke = null, escaped = false, connectF = -1, lastMotion = null, motionF0 = 0;
   // opponent posture for crouch / air throws (2026-12-09): oppCrouch holds the opponent's crouch (tryCrouch(true)) from
   // before the starter until the pair connects; oppAir makes it jump (tryJump) oppAir harness frames before the starter
+  // selfBT (2026-12-09, turnaround): Pantera back-turned before the starter (stance BT, _bt), as the parity harness's BT setup
+  if (c.selfBT) await page.evaluate(() => { const f = window.__game.p1; f.stance = 'BT'; f.stanceT = 0; f._bt = true; });
   if (c.oppCrouch) { await page.evaluate(() => window.__game.p2.tryCrouch(true)); for (let k = 0; k < 4; k++) await frame(page, S); }
   if (c.oppAir) { await page.evaluate(() => window.__game.p2.tryJump()); for (let k = 0; k < c.oppAir; k++) await frame(page, S); }
   // startGap (2026-12-09): harness frames between start tokens for a two-press string starter ('3+4,1+4' JGS throws);

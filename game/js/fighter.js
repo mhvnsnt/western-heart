@@ -2429,8 +2429,8 @@ export class Fighter {
         let situation = air ? 'air_front_faceup' : t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
         // crouching receiver in front: the T7 'front_crouch' pair when the throw has one (Knuckle Bomb, RSSB crouch starters)
         if (!air && situation === 'front' && this._postureBits() === 1 &&
-          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt })) situation = 'front_crouch';
-        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt });
+          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt })) situation = 'front_crouch';
+        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt });
         const pair = t7 && attacker._t7ThrowPair(t7, this, move);
         if (pair && air) pair.t7AirSit = true;
         if (pair) { attacker._startT7ThrowPair(pair, this); return; }
@@ -2568,13 +2568,20 @@ export class Fighter {
     const t = getT7ThrowTable();
     if (!t) return null;
     const opp = opponent || this._opp || null;
-    return t7ThrowEntry(t, input, { selfBackturned: !!this._bt, opponentBackturned: !!(opp && opp._bt) });
+    return t7ThrowEntry(t, input, { selfBackturned: this._selfBT(), opponentBackturned: !!(opp && opp._bt) });
+  }
+  /* Back-turned for a T7 throw (turnaround 2026-12-09): an attack start clears _bt (the press already resolved against
+     the pre-attack facing), so a throw pressed back-turned (King BT 1+3 / 2+4 = ThrmvBB2_L0 / R0) reads the facing
+     it was pressed in (_preAtk.bt) while that attack / throw is running. */
+  _selfBT() {
+    if (this._bt) return true;
+    return !!(this._preAtk && this._preAtk.bt && (this.state === 'attack' || this.state === 'throwing' || this.state === 'throwExec'));
   }
   /* Does a T7 throw row's stance requirement (t7_throw.requires, pairs.json STATE_REQ) hold right now? */
   _t7ThrowReqHolds(move, opponent = null) {
     const req = (move && move.t7_throw && move.t7_throw.requires) || [];
     const opp = opponent || this._opp || null;
-    return req.every((r) => (r === 'self_backturned' ? !!this._bt : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
+    return req.every((r) => (r === 'self_backturned' ? this._selfBT() : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
   }
   /* Retarget one T7 throw clip (King skeleton, this fighter's T7 base) onto fighter `f` as 't7throw:<key>'.
      Returns the action name or null (record / skeleton not loaded yet, or no rig). Never throws. */
