@@ -1,0 +1,1831 @@
+{
+ "format": "wh-t7-bt-inventory/1",
+ "generated_by": "tools/anim/t7_bt_inventory.mjs",
+ "state": {
+  "relHeading16": 32768,
+  "charId": 2
+ },
+ "neutral": "Kg_sKAM00_",
+ "moves": [
+  {
+   "notation": "BT.1+3",
+   "dir_mask": 0,
+   "buttons": "1+3",
+   "motbin_move": "ThrmvBB2_L0",
+   "motbin_id": 1817,
+   "anim": "Yco_BcatchS(DVD)",
+   "bank": "common",
+   "clip": 711,
+   "damage": 16384,
+   "first_active": 12,
+   "last_active": 14,
+   "hitlevel": "0x400512",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 16384
+   },
+   "wh_notation": "BT.1+3"
+  },
+  {
+   "notation": "BT.2+4",
+   "dir_mask": 0,
+   "buttons": "2+4",
+   "motbin_move": "ThrmvBB2_R0",
+   "motbin_id": 1818,
+   "anim": "Yco_BcatchS(DVD)",
+   "bank": "common",
+   "clip": 711,
+   "damage": 16384,
+   "first_active": 12,
+   "last_active": 14,
+   "hitlevel": "0x400512",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 16384
+   },
+   "wh_notation": "BT.2+4"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+1+2",
+   "dir_mask": 14,
+   "buttons": "1+2",
+   "motbin_move": "Co_R_clp00R",
+   "motbin_id": 1618,
+   "anim": "skco_r_shalp(DVD)",
+   "bank": "common",
+   "clip": 36,
+   "damage": 10,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x41f",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch_counter_hit": "cDm_KAO00M",
+    "left": "sDm_HARL0M",
+    "right": "sDm_HARR0M",
+    "backturned": "sDm_KOS00M",
+    "block": "sGrd_mM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 10
+   },
+   "wh_notation": "BT.d+1+2"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3+4",
+   "dir_mask": 14,
+   "buttons": "3+4",
+   "motbin_move": "Co_R_clk00L",
+   "motbin_id": 1621,
+   "anim": "naco_sylrk1(DVD)",
+   "bank": "common",
+   "clip": 43,
+   "damage": 12,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x10f",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_ASI00R",
+    "crouch": "cDm_ASI00R",
+    "counter_hit": "sDm_ASI00R",
+    "crouch_counter_hit": "cDm_ASI00R",
+    "left": "sDm_ASIL0R",
+    "right": "sDm_ASIR0R",
+    "backturned": "sDm_ASI00L",
+    "block": "sGrd_lR16",
+    "crouch_block": "cGrd_lR03",
+    "hit_condition_damage": 12
+   },
+   "wh_notation": "BT.d+3+4"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "dir_mask": 1008,
+   "buttons": "1+2",
+   "motbin_move": "Kg_Tnrpsp",
+   "motbin_id": 1725,
+   "anim": "ozkg_brari02(DVD)",
+   "bank": "rotsm",
+   "clip": 476,
+   "damage": 50,
+   "first_active": 26,
+   "last_active": 30,
+   "hitlevel": "0x806",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "dw_rarixk",
+    "crouch": "dw_rarixk",
+    "counter_hit": "dw_rarixk",
+    "crouch_counter_hit": "dw_rarixk",
+    "left": "dw_rariLxk",
+    "right": "dw_rariRxk",
+    "backturned": "dw_raribxk",
+    "block": "sGrd_YB05",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 50
+   },
+   "wh_notation": "BT.1+2"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "dir_mask": 1008,
+   "buttons": "3+4",
+   "motbin_move": "Kg_fstep",
+   "motbin_id": 1557,
+   "anim": "sukg_feste(DVD)",
+   "bank": "rotsm",
+   "clip": 320,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x0",
+   "req": [
+    [
+     217,
+     2
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": null,
+    "crouch": null,
+    "counter_hit": null,
+    "crouch_counter_hit": null,
+    "left": null,
+    "right": null,
+    "backturned": null,
+    "block": null,
+    "crouch_block": null,
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.3+4"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+4",
+   "dir_mask": 1008,
+   "buttons": "1+4",
+   "motbin_move": "Kg_BMSP00",
+   "motbin_id": 1588,
+   "anim": "Mkg_Bmsp(DVD)",
+   "bank": "rotsm",
+   "clip": 351,
+   "damage": 30,
+   "first_active": 41,
+   "last_active": 47,
+   "hitlevel": "0x707",
+   "req": [
+    [
+     217,
+     2
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_Msp00_",
+    "crouch": "sDm_Msp00_",
+    "counter_hit": "sDm_Msp00_",
+    "crouch_counter_hit": "sDm_Msp00_",
+    "left": "sDm_Msp00_",
+    "right": "sDm_Msp00_",
+    "backturned": "sDm_Msp00_",
+    "block": "sGrd_hM00",
+    "crouch_block": "sDw_KAO00_",
+    "hit_condition_damage": 30
+   },
+   "wh_notation": "BT.1+4"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+1",
+   "dir_mask": 14,
+   "buttons": "1",
+   "motbin_move": "Co_R_clp00R",
+   "motbin_id": 1618,
+   "anim": "skco_r_shalp(DVD)",
+   "bank": "common",
+   "clip": 36,
+   "damage": 10,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x41f",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch_counter_hit": "cDm_KAO00M",
+    "left": "sDm_HARL0M",
+    "right": "sDm_HARR0M",
+    "backturned": "sDm_KOS00M",
+    "block": "sGrd_mM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 10
+   },
+   "wh_notation": "BT.d+1"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+2",
+   "dir_mask": 14,
+   "buttons": "2",
+   "motbin_move": "Co_R_clp00R",
+   "motbin_id": 1618,
+   "anim": "skco_r_shalp(DVD)",
+   "bank": "common",
+   "clip": 36,
+   "damage": 10,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x41f",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch_counter_hit": "cDm_KAO00M",
+    "left": "sDm_HARL0M",
+    "right": "sDm_HARR0M",
+    "backturned": "sDm_KOS00M",
+    "block": "sGrd_mM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 10
+   },
+   "wh_notation": "BT.d+2"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3",
+   "dir_mask": 14,
+   "buttons": "3",
+   "motbin_move": "Co_R_crk00R",
+   "motbin_id": 1622,
+   "anim": "Bco_r_syafuk(DVD)",
+   "bank": "common",
+   "clip": 44,
+   "damage": 12,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x10f",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_ASI00L",
+    "crouch": "cDm_ASI00L",
+    "counter_hit": "sDm_ASI00L",
+    "crouch_counter_hit": "cDm_ASI00L",
+    "left": "sDm_ASIL0L",
+    "right": "sDm_ASIR0L",
+    "backturned": "sDm_ASI00R",
+    "block": "sGrd_lL00",
+    "crouch_block": "cGrd_lL16",
+    "hit_condition_damage": 12
+   },
+   "wh_notation": "BT.d+3"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+4",
+   "dir_mask": 14,
+   "buttons": "4",
+   "motbin_move": "Kg_R_loDrop",
+   "motbin_id": 1623,
+   "anim": "mokg_bkdropk(DVD)",
+   "bank": "rotsm",
+   "clip": 381,
+   "damage": 20,
+   "first_active": 22,
+   "last_active": 24,
+   "hitlevel": "0x10f",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_Fjn40C",
+    "crouch": "sDm_Fjn40C",
+    "counter_hit": "sDw_utuharai_r",
+    "crouch_counter_hit": "sDw_utuharai_r",
+    "left": "sDm_FjnL0C",
+    "right": "sDm_FjnR0C",
+    "backturned": "sDm_FjnB40C",
+    "block": "sGrd_lR00",
+    "crouch_block": "cGrd_lR03",
+    "hit_condition_damage": 20
+   },
+   "wh_notation": "BT.d+4"
+  },
+  {
+   "notation": "BT.b|n|f+1",
+   "dir_mask": 112,
+   "buttons": "1",
+   "motbin_move": "Co_R_lp00R",
+   "motbin_id": 1552,
+   "anim": "ta_r_rp_100(DVD)",
+   "bank": "common",
+   "clip": 69,
+   "damage": 15,
+   "first_active": 8,
+   "last_active": 8,
+   "hitlevel": "0x512",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch_counter_hit": "sDm_KAO30M",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p20",
+    "block": "sGrd_hM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 15
+   },
+   "wh_notation": "BT.1"
+  },
+  {
+   "notation": "BT.b|n|f+2",
+   "dir_mask": 112,
+   "buttons": "2",
+   "motbin_move": "Co_R_lp00R",
+   "motbin_id": 1552,
+   "anim": "ta_r_rp_100(DVD)",
+   "bank": "common",
+   "clip": 69,
+   "damage": 15,
+   "first_active": 8,
+   "last_active": 8,
+   "hitlevel": "0x512",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch_counter_hit": "sDm_KAO30M",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p20",
+    "block": "sGrd_hM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 15
+   },
+   "wh_notation": "BT.2"
+  },
+  {
+   "notation": "BT.b|n|f+3",
+   "dir_mask": 112,
+   "buttons": "3",
+   "motbin_move": "Kg_kinlk00",
+   "motbin_id": 1747,
+   "anim": "Ckg_kin(DVD)",
+   "bank": "rotsm",
+   "clip": 496,
+   "damage": 18,
+   "first_active": 13,
+   "last_active": 14,
+   "hitlevel": "0x200217",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "aDw_vertical",
+    "crouch": "aDw_vertical",
+    "counter_hit": null,
+    "crouch_counter_hit": null,
+    "left": "aDw_vertical",
+    "right": "aDw_vertical",
+    "backturned": "aDw_vertical",
+    "block": null,
+    "crouch_block": null,
+    "hit_condition_damage": 18
+   },
+   "wh_notation": "BT.3"
+  },
+  {
+   "notation": "BT.b|n|f+4",
+   "dir_mask": 112,
+   "buttons": "4",
+   "motbin_move": "Co_R_rk00R",
+   "motbin_id": 1556,
+   "anim": "naco_rfurik(DVD)",
+   "bank": "common",
+   "clip": 42,
+   "damage": 18,
+   "first_active": 10,
+   "last_active": 10,
+   "hitlevel": "0x512",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDw_KAO00_",
+    "crouch": "sDw_KAO00_",
+    "counter_hit": "sDw_KAO00_",
+    "crouch_counter_hit": "sDw_KAO00_",
+    "left": "sDw_KAO00_",
+    "right": "sDw_KAO00_",
+    "backturned": "sDw_KAO00_",
+    "block": "sGrd_hL00",
+    "crouch_block": "cGrd_lL00",
+    "hit_condition_damage": 18
+   },
+   "wh_notation": "BT.4"
+  },
+  {
+   "notation": "BT.u/f+1",
+   "dir_mask": 512,
+   "buttons": "1",
+   "motbin_move": "Co_jpRlp00F",
+   "motbin_id": 1488,
+   "anim": "Bco_sjplp_rn(DVD)",
+   "bank": "rotsm",
+   "clip": 256,
+   "damage": 12,
+   "first_active": 18,
+   "last_active": 18,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "dwup_hei_xe",
+    "crouch": "dwup_hei_xU",
+    "counter_hit": null,
+    "crouch_counter_hit": null,
+    "left": "dwup_heiL_xe",
+    "right": "dwup_heiR_xe",
+    "backturned": "dwup_heiB_xe",
+    "block": null,
+    "crouch_block": null,
+    "hit_condition_damage": 12
+   },
+   "wh_notation": "BT.u/f+1"
+  },
+  {
+   "notation": "BT.u/f+2",
+   "dir_mask": 512,
+   "buttons": "2",
+   "motbin_move": "sJUMPrrp03F_",
+   "motbin_id": 67,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/f+2"
+  },
+  {
+   "notation": "BT.u/f+3",
+   "dir_mask": 512,
+   "buttons": "3",
+   "motbin_move": "Co_jpRlk00F_",
+   "motbin_id": 68,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/f+3"
+  },
+  {
+   "notation": "BT.u/f+4",
+   "dir_mask": 512,
+   "buttons": "4",
+   "motbin_move": "Co_jpRrk00F_",
+   "motbin_id": 69,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/f+4"
+  },
+  {
+   "notation": "BT.u/b+1",
+   "dir_mask": 128,
+   "buttons": "1",
+   "motbin_move": "Co_jpRlp00B",
+   "motbin_id": 1489,
+   "anim": "Bco_sjplp_rn(DVD)",
+   "bank": "rotsm",
+   "clip": 256,
+   "damage": 12,
+   "first_active": 18,
+   "last_active": 18,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "dwup_hei_xe",
+    "crouch": "dwup_hei_xU",
+    "counter_hit": null,
+    "crouch_counter_hit": null,
+    "left": "dwup_heiL_xe",
+    "right": "dwup_heiR_xe",
+    "backturned": "dwup_heiB_xe",
+    "block": null,
+    "crouch_block": null,
+    "hit_condition_damage": 12
+   },
+   "wh_notation": "BT.u/b+1"
+  },
+  {
+   "notation": "BT.u/b+2",
+   "dir_mask": 128,
+   "buttons": "2",
+   "motbin_move": "sJUMPrrp03B_",
+   "motbin_id": 64,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/b+2"
+  },
+  {
+   "notation": "BT.u/b+3",
+   "dir_mask": 128,
+   "buttons": "3",
+   "motbin_move": "Co_jpRlk00B_",
+   "motbin_id": 65,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/b+3"
+  },
+  {
+   "notation": "BT.u/b+4",
+   "dir_mask": 128,
+   "buttons": "4",
+   "motbin_move": "Co_jpRrk00B_",
+   "motbin_id": 66,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u/b+4"
+  },
+  {
+   "notation": "BT.u+1",
+   "dir_mask": 256,
+   "buttons": "1",
+   "motbin_move": "Co_jpRlp00",
+   "motbin_id": 1487,
+   "anim": "Bco_sjplp_rn(DVD)",
+   "bank": "rotsm",
+   "clip": 256,
+   "damage": 12,
+   "first_active": 18,
+   "last_active": 18,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "dwup_hei_xe",
+    "crouch": "dwup_hei_xU",
+    "counter_hit": null,
+    "crouch_counter_hit": null,
+    "left": "dwup_heiL_xe",
+    "right": "dwup_heiR_xe",
+    "backturned": "dwup_heiB_xe",
+    "block": null,
+    "crouch_block": null,
+    "hit_condition_damage": 12
+   },
+   "wh_notation": "BT.u+1"
+  },
+  {
+   "notation": "BT.u+2",
+   "dir_mask": 256,
+   "buttons": "2",
+   "motbin_move": "sJUMPr00H_",
+   "motbin_id": 61,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u+2"
+  },
+  {
+   "notation": "BT.u+3",
+   "dir_mask": 256,
+   "buttons": "3",
+   "motbin_move": "Co_jpRlk00_",
+   "motbin_id": 62,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u+3"
+  },
+  {
+   "notation": "BT.u+4",
+   "dir_mask": 256,
+   "buttons": "4",
+   "motbin_move": "Co_jpRrk00_",
+   "motbin_id": 63,
+   "anim": "Bco_newjump2(DVD)",
+   "bank": "common",
+   "clip": 137,
+   "damage": 0,
+   "first_active": 0,
+   "last_active": 0,
+   "hitlevel": "0x217",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "___________",
+    "crouch": "___________",
+    "counter_hit": "___________",
+    "crouch_counter_hit": "___________",
+    "left": "___________",
+    "right": "___________",
+    "backturned": "___________",
+    "block": "___________",
+    "crouch_block": "___________",
+    "hit_condition_damage": 0
+   },
+   "wh_notation": "BT.u+4"
+  },
+  {
+   "notation": "BT.1+4",
+   "dir_mask": 0,
+   "buttons": "1+4",
+   "motbin_move": "Kg_BMSP00",
+   "motbin_id": 1588,
+   "anim": "Mkg_Bmsp(DVD)",
+   "bank": "rotsm",
+   "clip": 351,
+   "damage": 30,
+   "first_active": 41,
+   "last_active": 47,
+   "hitlevel": "0x707",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "reaction": {
+    "default": "sDm_Msp00_",
+    "crouch": "sDm_Msp00_",
+    "counter_hit": "sDm_Msp00_",
+    "crouch_counter_hit": "sDm_Msp00_",
+    "left": "sDm_Msp00_",
+    "right": "sDm_Msp00_",
+    "backturned": "sDm_Msp00_",
+    "block": "sGrd_hM00",
+    "crouch_block": "sDw_KAO00_",
+    "hit_condition_damage": 30
+   },
+   "wh_notation": "BT.1+4"
+  }
+ ],
+ "rows": [
+  {
+   "notation": "BT.u/b+2+4",
+   "req": [
+    [
+     217,
+     6
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "___________"
+  },
+  {
+   "notation": "BT.u/f+2+4",
+   "req": [
+    [
+     217,
+     6
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "___________"
+  },
+  {
+   "notation": "BT.1+3",
+   "req": [
+    [
+     609,
+     146
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": null,
+   "unknown": [
+    [
+     609,
+     146
+    ]
+   ],
+   "to": "ThrmvBB2_L0i"
+  },
+  {
+   "notation": "BT.1+3",
+   "req": [
+    [
+     609,
+     165
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": null,
+   "unknown": [
+    [
+     609,
+     165
+    ]
+   ],
+   "to": "ThrmvBB2_L0i"
+  },
+  {
+   "notation": "BT.1+3",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "ThrmvBB2_L0"
+  },
+  {
+   "notation": "BT.2+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "ThrmvBB2_R0"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+1+2",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_clp00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3+4",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_clk00L"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3+4",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_clk00L"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+1+2",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_clp00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_clk00L"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     217,
+     52
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     217,
+     14
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     217,
+     59
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     217,
+     20
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+2",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_Tnrpsp"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     22
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     15
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     3
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     47
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     2
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     19
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     217,
+     55
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+3+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_fstep"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+4",
+   "req": [
+    [
+     217,
+     2
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_BMSP00"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+4",
+   "req": [
+    [
+     217,
+     47
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_BMSP00"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+1+4",
+   "req": [
+    [
+     217,
+     14
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_BMSP00"
+  },
+  {
+   "notation": "BT.b|n|f|u/b|u|u/f+2+3",
+   "req": [
+    [
+     217,
+     14
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_BMSP00"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+1",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_clp00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+2",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_clp00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_crk00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+4",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_R_loDrop"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+3",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_crk00R"
+  },
+  {
+   "notation": "BT.d/b|d|d/f+4",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_R_loDrop"
+  },
+  {
+   "notation": "BT.b|n|f+1",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_lp00R"
+  },
+  {
+   "notation": "BT.b|n|f+2",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_lp00R"
+  },
+  {
+   "notation": "BT.b+3",
+   "req": [
+    [
+     217,
+     5
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_lk00L"
+  },
+  {
+   "notation": "BT.b|n|f+3",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_kinlk00"
+  },
+  {
+   "notation": "BT.b|n|f+3",
+   "req": [
+    [
+     217,
+     47
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Kg_kinlk00"
+  },
+  {
+   "notation": "BT.b|n|f+3",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_kinlk00"
+  },
+  {
+   "notation": "BT.b|n|f+4",
+   "req": [
+    [
+     217,
+     10
+    ],
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "Co_R_rk00R"
+  },
+  {
+   "notation": "BT.b|n|f+4",
+   "req": [
+    [
+     81,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_R_rk00R"
+  },
+  {
+   "notation": "BT.u/f+1",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlp00F"
+  },
+  {
+   "notation": "BT.u/f+2",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "___________"
+  },
+  {
+   "notation": "BT.u/f+2",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "sJUMPrrp03F_"
+  },
+  {
+   "notation": "BT.u/f+3",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlk00F_"
+  },
+  {
+   "notation": "BT.u/f+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRrk00F_"
+  },
+  {
+   "notation": "BT.u/b+1",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlp00B"
+  },
+  {
+   "notation": "BT.u/b+2",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "___________"
+  },
+  {
+   "notation": "BT.u/b+2",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "sJUMPrrp03B_"
+  },
+  {
+   "notation": "BT.u/b+3",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlk00B_"
+  },
+  {
+   "notation": "BT.u/b+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRrk00B_"
+  },
+  {
+   "notation": "BT.u+1",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlp00"
+  },
+  {
+   "notation": "BT.u+2",
+   "req": [
+    [
+     217,
+     46
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": false,
+   "unknown": null,
+   "to": "sJUMPr00H_"
+  },
+  {
+   "notation": "BT.u+2",
+   "req": [
+    [
+     225,
+     0
+    ],
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "sJUMPr00H_"
+  },
+  {
+   "notation": "BT.u+3",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRlk00_"
+  },
+  {
+   "notation": "BT.u+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Co_jpRrk00_"
+  },
+  {
+   "notation": "BT.1+4",
+   "req": [
+    [
+     72,
+     0
+    ]
+   ],
+   "decided": true,
+   "unknown": null,
+   "to": "Kg_BMSP00"
+  }
+ ]
+}
