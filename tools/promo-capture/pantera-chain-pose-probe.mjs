@@ -33,10 +33,14 @@ async function pressOne(tok) {
   for (const k of btns) await key(page, k, true); await frame(page, S);
   for (const k of btns) await key(page, k, false); for (const k of dirs) await key(page, k, false); }
 const idle = await body();
-for (const tok of C.start.split(',')) await pressOne(tok);
+// opponent posture and string starters, as in pantera-chain-throws.mjs (2026-12-09): oppCrouch, oppAir, startGap
+if (C.oppCrouch) { await page.evaluate(() => window.__game.p2.tryCrouch(true)); for (let k = 0; k < 4; k++) await frame(page, S); }
+if (C.oppAir) { await page.evaluate(() => window.__game.p2.tryJump()); for (let k = 0; k < C.oppAir; k++) await frame(page, S); }
+{ let first = true; for (const tok of C.start.split(',')) { if (!first) for (let k = 0; k < (C.startGap || 0); k++) await frame(page, S); first = false; await pressOne(tok); } }
 const rows = [], path = []; let c = -1, linkIdx = 0, lastMotion = null, n = 0;
 const shoot = async (b) => { if (c >= 0 && process.env.POSE_SHOTS) { await page.screenshot({ path: OUT.replace(/\.json$/, `-${n}.png`) }); b.shot = n++; } };
 for (let f = 0; f < 1400; f++) {
+  if (C.oppCrouch && c < 0) await page.evaluate(() => window.__game.p2.tryCrouch(true));
   await frame(page, S); const b = await body(); b.f = f;
   if (b.motion && !b.esc && b.motion !== lastMotion) { path.push(b.motion); lastMotion = b.motion; b.linkStart = true; if (c < 0) c = f; }
   await shoot(b); rows.push(b);
