@@ -19,6 +19,7 @@ await page.evaluate(() => { const g = window.__game; g.p1.root.position.set(-0.6
 for (let i = 0; i < 20; i++) await frame(page, S);
 const body = () => page.evaluate(() => { const g = window.__game, f = g.p1, d = g.p2;
   const clips = []; const m = f.mixer; if (m && m._actions) for (const a of m._actions) if (a.isRunning() && a.getEffectiveWeight() > 0.05) clips.push([a.getClip().name, +a.time.toFixed(4), +a.getEffectiveWeight().toFixed(3)]);
+  if (f._t3current) { const a = f._t3current; clips.push([a.getClip().name, +a.time.toFixed(4), 1]); } // the T7 clip plays as the t3current action
   const bones = {}; f.root.updateWorldMatrix(true, true);
   f.root.traverse((o) => { if (o.isBone) { const e = o.matrixWorld.elements; bones[o.name] = [+e[12].toFixed(4), +e[13].toFixed(4), +e[14].toFixed(4)]; } });
   const q = f.root.quaternion;
