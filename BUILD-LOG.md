@@ -76,3 +76,17 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
   - There is no floor fix-up yet.
 - No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
 
+
+## 2026-12-09 (7:40 PM CST) Pantera grapples step 4: the remaining King T7 chain throws (feat/t7-chain-rest-20261209)
+- **Wired from the T7 data:** RSSB d/f+2+4 and its tree (Power Bomb > Giant Swing 87 / Muscle Buster 92, Manhattan >
+  Victory Bomb > Giant Swing 98, crouching starters); Jaguar Step 3+4,1+4 / 3+4,2+3 with the TTT trees; Pile Driver
+  n,d,d/f,f+1 (Boston Crab 45); crouch throws (Knuckle Bomb); air throws (Double Heel Hold d+1+3 / d+2+4 > Flapjack /
+  Giant Swing). The Pile Driver and 3+4,1+4 slots moved off their T3-style rows.
+- **Fixes:** the air throws whiffed because runtime moves carry tekkenInput, not input, so `_t7AirThrowable` now reads
+  t7_throw.situations. The JGS harness starters needed a startGap, because the second chord merged into 3+4.
+- **Harness:** 17/18 PASS. **FBIK:** 12 cases, worst joint 0.0001 m (gate 0.03 m). Proof:
+  docs/proof/2026-12-09/pantera-chain-rest/. Doc: docs/handoffs/PANTERA-CHAIN-REST-2026-12-09.md.
+- **Open:** Pile Driver > Face Buster deals 35 in game, against 70 in the inventory and 65 on geppo. It is flagged for
+  a T7 in-game check and left unchanged. Ultimate Tackle is not done (it needs an exporter button-cancel chain walk).
+  Release separation is up to 0.71 m. Tests: t7-chain-rest 6/6, T7 throw tests 27/27.
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
