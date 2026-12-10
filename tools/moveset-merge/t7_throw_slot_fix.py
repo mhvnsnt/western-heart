@@ -166,9 +166,16 @@ def throw_findings(fid, t7dir, inputs=None, keep=()):
             continue
         plain = [e for e in lst if not e.get('requires') and e['situations'].get('front')]
         e = plain[0] if plain else next((x for x in lst if x['situations'].get('front')), None)
+        # 2026-12-09: a throw with no standing front pair but a crouching / airborne one (King's d+1+3 / d+2+4: Knuckle
+        # Bomb vs a croucher, Double Heel Hold vs an airborne receiver) slots on that pair
+        rep = 'front'
         if not e:
-            continue  # no standing front pair (crouching-only throws): reported, never slotted
-        at, fr = e['attempt'], e['situations']['front']
+            for rep in ('front_crouch', 'air_front_faceup'):
+                e = next((x for x in lst if not x.get('requires') and x['situations'].get(rep)), None)
+                if e: break
+        if not e:
+            continue  # no front, crouching or air pair: reported, never slotted
+        at, fr = e['attempt'], e['situations'][rep]
         key = inp + '~t7.throw'
         row = {'name': 'KING T7 %s (%s)' % (fr['motion']['name'], at['name']), 'input': inp,
                'startup': round(at['first_active'] / 60, 4), 'active': round((at['last_active'] - at['first_active'] + 1) / 60, 4),

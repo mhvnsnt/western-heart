@@ -14,7 +14,9 @@ const { browser, page, errors } = await launch({ width: 640, height: 360 });
 await startFight(page, 'pantera', 'zen');
 if (process.env.PARITY_TRACE) await page.evaluate(() => { const g = window.__game; const P = Object.getPrototypeOf(g.p2); const orig = P.receiveHit; window.__hits = [];
   P.receiveHit = function (move, attacker, ...rest) { const p = attacker && attacker._atkPlan; const hp0 = this.hp; const st = this.state; const r = orig.call(this, move, attacker, ...rest);
-    window.__hits.push({ dmg: +(hp0 - this.hp).toFixed(2), r, defState: st, moveDamage: move && move.damage, moveKey: move && move.moveKey, planOk: !!p && p.id === attacker._attackId, kind: p && p.kind, t7damage: p && p.t7damage, maxT: attacker._maxT, vt: attacker._vtriggerT, vb: attacker._vbreakT, kindle: !!attacker.kindle, onGround: this.onGround }); return r; }; });
+    window.__hits.push({ dmg: +(hp0 - this.hp).toFixed(2), r, defState: st, moveDamage: move && move.damage, moveKey: move && move.moveKey, planOk: !!p && p.id === attacker._attackId, kind: p && p.kind, t7damage: p && p.t7damage, maxT: attacker._maxT, vt: attacker._vtriggerT, vb: attacker._vbreakT, kindle: !!attacker.kindle, onGround: this.onGround,
+      // defender's reaction right after the hit (turnaround 2026-12-09): WH state + airborne, vs the T7 reaction list
+      after: this.state, launched: !!this._juggle || (this.vy > 0 && !this.onGround), launch: !!(move && move.launch), knock: move && move.knock }); return r; }; });
 const clipsNow = () => page.evaluate(() => { const f = window.__game.p1, m = f.mixer; const out = [];
   if (m && m._actions) for (const a of m._actions) if (a.isRunning() && a.getEffectiveWeight() > 0.05) out.push(a.getClip().name);
   if (f._t3current) out.push(f._t3current.getClip().name); if (f.state === 'tekgraph' && f._t7gRec) out.push('T7G:' + f._t7gRec.name);

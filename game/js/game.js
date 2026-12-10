@@ -402,6 +402,12 @@ export class Game {
     this.p1.facing = 1; this.p1._faceY = Math.PI / 2; this.p1.lean.rotation.y = Math.PI / 2;
     this.p2.facing = -1; this.p2._faceY = -Math.PI / 2; this.p2.lean.rotation.y = -Math.PI / 2;
     this.p1.state = 'idle'; this.p2.state = 'idle';
+    // T7 SHOW CLIPS (STEP6): no win pose / intro carries into a new round; the match's first round plays each
+    // fighter's real T7 round intro (fighter.js playIntroPose; 0 s when the bank has none) and FIGHT! waits for it.
+    if (this.p1.endShow) this.p1.endShow();
+    if (this.p2.endShow) this.p2.endShow();
+    const _introSec = this.round === 1 && !this.tagMatch
+      ? Math.max(this.p1.playIntroPose ? this.p1.playIntroPose() : 0, this.p2.playIntroPose ? this.p2.playIntroPose() : 0) : 0;
     // Round reset is also a clean break from any in-progress attack: never let
     // a latched attackName (e.g. 'surge') stick the Soul Surge aura on.
     this.p1.attack = null; this.p1.attackName = null;
@@ -439,8 +445,10 @@ export class Game {
       // ANNOUNCER (2026-10-30): FIGHT! call on the round open, alongside the bell.
       voice.announce('fight');
       this.roundState = 'fight';
+      if (this.p1.endShow) this.p1.endShow();
+      if (this.p2.endShow) this.p2.endShow();
       this.input.enable(true);
-    }, 1100);
+    }, Math.max(1100, Math.round(_introSec * 1000)));
   }
 
   pause(on) { this.paused = on; }
@@ -872,7 +880,7 @@ export class Game {
         attacker.registerHit();
         // Stream 6: throws enter the breakable throw-lock instead of
         // landing instantly. Throws whiff against airborne opponents.
-        if (hb.move.isGrab && defender.onGround && defender.state !== 'thrown' &&
+        if (hb.move.isGrab && (defender.onGround || defender._t7AirThrowable(hb.move)) && defender.state !== 'thrown' &&
             defender.state !== 'throwing') {
           defender.startThrowLock(hb.move, attacker);
           // Paired throw (startThrowLock bound the file pair):

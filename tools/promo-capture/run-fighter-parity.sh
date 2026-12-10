@@ -5,6 +5,7 @@
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 F=$1; DIR=$2; OUT=$3; N=${4:-4}; mkdir -p "$OUT"
+OUT=$(cd "$OUT" && pwd)
 PACK="$HERE/../../game/assets/anim/t7/$DIR/moves.pack.json"
 # a code shared by several fighters gives each its own pack (t7_fighter_wire.py: moves.<fighter>.pack.json)
 [ -f "$HERE/../../game/assets/anim/t7/$DIR/moves.$F.pack.json" ] && PACK="$HERE/../../game/assets/anim/t7/$DIR/moves.$F.pack.json"

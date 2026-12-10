@@ -1,3 +1,6 @@
+## 2026-12-09 (10:36 PM CST) Pantera STEP6: King T7 round intros, win poses and card photo (feat/t7-pantera-show-20261209)
+Pantera's real King T7 show motions are in as SHOW clips of the t7_king bank. They are kg_s00..kg_s04 (round intros) and kg_w00 / kg_w01 (win poses), kinrotsm 1131..1137, copied frame for frame by tools/anim/t7_show_bank.py. The anim gate keeps them out of FIGHT. createT3ShowActions makes them INTRO_OUTRO actions through the new crossover slots intro_t7 / win_t7. Round 1 plays a random intro on each fighter, and FIGHT! waits for it. A round win plays kg_w00 or kg_w01 once and holds the last frame. The clip's own root travel moves the body's visual offset. Automated browsers skip intros unless window.__whSkipIntroPoses = false. New card photo: Pantera's own model on the kg_w00 last frame, rendered by the game and black/white matted, in game/assets/portraits/pantera.png and game/ui-wh/portraits/pantera_bust.png. Proof: docs/proof/2026-12-09/pantera-show/ (7 T7-vs-WH MP4s, still sheet, per-joint metrics: worst joint after the crossfade 0.14-0.15 m, rig proportion; round-flow timing; card renders). Handoff: docs/handoffs/PANTERA-SHOW-2026-12-09.md.
+
 ## 2026-12-04 (11:58 AM CST) Community T7 pipeline research + King head-to-head (docs + native harness, no game change)
 docs/handoffs/COMMUNITY-T7-PIPELINE-2026-12-04.md: TKMovesets2 (Kiloutre, GPL-3.0, 1.3.1) is the community standard; the RE repo already holds all 57 T7 motbins + rotsm.arc it reads, so the full roster runs offline. New tools/anim/tkmovesets2/native/ (build.sh clones upstream and builds tkm_pose on Linux from TAnimUtils::ParseAnimation0x64 + AnimPreview::Pose; compare_bake.py). Head-to-head on King rotsm_574/575 (Kg_FLnage00_n/_y) and rotsm_315 (Kg_rp00): decoder identical (max 0.0001 deg) and mannequin pose identical (max 0.000012 m) to our bake. So the throw-pose mismatch is downstream, in the runtime rig retarget. Includes a roster source table and a one-command batch plan with a time estimate.
 
@@ -43,3 +46,68 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
 - New `tools/moveset-merge/t7_fighter_wire.py` generalizes the Pantera <- King wiring for any code in `tools/anim/t7_codes.json`. It adds the base's missing neutral presses and motbin-walked strings as rows with exact T7 damage and first active frame (existing rows and canon extras unchanged, appended as text so every old byte stays). It resolves with `t7_move_resolve.py --strings --motions`, packs clips from the roster batch `graph-clips/` (no rebake), and writes `<dir>/wire.json`.
 - Yukihyo: +25 rows, 68 moves wired, 47 clips (`aki/moves.pack.json`). Demonio: +34 rows, 76 moves, 53 clips (`jin/moves.demonio.pack.json`).
 - Runtime (generic tables only): T7_STANCES and T7_MOVES entries, T7_EXACT_DAMAGE ids. Throws stay on the existing path until the King-only `t7-throw-clips.js` table is made per fighter (after #1881 and #1878, Pantera lane).
+## 2026-12-04 (12:45 PM CST) Pantera T7 throw pose fix (receiver lift + hand contact)
+- Cause (measured, docs/proof/2026-12-04/pantera-throw-pose-fix/README.md): the retarget scales each clip's hips-height track by that rig's own hip ratio, so a receiver lifted by Pantera sat 0.4-0.5 m under the T7 lift and Pantera's hands missed the receiver (Giant Swing gap 0.28 vs T7 0.15 m). Decoder/pose layer ruled out (TKMovesets2 head-to-head identical).
+- Fix (UE5 Contextual Animation / Motion Warping method + Two Bone IK contact): `fighter.js _applyT7PairWarp` drives the receiver's hips height in the thrower's space at the thrower's scale while the T7 receiver hips are above standing (smoothstep over 0.15 m), own scale when grounded; thrower hands pulled to the receiver's T7-relative grab joint on T7 contact frames, capped 0.15 m (`throws/contacts.json` from `tools/anim/t7_throw_contacts.py`). No model/bone/arena change.
+- Before -> after: 2+4 lift receiver hips median 0.41 -> 0.14 m, head 0.44 -> 0.19; Giant Swing lift hips 0.39 -> 0.19, hand gap |WH-T7| 0.145 -> 0.052; 1+3 hand gap |WH-T7| 0.048 -> 0.016. Side-by-side MP4s + reel in the proof dir.
+## 2026-12-04 (11:00 AM CST) Pantera grapples step 3: King T7 chain throws, Arm Breaker chain (feat/t7-chain-arm-breaker-20261204)
+- #1877 (T7 throws part 2 PR B + damage remainder fix) merged as f098b6a4c2413893ef05eb9b3a37d7b207391bd4; https://western-heart.pages.dev/deploy-manifest.json ref = f098b6a4c2413893ef05eb9b3a37d7b207391bd4.
+- `t7_graph_import.py --reactions` 'chains' (100 links), 154 clips baked (0 failed), `t7_throw_pairs_export.py --via Kg_shoryu01=*+1+4 --chain-roots Kg_com01_n` -> pairs.json 'chains'; runtime link matcher in `t7-throw-clips.js` / `fighter.js`; `t7_throw_slot_fix.py --throws --inputs 'f,n,d,D/F+1+4'`.
+- Harness (live keys): CD+1+4 Arm Breaker 20; Triple Arm Breaker 50; Head Jammer > Struggle 65; Chicken Wing > Dragon Sleeper 70; Chicken Wing > Rolling Death Cradle 110 (RDC 26 partials + 44 end link = 70); wrong input and late input (f70 > f67) stay on Arm Breaker (20); break 1 escapes, wrong break 2 lands 50. Proof: docs/proof/2026-12-04/pantera-chain-throws/.
+- Throw tests 44/44 (t3 8, chain 5, clips 9, remainder 3, default 6, throw-chain 9, victim-pair 4). Honest Hold stays on 1+4 / P+K; no T3 King on Pantera; no arena, lighting, model or bone changes.
+
+## 2026-12-09 (4:00 PM CST) Pantera grapples step 3: King T7 Reverse Arm Slam chain (feat/t7-chain-ras-20261204)
+- d/f+1+3 = T7 Reverse Arm Slam (Kg_hadoh02B lunge, f20 state-cancel into Thrmv_B2_04, T7 32F, 22 dmg) via `t7_throw_pairs_export.py --hop`; 11 chain links from Kg_Wgyak_n (Backdrop / German Suplex / Power Bomb / Cannonball Buster / Manhattan Drop / Victory Bomb / Giant Swing / Muscle Buster).
+- Harness 14/14 PASS (damage paths 22/37/99/104/110/115/99/104 = geppopotamus; wrong + late input stay on RAS; break 1 escapes, wrong break keeps it). Proof: docs/proof/2026-12-04/pantera-chain-ras/ (results.json, 2 HUD-off stills sheets, 2 T7-vs-WH MP4s, SHA256SUMS). Tools: tools/promo-capture/pantera-chain-pose-probe.mjs, tools/promo-capture/throw-pose/make_chain_video.py.
+- Side-by-sides are on the #1881 pose path; the full-body pose match is the next PR (feat/t7-throw-fbik-20261209). No arena, lighting, model or bone changes; no T3 King on Pantera.
+
+## 2026-12-09 (5:30 PM CST) T7 throws: full-body pose match (UE5 IK Retargeter global chains + Full Body IK, Contextual Animation pairing) (feat/t7-throw-fbik-20261209)
+- **New solver:** game/js/t7-fbik.js. solveT7FullBody(bones, t7World, { hips }) is a generic per-rig solve that any
+  fighter can call. The reference per rig is King's T7 FK in the shared pair scene at the thrower's scale, with each
+  bone at the WH rig's own length. Pelvis and chest groups are carried by the T7 group frame. The receiver's hips use
+  its own scale while grounded and the thrower's while lifted.
+- **Wiring:** fighter.js runs the solve after every fighter update. An earlier once-per-pair gate drifted out of
+  phase on chain links, which left the receiver 0.2-0.5 m off; this is fixed. Roots are driven at the thrower scale
+  (t7PairPos(..., s)). Toggles: window.__whT7Fbik = false gives the old path; window.__whT7Contact = true applies
+  the hand IK, which by default is measure-only.
+- **Gate:** every joint of both fighters ≤ 0.03 m on every pair frame. Worst joint is 0.0001 m on 1+3, 2+4, d/f+2+3,
+  d/b+2+3, u/b+1+2, u+1+2, Giant Swing, b,n,f+1+2, the Arm Breaker > Chicken Wing > RDC chain and the RAS > Backdrop >
+  German > Power Bomb > Giant Swing chain. The #1881 path measured 1.33-2.66 m max and 0.36-0.51 m median on the
+  same reference.
+- **Proof:** docs/proof/2026-12-09/pantera-throw-fbik/ (README, summary.json, per-joint metrics JSON, overlays,
+  T7-vs-WH MP4s, SHA256SUMS). Tools: tools/promo-capture/throw-pose/fbik_compare.py, plus FBIK and fb support in both
+  pose probes. Tests: test/t7-fbik.test.mjs (6/6).
+- **Caveats:**
+  - The receiver's worst joint is 0.39-0.62 m off against the raw T7 scene, because of rig proportions.
+  - The thrower's hands miss the grab points by about 0.3 m on 2+4.
+  - There is no floor fix-up yet.
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
+
+
+## 2026-12-09 (7:40 PM CST) Pantera grapples step 4: the remaining King T7 chain throws (feat/t7-chain-rest-20261209)
+- **Wired from the T7 data:** RSSB d/f+2+4 and its tree (Power Bomb > Giant Swing 87 / Muscle Buster 92, Manhattan >
+  Victory Bomb > Giant Swing 98, crouching starters); Jaguar Step 3+4,1+4 / 3+4,2+3 with the TTT trees; Pile Driver
+  n,d,d/f,f+1 (Boston Crab 45); crouch throws (Knuckle Bomb); air throws (Double Heel Hold d+1+3 / d+2+4 > Flapjack /
+  Giant Swing). The Pile Driver and 3+4,1+4 slots moved off their T3-style rows.
+- **Fixes:** the air throws whiffed because runtime moves carry tekkenInput, not input, so `_t7AirThrowable` now reads
+  t7_throw.situations. The JGS harness starters needed a startGap, because the second chord merged into 3+4.
+- **Harness:** 17/18 PASS. **FBIK:** 12 cases, worst joint 0.0001 m (gate 0.03 m). Proof:
+  docs/proof/2026-12-09/pantera-chain-rest/. Doc: docs/handoffs/PANTERA-CHAIN-REST-2026-12-09.md.
+- **Open:** Pile Driver > Face Buster deals 35 in game, against 70 in the inventory and 65 on geppo. It is flagged for
+  a T7 in-game check and left unchanged. Ultimate Tackle is not done (it needs an exporter button-cancel chain walk).
+  Release separation is up to 0.71 m. Tests: t7-chain-rest 6/6, T7 throw tests 27/27.
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
+
+## 2026-12-09 (9:55 PM CST) Pantera turnaround: King T7 back-turned moves and throws (feat/t7-turnaround-20261209)
+- **From the motbin:** every back-turned row of Kg_sKAM00_ evaluated with t7graph.js (tools/anim/t7_bt_inventory.mjs
+  -> bt.inventory.json); clips, damage and reaction lists filled by tools/anim/t7_bt_fill.py. 8 BT strikes added
+  (BT.d+1 / d+2 / d+1+2, BT.d+3, BT.d+3+4, BT.u+1 / u/b+1 / u/f+1); reactions on all 15 BT strikes (BT.1+2 and
+  BT.4 knock down, BT.d+4 knocks down on counter hit, the rest hitstun, from T7's unconditional hit condition).
+- **Fixes:** back-turned throws use the self-backturned T7 attempts (ThrmvBB2_L0 / R0) via `_selfBT()`; BT chords with
+  the stick held resolve to their own rows; crouching back-turned keeps BT.
+- **Proof:** strikes 15/15 (clip, T7 damage, reaction), throws 4/4, FBIK worst joint 0.0001 m on both BT throws,
+  King T7 vs WH side-by-side MP4 per strike. docs/proof/2026-12-09/pantera-turnaround/. Doc:
+  docs/handoffs/PANTERA-TURNAROUND-2026-12-09.md.
+- **Open:** requirement 614 (conditional reactions) undecoded; T7 reaction clips not played on the defender; the
+  arena floor break adds 12 on the first centre knockdown (stage event).
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.

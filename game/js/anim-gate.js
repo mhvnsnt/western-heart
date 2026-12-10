@@ -8,7 +8,7 @@ export const CTX = Object.freeze({ FIGHT: 'FIGHT', INTRO_OUTRO: 'INTRO_OUTRO', C
 
 const DEFAULT_CROSSOVER = {
   fight_to_show: { allowed_contexts: ['SHOW', 'CUTSCENE', 'INTRO_OUTRO'], clips: ['stance', 'intro', 'light', 'medium', 'heavy', 'win', 'walkFwd', 'walkBack', 'block', 'hit', 'sidestepA', 'sidestepB'] },
-  show_to_fight: { allowed_contexts: ['INTRO_OUTRO', 'CUTSCENE', 'SHOW'], clips: ['idle', 'walk', 'run', 'sit_idle', 'sit_stand', 'sit_couch', 'talk_gesture', 'wave', 'react_laugh', 'react_anger', 'drink'] },
+  show_to_fight: { allowed_contexts: ['INTRO_OUTRO', 'CUTSCENE', 'SHOW'], clips: ['idle', 'walk', 'run', 'sit_idle', 'sit_stand', 'sit_couch', 'talk_gesture', 'wave', 'react_laugh', 'react_anger', 'drink', 'intro_t7', 'win_t7'] },
 };
 let _xo = DEFAULT_CROSSOVER;
 let _ctx = CTX.FIGHT; // default is the strictest context

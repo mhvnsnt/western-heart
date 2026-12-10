@@ -21,8 +21,12 @@ manifest blob, tree and commit — and stops before patching the ref
 PATCHes the branch ref with force:false; a 422 means another lane
 deployed first — stop, recompute, never force.
 
-Deploys are add/update-only. Nothing is ever removed from the deploy
-branch, and it is never force-pushed.
+Deploys are add/update-only, with ONE exception (2026-12-09): the
+non-gameplay proof/docs/editor payloads matched by is_shell_pruned()
+are removed from the deploy branch (they stay on main) so the shell
+fits the 1 GiB Pages cap — PR #1903's deploy refused at
+1,081,275,957 B, 7,534,133 B over, freezing live one merge behind.
+Nothing else is ever removed, and the branch is never force-pushed.
 
 Reads (trees, blobs, refs) are retried: transient GitHub API failures
 (5xx, 429/rate-limit, timeouts, connection errors) are retried up to
@@ -60,6 +64,33 @@ CODE_EXT = (".js", ".mjs", ".html", ".json", ".css")
 # treats the older index as 'stale' (game/js/moveset-editor-ui.js), so fights and every other screen are unaffected.
 # Nothing outside these prefixes is ever skipped (code must stay consistent); a skip is printed, never silent.
 CAP_SKIPPABLE_PREFIXES = ("game/data/moveset-library/",)
+
+# Non-gameplay payloads pruned from the LIVE SHELL only (2026-12-09, PR #1903
+# deploy refused 7,534,133 B over the 1 GiB cap; live froze at the #1902
+# build). These stay on main and in releases; only the Pages shell drops
+# them: proof screenshots/pages, docs (.md), editor-only moveset-library
+# banks/reports (the editor index already stays stale per above), test and
+# tooling scripts (.test.*, .py), archived stage-music alternates, and
+# wallpaper_wh_v2.png (byte-identical to the referenced wallpaper_wh.png;
+# ui.css references the default + v1/v3/v4, never v2). Measured on the
+# live tree 2026-12-09: 100 files, 18,167,258 B freed, projected headroom
+# 10,633,125 B after shipping #1903's 132 throw clips. Gameplay assets,
+# bundled fight models, music, and code are NEVER matched here.
+SHELL_PRUNE_EXACT = frozenset({
+    "game/data/moveset-library/deletion-report.json",
+    "game/data/moveset-library/wmxix-verified.json",
+    "game/ui-wh/art/wallpaper_wh_v2.png",
+})
+
+
+def is_shell_pruned(path):
+    """True only for the non-gameplay proof/docs/editor payloads above."""
+    return (path in SHELL_PRUNE_EXACT
+            or "/proof/" in path or "/proof-pass/" in path
+            or path.endswith("-proof.html") or path.endswith(".md")
+            or path.startswith("game/data/moveset-library/banks/")
+            or ".test." in path or path.endswith(".py")
+            or "/archive/" in path)
 
 
 def skip_over_cap_updates(upd, live_sizes, main_sizes, projected, cap=CAP):
@@ -203,14 +234,18 @@ def fetch_blob_text(sha):
 
 
 def compute_delta(live, main, t3anims, asset_config="", live_total=0):
-    """Same rules as tools/deploy/deploy_delta.py. Returns (upd, add, gone).
+    """Same rules as tools/deploy/deploy_delta.py.
+    Returns (upd, add, gone, prune).
 
     live_total is the live tree's byte total; it funds the cap-aware
     bundled-models step below (CAP - live_total - update delta - T7/small
-    adds is the remaining headroom).
+    adds + pruned bytes is the remaining headroom). prune is the
+    non-gameplay proof/docs/editor payload removed from the shell only
+    (is_shell_pruned); pruned paths are never updated or added either.
     """
+    prune = sorted(p for p in live if is_shell_pruned(p))
     upd = sorted(p for p in live if p in main and p.startswith(ROOT_PREFIXES)
-                 and live[p][0] != main[p][0])
+                 and live[p][0] != main[p][0] and not is_shell_pruned(p))
     blk = re.search(r"export const T7_STANCES = \{(.*?)\n\};", t3anims, re.S)
     dirs = sorted(set(re.findall(r"dir:\s*'(assets/anim/t7/[\w-]+/)'",
                                  blk.group(1)))) if blk else []
@@ -241,10 +276,12 @@ def compute_delta(live, main, t3anims, asset_config="", live_total=0):
         if main[p][1] <= budget and p not in add:
             add.append(p)
             budget -= main[p][1]
-    add = sorted(set(add))
+    add = sorted(p for p in set(add) if not is_shell_pruned(p))
+    prune_bytes = sum(live[p][1] for p in prune)
     # Over the cap with only these updates and adds? Editor-only data keeps its live version (see
     # CAP_SKIPPABLE_PREFIXES); the freed headroom then funds the bundled-model step below as before.
-    projected = (live_total + sum(main[p][1] - live[p][1] for p in upd) + sum(main[p][1] for p in add))
+    projected = (live_total - prune_bytes + sum(main[p][1] - live[p][1] for p in upd)
+                 + sum(main[p][1] for p in add))
     upd, skipped, _ = skip_over_cap_updates(upd, {p: live[p][1] for p in upd}, {p: main[p][1] for p in upd}, projected)
     for p in skipped:
         print(f"  UPDATE SKIP (over cap; editor-only data stays at its live version): {p} "
@@ -273,7 +310,7 @@ def compute_delta(live, main, t3anims, asset_config="", live_total=0):
     else:
         print("WARNING: SHELL_BUNDLED_MODELS not found in "
               "game/js/asset-config.js — no bundled models added")
-    headroom = (CAP - live_total
+    headroom = (CAP - live_total + prune_bytes
                 - sum(main[p][1] - live[p][1] for p in upd)
                 - sum(main[p][1] for p in add))
     for p in listed:
@@ -290,8 +327,8 @@ def compute_delta(live, main, t3anims, asset_config="", live_total=0):
         else:
             print(f"  BUNDLED SKIP (over cap): {p} ({size} B, "
                   f"short by {size - headroom} B)")
-    gone = sorted(p for p in live if p not in main)
-    return upd, add, gone
+    gone = sorted(p for p in live if p not in main and not is_shell_pruned(p))
+    return upd, add, gone, prune
 
 
 def materialize(assembled, checker, scratch):
@@ -370,23 +407,28 @@ def main():
     t3anims = fetch_blob_text(main["game/js/t3anims.js"][0])
     acfg = (fetch_blob_text(main["game/js/asset-config.js"][0])
             if "game/js/asset-config.js" in main else "")
-    upd, add, gone = compute_delta(live, main, t3anims, acfg, live_total)
-    new_total = (live_total - sum(live[p][1] for p in upd)
+    upd, add, gone, prune = compute_delta(live, main, t3anims, acfg, live_total)
+    prune_bytes = sum(live[p][1] for p in prune)
+    new_total = (live_total - prune_bytes - sum(live[p][1] for p in upd)
                  + sum(main[p][1] for p in upd) + sum(main[p][1] for p in add))
     print(f"updated: {len(upd)}  added: {len(add)}  "
+          f"pruned-non-gameplay: {len(prune)} ({prune_bytes} B, shell only)  "
           f"on-live-gone-from-main: {len(gone)} (stays — add/update-only)")
+    for p in prune:
+        print(f"  PRUNE (non-gameplay, stays on main): {p} ({live[p][1]} B)")
     for p in gone[:20]:
         print(f"  GONE-FROM-MAIN (stays on live): {p}")
     print(f"new total w/o manifest change: {new_total}  cap: {CAP}  "
           f"headroom: {CAP - new_total}")
     if new_total > CAP:
         raise SystemExit("REFUSING: new tree over the 1 GiB cap")
-    json.dump({"upd": upd, "add": add, "gone": gone, "live_total": live_total,
+    json.dump({"upd": upd, "add": add, "gone": gone, "prune": prune,
+               "live_total": live_total,
                "new_total_wo_manifest": new_total},
               open(os.path.join(scratch, "delta.json"), "w"), indent=1)
 
     # 3. Module-graph check on the assembled tree.
-    assembled = dict(live)
+    assembled = {p: v for p, v in live.items() if p not in set(prune)}
     for p in upd + add:
         assembled[p] = main[p]
     # Root index.html only (the checker starts at game/index.html; the live
@@ -426,14 +468,15 @@ def main():
     man_bytes_old = root_blobs["deploy-manifest.json"][1]
     man.update({
         "commit": main_sha,
-        "files": man["files"] + len(add),
+        "files": man["files"] + len(add) - len(prune),
         "bytes": 0,
         "built": datetime.datetime.now(datetime.timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"),
         "tool": "tools/deploy/deploy_api.py (Git Data API route, REPUBLISH.md section 2)",
         "delta_note": (f"Delta deploy (API route, REPUBLISH.md section 2 logic) "
                        f"live {live_tip[:8]} -> main {main_sha[:8]}: "
-                       f"{len(upd)} updated, {len(add)} added, 0 removed; "
+                       f"{len(upd)} updated, {len(add)} added, "
+                       f"{len(prune)} non-gameplay pruned from shell only; "
                        f"module graph checked."),
     })
     for _ in range(3):
@@ -455,6 +498,9 @@ def main():
     changed = sorted(set(upd) | set(add))
     entries = [{"path": p, "mode": main[p][2], "type": "blob", "sha": main[p][0]}
                for p in changed]
+    # Git Data API tree deletion: sha null removes the path from the shell.
+    entries += [{"path": p, "mode": "100644", "type": "blob", "sha": None}
+                for p in prune]
     entries.append({"path": "deploy-manifest.json", "mode": "100644",
                     "type": "blob", "sha": man_sha})
     payload = json.dumps({"base_tree": live_tip, "tree": entries})
@@ -478,11 +524,12 @@ def main():
         new_paths |= {f"{root}/{e['path']}" for e in d["tree"] if e["type"] == "blob"}
     removed = sorted(set(live) - new_paths)
     print(f"removed: {len(removed)}")
-    assert not removed, f"refusing: would remove {removed[:10]}"
+    assert removed == prune, \
+        f"refusing: removed set is not exactly the prune set: {removed[:10]}"
 
     # 6. Commit.
     msg = (f"Pages shell deploy: main {main_sha[:8]} - {len(upd)} updated, "
-           f"{len(add)} added, 0 removed\n\n{man['delta_note']}\n"
+           f"{len(add)} added, {len(prune)} non-gameplay pruned\n\n{man['delta_note']}\n"
            f"Module graph checked (tools/deploy/check_module_graph.py on the "
            f"assembled tree). Fast-forward only.\n")
     payload = json.dumps({"message": msg, "tree": new_tree_sha,
