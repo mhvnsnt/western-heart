@@ -41,6 +41,9 @@ REACT_KEYS = [('default', 'default_moveid'), ('crouch', 'crouch_moveid'), ('coun
               ('crouch_counter_hit', 'crouch_counterhit_moveid'), ('left', 'left_side_moveid'), ('right', 'right_side_moveid'),
               ('backturned', 'backturned_moveid'), ('block', 'block_moveid'), ('crouch_block', 'crouch_block_moveid')]
 
+VERIFIED = ("walk from {n} + back-turned rows (req 72 / 81, tools/anim/t7_bt_inventory.mjs, first true row in list order): "
+            "{notation} -> {motbin_move}; damage {damage}, first active {first_active} from graph.json")
+
 def _req_list(K, idx):
     out = []
     while idx < len(K['requirements']):
@@ -131,13 +134,15 @@ def main():
         if pm:
             if pack['moves'][pm].get('motbin_move') != m['motbin_move']: rep['skipped'].append([w, m['motbin_move'], 'pack has ' + pack['moves'][pm].get('motbin_move')])
             pack['moves'][pm]['reaction'] = m['reaction']; rep['reaction_set'] += 1
+            if pack['moves'][pm].get('filled_by') == 'tools/anim/t7_bt_fill.py':  # this tool's own row: keep its record current
+                pack['moves'][pm]['verified'] = VERIFIED.format(n=inv['neutral'], **m)
         else:
             ck, c = clip(m['bank'], m['clip'])
             if not ck: rep['skipped'].append([w, m['motbin_move'], 'clip not in graph-clips']); continue
             pack['moves'][w] = {'clip': ck, 'input': w, 't7_command': m['notation'], 'motbin_move': m['motbin_move'], 'motbin_id': m['motbin_id'],
                                 'active_frames': [m['first_active'], m['last_active'] or m['first_active']], 'damage': m['damage'], 'first_active': m['first_active'],
                                 'reaction': m['reaction'],
-                                'verified': f"tools/anim/t7_bt_inventory.mjs: {m['notation']} from {inv['neutral']} (back-turned row {m.get('row')}, first true row in list order) -> {m['motbin_move']}; damage {m['damage']}, first active {m['first_active']} from graph.json",
+                                'verified': VERIFIED.format(n=inv['neutral'], **m),
                                 'filled_by': 'tools/anim/t7_bt_fill.py'}
             pm = w; rep['pack_added'].append([w, m['motbin_move'], ck])
         # moveset row + slot
