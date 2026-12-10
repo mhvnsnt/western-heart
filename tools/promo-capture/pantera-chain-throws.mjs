@@ -37,7 +37,8 @@ const snap = () => page.evaluate(() => { const g = window.__game; const run = (f
   const pr = g.p1._throwPair;
   const s = (f) => ({ hp: +f.hp.toFixed(3), state: f.state, clips: run(f).filter((c) => /t7throw/.test(c)), pairT: f._throwPairT || 0, pair: !!f._throwPair });
   return { p1: s(g.p1), p2: s(g.p2), motion: pr && pr.t7 && pr.t7.sit ? pr.t7.sit.motion.name : null, esc: !!(pr && pr.isEscape),
-    presses: pr && pr.t7Presses ? pr.t7Presses.map((p) => p.input + '@' + p.f).join(' ') : '', link: pr && pr.t7Link ? pr.t7Link.motion.name : null }; });
+    presses: pr && pr.t7Presses ? pr.t7Presses.map((p) => p.input + '@' + p.f).join(' ') : '', link: pr && pr.t7Link ? pr.t7Link.motion.name : null,
+    attempt: pr && pr.t7 && pr.t7.attempt ? pr.t7.attempt.name : null }; });
 const reset = async () => { await page.evaluate(() => { const g = window.__game, a = g.p1, b = g.p2;
     for (const f of [a, b]) { f.hp = f.maxHp; f.vx = 0; f.vz = 0; f._bt = false; f.stance = null; f._throwPair = null; f.lockVictim = null; f.lockPartner = null; }
     a.root.position.set(-0.75, a.root.position.y, 0); b.root.position.set(0.75, b.root.position.y, 0);
@@ -58,7 +59,7 @@ async function pressOne(tok) {
 }
 async function run(c) {
   await reset();
-  const rows = [], hits = [], path = [], stills = []; let hp = null, f = 0, linkIdx = 0, broke = null, escaped = false, connectF = -1, lastMotion = null, motionF0 = 0;
+  const rows = [], hits = [], path = [], stills = []; let attempt = null, hp = null, f = 0, linkIdx = 0, broke = null, escaped = false, connectF = -1, lastMotion = null, motionF0 = 0;
   // opponent posture for crouch / air throws (2026-12-09): oppCrouch holds the opponent's crouch (tryCrouch(true)) from
   // before the starter until the pair connects; oppAir makes it jump (tryJump) oppAir harness frames before the starter
   // selfBT (2026-12-09, turnaround): Pantera back-turned before the starter (stance BT, _bt), as the parity harness's BT setup
@@ -73,6 +74,7 @@ async function run(c) {
     if (hp == null) hp = s.p2.hp;
     if (s.p2.hp < hp - 1e-6) hits.push(+(hp - s.p2.hp).toFixed(3)); hp = s.p2.hp;
     if (s.esc) escaped = true;
+    if (s.attempt && !attempt) attempt = s.attempt; // T7 throw attempt the pair was resolved from (expect.attempt)
     if (c.oppCrouch && connectF < 0) await page.evaluate(() => window.__game.p2.tryCrouch(true));
     if (s.motion && !s.esc && s.motion !== lastMotion) { path.push(s.motion); lastMotion = s.motion; motionF0 = f; if (connectF < 0) connectF = f; }
     rows.push({ f, motion: s.motion, esc: s.esc, p1: s.p1.state, p2: s.p2.state, p1c: s.p1.clips, p2c: s.p2.clips, hp: s.p2.hp, pairT: +s.p1.pairT.toFixed(3), presses: s.presses, link: s.link });
@@ -96,10 +98,11 @@ async function run(c) {
   }
   const total = +hits.reduce((a, b) => a + b, 0).toFixed(3);
   const verdict = { path: JSON.stringify(path) === JSON.stringify(c.expect.path), total: Math.abs(total - c.expect.total) < 0.02,
-    escaped: c.expect.escaped == null ? null : escaped === c.expect.escaped };
-  verdict.pass = verdict.path && verdict.total && verdict.escaped !== false;
+    escaped: c.expect.escaped == null ? null : escaped === c.expect.escaped,
+    attempt: c.expect.attempt == null ? null : attempt === c.expect.attempt };
+  verdict.pass = verdict.path && verdict.total && verdict.escaped !== false && verdict.attempt !== false;
   const traceFile = `${OUT}/${c.name}.trace.json`; fs.writeFileSync(traceFile, JSON.stringify(rows));
-  return { name: c.name, start: c.start, links: c.links, expect: c.expect, path, hits, total, broke, escaped, stills, traceFile, verdict };
+  return { name: c.name, start: c.start, links: c.links, expect: c.expect, attempt, path, hits, total, broke, escaped, stills, traceFile, verdict };
 }
 const results = [];
 for (const c of CASES) {
