@@ -872,7 +872,7 @@ export class Game {
         attacker.registerHit();
         // Stream 6: throws enter the breakable throw-lock instead of
         // landing instantly. Throws whiff against airborne opponents.
-        if (hb.move.isGrab && defender.onGround && defender.state !== 'thrown' &&
+        if (hb.move.isGrab && (defender.onGround || defender._t7AirThrowable(hb.move)) && defender.state !== 'thrown' &&
             defender.state !== 'throwing') {
           defender.startThrowLock(hb.move, attacker);
           // Paired throw (startThrowLock bound the file pair):
