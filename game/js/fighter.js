@@ -36,7 +36,7 @@
    ============================================================ */
 import * as THREE from 'three';
 import { assets } from './assets.js';
-import { getT3Clips, createT3Actions, retargetT3Clips, SOURCE_TO_BANK, T3_BANKS,
+import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOURCE_TO_BANK, T3_BANKS,
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
   applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
@@ -1291,6 +1291,9 @@ export class Fighter {
       try { const p = preloadT7Throws(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
     }
     this.t3actions = createT3Actions(this.mixer, clips, THREE);
+    // T7 show clips (t3anims.js T7_SHOW_CLIPS): round intros / win poses as INTRO_OUTRO actions, never FIGHT ones.
+    this._clearShow && this._clearShow();
+    this.t3show = createT3ShowActions(this.mixer, clips, THREE);
     this._stepBankClips = {}; // per-step-bank source clips (see _attackClip)
     // Reaction pack prefetch (hit-reaction lane): the JSON arrives
     // in the background so the first hit's slot is usually decoded
@@ -3716,6 +3719,7 @@ export class Fighter {
     return true;
   }
   _enter(state) {
+    if (this._show && state !== 'victory') this._clearShow();
     // A move out of a sidestep (SS.X, or any attack cancelling the step) is aimed at the
     // opponent: Tekken re-aligns the fight axis on the step (TekkenDocs / wavu wiki
     // 'SS' moves). Moveset sweep 2026-10-29: the body kept its pre-step yaw, so every SS.*
@@ -5147,6 +5151,72 @@ export class Fighter {
     return null;
   }
 
+  /* T7 SHOW CLIPS (STEP6, 2026-12-09): the bank's real Tekken 7 round intro (kg_s00..kg_s04 for Pantera) plays in
+     the round-1 intro and its win pose (kg_w00 / kg_w01) in the victory state, each once and held on its last frame
+     (T7 plays both once). One variant is picked at random, like T7; window.__whShowVariant = { intro: i, win: i }
+     picks one (proof harness). window.__whSkipIntroPoses = true skips the intro (automated browsers skip it unless it is false).
+     The clip's own horizontal root travel is applied to this.lean (the body's visual offset under the physics root),
+     anchored so the intro ENDS on the spawn point and the win pose STARTS where the fighter stands. */
+  playIntroPose() {
+    // Automated browsers (navigator.webdriver: CI harnesses, parity probes) keep the old 1.1 s round open unless
+    // they ask for the intro with __whSkipIntroPoses = false.
+    const skip = globalThis.__whSkipIntroPoses;
+    if (skip === true || (skip !== false && typeof navigator !== 'undefined' && navigator.webdriver)) return 0;
+    return this._startShow('intro');
+  }
+  _startShow(kind) {
+    const list = this.t3show && this.t3show[kind];
+    if (!list || !list.length) return 0;
+    const want = globalThis.__whShowVariant && globalThis.__whShowVariant[kind];
+    const i = Number.isInteger(want) ? Math.max(0, Math.min(list.length - 1, want)) : Math.floor(Math.random() * list.length);
+    const action = list[i];
+    const clip = action.getClip();
+    if (this._t3current && this._t3current !== action) this._t3current.fadeOut(kind === 'intro' ? 0.05 : 0.15);
+    for (const n of ['Idle', 'Walk', 'Run']) if (this.actions[n]) this.actions[n].fadeOut(0.1);
+    action.reset();
+    action.setEffectiveWeight(1);
+    action.fadeIn(kind === 'intro' ? 0.05 : 0.15);
+    action.play();
+    this._t3current = action;
+    this._t3stateKey = 'show:' + kind;
+    const rt = clip.userData.showRoot || [];
+    this._show = { kind, action, i, anim: clip.userData.showAnim || null, anchor: kind === 'intro' ? rt[rt.length - 1] : rt[0] };
+    this.showAnim = this._show.anim;
+    this._applyShowRoot();
+    return clip.duration;
+  }
+  _clearShow() {
+    if (!this._show) return;
+    const a = this._show.action;
+    this._show = null;
+    this.showAnim = null;
+    if (this.lean) this.lean.position.set(0, 0, 0);
+    if (this._t3current === a) this._stopT3(0.15);
+  }
+  /** End the intro clip (FIGHT! call); the next frame's state picks the stance up again. */
+  endShow() { this._clearShow(); }
+  _applyShowRoot() {
+    const s = this._show;
+    if (!s || !this.lean) return;
+    const c = s.action.getClip();
+    const rt = c.userData.showRoot;
+    if (!rt || !rt.length || !s.anchor) return;
+    const f = Math.max(0, Math.min(rt.length - 1, Math.round(s.action.time * (c.userData.showFps || 60))));
+    // source metres -> the root's local metres: the retarget's hip scale (rig metres per source metre) x the model's
+    // world scale over the root's (canon sizing scales the root; the lean group has no scale).
+    const m = this._t3 && this._t3.model;
+    let k = c.userData.hipScale > 0 ? c.userData.hipScale : 1;
+    if (m) {
+      m.updateWorldMatrix(true, false);
+      const e = m.matrixWorld.elements;
+      const rs = this.root.scale && this.root.scale.x > 0 ? this.root.scale.x : 1;
+      k *= Math.hypot(e[4], e[5], e[6]) / rs;
+    }
+    const fwd = (rt[f][0] - s.anchor[0]) * k, lat = (rt[f][1] - s.anchor[1]) * k;
+    const y = this.lean.rotation.y;
+    this.lean.position.set(Math.sin(y) * fwd + Math.cos(y) * lat, 0, Math.cos(y) * fwd - Math.sin(y) * lat);
+  }
+
   _stopT3(fade = 0.15) {
     if (this._t3current) {
       this._t3current.fadeOut(fade);
@@ -5290,6 +5360,11 @@ export class Fighter {
     switch (this.state) {
       case 'idle':
       case 'walk': {
+        // T7 round intro (playIntroPose): owns the body until it ends or FIGHT! is called (endShow).
+        if (this._show && this._show.kind === 'intro') {
+          if (this._t3current === this._show.action) { this._applyShowRoot(); break; }
+          this._clearShow();
+        }
         // Guard reaction during blockstun overrides locomotion.
         const grn = this._guardReactionName();
         if (grn) { this._playT3Once(grn, 'react:' + this._reactionSel.slot); break; }
@@ -5379,6 +5454,9 @@ export class Fighter {
         break;
       }
       case 'victory':
+        // T7 win pose (kg_w00 / kg_w01 for Pantera): once, held on its last frame; else the bank's 'win' loop.
+        if (this._show && this._show.kind === 'win') { this._applyShowRoot(); break; }
+        if (this._t3stateKey !== 'show:win' && this._startShow('win')) break;
         this._playT3('win', { loop: true });
         break;
       case 'tekdash':

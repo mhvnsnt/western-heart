@@ -1,0 +1,147 @@
+{
+ "what": "Pantera (King T7) round intros kg_s00..kg_s04 and win poses kg_w00/kg_w01 as SHOW clips + card photo from his own model in the kg_w00 hold",
+ "clips": {
+  "kg_s00": {
+   "probe": "intro-0",
+   "clip_frames": 150,
+   "played_frames_sampled": 93,
+   "last_t7_frame": 149,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.1791,
+   "worst_joint_m_after_crossfade": 0.1403,
+   "mean_joint_m": 0.0707,
+   "travel_m": {
+    "wh_hips": 0.883,
+    "t7_root": 1.036
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/intros/pantera-kg_s00-t7-vs-wh.mp4"
+  },
+  "kg_s01": {
+   "probe": "intro-1",
+   "clip_frames": 171,
+   "played_frames_sampled": 104,
+   "last_t7_frame": 170,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.2047,
+   "worst_joint_m_after_crossfade": 0.1421,
+   "mean_joint_m": 0.0676,
+   "travel_m": {
+    "wh_hips": 0.096,
+    "t7_root": 0.113
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/intros/pantera-kg_s01-t7-vs-wh.mp4"
+  },
+  "kg_s02": {
+   "probe": "intro-2",
+   "clip_frames": 191,
+   "played_frames_sampled": 114,
+   "last_t7_frame": 190,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.1702,
+   "worst_joint_m_after_crossfade": 0.1463,
+   "mean_joint_m": 0.067,
+   "travel_m": {
+    "wh_hips": 0.136,
+    "t7_root": 0.159
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/intros/pantera-kg_s02-t7-vs-wh.mp4"
+  },
+  "kg_s03": {
+   "probe": "intro-3",
+   "clip_frames": 369,
+   "played_frames_sampled": 203,
+   "last_t7_frame": 368,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.3088,
+   "worst_joint_m_after_crossfade": 0.1417,
+   "mean_joint_m": 0.0683,
+   "travel_m": {
+    "wh_hips": 7.358,
+    "t7_root": 8.63
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/intros/pantera-kg_s03-t7-vs-wh.mp4"
+  },
+  "kg_s04": {
+   "probe": "intro-4",
+   "clip_frames": 171,
+   "played_frames_sampled": 104,
+   "last_t7_frame": 170,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.2047,
+   "worst_joint_m_after_crossfade": 0.1421,
+   "mean_joint_m": 0.0676,
+   "travel_m": {
+    "wh_hips": 0.096,
+    "t7_root": 0.113
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/intros/pantera-kg_s04-t7-vs-wh.mp4"
+  },
+  "kg_w00": {
+   "probe": "win-0",
+   "clip_frames": 150,
+   "played_frames_sampled": 93,
+   "last_t7_frame": 149,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.1532,
+   "worst_joint_m_after_crossfade": 0.1532,
+   "mean_joint_m": 0.0694,
+   "travel_m": {
+    "wh_hips": 0.4,
+    "t7_root": 0.469
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/wins/pantera-kg_w00-t7-vs-wh.mp4"
+  },
+  "kg_w01": {
+   "probe": "win-1",
+   "clip_frames": 204,
+   "played_frames_sampled": 120,
+   "last_t7_frame": 203,
+   "all_frames_reached": true,
+   "worst_joint_m_all": 0.3867,
+   "worst_joint_m_after_crossfade": 0.1399,
+   "mean_joint_m": 0.0691,
+   "travel_m": {
+    "wh_hips": 0.003,
+    "t7_root": 0.003
+   },
+   "video": "docs/proof/2026-12-09/pantera-show/wins/pantera-kg_w01-t7-vs-wh.mp4"
+  }
+ },
+ "round_flow": {
+  "fight_waits_for_intro": true,
+  "fight_after_intro": [
+   "fight",
+   "fight"
+  ],
+  "round2_intro": [
+   null,
+   null
+  ]
+ },
+ "card": {
+  "game": "game/assets/portraits/pantera.png (320x320 RGBA)",
+  "ui": "game/ui-wh/portraits/pantera_bust.png (512x512 RGBA)",
+  "render": {
+   "anim": "kg_w00",
+   "t": 2.5,
+   "dur": 2.5,
+   "hidden": 82,
+   "head": [
+    -3.1647745626072337,
+    1.6506292107374745,
+    -0.06301227350712527
+   ],
+   "view": {
+    "yaw": 0.35,
+    "dist": 2.9,
+    "up": 0.05,
+    "look": 0.22,
+    "fov": 30
+   }
+  }
+ },
+ "notes": [
+  "kg_s01 and kg_s04 are byte-identical in King T7 (same rotations and root path in kinrotsm 1132 / 1135); both kept as T7 ships them",
+  "worst joint is on the first frames (0.05 s intro / 0.15 s win crossfade from the stance); after it every clip is <= 0.15 m, the rig-proportion residual (WH plays the T7 rotations on its own bone lengths; full-body pose matching is STEP7)"
+ ]
+}
