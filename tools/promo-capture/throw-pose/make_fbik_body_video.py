@@ -63,6 +63,18 @@ if B:
         axs[2].axvline(0.03, color='#555', ls=':', lw=1); axs[2].set_yticks(y); axs[2].set_yticklabels(js, fontsize=7); axs[2].set_xlabel('per-joint error to the T7 pose (m); dotted = 3 cm', fontsize=7); axs[2].legend(fontsize=7)
         fig.suptitle('%s — per-joint overlay (%s)' % (title, fbb['clip'].split('@')[0].replace('t7_pantera_', '')), fontsize=9)
         fig.savefig(pre + '-overlay.png'); plt.close(fig)
+if not B:
+    # after-only overlay: the full-weight frame with the largest error, skeletons + per-joint bars
+    af = [r for r in A['rows'] if r['p1'].get('fbik') and r['p1']['fbik']['w'] >= 0.999]
+    if af:
+        ra = max(af, key=lambda r: r['p1']['fbik']['max']); fa = ra['p1']['fbik']
+        fig, axs = plt.subplots(1, 2, figsize=(11, 5.4), dpi=90, gridspec_kw={'width_ratios': [1, 1.1]})
+        draw(axs[0], fa['targets'], ra['p1']['bones'], 'AFTER (full-body solve + foot contacts)  T7 frame %d  worst %.3f m' % (fa['f'], fa['max']))
+        js = list(fa['err'].keys()); y = np.arange(len(js))
+        axs[1].barh(y, [fa['err'][j] for j in js], 0.5, label='after', color='#27ae60')
+        axs[1].axvline(0.03, color='#555', ls=':', lw=1); axs[1].set_yticks(y); axs[1].set_yticklabels(js, fontsize=7); axs[1].set_xlabel('per-joint error to the T7 pose (m); dotted = 3 cm', fontsize=7); axs[1].legend(fontsize=7)
+        fig.suptitle('%s - per-joint overlay, worst frame (%s)' % (title, fa['clip'].split('@')[0].replace('t7_pantera_', '')), fontsize=9)
+        fig.savefig(pre + '-overlay.png'); plt.close(fig)
 summ['per_frame'] = per
 json.dump(summ, open(pre + '.metrics.json', 'w'), indent=1)
 print(pre, n, 'frames', {k: v for k, v in summ.items() if k in ('after', 'before', 'damage')})
