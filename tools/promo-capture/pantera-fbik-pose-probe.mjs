@@ -34,6 +34,11 @@ const step = async (tag) => { await frame(page, S); const b = await body(); b.f 
   rows.push(b); return b; };
 const hp0 = (await body()).p2.hp;
 if (t) {
+  // stance setup exactly as pantera-parity.mjs does it (BT / FC / WS / SS), so stance moves play their own T7 clip
+  if (t.setup === 'FC') { await key(page, 'KeyS', true); for (let i = 0; i < 20; i++) await step('setup FC'); }
+  else if (t.setup === 'WS') { await key(page, 'KeyS', true); for (let i = 0; i < 20; i++) await step('setup WS'); await key(page, 'KeyS', false); for (let i = 0; i < 2; i++) await step('setup WS'); }
+  else if (t.setup === 'SS') { await page.evaluate(() => window.__game.p1.trySidestep(-1)); for (let i = 0; i < 12; i++) await step('setup SS'); }
+  else if (t.setup === 'BT') { await page.evaluate(() => { const f = window.__game.p1; f.stance = 'BT'; f.stanceT = 0; f._bt = true; }); }
   for (let si = 0; si < t.steps.length; si++) {
     const m = t.steps[si].match(/^(?:(d\/f|d\/b|u\/f|u\/b|f|b|d|u)\+)?([1-4](?:\+[1-4])*)$/);
     const dirs = m[1] ? DIR[m[1]] : [], btns = m[2].split('+').map((x) => BTN[x]);
