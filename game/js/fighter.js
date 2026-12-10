@@ -673,7 +673,9 @@ export const FRESH_CROUCH_WINDOW_S = 6 / 60;
    _t7gStatus). */
 /* Fighters whose hits from a real T7 pack clip deal the T7 motbin damage exactly (receiveHit). Pantera only
    (owner 2026-11-27: one system fully finished first); other T7_MOVES fighters keep row damage x power / defense. */
-export const T7_EXACT_DAMAGE = new Set(['pantera']);
+export const T7_EXACT_DAMAGE = new Set(['pantera',
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): same rule for fighters wired to their T7 base.
+  'yukihyo', 'demonio']);
 /* T7 THROW PAIRS (2026-12-04): fighters whose throw inputs play their T7 base's real throw pairs (t7-throw-clips.js).
    Pantera <- King T7 (owner: every input triggers exactly King T7's move and animation, opponent reaction included). */
 export const T7_THROW_FIGHTERS = new Set(['pantera']);
