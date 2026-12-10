@@ -58,7 +58,7 @@ def clip(k):
 def cur(clips):
     best = None
     for nm, t, w in clips:
-        if 'rotsm' in nm and (best is None or w > best[2]): best = (nm.split('t7throw_pantera_')[1].split('@')[0], t, w)
+        if 'rotsm' in nm and 't7throw_pantera_' in nm and (best is None or w > best[2]): best = (nm.split('t7throw_pantera_')[1].split('@')[0], t, w)
     return best
 def t7world(rec, f, anchor, o, s, gy=0.0):
     p = C.fk(rec, f); rt = np.array(rec['root_t'][min(f, len(rec['root_t']) - 1)]); h = p['Hips']; out = {}
@@ -71,6 +71,9 @@ def frames(d, s=None, kR=None):
     rows = d['rows']; out = []; anchor = None; pair = None
     for r in rows:
         a, b = cur(r['p1']['clips']), cur(r['p2']['clips'])
+        # release frame (2026-12-09): the receiver has left the pair (knockdown) while the thrower row still carries
+        # the last solve record; it is not a pair frame, so it is not scored (the release separation is reported apart)
+        if r.get('fb') and not r['p2'].get('pair', True): continue
         if r.get('fb'):
             fb = r['fb']; g = lambda D: {k: np.array(v) for k, v in D.items()}
             out.append((r, g(fb['thr']['tgt']), g(fb['vic']['tgt']), g(fb['thr']['t7']), g(fb['vic']['t7']))); continue

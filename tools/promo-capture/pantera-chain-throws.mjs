@@ -2,7 +2,7 @@
 // (Pantera vs a passive opponent), wait for the T7 pair, then press each link's buttons with real keys at a chosen
 // frame of the motion it cancels; record both fighters' running t7throw clips, every HP drop on the opponent and the
 // motion the attacker's pair is on. Cases (CHAIN_CASES env, JSON, else the Arm Breaker set below):
-//   { name, start, links: [{ presses: [...], at: <parent frame> }], breakLink: <index>, breakBtn, expect: {...} }
+//   { name, start, links: [{ presses: [...], at: <parent frame> }], breakLink: <index>, breakBtn, oppCrouch, oppAir, startGap, expect: {...} }
 // expect.path: motion names the attacker must reach in order; expect.hits: the T7 damage per event (summed per link)
 // expect.total: total damage. HUD-off stills at the middle of each reached link.
 // usage: node pantera-chain-throws.mjs <outDir>
@@ -59,12 +59,19 @@ async function pressOne(tok) {
 async function run(c) {
   await reset();
   const rows = [], hits = [], path = [], stills = []; let hp = null, f = 0, linkIdx = 0, broke = null, escaped = false, connectF = -1, lastMotion = null, motionF0 = 0;
-  for (const tok of c.start.split(',')) await pressOne(tok);
+  // opponent posture for crouch / air throws (2026-12-09): oppCrouch holds the opponent's crouch (tryCrouch(true)) from
+  // before the starter until the pair connects; oppAir makes it jump (tryJump) oppAir harness frames before the starter
+  if (c.oppCrouch) { await page.evaluate(() => window.__game.p2.tryCrouch(true)); for (let k = 0; k < 4; k++) await frame(page, S); }
+  if (c.oppAir) { await page.evaluate(() => window.__game.p2.tryJump()); for (let k = 0; k < c.oppAir; k++) await frame(page, S); }
+  // startGap (2026-12-09): harness frames between start tokens for a two-press string starter ('3+4,1+4' JGS throws);
+  // without it the second chord lands inside input.js's chord window and merges with the first press
+  { let first = true; for (const tok of c.start.split(',')) { if (!first) for (let k = 0; k < (c.startGap || 0); k++) await frame(page, S); first = false; await pressOne(tok); } }
   for (f = 0; f < 900; f++) {
     const s = await snap();
     if (hp == null) hp = s.p2.hp;
     if (s.p2.hp < hp - 1e-6) hits.push(+(hp - s.p2.hp).toFixed(3)); hp = s.p2.hp;
     if (s.esc) escaped = true;
+    if (c.oppCrouch && connectF < 0) await page.evaluate(() => window.__game.p2.tryCrouch(true));
     if (s.motion && !s.esc && s.motion !== lastMotion) { path.push(s.motion); lastMotion = s.motion; motionF0 = f; if (connectF < 0) connectF = f; }
     rows.push({ f, motion: s.motion, esc: s.esc, p1: s.p1.state, p2: s.p2.state, p1c: s.p1.clips, p2c: s.p2.clips, hp: s.p2.hp, pairT: +s.p1.pairT.toFixed(3), presses: s.presses, link: s.link });
     // still in the middle of each link (pair frame ~40 = 20 harness frames in)
