@@ -2165,7 +2165,10 @@ export class Fighter {
       this.char && TEKKEN_BACKDASH_CROUCH_CANCEL_FROM[ownSlotBankFor(this.char.id)] != null &&
       this.stateT * 60 >= TEKKEN_BACKDASH_CROUCH_CANCEL_FROM[ownSlotBankFor(this.char.id)];
     if (kbd || (on && this.onGround && (this.state === 'idle' || this.state === 'walk' || this.state === 'block'))) {
-      this._bt = false; // Tekken: crouching from back-turned turns you around into the crouch
+      // Tekken: crouching from back-turned turns you around into the crouch. Not for a T7 fighter (turnaround 2026-12-09):
+      // King's motbin crouches back-turned (neutral d row under req 72 -> Kg_st2cr00B), which is how BT d+1 / d+3 / d+4 /
+      // d+1+2 / d+3+4 are pressed from a held down.
+      if (!(this._bt && T7_THROW_FIGHTERS.has(this.char && this.char.id))) this._bt = false;
       // A crouch entered from a backdash cancel (kbd) or from a run (runCrouch) is a state-machine
       // transition, not a fresh direction gesture: it is an established crouch at once, so FC.
       // rows resolve immediately. A plain direction hold is a gesture until FRESH_CROUCH_WINDOW_S.
@@ -2429,8 +2432,8 @@ export class Fighter {
         let situation = air ? 'air_front_faceup' : t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
         // crouching receiver in front: the T7 'front_crouch' pair when the throw has one (Knuckle Bomb, RSSB crouch starters)
         if (!air && situation === 'front' && this._postureBits() === 1 &&
-          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt })) situation = 'front_crouch';
-        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: !!attacker._bt, opponentBackturned: !!this._bt });
+          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt })) situation = 'front_crouch';
+        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt });
         const pair = t7 && attacker._t7ThrowPair(t7, this, move);
         if (pair && air) pair.t7AirSit = true;
         if (pair) { attacker._startT7ThrowPair(pair, this); return; }
@@ -2568,13 +2571,20 @@ export class Fighter {
     const t = getT7ThrowTable();
     if (!t) return null;
     const opp = opponent || this._opp || null;
-    return t7ThrowEntry(t, input, { selfBackturned: !!this._bt, opponentBackturned: !!(opp && opp._bt) });
+    return t7ThrowEntry(t, input, { selfBackturned: this._selfBT(), opponentBackturned: !!(opp && opp._bt) });
+  }
+  /* Back-turned for a T7 throw (turnaround 2026-12-09): an attack start clears _bt (the press already resolved against
+     the pre-attack facing), so a throw pressed back-turned (King BT 1+3 / 2+4 = ThrmvBB2_L0 / R0) reads the facing
+     it was pressed in (_preAtk.bt) while that attack / throw is running. */
+  _selfBT() {
+    if (this._bt) return true;
+    return !!(this._preAtk && this._preAtk.bt && (this.state === 'attack' || this.state === 'throwing' || this.state === 'throwExec'));
   }
   /* Does a T7 throw row's stance requirement (t7_throw.requires, pairs.json STATE_REQ) hold right now? */
   _t7ThrowReqHolds(move, opponent = null) {
     const req = (move && move.t7_throw && move.t7_throw.requires) || [];
     const opp = opponent || this._opp || null;
-    return req.every((r) => (r === 'self_backturned' ? !!this._bt : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
+    return req.every((r) => (r === 'self_backturned' ? this._selfBT() : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
   }
   /* Retarget one T7 throw clip (King skeleton, this fighter's T7 base) onto fighter `f` as 't7throw:<key>'.
      Returns the action name or null (record / skeleton not loaded yet, or no rig). Never throws. */
@@ -3470,10 +3480,15 @@ export class Fighter {
     // outrank those rows. The fresh-crouch window decides whether ctx.crouching is true: a
     // d/f+1+2 pressed as one gesture is the standing move; from an established crouch it is FC.1+2.
     if (!stateHit && /^[1234](\+[1234])+$/.test(notation)) {
-      for (const p of ['FC.', 'BT.']) {
+      for (const p of (ctx.backturned ? ['BT.', 'FC.'] : ['FC.', 'BT.'])) { // back-turned crouch: the BT rows (T7 motbin) first
         if ((p === 'FC.' && !ctx.crouching) || (p === 'BT.' && !ctx.backturned)) continue;
-        if (resolveMoveKey(this._movesetId, p + notation)) {
-          this.tekken._recordMove(p + notation); notation = p + notation; stateHit = true; break;
+        // BT chords with the stick held (turnaround 2026-12-09): King T7's back-turned d/b|d|d/f+1+2 and +3+4 rows reach
+        // their own moves (Co_R_clp00R / Co_R_clk00L, motbin neutral cancel list), keyed 'BT.d+1+2' / 'BT.d+3+4'.
+        const hd = p === 'BT.' && this.tekken && this.tekken.lastDir && this.tekken.lastDir !== 'n' ? this.tekken.lastDir : null;
+        const cands = hd ? [p + hd + '+' + notation, /^d/.test(hd) ? p + 'd+' + notation : null, p + notation] : [p + notation];
+        const hitKey = cands.find((c) => c && resolveMoveKey(this._movesetId, c));
+        if (hitKey) {
+          this.tekken._recordMove(hitKey); notation = hitKey; stateHit = true; break;
         }
       }
     }

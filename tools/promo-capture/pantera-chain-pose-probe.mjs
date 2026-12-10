@@ -34,6 +34,7 @@ async function pressOne(tok) {
   for (const k of btns) await key(page, k, false); for (const k of dirs) await key(page, k, false); }
 const idle = await body();
 // opponent posture and string starters, as in pantera-chain-throws.mjs (2026-12-09): oppCrouch, oppAir, startGap
+if (C.selfBT) await page.evaluate(() => { const f = window.__game.p1; f.stance = 'BT'; f.stanceT = 0; f._bt = true; });
 if (C.oppCrouch) { await page.evaluate(() => window.__game.p2.tryCrouch(true)); for (let k = 0; k < 4; k++) await frame(page, S); }
 if (C.oppAir) { await page.evaluate(() => window.__game.p2.tryJump()); for (let k = 0; k < C.oppAir; k++) await frame(page, S); }
 { let first = true; for (const tok of C.start.split(',')) { if (!first) for (let k = 0; k < (C.startGap || 0); k++) await frame(page, S); first = false; await pressOne(tok); } }
