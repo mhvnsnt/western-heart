@@ -1,0 +1,708 @@
+{
+ "strikes": [
+  {
+   "input": "BT.1",
+   "motbin_move": "Co_R_lp00R",
+   "t7_clip": "common_69",
+   "t7_damage": 15,
+   "wh_clips": [
+    "t7_pantera_common_69@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    15
+   ],
+   "hp_drop_total": 15,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.17,
+   "pose_mean_m": 0.0798,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.2",
+   "motbin_move": "Co_R_lp00R",
+   "t7_clip": "common_69",
+   "t7_damage": 15,
+   "wh_clips": [
+    "t7_pantera_common_69@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    15
+   ],
+   "hp_drop_total": 15,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.17,
+   "pose_mean_m": 0.0798,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.1+2",
+   "motbin_move": "Kg_Tnrpsp",
+   "t7_clip": "rotsm_476",
+   "t7_damage": 50,
+   "wh_clips": [
+    "t7_pantera_rotsm_476@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    50
+   ],
+   "hp_drop_total": 62,
+   "floor_break_bonus": 12,
+   "t7_reaction": {
+    "default": "dw_rarixk",
+    "counter_hit": "dw_rarixk",
+    "crouch": "dw_rarixk",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "down",
+    "counter_hit": "down"
+   },
+   "wh_reaction": "knockdown (airborne)",
+   "wh_row": {
+    "knock": 6.0,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.1802,
+   "pose_mean_m": 0.0813,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.1+4",
+   "motbin_move": "Kg_BMSP00",
+   "t7_clip": "rotsm_351",
+   "t7_damage": 30,
+   "wh_clips": [
+    "t7_pantera_rotsm_351@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    30
+   ],
+   "hp_drop_total": 30,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_Msp00_",
+    "counter_hit": "sDm_Msp00_",
+    "crouch": "sDm_Msp00_",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 5.0,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.2471,
+   "pose_mean_m": 0.1056,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.3",
+   "motbin_move": "Kg_kinlk00",
+   "t7_clip": "rotsm_496",
+   "t7_damage": 18,
+   "wh_clips": [
+    "t7_pantera_rotsm_496@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    18
+   ],
+   "hp_drop_total": 18,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_Kin00_",
+    "counter_hit": "sDm_Kin01C",
+    "crouch": "sDm_Kin00_",
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "aDw_vertical",
+      "damage": 18
+     }
+    ]
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 4.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.1629,
+   "pose_mean_m": 0.0823,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.4",
+   "motbin_move": "Co_R_rk00R",
+   "t7_clip": "common_42",
+   "t7_damage": 18,
+   "wh_clips": [
+    "t7_pantera_common_42@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    18
+   ],
+   "hp_drop_total": 30,
+   "floor_break_bonus": 12,
+   "t7_reaction": {
+    "default": "sDw_KAO00_",
+    "counter_hit": "sDw_KAO00_",
+    "crouch": "sDw_KAO00_",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "down",
+    "counter_hit": "down"
+   },
+   "wh_reaction": "knockdown (airborne)",
+   "wh_row": {
+    "knock": 6.0,
+    "launch": null,
+    "knockdown": true
+   },
+   "pose_worst_m": 0.596,
+   "pose_mean_m": 0.0884,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+1",
+   "motbin_move": "Co_R_clp00R",
+   "t7_clip": "common_36",
+   "t7_damage": 10,
+   "wh_clips": [
+    "t7_pantera_common_36@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    10
+   ],
+   "hp_drop_total": 10,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_HAR00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.2224,
+   "pose_mean_m": 0.0807,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+2",
+   "motbin_move": "Co_R_clp00R",
+   "t7_clip": "common_36",
+   "t7_damage": 10,
+   "wh_clips": [
+    "t7_pantera_common_36@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    10
+   ],
+   "hp_drop_total": 10,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_HAR00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.226,
+   "pose_mean_m": 0.0808,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+1+2",
+   "motbin_move": "Co_R_clp00R",
+   "t7_clip": "common_36",
+   "t7_damage": 10,
+   "wh_clips": [
+    "t7_pantera_common_36@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    10
+   ],
+   "hp_drop_total": 10,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_HAR00M",
+    "counter_hit": "sDm_HAR00M",
+    "crouch": "cDm_KAO00M",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.2195,
+   "pose_mean_m": 0.0807,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+3",
+   "motbin_move": "Co_R_crk00R",
+   "t7_clip": "common_44",
+   "t7_damage": 12,
+   "wh_clips": [
+    "t7_pantera_common_44@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    12
+   ],
+   "hp_drop_total": 12,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_ASI00L",
+    "counter_hit": "sDm_ASI00L",
+    "crouch": "cDm_ASI00L",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.2249,
+   "pose_mean_m": 0.0987,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+3+4",
+   "motbin_move": "Co_R_clk00L",
+   "t7_clip": "common_43",
+   "t7_damage": 12,
+   "wh_clips": [
+    "t7_pantera_common_43@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    12
+   ],
+   "hp_drop_total": 12,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_ASI00R",
+    "counter_hit": "sDm_ASI00R",
+    "crouch": "cDm_ASI00R",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.2077,
+   "pose_mean_m": 0.0925,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.d+4",
+   "motbin_move": "Kg_R_loDrop",
+   "t7_clip": "rotsm_381",
+   "t7_damage": 20,
+   "wh_clips": [
+    "t7_pantera_rotsm_381@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    20
+   ],
+   "hp_drop_total": 20,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_Fjn40C",
+    "counter_hit": "sDw_utuharai_r",
+    "crouch": "sDm_Fjn40C",
+    "conditional": null
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "down"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 5.0,
+    "launch": null,
+    "knockdown": true
+   },
+   "pose_worst_m": 0.3545,
+   "pose_mean_m": 0.0955,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.u+1",
+   "motbin_move": "Co_jpRlp00",
+   "t7_clip": "rotsm_256",
+   "t7_damage": 12,
+   "wh_clips": [
+    "t7_pantera_rotsm_256@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    12
+   ],
+   "hp_drop_total": 12,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.184,
+   "pose_mean_m": 0.0864,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.u/b+1",
+   "motbin_move": "Co_jpRlp00B",
+   "t7_clip": "rotsm_256",
+   "t7_damage": 12,
+   "wh_clips": [
+    "t7_pantera_rotsm_256@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    12
+   ],
+   "hp_drop_total": 12,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.184,
+   "pose_mean_m": 0.0869,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  },
+  {
+   "input": "BT.u/f+1",
+   "motbin_move": "Co_jpRlp00F",
+   "t7_clip": "rotsm_256",
+   "t7_damage": 12,
+   "wh_clips": [
+    "t7_pantera_rotsm_256@pantera-leoman"
+   ],
+   "wh_hit_damage": [
+    12
+   ],
+   "hp_drop_total": 12,
+   "floor_break_bonus": 0,
+   "t7_reaction": {
+    "default": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
+   },
+   "t7_reaction_class": {
+    "default": "hit",
+    "counter_hit": "hit"
+   },
+   "wh_reaction": "hitstun",
+   "wh_row": {
+    "knock": 2.2,
+    "launch": null,
+    "knockdown": null
+   },
+   "pose_worst_m": 0.1833,
+   "pose_mean_m": 0.0894,
+   "pass": true,
+   "checks": {
+    "clip": true,
+    "damage": true,
+    "reaction": true
+   }
+  }
+ ],
+ "throws": [
+  {
+   "case": "bt-1+3",
+   "start": "1+3",
+   "self_backturned": true,
+   "attempt": "ThrmvBB2_L0",
+   "path": [
+    "Kg_FLnage00_n"
+   ],
+   "total": 35,
+   "verdict": {
+    "path": true,
+    "total": true,
+    "escaped": null,
+    "attempt": true,
+    "pass": true
+   }
+  },
+  {
+   "case": "bt-2+4",
+   "start": "2+4",
+   "self_backturned": true,
+   "attempt": "ThrmvBB2_R0",
+   "path": [
+    "Kg_FRnage00_n"
+   ],
+   "total": 35,
+   "verdict": {
+    "path": true,
+    "total": true,
+    "escaped": null,
+    "attempt": true,
+    "pass": true
+   }
+  },
+  {
+   "case": "facing-1+3-control",
+   "start": "1+3",
+   "self_backturned": false,
+   "attempt": "ThrmvLB2_00",
+   "path": [
+    "Kg_FLnage00_n"
+   ],
+   "total": 35,
+   "verdict": {
+    "path": true,
+    "total": true,
+    "escaped": null,
+    "attempt": true,
+    "pass": true
+   }
+  },
+  {
+   "case": "facing-2+4-control",
+   "start": "2+4",
+   "self_backturned": false,
+   "attempt": "ThrmvRB2_00",
+   "path": [
+    "Kg_FRnage00_n"
+   ],
+   "total": 35,
+   "verdict": {
+    "path": true,
+    "total": true,
+    "escaped": null,
+    "attempt": true,
+    "pass": true
+   }
+  }
+ ],
+ "throw_fbik": {
+  "bt-1+3": {
+   "worst_joint_max_m": 0.0001,
+   "worst_joint_median_m": 0.0,
+   "frames": 67,
+   "hand_contact_gap_m": {
+    "LeftHand": 0.2968,
+    "RightHand": 0.355
+   }
+  },
+  "bt-2+4": {
+   "worst_joint_max_m": 0.0001,
+   "worst_joint_median_m": 0.0,
+   "frames": 71,
+   "hand_contact_gap_m": {
+    "LeftHand": 0.3466,
+    "RightHand": 0.2893
+   }
+  }
+ }
+}

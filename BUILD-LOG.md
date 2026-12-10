@@ -90,3 +90,17 @@ New read-only `tools/anim/t7_chain_throw_inventory.py` lists every King T7 chain
   a T7 in-game check and left unchanged. Ultimate Tackle is not done (it needs an exporter button-cancel chain walk).
   Release separation is up to 0.71 m. Tests: t7-chain-rest 6/6, T7 throw tests 27/27.
 - No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
+
+## 2026-12-09 (9:55 PM CST) Pantera turnaround: King T7 back-turned moves and throws (feat/t7-turnaround-20261209)
+- **From the motbin:** every back-turned row of Kg_sKAM00_ evaluated with t7graph.js (tools/anim/t7_bt_inventory.mjs
+  -> bt.inventory.json); clips, damage and reaction lists filled by tools/anim/t7_bt_fill.py. 8 BT strikes added
+  (BT.d+1 / d+2 / d+1+2, BT.d+3, BT.d+3+4, BT.u+1 / u/b+1 / u/f+1); reactions on all 15 BT strikes (BT.1+2 and
+  BT.4 knock down, BT.d+4 knocks down on counter hit, the rest hitstun, from T7's unconditional hit condition).
+- **Fixes:** back-turned throws use the self-backturned T7 attempts (ThrmvBB2_L0 / R0) via `_selfBT()`; BT chords with
+  the stick held resolve to their own rows; crouching back-turned keeps BT.
+- **Proof:** strikes 15/15 (clip, T7 damage, reaction), throws 4/4, FBIK worst joint 0.0001 m on both BT throws,
+  King T7 vs WH side-by-side MP4 per strike. docs/proof/2026-12-09/pantera-turnaround/. Doc:
+  docs/handoffs/PANTERA-TURNAROUND-2026-12-09.md.
+- **Open:** requirement 614 (conditional reactions) undecoded; T7 reaction clips not played on the defender; the
+  arena floor break adds 12 on the first centre knockdown (stage event).
+- No model, bone, arena, lighting or color changes, and no T3 King on Pantera.
