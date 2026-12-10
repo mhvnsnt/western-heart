@@ -2298,7 +2298,10 @@ export class Fighter {
      Double Heel Hold (Kg_AirWaki_n). Any airborne receiver counts (WH has no face-up / face-down air flag). */
   _t7AirThrowable(move) {
     if (this.onGround || !move || !move.t7_throw) return false;
-    return !!resolveT7Throw(move.input || '', 'air_front_faceup', {});
+    // runtime moves carry the press as tekkenInput (no .input); the row's own situation list is authoritative
+    const sits = move.t7_throw.situations;
+    if (Array.isArray(sits)) return sits.includes('air_front_faceup');
+    return !!resolveT7Throw(move.input || move.tekkenInput || '', 'air_front_faceup', {});
   }
   tryJump() { if (this.canAct() && this.onGround) { this._bt = false; this.vy = this.stats.jump; this.onGround = false; this._enter('jump'); } } // a jump turns you around (Tekken)
   tryBlock(on) {
