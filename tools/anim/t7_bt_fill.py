@@ -41,12 +41,32 @@ REACT_KEYS = [('default', 'default_moveid'), ('crouch', 'crouch_moveid'), ('coun
               ('crouch_counter_hit', 'crouch_counterhit_moveid'), ('left', 'left_side_moveid'), ('right', 'right_side_moveid'),
               ('backturned', 'backturned_moveid'), ('block', 'block_moveid'), ('crouch_block', 'crouch_block_moveid')]
 
-def reaction(K, move_id):
-    mv = K['moves']; x = mv[move_id]; h = K['hit_conditions'][x['hit_condition_idx']]
-    rr = K['reactions'][h['reactions_idx']]
-    out = {k: (mv[rr[f]]['name'] if isinstance(rr.get(f), int) and 0 < rr[f] < len(mv) else None) for k, f in REACT_KEYS}
-    out['hit_condition_damage'] = h['damage']
+def _req_list(K, idx):
+    out = []
+    while idx < len(K['requirements']):
+        c = K['requirements'][idx]['condition']
+        if c == 881: break
+        out.append([c, K['requirements'][idx]['param']]); idx += 1
     return out
+
+def _react_names(K, h):
+    mv = K['moves']; rr = K['reactions'][h['reactions_idx']]
+    return {k: (mv[rr[f]]['name'] if isinstance(rr.get(f), int) and 0 < rr[f] < len(mv) else None) for k, f in REACT_KEYS}
+
+def reaction(K, move_id):
+    """The move's hit-condition list is walked in order, as T7 does: each entry has a requirement list (ended by 881)
+    and the first entry whose requirements hold gives the reaction. The unconditional entry (empty list) is the
+    reaction on a plain standing / crouching defender; conditional entries before it are kept under 'conditional'
+    with their raw requirement conditions (for example King's jump punches: condition 614 -> dwup_hei_xe)."""
+    x = K['moves'][move_id]; k = x['hit_condition_idx']; cond = []
+    while k < len(K['hit_conditions']):
+        h = K['hit_conditions'][k]; req = _req_list(K, h['requirements_idx'])
+        if not req:
+            out = _react_names(K, h); out['hit_condition_damage'] = h['damage']
+            if cond: out['conditional'] = cond
+            return out
+        cond.append({'requirements': req, 'default': _react_names(K, h)['default'], 'damage': h['damage']}); k += 1
+    raise SystemExit('no unconditional hit condition for move %d' % move_id)
 
 def react_class(name):
     """T7 common reaction move naming: aDw_* airborne down (launch), sDw_ / cDw_ / dw_* down (knockdown),

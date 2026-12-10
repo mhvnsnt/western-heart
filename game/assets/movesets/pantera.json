@@ -15943,21 +15943,32 @@
     "match": "true-map class+limb (anim-fix 2026-10-23)"
    },
    "reaction_t7": {
-    "default": "aDw_vertical",
-    "crouch": "aDw_vertical",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "aDw_vertical",
-    "right": "aDw_vertical",
-    "backturned": "aDw_vertical",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 18
+    "default": "sDm_Kin00_",
+    "crouch": "sDm_Kin00_",
+    "counter_hit": "sDm_Kin01C",
+    "crouch_counter_hit": "sDm_Kin01C",
+    "left": "sDm_Kin00_",
+    "right": "sDm_Kin00_",
+    "backturned": "sDm_KinB0_",
+    "block": "sGrd_Tohtai24",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 18,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "aDw_vertical",
+      "damage": 18
+     }
+    ]
    },
-   "launch": true,
    "reaction_class_t7": {
-    "default": "launch",
-    "counter_hit": null
+    "default": "hit",
+    "counter_hit": "hit"
    }
   },
   "BT.3,&amp;#58;1+2": {
@@ -40861,22 +40872,34 @@
    "t7_motbin_move": "Co_jpRlp00",
    "t7_hit_level_word": "0x217",
    "reaction_t7": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch_counter_hit": "sDm_Sty00_",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p30",
+    "block": "sGrd_hM00",
+    "crouch_block": "sGrd_hM00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "merge_source": "t7:motbin:Co_jpRlp00",
    "filled_by": "tools/anim/t7_bt_fill.py",
    "reaction_class_t7": {
-    "default": null,
-    "counter_hit": null
+    "default": "hit",
+    "counter_hit": "hit"
    }
   },
   "BT.u/b+1": {
@@ -40898,22 +40921,34 @@
    "t7_motbin_move": "Co_jpRlp00B",
    "t7_hit_level_word": "0x217",
    "reaction_t7": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch_counter_hit": "sDm_KAO30M",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO30M",
+    "block": "sGrd_hM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "merge_source": "t7:motbin:Co_jpRlp00B",
    "filled_by": "tools/anim/t7_bt_fill.py",
    "reaction_class_t7": {
-    "default": null,
-    "counter_hit": null
+    "default": "hit",
+    "counter_hit": "hit"
    }
   },
   "BT.u/f+1": {
@@ -40935,22 +40970,34 @@
    "t7_motbin_move": "Co_jpRlp00F",
    "t7_hit_level_word": "0x217",
    "reaction_t7": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch_counter_hit": "sDm_Sty00_",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p30",
+    "block": "sGrd_hM00",
+    "crouch_block": "sGrd_hM00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "merge_source": "t7:motbin:Co_jpRlp00F",
    "filled_by": "tools/anim/t7_bt_fill.py",
    "reaction_class_t7": {
-    "default": null,
-    "counter_hit": null
+    "default": "hit",
+    "counter_hit": "hit"
    }
   }
  },

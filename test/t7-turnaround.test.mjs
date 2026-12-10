@@ -54,6 +54,9 @@ test('BT rows react like the T7 reaction list: launch -> launch, down -> knockdo
       assert.equal(!!row.knockdown, c.counter_hit === 'down', notation + ' counter-hit knockdown = T7 ' + row.reaction_t7.counter_hit);
     }
   }
-  assert.equal(ms.moves[ms.slots['BT.3']].launch, true); // Kg_kinlk00 -> aDw_vertical
+  // Kg_kinlk00: standing defender -> sDm_Kin00_ (hitstun); aDw_vertical only under its conditional entry (req 614)
+  const bt3 = ms.moves[ms.slots['BT.3']];
+  assert.ok(!bt3.launch && bt3.reaction_t7.default === 'sDm_Kin00_');
+  assert.equal(bt3.reaction_t7.conditional[0].default, 'aDw_vertical');
   assert.ok(ms.moves[ms.slots['BT.1+2']].knock >= 6); // Kg_Tnrpsp -> dw_rarixk
 });

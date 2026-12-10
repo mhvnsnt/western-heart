@@ -196,16 +196,28 @@
     ]
    ],
    "reaction": {
-    "default": null,
-    "crouch": null,
+    "default": "Fall_sKAM",
+    "crouch": "Fall_sKAM",
     "counter_hit": null,
     "crouch_counter_hit": null,
-    "left": null,
-    "right": null,
-    "backturned": null,
+    "left": "Fall_sKAM",
+    "right": "Fall_sKAM",
+    "backturned": "Fall_sKAM",
     "block": null,
     "crouch_block": null,
-    "hit_condition_damage": 0
+    "hit_condition_damage": 0,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        0,
+        0
+       ]
+      ],
+      "default": null,
+      "damage": 0
+     }
+    ]
    },
    "wh_notation": "BT.3+4"
   },
@@ -464,16 +476,28 @@
     ]
    ],
    "reaction": {
-    "default": "aDw_vertical",
-    "crouch": "aDw_vertical",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "aDw_vertical",
-    "right": "aDw_vertical",
-    "backturned": "aDw_vertical",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 18
+    "default": "sDm_Kin00_",
+    "crouch": "sDm_Kin00_",
+    "counter_hit": "sDm_Kin01C",
+    "crouch_counter_hit": "sDm_Kin01C",
+    "left": "sDm_Kin00_",
+    "right": "sDm_Kin00_",
+    "backturned": "sDm_KinB0_",
+    "block": "sGrd_Tohtai24",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 18,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "aDw_vertical",
+      "damage": 18
+     }
+    ]
    },
    "wh_notation": "BT.3"
   },
@@ -530,16 +554,28 @@
     ]
    ],
    "reaction": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch_counter_hit": "sDm_Sty00_",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p30",
+    "block": "sGrd_hM00",
+    "crouch_block": "sGrd_hM00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "wh_notation": "BT.u/f+1"
   },
@@ -666,16 +702,28 @@
     ]
    ],
    "reaction": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_KAO30M",
+    "crouch": "sDm_KAO30M",
+    "counter_hit": "sDm_KAO30M",
+    "crouch_counter_hit": "sDm_KAO30M",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO30M",
+    "block": "sGrd_hM00",
+    "crouch_block": "cGrd_lR00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "wh_notation": "BT.u/b+1"
   },
@@ -802,16 +850,28 @@
     ]
    ],
    "reaction": {
-    "default": "dwup_hei_xe",
-    "crouch": "dwup_hei_xU",
-    "counter_hit": null,
-    "crouch_counter_hit": null,
-    "left": "dwup_heiL_xe",
-    "right": "dwup_heiR_xe",
-    "backturned": "dwup_heiB_xe",
-    "block": null,
-    "crouch_block": null,
-    "hit_condition_damage": 12
+    "default": "sDm_Sty00_",
+    "crouch": "sDm_Sty00_",
+    "counter_hit": "sDm_Sty00_",
+    "crouch_counter_hit": "sDm_Sty00_",
+    "left": "sDm_KAOL0M",
+    "right": "sDm_KAOR0M",
+    "backturned": "sDm_KAO_p30",
+    "block": "sGrd_hM00",
+    "crouch_block": "sGrd_hM00",
+    "hit_condition_damage": 12,
+    "conditional": [
+     {
+      "requirements": [
+       [
+        614,
+        0
+       ]
+      ],
+      "default": "dwup_hei_xe",
+      "damage": 12
+     }
+    ]
    },
    "wh_notation": "BT.u+1"
   },
