@@ -41,3 +41,19 @@ test('BT.1 / BT.2 share the T7 move Co_R_lp00R (one row), as the motbin cancel l
   assert.equal(pack.moves[ms.slots['BT.1']].motbin_move, 'Co_R_lp00R');
   assert.equal(pack.moves[ms.slots['BT.2']].motbin_move, 'Co_R_lp00R');
 });
+
+test('BT rows react like the T7 reaction list: launch -> launch, down -> knockdown, counter-hit down -> knockdown on CH', () => {
+  for (const [notation, key] of Object.entries(ms.slots)) {
+    if (!notation.startsWith('BT.')) continue;
+    const row = ms.moves[key]; const c = row && row.reaction_class_t7;
+    if (!c) continue;
+    if (c.default === 'launch') assert.equal(row.launch, true, notation + ' launches (T7 ' + row.reaction_t7.default + ')');
+    if (c.default === 'down') assert.ok(row.knock >= 6, notation + ' knocks down (T7 ' + row.reaction_t7.default + ')');
+    if (c.default === 'hit') {
+      assert.ok(!row.launch && (row.knock || 0) < 6, notation + ' is a hitstun hit (T7 ' + row.reaction_t7.default + ')');
+      assert.equal(!!row.knockdown, c.counter_hit === 'down', notation + ' counter-hit knockdown = T7 ' + row.reaction_t7.counter_hit);
+    }
+  }
+  assert.equal(ms.moves[ms.slots['BT.3']].launch, true); // Kg_kinlk00 -> aDw_vertical
+  assert.ok(ms.moves[ms.slots['BT.1+2']].knock >= 6); // Kg_Tnrpsp -> dw_rarixk
+});

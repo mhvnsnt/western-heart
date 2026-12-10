@@ -48,6 +48,30 @@ def reaction(K, move_id):
     out['hit_condition_damage'] = h['damage']
     return out
 
+def react_class(name):
+    """T7 common reaction move naming: aDw_* airborne down (launch), sDw_ / cDw_ / dw_* down (knockdown),
+    sDm_ / cDm_* standing / crouching damage (hitstun). Anything else (dwup_*, character moves) stays unclassified."""
+    if not name: return None
+    if name.startswith('aDw_'): return 'launch'
+    if name.startswith(('sDw_', 'cDw_', 'dw_')): return 'down'
+    if name.startswith(('sDm_', 'cDm_')): return 'hit'
+    return None
+
+def apply_reaction(row, rt, rep, key):
+    """WH reaction from the T7 reaction list: receiveHit knocks down on knock >= 6 / launch / (counter && knockdown)."""
+    d, ch = react_class(rt.get('default')), react_class(rt.get('counter_hit'))
+    before = {k: row.get(k) for k in ('knock', 'launch', 'knockdown')}
+    if d == 'launch': row['launch'] = True
+    elif d == 'down': row['knock'] = max(6.0, float(row.get('knock') or 0)); row.pop('launch', None)
+    elif d == 'hit':
+        if (row.get('knock') or 0) >= 6: row['knock'] = 5.0
+        row.pop('launch', None)
+        if ch == 'down': row['knockdown'] = True
+        else: row.pop('knockdown', None)
+    row['reaction_class_t7'] = {'default': d, 'counter_hit': ch}
+    after = {k: row.get(k) for k in ('knock', 'launch', 'knockdown')}
+    if after != before: rep['reaction_rows_changed'].append([key, before, after, rt.get('default'), rt.get('counter_hit')])
+
 LIMB = {'1': 'armL', '2': 'armR', '3': 'legL', '4': 'legR'}
 
 def main():
@@ -67,7 +91,7 @@ def main():
         c = shards[sh]['clips'].get(key)
         if c is None: return None, None
         pack['clips'][key] = c; rep['clips_copied'].append(key); return key, c
-    rep = {'pack_added': [], 'rows_added': [], 'reaction_set': 0, 'clips_copied': [], 'skipped': []}
+    rep = {'pack_added': [], 'rows_added': [], 'reaction_set': 0, 'reaction_rows_changed': [], 'clips_copied': [], 'skipped': []}
     by_wh = {}
     for m in inv['moves']:
         m['reaction'] = reaction(K, m['motbin_id'])
@@ -112,9 +136,10 @@ def main():
             ms['slots'][w] = w
             ms.setdefault('hit_words', {})[w] = int(m['hitlevel'], 16)
             rep['rows_added'].append([w, m['motbin_move'], m['damage'], m['hitlevel']])
+            apply_reaction(ms['moves'][w], m['reaction'], rep, w)
         else:
             key = ms['slots'].get(w, w)
-            if key in ms['moves']: ms['moves'][key]['reaction_t7'] = m['reaction']
+            if key in ms['moves']: ms['moves'][key]['reaction_t7'] = m['reaction']; apply_reaction(ms['moves'][key], m['reaction'], rep, key)
     print(json.dumps(rep, indent=1))
     if not dry:
         with open(pack_path, 'w') as f: json.dump(pack, f, separators=(',', ':'), sort_keys=False)
