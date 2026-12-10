@@ -2786,6 +2786,9 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     if (hipPos) tracks.push(new THREE.VectorKeyframeTrack(`${rig.trackName(hips)}.position`, times, hipPos));
     const rc = new THREE.AnimationClip(`${clip.name}@${instanceKey || 'rig'}`, n / raw.fps, tracks);
     rc.userData = { ...clip.userData, raw: undefined, retargeted: true, rigFacesNegZ: rig.facesNegZ, rigSwapLR: rig.swapLR };
+    // FULL-BODY POSE MATCH (STEP7, fighter.js _applyT7BodyFbik): T7-data clips keep a reference to their decoded source
+    // frames (no copy) and the skeleton id, so the solve can read the T7 pose of the frame the mixer is playing.
+    if (t7data) { rc.userData.fbikSrc = raw; rc.userData.fbikSkelId = bankId; }
     // Paired-throw warp input (fighter.js _applyT7PairWarp): model-space metres per source metre of hips travel.
     rc.userData.hipScale = hipScale; rc.userData.srcRootY = src.rootY;
     if (action === 'stance') {
