@@ -19,6 +19,19 @@
  * animated with a different character's clips.
  */
 
+/* REAL T7 SHOW CLIPS (STEP6, 2026-12-09): a bank's own Tekken 7 round intros and win poses, copied frame for frame
+   from the game's own clips by tools/anim/t7_show_bank.py (Pantera = King T7: kg_s00..kg_s04 = kinrotsm clips
+   1131..1135, kg_w00 / kg_w01 = 1136 / 1137). Every file is "anim_set": "SHOW": the anim gate keeps them out of
+   FIGHT (createT3Actions), createT3ShowActions makes them INTRO_OUTRO actions (crossover.json show_to_fight slots
+   intro_t7 / win_t7), and fighter.js plays them only in the round-1 intro and the victory state. Only the banks
+   listed here fetch them. */
+export const T7_SHOW_CLIPS = Object.freeze({
+  t7_king: Object.freeze({
+    intro: ['show_kg_s00.json', 'show_kg_s01.json', 'show_kg_s02.json', 'show_kg_s03.json', 'show_kg_s04.json'],
+    win: ['show_kg_w00.json', 'show_kg_w01.json'],
+  }),
+});
+
 const T3_CLIP_DEFS = {
   // Game action -> T3 clip file + playback mode
   // Neutral standing stance = move-index slot 3 (n0madic/Tekken3Remake
@@ -78,7 +91,7 @@ const T3_BONES = ['Root','Hips','Spine','Chest','Neck','Head',
 // 2026-10-19): the game is served at the site root, so the previous
 // '../assets/anim/...' base resolved ABOVE the game and 404'd every
 // clip in production — the banks must live under game/assets/anim/.
-import { checkClip, CTX } from './anim-gate.js';
+import { checkClip, CTX, markShowClip } from './anim-gate.js';
 import { ASSET_CONFIG, repoPathForModelUrl } from './asset-config.js';
 export const T3_BANKS = {
   king:       'assets/anim/t3/king_on_pantera_leoman/',
@@ -539,6 +552,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
     // Decoded frames first (all of them), then the facing check, then clips.
     const actionData = {};
     let rowData = {};
+    const showData = {};
     const jobs = Object.entries(T3_CLIP_DEFS).map(async ([action, def]) => {
       try {
         const res = await fetch(base + def.file);
@@ -552,6 +566,19 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         console.warn(`[WH-T3] failed to load ${bankId}/${def.file}:`, e.message || e);
       }
     });
+    // T7 show clips (T7_SHOW_CLIPS): keyed 'show:<kind>:<i>'; a missing file only drops that variant.
+    for (const [kind, files] of Object.entries(T7_SHOW_CLIPS[bankId] || {})) {
+      files.forEach((file, i) => jobs.push((async () => {
+        try {
+          const res = await fetch(base + file);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data.anim_set === 'SHOW') showData[`show:${kind}:${i}`] = data;
+        } catch (e) {
+          console.warn(`[WH-T3] ${bankId}/${file} (show) unavailable:`, e.message || e);
+        }
+      })()));
+    }
     // Every move row the fighters' movesets reference (rows.pack.json,
     // tools/anim/t3_row_bake.py): clips keyed 'row:<n>', played by the
     // move whose t3_row is n.
@@ -597,6 +624,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         turnSkeleton(skel);
         for (const d of Object.values(actionData)) turnData(d);
         for (const r of Object.values(rowData)) turnData(r.data);
+        for (const d of Object.values(showData)) turnData(d);
         console.log(`[WH-T3] bank '${bankId}': baked facing -Z (knees ${facing.kneeDeg.toFixed(1)}° from hips forward) — turned 180° to +Z, Left/Right relabelled`);
       }
       const flipped = alignRowHeadings(skel, actionData, rowData, await facingCondRows(base, bankId, rowData));
@@ -620,6 +648,19 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         if (data.anim_set === 'SHOW') clip.userData.animSet = 'show';
         clips[action] = clip;
       }
+    }
+    for (const [key, data] of Object.entries(showData)) {
+      const clip = jsonToClip(`t3_${bankId}_${key.replace(/:/g, '_')}`, data, THREE);
+      if (!clip) continue;
+      clip.userData.loop = false;
+      markShowClip(clip, data.show_slot || key.split(':')[1]);
+      clip.userData.showKind = key.split(':')[1];
+      clip.userData.showAnim = data.t7_show_anim || null;
+      // The clip's own horizontal root travel ([forward, lateral] per frame, bank frame): the retarget keeps only
+      // the hips height, so fighter.js _applyShowRoot carries the body along this path while the show clip plays.
+      clip.userData.showRoot = (data.root_t || []).map(t => [t[0], t[2]]);
+      clip.userData.showFps = data.fps;
+      clips[key] = clip;
     }
     let n = 0;
     for (const [row, { rec, data }] of Object.entries(rowData)) {
@@ -1526,6 +1567,32 @@ export function createT3Actions(mixer, t3Clips, THREE) {
     }
   }
   return actions;
+}
+
+/**
+ * The bank's T7 show clips (keys 'show:<kind>:<i>', T7_SHOW_CLIPS) as INTRO_OUTRO actions: play-once, held on the
+ * last frame. Only clips the anim gate allows in INTRO_OUTRO (crossover.json show_to_fight) become actions.
+ * Returns { intro: [action...], win: [action...] }.
+ */
+export function createT3ShowActions(mixer, t3Clips, THREE) {
+  const out = {};
+  for (const [name, clip] of Object.entries(t3Clips || {})) {
+    if (!name.startsWith('show:') || !clip || !clip.userData || !clip.userData.showKind) continue;
+    if (!checkClip(name, clip, CTX.INTRO_OUTRO).ok) continue;
+    try {
+      const action = mixer.clipAction(clip);
+      action.setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.enabled = true;
+      action.setEffectiveWeight(0);
+      const i = Number(name.split(':')[2]) || 0;
+      (out[clip.userData.showKind] = out[clip.userData.showKind] || [])[i] = action;
+    } catch (e) {
+      console.warn(`[WH-T3] failed to create show action for ${name}:`, e.message || e);
+    }
+  }
+  for (const k of Object.keys(out)) out[k] = out[k].filter(Boolean);
+  return out;
 }
 
 /** Source skeleton (wh-anim-skel/1) of a loaded bank, or null. */
