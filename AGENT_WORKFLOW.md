@@ -46,3 +46,22 @@
 - **Failures first and honestly.** If something is blocked, name the exact blocker, the exact error, and the one step that unblocks it. A blocker named early is useful; a blocker hidden behind a cheerful summary is not.
 - **Log your workflow.** What you did, the tools and settings, and the file paths — in `WORKLOG.md`, `BUILD-LOG.md`, and your PR. The next agent resumes from your log, not from zero.
 - **The boss's interests first:** his money, his time, and no advertising of unfinished games. Do exactly what was asked; when a request is ambiguous, ask instead of quietly swapping in a cheaper or placeholder approach — and if you do take a shortcut, say so in the open.
+
+
+---
+
+## RIGHT FIRST TIME — THE LAW (boss order, 2026-12-05)
+
+`RIGHT_FIRST_TIME.md` in this folder is standing law over all work here: sources arrive perfect (damage is our pipeline's fault, never the source's), full-system checklist before starting and before presenting, nothing half-finished presented as done, no excuses — and pull proven tools/systems first (commercial-grade, open source, community reverse-engineered). Hand-tooling is allowed only when the boss asks for innovation, when the thing genuinely does not exist yet, or as glue between proven systems. Where a proven tool exists, a homemade substitute is a rule violation.
+
+
+## Enforcement pack (boss's order, 2026-12-05)
+
+The full pack lives in `law/` in this folder: the law itself
+(`law/RIGHT_FIRST_TIME.md`), the mandatory handoff structure
+(`law/HANDOFF_TEMPLATE.md`), the deliverables verifier
+(`law/verify_deliverables.py`), and the CI workflow
+(`law/enforcement.yml`, ready to copy into `.github/workflows/`).
+Rules for every job in this project: handoffs follow
+`law/HANDOFF_TEMPLATE.md`; deliverables must pass
+`law/verify_deliverables.py` before they are presented as done.
