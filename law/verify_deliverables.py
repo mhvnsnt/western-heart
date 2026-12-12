@@ -96,21 +96,46 @@ def sha256_of(path):
     return h.hexdigest()
 
 
-def build_corpus(root, tracked):
-    """All tracked text content joined, for hash/name mention searches."""
-    chunks = []
+# Lookbehind + length cap keep this linear on huge JSON lines: the
+# uncapped pattern backtracks quadratically on long word-char runs
+# (measured 60x slower, 2026-12-12). Names over 128 chars fall back to
+# the hash/sidecar routes.
+MEDIA_NAME_RE = re.compile(
+    r"(?<![A-Za-z0-9_.\-])[A-Za-z0-9_.\-]{1,128}\.(?:png|jpg|jpeg|"
+    r"webp|gif|bmp|tif|tiff|mp4|webm|mov|mkv|avi)", re.IGNORECASE)
+SHA256_RE = re.compile(r"\b[0-9a-fA-F]{64}\b")
+
+
+def scan_mentions(root, tracked, wanted_names):
+    """Stream tracked text files and collect mentioned media file names
+    and SHA-256 hashes. Bounded memory: one line at a time, never the
+    whole corpus (the original joined-corpus version died with
+    MemoryError on a 262k-file repo, 2026-12-12). Stops early once every
+    wanted name has been seen."""
+    found_names = set()
+    found_hashes = set()
+    wanted_lower = {n.lower() for n in wanted_names}
     for rel in tracked:
         if os.path.splitext(rel)[1].lower() not in TEXT_EXTS:
+            continue
+        if is_excluded(rel):
             continue
         full = os.path.join(root, rel)
         try:
             if os.path.getsize(full) > MAX_TEXT_FILE_BYTES:
                 continue
             with open(full, "r", encoding="utf-8", errors="ignore") as f:
-                chunks.append(f.read())
+                for line in f:
+                    for m in MEDIA_NAME_RE.findall(line):
+                        if m.lower() in wanted_lower:
+                            found_names.add(m.lower())
+                    for h in SHA256_RE.findall(line):
+                        found_hashes.add(h.lower())
         except OSError:
             continue
-    return "\n".join(chunks)
+        if len(found_names) >= len(wanted_lower):
+            break
+    return found_names, found_hashes
 
 
 def has_sidecar(root, rel):
@@ -123,9 +148,8 @@ def has_sidecar(root, rel):
     return False
 
 
-def check_verification_records(root, tracked, corpus):
-    failures = []
-    checked = 0
+def check_verification_records(root, tracked):
+    deliverables = []
     for rel in tracked:
         parts = rel.replace("\\", "/").split("/")
         if not any(p.lower() in DELIVERABLE_DIR_NAMES for p in parts[:-1]):
@@ -134,27 +158,40 @@ def check_verification_records(root, tracked, corpus):
             continue
         if is_excluded(rel):
             continue
-        checked += 1
+        deliverables.append(rel)
+    wanted = {os.path.basename(rel) for rel in deliverables}
+    found_names, found_hashes = scan_mentions(root, tracked, wanted)
+    failures = []
+    for rel in deliverables:
         full = os.path.join(root, rel)
         if not os.path.isfile(full):
             failures.append("%s — tracked but missing on disk" % rel)
             continue
         base = os.path.basename(rel)
-        if base in corpus or sha256_of(full) in corpus:
+        if base.lower() in found_names:
+            continue
+        if sha256_of(full) in found_hashes:
             continue
         if has_sidecar(root, rel):
             continue
         failures.append(
             "%s — no verification record (no manifest/checksum entry or "
             "sidecar mentions its name or SHA-256)" % rel)
-    return checked, failures
+    return len(deliverables), failures
 
 
 def last_commit_md_files(root):
+    # Diff against the first parent: `git show` on a merge commit lists
+    # no files, which would let every PR merge skip check (ii) entirely.
     out = subprocess.run(
-        ["git", "-C", root, "show", "--name-only", "--format=", "HEAD"],
+        ["git", "-C", root, "diff", "--name-only", "HEAD^1", "HEAD"],
         capture_output=True, text=True,
     )
+    if out.returncode != 0:
+        out = subprocess.run(
+            ["git", "-C", root, "show", "--name-only", "--format=", "HEAD"],
+            capture_output=True, text=True,
+        )
     if out.returncode != 0:
         return []
     return [line.strip() for line in out.stdout.splitlines()
@@ -197,8 +234,7 @@ def main(argv):
     print("verify_deliverables — repo: %s" % root)
     print("tracked files: %d" % len(tracked))
 
-    corpus = build_corpus(root, tracked)
-    n1, fail1 = check_verification_records(root, tracked, corpus)
+    n1, fail1 = check_verification_records(root, tracked)
     print("\n(i) verification records: %d deliverable(s) checked, "
           "%d without a record" % (n1, len(fail1)))
 
