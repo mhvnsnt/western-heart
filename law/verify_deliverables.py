@@ -225,12 +225,70 @@ def check_buried_shortfalls(root):
     return checked, failures
 
 
+def write_baseline(root, tracked, out_path):
+    """Write the current no-record deliverables as a dated baseline
+    manifest (path list) so a repo adopting the law can gate new work
+    immediately while the pre-law backlog is named, not buried."""
+    import datetime
+    deliverables = []
+    for rel in tracked:
+        parts = rel.replace("\\", "/").split("/")
+        if not any(p.lower() in DELIVERABLE_DIR_NAMES for p in parts[:-1]):
+            continue
+        if os.path.splitext(rel)[1].lower() not in MEDIA_EXTS:
+            continue
+        if is_excluded(rel):
+            continue
+        deliverables.append(rel)
+    wanted = {os.path.basename(rel) for rel in deliverables}
+    found_names, found_hashes = scan_mentions(root, tracked, wanted)
+    missing = []
+    for rel in deliverables:
+        full = os.path.join(root, rel)
+        if not os.path.isfile(full):
+            missing.append(rel)
+            continue
+        if os.path.basename(rel).lower() in found_names:
+            continue
+        if sha256_of(full) in found_hashes:
+            continue
+        if has_sidecar(root, rel):
+            continue
+        missing.append(rel)
+    today = datetime.date.today().isoformat()
+    lines = [
+        "# BASELINE — pre-law deliverables without verification records (%s)" % today,
+        "PARTIAL RECORD — read this first: the %d files listed below predate "
+        "the RIGHT_FIRST_TIME enforcement check. The first full run of the "
+        "verifier on this repo (%s, %d deliverables checked) found these "
+        "with no verification record. They are baselined here by path so "
+        "the gate protects new work from day one instead of staying red on "
+        "old work. SHA-256 backfill for these files is queued work. This "
+        "baseline covers only the paths listed; every new deliverable must "
+        "carry a real record (manifest entry with hash, or sidecar)."
+        % (len(missing), today, len(deliverables)),
+        "",
+    ] + sorted(missing) + [""]
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print("baseline written: %s (%d paths, %d deliverables checked)"
+          % (out_path, len(missing), len(deliverables)))
+    return 0
+
+
 def main(argv):
-    root = os.path.abspath(argv[1]) if len(argv) > 1 else os.getcwd()
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    root = os.path.abspath(args[0]) if args else os.getcwd()
+    baseline_path = None
+    for a in argv[1:]:
+        if a.startswith("--write-baseline="):
+            baseline_path = a.split("=", 1)[1]
     if not os.path.isdir(root):
         print("ERROR: repo root not a directory: %s" % root)
         return 2
     tracked = git_tracked_files(root)
+    if baseline_path:
+        return write_baseline(root, tracked, baseline_path)
     print("verify_deliverables — repo: %s" % root)
     print("tracked files: %d" % len(tracked))
 
