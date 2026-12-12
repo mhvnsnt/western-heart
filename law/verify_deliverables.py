@@ -103,7 +103,7 @@ def sha256_of(path):
 MEDIA_NAME_RE = re.compile(
     r"(?<![A-Za-z0-9_.\-])[A-Za-z0-9_.\-]{1,128}\.(?:png|jpg|jpeg|"
     r"webp|gif|bmp|tif|tiff|mp4|webm|mov|mkv|avi)", re.IGNORECASE)
-SHA256_RE = re.compile(r"\b[0-9a-fA-F]{64}\b")
+SHA256_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
 
 
 def scan_mentions(root, tracked, wanted_names):
