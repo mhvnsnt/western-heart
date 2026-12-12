@@ -115,6 +115,12 @@ def scan_mentions(root, tracked, wanted_names):
     found_names = set()
     found_hashes = set()
     wanted_lower = {n.lower() for n in wanted_names}
+    # Names the token pattern cannot represent (Tekken notation like
+    # "pantera-1+3-t7-vs-wh.mp4", spaces, parentheses) get a plain
+    # substring search instead — 103 such deliverables stayed invisible
+    # to the pattern on this repo's first baselined run (2026-12-12).
+    unsafe = [n for n in wanted_lower
+              if not MEDIA_NAME_RE.fullmatch(n)]
     for rel in tracked:
         if os.path.splitext(rel)[1].lower() not in TEXT_EXTS:
             continue
@@ -131,6 +137,11 @@ def scan_mentions(root, tracked, wanted_names):
                             found_names.add(m.lower())
                     for h in SHA256_RE.findall(line):
                         found_hashes.add(h.lower())
+                    if unsafe:
+                        low = line.lower()
+                        for n in unsafe:
+                            if n not in found_names and n in low:
+                                found_names.add(n)
         except OSError:
             continue
         if len(found_names) >= len(wanted_lower):
