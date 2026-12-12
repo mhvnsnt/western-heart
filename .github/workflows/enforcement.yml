@@ -15,7 +15,10 @@ name: right-first-time
 
 on:
   push:
-    branches: [main]
+    # TEMPORARY (remove before merge): the law branch trigger exists only
+    # so the first baseline can be generated before this workflow reaches
+    # main (workflow_dispatch needs the file on the default branch).
+    branches: [main, law/enforcement-pack-20261212]
   pull_request:
     paths:
       - "law/**"
@@ -47,9 +50,13 @@ jobs:
           # verifier only needs the tree plus HEAD^1 for its diff.
           fetch-depth: 2
 
-      - name: Generate baseline manifest (manual dispatch only)
-        if: ${{ inputs.write_baseline }}
+      - name: Generate baseline manifest (dispatch, or first push to the law branch)
+        if: ${{ inputs.write_baseline || (github.event_name == 'push' && github.ref_name == 'law/enforcement-pack-20261212') }}
         run: |
+          if [ -f law/BASELINE-2026-12-12.md ] && [ "${{ inputs.write_baseline }}" != "true" ]; then
+            echo "baseline already present; nothing to generate"
+            exit 0
+          fi
           python3 law/verify_deliverables.py . --write-baseline=law/BASELINE-2026-12-12.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -58,5 +65,5 @@ jobs:
           git push origin HEAD:${{ github.ref_name }}
 
       - name: Run the deliverables verifier
-        if: ${{ !inputs.write_baseline }}
+        if: ${{ !inputs.write_baseline && !(github.event_name == 'push' && github.ref_name == 'law/enforcement-pack-20261212') }}
         run: python3 law/verify_deliverables.py .
