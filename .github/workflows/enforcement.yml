@@ -15,10 +15,12 @@ jobs:
   verify-deliverables:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repo (full history — the verifier reads HEAD)
+      - name: Check out the repo (HEAD + parent — all the verifier reads)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Full history took 12m25s on this repo (2026-12-12) and the
+          # verifier only needs the tree plus HEAD^1 for its diff.
+          fetch-depth: 2
 
       - name: Run the deliverables verifier
         run: python3 law/verify_deliverables.py .
