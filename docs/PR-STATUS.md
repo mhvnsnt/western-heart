@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1911](https://github.com/mhvnsnt/western-heart/pull/1911) Land the enforcement pack (RIGHT_FIRST_TIME law, handoff template, deliverables verifier + | ready | mhvnsnt / `law/enforcement-pack-20261212` | `98965c7` | `main` | ✅ | ⏳ | ⏳ | ✅ | 2✅ 8⏳ | mergeable (blocked) | 2026-12-12 19:48 UTC |
+| ⏳ running | [#1911](https://github.com/mhvnsnt/western-heart/pull/1911) Land the enforcement pack (RIGHT_FIRST_TIME law, handoff template, deliverables verifier + | ready | mhvnsnt / `law/enforcement-pack-20261212` | `08f6bec` | `main` | ⏳ | ⏳ | ✅ | ⏳ | 6⏳ | mergeable (blocked) | 2026-12-12 19:49 UTC |
 | 🔴 failing | [#1910](https://github.com/mhvnsnt/western-heart/pull/1910) docs(anim): all-models inventory, batch plan, handoffs and local records landing | ready | mhvnsnt / `docs/all-models-animation-landing-20261212` | `89bd6d8` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ | mergeable (unstable) | 2026-12-12 19:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
