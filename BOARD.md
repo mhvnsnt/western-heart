@@ -23,6 +23,7 @@ Note: `docs/team/TASKBOARD.md` already exists in this repo. This root `BOARD.md`
 | Date | Agent | Files / area | Doing what | State left behind |
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | Muse (boss's session) | Docs only: `WORKSHOP.md`, `BOARD.md`, `WORK_QUEUE.md`, `PIPELINES.md`, `TOOLCHAIN.md`, `AGENT_WORKFLOW.md`, `INDUSTRY_STANDARD.md` (new files, repo root) | Setting up the workshop/studio document set for this repo, matched to its real state | Game files untouched by this change; no deletions |
+| 2026-12-12 | Muse all-models animation lane | Docs/data landing now; Batch 1 claim: `game/js/fighter.js`, `game/js/t3anims.js`, `game/assets/movesets/index.json`, `game/assets/anim/ur-charNNN/` | Inventory + batch plan landed; Batch 1 is 25 bf-* donor-bound + Bannon bank fix | Code/proof execution blocked on Jay explicit approval to process quarantined checkout content; no game code changed in docs PR |
 
 ## Standing ownership (from `HANDOFF.md`, until triage says otherwise)
 
