@@ -1,6 +1,6 @@
 # Tekken 7 moves for 20 more fighters (2026-12-14)
 
-Each fighter below now plays its own Tekken 7 base's real move clips, cut from
+Each of the 19 fighters below now plays its own Tekken 7 base's real move clips, cut from
 the base character's decoded T7 graph (`game/assets/anim/t7/<code>/graph.json` +
 `graph-clips/`), wired with
 
@@ -14,7 +14,6 @@ the base character's decoded T7 graph (`game/assets/anim/t7/<code>/graph.json` +
 | kai | Eddy (edd) | 265 | 75 | 206 | 203 |
 | kingtyrant | Eddy (edd) | 264 | 75 | 205 | 202 |
 | samura1 | Jack-7 (jac) | 109 | 67 | 54 | 54 |
-| star | Xiaoyu (xia) | 59 | 45 | 16 | 15 |
 | kinpo | Asuka (ask) | 117 | 68 | 59 | 51 |
 | waterfall | Kunimitsu (mut) | 86 | 61 | 30 | 29 |
 | awapop | Nina (nin) | 143 | 72 | 64 | 62 |
@@ -30,6 +29,7 @@ the base character's decoded T7 graph (`game/assets/anim/t7/<code>/graph.json` +
 | silvertongue | Lili (lil) | 73 | 57 | 18 | 17 |
 
 Burger (Bob) is not wired: Bob has no decoded T7 graph in the repo.
+Star is not wired: her canon base is Christie (roster-full.js, OBSOLETE-ORIGINALS-RULE.md), and no Christie T7 data is in the repo. tools/anim/t7_codes.json listed her under Xiaoyu; that line is corrected.
 
 ## Stance kept
 
