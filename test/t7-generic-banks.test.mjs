@@ -43,6 +43,10 @@ test('every T7 KO falls and STAYS down (not the Fall_sKAM knockdown-and-recover)
 test('each T7-stance fighter layers its OWN T7 stance base\'s generic bank', () => {
   for (const [fid, def] of Object.entries(T.T7_STANCES)) {
     if (fid === 'pond' || fid === 'ryusan') continue; // bound to their own T7 banks (raven / luckychloe) already
+    // dio is bound to his own T7 bank already ('akuma', built from Akuma's mrx graph, 2026-12-14). restOnly entries
+    // (2026-12-14 roster batch) keep their current stance and only capture the T7 rest pose so their T7 moves
+    // retarget, so they are not T7-stance fighters and layer no generic bank.
+    if (fid === 'dio' || def.restOnly) continue;
     const base = def.dir.replace(/\/$/, '').split('/').pop();
     assert.equal(F.OWN_SLOT_BANKS[fid], 't7_' + base, `${fid}: own-slot bank`);
     assert.equal(F.ownSlotBankFor(fid), 't7_' + base);
