@@ -1,5 +1,7 @@
 # FIGHTER COMPLETENESS AUDIT — 2026-10-21
 
+**PARTIAL:** this document still lists open items (search for "not yet" below); they are tracked, not finished.
+
 Owner order 2026-10-21 ~08:09 CDT: get all the moves set up and all the animations set up to each
 character they belong to; get it so he can customize the fighters and SEE them — customized — in
 the fights. Acceptance (owner 2026-10-20 20:57): (1) a real fight works between all fighters

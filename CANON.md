@@ -1,4 +1,6 @@
 # WESTERN HEART — CANON
+
+**PARTIAL:** this document still lists open items (search for "not yet" below); they are tracked, not finished.
 ## The Character Bible
 
 *The world, the fighters, the souls, and the trial. Owner-locked concepts are marked. Everything else is connective tissue — expand it, don't contradict it.*

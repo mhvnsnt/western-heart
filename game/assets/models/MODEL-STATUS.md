@@ -1,5 +1,7 @@
 # Western Heart — Fighter Model Status (Lane 2)
 
+**PARTIAL:** this document still lists open items (search for "not extracted" below); they are tracked, not finished.
+
 Date: 2026-10-17. Gate = the game's own loader path (`game/js/assets.js`):
 valid glTF, ≥1 skinned mesh, Mixamo-style bones (Hips/Spine1/Spine2/Head/
 hands/feet), sane world scale (~1.5–2.2 m). Verified with

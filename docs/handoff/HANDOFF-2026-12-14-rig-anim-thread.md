@@ -1,5 +1,7 @@
 # Handoff: Western Heart rig / skeleton / animation thread (2026-12-14)
 
+**PARTIAL:** handoff of unfinished work; open items are listed below.
+
 From the Claude Code thread on branch `claude/project-thread-gtvlkg` (draft PR #1914). Written for the next agent
 on this game. Epistemic labels: **fact** = checked in code or data; **hypothesis** = likely, not yet seen in-engine.
 

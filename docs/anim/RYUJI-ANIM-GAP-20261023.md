@@ -1,3 +1,5 @@
+> **PARTIAL:** open motion work remains (search for "not extracted" below).
+>
 > **Correction 2026-11-29 (owner):** there is no character named Ryuji. The hybrid this doc covers is
 > **CORNERSTONE** (id `ryuji-rock`). The `ryuji` roster entry was retired the same day. The motion-bank
 > work below belongs to CORNERSTONE's `ryuji-rock` moveset; `ryuji.json` is KOF source data.

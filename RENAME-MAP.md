@@ -1,5 +1,7 @@
 # RENAME-MAP — Western Heart Proprietary Universe Rename
 
+**PARTIAL:** this document still lists open items (search for "not yet" below); they are tracked, not finished.
+
 **OPERATIONAL DOCUMENT — DELETE WHEN COMPLETE.**
 Owner directive 2026-10-14: "rename ALL the files and make it proprietary to our universe."
 When every teardown file is renamed and the game hooks up correctly, DELETE this file
