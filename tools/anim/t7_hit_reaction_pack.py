@@ -10,17 +10,19 @@ common_<n> clip is common.arc clip n (the same animation for every character).
 Clip records are COPIED byte-for-value from already-baked banks, never re-baked or substituted:
   - every game/assets/anim/t7/<dir>/graph-clips/ bank (common_<n> from any dir; rotsm_<n> only from the attacker's
     own dir);
-  - optional --cache DIR [--cache-dir T7DIR]: a t7_graph_bake.py / t7_tkm_bake.py bake cache (<bank>_<clip>.json
-    files) whose clips were baked on T7DIR's skeleton.
+  - optional --bake-cache ROOT --bake-skel-dir assets/anim/t7/<dir>/: the cache tools/anim/t7_hit_reaction_bake.py
+    writes (ROOT/common/common_<n>.json, ROOT/<attacker dir>/rotsm_<n>.json, ROOT/*/root/<clip>.json), baked on the
+    mannequin skeleton that <dir>/skeleton.json holds (byte-identical; checked here). root_motion_fwd_m is added from
+    root/, as tools/anim/t7_graph_pack.py does.
 A clip with no baked record is listed in `missing`; the runtime keeps its current reaction for that situation.
 
 Output (game/assets/anim/t7/hit-reactions/):
   index.json   format wh-t7-hit-reaction-pack/1: slots order, chains (lists of pack keys), table
                {fighter: {moveKey: [chain index per slot, -1 = none]}}, clips {packKey: {dir, shard}}, shards, missing
   clips.NN.json  {clips: {packKey: wh-anim/1 record}} shards of at most --shard-bytes
-Pack keys: 'common_<n>' or '<attacker dir>/rotsm_<n>'. Each record keeps its source dir so the game retargets it
+Pack keys: 'common_<n>', '<attacker dir>/rotsm_<n>' or '<attacker dir>/motbin_<n>'. Each record keeps its source dir so the game retargets it
 with that dir's skeleton.json (two skeleton variants exist across the T7 dirs).
-usage: python3 tools/anim/t7_hit_reaction_pack.py [--cache DIR --cache-dir assets/anim/t7/king/] [--shard-bytes 6000000]
+usage: python3 tools/anim/t7_hit_reaction_pack.py [--bake-cache DIR --bake-skel-dir assets/anim/t7/edd/] [--shard-bytes 6000000]
 """
 import hashlib, json, os, sys
 
@@ -38,7 +40,7 @@ def arg(name, default=None):
 
 def main():
     shard_bytes = int(arg('--shard-bytes', 6000000))
-    cache, cache_dir = arg('--cache'), arg('--cache-dir')
+    cache, cache_dir = arg('--bake-cache'), arg('--bake-skel-dir', 'assets/anim/t7/edd/')
     src = json.load(open(os.path.join(T7, 'hit-reactions.json')))
 
     # where each baked clip lives: (dir, clip key) -> shard file
@@ -59,12 +61,22 @@ def main():
     common_src = {}
     for (d, k), f in baked.items():
         if k.startswith('common_'): common_src.setdefault(k, (d, f))
-    cache_files = {}
+    cache_files = {}  # pack key -> (skeleton dir, record file)
     if cache:
         cd = dir_name(cache_dir)
-        for fn in os.listdir(cache):
-            if fn.endswith('.json') and '_' in fn and fn.split('_')[0] in ('common', 'rotsm', 'motbin'):
-                cache_files[fn[:-5]] = (cd, os.path.join(cache, fn))
+        want_skel = json.load(open(os.path.join(T7, cd, 'skeleton.json')))
+        for sub in sorted(os.listdir(cache)):
+            sd = os.path.join(cache, sub)
+            if not os.path.isdir(sd): continue
+            sk = os.path.join(sd, 'skeleton.json')
+            if os.path.exists(sk):
+                got = json.load(open(sk))
+                if {k: v for k, v in got.items() if k != 'source_skeleton'} != {k: v for k, v in want_skel.items() if k != 'source_skeleton'}:
+                    sys.exit(f'{sk} is not the {cd} skeleton')
+            for fn in os.listdir(sd):
+                if fn.endswith('.json') and fn.split('_')[0] in ('common', 'rotsm', 'motbin'):
+                    pk = fn[:-5] if sub == 'common' else f'{sub}/{fn[:-5]}'
+                    cache_files[pk] = (cd, os.path.join(sd, fn))
 
     chains, chain_ix, table = [], {}, {}
     for fid, fr in sorted(src['fighters'].items()):
@@ -81,8 +93,8 @@ def main():
                             need[pk] = (common_src[ck][0], ck, common_src[ck][1])
                         elif not ck.startswith('common_') and (adir, ck) in baked:
                             need[pk] = (adir, ck, baked[(adir, ck)])
-                        elif ck.startswith('common_') and ck in cache_files:
-                            need[pk] = (cache_files[ck][0], ck, cache_files[ck][1])
+                        elif pk in cache_files:
+                            need[pk] = (cache_files[pk][0], ck, cache_files[pk][1])
                     if pk not in need:
                         missing.add(pk); break  # a chain stops at its first clip with no baked record
                     keys.append(pk)
@@ -104,9 +116,9 @@ def main():
             rec = clips.get(ck) if ck in clips else (doc if doc.get('format') == 'wh-anim/1' else None)
             if rec is None: missing.add(pk); continue
             rec = dict(rec); rec['wh_source_dir'] = f'assets/anim/t7/{d}/'
+            rp = os.path.join(os.path.dirname(f), 'root', ck + '.json')
+            if 'root_motion_fwd_m' not in rec and os.path.exists(rp): rec['root_motion_fwd_m'] = json.load(open(rp))
             records[pk] = rec
-    for t in list(chain_ix):
-        pass
 
     os.makedirs(OUT, exist_ok=True)
     for fn in os.listdir(OUT):

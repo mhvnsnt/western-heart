@@ -67,7 +67,8 @@ def anim_table():
         for mv in gj['moves']:
             if mv.get('clip') is None or mv.get('clip', -1) < 0: continue
             if mv['bank'] == 'common': common.setdefault(mv['anim'], 'common_%d' % mv['clip'])
-            elif mv['bank'] == 'rotsm' and code: rotsm.setdefault((code, mv['anim']), 'rotsm_%d' % mv['clip'])
+            elif mv['bank'] in ('rotsm', 'motbin') and code:
+                rotsm.setdefault((code, mv['anim']), '%s_%d' % (mv['bank'], mv['clip']))
     return common, rotsm
 
 
@@ -88,6 +89,8 @@ def main():
     tmp = tempfile.mkdtemp(prefix='t7hr_')
     fighters, sources, stats = {}, {}, {'moves': 0, 'with_reactions': 0, 'slots': 0, 'unresolved_slots': 0}
     clips_used = set()
+    no_hit = {}
+    unresolved = {}
     for fid, d in t7_moves_table().items():
         pack = json.load(open(os.path.join(T7, d['dir'], d['pack'])))
         code = motbin_code(d['dir'], pack)
@@ -122,12 +125,41 @@ def main():
             return keys
 
         rows = {}
+        no_hit[fid] = {}
         for key, pm in (pack.get('moves') or {}).items():
             stats['moves'] += 1
             mid = pm.get('motbin_id')
             if mid is None or not (0 <= mid < len(moves)): continue
             hci = moves[mid].get('hit_condition_idx', 0)
-            if not hci: continue
+            via = None
+            if not hci:
+                # A move with no hit condition of its own. A run state hits through its collision move: the
+                # no-button cancel the run's own cancel list takes into an attack when the runner reaches the
+                # opponent (King: sRUN__01F -> Co_runtac00, sRUN__02F/03F -> Co_runspA00). Follow the run's
+                # transitions (up to 4 states) and take the LAST such collision (full-speed run), as T7 does once
+                # the run is up to speed. Any other move without a hit condition (walk, step, stance, taunt)
+                # cannot hit in T7, so it has no reaction to give: listed in no_hit with its motbin name.
+                col, cur, seen = None, mid, set()
+                while cur is not None and cur not in seen and len(seen) < 4 and 0 <= cur < len(moves):
+                    seen.add(cur)
+                    ci = moves[cur].get('cancel_idx', 0)
+                    while ci < len(raw['cancels']):
+                        cx = raw['cancels'][ci]
+                        if cx['direction'] == 0x8000 and cx['button'] == 0 and cx['requirements_idx'] == 0 and cx['move_id'] == 0: break
+                        tgt = real_id(cx['move_id'])
+                        if (cx['button'] == 0 and cx['direction'] == 0 and cx['requirements_idx'] and 0 <= tgt < len(moves)
+                                and tgt != cur and moves[tgt].get('hit_condition_idx', 0)
+                                and re.search(r'run', moves[cur].get('name', ''), re.I)):
+                            col = tgt
+                        ci += 1
+                        if cx['direction'] == 0x8000: break
+                    nxt = real_id(moves[cur].get('transition', 0))
+                    cur = nxt if nxt and nxt != STANCE_ALIAS else None
+                if col is None:
+                    no_hit[fid][key] = moves[mid].get('name', '')
+                    continue
+                via = {'motbin_id': col, 'name': moves[col].get('name', ''), 'rule': 'run collision'}
+                hci = moves[col]['hit_condition_idx']
             hcs, i = [], hci
             while i < len(raw['hit_conditions']) and len(hcs) < 12:
                 hc = raw['hit_conditions'][i]
@@ -145,24 +177,29 @@ def main():
                 stats['slots'] += 1
                 c = chain(mvid)
                 if c: slots[name] = c; clips_used.update(c)
-                else: stats['unresolved_slots'] += 1
+                else:
+                    stats['unresolved_slots'] += 1
+                    rm = real_id(mvid)
+                    an = moves[rm]['anim_name'] if 0 <= rm < len(moves) else f'move {mvid} out of range'
+                    unresolved[f'{code}:{an}'] = unresolved.get(f'{code}:{an}', 0) + 1
             if not slots: continue
             stats['with_reactions'] += 1
-            rows[key] = {'motbin_id': mid, 'damage': hc['damage'], 'slots': slots,
+            rows[key] = {'motbin_id': mid, 'damage': hc['damage'], 'slots': slots, **({'via': via} if via else {}),
                          'push': {'front': r['front_pushback'], 'back': r['backturned_pushback'],
                                   'left': r['left_side_pushback'], 'right': r['right_side_pushback'],
                                   'counter': r['front_counterhit_pushback'], 'block': r['block_pushback'],
                                   'vertical': r['vertical_pushback']},
                          'conditional': [c for (_, c, last) in hcs if not last]}
-        fighters[fid] = {'dir': d['dir'], 'motbin': code, 'moves': rows}
+        fighters[fid] = {'dir': d['dir'], 'motbin': code, 'moves': rows, 'no_hit': no_hit[fid]}
         print(f'{fid:18} {code} {len(rows):4}/{len(pack.get("moves") or {})} moves with real reactions', file=sys.stderr)
     doc = {'format': 'wh-t7-hit-reactions/1',
            'tool': 'tools/anim/t7_hit_reactions.py',
            'parser': 'tools/extract/t7/t7_motbin_to_json.py (TKMovesets2 Structs_t7.h layout)',
            'semantics': 'slots[situation] = victim clip chain (clip keys of graph-clips/ banks; common_<n> = common.arc clip n, '
-                        'the same animation in every T7 character; rotsm_<n> = the attacker base\'s own arc). Picked from the '
+                        'the same animation in every T7 character; rotsm_<n> / motbin_<n> = the attacker base\'s own rotsm.arc / mot.bin). Picked from the '
                         'move\'s unconditional hit condition. push = the reaction record\'s pushback indices, raw.',
-           'sources': sources, 'stats': stats, 'clips_used': sorted(clips_used), 'fighters': fighters}
+           'sources': sources, 'stats': {**stats, 'no_hit_moves': sum(len(v) for v in no_hit.values()),
+                     'hitting_moves': stats['moves'] - sum(len(v) for v in no_hit.values())}, 'clips_used': sorted(clips_used), 'unresolved': unresolved, 'fighters': fighters}
     with open(out_path, 'w') as f:
         json.dump(doc, f, separators=(',', ':'), sort_keys=True)
     print(json.dumps(stats), len(clips_used), 'clips', file=sys.stderr)

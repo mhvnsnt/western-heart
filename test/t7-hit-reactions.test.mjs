@@ -56,3 +56,34 @@ test("lookup: Dio's 4 (Akuma) front hit is the T7 face-hit clip common_750; no b
   assert.equal(t7HitReactionChain('dio', '4~t7.akuma', 'nonsense'), null);
   setT7HitReactions(null);
 });
+
+test('in the fight: a real T7 move picks its own reaction per situation (fighter.js _pickT7Reaction)', async () => {
+  const { dirname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+  await import(join(ROOT, 'tools/anim/node_game_env.mjs'));
+  const THREE = await import('three');
+  const T = await import(join(ROOT, 'game/js/t3anims.js'));
+  const F = await import(join(ROOT, 'game/js/fighter.js'));
+  const save = console.log; console.log = () => {};
+  await T.ensureT7Moves('dio', THREE);
+  console.log = save;
+  T.setT7HitReactions(IDX);
+  const bank = T.T7_MOVES.dio.bank;
+  const atk = { char: { id: 'dio' }, _t3: { bank }, root: { position: { x: 1, z: 0 } } };
+  const def = Object.create(F.Fighter.prototype);
+  def.root = { position: { x: 0, z: 0 } }; def.facing = 1;
+  const move = { moveKey: '4~t7.akuma', input: '4' };
+  const S = SRC.fighters.dio.moves['4~t7.akuma'].slots;
+  const pick = (o) => def._pickT7Reaction(move, atk, o);
+  assert.deepEqual(pick({}).chain, S.front); assert.equal(pick({}).situation, 'front');
+  if (S.block) { assert.equal(pick({ guarded: true }).situation, 'block'); assert.equal(pick({ guarded: true }).code, 0x23); }
+  if (S.counter) assert.deepEqual(pick({ counter: true }).chain, S.counter);
+  if (S.crouch) assert.deepEqual(pick({ crouch: true }).chain, S.crouch);
+  atk.root.position.x = -1;                       // attacker behind the defender
+  assert.equal(pick({}).situation, S.back ? 'back' : 'front');
+  atk.root.position = { x: 0, z: 2 };             // attacker at a side
+  assert.ok(['left', 'right', 'front'].includes(pick({}).situation));
+  assert.equal(def._pickT7Reaction({ moveKey: 'not-a-t7-move' }, atk, {}), null);
+  T.setT7HitReactions(null);
+});
