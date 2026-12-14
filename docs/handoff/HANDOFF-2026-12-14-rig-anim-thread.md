@@ -38,7 +38,9 @@ list fits Star's identity only (her moves are Xiaoyu's). Burger keeps Bob.
 - **BANNON (Jeffry, VF5):** 42 moves, no bank, no clips in the repo.
 - **DIO (Akuma, T7):** 34 of 137 moves have T7 clips; the rest have none.
 - **POND (Raven, T7) / RYUSAN (Lucky Chloe, T7):** T7 clips for 110 / 131 moves; the rest play generic clips.
-- **BURGER (Bob):** no Bob T7 clip pack; moves play Bryan's T3 bank.
+- **BURGER (Bob):** now plays Bob's real T7 moves (115, from `bobmot.bin`, pack `t7/bob-graph/moves.pack.json`), each
+  with its own T7 reaction. Open: his model's props (cleaver, crate) are skin-weighted across arm bones and stretch
+  into large panels in every move, old T3 moves included (proof `docs/proof/2026-12-14/burger-bob-t7/`).
 - **MADELYN:** no moveset file; her model's bones don't map.
 
 ## What PR #1914 fixes (fact: tests pass, no in-engine render yet)

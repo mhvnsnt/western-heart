@@ -39,7 +39,7 @@ def t7_moves_table():
     src = open(os.path.join(ROOT, 'game/js/t3anims.js'), encoding='utf8').read()
     body = re.search(r'export const T7_MOVES = \{([\s\S]*?)\n\};', src).group(1)
     out = {}
-    for m in re.finditer(r"^\s*'?([\w-]+)'?:\s*\{\s*bank:\s*'(\w+)',\s*dir:\s*'assets/anim/t7/(\w+)/'(?:,\s*pack:\s*'([\w.-]+)')?", body, re.M):
+    for m in re.finditer(r"^\s*'?([\w-]+)'?:\s*\{\s*bank:\s*'(\w+)',\s*dir:\s*'assets/anim/t7/([\w-]+)/'(?:,\s*pack:\s*'([\w.-]+)')?", body, re.M):
         out[m.group(1)] = {'bank': m.group(2), 'dir': m.group(3), 'pack': m.group(4) or 'moves.pack.json'}
     return out
 

@@ -18,7 +18,7 @@
 | kinpo | Asuka | t7:asuka 38%, t3:jin 24%, UNMAPPED:t7-clip-pending 17%, none 13% | 302 | 108 | 152 | 42 | 0 | 0 | 0 | 108 | 194 | 0 | jin | ok | GAPS: reactions |
 | waterfall | Josie | t7:josie 53%, t3:jin 34%, none 12%, wh:waterfall 1% | 233 | 86 | 147 | 0 | 0 | 0 | 0 | 113 | 120 | 0 | jin | ok | GAPS: reactions |
 | kingtyrant | Eddy Gordo | t7:eddy 31%, none 21%, t3:eddy 20%, t8:eddy 14% | 592 | 261 | 331 | 0 | 0 | 0 | 0 | 313 | 279 | 0 | eddy | ok | complete |
-| burger | Bob | t7:bob 64%, t3:bryan 18%, t8:bob 9%, UNMAPPED:t7-clip-pending 4% | 262 | 0 | 181 | 81 | 0 | 0 | 0 | 12 | 250 | 0 | bryan | ok | GAPS: reactions |
+| burger | Bob | t7:bob 61%, t3:bryan 17%, none 9%, t8:bob 8% | 262 | 87 | 133 | 42 | 0 | 0 | 0 | 64 | 198 | 0 | bryan | ok | GAPS: reactions |
 | awapop | Nina | t7:nina 35%, t3:nina 21%, t8:nina 19%, t3:jin 15% | 491 | 143 | 348 | 0 | 0 | 0 | 0 | 210 | 281 | 0 | nina | ok | GAPS: reactions |
 | scimitar | Shaheen | t3:jin 35%, t7:shaheen 31%, UNMAPPED:t7-clip-pending 14%, none 11% | 201 | 57 | 126 | 18 | 0 | 0 | 0 | 62 | 139 | 0 | jin | ok | GAPS: reactions |
 | purplerain | Lee | t7:lee 45%, t8:lee 26%, t3:jin 24%, none 3% | 286 | 25 | 261 | 0 | 0 | 0 | 0 | 31 | 255 | 0 | jin | ok | GAPS: reactions |
