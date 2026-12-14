@@ -256,6 +256,9 @@ export function bankIdFor(charId, movesetId) {
     // T7 move pack could ever load for them. Their real T7 per-move clips ride on top via
     // T7_MOVES (t3anims.js), keyed to these same bank ids.
     pond: 'raven', ryusan: 'luckychloe',
+    // 2026-12-14: Dio binds Akuma's own T7 bank (owner 2026-10-22, docs/owner-directives.md: "Dio takes over AKUMA's
+    // slot completely ... moves, stance, animations, everything"); was null -> no bank, no stance, no moves.
+    dio: 'akuma',
     // 2026-11-04 (TTT2 bank production): Menajerii and Megami bind their OWN TTT2-sourced banks
     // (game/assets/anim/t3/roger/ + jun/, baked from Roger Jr.'s and Jun Kazama's own motbin
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii

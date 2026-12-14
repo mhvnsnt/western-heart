@@ -143,6 +143,10 @@ export const T3_BANKS = {
   // (docs/anim/RAVEN-ANIM-GAP-20261023.md isolation doctrine). raven serves Pond, luckychloe serves Ryusan.
   raven:      'assets/anim/t3/raven/',
   luckychloe: 'assets/anim/t3/luckychloe/',
+  // 2026-12-14: akuma serves Dio (owner 2026-10-22: Dio takes Akuma's slot, all of his moves, stance and animations).
+  // Akuma's OWN T7 state moves, copied out of game/assets/anim/t7/mrx/graph-clips by tools/anim/t7_bank_from_graph.py
+  // (the same converted frames the baker writes; slot picks match tools/anim/t7_generic_slots.py on mrx).
+  akuma:      'assets/anim/t3/akuma/',
   // T7 generic banks (2026-11-10, owner: "negativo should have only had t7 data from negan"): each T7-stance
   // fighter's base character's OWN walk / dash / crouch / jump / sidestep / guard / damage / KO states, named by its
   // own motbin stance cancel table (tools/anim/t7_generic_slots.py; plans in tools/anim/t7_generic_slots/<code>.json)
@@ -219,7 +223,7 @@ export const SOURCE_TO_BANK = {
   bosconovitch: 'bosconovitch', heihachi: 'heihachi',
   armorking: 'armorking', 'armor-king': 'armorking',
   ogre: 'ogre', kuma: 'kuma', panda: 'kuma', gon: 'gon', law: 'law', forestlaw: 'forestlaw',
-  raven: 'raven', luckychloe: 'luckychloe',
+  raven: 'raven', luckychloe: 'luckychloe', akuma: 'akuma',
   roger: 'roger', jun: 'jun',
   // VF5 Dural (Zen's 3D base, owner 2026-10-24/28): zen.json moves name t3_source 'dural'. The bank
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
@@ -733,6 +737,8 @@ export const T7_STANCES = {
   // bound banks are their own T7-sourced banks (T3_BANKS raven / luckychloe above).
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  // 2026-12-14: Dio stands in Akuma's own T7 kamae (mrx/stance.json, roster batch dir).
+  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },
   // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
@@ -816,6 +822,8 @@ export const T7_MOVES = {
   // tools/anim/t7_move_resolve.py (cancel graph + exact frame data) and baked by tools/anim/t7_move_bake.py.
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
+  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },
 };
 const _t7moves = {}; // fighterId -> { bank, skelId, clips: { name: clip }, moves: { moveKey: { clip, active, motbin } } }
 const _t7movesLoading = {};
