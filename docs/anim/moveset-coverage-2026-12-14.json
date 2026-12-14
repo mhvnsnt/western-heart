@@ -1,0 +1,2318 @@
+{
+ "generated": "2026-12-14T15:50:24.588Z",
+ "tool": "tools/anim/moveset_coverage_audit.mjs",
+ "fighters": [
+  {
+   "id": "rin",
+   "name": "RIN",
+   "base": "Jin Kazama",
+   "bank": "jin",
+   "moves": 385,
+   "clipOwn": 385,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 128,
+   "reactBakedOwn": 128,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 257,
+   "reactMissing": 0,
+   "sources": [
+    "t3:jin 45%",
+    "t7:jin 27%",
+    "t8:jin 24%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "byou",
+   "name": "BYOU",
+   "base": "Wang Jinrei",
+   "bank": "jin",
+   "moves": 172,
+   "clipOwn": 172,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 123,
+   "reactBakedOwn": 123,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 49,
+   "reactMissing": 0,
+   "sources": [
+    "t3:jin 89%",
+    "none 9%",
+    "wh:byou 2%"
+   ],
+   "rig": {
+    "ok": null,
+    "note": "no MODEL_URLS entry for 'null'"
+   },
+   "verdict": "complete"
+  },
+  {
+   "id": "tou",
+   "name": "TOU",
+   "base": "Paul Phoenix",
+   "bank": "paul",
+   "moves": 283,
+   "clipOwn": 283,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 81,
+   "reactBakedOwn": 81,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 202,
+   "reactMissing": 0,
+   "sources": [
+    "t7:paul 37%",
+    "t3:paul 30%",
+    "t8:paul 28%",
+    "none 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "kai",
+   "name": "KAI",
+   "base": "Eddy Gordo",
+   "bank": "eddy",
+   "moves": 378,
+   "clipOwn": 378,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 92,
+   "reactBakedOwn": 92,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 286,
+   "reactMissing": 0,
+   "sources": [
+    "t7:eddy 47%",
+    "t3:eddy 29%",
+    "t8:eddy 21%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "retsu",
+   "name": "RETSU",
+   "base": "Bryan Fury",
+   "bank": "bryan",
+   "moves": 373,
+   "clipOwn": 373,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 85,
+   "reactBakedOwn": 85,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 288,
+   "reactMissing": 0,
+   "sources": [
+    "t7:bryan 35%",
+    "t3:bryan 32%",
+    "t8:bryan 29%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "zen",
+   "name": "ZEN",
+   "base": "Dural (VF5) — 3D base of Eleven/Twelve",
+   "bank": null,
+   "moves": 324,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 324,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 324,
+   "reactMissing": 0,
+   "sources": [
+    "t3:dural 97%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: no anim bank, attacker clips, reactions"
+  },
+  {
+   "id": "gyou",
+   "name": "GYOU",
+   "base": "Paul Phoenix",
+   "bank": "paul",
+   "moves": 354,
+   "clipOwn": 354,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 85,
+   "reactBakedOwn": 85,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 269,
+   "reactMissing": 0,
+   "sources": [
+    "t3:paul 38%",
+    "t7:paul 34%",
+    "t8:paul 24%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "pantera",
+   "name": "PANTERA",
+   "base": "King",
+   "bank": "king",
+   "moves": 439,
+   "clipOwn": 361,
+   "clipBorrowed": 78,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 66,
+   "reactBakedOwn": 66,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 373,
+   "reactMissing": 0,
+   "sources": [
+    "t7:king 48%",
+    "t3:king 32%",
+    "t8:king 11%",
+    "UNMAPPED:t7-clip-pending 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "demonio",
+   "name": "DEMONIO",
+   "base": "Jin Kazama",
+   "bank": "jin",
+   "moves": 326,
+   "clipOwn": 247,
+   "clipBorrowed": 79,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 108,
+   "reactBakedOwn": 108,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 218,
+   "reactMissing": 0,
+   "sources": [
+    "t3:jin 43%",
+    "t7:jin 29%",
+    "UNMAPPED:t7-clip-pending 10%",
+    "none 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "phantom",
+   "name": "PHANTOM",
+   "base": "Yoshimitsu",
+   "bank": "yoshimitsu",
+   "moves": 563,
+   "clipOwn": 343,
+   "clipBorrowed": 220,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 105,
+   "reactBakedOwn": 105,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 458,
+   "reactMissing": 0,
+   "sources": [
+    "t7:yoshimitsu 39%",
+    "t3:yoshimitsu 30%",
+    "t8:yoshimitsu 18%",
+    "UNMAPPED:t7-clip-pending 10%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "diablo",
+   "name": "DIABLO",
+   "base": "Heihachi",
+   "bank": "heihachi",
+   "moves": 319,
+   "clipOwn": 246,
+   "clipBorrowed": 73,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 100,
+   "reactBakedOwn": 100,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 219,
+   "reactMissing": 0,
+   "sources": [
+    "t3:heihachi 45%",
+    "t7:heihachi 32%",
+    "t8:heihachi 10%",
+    "UNMAPPED:t7-clip-pending 9%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "skull",
+   "name": "SKULL",
+   "base": "Bryan Fury",
+   "bank": "bryan",
+   "moves": 313,
+   "clipOwn": 207,
+   "clipBorrowed": 106,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 76,
+   "reactBakedOwn": 76,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 237,
+   "reactMissing": 0,
+   "sources": [
+    "t7:bryan 41%",
+    "t3:bryan 35%",
+    "UNMAPPED:t7-clip-pending 13%",
+    "t8:bryan 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "samura1",
+   "name": "SAM-UR-A1",
+   "base": "Gun Jack",
+   "bank": "gunjack",
+   "moves": 395,
+   "clipOwn": 395,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 87,
+   "reactBakedOwn": 87,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 308,
+   "reactMissing": 0,
+   "sources": [
+    "t3:gunjack 40%",
+    "t7:jack-7 34%",
+    "t8:jack-8 22%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "sakura",
+   "name": "SAKU RA",
+   "base": "Xiaoyu",
+   "bank": "xiaoyu",
+   "moves": 350,
+   "clipOwn": 350,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 72,
+   "reactBakedOwn": 72,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 278,
+   "reactMissing": 0,
+   "sources": [
+    "t3:xiaoyu 41%",
+    "t7:xiaoyu 33%",
+    "t8:xiaoyu 22%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "zui",
+   "name": "ZUI",
+   "base": "Steve Fox",
+   "bank": "jin",
+   "moves": 270,
+   "clipOwn": 203,
+   "clipBorrowed": 67,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 270,
+   "reactMissing": 0,
+   "sources": [
+    "t7:steve 60%",
+    "t8:steve 35%",
+    "none 4%",
+    "wh:zui 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "kinpo",
+   "name": "KINPO",
+   "base": "Asuka",
+   "bank": "jin",
+   "moves": 251,
+   "clipOwn": 187,
+   "clipBorrowed": 64,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 28,
+   "reactBakedOwn": 28,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 223,
+   "reactMissing": 0,
+   "sources": [
+    "t7:asuka 43%",
+    "t3:jin 26%",
+    "UNMAPPED:t7-clip-pending 19%",
+    "t8:asuka 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "waterfall",
+   "name": "WATERFALL",
+   "base": "Josie",
+   "bank": "jin",
+   "moves": 204,
+   "clipOwn": 204,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 29,
+   "reactBakedOwn": 29,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 175,
+   "reactMissing": 0,
+   "sources": [
+    "t7:josie 57%",
+    "t3:jin 37%",
+    "none 5%",
+    "wh:waterfall 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "kingtyrant",
+   "name": "KING TYRANT",
+   "base": "Eddy Gordo",
+   "bank": "eddy",
+   "moves": 390,
+   "clipOwn": 390,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 83,
+   "reactBakedOwn": 83,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 307,
+   "reactMissing": 0,
+   "sources": [
+    "t7:eddy 39%",
+    "t3:eddy 25%",
+    "t8:eddy 17%",
+    "t3:xiaoyu 16%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "burger",
+   "name": "BURGER",
+   "base": "Bob",
+   "bank": "bryan",
+   "moves": 262,
+   "clipOwn": 181,
+   "clipBorrowed": 81,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 12,
+   "reactBakedOwn": 12,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 250,
+   "reactMissing": 0,
+   "sources": [
+    "t7:bob 64%",
+    "t3:bryan 18%",
+    "t8:bob 9%",
+    "UNMAPPED:t7-clip-pending 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "awapop",
+   "name": "AWA POP",
+   "base": "Nina",
+   "bank": "nina",
+   "moves": 429,
+   "clipOwn": 429,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 103,
+   "reactBakedOwn": 103,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 326,
+   "reactMissing": 0,
+   "sources": [
+    "t7:nina 38%",
+    "t3:nina 22%",
+    "t8:nina 20%",
+    "t3:jin 16%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "scimitar",
+   "name": "SCIMITAR",
+   "base": "Shaheen",
+   "bank": "jin",
+   "moves": 182,
+   "clipOwn": 153,
+   "clipBorrowed": 29,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 29,
+   "reactBakedOwn": 29,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 153,
+   "reactMissing": 0,
+   "sources": [
+    "t3:jin 37%",
+    "t7:shaheen 33%",
+    "UNMAPPED:t7-clip-pending 15%",
+    "t8:shaheen 9%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "purplerain",
+   "name": "PURPLE RAIN",
+   "base": "Lee",
+   "bank": "jin",
+   "moves": 286,
+   "clipOwn": 286,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 28,
+   "reactBakedOwn": 28,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 258,
+   "reactMissing": 0,
+   "sources": [
+    "t7:lee 45%",
+    "t8:lee 26%",
+    "t3:jin 24%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "nightwolf",
+   "name": "NIGHTWOLF",
+   "base": "Julia",
+   "bank": "julia",
+   "moves": 243,
+   "clipOwn": 243,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 88,
+   "reactBakedOwn": 88,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 155,
+   "reactMissing": 0,
+   "sources": [
+    "t7:julia 42%",
+    "t3:julia 31%",
+    "t3:xiaoyu 22%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "dio",
+   "name": "DIO",
+   "base": "Akuma",
+   "bank": null,
+   "moves": 119,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 119,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 119,
+   "reactMissing": 0,
+   "sources": [
+    "t7:akuma 88%",
+    "none 10%",
+    "wh:dio 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: no anim bank, attacker clips, reactions"
+  },
+  {
+   "id": "cyborgx",
+   "name": "CAPE JONES",
+   "base": "Alisa",
+   "bank": "gunjack",
+   "moves": 323,
+   "clipOwn": 323,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 25,
+   "reactBakedOwn": 25,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 298,
+   "reactMissing": 0,
+   "sources": [
+    "t7:alisa 44%",
+    "t8:alisa 29%",
+    "t3:gunjack 23%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "michiko",
+   "name": "MICHIKO",
+   "base": "Katarina",
+   "bank": "jin",
+   "moves": 181,
+   "clipOwn": 181,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 34,
+   "reactBakedOwn": 34,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 147,
+   "reactMissing": 0,
+   "sources": [
+    "t7:katarina 52%",
+    "t3:jin 41%",
+    "none 5%",
+    "wh:michiko 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "star",
+   "name": "STAR",
+   "base": "Christie",
+   "bank": "xiaoyu",
+   "moves": 427,
+   "clipOwn": 427,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 71,
+   "reactBakedOwn": 71,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 356,
+   "reactMissing": 0,
+   "sources": [
+    "t3:xiaoyu 35%",
+    "t7:xiaoyu 28%",
+    "t8:xiaoyu 19%",
+    "t8:eddy 16%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "torch",
+   "name": "TORCH",
+   "base": "Anna",
+   "bank": "anna",
+   "moves": 419,
+   "clipOwn": 387,
+   "clipBorrowed": 32,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 94,
+   "reactBakedOwn": 94,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 325,
+   "reactMissing": 0,
+   "sources": [
+    "t7:anna 39%",
+    "t3:anna 24%",
+    "t8:anna 18%",
+    "t3:jin 16%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bruno",
+   "name": "BRUNO",
+   "base": "Miguel",
+   "bank": "bryan",
+   "moves": 192,
+   "clipOwn": 192,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 10,
+   "reactBakedOwn": 10,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 182,
+   "reactMissing": 0,
+   "sources": [
+    "t7:miguel 63%",
+    "t3:bryan 30%",
+    "none 6%",
+    "wh:bruno 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "negativo",
+   "name": "N3GΔTIV0",
+   "base": "Negan",
+   "bank": "bryan",
+   "moves": 155,
+   "clipOwn": 155,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 11,
+   "reactBakedOwn": 11,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 144,
+   "reactMissing": 0,
+   "sources": [
+    "t7:negan 60%",
+    "t3:bryan 34%",
+    "none 5%",
+    "wh:negativo 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "thor",
+   "name": "THOR",
+   "base": "Ganryu",
+   "bank": "bryan",
+   "moves": 343,
+   "clipOwn": 343,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 90,
+   "reactBakedOwn": 90,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 253,
+   "reactMissing": 0,
+   "sources": [
+    "t7:ganryu 40%",
+    "t3:bryan 31%",
+    "none 28%",
+    "wh:thor 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "yukihyo",
+   "name": "YUKIHYŌ",
+   "base": "Armor King",
+   "bank": "armorking",
+   "moves": 284,
+   "clipOwn": 284,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 30,
+   "reactBakedOwn": 30,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 254,
+   "reactMissing": 0,
+   "sources": [
+    "t7:armorking 33%",
+    "t8:armorking 29%",
+    "t3:king 26%",
+    "none 7%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "slice",
+   "name": "SLICE",
+   "base": "Dragunov",
+   "bank": "bryan",
+   "moves": 230,
+   "clipOwn": 230,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 5,
+   "reactBakedOwn": 5,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 225,
+   "reactMissing": 0,
+   "sources": [
+    "t7:dragunov 46%",
+    "t8:dragunov 29%",
+    "t3:bryan 21%",
+    "none 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "docfrank",
+   "name": "DOC FRANK",
+   "base": "Bosconovitch",
+   "bank": "bosconovitch",
+   "moves": 196,
+   "clipOwn": 196,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 125,
+   "reactBakedOwn": 125,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 71,
+   "reactMissing": 0,
+   "sources": [
+    "t3:bosconovitch 91%",
+    "none 6%",
+    "wh:gero 1%",
+    "t3:gunjack 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "complete"
+  },
+  {
+   "id": "baek-master-white",
+   "name": "KEVIN",
+   "base": "Baek",
+   "bank": "hwoarang",
+   "moves": 28,
+   "clipOwn": 28,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 9,
+   "reactBakedOwn": 9,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 19,
+   "reactMissing": 0,
+   "sources": [
+    "none 65%",
+    "t3:hwoarang 15%",
+    "wh:baek 9%",
+    "t7:hwoarang 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "mariposa-monarch",
+   "name": "MARIPOSA",
+   "base": "Zafina",
+   "bank": "xiaoyu",
+   "moves": 212,
+   "clipOwn": 212,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 1,
+   "reactBakedOwn": 1,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 211,
+   "reactMissing": 0,
+   "sources": [
+    "t7:zafina 58%",
+    "t8:zafina 36%",
+    "none 5%",
+    "wh:mariposa-monarch 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "dxmmii-patchwork",
+   "name": "DXMMII",
+   "base": "Mokujin",
+   "bank": "jin",
+   "moves": 72,
+   "clipOwn": 72,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 47,
+   "reactBakedOwn": 47,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 25,
+   "reactMissing": 0,
+   "sources": [
+    "t3:jin 79%",
+    "wh:dxmmii 11%",
+    "none 8%",
+    "wh:dxmmii-patchwork 2%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "complete"
+  },
+  {
+   "id": "charger",
+   "name": "CHARGER",
+   "base": "Blanka (SF) — fighter replaced by CHARGER (owner 2026-10-20)",
+   "bank": "bryan",
+   "moves": 218,
+   "clipOwn": 218,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 84,
+   "reactBakedOwn": 84,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 134,
+   "reactMissing": 0,
+   "sources": [
+    "t3:bryan 42%",
+    "sf6:blanka 39%",
+    "sfv:blanka 11%",
+    "none 7%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "dorowani",
+   "name": "DOROWANI",
+   "base": "Gon (Tekken 3)",
+   "bank": "gon",
+   "moves": 108,
+   "clipOwn": 108,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 82,
+   "reactBakedOwn": 82,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "t3:gon 92%",
+    "none 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "complete"
+  },
+  {
+   "id": "chatur",
+   "name": "CHATUR",
+   "base": "True Ogre (Tekken 3)",
+   "bank": "ogre",
+   "moves": 217,
+   "clipOwn": 217,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 163,
+   "reactBakedOwn": 163,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 54,
+   "reactMissing": 0,
+   "sources": [
+    "t3:ogre 95%",
+    "none 5%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "complete"
+  },
+  {
+   "id": "pond",
+   "name": "POND",
+   "base": "Raven (Tekken 7)",
+   "bank": "raven",
+   "moves": 312,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 312,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 312,
+   "reactMissing": 0,
+   "sources": [
+    "t7:masterraven 46%",
+    "t8:raven 28%",
+    "none 27%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: attacker clips, reactions"
+  },
+  {
+   "id": "ryusan",
+   "name": "RYUSAN",
+   "base": "Lucky Chloe (Tekken 7)",
+   "bank": "luckychloe",
+   "moves": 226,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 226,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 226,
+   "reactMissing": 0,
+   "sources": [
+    "t7:luckychloe 91%",
+    "none 7%",
+    "wh:ryusan 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: attacker clips, reactions"
+  },
+  {
+   "id": "tobi",
+   "name": "TOBI",
+   "base": "Hwoarang (Tekken 3)",
+   "bank": "hwoarang",
+   "moves": 360,
+   "clipOwn": 360,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 85,
+   "reactBakedOwn": 85,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 275,
+   "reactMissing": 0,
+   "sources": [
+    "t7:hwoarang 43%",
+    "t8:hwoarang 28%",
+    "t3:hwoarang 25%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "megami",
+   "name": "MEGAMI",
+   "base": "Jun Kazama (Tekken Tag Tournament 2)",
+   "bank": "jun",
+   "moves": 324,
+   "clipOwn": 324,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 324,
+   "reactMissing": 0,
+   "sources": [
+    "none 48%",
+    "t8:jun 46%",
+    "ttt2:jun 5%",
+    "wh:megami 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "menajerii",
+   "name": "MENAJERII",
+   "base": "Roger Jr. (Tekken Tag Tournament 2)",
+   "bank": "roger",
+   "moves": 208,
+   "clipOwn": 208,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 208,
+   "reactMissing": 0,
+   "sources": [
+    "none 88%",
+    "ttt2:rog 9%",
+    "wh:menajerii 2%",
+    "t3:kuma 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "kronos",
+   "name": "KRONOS",
+   "base": "Zangief + Golem (Urban Reign)",
+   "bank": "king",
+   "moves": 113,
+   "clipOwn": 113,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 24,
+   "reactBakedOwn": 24,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 89,
+   "reactMissing": 0,
+   "sources": [
+    "sf6:zangief 44%",
+    "t3:king 30%",
+    "sfv:zangief 16%",
+    "none 3%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "deathfang",
+   "name": "DEATHFANG",
+   "base": "Iori Yagami (KOF)",
+   "bank": "heihachi",
+   "moves": 116,
+   "clipOwn": 116,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 1,
+   "reactBakedOwn": 1,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 115,
+   "reactMissing": 0,
+   "sources": [
+    "kofxv:deathfang 87%",
+    "none 13%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "ryuji",
+   "name": "RYUJI",
+   "base": "Ryuji Yamazaki (KOF XV) / The Rock hybrid",
+   "bank": null,
+   "moves": 142,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 142,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 142,
+   "reactMissing": 0,
+   "sources": [
+    "kofxv:ryuji 73%",
+    "t3:king 12%",
+    "none 11%",
+    "wh:ryuji-rock 5%"
+   ],
+   "rig": {
+    "ok": null,
+    "note": "no MODEL_URLS entry for 'null'"
+   },
+   "verdict": "GAPS: no anim bank, attacker clips, reactions"
+  },
+  {
+   "id": "ryuji-rock",
+   "name": "CORNERSTONE",
+   "base": "Ryuji Yamazaki (KOF) x The Rock",
+   "bank": "king",
+   "moves": 144,
+   "clipOwn": 144,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 14,
+   "reactBakedOwn": 14,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 130,
+   "reactMissing": 0,
+   "sources": [
+    "kofxv:ryuji 68%",
+    "t3:king 12%",
+    "none 10%",
+    "wh:ryuji-rock 5%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "koreshi",
+   "name": "KORESHI",
+   "base": "Kakashi (Naruto) + Super Saiyan 4/5 + ninja",
+   "bank": "heihachi",
+   "moves": 376,
+   "clipOwn": 376,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 14,
+   "reactBakedOwn": 14,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 362,
+   "reactMissing": 0,
+   "sources": [
+    "sfv:vega 37%",
+    "t8:yoshimitsu 28%",
+    "t3:xiaoyu 23%",
+    "sf4:vega 5%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "rave",
+   "name": "RAVE",
+   "base": "Lei Wulong",
+   "bank": "lei",
+   "moves": 435,
+   "clipOwn": 435,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 87,
+   "reactBakedOwn": 87,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 348,
+   "reactMissing": 0,
+   "sources": [
+    "t7:lei 64%",
+    "t3:lei 32%",
+    "none 3%",
+    "wh:rave 0%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "buffalo-bill",
+   "name": "BUFFALO BILL",
+   "base": "Law",
+   "bank": "law",
+   "moves": 351,
+   "clipOwn": 351,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 112,
+   "reactBakedOwn": 112,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 239,
+   "reactMissing": 0,
+   "sources": [
+    "t7:law 37%",
+    "t3:law 28%",
+    "t8:law 20%",
+    "t3:forestlaw 12%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "vainabel",
+   "name": "VAIN ABEL",
+   "base": "Bass Armstrong",
+   "bank": null,
+   "moves": 75,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 75,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 75,
+   "reactMissing": 0,
+   "sources": [
+    "doa:bass 67%",
+    "none 28%",
+    "wh:vainabel 5%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: no anim bank, attacker clips, reactions"
+  },
+  {
+   "id": "cainelias",
+   "name": "CAIN ELIAS",
+   "base": "Undertaker",
+   "bank": "king",
+   "moves": 61,
+   "clipOwn": 61,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 22,
+   "reactBakedOwn": 22,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 39,
+   "reactMissing": 0,
+   "sources": [
+    "t3:king 59%",
+    "none 25%",
+    "wh:cainelias 8%",
+    "teardown 8%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "chordz",
+   "name": "CHORDZ",
+   "base": "Lars",
+   "bank": "jin",
+   "moves": 196,
+   "clipOwn": 196,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 1,
+   "reactBakedOwn": 1,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 195,
+   "reactMissing": 0,
+   "sources": [
+    "t7:lars 58%",
+    "t8:lars 35%",
+    "none 6%",
+    "wh:chordz 1%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "gashadokuro",
+   "name": "GASHADOKURO",
+   "base": "Kuma",
+   "bank": "kuma",
+   "moves": 290,
+   "clipOwn": 290,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 78,
+   "reactBakedOwn": 78,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 212,
+   "reactMissing": 0,
+   "sources": [
+    "t7:kuma 41%",
+    "t3:kuma 30%",
+    "t8:kuma 26%",
+    "none 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "aotsuki",
+   "name": "AOTSUKI",
+   "base": "Panda",
+   "bank": "kuma",
+   "moves": 290,
+   "clipOwn": 290,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 78,
+   "reactBakedOwn": 78,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 212,
+   "reactMissing": 0,
+   "sources": [
+    "t7:kuma 41%",
+    "t3:kuma 30%",
+    "t8:kuma 26%",
+    "none 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "silvertongue",
+   "name": "SILVERTONGUE",
+   "base": "Lili",
+   "bank": "xiaoyu",
+   "moves": 235,
+   "clipOwn": 235,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 9,
+   "reactBakedOwn": 9,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 226,
+   "reactMissing": 0,
+   "sources": [
+    "t7:lili 42%",
+    "t8:lili 28%",
+    "t3:xiaoyu 25%",
+    "none 4%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-aaron-ruben",
+   "name": "AARON RUBEN",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char002 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bannon",
+   "name": "BANNON",
+   "base": "Jeffry McWild (Virtua Fighter 5)",
+   "bank": null,
+   "moves": 42,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 42,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 42,
+   "reactMissing": 0,
+   "sources": [
+    "vf:jeffry 60%",
+    "none 36%",
+    "t3:ogre 5%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: no anim bank, attacker clips, reactions"
+  },
+  {
+   "id": "bf-brutus",
+   "name": "BRUTUS",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char032 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-cipher",
+   "name": "CIPHER",
+   "base": "xiaoyu",
+   "bank": "xiaoyu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char045 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-cody",
+   "name": "CODY",
+   "base": "jin",
+   "bank": "jin",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char022 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-echo",
+   "name": "ECHO",
+   "base": "xiaoyu",
+   "bank": "xiaoyu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char046 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-edwin-kennedy",
+   "name": "EDWIN KENNEDY",
+   "base": "heihachi",
+   "bank": "heihachi",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char061 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-el-toro-de-oro",
+   "name": "EL TORO DE ORO",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char030 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-finxsse",
+   "name": "FINXSSE",
+   "base": "xiaoyu",
+   "bank": "xiaoyu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char060 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-hall-nighter",
+   "name": "HALL NIGHTER",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char058 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-hollow",
+   "name": "HOLLOW",
+   "base": "yoshimitsu",
+   "bank": "yoshimitsu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char063 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-jager",
+   "name": "JAGER",
+   "base": "bryan",
+   "bank": "bryan",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char044 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-kobra",
+   "name": "KOBRA",
+   "base": "bryan",
+   "bank": "bryan",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char043 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-maime",
+   "name": "MAIME",
+   "base": "jin",
+   "bank": "jin",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char020 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-master-sensei",
+   "name": "MASTER SENSEI",
+   "base": "heihachi",
+   "bank": "heihachi",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char016 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-onyx",
+   "name": "ONYX",
+   "base": "bryan",
+   "bank": "bryan",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char056 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-pablo",
+   "name": "PABLO",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char003 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-stan-combs",
+   "name": "STAN COMBS",
+   "base": "jin",
+   "bank": "jin",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char055 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-static",
+   "name": "STATIC",
+   "base": "bryan",
+   "bank": "bryan",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char054 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-stick-up",
+   "name": "STICK-UP",
+   "base": "xiaoyu",
+   "bank": "xiaoyu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char059 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-tarzanian-devil",
+   "name": "TARZANIAN DEVIL",
+   "base": "yoshimitsu",
+   "bank": "yoshimitsu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char041 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-titan",
+   "name": "TITAN",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char001 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-triple-xxx",
+   "name": "TRIPLE XXX",
+   "base": "yoshimitsu",
+   "bank": "yoshimitsu",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char062 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-tyneshia",
+   "name": "TYNESHIA",
+   "base": "jin",
+   "bank": "jin",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char057 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-viper",
+   "name": "VIPER",
+   "base": "bryan",
+   "bank": "bryan",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char021 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "bf-wreck-patterson",
+   "name": "WRECK PATTERSON",
+   "base": "king",
+   "bank": "king",
+   "moves": 26,
+   "clipOwn": 26,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 26,
+   "reactMissing": 0,
+   "sources": [
+    "none 58%",
+    "ur:ur-char031 42%"
+   ],
+   "rig": {
+    "ok": true,
+    "note": ""
+   },
+   "verdict": "GAPS: reactions"
+  },
+  {
+   "id": "madelyn",
+   "name": "MADELYN",
+   "base": "",
+   "bank": null,
+   "moves": 0,
+   "clipOwn": 0,
+   "clipBorrowed": 0,
+   "clipGeneric": 0,
+   "clipNone": 0,
+   "stepPlan": 0,
+   "reactPicked": 0,
+   "reactBakedOwn": 0,
+   "reactDefenderOnly": 0,
+   "reactGeneric": 0,
+   "reactMissing": 0,
+   "sources": [],
+   "rig": {
+    "ok": false,
+    "note": "bones unmapped: Hips Head LeftArm LeftForeArm LeftHand RightArm RightForeArm RightHand LeftUpLeg LeftLeg LeftFoot RightUpLeg RightLeg RightFoot"
+   },
+   "note": "no moveset loads",
+   "verdict": "NO MOVES"
+  }
+ ]
+}
