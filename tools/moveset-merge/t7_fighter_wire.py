@@ -220,7 +220,18 @@ def main():
     # free_inputs.mjs loads the moveset the way the game does) — fill-only, so no input that already fires changes.
     ap.add_argument('--slot-free', action='store_true', help='slot pack-wired rows whose input fires nothing today')
     ap.add_argument('--dry', action='store_true')
+    # 2026-12-14: only the slot step, on a fighter wired earlier (its pack and rows stay exactly as they are)
+    ap.add_argument('--slot-only', action='store_true', help='run --slot-free on the existing wired pack; resolve nothing')
     a = ap.parse_args()
+    if a.slot_only:
+        for wp in sorted(__import__('glob').glob(os.path.join(a.t7root, '*', 'wire.json'))):
+            e = json.load(open(wp)).get('fighters', {}).get(a.fighter)
+            if not e: continue
+            pack = json.load(open(os.path.normpath(os.path.join(os.path.dirname(wp), e['pack']))))
+            n = slot_free(a.fighter, os.path.join(a.movesets, a.fighter + '.json'), pack['moves'], a.dry)
+            print(json.dumps({'fighter': a.fighter, 'wire': os.path.relpath(wp, REPO), 'slotted_free_inputs': n}))
+            return
+        raise SystemExit(f'{a.fighter}: no wire.json entry')
     if not (a.mothead or a.graph): raise SystemExit('give --mothead or --graph')
     if a.fighter == 'pantera': raise SystemExit('pantera is wired on its own lane (king/, pantera.json); not touched here')
     codes = codes_table()
@@ -327,19 +338,24 @@ def main():
             txt = open(msp, encoding='utf-8').read()
             open(msp, 'w', encoding='utf-8').write(insert_rows(txt, added))
         if a.slot_free:
-            ms_now = json.load(open(msp, encoding='utf-8'))
-            keys = [k for k, r in ms_now['moves'].items() if isinstance(r, dict) and r.get('t7_wire') and k in moves]
-            free = {}
-            if keys:
-                outp = subprocess.run(['node', os.path.join(REPO, 'tools/moveset-merge/free_inputs.mjs'), a.fighter, *keys],
-                                      capture_output=True, text=True, check=True).stdout.strip().splitlines()
-                free = json.loads(outp[-1]) if outp else {}
-            free = {i: k for i, k in free.items() if i not in (ms_now.get('slots') or {})}
-            if free:
-                txt = open(msp, encoding='utf-8').read()
-                open(msp, 'w', encoding='utf-8').write(insert_rows(txt, free, 'slots'))
-            rep['slotted_free_inputs'] = len(free)
+            rep['slotted_free_inputs'] = slot_free(a.fighter, msp, moves)
     print(json.dumps(rep, indent=1))
+
+def slot_free(fighter, msp, pack_moves, dry=False):
+    """slots[input] = key for every pack-wired row (t7_wire, with a clip in the pack) whose input reaches no move
+    today (free_inputs.mjs loads the moveset the way the game does). Fill-only. Returns the count slotted."""
+    ms_now = json.load(open(msp, encoding='utf-8'))
+    keys = [k for k, r in ms_now['moves'].items() if isinstance(r, dict) and r.get('t7_wire') and k in pack_moves]
+    free = {}
+    if keys:
+        outp = subprocess.run(['node', os.path.join(REPO, 'tools/moveset-merge/free_inputs.mjs'), fighter, *keys],
+                              capture_output=True, text=True, check=True).stdout.strip().splitlines()
+        free = json.loads(outp[-1]) if outp else {}
+    free = {i: k for i, k in free.items() if i not in (ms_now.get('slots') or {})}
+    if free and not dry:
+        txt = open(msp, encoding='utf-8').read()
+        open(msp, 'w', encoding='utf-8').write(insert_rows(txt, free, 'slots'))
+    return len(free)
 
 if __name__ == '__main__':
     main()
