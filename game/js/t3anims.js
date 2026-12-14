@@ -1648,7 +1648,10 @@ const DESCRIPTIVE = { root_hips: 'Hips', spine_lower: 'Spine', spine_upper: 'Spi
 const DESCRIPTIVE_LIMB = { shoulder_1: 'Shoulder', shoulder_2: 'Arm', elbow: 'ForeArm', wrist: 'Hand',
   thigh: 'UpLeg', knee: 'Leg', ankle: 'Foot', toes: 'ToeBase' };
 export function canonBoneName(name) {
-  let n = String(name).replace(/^mixamorig[:_]?/i, '');
+  // Numbered Mixamo prefixes ('mixamorig1:Hips', sanitized 'mixamorig1Hips') are what Mixamo writes when a file
+  // holds more than one character or is re-uploaded; without \d* every bone canonicalized to null and the rig
+  // failed RIG_REQUIRED (no bank clips bound, fighter left on its embedded/procedural layer).
+  let n = String(name).replace(/^mixamorig\d*[:_]?/i, '');
   if (CANON_SET.has(n)) return n;
   if (DESCRIPTIVE[n]) return DESCRIPTIVE[n];
   const dm = n.match(/^(?:arm|leg)_(left|right)_(shoulder_[12]|elbow|wrist|thigh|knee|ankle|toes)$/);
