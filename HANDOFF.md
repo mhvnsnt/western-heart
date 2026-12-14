@@ -114,3 +114,32 @@ The owner is an artist and creative, not a developer. Talk to him the way the wo
 - **Code and file talk is the minority, and only in plain language.** Some of it is needed — what file, what repo, what got merged — but translate it: what he can see, what changed on screen, what to open, what happens next. Never lead with developer jargon, PR numbers, registry files, or branch names he cannot see. If a term needs explaining, explain WHY it matters in plain words and SHOW him the thing (render, video, playable link).
 - **This rule lives everywhere the work lives.** Put it in AGENTS.md, in workflows, in handoff documents, and in every other doc/file that agents use to build these shows — so every lane, every agent, talks the same way, builds in the repos, and lands wired up into main cleanly and merged. Do not leave it only in this file.
 - **Never ask him to reconfirm this.** It is settled. Record it and use it every time, without being told again.
+
+## 2026-12-14 12:20 PM CST — FOR MUSE: which repos to switch to public
+
+Marq's words (12:04 PM CST, Dec 14), verbatim:
+> "Alright, the repos should be getting switched over to public now. What other repos need to be switched to public? Put it in the handoff documents and ping Muse and tell Muse to do it. Muse has access."
+
+Earlier the same day Marq approved his 5 main games going public: Bannon, the BANNON game repo, western-heart, XXXSL and Breakbones.
+
+**Muse, please switch these to public (checked with GitHub at 12:15 PM CST):**
+
+| Repo | What it is | Visibility now |
+|---|---|---|
+| mhvnsnt/Bannon | BANNON | already public |
+| mhvnsnt/Bannon-game | BANNON game repo, holds Top Rope | already public |
+| mhvnsnt/western-heart | Western Heart | already public |
+| mhvnsnt/XXXSL | XXXSL (XXSFL) | already public |
+| mhvnsnt/Breakbones-hall-of-meat | Breakbones | already public |
+| mhvnsnt/Bannon-play | BANNON live build | already public |
+
+All 5 main games and the BANNON live build were already public when checked, so nothing on Marq's approved list is left to switch. If any of them shows private again when you read this, switch it back to public.
+
+**His other private game and show repos, pushed in the last week.** These are not on his approved list yet. Switch them only when Marq says so:
+- mhvnsnt/TRIPPEDD-Animation-Studio (show)
+- mhvnsnt/Mochiichao-Crystal-Version-2d (game)
+- mhvnsnt/Brutal-Fist (game)
+- mhvnsnt/URBAN-MAYHEM- (game)
+- mhvnsnt/physics-playground-pwa (game tool)
+
+**Keep private.** The 5 games point to mhvnsnt/WWE-2k-repo for the 2K26 source files. It holds the retail 2K26 game install files, so it stays private. The same goes for the repos holding other companies' files (the cn-gigaleak-* archives, teardown-*, chimera-roms and similar) and Marq's private records repos.
