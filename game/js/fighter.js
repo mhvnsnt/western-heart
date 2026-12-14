@@ -3740,6 +3740,7 @@ export class Fighter {
       if (this._t3current) this._t3current.paused = false; // the source frame no longer owns the pose
       if (this.attack && this.attack.t7graph) { this.attack = null; this.attackName = null; }
     }
+    if (state === 'block' && this.state !== 'block') this._guardUp = false; // a fresh block rises into guard
     this.state = state; this.stateT = 0;
   }
 
@@ -5125,11 +5126,14 @@ export class Fighter {
   /* ---------------- REAL T3 animation clips ---------------- */
   // Plays a real decoded T3 clip, fading out the Mixamo base layer.
   // Returns true if the clip played, false if not available (use procedural fallback).
-  _playT3(name, { loop = false, fade = 0.08 } = {}) {
+  _playT3(name, { loop = false, fade = 0.08, atEnd = false } = {}) {
     const action = this.t3actions[name];
     if (!action) return false;
-    // Don't restart if already playing this clip
-    if (this._t3current === action && action.isRunning()) return true;
+    // Don't restart if already playing this clip. A HOLD clip (userData.hold, the guard: t3anims.js
+    // T3_CLIP_DEFS.block) that has finished stays on its clamped last frame; isRunning() is false
+    // once three.js pauses a finished LoopOnce action, and restarting it here would replay the
+    // stand-to-guard rise every time it ended (the 0.5 s guard snap, 2026-12-14).
+    if (this._t3current === action && (action.isRunning() || ((action.getClip().userData || {}).hold && action.enabled && action.paused))) return true;
     // Fade out current T3 clip
     if (this._t3current && this._t3current !== action) {
       this._t3current.fadeOut(0.1);
@@ -5139,6 +5143,9 @@ export class Fighter {
       if (this.actions[n]) this.actions[n].fadeOut(0.1);
     }
     action.reset();
+    // atEnd: start a hold clip already at its held pose (the guard is already up, e.g. after a
+    // guard reaction), so the next mixer update finishes and clamps it on the last frame.
+    if (atEnd) action.time = action.getClip().duration;
     action.setEffectiveWeight(1);
     action.fadeIn(fade);
     action.play();
@@ -5416,9 +5423,13 @@ export class Fighter {
         // Guard reaction (record guard field, code 0x23) when the
         // pack has it; otherwise the block loop, as before. When
         // the guard clip finishes, the block loop resumes.
+        // The bank block clip is a one-way stand-to-guard rise (every bank: loop seam 42-88 deg
+        // against a 3.6-13.5 deg largest per-frame step, test/block-guard-hold.test.mjs), so it
+        // plays once and holds the full guard. After a guard reaction the guard is already up:
+        // resume on the held pose instead of rising from standing again.
         const rn = (this._reactionSel && this._reactionSel.code === 0x23) ? this._reactionActionName() : null;
-        if (rn) this._playT3Once(rn, 'react:' + this._reactionSel.slot);
-        else if (!this._playT3('block', { loop: true })) this._animBlock();
+        if (rn) { this._playT3Once(rn, 'react:' + this._reactionSel.slot); this._guardUp = true; }
+        else if (!this._playT3('block', { atEnd: !!this._guardUp })) this._animBlock();
         break;
       }
       case 'crouch': {

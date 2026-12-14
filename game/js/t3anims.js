@@ -49,7 +49,7 @@ const T3_CLIP_DEFS = {
   medium:  { file: 't3_medium.json',  loop: false },  // kick (K)
   heavy:   { file: 't3_heavy.json',   loop: false },  // heavy attack
   grab:    { file: 't3_grab.json',    loop: false },  // command grab (U)
-  block:   { file: 't3_block.json',   loop: true  },  // block hold
+  block:   { file: 't3_block.json',   loop: false, hold: true },  // stand-to-guard rise, played once and held (fighter.js _playT3)
   hit:     { file: 't3_hit.json',     loop: false },  // hitstun reaction
   launch:  { file: 't3_hit_launch.json', loop: false, noRise: true }, // launched (physics owns the arc)
   ko:      { file: 't3_ko.json',      loop: false },  // knocked out
@@ -641,6 +641,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
       if (clip) {
         clip.userData.loop = def.loop;
         clip.userData.noRise = !!def.noRise;
+        if (def.hold) clip.userData.hold = true; // LoopOnce + clamp: held on its last frame, never restarted while current
         if (data.pingpong) clip.userData.pingpong = true;
         // SHOW-ANIMATION LOCK: bank clip JSONs carry "anim_set": "SHOW" for
         // intro/win clips. Tag the THREE clip so anim-gate.js (CTX.FIGHT)
