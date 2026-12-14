@@ -4,7 +4,7 @@
 
 **44 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 24 · ⏳ running: 1 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 8 of 44 are drafts)
 
-_Generated 2026-12-14 18:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-14 18:29 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,8 +16,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1916](https://github.com/mhvnsnt/western-heart/pull/1916) Handoff: Muse update, TRIPPEDD public now | ready | mhvnsnt / `claude/project-thread-4570q6` | `ddf7e84` | `main` | ⊘ | ⊘ | ⊘ | ⏳ | 1✅ 8⏳ | mergeable (blocked) | 2026-12-14 18:23 UTC |
-| 🔴 failing | [#1914](https://github.com/mhvnsnt/western-heart/pull/1914) Fix: 26 fighters loading no moves, guard snapping, Mixamo bone mapping (PARTIAL, renders p | draft | mhvnsnt / `claude/project-thread-gtvlkg` | `f5339a0` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 1❌ 1⏳ | mergeable (blocked) | 2026-12-14 18:02 UTC |
+| ⏳ running | [#1914](https://github.com/mhvnsnt/western-heart/pull/1914) Fix: 26 fighters loading no moves, guard snapping, Mixamo bone mapping (PARTIAL, renders p | draft | mhvnsnt / `claude/project-thread-gtvlkg` | `d8694ae` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 3✅ 11⏳ | mergeable (blocked) | 2026-12-14 18:29 UTC |
+| 🔴 failing | [#1916](https://github.com/mhvnsnt/western-heart/pull/1916) Handoff: Muse update, TRIPPEDD public now | ready | mhvnsnt / `claude/project-thread-4570q6` | `ddf7e84` | `main` | ⊘ | ⊘ | ⊘ | ⊘ | 3✅ 1❌ 2⏳ | mergeable (unstable) | 2026-12-14 18:23 UTC |
 | 🔴 failing | [#1910](https://github.com/mhvnsnt/western-heart/pull/1910) docs(anim): all-models inventory, batch plan, handoffs and local records landing | ready | mhvnsnt / `docs/all-models-animation-landing-20261212` | `89bd6d8` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ | mergeable (unstable) | 2026-12-12 19:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
