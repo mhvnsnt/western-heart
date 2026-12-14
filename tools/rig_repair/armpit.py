@@ -188,14 +188,25 @@ def main():
         data = doc.buffer_view_bytes(a_["bufferView"])
         off = a_.get("byteOffset", 0)
         itemsize = _np.dtype(CT[a_["componentType"]]).itemsize * NC[a_["type"]]
+        # interleaved vertex data: copy element by element (see separate.py copyacc; a plain slice garbles it)
+        bvj = j["bufferViews"][a_["bufferView"]]
+        mo = bvj.get("extensions", {}).get("EXT_meshopt_compression", {})
+        stride = bvj.get("byteStride") or mo.get("byteStride") or itemsize
         if a_.get("sparse"):
             arr = doc.accessor(i); data, off = arr.tobytes(), 0
+        elif stride != itemsize:
+            raw = _np.frombuffer(data, _np.uint8, count=stride * (a_["count"] - 1) + itemsize, offset=off)
+            data = _np.lib.stride_tricks.as_strided(raw, (a_["count"], itemsize), (stride, 1)).copy().tobytes()
         else:
             data = data[off:off + a_["count"] * itemsize]
         a_["byteOffset"] = 0
         a_["bufferView"] = addbv(data); out["accessors"].append(a_)
         return len(out["accessors"]) - 1
     amap = {i: copyacc(i) for i in range(len(j["accessors"]))}
+    # embedded textures: copy + remap their bufferViews too (see separate.py; without it the texture is garbage)
+    for ii, im in enumerate(j.get("images", [])):
+        if "bufferView" in im:
+            out["images"][ii]["bufferView"] = addbv(doc.buffer_view_bytes(im["bufferView"]))
     for mi, m in enumerate(j["meshes"]):
         for pi, pr in enumerate(m["primitives"]):
             for attr, ai in list(pr["attributes"].items()):

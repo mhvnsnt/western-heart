@@ -100,9 +100,19 @@ def main():
         off = a_.get("byteOffset", 0)
         itemsize = _np.dtype(_CT[a_["componentType"]]).itemsize * _NC[a_["type"]]
         # sparse accessors: fall back to decoded full array
+        # interleaved vertex data (byteStride wider than one element, e.g. AshLane / Tripo exports pack POSITION,
+        # TEXCOORD_0, JOINTS_0 and WEIGHTS_0 in one 44-byte stride): copy element by element. A plain slice of
+        # count * itemsize bytes mixes the neighbouring attributes into this one (2026-12-06: bf-maime's positions came
+        # out as UVs and weights, an exploded mesh in game, while the gate still scored it).
+        bvj = j["bufferViews"][a_["bufferView"]]
+        mo = bvj.get("extensions", {}).get("EXT_meshopt_compression", {})
+        stride = bvj.get("byteStride") or mo.get("byteStride") or itemsize
         if a_.get("sparse"):
             arr = doc.accessor(i)
             data, off, itemsize = arr.tobytes(), 0, arr.nbytes
+        elif stride != itemsize:
+            raw = _np.frombuffer(data, _np.uint8, count=stride * (a_["count"] - 1) + itemsize, offset=off)
+            data = _np.lib.stride_tricks.as_strided(raw, (a_["count"], itemsize), (stride, 1)).copy().tobytes()
         else:
             data = data[off:off + a_["count"] * itemsize]
         a_["byteOffset"] = 0
@@ -111,6 +121,12 @@ def main():
         return len(out["accessors"]) - 1
     # copy every accessor once, remap all references (primitives, skins, anims)
     amap = {i: copyacc(i) for i in range(len(j["accessors"]))}
+    # embedded textures live in bufferViews too: copy each and remap, as rig_repair.py transfer does. Without this
+    # an image keeps its OLD bufferView index, which now names whatever accessor copy landed there (2026-12-06:
+    # bf-maime's 2048 PNG came out as 11 KB of vertex data, a garbage texture).
+    for ii, im in enumerate(j.get("images", [])):
+        if "bufferView" in im:
+            out["images"][ii]["bufferView"] = addbv(doc.buffer_view_bytes(im["bufferView"]))
     for mi, m in enumerate(j["meshes"]):
         for pi, pr in enumerate(m["primitives"]):
             for attr, ai in list(pr["attributes"].items()):

@@ -252,7 +252,11 @@ export const MODEL_URLS = {
   // the remote bucket keeps serving the old file under the old name.
   'bf-jager': '../roster/bf-jager/attires/attire1/model-rigged-realigned.glb',
   'bf-kobra': '../roster/bf-kobra/attires/attire1/model-rigged.glb',
-  'bf-maime': '../roster/bf-maime/attires/attire1/model-rigged.glb',
+  // MAIME (owner 2026-11-11: "AshLane has the best maime and maime is a guy"): AshLane's fixed cast build
+  // (public/models/cast/MAIME_skinned.glb: textured 2048, 58-joint Mixamo rig) with Tripo's metallic 1.0 default
+  // undone (tools/models/fix_tripo_metallic.mjs). The Brutal Fist pull-in file model-rigged.glb (texture stripped,
+  // 15 untextured materials, quarantined by the material gate) stays beside it untouched.
+  'bf-maime': '../roster/bf-maime/attires/attire1/model-ashlane.glb',
   'bf-master-sensei': '../roster/bf-master-sensei/attires/attire1/model-rigged.glb',
   'bf-onyx': '../roster/bf-onyx/attires/attire1/model-rigged.glb',
   'bf-pablo': '../roster/bf-pablo/attires/attire1/model-rigged.glb',
