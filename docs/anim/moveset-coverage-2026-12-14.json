@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T15:50:24.588Z",
+ "generated": "2026-12-14T18:28:24.656Z",
  "tool": "tools/anim/moveset_coverage_audit.mjs",
  "fighters": [
   {
@@ -8,6 +8,7 @@
    "base": "Jin Kazama",
    "bank": "jin",
    "moves": 385,
+   "clipT7": 0,
    "clipOwn": 385,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -28,6 +29,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -36,6 +38,7 @@
    "base": "Wang Jinrei",
    "bank": "jin",
    "moves": 172,
+   "clipT7": 0,
    "clipOwn": 172,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -52,9 +55,10 @@
     "wh:byou 2%"
    ],
    "rig": {
-    "ok": null,
-    "note": "no MODEL_URLS entry for 'null'"
+    "ok": true,
+    "note": ""
    },
+   "t7pack": null,
    "verdict": "complete"
   },
   {
@@ -63,6 +67,7 @@
    "base": "Paul Phoenix",
    "bank": "paul",
    "moves": 283,
+   "clipT7": 0,
    "clipOwn": 283,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -83,6 +88,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -91,6 +97,7 @@
    "base": "Eddy Gordo",
    "bank": "eddy",
    "moves": 378,
+   "clipT7": 0,
    "clipOwn": 378,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -111,6 +118,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -119,7 +127,8 @@
    "base": "Bryan Fury",
    "bank": "bryan",
    "moves": 373,
-   "clipOwn": 373,
+   "clipT7": 37,
+   "clipOwn": 336,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -139,6 +148,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -147,6 +157,7 @@
    "base": "Dural (VF5) — 3D base of Eleven/Twelve",
    "bank": null,
    "moves": 324,
+   "clipT7": 0,
    "clipOwn": 0,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -165,6 +176,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: no anim bank, attacker clips, reactions"
   },
   {
@@ -173,7 +185,8 @@
    "base": "Paul Phoenix",
    "bank": "paul",
    "moves": 354,
-   "clipOwn": 354,
+   "clipT7": 35,
+   "clipOwn": 319,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -193,6 +206,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -201,8 +215,9 @@
    "base": "King",
    "bank": "king",
    "moves": 439,
-   "clipOwn": 361,
-   "clipBorrowed": 78,
+   "clipT7": 116,
+   "clipOwn": 265,
+   "clipBorrowed": 58,
    "clipGeneric": 0,
    "clipNone": 0,
    "stepPlan": 0,
@@ -221,6 +236,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -229,8 +245,9 @@
    "base": "Jin Kazama",
    "bank": "jin",
    "moves": 326,
-   "clipOwn": 247,
-   "clipBorrowed": 79,
+   "clipT7": 42,
+   "clipOwn": 219,
+   "clipBorrowed": 65,
    "clipGeneric": 0,
    "clipNone": 0,
    "stepPlan": 0,
@@ -249,6 +266,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -257,7 +275,8 @@
    "base": "Yoshimitsu",
    "bank": "yoshimitsu",
    "moves": 563,
-   "clipOwn": 343,
+   "clipT7": 21,
+   "clipOwn": 322,
    "clipBorrowed": 220,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -277,6 +296,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -285,7 +305,8 @@
    "base": "Heihachi",
    "bank": "heihachi",
    "moves": 319,
-   "clipOwn": 246,
+   "clipT7": 20,
+   "clipOwn": 226,
    "clipBorrowed": 73,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -305,6 +326,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -313,7 +335,8 @@
    "base": "Bryan Fury",
    "bank": "bryan",
    "moves": 313,
-   "clipOwn": 207,
+   "clipT7": 29,
+   "clipOwn": 178,
    "clipBorrowed": 106,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -333,6 +356,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -341,6 +365,7 @@
    "base": "Gun Jack",
    "bank": "gunjack",
    "moves": 395,
+   "clipT7": 0,
    "clipOwn": 395,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -361,6 +386,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -369,7 +395,8 @@
    "base": "Xiaoyu",
    "bank": "xiaoyu",
    "moves": 350,
-   "clipOwn": 350,
+   "clipT7": 16,
+   "clipOwn": 334,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -389,6 +416,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -397,6 +425,7 @@
    "base": "Steve Fox",
    "bank": "jin",
    "moves": 270,
+   "clipT7": 0,
    "clipOwn": 203,
    "clipBorrowed": 67,
    "clipGeneric": 0,
@@ -417,6 +446,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -425,6 +455,7 @@
    "base": "Asuka",
    "bank": "jin",
    "moves": 251,
+   "clipT7": 0,
    "clipOwn": 187,
    "clipBorrowed": 64,
    "clipGeneric": 0,
@@ -445,6 +476,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -453,6 +485,7 @@
    "base": "Josie",
    "bank": "jin",
    "moves": 204,
+   "clipT7": 0,
    "clipOwn": 204,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -473,6 +506,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -481,6 +515,7 @@
    "base": "Eddy Gordo",
    "bank": "eddy",
    "moves": 390,
+   "clipT7": 0,
    "clipOwn": 390,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -501,6 +536,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -509,6 +545,7 @@
    "base": "Bob",
    "bank": "bryan",
    "moves": 262,
+   "clipT7": 0,
    "clipOwn": 181,
    "clipBorrowed": 81,
    "clipGeneric": 0,
@@ -529,6 +566,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -537,6 +575,7 @@
    "base": "Nina",
    "bank": "nina",
    "moves": 429,
+   "clipT7": 0,
    "clipOwn": 429,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -557,6 +596,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -565,6 +605,7 @@
    "base": "Shaheen",
    "bank": "jin",
    "moves": 182,
+   "clipT7": 0,
    "clipOwn": 153,
    "clipBorrowed": 29,
    "clipGeneric": 0,
@@ -585,6 +626,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -593,7 +635,8 @@
    "base": "Lee",
    "bank": "jin",
    "moves": 286,
-   "clipOwn": 286,
+   "clipT7": 25,
+   "clipOwn": 261,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -613,6 +656,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -621,7 +665,8 @@
    "base": "Julia",
    "bank": "julia",
    "moves": 243,
-   "clipOwn": 243,
+   "clipT7": 24,
+   "clipOwn": 219,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -641,6 +686,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -649,6 +695,7 @@
    "base": "Akuma",
    "bank": null,
    "moves": 119,
+   "clipT7": 0,
    "clipOwn": 0,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -668,6 +715,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: no anim bank, attacker clips, reactions"
   },
   {
@@ -676,6 +724,7 @@
    "base": "Alisa",
    "bank": "gunjack",
    "moves": 323,
+   "clipT7": 0,
    "clipOwn": 323,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -696,6 +745,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -704,6 +754,7 @@
    "base": "Katarina",
    "bank": "jin",
    "moves": 181,
+   "clipT7": 0,
    "clipOwn": 181,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -724,6 +775,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -732,6 +784,7 @@
    "base": "Christie",
    "bank": "xiaoyu",
    "moves": 427,
+   "clipT7": 0,
    "clipOwn": 427,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -752,6 +805,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -760,6 +814,7 @@
    "base": "Anna",
    "bank": "anna",
    "moves": 419,
+   "clipT7": 0,
    "clipOwn": 387,
    "clipBorrowed": 32,
    "clipGeneric": 0,
@@ -780,6 +835,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -788,6 +844,7 @@
    "base": "Miguel",
    "bank": "bryan",
    "moves": 192,
+   "clipT7": 0,
    "clipOwn": 192,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -808,6 +865,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -816,7 +874,8 @@
    "base": "Negan",
    "bank": "bryan",
    "moves": 155,
-   "clipOwn": 155,
+   "clipT7": 26,
+   "clipOwn": 129,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -836,6 +895,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -844,7 +904,8 @@
    "base": "Ganryu",
    "bank": "bryan",
    "moves": 343,
-   "clipOwn": 343,
+   "clipT7": 35,
+   "clipOwn": 308,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -864,6 +925,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -872,7 +934,8 @@
    "base": "Armor King",
    "bank": "armorking",
    "moves": 284,
-   "clipOwn": 284,
+   "clipT7": 39,
+   "clipOwn": 245,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -892,6 +955,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -900,6 +964,7 @@
    "base": "Dragunov",
    "bank": "bryan",
    "moves": 230,
+   "clipT7": 0,
    "clipOwn": 230,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -920,6 +985,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -928,6 +994,7 @@
    "base": "Bosconovitch",
    "bank": "bosconovitch",
    "moves": 196,
+   "clipT7": 0,
    "clipOwn": 196,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -948,6 +1015,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "complete"
   },
   {
@@ -956,6 +1024,7 @@
    "base": "Baek",
    "bank": "hwoarang",
    "moves": 28,
+   "clipT7": 0,
    "clipOwn": 28,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -976,6 +1045,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -984,6 +1054,7 @@
    "base": "Zafina",
    "bank": "xiaoyu",
    "moves": 212,
+   "clipT7": 0,
    "clipOwn": 212,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1004,6 +1075,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1012,6 +1084,7 @@
    "base": "Mokujin",
    "bank": "jin",
    "moves": 72,
+   "clipT7": 0,
    "clipOwn": 72,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1032,6 +1105,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "complete"
   },
   {
@@ -1040,6 +1114,7 @@
    "base": "Blanka (SF) — fighter replaced by CHARGER (owner 2026-10-20)",
    "bank": "bryan",
    "moves": 218,
+   "clipT7": 0,
    "clipOwn": 218,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1060,6 +1135,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1068,6 +1144,7 @@
    "base": "Gon (Tekken 3)",
    "bank": "gon",
    "moves": 108,
+   "clipT7": 0,
    "clipOwn": 108,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1086,6 +1163,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "complete"
   },
   {
@@ -1094,6 +1172,7 @@
    "base": "True Ogre (Tekken 3)",
    "bank": "ogre",
    "moves": 217,
+   "clipT7": 0,
    "clipOwn": 217,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1112,6 +1191,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "complete"
   },
   {
@@ -1119,26 +1199,28 @@
    "name": "POND",
    "base": "Raven (Tekken 7)",
    "bank": "raven",
-   "moves": 312,
+   "moves": 362,
+   "clipT7": 110,
    "clipOwn": 0,
    "clipBorrowed": 0,
-   "clipGeneric": 312,
+   "clipGeneric": 252,
    "clipNone": 0,
    "stepPlan": 0,
    "reactPicked": 0,
    "reactBakedOwn": 0,
    "reactDefenderOnly": 0,
-   "reactGeneric": 312,
+   "reactGeneric": 362,
    "reactMissing": 0,
    "sources": [
-    "t7:masterraven 46%",
-    "t8:raven 28%",
-    "none 27%"
+    "t7:masterraven 42%",
+    "none 32%",
+    "t8:raven 26%"
    ],
    "rig": {
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: attacker clips, reactions"
   },
   {
@@ -1146,26 +1228,28 @@
    "name": "RYUSAN",
    "base": "Lucky Chloe (Tekken 7)",
    "bank": "luckychloe",
-   "moves": 226,
+   "moves": 316,
+   "clipT7": 131,
    "clipOwn": 0,
    "clipBorrowed": 0,
-   "clipGeneric": 226,
+   "clipGeneric": 185,
    "clipNone": 0,
    "stepPlan": 0,
    "reactPicked": 0,
    "reactBakedOwn": 0,
    "reactDefenderOnly": 0,
-   "reactGeneric": 226,
+   "reactGeneric": 316,
    "reactMissing": 0,
    "sources": [
-    "t7:luckychloe 91%",
-    "none 7%",
-    "wh:ryusan 3%"
+    "t7:luckychloe 64%",
+    "none 34%",
+    "wh:ryusan 2%"
    ],
    "rig": {
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: attacker clips, reactions"
   },
   {
@@ -1174,7 +1258,8 @@
    "base": "Hwoarang (Tekken 3)",
    "bank": "hwoarang",
    "moves": 360,
-   "clipOwn": 360,
+   "clipT7": 26,
+   "clipOwn": 334,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -1194,6 +1279,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1202,6 +1288,7 @@
    "base": "Jun Kazama (Tekken Tag Tournament 2)",
    "bank": "jun",
    "moves": 324,
+   "clipT7": 0,
    "clipOwn": 324,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1222,6 +1309,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1230,6 +1318,7 @@
    "base": "Roger Jr. (Tekken Tag Tournament 2)",
    "bank": "roger",
    "moves": 208,
+   "clipT7": 0,
    "clipOwn": 208,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1250,6 +1339,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1258,6 +1348,7 @@
    "base": "Zangief + Golem (Urban Reign)",
    "bank": "king",
    "moves": 113,
+   "clipT7": 0,
    "clipOwn": 113,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1278,6 +1369,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1286,6 +1378,7 @@
    "base": "Iori Yagami (KOF)",
    "bank": "heihachi",
    "moves": 116,
+   "clipT7": 0,
    "clipOwn": 116,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1304,35 +1397,8 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
-  },
-  {
-   "id": "ryuji",
-   "name": "RYUJI",
-   "base": "Ryuji Yamazaki (KOF XV) / The Rock hybrid",
-   "bank": null,
-   "moves": 142,
-   "clipOwn": 0,
-   "clipBorrowed": 0,
-   "clipGeneric": 0,
-   "clipNone": 142,
-   "stepPlan": 0,
-   "reactPicked": 0,
-   "reactBakedOwn": 0,
-   "reactDefenderOnly": 0,
-   "reactGeneric": 142,
-   "reactMissing": 0,
-   "sources": [
-    "kofxv:ryuji 73%",
-    "t3:king 12%",
-    "none 11%",
-    "wh:ryuji-rock 5%"
-   ],
-   "rig": {
-    "ok": null,
-    "note": "no MODEL_URLS entry for 'null'"
-   },
-   "verdict": "GAPS: no anim bank, attacker clips, reactions"
   },
   {
    "id": "ryuji-rock",
@@ -1340,6 +1406,7 @@
    "base": "Ryuji Yamazaki (KOF) x The Rock",
    "bank": "king",
    "moves": 144,
+   "clipT7": 0,
    "clipOwn": 144,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1360,6 +1427,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1368,6 +1436,7 @@
    "base": "Kakashi (Naruto) + Super Saiyan 4/5 + ninja",
    "bank": "heihachi",
    "moves": 376,
+   "clipT7": 0,
    "clipOwn": 376,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1388,6 +1457,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1396,6 +1466,7 @@
    "base": "Lei Wulong",
    "bank": "lei",
    "moves": 435,
+   "clipT7": 0,
    "clipOwn": 435,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1416,6 +1487,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1424,6 +1496,7 @@
    "base": "Law",
    "bank": "law",
    "moves": 351,
+   "clipT7": 0,
    "clipOwn": 351,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1444,6 +1517,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1452,6 +1526,7 @@
    "base": "Bass Armstrong",
    "bank": null,
    "moves": 75,
+   "clipT7": 0,
    "clipOwn": 0,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1471,6 +1546,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: no anim bank, attacker clips, reactions"
   },
   {
@@ -1479,6 +1555,7 @@
    "base": "Undertaker",
    "bank": "king",
    "moves": 61,
+   "clipT7": 0,
    "clipOwn": 61,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1499,6 +1576,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1507,7 +1585,8 @@
    "base": "Lars",
    "bank": "jin",
    "moves": 196,
-   "clipOwn": 196,
+   "clipT7": 23,
+   "clipOwn": 173,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -1527,6 +1606,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1535,7 +1615,8 @@
    "base": "Kuma",
    "bank": "kuma",
    "moves": 290,
-   "clipOwn": 290,
+   "clipT7": 27,
+   "clipOwn": 263,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -1555,6 +1636,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1563,7 +1645,8 @@
    "base": "Panda",
    "bank": "kuma",
    "moves": 290,
-   "clipOwn": 290,
+   "clipT7": 27,
+   "clipOwn": 263,
    "clipBorrowed": 0,
    "clipGeneric": 0,
    "clipNone": 0,
@@ -1583,6 +1666,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": true,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1591,6 +1675,7 @@
    "base": "Lili",
    "bank": "xiaoyu",
    "moves": 235,
+   "clipT7": 0,
    "clipOwn": 235,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1611,6 +1696,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1619,6 +1705,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1637,6 +1724,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1645,6 +1733,7 @@
    "base": "Jeffry McWild (Virtua Fighter 5)",
    "bank": null,
    "moves": 42,
+   "clipT7": 0,
    "clipOwn": 0,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1664,6 +1753,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: no anim bank, attacker clips, reactions"
   },
   {
@@ -1672,6 +1762,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1690,6 +1781,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1698,6 +1790,7 @@
    "base": "xiaoyu",
    "bank": "xiaoyu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1716,6 +1809,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1724,6 +1818,7 @@
    "base": "jin",
    "bank": "jin",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1742,6 +1837,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1750,6 +1846,7 @@
    "base": "xiaoyu",
    "bank": "xiaoyu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1768,6 +1865,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1776,6 +1874,7 @@
    "base": "heihachi",
    "bank": "heihachi",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1794,6 +1893,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1802,6 +1902,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1820,6 +1921,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1828,6 +1930,7 @@
    "base": "xiaoyu",
    "bank": "xiaoyu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1846,6 +1949,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1854,6 +1958,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1872,6 +1977,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1880,6 +1986,7 @@
    "base": "yoshimitsu",
    "bank": "yoshimitsu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1898,6 +2005,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1906,6 +2014,7 @@
    "base": "bryan",
    "bank": "bryan",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1924,6 +2033,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1932,6 +2042,7 @@
    "base": "bryan",
    "bank": "bryan",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1950,6 +2061,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1958,6 +2070,7 @@
    "base": "jin",
    "bank": "jin",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -1976,6 +2089,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -1984,6 +2098,7 @@
    "base": "heihachi",
    "bank": "heihachi",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2002,6 +2117,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2010,6 +2126,7 @@
    "base": "bryan",
    "bank": "bryan",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2028,6 +2145,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2036,6 +2154,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2054,6 +2173,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2062,6 +2182,7 @@
    "base": "jin",
    "bank": "jin",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2080,6 +2201,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2088,6 +2210,7 @@
    "base": "bryan",
    "bank": "bryan",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2106,6 +2229,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2114,6 +2238,7 @@
    "base": "xiaoyu",
    "bank": "xiaoyu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2132,6 +2257,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2140,6 +2266,7 @@
    "base": "yoshimitsu",
    "bank": "yoshimitsu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2158,6 +2285,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2166,6 +2294,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2184,6 +2313,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2192,6 +2322,7 @@
    "base": "yoshimitsu",
    "bank": "yoshimitsu",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2210,6 +2341,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2218,6 +2350,7 @@
    "base": "jin",
    "bank": "jin",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2236,6 +2369,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2244,6 +2378,7 @@
    "base": "bryan",
    "bank": "bryan",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2262,6 +2397,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2270,6 +2406,7 @@
    "base": "king",
    "bank": "king",
    "moves": 26,
+   "clipT7": 0,
    "clipOwn": 26,
    "clipBorrowed": 0,
    "clipGeneric": 0,
@@ -2288,6 +2425,7 @@
     "ok": true,
     "note": ""
    },
+   "t7pack": null,
    "verdict": "GAPS: reactions"
   },
   {
@@ -2296,6 +2434,7 @@
    "base": "",
    "bank": null,
    "moves": 0,
+   "clipT7": 0,
    "clipOwn": 0,
    "clipBorrowed": 0,
    "clipGeneric": 0,

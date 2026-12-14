@@ -1767,13 +1767,44 @@ function analyzeRig(model, THREE, profile = null) {
     driver.set(b, { c });
   }
   driver.set(chest, { c: 'Chest' });
+  // SPLIT RIGS (2026-12-14, Ryusan's Rigify export): the limbs hang off a control chain (torso -> ORG-spine ->
+  // thighs; torso -> ... -> ORG-spine003 -> shoulders) that is NOT under the bone named Hips, which sits in a
+  // parallel deform chain (root -> Hips -> Spine -> ... -> Head). The leg/arm chains' common bone ancestor is that
+  // rig's real pelvis, so it takes the Hips driver and the spine walk stops there. Rigs whose Hips is an ancestor of
+  // both thighs (every other rig) skip this block and keep their drivers exactly as before.
+  const lcaOf = (nodes) => {
+    let anc = [];
+    for (let o = nodes[0]; o; o = o.parent) anc.push(o);
+    for (const n of nodes.slice(1)) anc = anc.filter(a => a === n || isAnc(a, n));
+    return anc[0] || null;
+  };
+  let bodyHips = by.Hips;
+  if (!isAnc(by.Hips, by.LeftUpLeg) || !isAnc(by.Hips, by.RightUpLeg)) {
+    const l = lcaOf([by.LeftUpLeg, by.RightUpLeg, chest]);
+    if (l && l.isBone && !driver.has(l)) { bodyHips = l; driver.set(l, { c: 'Hips' }); }
+  }
   const spine = [];
   for (let o = chest.parent; o && o !== model && o.isBone; o = o.parent) {
-    if (o === by.Hips || isAnc(o, by.Hips)) break;
+    if (o === by.Hips || isAnc(o, by.Hips) || o === bodyHips || isAnc(o, bodyHips)) break;
     spine.unshift(o);
   }
   spine.forEach((b, i) => driver.set(b, { slerp: 0.5 + 0.5 * i / spine.length }));
-  for (let o = by.Head.parent; o && o !== chest && o.isBone; o = o.parent) driver.set(o, { c: 'Chest' });
+  // Neck chain: the bones between chest and head take the chest rotation. On a split rig the head is not under the
+  // chest: its chain runs up the parallel deform spine to Hips. That walk used to climb past Hips to the rig root and
+  // overwrite the Hips driver with the chest's — on Ryusan the root then turned with every flip and carried the
+  // hips (and the Hips.position track, written in the root's REST space) 3 m under the floor. It now stops at the
+  // hips, never overwrites a driver, and gives the deform spine the same hips -> chest blend as the spine above.
+  const headChain = [];
+  for (let o = by.Head.parent; o && o !== chest && o.isBone; o = o.parent) {
+    if (o === by.Hips || isAnc(o, by.Hips) || o === bodyHips || isAnc(o, bodyHips)) break;
+    headChain.unshift(o);
+  }
+  const headUnderChest = isAnc(chest, by.Head);
+  const ci = headUnderChest ? -1 : headChain.findIndex(b => canonBoneName(b.name) === 'Chest');
+  headChain.forEach((b, i) => {
+    if (driver.has(b) && headUnderChest) return;
+    driver.set(b, i <= ci ? { slerp: 0.5 + 0.5 * (i + 1) / (ci + 1) } : { c: 'Chest' });
+  });
   // Facing: the instance space has the mesh facing +Z (assets.js), the
   // same as the canonical source rigs, so no facing flip is needed here.
   const facesNegZ = false;
@@ -1838,7 +1869,37 @@ function analyzeRig(model, THREE, profile = null) {
       secondary[chain.id] = { id: chain.id, side: chain.side, bones: resolved };
     }
   }
-  return { bones, by, chest, driver, rest, facesNegZ, swapLR, dirs, hipsY: rest(by.Hips).pos.y, contact, floorY,
+  // Root-motion node: the hips height track goes on the lowest common ancestor of every core bone — the Hips itself
+  // on a normal rig (unchanged). On a split rig (Ryusan, Tobi: arms/legs not under Hips) the Hips-only track moved
+  // part of the body and left the rest at standing height mid-jump, so the track goes on the common ancestor instead
+  // (a bone, or the armature node). It must lie under the model and carry no rotation track.
+  // On such a rig the node is the common ancestor of the core bones AND every skin-weighted bone (Tobi's tail
+  // AC_tail_A hangs off the armature node, beside Root: lifting only Root's subtree left the tail at standing height
+  // in a knockdown and stretched it into a pillar). A weighted top-level chain that starts at the pelvis (within
+  // 0.35 x hip height of the Hips) and holds no core bone also turns with the hips, so a tail swings with the body
+  // instead of hanging at its rest angle through a flip. Rigs whose core LCA is the Hips skip all of this.
+  let posNode = by.Hips;
+  const core = Object.values(by);
+  const coreLca = lcaOf(core);
+  if (coreLca && coreLca !== by.Hips) {
+    const weighted = new Set();
+    model.traverse((o) => {
+      if (!o.isSkinnedMesh || !o.skeleton || !o.geometry || !o.geometry.attributes.skinIndex) return;
+      const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+      for (let i = 0; i < si.count; i++) for (let k = 0; k < 4; k++) {
+        if (sw.getComponent(i, k) > 0.05) { const b = o.skeleton.bones[si.getComponent(i, k)]; if (b) weighted.add(b); }
+      }
+    });
+    const top = lcaOf([...core, ...weighted].filter(b => isAnc(model, b)));
+    if (top && top !== model && isAnc(model, top) && !driver.has(top)) posNode = top;
+    const hipsRestPos = rest(by.Hips).pos;
+    for (const b of weighted) {
+      if (b.parent && b.parent.isBone) continue;
+      if (driver.has(b) || core.some(c => c === b || isAnc(b, c))) continue;
+      if (rest(b).pos.distanceTo(hipsRestPos) < 0.35 * hipsRestPos.y) driver.set(b, { c: 'Hips' });
+    }
+  }
+  return { bones, by, chest, driver, rest, facesNegZ, swapLR, dirs, hipsY: rest(by.Hips).pos.y, contact, floorY, posNode,
     secondary, profile: profile || null,
     trackName: (b) => (nameCount[b.name] === 1 ? b.name : b.uuid), uniqueNames: bones.every(b => nameCount[b.name] === 1) };
 }
@@ -2555,10 +2616,12 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     }
   }
   // Hips position: parent space transform + hip-height scale.
-  const hips = rig.by.Hips;
+  // The height track goes on rig.posNode (the Hips, except on split rigs — see analyzeRig); dy is the same.
+  const hips = rig.posNode || rig.by.Hips;
   const hipsParentInv = hips.parent ? new THREE.Matrix4().copy(rig.rest(hips.parent).mat).invert() : null;
   const hipScale = src.rootY > 1e-3 ? rig.hipsY / src.rootY : 1;
   const hipsRest = rig.rest(hips).pos;
+  const hipsOff = rig.rest(rig.by.Hips).pos.y - hipsRest.y; // throw floor below is a HIPS height
   // Hierarchy order of the target bones (parents before children).
   const ordered = rig.bones;
   const driven = ordered.filter(b => rig.driver.has(b));
@@ -2776,8 +2839,8 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
         // is touched — crouches, knockdowns and attacks keep their own
         // heights (their names never match this test). Floor 0.45 m is
         // a deep-crouch height: clearly off the floor, still low.
-        if ((action === 'grab' || (typeof action === 'string' && action.startsWith('throw:'))) && hipsRest.y + dy < 0.45) {
-          dy = 0.45 - hipsRest.y;
+        if ((action === 'grab' || (typeof action === 'string' && action.startsWith('throw:'))) && hipsRest.y + hipsOff + dy < 0.45) {
+          dy = 0.45 - hipsRest.y - hipsOff;
         }
         tmpV.set(hipsRest.x, hipsRest.y + dy, hipsRest.z).applyMatrix4(hipsParentInv);
         hipPos.set([tmpV.x, tmpV.y, tmpV.z], f * 3);

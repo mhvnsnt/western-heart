@@ -15,7 +15,9 @@
    Usage:
      node tools/anim/clay_render.mjs --fighter byou --clips stance,walk_fwd,light --out /tmp/byou [--size 320x420]
        [--fps 15] [--secs 1.5] [--views front,side] [--model <MODEL_URLS key>] [--mp4]
-   --clips takes bank action names (stance, walk_fwd, light, medium, heavy, grab, block, hit, ko, ...) or 'row:<n>'.
+   --clips takes bank action names (stance, walkFwd, light, medium, heavy, grab, block, hit, ko, ...), 'row:<n>', or
+   't7:<moveset key>' (a real T7 move clip from the fighter's T7_MOVES pack). Separate clips with '|' instead of ','
+   when a moveset key holds a comma (strings: --clips 't7:f+3+4|t7:2,3,1,2,2~t7.dnc').
    Writes <out>/<clip>/f000.png ... and with --mp4 <out>/<clip>.mp4 (ffmpeg). Prints one line per clip with the
    bank, the action that played and the hips / head heights so a T-pose or a collapsed rig shows in text too. */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -243,10 +245,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // framing from the rest pose
   skin(meshes);
   const frame = frameFor(meshes, W, H);
-  const clipNames = opt('--clips', 'stance').split(',');
+  const clipNames = opt('--clips', 'stance').split(opt('--clips', 'stance').includes('|') ? '|' : ',');
   for (const name of clipNames) {
     let clips = fx.clips;
     if (name.startsWith('row:') && t3) clips = await quiet(async () => T.retargetT3Clips(t3, bank, inst.model, THREE, key, [name]))();
+    // 't7:<moveset key>': the fighter's real T7 move clip (T7_MOVES pack), retargeted the way the fight does it
+    // (ensureT7Moves + t7MoveRetarget on the rest pose the T7 stance captured at bind)
+    if (name.startsWith('t7:')) {
+      await quiet(async () => T.ensureT7Moves(id, THREE))();
+      clips = await quiet(async () => T.t7MoveRetarget(id, bank, name.slice(3), inst.model, THREE, key))();
+      if (!clips) console.log(`[clay] ${id} ${name}: no T7 move clip (not in the pack, or the stance rest pose was not captured)`);
+    }
     const clip = clips && clips[name];
     const dir = join(out, name.replace(/[^a-z0-9_.-]/gi, '_'));
     mkdirSync(dir, { recursive: true });

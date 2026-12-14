@@ -65,6 +65,11 @@ def add_string_rows(moveset, commands, graph, code, name, have, starts, max_len=
         if e['kind'] == 'press' and e['status'] == 'evaluable':
             out_rows.setdefault(e['from'], []).append(e)
     added = {}
+    # 'X~Y' (an early/instant cancel: Master Raven's 4~3) is the same press pair as the walk's 'X,Y'. A string row
+    # 'X,Y' beside an existing 'X~Y' row stole the input and left the moveset's 4~3,1 / 4~3,3 / 4~3,4 unreachable
+    # (test/full-movelist-combos.test.mjs, Pond 230 -> 227), so a walk string that an existing tilde row already
+    # spells is covered, not new.
+    tilde = {h.replace('~', ',') for h in have if '~' in h}
     frontier = [([s_inp], s_to) for s_inp, s_to in starts]
     for depth in range(1, max_len):
         nxt = []
@@ -79,7 +84,7 @@ def add_string_rows(moveset, commands, graph, code, name, have, starts, max_len=
                 full = ','.join(path + [inp])
                 nxt.append((path + [inp], e['to']))
                 if walked is not None: walked.setdefault(full, e['to'])
-                if full in have: continue
+                if full in have or full in tilde: continue
                 key = f'{full}~t7.{code}'
                 if key in moveset['moves'] or key in added: continue
                 t7cmd = ', '.join([f'({x})' for x in path] + [inp])
@@ -106,10 +111,11 @@ def add_source_rows(moveset, commands, code, name):
         have.add(inp)
     return added, have
 
-def insert_rows(txt, added):
-    """Append rows at the end of the top-level "moves" object as text, so every existing byte stays as it was."""
+def insert_rows(txt, added, obj='moves'):
+    """Append rows at the end of the top-level "<obj>" object ("moves", or "slots" for --slot-free) as text, so every
+    existing byte stays as it was."""
     asc = '\\u' in txt
-    i = txt.index('"moves"', 0)
+    i = txt.index(f'"{obj}"', 0)
     while True:  # the top-level key: depth 1
         depth, k, ins = 0, 0, False
         for k in range(i):
@@ -120,7 +126,7 @@ def insert_rows(txt, added):
             elif not ins and ch in '{[': depth += 1
             elif not ins and ch in '}]': depth -= 1
         if depth == 1: break
-        i = txt.index('"moves"', i + 1)
+        i = txt.index(f'"{obj}"', i + 1)
     j = txt.index('{', i); depth, ins, k = 0, False, j
     while True:
         ch = txt[k]
@@ -145,9 +151,50 @@ def insert_rows(txt, added):
 def load_clips(t7dir):
     idx = json.load(open(os.path.join(t7dir, 'graph-clips', 'index.json')))
     out = {}
-    for sh in idx['shards']:
-        out.update(json.load(open(os.path.join(t7dir, 'graph-clips', sh['file'])))['clips'])
+    # older graph-clips indexes (frv / dnc, 2026-11) list each clip's shard number instead of a 'shards' table
+    files = [sh['file'] for sh in idx['shards']] if 'shards' in idx else \
+        ['clips.%02d.json' % n for n in sorted({c['shard'] for c in idx['clips'].values()})]
+    for f in files:
+        out.update(json.load(open(os.path.join(t7dir, 'graph-clips', f)))['clips'])
     return out, idx
+
+def _qmul(a, b):
+    return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+            a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]
+
+def _qrot(q, v):
+    x, y, z, w = q
+    tx, ty, tz = 2*(y*v[2]-z*v[1]), 2*(z*v[0]-x*v[2]), 2*(x*v[1]-y*v[0])
+    return [v[0]+w*tx+(y*tz-z*ty), v[1]+w*ty+(z*tx-x*tz), v[2]+w*tz+(x*ty-y*tx)]
+
+def implausible(clip, skel):
+    """The in-game plausibility gate of test/t7-moves-0x64.test.mjs (same FK, same limits): upright start (head
+    > hips + 0.2 m), every joint above -0.08 m, no joint jumping >= 1.5 m relative to the hips in one frame.
+    Returns the reason a clip fails, or None. (2026-12-14: a --packdir merge into a tested pack skips these.)"""
+    J = skel['joints']; R = {j['name']: j['rest'] for j in J}; P = {j['name']: j['parent'] for j in J}
+    def pose(f):
+        G, X = {}, {}
+        for j in J:
+            n = j['name']; q = clip['rot_xyzw'][n][f]; p = P[n]
+            if not p: G[n] = q; X[n] = clip['root_t'][f]; continue
+            G[n] = _qmul(G[p], q)
+            o = _qrot(G[p], [R[n][k]-R[p][k] for k in range(3)])
+            X[n] = [X[p][k]+o[k] for k in range(3)]
+        return X
+    X0 = pose(0)
+    if not X0['Head'][1] > X0['Hips'][1] + 0.2: return 'plausibility gate: does not start upright'
+    prev = None
+    for f in range(len(clip['root_t'])):
+        X = pose(f)
+        low = min(v[1] for v in X.values())
+        if not low > -0.08: return f'plausibility gate: a joint {low:.2f} m below the floor on frame {f}'
+        if prev:
+            for n in X:
+                if n == 'Hips': continue
+                d = sum((X[n][k]-X['Hips'][k]-(prev[n][k]-prev['Hips'][k]))**2 for k in range(3)) ** 0.5
+                if not d < 1.5: return f'plausibility gate: {n} jumps {d:.2f} m on frame {f}'
+        prev = X
+    return None
 
 def clip_key(r):
     b = r.get('bank'); c = r.get('clip')
@@ -157,11 +204,24 @@ def clip_key(r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fighter', required=True); ap.add_argument('--code')
-    ap.add_argument('--mothead', required=True)
+    ap.add_argument('--mothead', help='GRE mothead dir (private teardown); or use --graph')
+    # 2026-12-14: resolve on the fighter's imported graph already in this repo (<t7dir>/graph.json,
+    # tools/anim/t7_graph_motbin.py) when the private mothead is not on hand
+    ap.add_argument('--graph', action='store_true', help='resolve on <t7dir>/graph.json instead of --mothead')
+    # 2026-12-14: write the pack into the dir the fighter's T7_MOVES entry already loads (e.g. pond -> raven/, whose
+    # skeleton.json is the same mannequin rest pose as frv/), merging: rows already in that pack keep their entries
+    # and clips untouched; only new rows are added
+    ap.add_argument('--packdir', help='dir under --t7root to write/merge the pack into (default: the code dir)')
     ap.add_argument('--t7root', default=os.path.join(REPO, 'game/assets/anim/t7'))
     ap.add_argument('--movesets', default=os.path.join(REPO, 'game/assets/movesets'))
+    # 2026-12-14: a wired row keyed 'u+3+4~t7.frv' is slotted by none of movesets.js _prepare's passes, so with no
+    # "slots" entry it never fires (Pond's 52 / Ryusan's 90 new rows all resolved to nothing). --slot-free adds
+    # slots[input] = key for every pack-wired row whose input reaches NO move today (tools/moveset-merge/
+    # free_inputs.mjs loads the moveset the way the game does) — fill-only, so no input that already fires changes.
+    ap.add_argument('--slot-free', action='store_true', help='slot pack-wired rows whose input fires nothing today')
     ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
+    if not (a.mothead or a.graph): raise SystemExit('give --mothead or --graph')
     if a.fighter == 'pantera': raise SystemExit('pantera is wired on its own lane (king/, pantera.json); not touched here')
     codes = codes_table()
     code, ent = (a.code, codes[a.code]) if a.code else code_for(a.fighter, codes)
@@ -186,12 +246,15 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         tmp_ms = os.path.join(td, f'{a.fighter}.json'); json.dump(moveset, open(tmp_ms, 'w'), ensure_ascii=False, indent=2)
         res_p = os.path.join(td, 'resolve.json')
-        subprocess.run([sys.executable, os.path.join(REPO, 'tools/anim/t7_move_resolve.py'), a.mothead, code, tmp_ms, res_p,
+        src = os.path.join(t7dir, 'graph.json') if a.graph else a.mothead
+        subprocess.run([sys.executable, os.path.join(REPO, 'tools/anim/t7_move_resolve.py'), src, code, tmp_ms, res_p,
                         '--strings', '--motions'], check=True, stdout=subprocess.DEVNULL)
         res = json.load(open(res_p))
     clips, idx = load_clips(t7dir)
     moves, pclips, skipped = {}, {}, {}
     prec = 0
+    gate = {}
+    skel = json.load(open(os.path.join(t7dir, 'skeleton.json')))
     for key, r in res['rows'].items():
         if r.get('status') == 'ambiguous':
             # the resolver follows every candidate of a bracketed prefix (walk / other-stance moves too); the engine takes
@@ -207,6 +270,9 @@ def main():
         if r.get('status') != 'mapped': skipped[key] = r.get('status'); continue
         ck = clip_key(r)
         if not ck or ck not in clips: skipped[key] = f'clip {ck} not in graph-clips'; continue
+        if a.packdir:
+            if ck not in gate: gate[ck] = implausible(clips[ck], skel)
+            if gate[ck]: skipped[key] = gate[ck]; continue
         row = moveset['moves'].get(key) or {}
         moves[key] = {'clip': ck, 'input': row.get('input'), 't7_command': r.get('t7_command'), 'motbin_move': r['motbin_move'],
                       'motbin_id': r.get('motbin_id'), 'active_frames': r.get('active_frames'), 'damage': r.get('damage'),
@@ -221,21 +287,58 @@ def main():
                        'clips': f'{dname}/graph-clips (roster batch: TKMovesets2 native pose, tools/anim/t7_roster_batch.sh)',
                        'graph_sha256': idx.get('graph_sha256'), 'wire': 'tools/moveset-merge/t7_fighter_wire.py'},
             'skipped': skipped, 'moves': moves, 'clips': pclips}
+    if a.graph:
+        pack['source']['motbin'] = f'{dname}/graph.json (imported motbin graph, tools/anim/t7_graph_motbin.py)'
+    pdir = os.path.join(a.t7root, a.packdir) if a.packdir else t7dir
+    if a.packdir:
+        old_p = os.path.join(pdir, pack_name)
+        if os.path.exists(old_p):
+            old = json.load(open(old_p))
+            kept = 0
+            for k, mv in old.get('moves', {}).items():
+                pack['moves'][k] = mv; kept += 1
+                if mv.get('clip') in old.get('clips', {}): pack['clips'][mv['clip']] = old['clips'][mv['clip']]
+            pack['moves'] = {k: pack['moves'][k] for k in [*old.get('moves', {}), *[k for k in pack['moves'] if k not in old.get('moves', {})]]}
+            used = {m['clip'] for m in pack['moves'].values()}
+            pack['clips'] = {c: d for c, d in pack['clips'].items() if c in used}
+            for k in list(pack['skipped']):
+                if k in pack['moves']: del pack['skipped'][k]
+            for k, v in (old.get('skipped') or {}).items(): pack['skipped'].setdefault(k, v)
+            os_ = old.get('source') or {}
+            base = os_.get('kept_from_existing_pack') if 'kept_from_existing_pack' in os_ else os_
+            base_rows = os_.get('kept_rows', kept) if 'kept_from_existing_pack' in os_ else kept
+            pack['source'] = {'kept_from_existing_pack': base, 'added': pack['source'], 'kept_rows': base_rows}
+            for f in ('character', 'skeleton'):
+                if old.get(f): pack[f] = old[f]
+        moves, pclips = pack['moves'], pack['clips']
     throws = os.path.join(t7dir, 'throws')
     wire_p = os.path.join(t7dir, 'wire.json')
     wire = json.load(open(wire_p)) if os.path.exists(wire_p) else {'format': 'wh-t7-wire/1', 'code': code, 'dir': dname, 'fighters': {}}
-    wire['fighters'][a.fighter] = {'pack': pack_name, 'moveset': f'game/assets/movesets/{a.fighter}.json',
+    wire['fighters'][a.fighter] = {'pack': os.path.relpath(os.path.join(pdir, pack_name), t7dir), 'moveset': f'game/assets/movesets/{a.fighter}.json',
         'throws': 'throws/pairs.json' if os.path.exists(os.path.join(throws, 'pairs.json')) else None,
         'chains': 'throws/chains.json' if os.path.exists(os.path.join(throws, 'chains.json')) else None,
         'contacts': 'throws/contacts.json' if os.path.exists(os.path.join(throws, 'contacts.json')) else None,
         'exact_damage': True, 'source_rows_added': sum(1 for r in moveset['moves'].values() if isinstance(r, dict) and r.get('t7_wire')), 'moves_wired': len(moves), 'clips': len(pclips)}
-    rep.update({'resolve_stats': res.get('stats'), 'ambiguous_resolved_by_precedence': prec, 'moves_wired': len(moves), 'clips': len(pclips), 'skipped': len(skipped), 'pack': os.path.join(dname, pack_name)})
+    rep.update({'resolve_stats': res.get('stats'), 'ambiguous_resolved_by_precedence': prec, 'moves_wired': len(moves), 'clips': len(pclips), 'skipped': len(skipped), 'pack': os.path.relpath(os.path.join(pdir, pack_name), a.t7root)})
     if not a.dry:
-        json.dump(pack, open(os.path.join(t7dir, pack_name), 'w'), separators=(',', ':'))
+        json.dump(pack, open(os.path.join(pdir, pack_name), 'w'), separators=(',', ':'))
         json.dump(wire, open(wire_p, 'w'), indent=1)
         if added:
             txt = open(msp, encoding='utf-8').read()
             open(msp, 'w', encoding='utf-8').write(insert_rows(txt, added))
+        if a.slot_free:
+            ms_now = json.load(open(msp, encoding='utf-8'))
+            keys = [k for k, r in ms_now['moves'].items() if isinstance(r, dict) and r.get('t7_wire') and k in moves]
+            free = {}
+            if keys:
+                outp = subprocess.run(['node', os.path.join(REPO, 'tools/moveset-merge/free_inputs.mjs'), a.fighter, *keys],
+                                      capture_output=True, text=True, check=True).stdout.strip().splitlines()
+                free = json.loads(outp[-1]) if outp else {}
+            free = {i: k for i, k in free.items() if i not in (ms_now.get('slots') or {})}
+            if free:
+                txt = open(msp, encoding='utf-8').read()
+                open(msp, 'w', encoding='utf-8').write(insert_rows(txt, free, 'slots'))
+            rep['slotted_free_inputs'] = len(free)
     print(json.dumps(rep, indent=1))
 
 if __name__ == '__main__':

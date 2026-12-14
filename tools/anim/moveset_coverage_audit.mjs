@@ -75,7 +75,7 @@ for (const c of FULL_ROSTER) {
   const ms = M.getFighterMoveset(id);
   const bank = F.bankIdFor(id, id);
   const r = { id, name: c.name || id, base: (ms && ms.tekken_base) || c.base || '', bank: bank || null,
-    moves: 0, clipOwn: 0, clipBorrowed: 0, clipGeneric: 0, clipNone: 0, stepPlan: 0,
+    moves: 0, clipT7: 0, clipOwn: 0, clipBorrowed: 0, clipGeneric: 0, clipNone: 0, stepPlan: 0,
     reactPicked: 0, reactBakedOwn: 0, reactDefenderOnly: 0, reactGeneric: 0, reactMissing: 0,
     sources: [], rig: rigCheck(c) };
   if (!ms || !ms.moves) { r.note = 'no moveset loads'; rows.push(r); continue; }
@@ -91,6 +91,10 @@ for (const c of FULL_ROSTER) {
   r.base = ms.tekken_base || r.base;
   r.sources = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} ${Math.round(100 * v / tot)}%`);
   const clips = bank ? await loadClips(bank) : null;
+  // Real T7 per-move clips (t3anims T7_MOVES): a fight loads them at bind (ensureT7Moves) and _attackClipPlan plays
+  // them ahead of every other tier. Without this load the audit undercounted every T7_MOVES fighter (Pond, Ryusan,
+  // Pantera, ...) as generic (fixed 2026-12-14).
+  r.t7pack = T.T7_MOVES[id] ? !!(await T.ensureT7Moves(id, THREE)) : null;
   const f = Object.create(F.Fighter.prototype);
   f.char = { id }; f._movesetId = id; f.t3actions = {}; f._t3 = bank ? { bank, clips } : null;
   const aDir = dirOf(bank);
@@ -99,9 +103,10 @@ for (const c of FULL_ROSTER) {
     const mv = F.getRealMove(id, n);
     if (!mv) continue;
     r.moves++;
-    let p = null; try { p = f._t3 ? f._attackClipPlan(mv, n) : null; } catch (e) { p = null; }
+    let p = null; try { p = f._t3 ? f._attackClipPlan(mv, n) : null; } catch (e) { p = null; if (process.env.AUDIT_DEBUG === id) console.error(id, n, e); }
     if (!p) r.clipNone++;
     else if (p.kind === 'step-plan' && p.name === null) r.stepPlan++;
+    else if (p.kind === 't7' || p.kind === 't7throw') r.clipT7++;
     else if (!p.name || !(clips && clips[p.name])) r.clipNone++;
     else if (p.kind === 'generic') r.clipGeneric++;
     else if (p.kind === 'own' || (p.name || '').startsWith('row:')) r.clipOwn++;
@@ -131,9 +136,9 @@ const verdict = (r) => {
 };
 for (const r of rows) r.verdict = verdict(r);
 if (opt('--json')) writeFileSync(opt('--json'), JSON.stringify({ generated: new Date().toISOString(), tool: 'tools/anim/moveset_coverage_audit.mjs', fighters: rows }, null, 1) + '\n');
-const md = ['| Fighter | Base | Move sources | Moves | Own clip | Borrowed | Generic | None | Step plan | Real reaction | Generic reaction | Missing reaction | Bank | Rig | Verdict |',
-  '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
-for (const r of rows) md.push(`| ${r.id} | ${String(r.base).replace(/\|/g, '/').slice(0, 40)} | ${r.sources.join(', ')} | ${r.moves} | ${r.clipOwn} | ${r.clipBorrowed} | ${r.clipGeneric} | ${r.clipNone} | ${r.stepPlan} | ${r.reactPicked} | ${r.reactGeneric} | ${r.reactMissing} | ${r.bank || '-'} | ${r.rig.ok === true ? 'ok' : r.rig.ok === false ? 'BROKEN: ' + r.rig.note : '? ' + r.rig.note} | ${r.verdict} |`);
+const md = ['| Fighter | Base | Move sources | Moves | Real T7 clip | Own clip | Borrowed | Generic | None | Step plan | Real reaction | Generic reaction | Missing reaction | Bank | Rig | Verdict |',
+  '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
+for (const r of rows) md.push(`| ${r.id} | ${String(r.base).replace(/\|/g, '/').slice(0, 40)} | ${r.sources.join(', ')} | ${r.moves} | ${r.clipT7} | ${r.clipOwn} | ${r.clipBorrowed} | ${r.clipGeneric} | ${r.clipNone} | ${r.stepPlan} | ${r.reactPicked} | ${r.reactGeneric} | ${r.reactMissing} | ${r.bank || '-'} | ${r.rig.ok === true ? 'ok' : r.rig.ok === false ? 'BROKEN: ' + r.rig.note : '? ' + r.rig.note} | ${r.verdict} |`);
 if (opt('--md')) writeFileSync(opt('--md'), md.join('\n') + '\n');
 const tally = {}; for (const r of rows) { const k = r.verdict.startsWith('GAPS') ? 'gaps' : r.verdict; tally[k] = (tally[k] || 0) + 1; }
 console.log(md.join('\n'));

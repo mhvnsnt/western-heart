@@ -82,12 +82,20 @@ for (const F of FIGHTERS) {
       assert.equal(c.anim_set, 'FIGHT', cname);
       assert.equal(c.loop, false, cname);
       assert.ok(['0x64', '0xC8'].includes(c.t7_source.format), `${cname} format ${c.t7_source.format}`);
-      if (c.t7_source.format === '0x64') {  // converted by the game's own sampler (0xC8 clips bake directly)
-        assert.equal(c.t7_source.conversion.tool, 'tools/anim/t7_anim64_to_c8.py', cname);
-        assert.equal(c.t7_source.conversion.exe_sha256, EXE_SHA, cname);
+      // 2026-12-14: Pond / Ryusan rows added from their imported graph (tools/moveset-merge/t7_fighter_wire.py --graph
+      // --packdir) carry the roster batch's clips (graph-clips/: TKMovesets2 native decode + pose, the same clips
+      // Yukihyo's and Demonio's packs ship). Every other clip keeps the exe-sampler conversion it was baked with.
+      const tkm = c.applier && /TKMovesets2 \(native build/.test(c.applier.tool || '');
+      if (tkm) {
+        assert.ok(/TKMovesets2 \(native build/.test((c.t7_source.decoder || {}).tool || ''), `${cname} TKMovesets2 decode`);
+      } else {
+        if (c.t7_source.format === '0x64') {  // converted by the game's own sampler (0xC8 clips bake directly)
+          assert.equal(c.t7_source.conversion.tool, 'tools/anim/t7_anim64_to_c8.py', cname);
+          assert.equal(c.t7_source.conversion.exe_sha256, EXE_SHA, cname);
+        }
+        assert.equal(c.applier.commit, 'bebb3d8bc5c4c2c58778ac6af4f87f3dc80062b1');
       }
       assert.ok(c.fk_selfcheck_max_m <= 1e-5, `${cname} FK ${c.fk_selfcheck_max_m}`);
-      assert.equal(c.applier.commit, 'bebb3d8bc5c4c2c58778ac6af4f87f3dc80062b1');
       assert.equal(c.root_motion_fwd_m.length, c.root_t.length, `${cname} root motion per frame`);
       assert.equal(c.root_motion_fwd_m[0], 0, `${cname} root motion starts at 0`);
     }

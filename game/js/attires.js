@@ -341,10 +341,11 @@ export const ATTIRE_VARIANTS = {
   /* CORNERSTONE (2026-10-23 select-card audit; re-keyed 2026-11-29: the 'ryuji'
      ladder key was the stale pre-rename shell — there is no character named
      Ryuji. The owner's Cornerstone Tripo 'ryuji-rock' (20c1fd2e, rigged wave 2)
-     is his default. The Steve base ladders behind as a legacy alternate. */
+     is his default and only body. The old shell's 'BASE · STEVE FOX' rung is gone: Cornerstone is
+     Ryuji Yamazaki x The Rock, never the Steve Fox starter body, and no ladder may borrow a shared
+     starter body (test/no-wrong-body.test.mjs, t183u). */
   'ryuji-rock': [
     { model: 'ryuji-rock', label: 'ATTIRE 1 · CORNERSTONE (TRIPO)' },
-    { model: 'steve-fox', label: 'BASE · STEVE FOX (CANON)' },
   ],
   /* ——— LANDING WAVE 1 ladders (2026-10-23, docs/CATCHUP-AUDIT-2026-10-23.md):
      fighters whose on-main attire GLBs had keys (or get them in assets.js
