@@ -77,8 +77,10 @@ const OWNERSHIP = {
     ]
   },
   "byou": {
-    "pending": true
-  },
+    "own": [
+      "byou"
+    ]
+  }, // 2026-12-14: his own Tripo lizard spirit body (release byou-model-20261129) wired — pending retired
   "charger": {
     "own": [
       "charger",
@@ -459,7 +461,7 @@ test('every fighter with a wired own model resolves to their OWN model on both r
   for (const f of FULL_ROSTER) {
     const o = OWNERSHIP[f.id];
     if (!o || !o.own) continue; // no own model wired: declared-base / fallback riders are covered below
-    if (f.modelPending) continue; // MODEL PENDING: no own model yet (byou is the only model-pending fighter)
+    if (f.modelPending) continue; // MODEL PENDING: no own model yet (none left since byou's body landed 2026-12-14)
     const playerKey = selectedAttireModel(f);
     const enemyKey = f.model;
     if (playerKey === null && !o.own.some(k => !QUARANTINED.has(k))) continue; // material-gated out of select

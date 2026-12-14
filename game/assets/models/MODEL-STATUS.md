@@ -147,8 +147,14 @@ re-verification; full census in docs/ROSTER-WIREUP-CENSUS-2026-11-09.md.
 | KAI | `kai-body` | his own soul-body shell (Eddy body); ModelHair_Base_Material017 repaired with the authored flat colour sampled from the model's OWN hair texture (JSON-chunk-only, +44 B); material audit PASS, quarantine lifted |
 | TOU | `tou-body` | his OWN body, assembled 2026-11-09 (Batch C) from his base character's T7 parts (face/hair/upper/lower, pak code pau) extracted from the held pakchunk0: one merged skin on the shared T7 base skeleton (213 joints, Namco weights), core bones canonicalized to game names, 28 materials (26 textured from the source's own textures; tear/eye-shadow instances carry authored flat colour — the source instances have no diffuse); docs/TOU-BODY-BUILD-2026-11-09.md |
 
-BYOU remains modelPending (no own-body file in holdings; no-wrong-body
-gate #866). TOU resolved 2026-11-09 (Batch C): the Tekken 7 Paul extraction
+BYOU: own body wired 2026-12-14 as `byou` (roster/byou/attires/attire1/model.glb) —
+the owner's Tripo "lizard warrior 3d model" (b4aeb404), rigged 2026-11-29 to the
+73-joint Tripo standard + Tail1–6 and released as `byou-model-20261129`
+(byou-rigged-opt.glb, sha256 1b1b8a1c…b5717fb); rig root scaled ×1.797 so the
+bind pose stands 1.76 m (tools/models/glb_rig_scale.mjs, recorded in
+asset.extras.wh_rig_scale); faces +X (model-facing.json). Proof:
+docs/proof/2026-12-14/byou-wired/. Still hidden on select until his portrait
+is re-captured from this body (tools/portraits/capture.mjs needs a browser). TOU resolved 2026-11-09 (Batch C): the Tekken 7 Paul extraction
 route landed — see his row above and docs/TOU-BODY-BUILD-2026-11-09.md.
 RYUJI stays hidden by owner ruling #6 (same-body hybrid of Cornerstone).
 BF-MAIME stays material-quarantined (15 untextured — texture production,

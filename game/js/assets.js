@@ -204,6 +204,10 @@ export const MODEL_URLS = {
   'doc-frank-frankenstein': '../roster/doc-frank/attires/attire4/base/model-rerig.glb',
   'doc-frank-frankenstein-big': '../roster/doc-frank/attires/attire4/transformed/model-rerig.glb',
   'demonio-a1': '../roster/demonio/attires/attire1/model.glb',
+  // BYOU's own body (2026-12-14): the owner's Tripo 'lizard warrior 3d model' (b4aeb404), rigged 2026-11-29 to the
+  // roster-standard 73-joint Tripo skeleton + 6-bone tail, meshopt-compressed. Source: release byou-model-20261129
+  // asset byou-rigged-opt.glb (sha256 1b1b8a1c...b5717fb); the uncompressed master and raw Tripo stay in that release.
+  'byou': '../roster/byou/attires/attire1/model.glb',
   'demonio-winged': '../roster/demonio/attires/winged-devil/model-rigged.glb',
   'demonio-human': '../roster/demonio/attires/human/model-rerig.glb',
   'dxmmii-a2': '../roster/dxmmii/attires/attire2/model.glb',
