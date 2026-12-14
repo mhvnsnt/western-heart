@@ -765,6 +765,8 @@ export const T7_REST_POSES = {
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
   scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
   cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  // Star: Christie identity, Xiaoyu's moveset (owner 2026-10-20: "Xiaoyu's moveset goes to Star")
+  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/' },
   michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
   bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
@@ -863,6 +865,7 @@ export const T7_MOVES = {
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/', pack: 'moves.star.pack.json' },
   kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
   waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
