@@ -4,7 +4,7 @@
 
 **44 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 24 · ⏳ running: 1 · ⚔️ conflicted: 19** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 8 of 44 are drafts)
 
-_Generated 2026-12-14 19:31 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-14 19:32 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,8 +16,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1917](https://github.com/mhvnsnt/western-heart/pull/1917) Add decoded Virtua Fighter and Dead or Alive movesets (Dural, Jeffry, Bass, Christie) + hi | ready | mhvnsnt / `vf-doa-moves-20261214` | `6596221` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 3⏳ | mergeable (unstable) | 2026-12-14 19:26 UTC |
-| 🔴 failing | [#1914](https://github.com/mhvnsnt/western-heart/pull/1914) Fix: 26 fighters loading no moves, guard snapping, Mixamo bone mapping (PARTIAL, renders p | draft | mhvnsnt / `claude/project-thread-gtvlkg` | `73c7f91` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 32⏳ | mergeable (blocked) | 2026-12-14 19:30 UTC |
+| ⏳ running | [#1914](https://github.com/mhvnsnt/western-heart/pull/1914) Fix: 26 fighters loading no moves, guard snapping, Mixamo bone mapping (PARTIAL, renders p | draft | mhvnsnt / `claude/project-thread-gtvlkg` | `9603f16` | `main` | ⏳ | ✅ | ⏳ | ⏳ | 1✅ 7⏳ | mergeable (blocked) | 2026-12-14 19:32 UTC |
+| 🔴 failing | [#1917](https://github.com/mhvnsnt/western-heart/pull/1917) Add decoded Virtua Fighter and Dead or Alive movesets (Dural, Jeffry, Bass, Christie) + hi | ready | mhvnsnt / `vf-doa-moves-20261214` | `6596221` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 1❌ 2⏳ | mergeable (unstable) | 2026-12-14 19:26 UTC |
 | 🔴 failing | [#1910](https://github.com/mhvnsnt/western-heart/pull/1910) docs(anim): all-models inventory, batch plan, handoffs and local records landing | ready | mhvnsnt / `docs/all-models-animation-landing-20261212` | `89bd6d8` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ | mergeable (unstable) | 2026-12-12 19:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
