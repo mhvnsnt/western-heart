@@ -151,7 +151,10 @@ export const FULL_ROSTER = [
     colors: { suit: 0x1a1a1a, trim: 0xff0000 }, style: 'Satsui no Hado', archetype: 'Shoto' },
   // CAPE JONES is the display name (owner 2026-10-23: "Start calling cyborg x as cape Jones
   // but leave cyborg x in the deep canon for him"). 'Cyborg X' stays as his deep-canon identity.
-  { id: 'cyborgx', name: 'CAPE JONES', title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
+  // Owner 2026-12-14: "get Cyborg X as an alias for Cape Jones and get the main name for Cape Jones
+  // to be Cape Jones ... we gotta know that Cape Jones and Cyborg X are the same person." One fighter,
+  // id cyborgx; getFighter() resolves every alias below to this entry (never a second fighter).
+  { id: 'cyborgx', name: 'CAPE JONES', aliases: ['CYBORG X', 'cape-jones', 'cyborg-x'], title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
     // owner pt128u 2026-10-23: always the rig with the most bones -> cyborg-x.glb (160 joints incl. full
     // Mixamo-named core) over cape-jones.glb (49). Stance = CMU 13_17 boxing guard (CMU license, commercial-safe).
     stanceClip: 'assets/anim/oss/cyborgx/stance.glb',
@@ -481,8 +484,19 @@ export function modelPendingFighter(id) {
     base: null, moveset: null, model: null, modelPending: true, tintStrength: 0,
     colors: { suit: 0x555555, trim: 0x999999 }, style: '', archetype: '' };
 }
+const nameKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/* Any spelling of a fighter's id, display name or alias (e.g. 'cape-jones', 'CYBORG X') -> that fighter's
+   roster entry, so one person never becomes two fighters. Exact id match wins. */
+export function resolveFighterId(idOrName) {
+  if (FULL_ROSTER.some(f => f.id === idOrName)) return idOrName;
+  const k = nameKey(idOrName);
+  if (!k) return null;
+  const hit = FULL_ROSTER.find(f => nameKey(f.id) === k || nameKey(f.name) === k || (f.aliases || []).some(a => nameKey(a) === k));
+  return hit ? hit.id : null;
+}
 export function getFighter(id) {
-  return FULL_ROSTER.find(f => f.id === id) || modelPendingFighter(id);
+  const rid = resolveFighterId(id);
+  return (rid && FULL_ROSTER.find(f => f.id === rid)) || modelPendingFighter(id);
 }
 
 /* Tier membership (dedup 2026-10-22): explicit id lists, not positional
