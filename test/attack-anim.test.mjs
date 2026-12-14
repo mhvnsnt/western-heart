@@ -56,10 +56,19 @@ const plan = (f, n) => f._attackClipPlan(F.getRealMove(f._movesetId, n), n);
 // so the stamp stays a logged absence in the row-coverage test only.
 // The predicate below only ever excuses that stamp; any wrong-but-
 // nonnull plan still fails the assertions below.
+// Dio (2026-12-14): the same 2026-10-23 anim-fix class stamps
+// anim_t3 {bank: 'akuma', row: 37|40|52|62|72|179} sit on Dio's
+// ~t7.akuma moves. No 'akuma' row bank ever existed (Akuma is not a
+// Tekken 3 character), so the stamps were dead until the akuma slot
+// bank landed; that bank is built from Akuma's own Tekken 7 graph
+// (tools/anim/t7_bank_from_graph.py) and the moves play their own
+// T7 clips through T7_MOVES. Filling these rows would mean inventing
+// a T3 row mapping for a fighter that has none, so they are logged
+// absences like Megami's row 48.
 const KNOWN_BANK_GAPS = [{
   id: 'megami', bank: 'jun',
   row: 48, rowBanks: ['jun', 'tekken-wiki'],
-}];
+}, ...[37, 40, 52, 62, 72, 179].map(row => ({ id: 'dio', bank: 'akuma', row, rowBanks: ['akuma'] }))];
 const isKnownRowGap = (id, bank, mv) => {
   if (!mv || mv.animRow == null) return false;
   const r = Array.isArray(mv.animRow) ? mv.animRow[mv.animRow.length - 1] : mv.animRow;

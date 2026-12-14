@@ -742,7 +742,28 @@ export const T7_STANCES = {
   // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
-  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },  // 2026-12-14 (rest pose only): these fighters keep their bank stance (owner: zui + cyborgx keep theirs; the others
+  // were never switched). Their base's T7 stance is retargeted only to capture the rest pose their T7 moves need.
+  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', restOnly: true },
+  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/', restOnly: true },
+  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', restOnly: true },
+  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', restOnly: true },
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', restOnly: true },
+  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/', restOnly: true },
+  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/', restOnly: true },
+  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/', restOnly: true },
+  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/', restOnly: true },
+  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/', restOnly: true },
+  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/', restOnly: true },
+  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/', restOnly: true },
+  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/', restOnly: true },
+  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/', restOnly: true },
+  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/', restOnly: true },
+  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/', restOnly: true },
+  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/', restOnly: true },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/', restOnly: true },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/', restOnly: true },
+  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/', restOnly: true },
 };
 const _t7stance = {}; // fighterId -> { bank, skelId, clip }
 async function loadT7Stance(fid, def, THREE) {
@@ -759,7 +780,7 @@ async function loadT7Stance(fid, def, THREE) {
     clip.userData.loop = true;
     clip.userData.noRise = false;
     clip.userData.t7 = data.t7_source || true;
-    _t7stance[fid] = { bank: def.bank, skelId, clip };
+    _t7stance[fid] = { bank: def.bank, skelId, clip, restOnly: !!def.restOnly };
   } catch (e) {
     console.warn(`[WH-T7] ${fid}: real T7 stance unavailable, keeps the bank stance:`, e.message || e);
   }
@@ -770,7 +791,9 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
   const t7 = _t7stance[fighterId];
   if (!t7 || t7.bank !== bankId || !clips) return clips;
   const rc = retargetT3Clips({ stance: t7.clip }, t7.skelId, model, THREE, instanceKey, ['stance']);
-  if (rc && rc.stance) clips.stance = rc.stance;
+  // restOnly (2026-12-14): the T7 stance is retargeted only so its skeleton's rest pose is captured for this model
+  // (t7MoveClip needs it to play the fighter's real T7 moves); the fighter keeps its bank stance.
+  if (rc && rc.stance && !t7.restOnly) clips.stance = rc.stance;
   return clips;
 }
 
@@ -823,7 +846,28 @@ export const T7_MOVES = {
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
   // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
-  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },
+  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
+  // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
+  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.rin.pack.json' },
+  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
+  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
+  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/', pack: 'moves.star.pack.json' },
+  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
+  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
+  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
+  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
 };
 const _t7moves = {}; // fighterId -> { bank, skelId, clips: { name: clip }, moves: { moveKey: { clip, active, motbin } } }
 const _t7movesLoading = {};
