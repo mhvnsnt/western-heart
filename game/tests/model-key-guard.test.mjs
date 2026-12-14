@@ -307,15 +307,11 @@ const OWNERSHIP = {
     ]
   },
   "rin": {
-    "own": [
-      "rin-body"
-    ]
-  },
-  "ryuji": {
-    "own": [
-      "ryuji-rock"
-    ]
-  },
+    "base": "demonio-a1"
+  }, // 2026-11-21 canon fix: RIN fights in his vessel Demonio's canonical body
+  // (demonio-a1); 'rin-body' was the Steve Fox stand-in, wrong canon per owner
+  // 2026-10-15 (the Steve body belongs to Zui). Surfaced 2026-11-29 while
+  // verifying the Ryuji correction — the stale entry failed this guard.
   "ryuji-rock": {
     "own": [
       "ryuji-rock"
@@ -463,7 +459,7 @@ test('every fighter with a wired own model resolves to their OWN model on both r
   for (const f of FULL_ROSTER) {
     const o = OWNERSHIP[f.id];
     if (!o || !o.own) continue; // no own model wired: declared-base / fallback riders are covered below
-    if (f.modelPending) continue; // MODEL PENDING: no own model yet (ryuji since 6e3ba07c2 gave ryuji-rock to CORNERSTONE)
+    if (f.modelPending) continue; // MODEL PENDING: no own model yet (byou is the only model-pending fighter)
     const playerKey = selectedAttireModel(f);
     const enemyKey = f.model;
     if (playerKey === null && !o.own.some(k => !QUARANTINED.has(k))) continue; // material-gated out of select

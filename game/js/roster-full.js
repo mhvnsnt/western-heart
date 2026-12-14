@@ -320,9 +320,9 @@ export const FULL_ROSTER = [
     },
     stats: { speed: 5.2, jump: 7.8, power: 1.15, defense: 0.95 },
     ai: { aggression: 0.85, grabBias: 0.3, reaction: 0.6 } },
-  { id: 'ryuji', name: 'RYUJI', title: 'The Wicked Heretic', base: 'Ryuji Yamazaki', moveset: 'ryuji-rock', model: null, modelPending: true, tintStrength: 0.25,
-    colors: { suit: 0x111111, trim: 0xd8b25a }, style: 'Hebi Tsukai / Wrestling', archetype: 'Zoner/Grappler',
-    surge: { name: 'SERPENT DRILL', color: 0x224411, accent: 0xffcc00 } },
+  // RETIRED 2026-11-29 (owner correction): the `ryuji` entry (pure-Yamazaki shell,
+  // model: null) is gone — there is no character named Ryuji. The fighter is CORNERSTONE
+  // (id 'ryuji-rock' below), inspired by Ryuji Yamazaki + The Rock.
   { id: 'ryuji-rock', name: 'CORNERSTONE', title: 'The Obnoxious One', base: 'Ryuji Yamazaki + The Rock', moveset: 'ryuji-rock', model: 'ryuji-rock', tintStrength: 0.25,
     colors: { suit: 0x1a1a1a, trim: 0xffd700 }, style: 'Wrestler/Brawler', archetype: 'Power',
     surge: { name: "PEOPLE'S CHAMPION", color: 0xffd700, accent: 0xffffff },

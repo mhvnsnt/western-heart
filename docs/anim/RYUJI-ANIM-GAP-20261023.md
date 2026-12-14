@@ -1,3 +1,9 @@
+> **Correction 2026-11-29 (owner):** there is no character named Ryuji. The hybrid this doc covers is
+> **CORNERSTONE** (id `ryuji-rock`). The `ryuji` roster entry was retired the same day. The motion-bank
+> work below belongs to CORNERSTONE's `ryuji-rock` moveset; `ryuji.json` is KOF source data.
+> The body of this dated record is otherwise unchanged, except the one false wiring
+> claim below (`moveset: 'ryuji'` — no such key ever existed), corrected in place.
+
 # Ryuji motion bank — precise gap (2026-10-23)
 
 **Source priority: KOF XV FIRST (directed KOF 3D teardown, XV > XIV;
@@ -8,8 +14,10 @@ Yamazaki / Rock hybrid (owner 2026-10-19).
 
 ## Moveset status (done this pass — batch10-special-pull)
 
-The Rock side is now merged into the hybrid file. `ryuji.json` is the
-file the roster plays (`roster-full.js`: `moveset: 'ryuji'`); its
+The Rock side is now merged into the hybrid file. `ryuji.json` is the merged
+hybrid file [correction 2026-11-29: the roster entry's moveset key was `'ryuji-rock'`
+— no `moveset: 'ryuji'` key ever existed; the loader resolves `'ryuji-rock'` to
+`ryuji-rock.json`]; its
 canon_note claims "FULL KOF Yamazaki set + The Rock's wrestling", but it
 held only the 103-move KOF side — the Rock side lived in the separate
 `game/assets/movesets/ryuji-rock.json`. Merged 24 moves + 2 specials

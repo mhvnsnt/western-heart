@@ -48,12 +48,17 @@ const OVERRIDES = parseExportedObject(join(ROOT, 'game/js/attire-customizations.
 for (const [k, u] of Object.entries(OVERRIDES || {})) if (u) MODEL_URLS[k] = u;
 
 /* Audit-owned-elsewhere gaps (docs/FIGHTER-COMPLETENESS-AUDIT-2026-10-21.md):
- * ryuji = stale pre-rename entry owned by the CornerStone lane.
+ * 'madelyn' only, as of 2026-11-29: no moveset file exists for her yet
+ * (file=false, loaded=false); her canon is for the owner to write later
+ * (roster-full.js comment) — wire a moveset when her canon lands. The 'ryuji'
+ * gap retired with the roster entry itself — owner correction 2026-11-29:
+ * there is no character named Ryuji; the fighter is CORNERSTONE
+ * (id ryuji-rock), whose loaded set ryuji-rock is in MOVESET_IDS.
  * (doc-frank-wowomomo/hood removed 2026-10-22: the dedup lane folded those
  * standalone cards into the docfrank ladder, so they are no longer roster ids
  * and cannot be moveset gaps.) */
 const KNOWN_GAPS = {
-  'ryuji': 'id-keyed check only: roster entry plays his own loaded set ryuji-rock (129 moves)',
+  'madelyn': 'no moveset file exists yet; canon is for the owner to write later — wire a moveset when her canon lands',
 };
 
 test('every roster fighter\'s own moveset file is actually loaded (or a documented gap)', () => {
