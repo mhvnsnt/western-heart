@@ -609,6 +609,10 @@ export async function loadT3Clips(THREE, bankId = 'king') {
     for (const [fid, def] of Object.entries(T7_STANCES)) {
       if (def.bank === bankId && !_t7stance[fid]) jobs.push(loadT7Stance(fid, def, THREE));
     }
+    // T7_REST_POSES: same load, rest pose only (the fighter keeps its bank stance).
+    for (const [fid, def] of Object.entries(T7_REST_POSES)) {
+      if (def.bank === bankId && !_t7stance[fid]) jobs.push(loadT7Stance(fid, { ...def, restOnly: true }, THREE));
+    }
     // Decoded active window of every attack row (tools/anim/t3_hit_frames.py, lane D 2026-10-24):
     // { row: [active_first, active_last, stream_frames, attack_word, throw] } — fighter.js times the
     // clip on it and never plays a throw row for a strike (or a strike row for a throw).
@@ -742,27 +746,33 @@ export const T7_STANCES = {
   // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
-  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },  // 2026-12-14 (rest pose only): these fighters keep their bank stance (owner: zui + cyborgx keep theirs; the others
-  // were never switched). Their base's T7 stance is retargeted only to capture the rest pose their T7 moves need.
-  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', restOnly: true },
-  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/', restOnly: true },
-  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', restOnly: true },
-  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', restOnly: true },
-  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', restOnly: true },
-  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/', restOnly: true },
-  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/', restOnly: true },
-  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/', restOnly: true },
-  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/', restOnly: true },
-  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/', restOnly: true },
-  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/', restOnly: true },
-  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/', restOnly: true },
-  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/', restOnly: true },
-  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/', restOnly: true },
-  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/', restOnly: true },
-  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/', restOnly: true },
-  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/', restOnly: true },
-  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/', restOnly: true },
-  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/', restOnly: true },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+};
+/* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
+   play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
+   stances, and the others were never switched. The base's T7 stance is loaded and retargeted only to capture the
+   skeleton rest pose that t7MoveClip needs; applyT7Stance never swaps it in. Kept apart from T7_STANCES, which is the
+   owner's stance wiring. */
+export const T7_REST_POSES = {
+  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
+  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
+  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
+  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
+  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
 };
 const _t7stance = {}; // fighterId -> { bank, skelId, clip }
 async function loadT7Stance(fid, def, THREE) {
@@ -790,7 +800,7 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
   const t7 = _t7stance[fighterId];
   if (!t7 || t7.bank !== bankId || !clips) return clips;
   const rc = retargetT3Clips({ stance: t7.clip }, t7.skelId, model, THREE, instanceKey, ['stance']);
-  // restOnly (2026-12-14): the T7 stance is retargeted only so its skeleton's rest pose is captured for this model
+  // restOnly (2026-12-14, T7_REST_POSES): the T7 stance is retargeted only so its skeleton's rest pose is captured for this model
   // (t7MoveClip needs it to play the fighter's real T7 moves); the fighter keeps its bank stance.
   if (rc && rc.stance && !t7.restOnly) clips.stance = rc.stance;
   return clips;
