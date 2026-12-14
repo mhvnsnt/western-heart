@@ -84,6 +84,21 @@ test('in the fight: a real T7 move picks its own reaction per situation (fighter
   assert.equal(pick({}).situation, S.back ? 'back' : 'front');
   atk.root.position = { x: 0, z: 2 };             // attacker at a side
   assert.ok(['left', 'right', 'front'].includes(pick({}).situation));
+  // Side convention, settled from the data (2026-12-14, docs/anim/T7-SIDE-HITS-2026-12-14.md): over every move,
+  // the 'left' slot's reaction drives the chest toward the defender's own RIGHT in 74% of moves (hips 75%), so
+  // 'left' = struck from the defender's left. Models face +Z with their left at +X (glTF); the fight turns them by
+  // lean.rotation.y = facing * PI/2, which puts the model's left at world z = -facing. So an attacker at
+  // z * facing < 0 stands on the defender's left.
+  for (const f of [1, -1]) {
+    def.facing = f;
+    const leftZ = -Math.sin(f * Math.PI / 2);     // model +X (its left) rotated by facing * PI/2 about Y
+    assert.equal(Math.sign(leftZ), -f);
+    atk.root.position = { x: 0, z: 2 * Math.sign(leftZ) };
+    if (S.left) assert.equal(pick({}).situation, 'left', `facing ${f}: attacker on the defender's left`);
+    atk.root.position = { x: 0, z: -2 * Math.sign(leftZ) };
+    if (S.right) assert.equal(pick({}).situation, 'right', `facing ${f}: attacker on the defender's right`);
+  }
+  def.facing = 1;
   assert.equal(def._pickT7Reaction({ moveKey: 'not-a-t7-move' }, atk, {}), null);
   // _pickReaction: a t3row that resolves to no T3 row falls through to the move's own T7 reaction.
   atk.root.position = { x: 1, z: 0 };

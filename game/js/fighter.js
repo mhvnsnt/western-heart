@@ -4168,7 +4168,7 @@ export class Fighter {
   /* REAL T7 HIT REACTION pick (2026-12-14). For a move the attacker plays from its real T7 pack (t7MoveClip),
      the situation picks one of the move's own 12 reaction slots (t3anims.js T7_HR_SLOTS), exactly as T7's
      reaction record lists them: guarded -> block, attacker behind -> back, attacker at a side -> left/right
-     (side from the defender's facing; INFERRED: 'left' = attacker on the defender's left), counter hit ->
+     (side from the defender's facing; MEASURED 2026-12-14: 'left' = attacker on the defender's left, docs/anim/T7-SIDE-HITS-2026-12-14.md), counter hit ->
      counter, else front; each with its crouch_ twin when the defender was crouching. A crouch_ slot with no
      chain uses its standing twin, and a side/back/counter slot with none uses front (the record itself often
      points them at the same victim move). No chain -> null, and the current reaction stays (never a guess). */
