@@ -64,6 +64,9 @@ function rigCheck(c) {
 }
 
 await quiet(M.loadFighterMovesets)();
+// T7 hit-reaction pack (game/assets/anim/t7/hit-reactions): Fighter._pickReaction falls through to _pickT7Reaction
+// for a move with no t3row, so a T7 move with a pack chain plays its own T7 reaction (counted as real, 2026-12-14).
+const T7HR = await T.ensureT7HitReactions({ fetchJson: async (u) => JSON.parse(readFileSync(join(ROOT, 'game', u), 'utf8')) });
 const IDS = FULL_ROSTER.map(c => c.id);
 await quiet(M.ensureMovesets)(IDS);
 const loadClips = quiet((b) => T.loadT3Clips(THREE, b));
@@ -76,7 +79,7 @@ for (const c of FULL_ROSTER) {
   const bank = F.bankIdFor(id, id);
   const r = { id, name: c.name || id, base: (ms && ms.tekken_base) || c.base || '', bank: bank || null,
     moves: 0, clipT7: 0, clipOwn: 0, clipBorrowed: 0, clipGeneric: 0, clipNone: 0, stepPlan: 0,
-    reactPicked: 0, reactBakedOwn: 0, reactDefenderOnly: 0, reactGeneric: 0, reactMissing: 0,
+    reactPicked: 0, reactT7: 0, reactBakedOwn: 0, reactDefenderOnly: 0, reactGeneric: 0, reactMissing: 0,
     sources: [], rig: rigCheck(c) };
   if (!ms || !ms.moves) { r.note = 'no moveset loads'; rows.push(r); continue; }
   // Where the moves come from: each move's anim_ref game:character (t7:king, t3:bryan, ur:ur-char045, vf:jeffry),
@@ -112,11 +115,17 @@ for (const c of FULL_ROSTER) {
     else if (p.kind === 'own' || (p.name || '').startsWith('row:')) r.clipOwn++;
     else r.clipBorrowed++;
     const rk = mv.t3row;
-    if (rk == null) { r.reactGeneric++; continue; }
+    // T7 fall-through, as Fighter._pickReaction: no t3row, or one that resolves to no T3 row/slot.
+    const t7react = () => {
+      let mc = null; try { mc = T7HR && bank ? T.t7MoveClip(id, bank, mv.moveKey, null, mv.input) : null; } catch (e) { mc = null; }
+      const ch = mc ? T.t7HitReactionChain(id, mc.name.slice(3), 'front') : null;
+      if (ch && ch.length) { r.reactPicked++; r.reactT7++; r.reactBakedOwn++; } else r.reactGeneric++;
+    };
+    if (rk == null) { t7react(); continue; }
     const row = (bankRows && bankRows[rk]) || (R.common_rows && R.common_rows[rk]) || null;
-    if (!row) { r.reactGeneric++; continue; }
+    if (!row) { t7react(); continue; }
     const sel = RS.selectReactionSlot(R, row, { quadrant: 0 });
-    if (!sel) { r.reactGeneric++; continue; }
+    if (!sel) { t7react(); continue; }
     r.reactPicked++;
     if (RS.reactionSlotBank(R, aDir, aDir, sel.slot)) r.reactBakedOwn++;
     else if (Object.keys(R.banks).some(d => RS.reactionSlotBank(R, d, null, sel.slot))) r.reactDefenderOnly++;

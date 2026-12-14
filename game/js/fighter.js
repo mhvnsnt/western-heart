@@ -4126,7 +4126,9 @@ export class Fighter {
       const aDir = dirOf(attacker), vDir = dirOf(this);
       const bankRows = aDir && R.banks[aDir] ? R.banks[aDir].rows : null;
       const row = (bankRows && bankRows[rowKey]) || (R.common_rows && R.common_rows[rowKey]) || null;
-      if (!row) return null;
+      // A t3row that resolves to no T3 row/slot falls through to the move's own T7 reaction (2026-12-14), so
+      // the defender does not drop to the generic hit when a real T7 reaction exists.
+      if (!row) return this._pickT7Reaction(move, attacker, o);
       const dx = attacker.root.position.x - this.root.position.x;
       const dz = attacker.root.position.z - this.root.position.z;
       const quadrant = Math.abs(dz) > Math.abs(dx) ? (dz > 0 ? 1 : 3) : (dx * this.facing > 0 ? 0 : 2);
@@ -4154,7 +4156,7 @@ export class Fighter {
       }
       const sel = selectReactionSlot(R, row, { guarded: !!o.guarded, crouch: !!o.crouch, counter: !!o.counter,
         airborne: !!o.airborne, down: !!o.down, quadrant, close, airKind });
-      if (!sel) return null;
+      if (!sel) return this._pickT7Reaction(move, attacker, o);
       this._reactChainDepth = 0;
       return { ...sel, bank: vDir, defenderDir: vDir, attackerDir: aDir, forState: o.forState || null };
     } catch (e) { return null; }

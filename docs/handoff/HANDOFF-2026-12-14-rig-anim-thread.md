@@ -5,6 +5,42 @@
 From the Claude Code thread on branch `claude/project-thread-gtvlkg` (draft PR #1914). Written for the next agent
 on this game. Epistemic labels: **fact** = checked in code or data; **hypothesis** = likely, not yet seen in-engine.
 
+## Update 2026-12-14 evening (fact unless marked)
+- **Hit reactions:** every T7-pack move that can hit (3,072 of 3,072) plays its own decoded T7 reaction on the
+  defender, in all 12 situations (front, crouch, counter, both sides, back, block, each with a crouch twin).
+  Pack: `game/assets/anim/t7/hit-reactions/` (423 clips). Tools: `tools/anim/t7_hit_reactions.py`,
+  `t7_hit_reaction_bake.py`, `t7_hit_reaction_pack.py`. A move whose T3 reaction row is missing now falls through
+  to its T7 reaction too. Whole roster: real reactions went from 19% to 29% of all moves (audit table:
+  `docs/anim/MOVESET-COVERAGE-2026-12-14.md`). The other 71% are moves played from T3, T8 or own clips with no
+  decoded reaction; they still get the generic hit. **Inferred:** which side counts as "left".
+- **Cape Jones / Cyborg X:** one fighter (`cyborgx`), CAPE JONES main name, CYBORG X alias and select-screen name.
+- **Star:** Christie identity with Xiaoyu's 59 T7 moves.
+
+## For Muse: canon check of `moveset-library/ASSIGNMENTS.md` (fact, from CANON.md and ROSTER-BASE.json)
+ASSIGNMENTS.md says Dural goes to Vain Abel, Bannon and Star, and Jeffry goes to Burger. The canon says otherwise:
+
+| Fighter | Canon move base (source) | ASSIGNMENTS.md says |
+|---|---|---|
+| ZEN | Dural, VF5 (CANON.md, 2026-10-24 decision) | not listed |
+| VAIN ABEL | Bass Armstrong (CANON-SIZING; Marq 2026-12-14 "Vain Abel's Bass clips") | Dural |
+| BANNON | Jeffry McWild, VF5 (CANON.md owner-locked) | Dural |
+| STAR | Christie identity, Xiaoyu's moves (Marq 2026-12-14) | Dural |
+| BURGER | Bob (CANON.md owner-locked, ROSTER-BASE) | Jeffry |
+
+So: `vf-dural.json` is Zen's list, `vf-jeffry.json` is Bannon's, `doa-bass.json` is Vain Abel's, and Christie's
+list fits Star's identity only (her moves are Xiaoyu's). Burger keeps Bob.
+
+## For Muse: per-fighter gaps (base characters only)
+- **ZEN (Dural, VF5):** 324 moves, no animation bank bound, so no clip plays. Clips: release `vf5-dural-xps-v1`.
+- **VAIN ABEL (Bass, DOA):** 75 moves, no bank. 606 numbered DOA6 clips exist (release
+  `doa6-gtainside-ifp-20261122`, `doa6-Bass.json`, GTA ped skeleton), but no clip-number-to-move mapping exists.
+  The new named list does not give one either: someone has to watch the clips and tag them.
+- **BANNON (Jeffry, VF5):** 42 moves, no bank, no clips in the repo.
+- **DIO (Akuma, T7):** 34 of 137 moves have T7 clips; the rest have none.
+- **POND (Raven, T7) / RYUSAN (Lucky Chloe, T7):** T7 clips for 110 / 131 moves; the rest play generic clips.
+- **BURGER (Bob):** no Bob T7 clip pack; moves play Bryan's T3 bank.
+- **MADELYN:** no moveset file; her model's bones don't map.
+
 ## What PR #1914 fixes (fact: tests pass, no in-engine render yet)
 1. 26 roster fighters (Bannon and 25 Brutal Fist `bf-*`) loaded no moves: their `game/assets/movesets/index.json`
    entries sat outside `fighters{}`, and `movesets.js` refuses ids not in it. Rebuild with

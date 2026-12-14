@@ -85,5 +85,14 @@ test('in the fight: a real T7 move picks its own reaction per situation (fighter
   atk.root.position = { x: 0, z: 2 };             // attacker at a side
   assert.ok(['left', 'right', 'front'].includes(pick({}).situation));
   assert.equal(def._pickT7Reaction({ moveKey: 'not-a-t7-move' }, atk, {}), null);
+  // _pickReaction: a t3row that resolves to no T3 row falls through to the move's own T7 reaction.
+  atk.root.position = { x: 1, z: 0 };
+  const saveR = globalThis.WH_T3_REACTIONS;
+  globalThis.WH_T3_REACTIONS = { banks: {}, common_rows: {} };
+  try {
+    const r = def._pickReaction({ ...move, t3row: 'no-such-row' }, atk, {});
+    assert.ok(r && r.t7, 'unresolved t3row falls through to the T7 reaction');
+    assert.deepEqual(r.chain, S.front);
+  } finally { globalThis.WH_T3_REACTIONS = saveR; }
   T.setT7HitReactions(null);
 });
