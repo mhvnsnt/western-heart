@@ -1051,6 +1051,71 @@ export function t7ThrowClipRetargetSync(fid, key, record, model, THREE) {
   const name = 't7throw:' + key;
   return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
 }
+/* REAL T7 HIT REACTIONS (2026-12-14, owner: "hit reactions for 81% of the moves"). Each T7-pack move's own
+   reaction list, decoded from the attacker's motbin by tools/anim/t7_hit_reactions.py and packed with the clips
+   already baked in the repo by tools/anim/t7_hit_reaction_pack.py (game/assets/anim/t7/hit-reactions/). In Tekken 7
+   the victim plays its reaction out of the ATTACKER's move table, so the chain is looked up by attacker + move key.
+   Each clip retargets onto the victim with its own source dir's T7 skeleton (the throw-receiver path:
+   retargetT3Clips analyzes the rig on first use). A situation whose clip is not baked yet has no chain (the
+   caller keeps its current reaction; never a substitute clip). */
+const T7_HR_DIR = 'assets/anim/t7/hit-reactions/';
+export const T7_HR_SLOTS = ['front', 'crouch', 'counter', 'crouch_counter', 'left', 'crouch_left', 'right',
+  'crouch_right', 'back', 'crouch_back', 'block', 'crouch_block'];
+let _t7hr = null, _t7hrLoading = null;
+const _t7hrShards = {}, _t7hrShardLoading = {};
+export function ensureT7HitReactions({ fetchJson = fetchT7Json } = {}) {
+  if (_t7hr) return Promise.resolve(_t7hr);
+  if (!_t7hrLoading) {
+    _t7hrLoading = fetchJson(T7_HR_DIR + 'index.json').then((idx) => {
+      if (!idx || idx.format !== 'wh-t7-hit-reaction-pack/1') return null;
+      _t7hr = { ...idx, fetchJson };
+      return _t7hr;
+    }).catch(() => null);
+  }
+  return _t7hrLoading;
+}
+/** Test hook: hand the loader a parsed index (and shards) directly. */
+export function setT7HitReactions(idx, shards = null) {
+  _t7hr = idx ? { ...idx, fetchJson: idx.fetchJson || fetchT7Json } : null; _t7hrLoading = null;
+  for (const k of Object.keys(_t7hrShards)) delete _t7hrShards[k];
+  if (shards) Object.assign(_t7hrShards, shards);
+}
+/** The reaction chain (pack clip keys, played in order) for attacker `fid`'s T7 move `moveKey` in `situation`
+    (one of T7_HR_SLOTS), or null when the move has no baked reaction there. Sync; null until the index loaded. */
+export function t7HitReactionChain(fid, moveKey, situation) {
+  const T = _t7hr; if (!T || !T.table) return null;
+  const row = T.table[fid] && T.table[fid][moveKey];
+  const i = T7_HR_SLOTS.indexOf(situation);
+  const ci = row && i >= 0 ? row[i] : -1;
+  return ci >= 0 && T.chains[ci] ? T.chains[ci] : null;
+}
+/** Retarget one reaction clip onto `model` as action 't7r:<packKey>'. Sync: null while its shard or its source
+    skeleton is still loading (both loads are kicked off here, so a later frame gets it). */
+export function t7HitReactionRetargetSync(packKey, model, THREE) {
+  const T = _t7hr; const ent = T && T.clips && T.clips[packKey];
+  if (!ent || !model) return null;
+  const skelId = 't7:' + ent.dir;
+  if (!_t3skelCache[skelId]) {
+    if (!_t7throwSkelLoading[skelId]) {
+      _t7throwSkelLoading[skelId] = T.fetchJson(ent.dir + 'skeleton.json').catch(() => null);
+      _t7throwSkelLoading[skelId].then((s) => { if (s) _t3skelCache[skelId] = s; }).catch(() => {});
+    }
+    return null;
+  }
+  const sh = _t7hrShards[ent.shard];
+  if (!sh) {
+    if (!_t7hrShardLoading[ent.shard]) {
+      _t7hrShardLoading[ent.shard] = T.fetchJson(T7_HR_DIR + T.shards[ent.shard].file)
+        .then((d) => { if (d && d.clips) _t7hrShards[ent.shard] = d.clips; }).catch(() => {});
+    }
+    return null;
+  }
+  const rec = sh[packKey];
+  const clip = rec ? jsonToClip('t7r_' + packKey.replace(/\W/g, '_'), rec, THREE) : null;
+  if (!clip) return null;
+  const name = 't7r:' + packKey;
+  return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
+}
 /** The real T7 clip for one moveset row of this fighter on its bound bank, or null. With `model`, also null
     unless the stance's rest pose was captured for that model (so the move can be retargeted safely). */
 /** Single-input notation in one spelling: 'df+1' / 'D/F+1' -> 'd/f+1'. Strings (',') are not single inputs. */

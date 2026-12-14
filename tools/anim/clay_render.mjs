@@ -256,6 +256,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       clips = await quiet(async () => T.t7MoveRetarget(id, bank, name.slice(3), inst.model, THREE, key))();
       if (!clips) console.log(`[clay] ${id} ${name}: no T7 move clip (not in the pack, or the stance rest pose was not captured)`);
     }
+    // 't7r:<pack key>': one real T7 hit-reaction clip (game/assets/anim/t7/hit-reactions/), retargeted onto this
+    // fighter the way a hit does it (t3anims.js t7HitReactionRetargetSync; the sync call is retried while its shard
+    // and source skeleton load).
+    if (name.startsWith('t7r:')) {
+      clips = null;
+      await quiet(async () => T.ensureT7HitReactions())();
+      for (let tries = 0; tries < 40 && !clips; tries++) {
+        clips = T.t7HitReactionRetargetSync(name.slice(4), inst.model, THREE);
+        if (!clips) await new Promise((r) => setTimeout(r, 50));
+      }
+      if (!clips) console.log(`[clay] ${id} ${name}: no T7 reaction clip (not baked into the pack)`);
+    }
     const clip = clips && clips[name];
     const dir = join(out, name.replace(/[^a-z0-9_.-]/gi, '_'));
     mkdirSync(dir, { recursive: true });

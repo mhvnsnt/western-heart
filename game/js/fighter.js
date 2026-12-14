@@ -40,7 +40,8 @@ import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOUR
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
   applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
-  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton } from './t3anims.js';
+  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton,
+  ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
 import { buttonsMask as t7ButtonsMask } from './t7graph.js';
 import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor } from './step-plan-bank.js';
@@ -1292,6 +1293,9 @@ export class Fighter {
       try { ensureT7Graph(this.char.id, THREE).then((b) => { if (b) this.t7gAttach(b); }).catch(() => {}); } catch (e) { /* optional */ }
     }
     try { const p = ensureDwMoves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    // Real T7 hit reactions (t3anims.js ensureT7HitReactions): the index loads once in the background; until then a
+    // T7 move's hit keeps its current reaction.
+    try { const p = ensureT7HitReactions(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
     // T7 THROW PAIRS (2026-12-04): the fighter's real T7 throws (attempt -> throw motion, opponent -> receiver,
     // escape pairs; t7-throw-clips.js, throws/pairs.json) preload here in the background, the same DW precedent as
     // ensureDwMoves above. Until the table + clips + king skeleton arrive, a throw keeps its previous path.
@@ -4116,7 +4120,7 @@ export class Fighter {
     try {
       const R = globalThis.WH_T3_REACTIONS;
       const rowKey = move && move.t3row;
-      if (!R || rowKey == null || !attacker) return null;
+      if (!R || rowKey == null || !attacker) return this._pickT7Reaction(move, attacker, o);
       const dirOf = (f) => { const b = f && f._t3 && f._t3.bank; const base = b && T3_BANKS[b];
         return base ? base.split('/').filter(Boolean).pop() : null; };
       const aDir = dirOf(attacker), vDir = dirOf(this);
@@ -4156,6 +4160,64 @@ export class Fighter {
     } catch (e) { return null; }
   }
 
+  /* REAL T7 HIT REACTION pick (2026-12-14). For a move the attacker plays from its real T7 pack (t7MoveClip),
+     the situation picks one of the move's own 12 reaction slots (t3anims.js T7_HR_SLOTS), exactly as T7's
+     reaction record lists them: guarded -> block, attacker behind -> back, attacker at a side -> left/right
+     (side from the defender's facing; INFERRED: 'left' = attacker on the defender's left), counter hit ->
+     counter, else front; each with its crouch_ twin when the defender was crouching. A crouch_ slot with no
+     chain uses its standing twin, and a side/back/counter slot with none uses front (the record itself often
+     points them at the same victim move). No chain -> null, and the current reaction stays (never a guess). */
+  _pickT7Reaction(move, attacker, o) {
+    if (!move || !attacker || !attacker.char || !attacker._t3) return null;
+    const mc = t7MoveClip(attacker.char.id, attacker._t3.bank, move.moveKey, null, move.input);
+    if (!mc) return null;
+    const key = mc.name.slice(3);
+    const dx = attacker.root.position.x - this.root.position.x;
+    const dz = attacker.root.position.z - this.root.position.z;
+    const f = this.facing || 1;
+    let side = 'front';
+    if (o.guarded) side = 'block';
+    else if (Math.abs(dz) > Math.abs(dx)) side = dz * f > 0 ? 'right' : 'left';
+    else if (dx * f < 0) side = 'back';
+    else if (o.counter) side = 'counter';
+    const tries = [];
+    if (o.crouch) tries.push('crouch_' + side);
+    tries.push(side);
+    if (side !== 'block' && side !== 'front') { if (o.crouch) tries.push('crouch'); tries.push('front'); }
+    for (const s of tries) {
+      const chain = t7HitReactionChain(attacker.char.id, key, s);
+      if (chain && chain.length) {
+        this._reactChainDepth = 0;
+        return { t7: true, chain, i: 0, situation: s, slot: 't7r:' + chain[0], code: o.guarded ? 0x23 : 0,
+          attackerId: attacker.char.id, moveKey: key, forState: o.guarded ? 'block' : (o.forState || null) };
+      }
+    }
+    return null;
+  }
+
+  /* T7 reaction playback: retarget the chain's current clip (sync; null while its shard or skeleton loads, then
+     the generic reaction plays this frame), then step through the chain as each clip finishes. */
+  _t7ReactionActionName(rs) {
+    const key = rs.chain[rs.i];
+    const name = 't7r:' + key;
+    if (!this.t3actions[name] && this._t3 && this._t3.model) {
+      const rc = t7HitReactionRetargetSync(key, this._t3.model, THREE);
+      if (rc && rc[name]) Object.assign(this.t3actions, createT3Actions(this.mixer, rc, THREE));
+    }
+    const a = this.t3actions[name];
+    if (!a) return null;
+    if (this._t3current === a && !a.isRunning()) {
+      if (rs.i + 1 >= rs.chain.length) {
+        if (this.state === 'block' || rs.situation.endsWith('block')) return null;
+        this._reactionSel = { ...rs, _chainDone: true };
+        return null;
+      }
+      this._reactionSel = { ...rs, i: rs.i + 1, slot: 't7r:' + rs.chain[rs.i + 1] };
+      return this._t7ReactionActionName(this._reactionSel);
+    }
+    return name;
+  }
+
   /* Reaction playback (hit-reaction wiring lane, 2026-10-24).
      _ensureReactionAction fetches the owning bank's pack (once)
      and retargets ONLY the picked slot into a 'react:<slot>' action
@@ -4165,7 +4227,7 @@ export class Fighter {
      generic fallback (UNMAPPED, never guessed). */
   _ensureReactionAction() {
     const rs = this._reactionSel;
-    if (!rs || !this._t3 || !this._t3.model) return;
+    if (!rs || rs.t7 || !this._t3 || !this._t3.model) return;
     const name = 'react:' + rs.slot;
     if (this.t3actions[name] || this._reactLoading === name) return;
     const R = globalThis.WH_T3_REACTIONS;
@@ -4199,6 +4261,7 @@ export class Fighter {
       (rs.forState === 'block' && this.stun > 0 &&
         (this.state === 'idle' || this.state === 'walk' || this.state === 'crouch')));
     if (!rs || !stateMatch) return null;
+    if (rs.t7) return rs._chainDone ? null : this._t7ReactionActionName(rs);
     this._ensureReactionAction();
     const name = 'react:' + rs.slot;
     const a = this.t3actions[name];
