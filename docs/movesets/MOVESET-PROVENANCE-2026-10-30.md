@@ -1,3 +1,5 @@
+> **SUPERSEDED for Star (2026-12-14).** **Owner correction, 2026-12-14 (supersedes the 2026-10-20 bases.json line "Xisyous moveset gos to Star"):** "Okay, exactly. That means Zayu is supposed to go to Sakura. That's how it's supposed to be. That means when I said it, I was just confused. And then Christy goes to Star. So that's the correction." Xiaoyu's moves belong to SAKU RA only; Star is Christie Monteiro, and her Tekken rows are the capoeira kit Christie shares with Eddy (Christie is in no T3/T7/T8 data). Proof and file list: docs/proof/2026-12-14/star-christie/MANIFEST.md.
+
 # Moveset Provenance Classification — 2026-10-30
 
 ## Owner instruction (verbatim quote)

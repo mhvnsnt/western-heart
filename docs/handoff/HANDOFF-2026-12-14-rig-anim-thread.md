@@ -24,7 +24,7 @@ ASSIGNMENTS.md says Dural goes to Vain Abel, Bannon and Star, and Jeffry goes to
 | ZEN | Dural, VF5 (CANON.md, 2026-10-24 decision) | not listed |
 | VAIN ABEL | Bass Armstrong (CANON-SIZING; Marq 2026-12-14 "Vain Abel's Bass clips") | Dural |
 | BANNON | Jeffry McWild, VF5 (CANON.md owner-locked) | Dural |
-| STAR | Christie identity, Xiaoyu's moves (Marq 2026-12-14) | Dural |
+| STAR | Christie Monteiro, Tekken (Marq 2026-12-14 correction: "Christy goes to Star"; Xiaoyu is SAKU RA's) | Dural |
 | BURGER | Bob (CANON.md owner-locked, ROSTER-BASE) | Jeffry |
 
 So: `vf-dural.json` is Zen's list, `vf-jeffry.json` is Bannon's, `doa-bass.json` is Vain Abel's, and Christie's
