@@ -767,8 +767,10 @@ export const T7_REST_POSES = {
   cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
   // Burger keeps his Bob stance (T7_STANCES bob/); bob-graph is captured only as the rest pose of his Bob T7 move pack
   burger: { bank: 'bryan', dir: 'assets/anim/t7/bob-graph/' },
-  // Star: Christie identity, Xiaoyu's moveset (owner 2026-10-20: "Xiaoyu's moveset goes to Star")
-  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/' },
+  // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
+  // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
+  // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
+  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
   bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
@@ -867,7 +869,7 @@ export const T7_MOVES = {
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
-  star: { bank: 'xiaoyu', dir: 'assets/anim/t7/xia/', pack: 'moves.star.pack.json' },
+  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
   burger: { bank: 'bryan', dir: 'assets/anim/t7/bob-graph/' },
   kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },

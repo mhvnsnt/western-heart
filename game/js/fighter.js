@@ -102,7 +102,7 @@ const MOVESET_MAP = {
   // BONUS ROSTER
   zui: 'demonio', kinpo: 'demonio', waterfall: 'demonio', kingtyrant: 'xiaoyu', burger: 'bryan',
   awapop: 'demonio', scimitar: 'demonio', purplerain: 'demonio', nightwolf: 'xiaoyu',
-  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu',
+  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu' /* legacy aggregate only; Star's own file + FIGHTER_BANK eddy win */,
   torch: 'demonio', bruno: 'bryan', negativo: 'bryan', thor: 'bryan',
   yukihyo: 'king', slice: 'bryan', docfrank: 'gunjack',
   // Reskin wave (2026-10-19): first custom attires as selectable fighters.
@@ -246,6 +246,9 @@ export function bankIdFor(charId, movesetId) {
     // hasOwnProperty('zen') is true, so bankIdFor returns null before any Heihachi/Julia
     // fallback can bind. Do NOT restore 'julia' or 'heihachi' here without a new owner decision.
     awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 'eddy',
+    // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
+    // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
+    star: 'eddy',
     tou: 'paul', gyou: 'paul', zen: null, rave: 'lei',
     yukihyo: 'armorking', nightwolf: 'julia',
     // 2026-10-23 (Claude session): the last decoded T3 banks (tools/anim/t3_bake_bank.py). These movesets

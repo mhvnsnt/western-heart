@@ -85,7 +85,7 @@ test('BT shared buttons declared by a row\'s own command ("BT 1 (or 2)") fire th
   load('t3-anna'); // 'BT d+1 (or d+2)' is declared the same way
   const b = new M.TekkenBuffer('t3-anna'); b.noteDirection('d');
   assert.equal(keyOf('t3-anna', b.pressButton('2', { backturned: true })), 'BT.d+1');
-  for (const fid of ['sakura', 'sha', 'star']) { // Xiaoyu BT throw: 'BT 1+3 (or 2+4)'
+  for (const fid of ['sakura', 'sha']) { // Xiaoyu BT throw (Star is Christie since the owner correction of 2026-12-14): 'BT 1+3 (or 2+4)'
     load(fid);
     assert.equal(keyOf(fid, new M.TekkenBuffer(fid).pressChord('2+4', { backturned: true })), 'BT.1+3', `${fid}: BT 2+4`);
   }
