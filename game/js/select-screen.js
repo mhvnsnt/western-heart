@@ -486,12 +486,16 @@ export function createSelectScreen(deps) {
   // is rigged and wired ('gyou-attire1'), meeting the redesign's return
   // condition (a real body of his own). Batch C (same day): TOU comes off too —
   // his own Paul body was extracted from the held T7 pak and assembled
-  // ('tou-body'). byou stays: no own-body file exists for him, and the
-  // no-wrong-body gate (owner 2026-10-23, #866) forbids the only bodies
-  // holdings offer him.
+  // ('tou-body'). 2026-12-14: BYOU's own body (the owner's Tripo lizard
+  // spirit, rigged 2026-11-29, release byou-model-20261129) is now wired as
+  // 'byou' and meets the return condition, but byou stays hidden one more step:
+  // his select portrait must be re-captured from that body with
+  // tools/portraits/capture.mjs (needs a browser), or the portrait gate
+  // (test/portraits.test.mjs) rightly fails on the old steve-fox card.
+  // Remove 'byou' here in the same commit as that capture.
   const SELECT_HIDDEN = new Set([
     'byou', 'jin_soul', 'zen',
-    'ryuji', 'doc-frank-machine-shop',
+    'doc-frank-machine-shop',
 
   ]);
   // Milestone 1 (2026-10-29) showed the core 8 by default; the owner

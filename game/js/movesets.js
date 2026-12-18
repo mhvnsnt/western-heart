@@ -113,7 +113,7 @@ export const MOVESET_IDS = [
   'kronos-attire2', 'demonio-human', 'charger-attire2',
   // Ryuji Yamazaki x The Rock hybrid (owner 2026-10-19): 22 moves, King-proxy
   // throws incl. ROCK BOTTOM (frame data from T3 King chain row 281). Model
-  // pending the owner's Tripo link — roster-full.js entry lands with model.glb.
+  // landed (owner Tripo 2026-10-22) — CORNERSTONE's roster entry carries model 'ryuji-rock'.
   'ryuji-rock',
   // Intake wave 2 (owner 2026-10-19): remaining four intake movesets.
   'hugo', 'raiden', 'marduk', 'bob',
@@ -190,7 +190,13 @@ export async function loadFighterMovesets() {
 function _fetchOne(id) {
   if (!id) return Promise.resolve(null);
   if (_movesets[id]) return Promise.resolve(_movesets[id]);
-  if (_index && _index.fighters && !_index.fighters[id]) return Promise.resolve(null);
+  if (_index && _index.fighters && !_index.fighters[id]) {
+    // Not silent: a fighter refused here fights with no moves at all (2026-12-14, 26 roster
+    // fighters). test/moveset-index-sync.test.mjs keeps the index in step with the files.
+    console.warn(`[WH] moveset ${id} is not in movesets/index.json, so it has no moves ` +
+      '(rebuild: python3 tools/moveset-merge/merge_sources.py --index-only)');
+    return Promise.resolve(null);
+  }
   if (!_loading[id]) {
     _loading[id] = fetch(`${MS_BASE}${id}.json`)
       .then(r => (r.ok ? r.json() : null))
