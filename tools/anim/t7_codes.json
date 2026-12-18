@@ -1,6 +1,6 @@
 {
   "format": "wh-t7-codes/1",
-  "note": "T7 character code -> real character name (provenance label) + output dir under game/assets/anim/t7/. Codes confirmed from the motbin character_name field (read the way TKMovesets2 T7Disk::CharacterNames does), the .mvl move lists, and TKMovesets2 sources (see docs/handoffs/COMMUNITY-T7-PIPELINE-2026-12-04.md). 'dir' differs from the code only where game/assets/anim/t7/<code>/ already holds older files (never overwritten). 'wh' lists fighter ids from game/js/roster-full.js (Star = base Christie, moves Xiaoyu: listed under xia; Christie has no T7 moveset).",
+  "note": "T7 character code -> real character name (provenance label) + output dir under game/assets/anim/t7/. Codes confirmed from the motbin character_name field (read the way TKMovesets2 T7Disk::CharacterNames does), the .mvl move lists, and TKMovesets2 sources (see docs/handoffs/COMMUNITY-T7-PIPELINE-2026-12-04.md). 'dir' differs from the code only where game/assets/anim/t7/<code>/ already holds older files (never overwritten). 'wh' lists fighter ids from game/js/roster-full.js (Star = Christie, whose Tekken kit is the capoeira set she shares with Eddy: listed under edd, owner correction 2026-12-14; Christie has no T7 moveset. Xiaoyu is SAKU RA only).",
   "codes": {
     "kin": {"name": "King", "wh": ["pantera"]},
     "aki": {"name": "Armor King", "wh": ["yukihyo"]},
@@ -9,10 +9,10 @@
     "bry": {"name": "Bryan Fury", "wh": ["retsu", "skull"]},
     "pau": {"name": "Paul Phoenix", "wh": ["tou", "gyou"]},
     "hei": {"name": "Heihachi Mishima", "wh": ["diablo"]},
-    "edd": {"name": "Eddy Gordo", "wh": ["kai", "kingtyrant"]},
+    "edd": {"name": "Eddy Gordo", "wh": ["kai", "kingtyrant", "star"]},
     "yos": {"name": "Yoshimitsu", "wh": ["phantom"]},
     "jac": {"name": "Jack-7", "wh": ["samura1"]},
-    "xia": {"name": "Ling Xiaoyu", "wh": ["sakura", "star"]},
+    "xia": {"name": "Ling Xiaoyu", "wh": ["sakura"]},
     "ask": {"name": "Asuka Kazama", "wh": ["kinpo"]},
     "mut": {"name": "Josie Rizal", "wh": ["waterfall"]},
     "bob": {"name": "Bob", "wh": ["burger"], "dir": "bob-graph"},
