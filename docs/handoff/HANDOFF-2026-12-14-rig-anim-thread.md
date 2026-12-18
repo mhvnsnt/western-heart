@@ -178,3 +178,8 @@ Animation / rig / moveset related (73), newest first:
 - **Open:** kick-frame ankles 50-77°; Charger, Diablo, Doc Frank shin twist (model rigs); Rave/Diablo facing; Thor and Torch
   renders look wrong (scale/framing or model, check by eye); 26 models the Node checker cannot load (bf-* textures, madelyn,
   mariposa-monarch leg bones); Burger props, Bass clips, T3/T8 reactions still to do.
+
+### 2026-12-18: unit tests green (pre-existing main failures fixed on this branch)
+- `bf-maime` had no select portrait on main (test/portraits.test.mjs). Card made with `tools/anim/clay_render.mjs` (textured, jin bank stance) + `tools/portraits/node_portrait.py` (upper-body crop, alpha from the fixed background). Manifest entry says it is not a capture.mjs capture. **Re-run `node tools/portraits/capture.mjs bf-maime` when a browser is available.** The card shows a stretched shirt on his crossed arms; the same skin-weight look shows in his stance renders.
+- `test/t7-stance.test.mjs` and `test/t7-generic-banks.test.mjs` never got the 2026-12-04 roster wiring (Yukihyo on Armor King `aki`, Demonio on Jin `jin`, 741e13540). WIRED now lists both; `aki`/`jin` stances are TKMovesets2 native-pose bakes, exempt from the 0xC8 applier record like `mrx`.
+- **Open gap:** no generic own-slot banks `t7_aki` / `t7_jin` yet, so Yukihyo and Demonio layer none (the test asserts they stay unset until baked). Bake them, check by eye, add to `OWN_SLOT_BANKS`, and drop the exemption line in `test/t7-generic-banks.test.mjs`.

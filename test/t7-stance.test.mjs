@@ -51,7 +51,11 @@ const CLIPS = {
 //   mrx — Dio's Akuma stance (owner 2026-10-22: Dio takes Akuma's slot, moves, stance and animations).
 //   mxyt_co_kamae is a 0x64 TKMovesets2 bake from mrxrotsm.arc with the decoder's provenance but not
 //   the 0xC8 applier record CLIPS checks, so it is checked by its own standing test below instead.
-const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akuma kamae, 0x64 TKMovesets2 bake (own test below)' };
+const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akuma kamae, 0x64 TKMovesets2 bake (own test below)',
+  // jin, aki — Demonio's base Jin (jinrotsm.arc clip 127) and Yukihyo's base Armor King (akirotsm.arc clip 202),
+  // 2026-12-04 roster wiring: TKMovesets2 native-pose bakes (#1880) like mrx, without the 0xC8 applier record
+  // CLIPS checks (no tool commit in t7_source.applier). Both FK-exact (fk_selfcheck_max_m 0.0).
+  jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
@@ -66,6 +70,9 @@ const WIRED = {
   thor: ['bryan', 'ganryu'],
   // 2026-12-14: Dio on his Akuma slot (owner 2026-10-22), Akuma's own T7 stance
   dio: ['akuma', 'mrx'],
+  // 2026-12-04 roster wiring (t7_fighter_wire.py; 741e13540): Yukihyo on Armor King's T7 stance (bound bank
+  // 'armorking', FIGHTER_BANK), Demonio on Jin's (canon: Tekken's Jin = DEMONIO).
+  yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
