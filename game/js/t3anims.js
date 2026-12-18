@@ -2772,7 +2772,7 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
   // and the foot turns. Fix: roll A(UpLeg) and A(Leg) about the source bone direction so the target's own knee hinge
   // (the body's left at rest) lands on the source hinge. The knee then faces where the source knee faces and bends
   // in its own plane. T3 banks only (identity-rest rigs); T7-data banks keep their exact transfer.
-  let ankleQ = null;
+  let ankleQ = null, legRoll = null;
   if (!t7data && _layerOn('kneeHinge')) {
     const hinge = sourceKneeHinges(skel, t3Clips, THREE);
     for (const s of ['Left', 'Right']) {
@@ -2792,12 +2792,21 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
         if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) continue;
         a.normalize(); b.normalize();
         const ang = Math.atan2(a.clone().cross(b).dot(d), a.dot(b));
-        A[c].premultiply(new THREE.Quaternion().setFromAxisAngle(d, ang));
+        const roll = new THREE.Quaternion().setFromAxisAngle(d, ang);
+        A[c].premultiply(roll);
+        if (c === s + 'Leg') (legRoll = legRoll || {})[s] = roll; // the foot rides the shin's roll (below)
       }
     }
   }
   for (const s of ['Left', 'Right']) {
     if (rig.dirs[s + 'Foot'] === 'leg' || src.dirs[s + 'Foot'] === 'leg') A[s + 'Foot'] = A[s + 'Leg'];
+    // a swing-aligned foot takes its shin's knee roll, then swings back onto the source foot direction: it keeps
+    // pointing where the source foot points, and only its roll about that direction follows the shin
+    else if (legRoll && legRoll[s] && A[s + 'Foot'] && src.dirs[s + 'Foot'] && src.dirs[s + 'Foot'].lengthSq) {
+      const v = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();
+      const w = v.clone().applyQuaternion(legRoll[s]);
+      A[s + 'Foot'].premultiply(legRoll[s]).premultiply(new THREE.Quaternion().setFromUnitVectors(w, v));
+    }
     A[s + 'Hand'] = A[s + 'ForeArm']; A[s + 'ToeBase'] = A[s + 'Foot'];
   }
   // Secondary chains (profile rigs): their swing alignments map the
