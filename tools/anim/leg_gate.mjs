@@ -48,6 +48,7 @@ export function findLegs(model) {
     if (up && leg && foot) out[s] = { up, leg, foot, toe };
   }
   const hips = bones.find((b) => /^(mixamorig[:_]?)?Hips$|pelvis/i.test(b.name)) || null;
+  Object.defineProperty(out, 'hips', { value: hips, enumerable: false });
   return { legs: out, hips };
 }
 
@@ -58,10 +59,21 @@ const flat = (v) => { const r = v.clone(); r.y = 0; return r.lengthSq() > 1e-10 
 const perp = (v, axis) => v.clone().sub(axis.clone().multiplyScalar(v.dot(axis))).normalize();
 const sAngle = (a, b, axis) => { const c = a.clone().cross(b); return Math.atan2(c.dot(axis), a.dot(b)) * 180 / Math.PI; };
 
-/* Character frame from the hips: left = LeftUpLeg - RightUpLeg, forward = left x up. */
-function bodyFrame(L) {
-  const left = wp(L.L.up).sub(wp(L.R.up)); left.y = 0; left.normalize();
-  const fwd = left.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+/* Character frame. Forward comes from the FEET in the bind pose (toes point where the mesh faces), carried by the hips
+   bone; left = up x forward. Bone names are not trusted for the side: some rigs carry Left* bones on the mesh's
+   anatomical right (model-facing.json note). */
+let _frameRef = null;
+function bodyFrame(L, hips) {
+  const up = new THREE.Vector3(0, 1, 0);
+  let fwd;
+  if (_frameRef && hips) fwd = flat(_frameRef.clone().applyQuaternion(wq(hips)));
+  else {
+    fwd = new THREE.Vector3();
+    for (const s of ['L', 'R']) { const g = L[s]; if (g && g.toe) fwd.add(flat(wp(g.toe).sub(wp(g.foot)))); }
+    fwd = flat(fwd);
+    if (fwd.lengthSq() < 1e-8) { const l = wp(L.L.up).sub(wp(L.R.up)); l.y = 0; fwd = l.normalize().cross(up).normalize(); }
+  }
+  const left = up.clone().cross(fwd).normalize();
   return { left, fwd };
 }
 
@@ -72,8 +84,27 @@ export function captureBind(model, L) {
   const meshes = []; model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) meshes.push(o); });
   for (const m of meshes) m.skeleton.pose();
   model.updateMatrixWorld(true);
-  const { left, fwd } = bodyFrame(L);
+  _frameRef = null;
+  let { left, fwd } = bodyFrame(L);
+  // Prefer the foot MESH over toe bones (some rigs place ToeBase behind the ankle): vertices skinned to the feet,
+  // relative to the ankle bones, point where the body faces.
+  const mf = new THREE.Vector3(), v = new THREE.Vector3(), feet = new Set();
+  for (const s2 of ['L', 'R']) if (L[s2]) { feet.add(L[s2].foot); if (L[s2].toe) feet.add(L[s2].toe); }
+  for (const m of meshes) {
+    const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, p = g.attributes.position;
+    if (!si || !sw || !sw.getComponent) continue;
+    for (let i = 0; i < p.count; i += 2) for (let k = 0; k < 4; k++) {
+      if (sw.getComponent(i, k) < 0.5) continue;
+      const b = m.skeleton.bones[si.getComponent(i, k)];
+      if (!feet.has(b)) continue;
+      const ankle = (L.L && (b === L.L.foot || b === L.L.toe)) ? L.L.foot : L.R.foot;
+      v.fromBufferAttribute(p, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld);
+      mf.add(v.sub(wp(ankle)));
+    }
+  }
+  if (flat(mf).lengthSq() > 1e-8) { fwd = flat(mf); left = new THREE.Vector3(0, 1, 0).cross(fwd).normalize(); }
   const ref = {};
+  if (L.hips) _frameRef = fwd.clone().applyQuaternion(wq(L.hips).invert());
   for (const s of ['L', 'R']) {
     const g = L[s]; if (!g) continue;
     const loc = (b, v) => v.clone().applyQuaternion(wq(b).invert());
@@ -87,7 +118,7 @@ export function captureBind(model, L) {
 const deg = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * 180 / Math.PI;
 export function measure(model, L, ref) {
   model.updateMatrixWorld(true);
-  const { fwd } = bodyFrame(L);
+  const { fwd } = bodyFrame(L, L.hips);
   const res = {};
   for (const s of ['L', 'R']) {
     const g = L[s], r = ref[s]; if (!g || !r) continue;
@@ -102,9 +133,10 @@ export function measure(model, L, ref) {
     // ankle: the foot's flex axis turned away from the shin's (any direction: roll or turn of the foot)
     const ankle = deg(footLeft, shinLeft);
     const bend = deg(thighAxis, shinAxis);
-    // knee bends backward when the flexion runs against the hinge (thigh x shin along -left)
+    // knee bends backward: flexion must run along the hinge's own axis (thigh x shin along the bind-pose left, which
+    // comes from the feet, not from bone names). Measured from bone rotations and positions only.
     const flexSign = thighAxis.clone().cross(shinAxis).dot(thighLeft);
-    const kneeBack = bend > 20 && flexSign < 0 ? bend : 0;
+    const kneeBack = bend > 25 && flexSign < -0.25 * Math.sin(bend * Math.PI / 180) ? bend : 0;
     // toes backward: only judged on a planted leg (shin within 30 deg of vertical), against the hips' forward
     const footFwd = r.footFwdLocal.clone().applyQuaternion(wq(g.foot));
     const planted = Math.abs(shinAxis.y) > Math.cos(30 * Math.PI / 180);
