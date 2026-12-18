@@ -1,5 +1,7 @@
 # FIGHTER COMPLETENESS AUDIT — 2026-10-21
 
+**PARTIAL:** this document still lists open items (search for "not yet" below); they are tracked, not finished.
+
 Owner order 2026-10-21 ~08:09 CDT: get all the moves set up and all the animations set up to each
 character they belong to; get it so he can customize the fighters and SEE them — customized — in
 the fights. Acceptance (owner 2026-10-20 20:57): (1) a real fight works between all fighters
@@ -188,3 +190,13 @@ and parts); the visual frame of the customized fighter comes from the same
 consumer code path in `game/customization-viewer.html`, viewed by the lane
 before filing. A clean-load rerun of `game/customization-harness.html` is the
 only remaining proof upgrade, and it is a rerun, not new work.
+
+## Addendum 2026-11-29 — the `ryuji` gap is retired (owner correction)
+
+The audit flagged `ryuji` for "retirement/re-point at the CornerStone merge" (row above). The owner
+resolved it 2026-11-29: there is no character named Ryuji; the fighter is CORNERSTONE (id `ryuji-rock`).
+The `ryuji` roster entry was retired the same day (`game/js/roster-full.js`), the counts became 84 entries /
+83 GLB-backed / byou the only model-pending fighter, and `game/tests/fighter-completeness.test.mjs`
+KNOWN_GAPS now holds only `madelyn`: no moveset file exists for her yet (file=false, loaded=false),
+and her canon is for the owner to write later (`roster-full.js` comment) — wire a moveset when her
+canon lands. `game/assets/movesets/ryuji.json` (the 103-move KOF set) stays as source data.

@@ -40,7 +40,8 @@ import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOUR
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
   applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
-  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton } from './t3anims.js';
+  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton,
+  ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
 import { buttonsMask as t7ButtonsMask } from './t7graph.js';
 import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor } from './step-plan-bank.js';
@@ -101,7 +102,7 @@ const MOVESET_MAP = {
   // BONUS ROSTER
   zui: 'demonio', kinpo: 'demonio', waterfall: 'demonio', kingtyrant: 'xiaoyu', burger: 'bryan',
   awapop: 'demonio', scimitar: 'demonio', purplerain: 'demonio', nightwolf: 'xiaoyu',
-  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu',
+  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu' /* legacy aggregate only; Star's own file + FIGHTER_BANK eddy win */,
   torch: 'demonio', bruno: 'bryan', negativo: 'bryan', thor: 'bryan',
   yukihyo: 'king', slice: 'bryan', docfrank: 'gunjack',
   // Reskin wave (2026-10-19): first custom attires as selectable fighters.
@@ -245,6 +246,9 @@ export function bankIdFor(charId, movesetId) {
     // hasOwnProperty('zen') is true, so bankIdFor returns null before any Heihachi/Julia
     // fallback can bind. Do NOT restore 'julia' or 'heihachi' here without a new owner decision.
     awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 'eddy',
+    // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
+    // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
+    star: 'eddy',
     tou: 'paul', gyou: 'paul', zen: null, rave: 'lei',
     yukihyo: 'armorking', nightwolf: 'julia',
     // 2026-10-23 (Claude session): the last decoded T3 banks (tools/anim/t3_bake_bank.py). These movesets
@@ -256,6 +260,9 @@ export function bankIdFor(charId, movesetId) {
     // T7 move pack could ever load for them. Their real T7 per-move clips ride on top via
     // T7_MOVES (t3anims.js), keyed to these same bank ids.
     pond: 'raven', ryusan: 'luckychloe',
+    // 2026-12-14: Dio binds Akuma's own T7 bank (owner 2026-10-22, docs/owner-directives.md: "Dio takes over AKUMA's
+    // slot completely ... moves, stance, animations, everything"); was null -> no bank, no stance, no moves.
+    dio: 'akuma',
     // 2026-11-04 (TTT2 bank production): Menajerii and Megami bind their OWN TTT2-sourced banks
     // (game/assets/anim/t3/roger/ + jun/, baked from Roger Jr.'s and Jun Kazama's own motbin
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
@@ -1289,6 +1296,9 @@ export class Fighter {
       try { ensureT7Graph(this.char.id, THREE).then((b) => { if (b) this.t7gAttach(b); }).catch(() => {}); } catch (e) { /* optional */ }
     }
     try { const p = ensureDwMoves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    // Real T7 hit reactions (t3anims.js ensureT7HitReactions): the index loads once in the background; until then a
+    // T7 move's hit keeps its current reaction.
+    try { const p = ensureT7HitReactions(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
     // T7 THROW PAIRS (2026-12-04): the fighter's real T7 throws (attempt -> throw motion, opponent -> receiver,
     // escape pairs; t7-throw-clips.js, throws/pairs.json) preload here in the background, the same DW precedent as
     // ensureDwMoves above. Until the table + clips + king skeleton arrive, a throw keeps its previous path.
@@ -3740,6 +3750,7 @@ export class Fighter {
       if (this._t3current) this._t3current.paused = false; // the source frame no longer owns the pose
       if (this.attack && this.attack.t7graph) { this.attack = null; this.attackName = null; }
     }
+    if (state === 'block' && this.state !== 'block') this._guardUp = false; // a fresh block rises into guard
     this.state = state; this.stateT = 0;
   }
 
@@ -4112,13 +4123,15 @@ export class Fighter {
     try {
       const R = globalThis.WH_T3_REACTIONS;
       const rowKey = move && move.t3row;
-      if (!R || rowKey == null || !attacker) return null;
+      if (!R || rowKey == null || !attacker) return this._pickT7Reaction(move, attacker, o);
       const dirOf = (f) => { const b = f && f._t3 && f._t3.bank; const base = b && T3_BANKS[b];
         return base ? base.split('/').filter(Boolean).pop() : null; };
       const aDir = dirOf(attacker), vDir = dirOf(this);
       const bankRows = aDir && R.banks[aDir] ? R.banks[aDir].rows : null;
       const row = (bankRows && bankRows[rowKey]) || (R.common_rows && R.common_rows[rowKey]) || null;
-      if (!row) return null;
+      // A t3row that resolves to no T3 row/slot falls through to the move's own T7 reaction (2026-12-14), so
+      // the defender does not drop to the generic hit when a real T7 reaction exists.
+      if (!row) return this._pickT7Reaction(move, attacker, o);
       const dx = attacker.root.position.x - this.root.position.x;
       const dz = attacker.root.position.z - this.root.position.z;
       const quadrant = Math.abs(dz) > Math.abs(dx) ? (dz > 0 ? 1 : 3) : (dx * this.facing > 0 ? 0 : 2);
@@ -4146,10 +4159,68 @@ export class Fighter {
       }
       const sel = selectReactionSlot(R, row, { guarded: !!o.guarded, crouch: !!o.crouch, counter: !!o.counter,
         airborne: !!o.airborne, down: !!o.down, quadrant, close, airKind });
-      if (!sel) return null;
+      if (!sel) return this._pickT7Reaction(move, attacker, o);
       this._reactChainDepth = 0;
       return { ...sel, bank: vDir, defenderDir: vDir, attackerDir: aDir, forState: o.forState || null };
     } catch (e) { return null; }
+  }
+
+  /* REAL T7 HIT REACTION pick (2026-12-14). For a move the attacker plays from its real T7 pack (t7MoveClip),
+     the situation picks one of the move's own 12 reaction slots (t3anims.js T7_HR_SLOTS), exactly as T7's
+     reaction record lists them: guarded -> block, attacker behind -> back, attacker at a side -> left/right
+     (side from the defender's facing; MEASURED 2026-12-14: 'left' = attacker on the defender's left, docs/anim/T7-SIDE-HITS-2026-12-14.md), counter hit ->
+     counter, else front; each with its crouch_ twin when the defender was crouching. A crouch_ slot with no
+     chain uses its standing twin, and a side/back/counter slot with none uses front (the record itself often
+     points them at the same victim move). No chain -> null, and the current reaction stays (never a guess). */
+  _pickT7Reaction(move, attacker, o) {
+    if (!move || !attacker || !attacker.char || !attacker._t3) return null;
+    const mc = t7MoveClip(attacker.char.id, attacker._t3.bank, move.moveKey, null, move.input);
+    if (!mc) return null;
+    const key = mc.name.slice(3);
+    const dx = attacker.root.position.x - this.root.position.x;
+    const dz = attacker.root.position.z - this.root.position.z;
+    const f = this.facing || 1;
+    let side = 'front';
+    if (o.guarded) side = 'block';
+    else if (Math.abs(dz) > Math.abs(dx)) side = dz * f > 0 ? 'right' : 'left';
+    else if (dx * f < 0) side = 'back';
+    else if (o.counter) side = 'counter';
+    const tries = [];
+    if (o.crouch) tries.push('crouch_' + side);
+    tries.push(side);
+    if (side !== 'block' && side !== 'front') { if (o.crouch) tries.push('crouch'); tries.push('front'); }
+    for (const s of tries) {
+      const chain = t7HitReactionChain(attacker.char.id, key, s);
+      if (chain && chain.length) {
+        this._reactChainDepth = 0;
+        return { t7: true, chain, i: 0, situation: s, slot: 't7r:' + chain[0], code: o.guarded ? 0x23 : 0,
+          attackerId: attacker.char.id, moveKey: key, forState: o.guarded ? 'block' : (o.forState || null) };
+      }
+    }
+    return null;
+  }
+
+  /* T7 reaction playback: retarget the chain's current clip (sync; null while its shard or skeleton loads, then
+     the generic reaction plays this frame), then step through the chain as each clip finishes. */
+  _t7ReactionActionName(rs) {
+    const key = rs.chain[rs.i];
+    const name = 't7r:' + key;
+    if (!this.t3actions[name] && this._t3 && this._t3.model) {
+      const rc = t7HitReactionRetargetSync(key, this._t3.model, THREE);
+      if (rc && rc[name]) Object.assign(this.t3actions, createT3Actions(this.mixer, rc, THREE));
+    }
+    const a = this.t3actions[name];
+    if (!a) return null;
+    if (this._t3current === a && !a.isRunning()) {
+      if (rs.i + 1 >= rs.chain.length) {
+        if (this.state === 'block' || rs.situation.endsWith('block')) return null;
+        this._reactionSel = { ...rs, _chainDone: true };
+        return null;
+      }
+      this._reactionSel = { ...rs, i: rs.i + 1, slot: 't7r:' + rs.chain[rs.i + 1] };
+      return this._t7ReactionActionName(this._reactionSel);
+    }
+    return name;
   }
 
   /* Reaction playback (hit-reaction wiring lane, 2026-10-24).
@@ -4161,7 +4232,7 @@ export class Fighter {
      generic fallback (UNMAPPED, never guessed). */
   _ensureReactionAction() {
     const rs = this._reactionSel;
-    if (!rs || !this._t3 || !this._t3.model) return;
+    if (!rs || rs.t7 || !this._t3 || !this._t3.model) return;
     const name = 'react:' + rs.slot;
     if (this.t3actions[name] || this._reactLoading === name) return;
     const R = globalThis.WH_T3_REACTIONS;
@@ -4195,6 +4266,7 @@ export class Fighter {
       (rs.forState === 'block' && this.stun > 0 &&
         (this.state === 'idle' || this.state === 'walk' || this.state === 'crouch')));
     if (!rs || !stateMatch) return null;
+    if (rs.t7) return rs._chainDone ? null : this._t7ReactionActionName(rs);
     this._ensureReactionAction();
     const name = 'react:' + rs.slot;
     const a = this.t3actions[name];
@@ -5125,11 +5197,14 @@ export class Fighter {
   /* ---------------- REAL T3 animation clips ---------------- */
   // Plays a real decoded T3 clip, fading out the Mixamo base layer.
   // Returns true if the clip played, false if not available (use procedural fallback).
-  _playT3(name, { loop = false, fade = 0.08 } = {}) {
+  _playT3(name, { loop = false, fade = 0.08, atEnd = false } = {}) {
     const action = this.t3actions[name];
     if (!action) return false;
-    // Don't restart if already playing this clip
-    if (this._t3current === action && action.isRunning()) return true;
+    // Don't restart if already playing this clip. A HOLD clip (userData.hold, the guard: t3anims.js
+    // T3_CLIP_DEFS.block) that has finished stays on its clamped last frame; isRunning() is false
+    // once three.js pauses a finished LoopOnce action, and restarting it here would replay the
+    // stand-to-guard rise every time it ended (the 0.5 s guard snap, 2026-12-14).
+    if (this._t3current === action && (action.isRunning() || ((action.getClip().userData || {}).hold && action.enabled && action.paused))) return true;
     // Fade out current T3 clip
     if (this._t3current && this._t3current !== action) {
       this._t3current.fadeOut(0.1);
@@ -5139,6 +5214,9 @@ export class Fighter {
       if (this.actions[n]) this.actions[n].fadeOut(0.1);
     }
     action.reset();
+    // atEnd: start a hold clip already at its held pose (the guard is already up, e.g. after a
+    // guard reaction), so the next mixer update finishes and clamps it on the last frame.
+    if (atEnd) action.time = action.getClip().duration;
     action.setEffectiveWeight(1);
     action.fadeIn(fade);
     action.play();
@@ -5416,9 +5494,13 @@ export class Fighter {
         // Guard reaction (record guard field, code 0x23) when the
         // pack has it; otherwise the block loop, as before. When
         // the guard clip finishes, the block loop resumes.
+        // The bank block clip is a one-way stand-to-guard rise (every bank: loop seam 42-88 deg
+        // against a 3.6-13.5 deg largest per-frame step, test/block-guard-hold.test.mjs), so it
+        // plays once and holds the full guard. After a guard reaction the guard is already up:
+        // resume on the held pose instead of rising from standing again.
         const rn = (this._reactionSel && this._reactionSel.code === 0x23) ? this._reactionActionName() : null;
-        if (rn) this._playT3Once(rn, 'react:' + this._reactionSel.slot);
-        else if (!this._playT3('block', { loop: true })) this._animBlock();
+        if (rn) { this._playT3Once(rn, 'react:' + this._reactionSel.slot); this._guardUp = true; }
+        else if (!this._playT3('block', { atEnd: !!this._guardUp })) this._animBlock();
         break;
       }
       case 'crouch': {

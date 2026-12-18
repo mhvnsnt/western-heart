@@ -12,7 +12,10 @@ export const FULL_ROSTER = [
   // ——— THE NINE SOULS ———
   { id: 'rin', name: 'RIN', title: 'The Protagonist Soul', base: 'Jin Kazama', moveset: 'demonio', model: 'demonio-a1', tintStrength: 0.6,
     colors: { suit: 0x1a3a6b, trim: 0x9fd8ff }, style: 'Karate', archetype: 'Balanced' },
-  { id: 'byou', name: 'BYOU', title: 'The Sick Soul', base: 'Wang Jinrei', moveset: 'demonio', model: null, modelPending: true, tintStrength: 0.6,
+  // BYOU (2026-12-14): his own body is the owner's Tripo lizard spirit ('lizard warrior 3d model', Tripo b4aeb404),
+  // rigged 2026-11-29 and shipped only as release byou-model-20261129 (MANIFEST.md there); wired here. Moveset base
+  // Wang Jinrei (owner 2026-11-06) is his own byou.json, not Demonio's. Byou is the SOUL; Zui is his vessel.
+  { id: 'byou', name: 'BYOU', title: 'The Sick Soul', base: 'Wang Jinrei', moveset: 'byou', model: 'byou', tintStrength: 0,
     colors: { suit: 0x4a5a1a, trim: 0x8a9a3a }, style: 'Xingyiquan', archetype: 'Trickster' },
   { id: 'tou', name: 'TOU', title: 'The Fighting Soul', base: 'Paul Phoenix', moveset: 'heihachi', model: 'tou-body', tintStrength: 0.25,
     colors: { suit: 0x8a1a1a, trim: 0xcc4400 }, style: 'Power Karate', archetype: 'Power' },
@@ -148,14 +151,17 @@ export const FULL_ROSTER = [
     colors: { suit: 0x1a1a1a, trim: 0xff0000 }, style: 'Satsui no Hado', archetype: 'Shoto' },
   // CAPE JONES is the display name (owner 2026-10-23: "Start calling cyborg x as cape Jones
   // but leave cyborg x in the deep canon for him"). 'Cyborg X' stays as his deep-canon identity.
-  { id: 'cyborgx', name: 'CAPE JONES', title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
+  // Owner 2026-12-14: "get Cyborg X as an alias for Cape Jones and get the main name for Cape Jones
+  // to be Cape Jones ... we gotta know that Cape Jones and Cyborg X are the same person." One fighter,
+  // id cyborgx; getFighter() resolves every alias below to this entry (never a second fighter).
+  { id: 'cyborgx', name: 'CAPE JONES', aliases: ['CYBORG X', 'cape-jones', 'cyborg-x'], title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
     // owner pt128u 2026-10-23: always the rig with the most bones -> cyborg-x.glb (160 joints incl. full
     // Mixamo-named core) over cape-jones.glb (49). Stance = CMU 13_17 boxing guard (CMU license, commercial-safe).
     stanceClip: 'assets/anim/oss/cyborgx/stance.glb',
     colors: { suit: 0xcccccc, trim: 0x00ffcc }, style: 'Robot Combat', archetype: 'Zoner' },
   { id: 'michiko', name: 'MICHIKO', title: 'Savate Queen', base: 'Katarina', moveset: 'demonio', model: 'michiko', tintStrength: 0.6,
     colors: { suit: 0x8a1a4a, trim: 0xff6b9d }, style: 'Savate', archetype: 'Rushdown' },
-  { id: 'star', name: 'STAR', title: 'KAI Splinter', base: 'Christie', moveset: 'xiaoyu', model: 'star', tintStrength: 0.25,
+  { id: 'star', name: 'STAR', title: 'KAI Splinter', base: 'Christie', moveset: 'xiaoyu' /* legacy loader field, same as King Tyrant; Star's own file (Christie's capoeira kit) and FIGHTER_BANK eddy win */, model: 'star', tintStrength: 0.25,
     colors: { suit: 0xffd700, trim: 0xff6b00 }, style: 'Capoeira', archetype: 'Rushdown' },
   { id: 'torch', name: 'TORCH', title: 'Fire Assassin', base: 'Anna', moveset: 'demonio', model: 'torch-tripo-a1', tintStrength: 0.6,
     // Main entry model = ATTIRE 1 'Valkyrie of Flame' (owner ladder rule
@@ -320,9 +326,9 @@ export const FULL_ROSTER = [
     },
     stats: { speed: 5.2, jump: 7.8, power: 1.15, defense: 0.95 },
     ai: { aggression: 0.85, grabBias: 0.3, reaction: 0.6 } },
-  { id: 'ryuji', name: 'RYUJI', title: 'The Wicked Heretic', base: 'Ryuji Yamazaki', moveset: 'ryuji-rock', model: null, modelPending: true, tintStrength: 0.25,
-    colors: { suit: 0x111111, trim: 0xd8b25a }, style: 'Hebi Tsukai / Wrestling', archetype: 'Zoner/Grappler',
-    surge: { name: 'SERPENT DRILL', color: 0x224411, accent: 0xffcc00 } },
+  // RETIRED 2026-11-29 (owner correction): the `ryuji` entry (pure-Yamazaki shell,
+  // model: null) is gone — there is no character named Ryuji. The fighter is CORNERSTONE
+  // (id 'ryuji-rock' below), inspired by Ryuji Yamazaki + The Rock.
   { id: 'ryuji-rock', name: 'CORNERSTONE', title: 'The Obnoxious One', base: 'Ryuji Yamazaki + The Rock', moveset: 'ryuji-rock', model: 'ryuji-rock', tintStrength: 0.25,
     colors: { suit: 0x1a1a1a, trim: 0xffd700 }, style: 'Wrestler/Brawler', archetype: 'Power',
     surge: { name: "PEOPLE'S CHAMPION", color: 0xffd700, accent: 0xffffff },
@@ -478,8 +484,19 @@ export function modelPendingFighter(id) {
     base: null, moveset: null, model: null, modelPending: true, tintStrength: 0,
     colors: { suit: 0x555555, trim: 0x999999 }, style: '', archetype: '' };
 }
+const nameKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/* Any spelling of a fighter's id, display name or alias (e.g. 'cape-jones', 'CYBORG X') -> that fighter's
+   roster entry, so one person never becomes two fighters. Exact id match wins. */
+export function resolveFighterId(idOrName) {
+  if (FULL_ROSTER.some(f => f.id === idOrName)) return idOrName;
+  const k = nameKey(idOrName);
+  if (!k) return null;
+  const hit = FULL_ROSTER.find(f => nameKey(f.id) === k || nameKey(f.name) === k || (f.aliases || []).some(a => nameKey(a) === k));
+  return hit ? hit.id : null;
+}
 export function getFighter(id) {
-  return FULL_ROSTER.find(f => f.id === id) || modelPendingFighter(id);
+  const rid = resolveFighterId(id);
+  return (rid && FULL_ROSTER.find(f => f.id === rid)) || modelPendingFighter(id);
 }
 
 /* Tier membership (dedup 2026-10-22): explicit id lists, not positional

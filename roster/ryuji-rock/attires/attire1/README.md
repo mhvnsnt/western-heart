@@ -1,4 +1,4 @@
-# RYUJI (Yamazaki x The Rock hybrid) — Attire 1
+# CORNERSTONE (Yamazaki x The Rock hybrid) — Attire 1
 
 Owner order 2026-10-19 ~20:07-20:08 CDT: "Ryuji Yamazaki version… black shirt, blonde top hair. Version based on The Rock (Dwayne Johnson) mixed with Ryuji Yamazaki — obnoxious like Ryuji, sticks his tongue out, personality mixed with The Rock."
 

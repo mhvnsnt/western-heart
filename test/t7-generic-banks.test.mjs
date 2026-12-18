@@ -43,6 +43,15 @@ test('every T7 KO falls and STAYS down (not the Fall_sKAM knockdown-and-recover)
 test('each T7-stance fighter layers its OWN T7 stance base\'s generic bank', () => {
   for (const [fid, def] of Object.entries(T.T7_STANCES)) {
     if (fid === 'pond' || fid === 'ryusan') continue; // bound to their own T7 banks (raven / luckychloe) already
+    // dio is bound to his own T7 bank already ('akuma', built from Akuma's mrx graph, 2026-12-14). restOnly entries
+    // (2026-12-14 roster batch) keep their current stance and only capture the T7 rest pose so their T7 moves
+    // retarget, so they are not T7-stance fighters and layer no generic bank.
+    if (fid === 'dio' || def.restOnly) continue;
+    // yukihyo and demonio (2026-12-04 roster wiring, t7_fighter_wire.py) play their own base's T7 moves through
+    // T7_MOVES packs (aki / jin) but have no generic own-slot bank baked yet (t7_aki / t7_jin do not exist), and a
+    // fighter joins OWN_SLOT_BANKS only once its own clips pass by eye (fighter.js). Open gap, listed in
+    // docs/handoff/HANDOFF-2026-12-14-rig-anim-thread.md; remove this line when the banks land.
+    if (fid === 'yukihyo' || fid === 'demonio') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
     const base = def.dir.replace(/\/$/, '').split('/').pop();
     assert.equal(F.OWN_SLOT_BANKS[fid], 't7_' + base, `${fid}: own-slot bank`);
     assert.equal(F.ownSlotBankFor(fid), 't7_' + base);

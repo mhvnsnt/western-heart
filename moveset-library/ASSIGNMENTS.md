@@ -1,5 +1,14 @@
 # Boss assignments (2026-12-14)
 
+> **Canon correction, 2026-12-14 (Marq's words win over the list below; the original lines are kept for the record).**
+> - **ZEN** = Dural (VF5): `dural/vf-dural.json` is Zen's list only (decision docs/decisions/2026-10-24-zen-base-decision.md).
+> - **VAIN ABEL** = Bass Armstrong (DOA): `doa-bass.json` (Marq 2026-12-14: "Vain Abel's Bass clips"). Not Dural.
+> - **BANNON** = Jeffry McWild (VF5): `vf-jeffry.json` (CANON.md owner-locked). Not Dural.
+> - **BURGER** = Bob (Tekken): Bob data already in the repo (CANON.md owner-locked). Not Jeffry.
+> - **STAR** = Christie Monteiro (Tekken), Marq 2026-12-14: "Christy goes to Star". `doa-christie.json` is Dead or Alive's
+>   Christie, a different character, so it is NOT Star's list. Star plays the Tekken capoeira kit (see CANON.md, STAR).
+> - **SAKU RA** = Xiaoyu, Marq 2026-12-14: "Zayu is supposed to go to Sakura".
+
 - **Dural's moves (Zen's Dural)** → for **Vain Abel, Bannon, and Star**.
   Data: `dural/vf-dural.json` (Virtua Fighter 5 R.E.V.O. World Stage, Rapid + Massive modes).
 - **Jeffry's moves** → for **Burger**.

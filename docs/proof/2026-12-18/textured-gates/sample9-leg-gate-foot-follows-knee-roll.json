@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "zui",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": -2.3007628317419305e-9,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 3.555176663146613,
+    "toes": 0.9924800649912204
+   },
+   "R": {
+    "shinTwist": -1.1396005737666202e-9,
+    "ankle": 0.003920461929200977,
+    "kneeBack": 0,
+    "bend": 3.161794271694918,
+    "toes": 0.9910509749878991
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_jin_stance@zui-attire1",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.7292044937924734,
+     "shinTwist": -0.055913676584434885,
+     "ankle": 36.46022468962367,
+     "kneeBack": 0,
+     "bend": 49.85450822640936,
+     "toes": 1
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_jin_walkFwd@zui-attire1",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.603107648194444,
+     "shinTwist": -0.053796715811013744,
+     "ankle": 30.1553824097222,
+     "kneeBack": 0,
+     "bend": 50.57893900534828,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_jin_light@zui-attire1",
+    "frames": 5,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 1,
+      "fails": [
+       "R ankle twisted 52°"
+      ]
+     },
+     {
+      "f": 3,
+      "fails": [
+       "L ankle twisted 56°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 3,
+     "side": "L",
+     "score": 1.1242926844935337,
+     "shinTwist": -0.10335169495864216,
+     "ankle": 56.214634224676686,
+     "kneeBack": 0,
+     "bend": 22.167741250226875,
+     "toes": 0.7702385544702467
+    }
+   },
+   "heavy": {
+    "clip": "t3_jin_heavy@zui-attire1",
+    "frames": 15,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 6,
+      "fails": [
+       "R ankle twisted 55°"
+      ]
+     },
+     {
+      "f": 8,
+      "fails": [
+       "R ankle twisted 50°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 6,
+     "side": "R",
+     "score": 1.0930546694579832,
+     "shinTwist": -0.3514921988294615,
+     "ankle": 54.652733472899165,
+     "kneeBack": 0,
+     "bend": 109.97959579052646,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "rin",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": 1.7760115978195405e-8,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 11.60464610169718,
+    "toes": 0.999996662171854
+   },
+   "R": {
+    "shinTwist": -1.807419028241626e-8,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 11.60464467095878,
+    "toes": 0.9999966610423605
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_jin_stance@demonio-a1",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.6228422394326414,
+     "shinTwist": 4.418938535691194,
+     "ankle": 31.14211197163207,
+     "kneeBack": 0,
+     "bend": 49.85336710629601,
+     "toes": 1
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_jin_walkFwd@demonio-a1",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.5069561719650644,
+     "shinTwist": 4.469270028352297,
+     "ankle": 25.34780859825322,
+     "kneeBack": 0,
+     "bend": 50.57780354621482,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_jin_light@demonio-a1",
+    "frames": 5,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 3,
+      "fails": [
+       "L ankle twisted 53°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 3,
+     "side": "L",
+     "score": 1.0516720137032995,
+     "shinTwist": -2.2199197994564925,
+     "ankle": 52.58360068516498,
+     "kneeBack": 0,
+     "bend": 22.168102044952054,
+     "toes": 0.8254319465488829
+    }
+   },
+   "heavy": {
+    "clip": "t3_jin_heavy@demonio-a1",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 6,
+     "side": "R",
+     "score": 0.9723586532535593,
+     "shinTwist": 5.307804818138217,
+     "ankle": 48.617932662677966,
+     "kneeBack": 0,
+     "bend": 109.98016390219917,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "byou",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": 0,
+    "ankle": 8.537736462515939e-7,
+    "kneeBack": 0,
+    "bend": 0.000008099607985145754,
+    "toes": 0.9999987263329163
+   },
+   "R": {
+    "shinTwist": 0,
+    "ankle": 8.537736462515939e-7,
+    "kneeBack": 0,
+    "bend": 0.000008099607985145754,
+    "toes": 0.9999987263329163
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_jin_stance@byou",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.624455940958741,
+     "shinTwist": 0.02285356981861355,
+     "ankle": 31.22279704793705,
+     "kneeBack": 0,
+     "bend": 49.85336928144823,
+     "toes": 1
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_jin_walkFwd@byou",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.5125347172659583,
+     "shinTwist": 0.028305339461999115,
+     "ankle": 25.626735863297917,
+     "kneeBack": 0,
+     "bend": 50.57780498855545,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_jin_light@byou",
+    "frames": 5,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 3,
+      "fails": [
+       "L ankle twisted 53°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 3,
+     "side": "L",
+     "score": 1.0579318812435086,
+     "shinTwist": 0.003527836809532735,
+     "ankle": 52.896594062175424,
+     "kneeBack": 0,
+     "bend": 22.16809634573518,
+     "toes": 0.8492270992399402
+    }
+   },
+   "heavy": {
+    "clip": "t3_jin_heavy@byou",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 6,
+     "side": "R",
+     "score": 0.9795200897227899,
+     "shinTwist": 0.12470844878294433,
+     "ankle": 48.976004486139495,
+     "kneeBack": 0,
+     "bend": 109.98015276162377,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "dxmmii-patchwork",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": -8.341279028804467e-11,
+    "ankle": 0.000056934604726680204,
+    "kneeBack": 0,
+    "bend": 10.043220730055504,
+    "toes": 0.9512897672808699
+   },
+   "R": {
+    "shinTwist": -2.296072137177626e-8,
+    "ankle": 0.001072098359138449,
+    "kneeBack": 0,
+    "bend": 10.20360018081709,
+    "toes": 0.9512895294061448
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_jin_stance@dxmmii-tripo",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.6647027806023292,
+     "shinTwist": 4.754873308990169,
+     "ankle": 33.235139030116464,
+     "kneeBack": 0,
+     "bend": 49.85330505157473,
+     "toes": 1
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_jin_walkFwd@dxmmii-tripo",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 2,
+     "side": "L",
+     "score": 0.5890861676984952,
+     "shinTwist": 4.838327221889591,
+     "ankle": 29.454308384924758,
+     "kneeBack": 0,
+     "bend": 45.88567958381604,
+     "toes": 0.691667185425766
+    }
+   },
+   "light": {
+    "clip": "t3_jin_light@dxmmii-tripo",
+    "frames": 5,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 1,
+      "fails": [
+       "R ankle twisted 55°"
+      ]
+     },
+     {
+      "f": 3,
+      "fails": [
+       "L ankle twisted 54°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 1,
+     "side": "R",
+     "score": 1.0939647017347809,
+     "shinTwist": 17.830103654647854,
+     "ankle": 54.69823508673905,
+     "kneeBack": 0,
+     "bend": 95.56716163411541,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_jin_heavy@dxmmii-tripo",
+    "frames": 15,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 6,
+      "fails": [
+       "R ankle twisted 57°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 6,
+     "side": "R",
+     "score": 1.1466483430913634,
+     "shinTwist": 22.463407103114545,
+     "ankle": 57.332417154568176,
+     "kneeBack": 0,
+     "bend": 109.98019423883665,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "star",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": -1.5919404133285494e-15,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 4.3614445710842835,
+    "toes": 0.9919741421586731
+   },
+   "R": {
+    "shinTwist": -1.592078760304146e-15,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 4.930880311825372,
+    "toes": 0.987456382898954
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_eddy_stance@star",
+    "frames": 6,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 1,
+     "side": "L",
+     "score": 0.6563462737100164,
+     "shinTwist": 2.204087087431588,
+     "ankle": 32.81731368550082,
+     "kneeBack": 0,
+     "bend": 84.22263899558116,
+     "toes": 1
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_eddy_walkFwd@star",
+    "frames": 6,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 2,
+     "side": "L",
+     "score": 0.47519604273833194,
+     "shinTwist": -0.8174479258212727,
+     "ankle": 23.759802136916598,
+     "kneeBack": 0,
+     "bend": 42.632793730207354,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_eddy_light@star",
+    "frames": 7,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 1,
+      "fails": [
+       "L ankle twisted 72°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 1,
+     "side": "L",
+     "score": 1.4487838692968862,
+     "shinTwist": 0.8111046666200209,
+     "ankle": 72.43919346484431,
+     "kneeBack": 0,
+     "bend": 69.94636156616177,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_eddy_heavy@star",
+    "frames": 15,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 7,
+      "fails": [
+       "L ankle twisted 76°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 7,
+     "side": "L",
+     "score": 1.5240578822915853,
+     "shinTwist": 0.9421934268012974,
+     "ankle": 76.20289411457927,
+     "kneeBack": 0,
+     "bend": 71.36371877701384,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "samura1",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": -1.2130498172784977e-7,
+    "ankle": 0.0020490496363202823,
+    "kneeBack": 0,
+    "bend": 11.538822425190016,
+    "toes": 0.9999637707004
+   },
+   "R": {
+    "shinTwist": 4.7923059281572566e-8,
+    "ankle": 0.0013945725444416482,
+    "kneeBack": 0,
+    "bend": 11.931091623151511,
+    "toes": 0.9999637703491482
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_gunjack_stance@sam-ur-a1",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 14,
+     "side": "L",
+     "score": 0.9029567462876661,
+     "shinTwist": -7.750954648722608,
+     "ankle": 45.1478373143833,
+     "kneeBack": 0,
+     "bend": 78.41276144674207,
+     "toes": 0.9586128570192013
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_gunjack_walkFwd@sam-ur-a1",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.8509276763325195,
+     "shinTwist": 6.549371515726524,
+     "ankle": 42.546383816625976,
+     "kneeBack": 0,
+     "bend": 50.69501171005249,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_gunjack_light@sam-ur-a1",
+    "frames": 7,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 4,
+      "fails": [
+       "L ankle twisted 50°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 4,
+     "side": "L",
+     "score": 1.0073847447983637,
+     "shinTwist": -7.846766601611464,
+     "ankle": 50.369237239918185,
+     "kneeBack": 0,
+     "bend": 82.57642100733895,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_gunjack_heavy@sam-ur-a1",
+    "frames": 11,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 3,
+     "side": "R",
+     "score": 0.9835773785869055,
+     "shinTwist": 8.712177048852386,
+     "ankle": 49.17886892934528,
+     "kneeBack": 0,
+     "bend": 89.35941057341898,
+     "toes": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "torch",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": -3.131572135638398e-7,
+    "ankle": 0.0048334956122178,
+    "kneeBack": 0,
+    "bend": 20.02344173844292,
+    "toes": 0.9999999420233551
+   },
+   "R": {
+    "shinTwist": -0.0000015841811457238482,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 20.053741296043682,
+    "toes": 0.9999999420906253
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_anna_stance@torch-tripo-a1",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 2,
+     "side": "L",
+     "score": 0.6101380459880378,
+     "shinTwist": -5.045547618301482,
+     "ankle": 30.50690229940189,
+     "kneeBack": 0,
+     "bend": 63.07978617925664,
+     "toes": 0.04585484795156998
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_anna_walkFwd@torch-tripo-a1",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 2,
+     "side": "R",
+     "score": 0.6200125759798873,
+     "shinTwist": 4.9829883722821435,
+     "ankle": 31.00062879899437,
+     "kneeBack": 0,
+     "bend": 61.64688255564023,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_anna_light@torch-tripo-a1",
+    "frames": 7,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 0,
+      "fails": [
+       "L toes point backward (dot -0.36)"
+      ]
+     },
+     {
+      "f": 1,
+      "fails": [
+       "L ankle twisted 67°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 1,
+     "side": "L",
+     "score": 1.3303320681007071,
+     "shinTwist": -5.312296493826139,
+     "ankle": 66.51660340503535,
+     "kneeBack": 0,
+     "bend": 69.96939058412198,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_anna_heavy@torch-tripo-a1",
+    "frames": 11,
+    "failFrames": 6,
+    "firstFails": [
+     {
+      "f": 0,
+      "fails": [
+       "L toes point backward (dot -0.34)"
+      ]
+     },
+     {
+      "f": 1,
+      "fails": [
+       "L toes point backward (dot -0.43)"
+      ]
+     },
+     {
+      "f": 3,
+      "fails": [
+       "L toes point backward (dot -0.46)"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 8,
+     "side": "R",
+     "score": 1.06471776828415,
+     "shinTwist": 2.844423872822261,
+     "ankle": 53.2358884142075,
+     "kneeBack": 0,
+     "bend": 30.08006458948499,
+     "toes": 0.5277861636262816
+    }
+   }
+  }
+ },
+ {
+  "id": "thor",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": 1.3279942753127227e-8,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 21.73281378730327,
+    "toes": 0.9791837176683097
+   },
+   "R": {
+    "shinTwist": 1.837945749659304e-7,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 22.138637802497314,
+    "toes": 0.9839645985455006
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t7_thor_stance@thor",
+    "frames": 15,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 1,
+     "side": "R",
+     "score": 0.24264462863322447,
+     "shinTwist": 0.9086321425711199,
+     "ankle": 12.132231431661223,
+     "kneeBack": 0,
+     "bend": 64.35982731493496,
+     "toes": 0.6551049211587805
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_t7_ganryu_walkFwd@thor",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 2,
+     "side": "R",
+     "score": 0.4700068195005038,
+     "shinTwist": 1.0378611232860513,
+     "ankle": 23.500340975025193,
+     "kneeBack": 0,
+     "bend": 68.47520163118918,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_bryan_light@thor",
+    "frames": 9,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 1,
+      "fails": [
+       "R ankle twisted 51°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 1,
+     "side": "R",
+     "score": 1.025779646006694,
+     "shinTwist": 3.166847918458772,
+     "ankle": 51.288982300334695,
+     "kneeBack": 0,
+     "bend": 85.19557215664413,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_bryan_heavy@thor",
+    "frames": 13,
+    "failFrames": 1,
+    "firstFails": [
+     {
+      "f": 4,
+      "fails": [
+       "R toes point backward (dot -0.34)"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 2,
+     "side": "R",
+     "score": 0.8792337534333445,
+     "shinTwist": 2.8641761109027577,
+     "ankle": 43.96168767166723,
+     "kneeBack": 0,
+     "bend": 71.77481363893853,
+     "toes": 0.9733854664597047
+    }
+   }
+  }
+ },
+ {
+  "id": "awapop",
+  "bones": {
+   "L": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase"
+   ],
+   "R": [
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase"
+   ]
+  },
+  "bind": {
+   "L": {
+    "shinTwist": 1.7820700443014337e-8,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 11.604649970544548,
+    "toes": 0.9999987373786792
+   },
+   "R": {
+    "shinTwist": -1.8013894046114033e-8,
+    "ankle": 0,
+    "kneeBack": 0,
+    "bend": 11.604647696999821,
+    "toes": 0.9999987366118106
+   }
+  },
+  "clips": {
+   "stance": {
+    "clip": "t3_nina_stance@awa-pop-attire2",
+    "frames": 5,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 0,
+      "fails": [
+       "L ankle twisted 53°"
+      ]
+     },
+     {
+      "f": 4,
+      "fails": [
+       "L ankle twisted 51°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 0,
+     "side": "L",
+     "score": 1.0587049507394288,
+     "shinTwist": -5.009675001771387,
+     "ankle": 52.93524753697144,
+     "kneeBack": 0,
+     "bend": 57.88166646178123,
+     "toes": 0.6542143934139993
+    }
+   },
+   "walkFwd": {
+    "clip": "t3_nina_walkFwd@awa-pop-attire2",
+    "frames": 3,
+    "failFrames": 0,
+    "firstFails": [],
+    "worst": {
+     "f": 0,
+     "side": "R",
+     "score": 0.8437853039045515,
+     "shinTwist": 4.502275908166281,
+     "ankle": 42.18926519522758,
+     "kneeBack": 0,
+     "bend": 50.579310312104134,
+     "toes": 1
+    }
+   },
+   "light": {
+    "clip": "t3_nina_light@awa-pop-attire2",
+    "frames": 7,
+    "failFrames": 2,
+    "firstFails": [
+     {
+      "f": 4,
+      "fails": [
+       "L ankle twisted 50°",
+       "R ankle twisted 54°"
+      ]
+     },
+     {
+      "f": 5,
+      "fails": [
+       "R ankle twisted 60°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 5,
+     "side": "R",
+     "score": 1.190118586948555,
+     "shinTwist": 5.751826337473292,
+     "ankle": 59.50592934742776,
+     "kneeBack": 0,
+     "bend": 94.24210859016178,
+     "toes": 1
+    }
+   },
+   "heavy": {
+    "clip": "t3_nina_heavy@awa-pop-attire2",
+    "frames": 11,
+    "failFrames": 7,
+    "firstFails": [
+     {
+      "f": 2,
+      "fails": [
+       "L ankle twisted 51°",
+       "R ankle twisted 50°"
+      ]
+     },
+     {
+      "f": 3,
+      "fails": [
+       "R ankle twisted 75°"
+      ]
+     },
+     {
+      "f": 4,
+      "fails": [
+       "R ankle twisted 72°"
+      ]
+     }
+    ],
+    "worst": {
+     "f": 3,
+     "side": "R",
+     "score": 1.5055199617584782,
+     "shinTwist": 5.4887477288318545,
+     "ankle": 75.27599808792391,
+     "kneeBack": 0,
+     "bend": 70.88352705827651,
+     "toes": 1
+    }
+   }
+  }
+ }
+]

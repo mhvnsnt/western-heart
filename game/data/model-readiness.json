@@ -231,13 +231,13 @@
     },
     "rin": {
       "status": "ready",
-      "model": "steve-fox",
+      "model": "demonio-a1",
       "glb": null,
       "issues": []
     },
     "byou": {
       "status": "ready",
-      "model": "steve-fox",
+      "model": "byou",
       "glb": null,
       "issues": []
     },
@@ -247,33 +247,27 @@
       "glb": null,
       "issues": []
     },
-    "ryuji": {
-      "status": "ready",
-      "model": "ryuji-rock",
-      "glb": null,
-      "issues": []
-    },
     "tou": {
       "status": "ready",
-      "model": "pantera",
+      "model": "tou-body",
       "glb": null,
       "issues": []
     },
     "kai": {
       "status": "ready",
-      "model": "pantera",
+      "model": "kai-body",
       "glb": null,
       "issues": []
     },
     "retsu": {
       "status": "ready",
-      "model": "pantera",
+      "model": "retsu-body",
       "glb": null,
       "issues": []
     },
     "gyou": {
       "status": "ready",
-      "model": "pantera",
+      "model": "gyou-attire1",
       "glb": null,
       "issues": []
     },
@@ -334,6 +328,15 @@
       "issues": [
         "renders untextured white at runtime; textures verified in GLB file; material path needs fix"
       ]
+    },
+    "ryuji-rock": {
+      "status": "ready",
+      "model": "ryuji-rock",
+      "glb": null,
+      "issues": []
     }
-  }
+  },
+  "notes": [
+    "2026-12-14: model keys of byou, rin, tou, kai, retsu and gyou corrected to the bodies their roster/attire ladders use (they still named the retired steve-fox / pantera stand-ins), and the retired 'ryuji' shell re-keyed to CORNERSTONE's id 'ryuji-rock' (owner 2026-11-29). Statuses unchanged; a full re-run of tools/model-validate/validate_select_models.py needs the meshopt module."
+  ]
 }

@@ -1,4 +1,6 @@
 # WESTERN HEART — CANON
+
+**PARTIAL:** this document still lists open items (search for "not yet" below); they are tracked, not finished.
 ## The Character Bible
 
 *The world, the fighters, the souls, and the trial. Owner-locked concepts are marked. Everything else is connective tissue — expand it, don't contradict it.*
@@ -764,6 +766,8 @@ Two capoeira fighters. One soul. The sea has moods.
 
 **Owner-locked:** Name STAR. Capoeira dancer — graceful, rhythmic, deadly. Pairs with King Tyrant as the two capoeira fighters. Christie Monteiro base.
 
+**Owner correction, 2026-12-14 (supersedes the 2026-10-20 bases.json line "Xisyous moveset gos to Star"):** "Okay, exactly. That means Zayu is supposed to go to Sakura. That's how it's supposed to be. That means when I said it, I was just confused. And then Christy goes to Star. So that's the correction." Xiaoyu's moves belong to SAKU RA only; Star is Christie Monteiro, and her Tekken rows are the capoeira kit Christie shares with Eddy (Christie is in no T3/T7/T8 data). Proof and file list: docs/proof/2026-12-14/star-christie/MANIFEST.md.
+
 ---
 
 ### TORCH — The Flame Soul
@@ -856,6 +860,8 @@ She is the answer to SAM-UR-A1's question. Is there a soul in the machine? In *t
 - **Scimitar:** Wants to buy her from whoever built her. She is not for sale. She also doesn't know who built her. This bothers her more than the chainsaws.
 
 **Signature detail.** Her chainsaw arms hum lullabies when she's idle. No one programmed that. The GYOU splinter remembers being rocked to sleep, before it was everywhere.
+
+**Owner 2026-12-14 (verbatim):** "get Cyborg X as an alias for Cape Jones and get the main name for Cape Jones to be Cape Jones. Or when you choose him, his name can stay Cyborg X as the default main name, but we gotta know that Cape Jones and Cyborg X are the same person." Main name **CAPE JONES**; **CYBORG X** is his alias. One fighter (`cyborgx`): `getFighter()` in `game/js/roster-full.js` resolves either name to the same entry, and `test/fighter-aliases.test.mjs` fails on any second entry for him. He is canon in the Cape Jones show too.
 
 **Owner-locked:** Name CYBORG X. The android — detachable head, chainsaw arms, jetpack. Pairs with SAM-UR-A1 as the two built souls. Alisa Bosconovitch base.
 
@@ -1322,7 +1328,7 @@ CORNERSTONE is the name the owner locked on 2026-10-21 for the Ryuji Yamazaki ×
 - **King's jumping diving elbow attack** — Tekken King's High Elbow Drop (u/f+2) is his diving elbow: the People's Elbow delivered off the jump, King-sourced.
 - **Second inspiration — Younger Toguro (Yu Yu Hakusho):** the fingernail blast, and whatever else of Toguro's the files give up, when a Yu Yu Hakusho teardown source is in hand. (Design intent recorded 2026-10-21; no YYH game is in the teardown holdings yet — the blast wires in when the source exists, never invented.)
 
-**Names and plumbing.** Canon/display name: **CORNERSTONE**. Source names are retained in RENAME-MAP.md (Ryuji Yamazaki + The Rock; prior WH working name RYUJI ROCK). The internal fighter id and moveset key stay `ryuji-rock` — the plumbing does not change hands, only the name the player sees. The pure-Yamazaki roster entry (`ryuji`, carrying the full KOF set) is untouched and stays in the repo.
+**Names and plumbing.** Canon/display name: **CORNERSTONE**. Source names are retained in RENAME-MAP.md (Ryuji Yamazaki + The Rock; prior WH working name RYUJI ROCK). The internal fighter id and moveset key stay `ryuji-rock` — the plumbing does not change hands, only the name the player sees. **Correction 2026-11-29 (owner):** the pure-Yamazaki roster entry (`ryuji`) was retired — there is no character named Ryuji; the fighter is CORNERSTONE alone. The KOF source set itself stays as `game/assets/movesets/ryuji.json` (source data, not a character).
 
 *Owner-directed 2026-10-19 (concept, persona, moveset foundation) and 2026-10-21 (the name CORNERSTONE + the full multi-source design drop).*
 

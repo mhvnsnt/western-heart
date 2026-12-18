@@ -48,7 +48,14 @@ const CLIPS = {
 //   (FK on the shipped skeleton) the toes dip 13 mm below the nominal plane on the bounce (10 of
 //   1,249 frames) and the hands swing below the knees. That is the faithful T7 source motion —
 //   the bake is FK-exact (fk_selfcheck_max_m 0.0) — not a bake defect to trim away.
-const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance' };
+//   mrx — Dio's Akuma stance (owner 2026-10-22: Dio takes Akuma's slot, moves, stance and animations).
+//   mxyt_co_kamae is a 0x64 TKMovesets2 bake from mrxrotsm.arc with the decoder's provenance but not
+//   the 0xC8 applier record CLIPS checks, so it is checked by its own standing test below instead.
+const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akuma kamae, 0x64 TKMovesets2 bake (own test below)',
+  // jin, aki — Demonio's base Jin (jinrotsm.arc clip 127) and Yukihyo's base Armor King (akirotsm.arc clip 202),
+  // 2026-12-04 roster wiring: TKMovesets2 native-pose bakes (#1880) like mrx, without the 0xC8 applier record
+  // CLIPS checks (no tool commit in t7_source.applier). Both FK-exact (fk_selfcheck_max_m 0.0).
+  jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
@@ -61,6 +68,11 @@ const WIRED = {
   pond: ['raven', 'raven'], ryusan: ['luckychloe', 'luckychloe'],
   // 2026-11-10: Thor (canon: "Built on Ganryu's sumo frame") on his bound Bryan bank, in Ganryu's own stance
   thor: ['bryan', 'ganryu'],
+  // 2026-12-14: Dio on his Akuma slot (owner 2026-10-22), Akuma's own T7 stance
+  dio: ['akuma', 'mrx'],
+  // 2026-12-04 roster wiring (t7_fighter_wire.py; 741e13540): Yukihyo on Armor King's T7 stance (bound bank
+  // 'armorking', FIGHTER_BANK), Demonio on Jin's (canon: Tekken's Jin = DEMONIO).
+  yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
@@ -135,6 +147,23 @@ for (const [dir, [idx, anim, move]] of Object.entries(CLIPS)) {
     assert.ok(seam < 0.03, `loop seam ${seam.toFixed(3)} m`);
   });
 }
+
+test("Dio's Akuma stance (mrx) is a real standing loop on every frame", () => {
+  const { clip, pose, N } = load('mrx');
+  assert.equal(clip.anim_set, 'FIGHT');
+  assert.equal(clip.t7_source.anim, 'mxyt_co_kamae(DVD)');
+  assert.ok(clip.fk_selfcheck_max_m <= 1e-5, 'FK-exact bake');
+  for (let f = 0; f < N; f++) {
+    const X = pose(f);
+    const low = Math.min(...Object.values(X).map(p => p[1]));
+    assert.ok(low >= 0 && low < 0.1, `f${f}: feet on the floor`);
+    assert.ok(X.Head[1] - X.Hips[1] > 0.4, `f${f}: torso upright`);
+    const knee = Math.max(X.LeftLeg[1], X.RightLeg[1]);
+    for (const s of ['Left', 'Right']) assert.ok(X[s + 'Hand'][1] > knee + 0.2, `f${f}: ${s} hand above the knees`);
+  }
+  const a = pose(0), b = pose(N - 1);
+  assert.ok(Math.max(...JOINTS.map(j => Math.hypot(a[j][0] - b[j][0], a[j][1] - b[j][1], a[j][2] - b[j][2]))) < 0.03, 'loop seam');
+});
 
 test("Pantera's King stance is King's orthodox guard (left foot forward, both hands up in front)", () => {
   const { pose, N } = load('king');

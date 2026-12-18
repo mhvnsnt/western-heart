@@ -779,7 +779,17 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", default="")
     ap.add_argument("--report", default=str(REPO / "docs/movesets/SOURCE-MERGE-2026-10-21.json"))
+    # --index-only rebuilds game/assets/movesets/index.json from the files on disk and touches
+    # nothing else. Run it after ANY tool adds, renames or edits a moveset file: movesets.js
+    # refuses to fetch an id that is not under index.fighters, so a file missing from the index
+    # is a fighter with no moves (2026-12-14: 26 roster fighters, Bannon included, were dropped
+    # because their entries had been hand-pasted at the top level of the index instead).
+    # test/moveset-index-sync.test.mjs fails CI when the index and the files disagree.
+    ap.add_argument("--index-only", action="store_true")
     a = ap.parse_args()
+    if a.index_only:
+        build_index()
+        return
     over = json.loads((Path(__file__).resolve().parent / "bases.json").read_text())["override"]
     texts = {p.stem: p.read_text() for p in sorted(MS_DIR.glob("*.json"))}
     files = {k: json.loads(v) for k, v in texts.items()}
