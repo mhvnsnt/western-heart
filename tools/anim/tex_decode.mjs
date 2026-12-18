@@ -3,6 +3,8 @@
    PNG: own decoder (zlib inflate + the five row filters; 8/16-bit, gray, gray+alpha, RGB, RGBA, palette; no interlace).
    JPEG: vendored jpeg-js decoder (tools/anim/vendor/jpeg-js). Returns { w, h, rgba: Uint8Array } or null. */
 import { inflateSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const jpegDecode = require('./vendor/jpeg-js/decoder.cjs');
@@ -59,7 +61,7 @@ export function decodeImage(buf, mime = '') {
 }
 
 /* Base-colour texture of every glTF material, from the GLB's own JSON + binary chunk: Map(materialIndex -> tex). */
-export function glbBaseColorTextures(glb) {
+export function glbBaseColorTextures(glb, baseDir = null) {
   const jl = glb.readUInt32LE(12), json = JSON.parse(glb.toString('utf8', 20, 20 + jl));
   const binStart = 20 + jl + 8, bin = glb.subarray(binStart, binStart + glb.readUInt32LE(20 + jl));
   const cache = new Map(), out = new Map();
@@ -73,12 +75,15 @@ export function glbBaseColorTextures(glb) {
         if (!cache.has(src)) {
           const im = json.images[src]; let bytes = null;
           if (im.bufferView != null) { const bv = json.bufferViews[im.bufferView]; bytes = Buffer.from(bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength)); }
+          else if (im.uri && im.uri.startsWith('data:')) bytes = Buffer.from(im.uri.split(',')[1] || '', 'base64');
+          else if (im.uri && baseDir) { try { bytes = readFileSync(join(baseDir, decodeURIComponent(im.uri))); } catch (e) { bytes = null; } }
           cache.set(src, bytes ? decodeImage(bytes, im.mimeType) : null);
         }
         tex = cache.get(src);
       }
     }
-    out.set(mi, { tex, factor, name: m.name || `material ${mi}` });
+    out.set(mi, { tex, texRef: ti != null, factor, name: m.name || `material ${mi}`,
+      alphaMode: m.alphaMode || 'OPAQUE', alphaCutoff: m.alphaCutoff != null ? m.alphaCutoff : 0.5, doubleSided: !!m.doubleSided });
   });
   return { materials: out, json };
 }
