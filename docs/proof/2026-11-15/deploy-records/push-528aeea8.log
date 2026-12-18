@@ -1,0 +1,22 @@
+main: 528aeea8  live tip: 6ebc4797  branch: gh-pages-m1-20261029
+scratch: /tmp/deploy-528aeea8
+live blobs in ROOTS: 2542  live total bytes: 1049905705
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged.glb (33196144 B, short by 9360045 B)
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged.glb (32049712 B, short by 8213613 B)
+updated: 1  added: 0  on-live-gone-from-main: 0 (stays — add/update-only)
+new total w/o manifest change: 1049905725  cap: 1073741824  headroom: 23836099
+assembled code files: 1932
+materialized: fetched 0, skipped 1932, failed 0
+WARN (dynamic): game/js/versus-banter.js imports './intro-interactions.js' -> game/js/intro-interactions.js (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback-local' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+OK: module graph complete — 161 files scanned, 161 modules resolved, 0 hard missing, 3 warning(s)
+manifest: files=2509 bytes=1049905723 built=2026-11-15T22:34:22Z
+manifest blob: 5edfaaf72399ced6c00291a9790db7ce1d102e5d
+new tree: b57b9ec728834e25cc037d040ca2ed660162af3c
+verified new tree total: 1049905723 (manifest claimed 1049905723)
+removed: 0
+new commit: 02609c2ae00f51d964c9267f451960d3da10bc4d
+live tip before patch: 6ebc4797
+PATCHED ref gh-pages-m1-20261029 -> 02609c2a
+EXIT:0

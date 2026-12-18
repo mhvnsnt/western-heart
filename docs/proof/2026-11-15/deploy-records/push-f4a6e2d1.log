@@ -1,0 +1,23 @@
+main: f4a6e2d1  live tip: 63c23d95  branch: gh-pages-m1-20261029
+scratch: /home/hatch/workspace/western-heart-deploy/scratch-f4a6e2d1
+live blobs in ROOTS: 2495  live total bytes: 1015351416
+  BUNDLED SHIP: game/assets/models/king-tyrant.glb (26682804 B, headroom left 31270469 B)
+  BUNDLED SHIP: roster/pantera/attires/snow-leopard/pantera-snow-leopard.glb (7434348 B, headroom left 23836121 B)
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged.glb (33196144 B, short by 9360023 B)
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged.glb (32049712 B, short by 8213591 B)
+updated: 29  added: 47  on-live-gone-from-main: 0 (stays — add/update-only)
+new total w/o manifest change: 1049905703  cap: 1073741824  headroom: 23836121
+assembled code files: 1932
+materialized: fetched 0, skipped 1932, failed 0
+WARN (dynamic): game/js/versus-banter.js imports './intro-interactions.js' -> game/js/intro-interactions.js (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback-local' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+OK: module graph complete — 161 files scanned, 161 modules resolved, 0 hard missing, 3 warning(s)
+manifest: files=2509 bytes=1049905705 built=2026-11-15T20:51:37Z
+manifest blob: 649d60b1e49aae0e0aa73d1a56f7454ee94c2317
+new tree: 74dcba4dea6f676bd2f126b80e1b9afdc4e056c3
+verified new tree total: 1049905705 (manifest claimed 1049905705)
+removed: 0
+new commit: 6ebc4797628d64b33e177dd7e50f149ba141c33a
+live tip before patch: 63c23d95
+PATCHED ref gh-pages-m1-20261029 -> 6ebc4797

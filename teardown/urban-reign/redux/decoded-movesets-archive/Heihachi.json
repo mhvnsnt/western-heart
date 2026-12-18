@@ -1,0 +1,3231 @@
+{
+ "cid": 53,
+ "style": 87,
+ "alt_style": 87,
+ "strings": 16,
+ "spa": 3,
+ "throws": 6,
+ "total_steps": 55,
+ "moveset": {
+  "cid": 53,
+  "style": 87,
+  "alt_style": 87,
+  "strings": [
+   {
+    "slot": "stand.neutral",
+    "head": 2894,
+    "steps": [
+     {
+      "action": {
+       "id": 2894,
+       "motion_key": 899,
+       "type": 6,
+       "next": -2,
+       "frames": 51,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4369,
+       "branch_count": 2,
+       "reaction": 1776,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1839,
+        "start": 12,
+        "end": 13,
+        "damage": 26,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        90,
+        20
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3168
+       ],
+       "victim_actions": [
+        3221,
+        3168,
+        3222,
+        3169
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 899
+      }
+     },
+     {
+      "action": {
+       "id": 2895,
+       "motion_key": 900,
+       "type": 6,
+       "next": -2,
+       "frames": 58,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4371,
+       "branch_count": 2,
+       "reaction": 1777,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1840,
+        "start": 19,
+        "end": 21,
+        "damage": 28,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3222,
+        3153
+       ],
+       "victim_actions": [
+        3222,
+        3153,
+        3221,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 900
+      }
+     },
+     {
+      "action": {
+       "id": 2907,
+       "motion_key": 593,
+       "type": 6,
+       "next": -2,
+       "frames": 72,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4387,
+       "branch_count": 0,
+       "reaction": 1789,
+       "grab": 0,
+       "cue_count": 5
+      },
+      "hits": [
+       {
+        "row": 1852,
+        "start": 20,
+        "end": 21,
+        "damage": 40,
+        "strength": "light",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        154,
+        199
+       ],
+       "cls": "knockback",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        40,
+        15
+       ],
+       "sounds": [
+        3239,
+        3165
+       ],
+       "victim_actions": [
+        3239,
+        3165,
+        3235,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 593
+      }
+     }
+    ]
+   },
+   {
+    "slot": "stand.up",
+    "head": 4217,
+    "steps": [
+     {
+      "action": {
+       "id": 4217,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 59,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6926,
+       "branch_count": 2,
+       "reaction": 2703,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2803,
+        "start": 15,
+        "end": 16,
+        "damage": 14,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69753
+      }
+     },
+     {
+      "action": {
+       "id": 4412,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 73,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6928,
+       "branch_count": 2,
+       "reaction": 2704,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2804,
+        "start": 23,
+        "end": 23,
+        "damage": 25,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69948
+      }
+     },
+     {
+      "action": {
+       "id": 4218,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 81,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6930,
+       "branch_count": 2,
+       "reaction": 2705,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2805,
+        "start": 11,
+        "end": 12,
+        "damage": 35,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        96,
+        95
+       ],
+       "cls": "launch",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3165
+       ],
+       "victim_actions": [
+        3221,
+        3165,
+        3222,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69754
+      }
+     },
+     {
+      "action": {
+       "id": 4219,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 92,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2706,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2806,
+        "start": 26,
+        "end": 33,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69755
+      }
+     }
+    ]
+   },
+   {
+    "slot": "stand.down",
+    "head": 4266,
+    "steps": [
+     {
+      "action": {
+       "id": 4266,
+       "motion_key": 874,
+       "type": 6,
+       "next": -2,
+       "frames": 57,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6832,
+       "branch_count": 2,
+       "reaction": 1783,
+       "grab": 0,
+       "cue_count": 4
+      },
+      "hits": [
+       {
+        "row": 1846,
+        "start": 15,
+        "end": 23,
+        "damage": 32,
+        "strength": "heavy",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        185,
+        184
+       ],
+       "cls": "own",
+       "level": 2,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3233,
+        3239
+       ],
+       "victim_actions": [
+        3233,
+        3239,
+        3233,
+        3235
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 874
+      }
+     },
+     {
+      "action": {
+       "id": 4267,
+       "motion_key": 876,
+       "type": 6,
+       "next": -2,
+       "frames": 53,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6834,
+       "branch_count": 2,
+       "reaction": 4253,
+       "grab": 0,
+       "cue_count": 2
+      },
+      "hits": [
+       {
+        "row": 4493,
+        "start": 15,
+        "end": 17,
+        "damage": 25,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": 3
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3168
+       ],
+       "victim_actions": [
+        3221,
+        3168,
+        3222,
+        3169
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 876
+      }
+     },
+     {
+      "action": {
+       "id": 4268,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 49,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2702,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2802,
+        "start": 12,
+        "end": 13,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69804
+      }
+     }
+    ]
+   },
+   {
+    "slot": "stand.side",
+    "head": 4213,
+    "steps": [
+     {
+      "action": {
+       "id": 4213,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 54,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6932,
+       "branch_count": 2,
+       "reaction": 2627,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2693,
+        "start": 15,
+        "end": 16,
+        "damage": 30,
+        "strength": "light",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69749
+      }
+     },
+     {
+      "action": {
+       "id": 4214,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6934,
+       "branch_count": 2,
+       "reaction": 2628,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2694,
+        "start": 24,
+        "end": 29,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69750
+      }
+     },
+     {
+      "action": {
+       "id": 4215,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 65,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6936,
+       "branch_count": 2,
+       "reaction": 2629,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2695,
+        "start": 19,
+        "end": 20,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": 3
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69751
+      }
+     },
+     {
+      "action": {
+       "id": 4216,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2630,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2696,
+        "start": 26,
+        "end": 26,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69752
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move1.neutral",
+    "head": 2906,
+    "steps": [
+     {
+      "action": {
+       "id": 2906,
+       "motion_key": 251,
+       "type": 6,
+       "next": -2,
+       "frames": 50,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4385,
+       "branch_count": 2,
+       "reaction": 1788,
+       "grab": 0,
+       "cue_count": 2
+      },
+      "hits": [
+       {
+        "row": 1851,
+        "start": 11,
+        "end": 12,
+        "damage": 25,
+        "strength": "light",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        90,
+        65
+       ],
+       "cls": "own",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3153
+       ],
+       "victim_actions": [
+        3221,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 251
+      }
+     },
+     {
+      "action": {
+       "id": 2895,
+       "motion_key": 900,
+       "type": 6,
+       "next": -2,
+       "frames": 58,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4371,
+       "branch_count": 2,
+       "reaction": 1777,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1840,
+        "start": 19,
+        "end": 21,
+        "damage": 28,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3222,
+        3153
+       ],
+       "victim_actions": [
+        3222,
+        3153,
+        3221,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 900
+      }
+     },
+     {
+      "action": {
+       "id": 2907,
+       "motion_key": 593,
+       "type": 6,
+       "next": -2,
+       "frames": 72,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4387,
+       "branch_count": 0,
+       "reaction": 1789,
+       "grab": 0,
+       "cue_count": 5
+      },
+      "hits": [
+       {
+        "row": 1852,
+        "start": 20,
+        "end": 21,
+        "damage": 40,
+        "strength": "light",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        154,
+        199
+       ],
+       "cls": "knockback",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        40,
+        15
+       ],
+       "sounds": [
+        3239,
+        3165
+       ],
+       "victim_actions": [
+        3239,
+        3165,
+        3235,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 593
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move1.up",
+    "head": 4217,
+    "steps": [
+     {
+      "action": {
+       "id": 4217,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 59,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6926,
+       "branch_count": 2,
+       "reaction": 2703,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2803,
+        "start": 15,
+        "end": 16,
+        "damage": 14,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69753
+      }
+     },
+     {
+      "action": {
+       "id": 4412,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 73,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6928,
+       "branch_count": 2,
+       "reaction": 2704,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2804,
+        "start": 23,
+        "end": 23,
+        "damage": 25,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69948
+      }
+     },
+     {
+      "action": {
+       "id": 4218,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 81,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6930,
+       "branch_count": 2,
+       "reaction": 2705,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2805,
+        "start": 11,
+        "end": 12,
+        "damage": 35,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        96,
+        95
+       ],
+       "cls": "launch",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3165
+       ],
+       "victim_actions": [
+        3221,
+        3165,
+        3222,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69754
+      }
+     },
+     {
+      "action": {
+       "id": 4219,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 92,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2706,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2806,
+        "start": 26,
+        "end": 33,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69755
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move1.down",
+    "head": 2880,
+    "steps": [
+     {
+      "action": {
+       "id": 2880,
+       "motion_key": 643,
+       "type": 6,
+       "next": -2,
+       "frames": 56,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4357,
+       "branch_count": 0,
+       "reaction": 1762,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1825,
+        "start": 13,
+        "end": 17,
+        "damage": 32,
+        "strength": "heavy",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        208,
+        213
+       ],
+       "cls": "own",
+       "level": 2,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3237,
+        3233
+       ],
+       "victim_actions": [
+        3237,
+        3233,
+        3235,
+        3233
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 643
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move1.side",
+    "head": 4213,
+    "steps": [
+     {
+      "action": {
+       "id": 4213,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 54,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6932,
+       "branch_count": 2,
+       "reaction": 2627,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2693,
+        "start": 15,
+        "end": 16,
+        "damage": 30,
+        "strength": "light",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69749
+      }
+     },
+     {
+      "action": {
+       "id": 4214,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6934,
+       "branch_count": 2,
+       "reaction": 2628,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2694,
+        "start": 24,
+        "end": 29,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69750
+      }
+     },
+     {
+      "action": {
+       "id": 4215,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 65,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6936,
+       "branch_count": 2,
+       "reaction": 2629,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2695,
+        "start": 19,
+        "end": 20,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": 3
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69751
+      }
+     },
+     {
+      "action": {
+       "id": 4216,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2630,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2696,
+        "start": 26,
+        "end": 26,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69752
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move2.neutral",
+    "head": 2905,
+    "steps": [
+     {
+      "action": {
+       "id": 2905,
+       "motion_key": 250,
+       "type": 6,
+       "next": -2,
+       "frames": 50,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4383,
+       "branch_count": 2,
+       "reaction": 1787,
+       "grab": 0,
+       "cue_count": 2
+      },
+      "hits": [
+       {
+        "row": 1850,
+        "start": 11,
+        "end": 12,
+        "damage": 25,
+        "strength": "light",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        90,
+        65
+       ],
+       "cls": "own",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3168
+       ],
+       "victim_actions": [
+        3221,
+        3168,
+        3222,
+        3169
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 250
+      }
+     },
+     {
+      "action": {
+       "id": 2895,
+       "motion_key": 900,
+       "type": 6,
+       "next": -2,
+       "frames": 58,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4371,
+       "branch_count": 2,
+       "reaction": 1777,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1840,
+        "start": 19,
+        "end": 21,
+        "damage": 28,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3222,
+        3153
+       ],
+       "victim_actions": [
+        3222,
+        3153,
+        3221,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 900
+      }
+     },
+     {
+      "action": {
+       "id": 2907,
+       "motion_key": 593,
+       "type": 6,
+       "next": -2,
+       "frames": 72,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4387,
+       "branch_count": 0,
+       "reaction": 1789,
+       "grab": 0,
+       "cue_count": 5
+      },
+      "hits": [
+       {
+        "row": 1852,
+        "start": 20,
+        "end": 21,
+        "damage": 40,
+        "strength": "light",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        154,
+        199
+       ],
+       "cls": "knockback",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        40,
+        15
+       ],
+       "sounds": [
+        3239,
+        3165
+       ],
+       "victim_actions": [
+        3239,
+        3165,
+        3235,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 593
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move2.up",
+    "head": 4217,
+    "steps": [
+     {
+      "action": {
+       "id": 4217,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 59,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6926,
+       "branch_count": 2,
+       "reaction": 2703,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2803,
+        "start": 15,
+        "end": 16,
+        "damage": 14,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69753
+      }
+     },
+     {
+      "action": {
+       "id": 4412,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 73,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6928,
+       "branch_count": 2,
+       "reaction": 2704,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2804,
+        "start": 23,
+        "end": 23,
+        "damage": 25,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69948
+      }
+     },
+     {
+      "action": {
+       "id": 4218,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 81,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6930,
+       "branch_count": 2,
+       "reaction": 2705,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2805,
+        "start": 11,
+        "end": 12,
+        "damage": 35,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        96,
+        95
+       ],
+       "cls": "launch",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3221,
+        3165
+       ],
+       "victim_actions": [
+        3221,
+        3165,
+        3222,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69754
+      }
+     },
+     {
+      "action": {
+       "id": 4219,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 92,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2706,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2806,
+        "start": 26,
+        "end": 33,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69755
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move2.down",
+    "head": 2879,
+    "steps": [
+     {
+      "action": {
+       "id": 2879,
+       "motion_key": 634,
+       "type": 6,
+       "next": -2,
+       "frames": 56,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4357,
+       "branch_count": 0,
+       "reaction": 1761,
+       "grab": 0,
+       "cue_count": 3
+      },
+      "hits": [
+       {
+        "row": 1824,
+        "start": 13,
+        "end": 17,
+        "damage": 32,
+        "strength": "heavy",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        208,
+        213
+       ],
+       "cls": "own",
+       "level": 2,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3237,
+        3233
+       ],
+       "victim_actions": [
+        3237,
+        3233,
+        3235,
+        3233
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 634
+      }
+     }
+    ]
+   },
+   {
+    "slot": "move2.side",
+    "head": 4213,
+    "steps": [
+     {
+      "action": {
+       "id": 4213,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 54,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6932,
+       "branch_count": 2,
+       "reaction": 2627,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2693,
+        "start": 15,
+        "end": 16,
+        "damage": 30,
+        "strength": "light",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 0,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69749
+      }
+     },
+     {
+      "action": {
+       "id": 4214,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6934,
+       "branch_count": 2,
+       "reaction": 2628,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2694,
+        "start": 24,
+        "end": 29,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        226,
+        233
+       ],
+       "cls": "own",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69750
+      }
+     },
+     {
+      "action": {
+       "id": 4215,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 65,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 6936,
+       "branch_count": 2,
+       "reaction": 2629,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2695,
+        "start": 19,
+        "end": 20,
+        "damage": 30,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": 3
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3153
+       ],
+       "victim_actions": [
+        3228,
+        3153,
+        3222,
+        3157
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69751
+      }
+     },
+     {
+      "action": {
+       "id": 4216,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 62,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2630,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2696,
+        "start": 26,
+        "end": 26,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69752
+      }
+     }
+    ]
+   },
+   {
+    "slot": "run.neutral",
+    "head": 4410,
+    "steps": [
+     {
+      "action": {
+       "id": 4410,
+       "motion_key": 0,
+       "type": 6,
+       "next": 4413,
+       "frames": 29,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2707,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2807,
+        "start": 28,
+        "end": 29,
+        "damage": 25,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": 3
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3228,
+        3168
+       ],
+       "victim_actions": [
+        3228,
+        3168,
+        3230,
+        3169
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69946
+      }
+     },
+     {
+      "action": {
+       "id": 4413,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 61,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2708,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2808,
+        "start": 18,
+        "end": 19,
+        "damage": 22,
+        "strength": "medium",
+        "limb": "right foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69949
+      }
+     }
+    ]
+   },
+   {
+    "slot": "run.up",
+    "head": 4411,
+    "steps": [
+     {
+      "action": {
+       "id": 4411,
+       "motion_key": 0,
+       "type": 6,
+       "next": -3,
+       "frames": 64,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2709,
+       "grab": 0,
+       "cue_count": 0
+      },
+      "hits": [
+       {
+        "row": 2809,
+        "start": 35,
+        "end": 37,
+        "damage": 45,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69947
+      }
+     }
+    ]
+   },
+   {
+    "slot": "run.down",
+    "head": 1332,
+    "steps": [
+     {
+      "action": {
+       "id": 1332,
+       "motion_key": 235,
+       "type": 6,
+       "next": -2,
+       "frames": 74,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 2429,
+       "branch_count": 0,
+       "reaction": 214,
+       "grab": 0,
+       "cue_count": 4
+      },
+      "hits": [
+       {
+        "row": 228,
+        "start": 13,
+        "end": 22,
+        "damage": 20,
+        "strength": "heavy",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        95,
+        96
+       ],
+       "cls": "sweep",
+       "level": 2,
+       "push": 512,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3233,
+        3914
+       ],
+       "victim_actions": [
+        3233,
+        3914,
+        3233,
+        3915
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 235
+      }
+     }
+    ]
+   },
+   {
+    "slot": "run.side",
+    "head": 2841,
+    "steps": [
+     {
+      "action": {
+       "id": 2841,
+       "motion_key": 161,
+       "type": 6,
+       "next": -2,
+       "frames": 76,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 4301,
+       "branch_count": 0,
+       "reaction": 1723,
+       "grab": 0,
+       "cue_count": 5
+      },
+      "hits": [
+       {
+        "row": 1786,
+        "start": 27,
+        "end": 29,
+        "damage": 35,
+        "strength": "medium",
+        "limb": "left foot",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        24,
+        71
+       ],
+       "cls": "sweep to floor",
+       "level": 1,
+       "push": 512,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3239,
+        3171
+       ],
+       "victim_actions": [
+        3239,
+        3171,
+        3242,
+        3172
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 161
+      }
+     }
+    ]
+   }
+  ],
+  "spa": [
+   {
+    "slot": "up",
+    "head": 4220,
+    "steps": [
+     {
+      "action": {
+       "id": 4220,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 84,
+       "spa_class": 1,
+       "spa_cost": 200,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2549,
+       "grab": 0,
+       "cue_count": 2
+      },
+      "hits": [
+       {
+        "row": 2617,
+        "start": 49,
+        "end": 50,
+        "damage": 200,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69756
+      }
+     }
+    ]
+   },
+   {
+    "slot": "side",
+    "head": 4221,
+    "steps": [
+     {
+      "action": {
+       "id": 4221,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 49,
+       "spa_class": 1,
+       "spa_cost": 350,
+       "branch_first": 6902,
+       "branch_count": 1,
+       "reaction": 2633,
+       "grab": 0,
+       "cue_count": 4
+      },
+      "hits": [
+       {
+        "row": 2699,
+        "start": 20,
+        "end": 20,
+        "damage": 49,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [
+       4222
+      ],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3174,
+        3174
+       ],
+       "victim_actions": [
+        3174,
+        3174,
+        3174,
+        3174
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69757
+      }
+     },
+     {
+      "action": {
+       "id": 4222,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 50,
+       "spa_class": 1,
+       "spa_cost": 0,
+       "branch_first": 6903,
+       "branch_count": 1,
+       "reaction": 2634,
+       "grab": 0,
+       "cue_count": 2
+      },
+      "hits": [
+       {
+        "row": 2700,
+        "start": 21,
+        "end": 22,
+        "damage": 49,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [
+       4223
+      ],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3174,
+        3174
+       ],
+       "victim_actions": [
+        3174,
+        3174,
+        3174,
+        3174
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69758
+      }
+     },
+     {
+      "action": {
+       "id": 4223,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 40,
+       "spa_class": 1,
+       "spa_cost": 0,
+       "branch_first": 6904,
+       "branch_count": 1,
+       "reaction": 2635,
+       "grab": 0,
+       "cue_count": 1
+      },
+      "hits": [
+       {
+        "row": 2701,
+        "start": 14,
+        "end": 17,
+        "damage": 37,
+        "strength": "medium",
+        "limb": "left hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [
+       4224
+      ],
+      "react": {
+       "pair": [
+        20,
+        67
+       ],
+       "cls": "medium",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3174,
+        3174
+       ],
+       "victim_actions": [
+        3174,
+        3174,
+        3174,
+        3174
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69759
+      }
+     },
+     {
+      "action": {
+       "id": 4224,
+       "motion_key": 0,
+       "type": 6,
+       "next": -2,
+       "frames": 50,
+       "spa_class": 1,
+       "spa_cost": 0,
+       "branch_first": 6905,
+       "branch_count": 0,
+       "reaction": 2636,
+       "grab": 0,
+       "cue_count": 1
+      },
+      "hits": [
+       {
+        "row": 2702,
+        "start": 14,
+        "end": 14,
+        "damage": 65,
+        "strength": "medium",
+        "limb": "right hand",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        155,
+        200
+       ],
+       "cls": "heavy knockback",
+       "level": 1,
+       "push": 2048,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3230,
+        3165
+       ],
+       "victim_actions": [
+        3230,
+        3165,
+        3230,
+        3166
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "registry",
+       "key": 69760
+      }
+     }
+    ]
+   },
+   {
+    "slot": "down",
+    "head": 4256,
+    "steps": [
+     {
+      "action": {
+       "id": 4256,
+       "motion_key": 1017,
+       "type": 6,
+       "next": -2,
+       "frames": 83,
+       "spa_class": 1,
+       "spa_cost": 500,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 2579,
+       "grab": 0,
+       "cue_count": 5
+      },
+      "hits": [
+       {
+        "row": 1854,
+        "start": 0,
+        "end": 31,
+        "damage": 20,
+        "strength": "medium",
+        "limb": "100,0",
+        "impact": -1
+       }
+      ],
+      "buff": null,
+      "alternatives": [],
+      "react": {
+       "pair": [
+        90,
+        179
+       ],
+       "cls": "stagger",
+       "level": 1,
+       "push": 0,
+       "knockdown": [
+        -1,
+        0
+       ],
+       "sounds": [
+        3174,
+        3174
+       ],
+       "victim_actions": [
+        3174,
+        3174,
+        3174,
+        3174
+       ]
+      },
+      "grab": null,
+      "motion": {
+       "kind": "native",
+       "key": 1017
+      }
+     }
+    ]
+   }
+  ],
+  "throws": [
+   {
+    "slot": "front",
+    "head": 4111,
+    "steps": [
+     {
+      "action": {
+       "id": 4111,
+       "motion_key": 0,
+       "type": 8,
+       "next": -2,
+       "frames": 153,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 841,
+       "cue_count": 9
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 841,
+       "victim": 4112,
+       "first": 921,
+       "count": 1,
+       "events": [
+        {
+         "k": 0,
+         "row": 921,
+         "frame": 90,
+         "damage": 80,
+         "type": 7
+        }
+       ]
+      },
+      "motion": {
+       "kind": "registry",
+       "key": 69647
+      }
+     }
+    ]
+   },
+   {
+    "slot": "up",
+    "head": 4473,
+    "steps": [
+     {
+      "action": {
+       "id": 4473,
+       "motion_key": 0,
+       "type": 8,
+       "next": -2,
+       "frames": 241,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 914,
+       "cue_count": 12
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 914,
+       "victim": 4474,
+       "first": 956,
+       "count": 1,
+       "events": [
+        {
+         "k": 0,
+         "row": 956,
+         "frame": 150,
+         "damage": 80,
+         "type": 7
+        }
+       ]
+      },
+      "motion": {
+       "kind": "registry",
+       "key": 70009
+      }
+     }
+    ]
+   },
+   {
+    "slot": "side",
+    "head": 3747,
+    "steps": [
+     {
+      "action": {
+       "id": 3747,
+       "motion_key": 776,
+       "type": 8,
+       "next": -2,
+       "frames": 129,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 5085,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 635,
+       "cue_count": 4
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 635,
+       "victim": 953,
+       "first": 717,
+       "count": 2,
+       "events": [
+        {
+         "k": 0,
+         "row": 717,
+         "frame": 34,
+         "damage": 30,
+         "type": 7
+        },
+        {
+         "k": 1,
+         "row": 718,
+         "frame": 91,
+         "damage": 60,
+         "type": 7
+        }
+       ]
+      },
+      "motion": {
+       "kind": "native",
+       "key": 776
+      }
+     }
+    ]
+   },
+   {
+    "slot": "down",
+    "head": 3748,
+    "steps": [
+     {
+      "action": {
+       "id": 3748,
+       "motion_key": 1285,
+       "type": 8,
+       "next": -2,
+       "frames": 140,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 5085,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 636,
+       "cue_count": 4
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 636,
+       "victim": 954,
+       "first": 719,
+       "count": 3,
+       "events": [
+        {
+         "k": 0,
+         "row": 719,
+         "frame": 0,
+         "damage": 0,
+         "type": -1
+        },
+        {
+         "k": 1,
+         "row": 720,
+         "frame": 43,
+         "damage": 30,
+         "type": 7
+        },
+        {
+         "k": 2,
+         "row": 721,
+         "frame": 90,
+         "damage": 100,
+         "type": 34
+        }
+       ]
+      },
+      "motion": {
+       "kind": "native",
+       "key": 1285
+      }
+     }
+    ]
+   },
+   {
+    "slot": "enemy side",
+    "head": 4113,
+    "steps": [
+     {
+      "action": {
+       "id": 4113,
+       "motion_key": 0,
+       "type": 8,
+       "next": -2,
+       "frames": 168,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 842,
+       "cue_count": 7
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 842,
+       "victim": 4114,
+       "first": 922,
+       "count": 2,
+       "events": [
+        {
+         "k": 0,
+         "row": 922,
+         "frame": 113,
+         "damage": 40,
+         "type": 7
+        },
+        {
+         "k": 1,
+         "row": 923,
+         "frame": 120,
+         "damage": 40,
+         "type": 7
+        }
+       ]
+      },
+      "motion": {
+       "kind": "registry",
+       "key": 69649
+      }
+     }
+    ]
+   },
+   {
+    "slot": "behind",
+    "head": 4477,
+    "steps": [
+     {
+      "action": {
+       "id": 4477,
+       "motion_key": 0,
+       "type": 8,
+       "next": -2,
+       "frames": 139,
+       "spa_class": 0,
+       "spa_cost": 0,
+       "branch_first": 0,
+       "branch_count": 0,
+       "reaction": 0,
+       "grab": 916,
+       "cue_count": 4
+      },
+      "hits": [],
+      "buff": null,
+      "alternatives": [],
+      "react": null,
+      "grab": {
+       "row": 916,
+       "victim": 4478,
+       "first": 958,
+       "count": 1,
+       "events": [
+        {
+         "k": 0,
+         "row": 958,
+         "frame": 85,
+         "damage": 80,
+         "type": 7
+        }
+       ]
+      },
+      "motion": {
+       "kind": "registry",
+       "key": 70013
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
