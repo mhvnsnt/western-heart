@@ -165,3 +165,16 @@ Animation / rig / moveset related (73), newest first:
   (`t7_aki`, `t7_jin`) don't exist yet, which is the CI failure above. Those are next for the PC run.
 - A runtime mod that loads into each player's own Tekken 7 at start-up would be a different build from this repo,
   and it would need Tekken 7 on a PC to build and test. Nothing in this repo does that today.
+
+
+## 2026-12-18 update (Claude, PR #1914)
+- **Proof renders are textured and gated.** `node tools/anim/clay_render.mjs --fighter <id> --clips 'stance|heavy' --out DIR --views front,side`
+  prints `[gate] texture ...` and `[gate] legs ...` lines; red-bordered frames fail; never post one. `--clay` gives the old flat look.
+- **Leg gate, whole roster:** `node tools/anim/leg_gate.mjs --all --clips 'stance|walkFwd|light|heavy' --json out.json`.
+  Before/after files: `docs/proof/2026-12-18/textured-gates/roster-leg-gate-*.{txt,json}`.
+- **Knee hinge roll** in `retargetT3Clips` (t3anims.js, `sourceKneeHinges`): switch off with
+  `globalThis.__WH_RETARGET_LAYERS = { kneeHinge: false }` to compare. Ankle remap exists but is off (`ankleHinge: true` to try).
+- **Probes:** `tools/anim/probes/t3_hinge_axes.mjs <fighter>` (bank knee/ankle hinge axes), `src_vs_target_ankle.mjs`.
+- **Open:** kick-frame ankles 50-77°; Charger, Diablo, Doc Frank shin twist (model rigs); Rave/Diablo facing; Thor and Torch
+  renders look wrong (scale/framing or model, check by eye); 26 models the Node checker cannot load (bf-* textures, madelyn,
+  mariposa-monarch leg bones); Burger props, Bass clips, T3/T8 reactions still to do.
