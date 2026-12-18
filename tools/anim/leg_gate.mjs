@@ -27,7 +27,7 @@ const CR = await import(join(ROOT, 'tools/anim/clay_render.mjs'));
 const THREE = await import('three');
 const T = await import(join(ROOT, 'game/js/t3anims.js'));
 
-export const LIMITS = { shinTwistDeg: 35, ankleTwistDeg: 50, kneeBackDeg: 20, toesBackDot: -0.5 };
+export const LIMITS = { shinTwistDeg: 35, ankleTwistDeg: 50, kneeBackDeg: 20, toesBackDot: -0.3 };
 
 const SIDES = {
   L: [/^(mixamorig[:_]?)?Left(Up)?Leg$|^LeftUpLeg$|L_?Thigh|Thigh_?L|thigh_l|l_thigh/i, /^(mixamorig[:_]?)?LeftLeg$|L_?Calf|Calf_?L|calf_l|l_calf|LeftShin|L_?Knee/i, /^(mixamorig[:_]?)?LeftFoot$|L_?Foot|Foot_?L|foot_l|l_foot/i, /LeftToe(Base)?$|L_?Toe|Toe_?L|ball_l|toe_l|l_toe/i],
@@ -65,30 +65,26 @@ function bodyFrame(L) {
   return { left, fwd };
 }
 
-/* Capture the bind pose reference: per leg, the knee-cap direction in the shin's local space and the bind ankle angle. */
+/* Capture the bind pose reference: the body's LEFT vector (the knee and ankle hinge axis at rest) in each leg bone's
+   local space. A knee is a hinge: carried by the thigh and by the shin, that vector must stay (nearly) the same; the
+   ankle's flex axis likewise follows the shin. This stays well defined at any bend, unlike a forward vector. */
 export function captureBind(model, L) {
   const meshes = []; model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) meshes.push(o); });
   for (const m of meshes) m.skeleton.pose();
   model.updateMatrixWorld(true);
-  const { fwd } = bodyFrame(L);
+  const { left, fwd } = bodyFrame(L);
   const ref = {};
   for (const s of ['L', 'R']) {
     const g = L[s]; if (!g) continue;
-    const shinAxis = wp(g.foot).sub(wp(g.leg)).normalize();
-    const thighAxis = wp(g.leg).sub(wp(g.up)).normalize();
-    const kneeW = perp(fwd, shinAxis); // bind: knee cap points along the body forward
-    const thighW = perp(fwd, thighAxis);
-    const qL = wq(g.leg).invert(), qU = wq(g.up).invert();
+    const loc = (b, v) => v.clone().applyQuaternion(wq(b).invert());
     const footDir = g.toe ? wp(g.toe).sub(wp(g.foot)) : fwd.clone();
-    const footP = perp(footDir, shinAxis);
-    ref[s] = {
-      kneeLocal: kneeW.clone().applyQuaternion(qL), thighLocal: thighW.clone().applyQuaternion(qU),
-      ankleBind: sAngle(kneeW, footP, shinAxis), toesBind: flat(footDir).dot(flat(fwd)),
-    };
+    ref[s] = { upLeft: loc(g.up, left), legLeft: loc(g.leg, left), footLeft: loc(g.foot, left), upFwd: loc(g.up, fwd),
+      footFwdLocal: loc(g.foot, flat(footDir).lengthSq() ? flat(footDir) : fwd) };
   }
   return ref;
 }
 
+const deg = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * 180 / Math.PI;
 export function measure(model, L, ref) {
   model.updateMatrixWorld(true);
   const { fwd } = bodyFrame(L);
@@ -98,23 +94,22 @@ export function measure(model, L, ref) {
     const pu = wp(g.up), pl = wp(g.leg), pf = wp(g.foot);
     const shinAxis = pf.clone().sub(pl).normalize();
     const thighAxis = pl.clone().sub(pu).normalize();
-    const knee = perp(r.kneeLocal.clone().applyQuaternion(wq(g.leg)), shinAxis);
-    const thighF = perp(r.thighLocal.clone().applyQuaternion(wq(g.up)), shinAxis);
-    const shinTwist = sAngle(thighF, knee, shinAxis);
-    const footDir = g.toe ? wp(g.toe).sub(pf) : null;
-    const ankle = footDir ? sAngle(knee, perp(footDir, shinAxis), shinAxis) - r.ankleBind : 0;
-    // knee hinge: bend direction = where the knee sits off the hip->ankle line
-    const hipAnkle = pf.clone().sub(pu); const len = hipAnkle.length(); hipAnkle.normalize();
-    const off = pl.clone().sub(pu); off.sub(hipAnkle.clone().multiplyScalar(off.dot(hipAnkle)));
-    const bend = thighAxis.angleTo(shinAxis) * 180 / Math.PI;
-    let kneeBack = 0;
-    if (bend > 15 && off.length() > 0.01 * len) {
-      const kc = perp(knee, hipAnkle);
-      kneeBack = Math.acos(Math.max(-1, Math.min(1, off.normalize().dot(kc)))) * 180 / Math.PI; // 0 = bends toward the knee cap
-    }
-    const toes = footDir ? flat(footDir).dot(fwd) : 1;
-    const wrap = (a) => ((a + 540) % 360) - 180;
-    res[s] = { shinTwist: wrap(shinTwist), ankle: wrap(ankle), kneeBack, bend, toes };
+    const thighLeft = r.upLeft.clone().applyQuaternion(wq(g.up));
+    const shinLeft = r.legLeft.clone().applyQuaternion(wq(g.leg));
+    const footLeft = r.footLeft.clone().applyQuaternion(wq(g.foot));
+    // knee: twist = the shin's hinge axis turned away from the thigh's, around the shin
+    const shinTwist = sAngle(perp(thighLeft, shinAxis), perp(shinLeft, shinAxis), shinAxis);
+    // ankle: the foot's flex axis turned away from the shin's (any direction: roll or turn of the foot)
+    const ankle = deg(footLeft, shinLeft);
+    const bend = deg(thighAxis, shinAxis);
+    // knee bends backward when the flexion runs against the hinge (thigh x shin along -left)
+    const flexSign = thighAxis.clone().cross(shinAxis).dot(thighLeft);
+    const kneeBack = bend > 20 && flexSign < 0 ? bend : 0;
+    // toes backward: only judged on a planted leg (shin within 30 deg of vertical), against the hips' forward
+    const footFwd = r.footFwdLocal.clone().applyQuaternion(wq(g.foot));
+    const planted = Math.abs(shinAxis.y) > Math.cos(30 * Math.PI / 180);
+    const toes = planted ? flat(footFwd).dot(fwd) : 1;
+    res[s] = { shinTwist, ankle, kneeBack, bend, toes };
   }
   return res;
 }
@@ -125,7 +120,7 @@ export function judge(m) {
     const v = m[s];
     if (Math.abs(v.shinTwist) > LIMITS.shinTwistDeg) fails.push(`${s} shin twisted ${v.shinTwist.toFixed(0)}°`);
     if (Math.abs(v.ankle) > LIMITS.ankleTwistDeg) fails.push(`${s} ankle twisted ${v.ankle.toFixed(0)}°`);
-    if (v.kneeBack > 90 + LIMITS.kneeBackDeg) fails.push(`${s} knee bends backward (${v.kneeBack.toFixed(0)}° off the knee cap)`);
+    if (v.kneeBack > LIMITS.kneeBackDeg) fails.push(`${s} knee bends backward ${v.kneeBack.toFixed(0)}°`);
     if (v.toes < LIMITS.toesBackDot) fails.push(`${s} toes point backward (dot ${v.toes.toFixed(2)})`);
   }
   return fails;
