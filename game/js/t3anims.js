@@ -2654,6 +2654,54 @@ const _layerOn = (k) => { const L = globalThis.__WH_RETARGET_LAYERS; return !L |
  * `only`) can be retargeted lazily mid-fight. `instanceKey` only names
  * the clips.
  */
+/* Source knee hinge axes of a T3 bank (2026-12-18), in the bank's rest frame: the principal rotation axis of the
+   knee's local rotation (UpLeg^-1 * Leg, composed down the source hierarchy) over every frame of the bank's action
+   clips, weighted by angle, signed toward the body's left (+X; source rigs face +Z). Returned only where the knee is
+   a clean hinge (>= 40 bent frames, axis fit >= 0.95); cached on the skeleton. <Side>Ankle: the same for the ankle
+   (Leg^-1 * Foot), fit >= 0.7. Tool: tools/anim/probes/t3_hinge_axes.mjs. */
+function sourceKneeHinges(skel, t3Clips, THREE) {
+  if (skel._kneeHinge !== undefined) return skel._kneeHinge;
+  const par = {}; for (const j of skel.joints) par[j.name] = j.parent;
+  const G = (raw, name, f) => {
+    const chain = []; for (let c = name; c; c = par[c]) chain.unshift(c);
+    const g = new THREE.Quaternion();
+    for (const k of chain) { const a = raw.rot[k]; if (!a || !a.length) continue; const v = a[Math.min(f, a.length - 1)]; g.multiply(new THREE.Quaternion(v[0], v[1], v[2], v[3])); }
+    return g;
+  };
+  const axis = (pj, cj, minFit) => {
+    if (!par[cj] || par[cj] !== pj) return null;
+    const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], S = [];
+    for (const [nm, clip] of Object.entries(t3Clips || {})) {
+      const raw = clip && clip.userData && clip.userData.raw;
+      if (!raw || !raw.rot || nm.startsWith('row:')) continue;
+      let n = 0; for (const v of Object.values(raw.rot)) if (v && v.length > n) n = v.length;
+      for (let f = 0; f < n; f += 2) {
+        const R = G(raw, pj, f).invert().multiply(G(raw, cj, f));
+        if (R.w < 0) { R.x = -R.x; R.y = -R.y; R.z = -R.z; R.w = -R.w; }
+        const th = 2 * Math.acos(Math.min(1, R.w)); if (th < 0.17) continue;
+        const sn = Math.sin(th / 2), a = [R.x / sn, R.y / sn, R.z / sn];
+        for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) M[i][k] += th * a[i] * a[k];
+        S.push([a, th]);
+      }
+    }
+    if (S.length < 40) return null;
+    let v = [1, 0, 0];
+    for (let it = 0; it < 60; it++) { const nv = [0, 1, 2].map((i) => M[i][0] * v[0] + M[i][1] * v[1] + M[i][2] * v[2]); const l = Math.hypot(...nv) || 1; v = nv.map((x) => x / l); }
+    let tw = 0, tc = 0; for (const [a, w] of S) { tw += w; tc += w * Math.abs(a[0] * v[0] + a[1] * v[1] + a[2] * v[2]); }
+    if (tc / tw < minFit) return null;
+    if (v[0] < 0) v = v.map((x) => -x);
+    return new THREE.Vector3(...v);
+  };
+  const out = {};
+  for (const s of ['Left', 'Right']) {
+    const k = axis(s + 'UpLeg', s + 'Leg', 0.95); if (k) out[s] = k;
+    // ankle: a looser hinge (inversion rides along), used only to carry its flex axis onto the knee's
+    const a = k && axis(s + 'Leg', s + 'Foot', 0.7); if (a) out[s + 'Ankle'] = a;
+  }
+  skel._kneeHinge = (out.Left || out.Right) ? out : null;
+  return skel._kneeHinge;
+}
+
 export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = null, only = null, opts = null) {
   const skel = _t3skelCache[bankId];
   if (!t3Clips || !skel) return null;
@@ -2714,6 +2762,38 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     A[c] = new THREE.Quaternion();
     if (ds && dt && ds !== 'leg' && dt !== 'leg' && ds.lengthSq() > 1e-10 && dt.lengthSq() > 1e-10) {
       A[c].setFromUnitVectors(dt.clone().normalize(), ds.clone().applyQuaternion(F).normalize());
+    }
+  }
+  // KNEE HINGE ROLL (2026-12-18, owner 2026-12-14: "Her shins and ankles and feet are turned and twisted the wrong
+  // way"). A(c) is a pure swing, so it matches the leg's DIRECTION but not which way the knee faces. A T3 bank's
+  // knees bend about their own hinge axis (measured from the bank's clips: a pure hinge, fit 1.00), and in many banks
+  // that axis is turned 20-40 deg from the body's left (eddy: left knee 41 deg, right 24 deg). Copied with a swing
+  // only, the target knee then bends about the SOURCE's axis while its mesh hinges about its own: the shin twists
+  // and the foot turns. Fix: roll A(UpLeg) and A(Leg) about the source bone direction so the target's own knee hinge
+  // (the body's left at rest) lands on the source hinge. The knee then faces where the source knee faces and bends
+  // in its own plane. T3 banks only (identity-rest rigs); T7-data banks keep their exact transfer.
+  let ankleQ = null;
+  if (!t7data && _layerOn('kneeHinge')) {
+    const hinge = sourceKneeHinges(skel, t3Clips, THREE);
+    for (const s of ['Left', 'Right']) {
+      if (!hinge || !hinge[s] || !hinge[s + 'Ankle'] || !(globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)) continue;
+      (ankleQ = ankleQ || {})[s] = new THREE.Quaternion().setFromUnitVectors(hinge[s + 'Ankle'], hinge[s]);
+    }
+    const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
+    for (const s of ['Left', 'Right']) {
+      const h = hinge && hinge[s];
+      const ds = src.dirs[s + 'UpLeg'], dl = src.dirs[s + 'Leg'];
+      if (!h || !ds || !dl || ds === 'leg') continue;
+      const hS = h.clone().applyQuaternion(F);
+      for (const c of [s + 'UpLeg', s + 'Leg']) {
+        const d = src.dirs[c].clone().applyQuaternion(F).normalize();
+        const a = leftT.clone().applyQuaternion(A[c]); a.sub(d.clone().multiplyScalar(a.dot(d)));
+        const b = hS.clone().sub(d.clone().multiplyScalar(hS.dot(d)));
+        if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) continue;
+        a.normalize(); b.normalize();
+        const ang = Math.atan2(a.clone().cross(b).dot(d), a.dot(b));
+        A[c].premultiply(new THREE.Quaternion().setFromAxisAngle(d, ang));
+      }
     }
   }
   for (const s of ['Left', 'Right']) {
@@ -2840,6 +2920,21 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
           tmpV.copy(sd).normalize().applyQuaternion(G[jn]);
           tmpQ.setFromAxisAngle(tmpV, th);
           G[jn].premultiply(tmpQ);
+        }
+      }
+      // ANKLE HINGE REMAP (2026-12-18, OFF by default: on 8 gated fighters it moved the ankle-gate fails 47 -> 44
+      // frames, too small a win for a change to every foot; opt in with __WH_RETARGET_LAYERS.ankleHinge = true).
+      // The bank's ankle flexes about its own axis, up to ~36 deg off its knee
+      // axis (eddy); the target's ankle hinge runs parallel to its knee. The foot's local rotation (in the shin
+      // frame) is re-expressed about the knee-parallel axis: L' = Q L Q^-1, Q taking the ankle axis to the knee
+      // axis. Same angle every frame, only the axis moves; rest (L = I) is unchanged.
+      if (ankleQ) {
+        for (const s of ['Left', 'Right']) {
+          const q = ankleQ[s], gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!q || !gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);              // L
+          tmpQ.premultiply(q).multiply(tmpQ2.copy(q).invert()); // Q L Q^-1
+          gf.copy(gl).multiply(tmpQ);
         }
       }
       // D: world deltas in the target frame.
