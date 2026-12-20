@@ -4,7 +4,7 @@
 
 **41 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 20 · ⏳ running: 0 · ⚔️ conflicted: 21** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 41 are drafts)
 
-_Generated 2026-12-20 17:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-20 17:24 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -17,8 +17,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 🔴 failing | [#1924](https://github.com/mhvnsnt/western-heart/pull/1924) Agent ping + storage cleanup trigger (2026-12-20) | ready | mhvnsnt / `agent-ping-storage-cleanup-20261220-v3` | `b003e76` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 4⏳ | mergeable (blocked) | 2026-12-20 17:23 UTC |
-| 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ⊘ | ⊘ | ⊘ | 3✅ 1❌ 3⏳ | mergeable (blocked) | 2026-12-20 17:20 UTC |
-| 🔴 failing | [#1922](https://github.com/mhvnsnt/western-heart/pull/1922) docs: add AGENT-PING.md at repo root (2026-12-20 ping) | ready | mhvnsnt / `agent-ping-20261220` | `6d60bea` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 1❌ 2⏳ | mergeable (unstable) | 2026-12-20 17:15 UTC |
+| 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ⊘ | ⊘ | ⊘ | 3✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-20 17:20 UTC |
+| 🔴 failing | [#1922](https://github.com/mhvnsnt/western-heart/pull/1922) docs: add AGENT-PING.md at repo root (2026-12-20 ping) | ready | mhvnsnt / `agent-ping-20261220` | `6d60bea` | `main` | ✅ | ✅ | ✅ | ✅ | 7✅ 1❌ 1⏳ | mergeable (unstable) | 2026-12-20 17:15 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
 | 🔴 failing | [#1896](https://github.com/mhvnsnt/western-heart/pull/1896) Land Tekken 6 native-online sources | ready | mhvnsnt / `muse/land-tekken6-native-online` | `3baef01` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
