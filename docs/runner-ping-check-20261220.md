@@ -19,3 +19,5 @@ Mars order 2026-12-20 12:02 CST: check every workflow runs-on, fix self-hosted d
 
 ## Result
 No self-hosted workflow found in either repo, so no runs-on change was needed. This report PR itself is the check proof: checks must run and pass before merge.
+
+Check re-trigger after PR body format fix, 2026-12-20.
