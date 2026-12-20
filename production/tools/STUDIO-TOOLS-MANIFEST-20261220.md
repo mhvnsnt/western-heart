@@ -51,3 +51,5 @@ LD_LIBRARY_PATH=~/workspace/tools-industry/syslibs:$LD_LIBRARY_PATH \
 Status 2026-12-20: release created; asset upload pending credential host registration for uploads.github.com (401 until then). Local copies in ~/workspace/tools-industry are authoritative meanwhile.
 
 Fetch script: `production/tools/fetch-studio-tools.sh`.
+
+Owner order recorded in PR #1928.
