@@ -4,7 +4,7 @@
 
 **43 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 18 · ⏳ running: 1 · ⚔️ conflicted: 24** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 43 are drafts)
 
-_Generated 2026-12-21 22:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-21 22:28 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1945](https://github.com/mhvnsnt/western-heart/pull/1945) Proof invalid + rig gate: board item2 0% fight-proven, unrigged attires never fielded, ste | ready | mhvnsnt / `muse/wh-proof-rig-gate-20261221` | `b039990` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 1✅ 6⏳ | mergeable (blocked) | 2026-12-21 22:22 UTC |
+| ⏳ running | [#1945](https://github.com/mhvnsnt/western-heart/pull/1945) Proof invalid + rig gate: board item2 0% fight-proven, unrigged attires never fielded, ste | ready | mhvnsnt / `muse/wh-proof-rig-gate-20261221` | `1729de3` | `main` | ✅ | ✅ | ⏳ | ✅ | 5✅ 6⏳ | mergeable (blocked) | 2026-12-21 22:27 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
@@ -36,7 +36,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔴 failing | [#1678](https://github.com/mhvnsnt/western-heart/pull/1678) Pilot 2: Megami x Angel Fernandez - face key, tattoos, bio draft, Angel hairstyle (PROOF - | ready | mhvnsnt / `pilot2/megami-angel-20261108` | `43098ed` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ | mergeable (blocked) | 2026-11-09 04:20 UTC |
 | 🔴 failing | [#377](https://github.com/mhvnsnt/western-heart/pull/377) [DO NOT MERGE - tool fails rig] Wire Keemap into anim-retarget + proof run: Keemap v0.0.9  | ready | mhvnsnt / `wireup/keemap-20261020` | `6814e78` | `research/pullins-2026-10-19` | · | · | ✅ | ✅ | 2✅ 2❌ | mergeable (unstable) | 2026-10-29 21:08 UTC |
 | ⚔️ conflicted | [#1953](https://github.com/mhvnsnt/western-heart/pull/1953) Lanes A/C/G/J: gap map, Devil Within, announcer, menus 6/6 | ready | mhvnsnt / `lanes-acgj-20261221` | `e857812` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 3❌ | conflicting (dirty) | 2026-12-21 21:53 UTC |
-| ⚔️ conflicted | [#1952](https://github.com/mhvnsnt/western-heart/pull/1952) Tekken 7 roster wave 2: Kuma Lars Law Lei Lili Katarina gated (item 3) | ready | mhvnsnt / `lane/tekken7-roster-wave2-dec21` | `fd4062c` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ 3❌ 2⏳ | conflicting (dirty) | 2026-12-21 21:53 UTC |
+| ⚔️ conflicted | [#1952](https://github.com/mhvnsnt/western-heart/pull/1952) Tekken 7 roster wave 2: Kuma Lars Law Lei Lili Katarina gated (item 3) | ready | mhvnsnt / `lane/tekken7-roster-wave2-dec21` | `fd4062c` | `main` | ✅ | ✅ | ✅ | ❌ | 14✅ 3❌ | conflicting (dirty) | 2026-12-21 21:53 UTC |
 | ⚔️ conflicted | [#1948](https://github.com/mhvnsnt/western-heart/pull/1948) Lane B: match 9/9 + menus 6/6 — DRAW fix, rematch load, CONTINUE countdown | ready | mhvnsnt / `muse/wh-match9-menus6-20261221` | `4070fb2` | `main` | · | · | · | · | — | conflicting (dirty) | 2026-12-21 20:19 UTC |
 | ⚔️ conflicted | [#1861](https://github.com/mhvnsnt/western-heart/pull/1861) [DRAFT] God Within mode wiring — Devil Within / Urban Reign / Def Jam / Sato into WH canon | draft | mhvnsnt / `godwithin/wiring-20261126` | `5d0ec8e` | `main` | ✅ | ✅ | ❌ | ✅ | 15✅ 1❌ | conflicting (dirty) | 2026-11-30 09:30 UTC |
 | ⚔️ conflicted | [#1851](https://github.com/mhvnsnt/western-heart/pull/1851) Lane E: T7 throw fix — receivers rebuilt, pair wired, shown | ready | mhvnsnt / `t7-throw-fix/lane-e-wireup-20261121` | `44e8f8a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 1❌ | conflicting (dirty) | 2026-11-23 16:38 UTC |
