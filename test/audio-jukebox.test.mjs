@@ -8,7 +8,7 @@
 //  2. WHAudio postEvent slices cue ranges and no-ops on missing banks.
 //  3. Jukebox pools: Cape Jones cycle [main, ...battle pool], Nosferatu
 //     id order, default delegates (null), pending-stage flag present (arena).
-//  4. Announcer manifest: owner-recorded pack 2026-12-21 (53 clips);
+//  4. Announcer manifest: owner-recorded pack 2026-12-21 (104 clips);
 //     final-round/double-ko/time-up/draw remain to-record slots.
 //  5. Text checks on the surgical edits: SOUND toggle + JUKEBOX row +
 //     announcer wrap in menus.js, tap banner gone from main.js/index.html,
@@ -141,11 +141,12 @@ const ann = json('game/data/voices/announcer.json');
 const want = ['round-1', 'round-2', 'round-3', 'fight', 'ko', 'perfect', 'you-win'];
 const have = new Set(ann.clips.map((c) => c.trigger));
 ok(want.every((t) => have.has(t)), 'announcer manifest covers recorded calls: ' + want.join(', '));
-ok(ann.clips.length === 53 && ann.clips.every((c) => c.status === 'recorded' && c.file),
-  'all 53 announcer clips are owner-recorded with files (2026-12-21 pack)');
-ok(['final-round', 'double-ko', 'time-up', 'draw'].every((t) =>
-  (ann.toRecord || []).some((x) => x.trigger === t && x.status === 'not-yet-recorded')),
-  'final-round/double-ko/time-up/draw are honest to-record slots, no fake audio');
+ok(ann.clips.length === 104 && ann.clips.every((c) => c.status === 'recorded' && c.file),
+  'all 104 announcer clips are owner-recorded with files (2026-12-21 pack)');
+ok(['double-ko', 'time-up', 'draw'].every((t) => have.has(t)),
+  'double-ko/time-up/draw now recorded (owner batches 70-121)');
+ok((ann.toRecord || []).some((x) => x.trigger === 'final-round' && x.status === 'not-yet-recorded'),
+  'final-round remains an honest to-record slot, no fake audio');
 
 // ---- 5. Surgical-edit text checks ----
 console.log('== surgical edits ==');

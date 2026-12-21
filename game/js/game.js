@@ -419,6 +419,7 @@ export class Game {
     this.input.enable(false);
     // ANNOUNCER (2026-10-30): a guarded-out _endRound must never leak a timeout flag into a later round.
     this._roundEndedByTimeout = false;
+    this._announcerFirstHit = true; this._announcerTimeLow = false;
 
     this.roundState = 'intro';
     // MUSIC (2026-10-24): round-start intensity reset (Tekken rule) +
@@ -747,6 +748,7 @@ export class Game {
       // ramp is not re-scheduled every frame (Tekken final-stretch lift).
       const _lowHp = (this.p1.hp < this.p1.maxHp * 0.25) || (this.p2.hp < this.p2.maxHp * 0.25);
       if (_lowHp && !this._musicLowHp) { this._musicLowHp = true; music.setIntensity(1.0); }
+      if (this.timer !== Infinity && this.timer <= 10 && !this._announcerTimeLow) { this._announcerTimeLow = true; announcer.trigger('time-low'); }
       else if (!_lowHp && this._musicLowHp) { this._musicLowHp = false; music.setIntensity(this._musicFinal ? 0.85 : 0.7); }
       if (this.soulurge) { this.soulurge.update(this.p1, dt); this.soulurge.update(this.p2, dt); }
 
@@ -992,9 +994,12 @@ export class Game {
           const combo = attacker.registerCombo();
           // ANNOUNCER (CvS2 random commentary, cooldown-gated in announcer.js):
           // counter > hard > clean reactions, combo hype, near-death prompts.
-          if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25) announcer.trigger('near-death', { chance: 0.55 });
-          else if (combo >= 4) announcer.trigger('hype', { chance: 0.6 });
-          else if (isCounter) announcer.trigger('critical-hit', { chance: 0.7 });
+          if (this._announcerFirstHit) { this._announcerFirstHit = false; announcer.trigger('first-attack', { chance: 0.8 }); }
+          else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25 && attacker.hp < attacker.maxHp * 0.25) announcer.trigger('comeback', { chance: 0.6 });
+          else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25) announcer.trigger('near-death', { chance: 0.55 });
+          else if (combo >= 4) announcer.trigger('combo', { chance: 0.65 });
+          else if (dealt >= defender.maxHp * 0.18) announcer.trigger('big-damage', { chance: 0.6 });
+          else if (isCounter) announcer.trigger('counter-hit', { chance: 0.6 });
           else if (isHeavy) announcer.trigger('hard-hit', { chance: 0.45 });
           else if (dealt >= defender.maxHp * 0.08) announcer.trigger('clean-hit', { chance: 0.4 });
           else announcer.trigger('random-comment', { chance: 0.03 });
@@ -1055,6 +1060,7 @@ export class Game {
     // ANNOUNCER (2026-10-30): consume the timeout flag here; _startRound also clears it.
     const _timedOut = !!this._roundEndedByTimeout;
     this._roundEndedByTimeout = false;
+    this._announcerFirstHit = true; this._announcerTimeLow = false;
     this.roundState = 'over';
     music.setIntensity(0.3); // MUSIC: KO / time-up intensity drop (Tekken rule)
     this._roundLockT = 3.0;
@@ -1067,7 +1073,7 @@ export class Game {
     // ANNOUNCER: K.O. call interrupts commentary; then Perfect (no-damage
     // winner) or a kill call (Killshot/Annihilated). Time-up/double-KO have
     // no recorded clip yet (to-record slots) — K.O. clip covers the beat.
-    announcer.trigger('ko');
+    announcer.trigger(_timedOut ? 'time-up' : (p1Down && p2Down) ? 'double-ko' : 'ko');
     if (!_timedOut && p1Down !== p2Down) {
       const _winner = p1Down ? this.p2 : this.p1;
       if (_winner.hp >= _winner.maxHp) announcer.trigger('perfect', { delayMs: 1500 });

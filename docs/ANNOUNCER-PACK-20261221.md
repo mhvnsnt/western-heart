@@ -2,7 +2,7 @@
 
 ## Owner words (verbatim, as relayed 2026-12-21 00:02–00:17 CST)
 
-- "Western heart" / "The repo", then 69 announcer WAV uploads in batches
+- "Western heart" / "The repo", then 121 announcer WAV uploads (batches through 00:48 CST: title call, sneaky surprise, live and let die, die alone/with me, double kill, match to remember, are you ready, new challenger, what a rush, art of war, intensity, kill them both, keep fighting, too strong, continue countdown + 10-count, nobody believed, growls, combo calls, counter, time running out, quick-strike questions, heart beating, big damage, comeback, groovy, go for broke, perfect take 2, flawless) in batches
   (Perfect, Fight, Round 1–5, You lose, KO, Sudden Death, laughter, growl,
   ANNIHILATED, Amazing, WONDERFUL, Conclude this, Destroy them, bury them,
   Six feet under, Take him to the grave, End this, End them, Get them,
@@ -34,10 +34,10 @@
 
 ## Measured counts (sha256 of all 69 uploads)
 
-- Total uploads: **69**
-- Unique hashes (landed clips): **53** — owner's ~53–54 estimate was right.
-- Unique lines: **46**
-- Hash-duplicate uploads: 16 (exact pairs: round 2/3/4/5 second uploads,
+- Total uploads: **121** (first 69: owner's ~53–54 unique estimate was exactly right at 53)
+- Unique hashes (landed clips): **104**
+- Unique lines: **91**
+- Hash-duplicate uploads: 17 (exact pairs: round 2/3/4/5 second uploads,
   you-lose, KO, sudden-death, six-feet-under take 2, it's-over 29=31,
   holy-shit 47=56, oh-damn 45=51, banger 46=53, secret-maneuver 48=52,
   holy-fuck 50=54, aw-shit 59=61, round-laugh 57=60). Duplicates are
@@ -50,7 +50,7 @@
 ## Where it lives / how it is wired
 
 - Audio (exact original WAV bytes, no re-encode, PCM 44.1 kHz stereo):
-  `game/assets/voices/announcer/announcer-<line>-<take>.wav` (53 files)
+  `game/assets/voices/announcer/announcer-<line>-<take>.wav` (104 files)
 - Manifest/registry: `game/data/voices/announcer.json` — every clip with
   clean id, line text, trigger, category, priority, sha256, duration,
   sample rate/channels, original upload filename(s); `pools` by trigger;
@@ -61,9 +61,9 @@
   Playback via `voice.announceClip()` (voice bus + BGM ducking).
 - Fight hooks (`game/js/game.js`, `game/js/main.js`): pre-fight saying →
   Round N call → Fight; deciding both-match-point round = Sudden Death;
-  counter/hard/clean hit reactions; combo ≥4 hype; defender <25% HP
+  first-attack sneaky surprise; counter/hard/clean/big-damage reactions; combo ≥4 combo calls; time-low at 10s; both-low comeback; defender <25% HP
   near-death finish prompts; blocked heavy = pay-the-price; random
-  commentary at low chance; K.O. → Perfect (no-damage winner) or
+  commentary at low chance; K.O./Double-KO/Time-Up → Perfect/Flawless (no-damage winner) or
   Killshot/Annihilated; match over = You Win + Winner, or You Lose.
 - Demo reel: `proof/announcer-demo-20261221.mp3` (+ `.mp4` title-card
   version) — pre-fight → Round 1 → Fight → clean/hard/critical reactions
@@ -93,3 +93,11 @@ Champion · Try again.
 More takes wanted for existing pools: pre-fight sayings (have 3, CvS2
 has a deep bench), random-comment/laughs, hype/advantage, near-death
 prompts, hard-hit reactions — every extra take deepens the shuffle bag.
+
+## Internal canon (secret, not a public reveal)
+
+Owner 2026-12-21 00:50 CST: the announcer voice is secretly Sun Ra — narrator and holder of the games, the one running the game; technically Sun Ra saying all of it. More Sun Ra lines later (to-record slots `sun-ra-secret`).
+
+Pre-fight pool (are-you-ready / what-a-rush / have-what-it-takes) is the owner's get-ready-for-the-next-battle equivalent, mapped as `next-battle` pool alias in the manifest — no separate slot to record.
+
+Expanded to-record list now in manifest: MK finish prompt/named finisher, mercy/spare, flawless victory, test-your-might bonus, character name calls, enter your name, SF Alpha motivational randoms, Killer Instinct combo ladder (double/triple/super/hyper/brutal/master/killer/ultra) + combo breaker + supreme victory, Soulcalibur stage-of-history welcome, Guilty Gear heaven-or-hell duel, wrestling pin count/rope break/submission/tap out/count-out, launcher/juggle/wall splat/ring out, rage meter full, both-low/one-hit-left, match point, game over/champion/victory speech, character-select long speech + choose fighter/style, Sun Ra cosmic narrator (later/secret).

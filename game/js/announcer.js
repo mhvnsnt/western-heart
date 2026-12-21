@@ -3,7 +3,7 @@
    CvS2 Mark of the Millennium model: nonstop announcer —
    pre-fight sayings, random fight commentary, advantage/cool
    calls, near-death finish prompts, kill/KO, win/lose.
-   Clips: game/data/voices/announcer.json (53 unique recorded
+   Clips: game/data/voices/announcer.json (104 unique recorded
    clips) + game/assets/voices/announcer/*.wav (exact owner WAVs).
    Shared pack: Cape Jones Pantera fight episode + Immortal
    Kombat pull the same manifest/triggers (owner 2026-12-21).
@@ -24,7 +24,10 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'kill-ko': 6000, 'near-death': 8000, 'missed-counter': 9000,
   hype: 14000, advantage: 14000, 'clean-hit': 6000, 'hard-hit': 6000,
   'critical-hit': 7000, 'powerful-hit': 9000, 'hit-reaction': 6000,
-  'random-comment': 11000,
+  'random-comment': 11000, 'first-attack': 0, combo: 9000, 'big-damage': 8000,
+  'counter-hit': 7000, 'time-low': 15000, comeback: 12000, 'quick-strike': 8000,
+  'double-ko': 0, draw: 0, continue: 0, 'continue-count': 0, 'new-challenger': 0,
+  menu: 0, intro: 0, 'groove-select': 8000, 'time-up': 0,
 };
 
 export function poolsFromManifest(manifest) {

@@ -2,26 +2,40 @@
  "version": 2,
  "manifest": "game/data/voices/announcer.json",
  "engine": "game/js/announcer.js AnnouncerDirector + game/js/voice.js announceClip()",
- "rule": "Announcer calls ONLY. Owner-recorded pack 2026-12-21 (CvS2 Mark of the Millennium). Full trigger pools in manifest pools; see docs/ANNOUNCER-PACK-20261221.md.",
+ "rule": "Announcer calls ONLY. Owner-recorded pack 2026-12-21 (CvS2 Mark of the Millennium). Full pools in manifest; docs/ANNOUNCER-PACK-20261221.md.",
  "counts": {
-  "uploads": 69,
-  "uniqueHashes": 53,
-  "uniqueLines": 46,
+  "uploads": 121,
+  "uniqueHashes": 104,
+  "uniqueLines": 91,
   "byCategory": {
-   "match_flow": 13,
+   "match_flow": 19,
    "powerful_hit": 1,
-   "random_comment": 4,
+   "random_comment": 12,
    "kill_ko": 2,
-   "clean_hit": 3,
-   "near_death": 13,
-   "hype": 3,
-   "pre_fight": 3,
+   "clean_hit": 4,
+   "near_death": 15,
+   "hype": 5,
+   "pre_fight": 6,
    "critical_hit": 2,
-   "hard_hit": 9
+   "hard_hit": 9,
+   "first_attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double_ko": 2,
+   "new_challenger": 1,
+   "draw": 1,
+   "continue": 5,
+   "intro": 1,
+   "combo": 3,
+   "counter_hit": 1,
+   "time_low": 2,
+   "quick_strike": 4,
+   "big_damage": 4,
+   "groove": 1
   },
   "byTrigger": {
-   "perfect": 1,
-   "fight": 1,
+   "perfect": 3,
+   "fight": 4,
    "round-1": 1,
    "round-2": 1,
    "round-3": 1,
@@ -31,25 +45,46 @@
    "ko": 1,
    "sudden-death": 1,
    "powerful-hit": 1,
-   "random-comment": 4,
+   "random-comment": 12,
    "kill-ko": 2,
-   "clean-hit": 3,
-   "near-death": 12,
-   "hype": 3,
+   "clean-hit": 4,
+   "near-death": 14,
+   "hype": 5,
    "missed-counter": 1,
-   "pre-fight": 3,
+   "pre-fight": 6,
    "critical-hit": 2,
    "you-win": 1,
    "winner": 1,
-   "hard-hit": 9
+   "hard-hit": 9,
+   "first-attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double-ko": 2,
+   "new-challenger": 1,
+   "draw": 1,
+   "continue": 4,
+   "time-up": 1,
+   "continue-count": 1,
+   "intro": 1,
+   "combo": 3,
+   "counter-hit": 1,
+   "time-low": 2,
+   "quick-strike": 4,
+   "big-damage": 4,
+   "groove-select": 1
   }
  },
  "pools": {
   "perfect": [
-   "perfect-01"
+   "perfect-01",
+   "perfect-02",
+   "flawless-01"
   ],
   "fight": [
-   "fight-01"
+   "fight-01",
+   "live-and-let-die-fight-01",
+   "match-to-remember-01",
+   "go-for-broke-01"
   ],
   "round-1": [
    "round-1-01"
@@ -83,7 +118,15 @@
    "violent-laughter-01",
    "growl-01",
    "aw-shit-01",
-   "round-laugh-01"
+   "round-laugh-01",
+   "to-be-alive-01",
+   "intensity-in-their-eyes-01",
+   "moneys-right-01",
+   "calm-before-the-thunder-01",
+   "growl-02",
+   "growl-03",
+   "look-at-their-faces-01",
+   "heart-beating-01"
   ],
   "kill-ko": [
    "annihilated-01",
@@ -92,7 +135,8 @@
   "clean-hit": [
    "amazing-01",
    "wonderful-01",
-   "phenomenal-01"
+   "phenomenal-01",
+   "art-of-war-01"
   ],
   "near-death": [
    "conclude-this-01",
@@ -106,12 +150,16 @@
    "kill-them-01",
    "its-over-01",
    "its-over-02",
-   "its-over-03"
+   "its-over-03",
+   "die-alone-01",
+   "calm-before-the-storm-01"
   ],
   "hype": [
    "best-fight-ever-seen-01",
    "fight-of-the-millennia-01",
-   "fight-of-the-century-01"
+   "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01"
   ],
   "missed-counter": [
    "pay-the-price-01"
@@ -119,7 +167,10 @@
   "pre-fight": [
    "have-what-it-takes-01",
    "have-what-it-takes-02",
-   "have-what-it-takes-03"
+   "have-what-it-takes-03",
+   "live-and-let-die-01",
+   "are-you-ready-01",
+   "what-a-rush-01"
   ],
   "critical-hit": [
    "killer-01",
@@ -142,10 +193,73 @@
    "oh-damn-02",
    "holy-shit-02"
   ],
+  "first-attack": [
+   "sneaky-surprise-01"
+  ],
+  "menu": [
+   "western-heart-title-01"
+  ],
+  "comeback": [
+   "die-with-me-01",
+   "making-a-comeback-01"
+  ],
+  "double-ko": [
+   "double-kill-01",
+   "theyre-dead-01"
+  ],
+  "new-challenger": [
+   "here-they-come-01"
+  ],
+  "draw": [
+   "kill-them-both-01"
+  ],
+  "continue": [
+   "keep-fighting-01",
+   "dont-stop-now-01",
+   "hes-gonna-give-up-01",
+   "continue-01"
+  ],
+  "time-up": [
+   "times-up-01"
+  ],
+  "continue-count": [
+   "continue-count-01"
+  ],
+  "intro": [
+   "nobody-believed-01"
+  ],
+  "combo": [
+   "unstoppable-01",
+   "beautiful-combo-01",
+   "keep-swinging-01"
+  ],
+  "counter-hit": [
+   "stop-him-01"
+  ],
+  "time-low": [
+   "hurry-01",
+   "times-running-out-whisper-01"
+  ],
+  "quick-strike": [
+   "quick-strike-question-01",
+   "quick-strike-question-02",
+   "quick-strike-question-03",
+   "didnt-see-that-coming-01"
+  ],
+  "big-damage": [
+   "kill-him-01",
+   "do-it-01",
+   "yesss-01",
+   "get-them-02"
+  ],
+  "groove-select": [
+   "gettin-groovy-01"
+  ],
   "hit-reaction": [
    "amazing-01",
    "wonderful-01",
    "phenomenal-01",
+   "art-of-war-01",
    "devastating-01",
    "oh-my-god-01",
    "holy-shit-01",
@@ -160,12 +274,13 @@
    "best-fight-ever-seen-01",
    "fight-of-the-millennia-01",
    "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01",
    "aggressive-laugh-01"
   ]
  },
  "events": {
   "round-start": {
-   "description": "Round call; deciding both-match-point round uses sudden-death in game.js.",
    "trigger": "round-N / final-round",
    "clips": [
     {
@@ -210,7 +325,7 @@
      "status": "placeholder"
     }
    ],
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21 (final-round to-record)"
+   "audioStatus": "recorded (final-round to-record)"
   },
   "fight": {
    "trigger": "fight",
@@ -221,6 +336,27 @@
      "text": "Fight!",
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-fight-01.wav"
+    },
+    {
+     "clipId": "live-and-let-die-fight-01",
+     "trigger": "fight",
+     "text": "Live and let die \u2014 fight!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-live-and-let-die-fight-01.wav"
+    },
+    {
+     "clipId": "match-to-remember-01",
+     "trigger": "fight",
+     "text": "This is gonna be a match to remember \u2014 fight!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-match-to-remember-01.wav"
+    },
+    {
+     "clipId": "go-for-broke-01",
+     "trigger": "fight",
+     "text": "Go for broke!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-go-for-broke-01.wav"
     }
    ],
    "audioStatus": "recorded"
@@ -242,13 +378,21 @@
    "trigger": "double-ko",
    "clips": [
     {
-     "clipId": "double-ko-01",
+     "clipId": "double-kill-01",
      "trigger": "double-ko",
-     "text": "Double K.O.",
-     "status": "placeholder"
+     "text": "Double kill!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-double-kill-01.wav"
+    },
+    {
+     "clipId": "theyre-dead-01",
+     "trigger": "double-ko",
+     "text": "They're dead!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-theyre-dead-01.wav"
     }
    ],
-   "audioStatus": "not-yet-recorded"
+   "audioStatus": "recorded"
   },
   "perfect": {
    "trigger": "perfect",
@@ -259,6 +403,20 @@
      "text": "Perfect!",
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-perfect-01.wav"
+    },
+    {
+     "clipId": "perfect-02",
+     "trigger": "perfect",
+     "text": "Perfect!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-perfect-02.wav"
+    },
+    {
+     "clipId": "flawless-01",
+     "trigger": "perfect",
+     "text": "Flawless!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-flawless-01.wav"
     }
    ],
    "audioStatus": "recorded"
@@ -269,11 +427,12 @@
     {
      "clipId": "time-up-01",
      "trigger": "time-up",
-     "text": "Time Up",
-     "status": "placeholder"
+     "text": "Time's up!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-times-up-01.wav"
     }
    ],
-   "audioStatus": "not-yet-recorded"
+   "audioStatus": "recorded"
   },
   "draw": {
    "trigger": "draw",
@@ -281,11 +440,12 @@
     {
      "clipId": "draw-01",
      "trigger": "draw",
-     "text": "Draw",
-     "status": "placeholder"
+     "text": "Kill them both!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-kill-them-both-01.wav"
     }
    ],
-   "audioStatus": "not-yet-recorded"
+   "audioStatus": "recorded"
   },
   "win": {
    "trigger": "you-win",

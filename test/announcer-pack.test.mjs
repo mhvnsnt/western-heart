@@ -11,12 +11,12 @@ const failures = [];
 const ok = (c, m) => { if (!c) failures.push(m); else console.log('  ok: ' + m); };
 
 const man = JSON.parse(readFileSync(join(root, 'game/data/voices/announcer.json'), 'utf8'));
-ok(man.counts.uploads === 69, '69 uploads counted');
-ok(man.counts.uniqueHashes === 53, '53 unique hashes');
-ok(man.counts.uniqueLines === 46, '46 unique lines');
-ok(man.clips.length === 53, '53 landed clips');
-ok(new Set(man.clips.map(c => c.sha256)).size === 53, 'no hash landed twice');
-ok(man.clips.reduce((n, c) => n + c.sourceUploads.length, 0) === 69, 'every upload mapped to a clip');
+ok(man.counts.uploads === 121, '121 uploads counted');
+ok(man.counts.uniqueHashes === 104, '104 unique hashes');
+ok(man.counts.uniqueLines === 91, '91 unique lines');
+ok(man.clips.length === 104, '104 landed clips');
+ok(new Set(man.clips.map(c => c.sha256)).size === 104, 'no hash landed twice');
+ok(man.clips.reduce((n, c) => n + c.sourceUploads.length, 0) === 121, 'every upload mapped to a clip');
 const audioDirPresent = existsSync(join(root, 'game/assets/voices/announcer'));
 if (!audioDirPresent) console.log('  ok: sparse CI checkout without audio assets — hash check skipped here, verified on full tree');
 for (const c of audioDirPresent ? man.clips : []) {
@@ -28,9 +28,9 @@ for (const c of audioDirPresent ? man.clips : []) {
 }
 ok(!failures.length, 'every landed WAV hash+size matches manifest');
 const pools = poolsFromManifest(man);
-for (const t of ['pre-fight','round-1','round-2','round-3','round-4','round-5','fight','ko','perfect','sudden-death','you-win','winner','you-lose','kill-ko','near-death','hype','clean-hit','hard-hit','critical-hit','random-comment'])
+for (const t of ['pre-fight','round-1','round-2','round-3','round-4','round-5','fight','ko','perfect','sudden-death','you-win','winner','you-lose','kill-ko','near-death','hype','first-attack','combo','big-damage','counter-hit','time-low','comeback','double-ko','draw','continue','new-challenger','menu','clean-hit','hard-hit','critical-hit','random-comment'])
   ok((pools[t] || []).length >= 1, `pool ${t} has clips`);
-ok(man.toRecord.length >= 30 && man.toRecord.every(t => t.status === 'not-yet-recorded' && !t.file),
+ok(man.toRecord.length >= 15 && man.toRecord.every(t => t.status === 'not-yet-recorded' && !t.file),
   'to-record slots marked, no fake audio');
 
 // Director: shuffle bag no-repeat, cooldown, priority interrupt

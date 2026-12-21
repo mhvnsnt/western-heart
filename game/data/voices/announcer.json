@@ -4,31 +4,45 @@
  "direction": "Western Heart announcer (owner-recorded 2026-12-21). Model: Mortal Kombat / Tekken / King of Fighters and especially Capcom vs SNK 2: Mark of the Millennium (owner correction 2026-12-21 00:17 CST, supersedes CvS1 Millennium Fight 2000 framing; DJ Hiroaki Asai-style nonstop menu/groove/character-select/victory/random fight commentary) \u2014 pre-fight sayings, random sayings through the fight, advantage/cool-moment calls, near-death finish prompts, kill/KO calls, win/lose.",
  "language": "en",
  "source": {
-  "owner": "owner-recorded announcer pack uploaded 2026-12-21 00:02-00:08 CST (69 WAV uploads)",
+  "owner": "owner-recorded announcer pack uploaded 2026-12-21 00:02-00:08 CST (121 WAV uploads)",
   "dedupe": "sha256 of every upload; hash-identical uploads land once, duplicates listed as aliases in sourceUploads/duplicateUploads",
   "format": "exact original WAV bytes, no re-encode"
  },
  "crossUse": "Shared pack (owner 2026-12-21 00:14 CST): same manifest/triggers wire into the Cape Jones Pantera fight episode and Immortal Kombat (the Cape Jones version of Western Heart); Cape Jones lane pulls game/data/voices/announcer.json + game/assets/voices/announcer/ from this repo.",
- "recordingStatus": "recorded \u2014 53 unique clips from 69 uploads (16 hash-duplicate uploads aliased, not re-landed)",
+ "recordingStatus": "recorded \u2014 104 unique clips from 121 uploads (17 hash-duplicate uploads aliased, not re-landed)",
  "counts": {
-  "uploads": 69,
-  "uniqueHashes": 53,
-  "uniqueLines": 46,
+  "uploads": 121,
+  "uniqueHashes": 104,
+  "uniqueLines": 91,
   "byCategory": {
-   "match_flow": 13,
+   "match_flow": 19,
    "powerful_hit": 1,
-   "random_comment": 4,
+   "random_comment": 12,
    "kill_ko": 2,
-   "clean_hit": 3,
-   "near_death": 13,
-   "hype": 3,
-   "pre_fight": 3,
+   "clean_hit": 4,
+   "near_death": 15,
+   "hype": 5,
+   "pre_fight": 6,
    "critical_hit": 2,
-   "hard_hit": 9
+   "hard_hit": 9,
+   "first_attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double_ko": 2,
+   "new_challenger": 1,
+   "draw": 1,
+   "continue": 5,
+   "intro": 1,
+   "combo": 3,
+   "counter_hit": 1,
+   "time_low": 2,
+   "quick_strike": 4,
+   "big_damage": 4,
+   "groove": 1
   },
   "byTrigger": {
-   "perfect": 1,
-   "fight": 1,
+   "perfect": 3,
+   "fight": 4,
    "round-1": 1,
    "round-2": 1,
    "round-3": 1,
@@ -38,25 +52,46 @@
    "ko": 1,
    "sudden-death": 1,
    "powerful-hit": 1,
-   "random-comment": 4,
+   "random-comment": 12,
    "kill-ko": 2,
-   "clean-hit": 3,
-   "near-death": 12,
-   "hype": 3,
+   "clean-hit": 4,
+   "near-death": 14,
+   "hype": 5,
    "missed-counter": 1,
-   "pre-fight": 3,
+   "pre-fight": 6,
    "critical-hit": 2,
    "you-win": 1,
    "winner": 1,
-   "hard-hit": 9
+   "hard-hit": 9,
+   "first-attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double-ko": 2,
+   "new-challenger": 1,
+   "draw": 1,
+   "continue": 4,
+   "time-up": 1,
+   "continue-count": 1,
+   "intro": 1,
+   "combo": 3,
+   "counter-hit": 1,
+   "time-low": 2,
+   "quick-strike": 4,
+   "big-damage": 4,
+   "groove-select": 1
   }
  },
  "pools": {
   "perfect": [
-   "perfect-01"
+   "perfect-01",
+   "perfect-02",
+   "flawless-01"
   ],
   "fight": [
-   "fight-01"
+   "fight-01",
+   "live-and-let-die-fight-01",
+   "match-to-remember-01",
+   "go-for-broke-01"
   ],
   "round-1": [
    "round-1-01"
@@ -90,7 +125,15 @@
    "violent-laughter-01",
    "growl-01",
    "aw-shit-01",
-   "round-laugh-01"
+   "round-laugh-01",
+   "to-be-alive-01",
+   "intensity-in-their-eyes-01",
+   "moneys-right-01",
+   "calm-before-the-thunder-01",
+   "growl-02",
+   "growl-03",
+   "look-at-their-faces-01",
+   "heart-beating-01"
   ],
   "kill-ko": [
    "annihilated-01",
@@ -99,7 +142,8 @@
   "clean-hit": [
    "amazing-01",
    "wonderful-01",
-   "phenomenal-01"
+   "phenomenal-01",
+   "art-of-war-01"
   ],
   "near-death": [
    "conclude-this-01",
@@ -113,12 +157,16 @@
    "kill-them-01",
    "its-over-01",
    "its-over-02",
-   "its-over-03"
+   "its-over-03",
+   "die-alone-01",
+   "calm-before-the-storm-01"
   ],
   "hype": [
    "best-fight-ever-seen-01",
    "fight-of-the-millennia-01",
-   "fight-of-the-century-01"
+   "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01"
   ],
   "missed-counter": [
    "pay-the-price-01"
@@ -126,7 +174,10 @@
   "pre-fight": [
    "have-what-it-takes-01",
    "have-what-it-takes-02",
-   "have-what-it-takes-03"
+   "have-what-it-takes-03",
+   "live-and-let-die-01",
+   "are-you-ready-01",
+   "what-a-rush-01"
   ],
   "critical-hit": [
    "killer-01",
@@ -149,10 +200,73 @@
    "oh-damn-02",
    "holy-shit-02"
   ],
+  "first-attack": [
+   "sneaky-surprise-01"
+  ],
+  "menu": [
+   "western-heart-title-01"
+  ],
+  "comeback": [
+   "die-with-me-01",
+   "making-a-comeback-01"
+  ],
+  "double-ko": [
+   "double-kill-01",
+   "theyre-dead-01"
+  ],
+  "new-challenger": [
+   "here-they-come-01"
+  ],
+  "draw": [
+   "kill-them-both-01"
+  ],
+  "continue": [
+   "keep-fighting-01",
+   "dont-stop-now-01",
+   "hes-gonna-give-up-01",
+   "continue-01"
+  ],
+  "time-up": [
+   "times-up-01"
+  ],
+  "continue-count": [
+   "continue-count-01"
+  ],
+  "intro": [
+   "nobody-believed-01"
+  ],
+  "combo": [
+   "unstoppable-01",
+   "beautiful-combo-01",
+   "keep-swinging-01"
+  ],
+  "counter-hit": [
+   "stop-him-01"
+  ],
+  "time-low": [
+   "hurry-01",
+   "times-running-out-whisper-01"
+  ],
+  "quick-strike": [
+   "quick-strike-question-01",
+   "quick-strike-question-02",
+   "quick-strike-question-03",
+   "didnt-see-that-coming-01"
+  ],
+  "big-damage": [
+   "kill-him-01",
+   "do-it-01",
+   "yesss-01",
+   "get-them-02"
+  ],
+  "groove-select": [
+   "gettin-groovy-01"
+  ],
   "hit-reaction": [
    "amazing-01",
    "wonderful-01",
    "phenomenal-01",
+   "art-of-war-01",
    "devastating-01",
    "oh-my-god-01",
    "holy-shit-01",
@@ -167,7 +281,17 @@
    "best-fight-ever-seen-01",
    "fight-of-the-millennia-01",
    "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01",
    "aggressive-laugh-01"
+  ],
+  "next-battle": [
+   "have-what-it-takes-01",
+   "have-what-it-takes-02",
+   "have-what-it-takes-03",
+   "live-and-let-die-01",
+   "are-you-ready-01",
+   "what-a-rush-01"
   ]
  },
  "clips": [
@@ -1331,16 +1455,1083 @@
     "killshot_62_irpl.wav"
    ],
    "duplicateUploads": []
+  },
+  {
+   "id": "live-and-let-die-01",
+   "slug": "live-and-let-die",
+   "take": 1,
+   "text": "Live and let die!",
+   "trigger": "pre-fight",
+   "category": "pre_fight",
+   "priority": 80,
+   "file": "assets/voices/announcer/announcer-live-and-let-die-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-live-and-let-die-01.wav",
+   "sha256": "79663a460ca208e23c9d8dac72fab90d5ec5b75a76852a8e881222d62af1e596",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "live_and_let_die_standalone_70_tokf.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "sneaky-surprise-01",
+   "slug": "sneaky-surprise",
+   "take": 1,
+   "text": "Sneaky surprise!",
+   "trigger": "first-attack",
+   "category": "first_attack",
+   "priority": 55,
+   "file": "assets/voices/announcer/announcer-sneaky-surprise-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-sneaky-surprise-01.wav",
+   "sha256": "1567d516ca10b7196e358a9b05a3d2c473d91b26d000731e1e327f9aea7f56ef",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "sneaky_surprise_announcer_line_71_b71l.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "western-heart-title-01",
+   "slug": "western-heart-title",
+   "take": 1,
+   "text": "Western Heart!",
+   "trigger": "menu",
+   "category": "menu",
+   "priority": 60,
+   "file": "assets/voices/announcer/announcer-western-heart-title-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-western-heart-title-01.wav",
+   "sha256": "42503548596b9fd63b137f5e1b940ab28934440da80f4b9b53a4c6f6e85bb9a9",
+   "bytes": 733824,
+   "durationSec": 4.16,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "Western_heart__title_call_72_ri4b.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "live-and-let-die-fight-01",
+   "slug": "live-and-let-die-fight",
+   "take": 1,
+   "text": "Live and let die \u2014 fight!",
+   "trigger": "fight",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-live-and-let-die-fight-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-live-and-let-die-fight-01.wav",
+   "sha256": "732f1a4db3ef0e3c9b605b422ece308c769503760144f51f133c8effa5dfb685",
+   "bytes": 846720,
+   "durationSec": 4.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "live_and_let_die__fight__73_gacx.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "die-alone-01",
+   "slug": "die-alone",
+   "take": 1,
+   "text": "Die alone!",
+   "trigger": "near-death",
+   "category": "near_death",
+   "priority": 70,
+   "file": "assets/voices/announcer/announcer-die-alone-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-die-alone-01.wav",
+   "sha256": "ccf9aab31c6d562b3ae89b3dfff4875ff47b4be7d998654b372a2b588c4161da",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "die_alone__74_r1hq.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "die-with-me-01",
+   "slug": "die-with-me",
+   "take": 1,
+   "text": "Die with me!",
+   "trigger": "comeback",
+   "category": "comeback",
+   "priority": 65,
+   "file": "assets/voices/announcer/announcer-die-with-me-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-die-with-me-01.wav",
+   "sha256": "1766fe6d12b3f7d51a476489e1d9229c50be65dbf971a0ccac0f923c9c98e41b",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "die_with_me____force_tie_comeback_kill_opp_too__75_yv8i.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "double-kill-01",
+   "slug": "double-kill",
+   "take": 1,
+   "text": "Double kill!",
+   "trigger": "double-ko",
+   "category": "double_ko",
+   "priority": 95,
+   "file": "assets/voices/announcer/announcer-double-kill-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-double-kill-01.wav",
+   "sha256": "bffb663d95242afa19ff14f52ac666823aed0b66bfb13e94b014ea1ce8e3e0e3",
+   "bytes": 451584,
+   "durationSec": 2.56,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "double_kill___tie__76_kqxo.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "match-to-remember-01",
+   "slug": "match-to-remember",
+   "take": 1,
+   "text": "This is gonna be a match to remember \u2014 fight!",
+   "trigger": "fight",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-match-to-remember-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-match-to-remember-01.wav",
+   "sha256": "2feefdc550e389b97c93a2e3ce74152dc90bd20b26c6278bd860d38b9d0df647",
+   "bytes": 1185408,
+   "durationSec": 6.72,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "this_is_gonna_be_a_match_to_remember__fight._77_4chw.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "are-you-ready-01",
+   "slug": "are-you-ready",
+   "take": 1,
+   "text": "Are you ready for this?",
+   "trigger": "pre-fight",
+   "category": "pre_fight",
+   "priority": 80,
+   "file": "assets/voices/announcer/announcer-are-you-ready-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-are-you-ready-01.wav",
+   "sha256": "0176d85d359be269cf06bd99f5ba506b5f85d151a1c57f174b3fc6eb453ab900",
+   "bytes": 1185408,
+   "durationSec": 6.72,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "are_you_ready_for_this_78_ms1n.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "here-they-come-01",
+   "slug": "here-they-come",
+   "take": 1,
+   "text": "Here they come!",
+   "trigger": "new-challenger",
+   "category": "new_challenger",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-here-they-come-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-here-they-come-01.wav",
+   "sha256": "aa042fb68275f153e7d829a50a82e1539e957eb259925b79a173e39cf5c15cb6",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "here_they_come.__new_challenger__79_8mk9.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "what-a-rush-01",
+   "slug": "what-a-rush",
+   "take": 1,
+   "text": "What a rush!",
+   "trigger": "pre-fight",
+   "category": "pre_fight",
+   "priority": 80,
+   "file": "assets/voices/announcer/announcer-what-a-rush-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-what-a-rush-01.wav",
+   "sha256": "ee440a94cb21ff95d7a8ae6fc771562475a3de445653de02800c93b73c3c625f",
+   "bytes": 1185408,
+   "durationSec": 6.72,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "ughhhhh_what_a_rushhhh__pre_fight_match_start__80_m804.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "to-be-alive-01",
+   "slug": "to-be-alive",
+   "take": 1,
+   "text": "This is what it's like to be alive!",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-to-be-alive-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-to-be-alive-01.wav",
+   "sha256": "5497ac7b5502ef1edb6ca93c8f16a74b94e0ae12566b144c712eb5721e33715e",
+   "bytes": 846720,
+   "durationSec": 4.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "this_is_what_s_it_s_like_to_be_alive__random_annou_81_y2cu.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "art-of-war-01",
+   "slug": "art-of-war",
+   "take": 1,
+   "text": "A beautiful example of the art of war!",
+   "trigger": "clean-hit",
+   "category": "clean_hit",
+   "priority": 40,
+   "file": "assets/voices/announcer/announcer-art-of-war-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-art-of-war-01.wav",
+   "sha256": "bde601bbf868e88b387cfefb4060ea6ff2e089877453dd382746d0104cecd51e",
+   "bytes": 790272,
+   "durationSec": 4.48,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "a_beautiful_example_of_the_art_of_war__clean_hit_82_pz2g.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "intensity-in-their-eyes-01",
+   "slug": "intensity-in-their-eyes",
+   "take": 1,
+   "text": "Just look at the expressions on their faces. You can see the intensity in their eyes.",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-intensity-in-their-eyes-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-intensity-in-their-eyes-01.wav",
+   "sha256": "b14ab30e980ec2b7f7b18984f0b949462a93e577a386548ba6654804788be577",
+   "bytes": 1580544,
+   "durationSec": 8.96,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "you_can_see_the_intensity_in_their_eyes_mid_fight_83_rub3.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "moneys-right-01",
+   "slug": "moneys-right",
+   "take": 1,
+   "text": "Will he perform when the money's right in front of him?",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-moneys-right-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-moneys-right-01.wav",
+   "sha256": "2074e9a9f73869756f1e223966362e0bd1b53cf7b341e15af2a97439f8db1035",
+   "bytes": 790272,
+   "durationSec": 4.48,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "will_he_perform_when_the_moneys_right_in_front_of_84_mp9v.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "kill-them-both-01",
+   "slug": "kill-them-both",
+   "take": 1,
+   "text": "Kill them both!",
+   "trigger": "draw",
+   "category": "draw",
+   "priority": 95,
+   "file": "assets/voices/announcer/announcer-kill-them-both-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-kill-them-both-01.wav",
+   "sha256": "c7cc6b749c2168f04e905c549b69731b0368be7450cd204ff117f29a585b079d",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "kill_them_both__draw_tie__85_i0s7.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "keep-fighting-01",
+   "slug": "keep-fighting",
+   "take": 1,
+   "text": "Keep fighting!",
+   "trigger": "continue",
+   "category": "continue",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-keep-fighting-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-keep-fighting-01.wav",
+   "sha256": "0908a09bc7650b76508c27761d6d09870ac9e7518e9a3a7e4c877ebe28387292",
+   "bytes": 733824,
+   "durationSec": 4.16,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "keep_fighting___continue_countdown__86_43ep.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "calm-before-the-thunder-01",
+   "slug": "calm-before-the-thunder",
+   "take": 1,
+   "text": "The calm before the thunder strikes.",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-calm-before-the-thunder-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-calm-before-the-thunder-01.wav",
+   "sha256": "4a63725dd8f2e18e6606777094c6490695ebd91fb8ba9463902fee6f352991fa",
+   "bytes": 959616,
+   "durationSec": 5.44,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "the_calm_before_the_thunder_strikes_random_annou_87_qqeq.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "too-strong-01",
+   "slug": "too-strong",
+   "take": 1,
+   "text": "No one should have let him be a part of this. They're too strong!",
+   "trigger": "hype",
+   "category": "hype",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-too-strong-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-too-strong-01.wav",
+   "sha256": "04004f8a97bc6a95ff5d309f91e83a8bad6cee1ee139b9c2759f183dbbfb5d25",
+   "bytes": 1580544,
+   "durationSec": 8.96,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "their_too_strong_random_mid_fight_announcement_88_fhur.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "dont-stop-now-01",
+   "slug": "dont-stop-now",
+   "take": 1,
+   "text": "Don't stop now!",
+   "trigger": "continue",
+   "category": "continue",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-dont-stop-now-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-dont-stop-now-01.wav",
+   "sha256": "8508deeeb12e6c1c48e4a0333cbd394945db8b32926a3bea8075b0bdd1757d60",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "don_t_stop_now___continue_countdown__89_rkno.wav",
+    "don_t_stop_now___continue_countdown__90_hv9a.wav"
+   ],
+   "duplicateUploads": [
+    "don_t_stop_now___continue_countdown__90_hv9a.wav"
+   ]
+  },
+  {
+   "id": "hes-gonna-give-up-01",
+   "slug": "hes-gonna-give-up",
+   "take": 1,
+   "text": "He's gonna give up! (laughing)",
+   "trigger": "continue",
+   "category": "continue",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-hes-gonna-give-up-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-hes-gonna-give-up-01.wav",
+   "sha256": "a6869c4cf95f6024cd44580ed3d028af0bc8d6e60ae77c60de5143baf474588a",
+   "bytes": 790272,
+   "durationSec": 4.48,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "he_s_gonna_give_up___laugh__continue_countdown__91_vcas.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "times-up-01",
+   "slug": "times-up",
+   "take": 1,
+   "text": "Time's up!",
+   "trigger": "time-up",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-times-up-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-times-up-01.wav",
+   "sha256": "c547db3d1c73b3a597eca5f89111eaa698d2ed1b357e93ac8c81108729594d34",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "times_up__time_over__92_tox5.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "continue-count-01",
+   "slug": "continue-count",
+   "take": 1,
+   "text": "1... 2... 3... 4... 5... 6... 7... 8... 9... 10",
+   "trigger": "continue-count",
+   "category": "continue",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-continue-count-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-continue-count-01.wav",
+   "sha256": "19c2086fca7f59e25e0735892cc9d44e035ffdf80cba479e8d1a4b290d3e86d4",
+   "bytes": 3612672,
+   "durationSec": 20.48,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "10_count__continue_countdown_actual_count__93_hbph.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "continue-01",
+   "slug": "continue",
+   "take": 1,
+   "text": "Continue?",
+   "trigger": "continue",
+   "category": "continue",
+   "priority": 85,
+   "file": "assets/voices/announcer/announcer-continue-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-continue-01.wav",
+   "sha256": "1fc35b5affdd77e389e7ad3361404297caa12fda21cfd044038e5754ead3d185",
+   "bytes": 395136,
+   "durationSec": 2.24,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "continue__continue_countdown__94_28h8.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "nobody-believed-01",
+   "slug": "nobody-believed",
+   "take": 1,
+   "text": "Everybody rumored. Nobody believed. But you see... It's true!",
+   "trigger": "intro",
+   "category": "intro",
+   "priority": 60,
+   "file": "assets/voices/announcer/announcer-nobody-believed-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-nobody-believed-01.wav",
+   "sha256": "9e83d88db0bd76272a83de27797e4b84efcc43e3b815ae7a7669974148779069",
+   "bytes": 1806336,
+   "durationSec": 10.24,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "nobody_believed_but_you_see_it_s_true_95_4vq4.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "growl-02",
+   "slug": "growl",
+   "take": 2,
+   "text": "(growling)",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-growl-02.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-growl-02.wav",
+   "sha256": "2181b71c1a8d04ebc781d2c23cc802dce88d3a8a515974e5d5c71ba49d8f88c6",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "growling_2_random_announcer_96_8jr3.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "unstoppable-01",
+   "slug": "unstoppable",
+   "take": 1,
+   "text": "Unstoppable!",
+   "trigger": "combo",
+   "category": "combo",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-unstoppable-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-unstoppable-01.wav",
+   "sha256": "8edf3d233d2b66d0202895fa2e08836ccfb2158cdb9842ead965aff49dff1ba0",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "unstoppable_______combo__97_v0xu.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "beautiful-combo-01",
+   "slug": "beautiful-combo",
+   "take": 1,
+   "text": "Beautiful!",
+   "trigger": "combo",
+   "category": "combo",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-beautiful-combo-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-beautiful-combo-01.wav",
+   "sha256": "e14604b2dcc1bc742fc308af3106ade40e9b03ad3c53afd9e4fb50fd37dd77f5",
+   "bytes": 677376,
+   "durationSec": 3.84,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "beautifulllllll______combo__98_ovp3.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "growl-03",
+   "slug": "growl",
+   "take": 3,
+   "text": "(growling)",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-growl-03.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-growl-03.wav",
+   "sha256": "d2144311b4799f7da9fcf58b0ef48efb82d26d1e53f068420825a72a89e23c9f",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "growling_3_random_announcer_99_mgks.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "stop-him-01",
+   "slug": "stop-him",
+   "take": 1,
+   "text": "Stop him!",
+   "trigger": "counter-hit",
+   "category": "counter_hit",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-stop-him-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-stop-him-01.wav",
+   "sha256": "bd8e2449b7196eb2d650240523aa1085a63001bd4ca571374cdf98c36b062411",
+   "bytes": 451584,
+   "durationSec": 2.56,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "stop_him___counter_hit__100_jnlr.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "hurry-01",
+   "slug": "hurry",
+   "take": 1,
+   "text": "Hurry! Time's running out!",
+   "trigger": "time-low",
+   "category": "time_low",
+   "priority": 75,
+   "file": "assets/voices/announcer/announcer-hurry-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-hurry-01.wav",
+   "sha256": "cf90c0ff59b74d1b9123892004cbfe58a5b8e7469b0d1043a1a2b06394728327",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "hurry___times_running_out__101_ue4n.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "calm-before-the-storm-01",
+   "slug": "calm-before-the-storm",
+   "take": 1,
+   "text": "The calm before the storm.",
+   "trigger": "near-death",
+   "category": "near_death",
+   "priority": 70,
+   "file": "assets/voices/announcer/announcer-calm-before-the-storm-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-calm-before-the-storm-01.wav",
+   "sha256": "c18afc347815be3314d071a482e259d91f563eed0d004a4fc52f366f192e6f66",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "calm_before_the_storm_near_death_announcement_102_juak.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "times-running-out-whisper-01",
+   "slug": "times-running-out-whisper",
+   "take": 1,
+   "text": "Time's running out...",
+   "trigger": "time-low",
+   "category": "time_low",
+   "priority": 75,
+   "file": "assets/voices/announcer/announcer-times-running-out-whisper-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-times-running-out-whisper-01.wav",
+   "sha256": "53ba26cc5f1c846cc5b44031a380282342f2e9b7f4aa0203a46ebd11888da84d",
+   "bytes": 846720,
+   "durationSec": 4.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "times_running_out_whisper__times_running_out__103_0y3f.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "look-at-their-faces-01",
+   "slug": "look-at-their-faces",
+   "take": 1,
+   "text": "Look at their faces!",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-look-at-their-faces-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-look-at-their-faces-01.wav",
+   "sha256": "d3ecf0f284a25c06baba7a84f0ad537711e584bbe52ffdfe7cc5967bd6271da7",
+   "bytes": 733824,
+   "durationSec": 4.16,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "look_at_their_faces____random_announcement_104_iiky.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "theyre-dead-01",
+   "slug": "theyre-dead",
+   "take": 1,
+   "text": "They're dead!",
+   "trigger": "double-ko",
+   "category": "double_ko",
+   "priority": 95,
+   "file": "assets/voices/announcer/announcer-theyre-dead-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-theyre-dead-01.wav",
+   "sha256": "c9c77c595665ba3958a8af6a2694ec327bfefdacbbe29dbfa77f1e953ad6a5cf",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "their_dead___tie_double_ko_draw__105_w26s.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "quick-strike-question-01",
+   "slug": "quick-strike-question",
+   "take": 1,
+   "text": "Hmmm?",
+   "trigger": "quick-strike",
+   "category": "quick_strike",
+   "priority": 35,
+   "file": "assets/voices/announcer/announcer-quick-strike-question-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-quick-strike-question-01.wav",
+   "sha256": "0d9c4311619b67b20691157d50445428953ff19ed20fca812bf55ebc059153d4",
+   "bytes": 395136,
+   "durationSec": 2.24,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "hmmm_quick_strike_question_106_4kdn.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "quick-strike-question-02",
+   "slug": "quick-strike-question",
+   "take": 2,
+   "text": "Ahhh?",
+   "trigger": "quick-strike",
+   "category": "quick_strike",
+   "priority": 35,
+   "file": "assets/voices/announcer/announcer-quick-strike-question-02.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-quick-strike-question-02.wav",
+   "sha256": "31d36e2a50cb81fa32f74cc7e0aa742ce4acc17cd7eaaf923db3ecc3bbf958eb",
+   "bytes": 451584,
+   "durationSec": 2.56,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "ahhh_quick_strike_question_107_spvo.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "quick-strike-question-03",
+   "slug": "quick-strike-question",
+   "take": 3,
+   "text": "Oh?",
+   "trigger": "quick-strike",
+   "category": "quick_strike",
+   "priority": 35,
+   "file": "assets/voices/announcer/announcer-quick-strike-question-03.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-quick-strike-question-03.wav",
+   "sha256": "02a8c2e1234de0c496bb20249b21403fc33867f5be19aa6eb169cad3b93411a8",
+   "bytes": 395136,
+   "durationSec": 2.24,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "oh_quick_strike_question_108_5fdc.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "didnt-see-that-coming-01",
+   "slug": "didnt-see-that-coming",
+   "take": 1,
+   "text": "Didn't see that coming?",
+   "trigger": "quick-strike",
+   "category": "quick_strike",
+   "priority": 35,
+   "file": "assets/voices/announcer/announcer-didnt-see-that-coming-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-didnt-see-that-coming-01.wav",
+   "sha256": "9d4d45f0542ee78c2cb21f0c4ef4f042ec6202d3d151faf219334938a030e5e3",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "didn_t_see_that_coming_quick_strike_question_109_tjgc.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "heart-beating-01",
+   "slug": "heart-beating",
+   "take": 1,
+   "text": "You can feel your heart beating out of your chest.",
+   "trigger": "random-comment",
+   "category": "random_comment",
+   "priority": 30,
+   "file": "assets/voices/announcer/announcer-heart-beating-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-heart-beating-01.wav",
+   "sha256": "28af4aac1de24a0e4d967d2e9ca45042bd701849e1e1a3f4e90e06dd22f5d426",
+   "bytes": 846720,
+   "durationSec": 4.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "you_can_feel_your_heart_beating_out_of_random_line_110_twdv.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "keep-swinging-01",
+   "slug": "keep-swinging",
+   "take": 1,
+   "text": "Keep swinging!",
+   "trigger": "combo",
+   "category": "combo",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-keep-swinging-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-keep-swinging-01.wav",
+   "sha256": "05c1592c21e4281e3071ac2f8624156e82a07671f3a3230ec9878f947ebb0453",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "keep_swinging__combo_111_0bps.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "kill-him-01",
+   "slug": "kill-him",
+   "take": 1,
+   "text": "Kill him!",
+   "trigger": "big-damage",
+   "category": "big_damage",
+   "priority": 55,
+   "file": "assets/voices/announcer/announcer-kill-him-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-kill-him-01.wav",
+   "sha256": "d8558dd69c95091f80bac2c2397ae29f36f0269d40ab20190c10f0508b29731c",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "kill_himmmm__big_damage_112_v2w1.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "do-it-01",
+   "slug": "do-it",
+   "take": 1,
+   "text": "Do it!",
+   "trigger": "big-damage",
+   "category": "big_damage",
+   "priority": 55,
+   "file": "assets/voices/announcer/announcer-do-it-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-do-it-01.wav",
+   "sha256": "23709d2b71dd1d3b9aa7c873589a3a136f1267acd1283a10173dce7c5853b7a1",
+   "bytes": 451584,
+   "durationSec": 2.56,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "do_it__big_damage_113_vn61.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "yesss-01",
+   "slug": "yesss",
+   "take": 1,
+   "text": "Yesss!",
+   "trigger": "big-damage",
+   "category": "big_damage",
+   "priority": 55,
+   "file": "assets/voices/announcer/announcer-yesss-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-yesss-01.wav",
+   "sha256": "3769fd10b968cf4b19f4ececb6c9ad68ad9a6efd4df84f22967c12519649a9de",
+   "bytes": 508032,
+   "durationSec": 2.88,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "yesssss_____big_damage_114_kanc.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "get-them-02",
+   "slug": "get-them",
+   "take": 2,
+   "text": "Get them!",
+   "trigger": "big-damage",
+   "category": "big_damage",
+   "priority": 55,
+   "file": "assets/voices/announcer/announcer-get-them-02.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-get-them-02.wav",
+   "sha256": "74260bef19115f8bc7346f15c85fdd094111e3910884b916bd5cb5664dd237a0",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "get_them__big_damage_115_tmdh.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "about-to-explode-01",
+   "slug": "about-to-explode",
+   "take": 1,
+   "text": "He's about to explode!",
+   "trigger": "hype",
+   "category": "hype",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-about-to-explode-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-about-to-explode-01.wav",
+   "sha256": "957969c560062e8c5086bdd5c4c1bb1bcc36a26e63ae491d3a35abcbd99bb5d8",
+   "bytes": 846720,
+   "durationSec": 4.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "he_s_about_to_explode__random_announcement_116_3exc.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "making-a-comeback-01",
+   "slug": "making-a-comeback",
+   "take": 1,
+   "text": "He's making a comeback!",
+   "trigger": "comeback",
+   "category": "comeback",
+   "priority": 65,
+   "file": "assets/voices/announcer/announcer-making-a-comeback-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-making-a-comeback-01.wav",
+   "sha256": "7e4116d632b2471162944478aa9eec0d340edc4840c41e8fb88b3e79e7e5d264",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "he_s_making_a_comeback_comeback_117_995j.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "gettin-groovy-01",
+   "slug": "gettin-groovy",
+   "take": 1,
+   "text": "It's gettin' groovy!",
+   "trigger": "groove-select",
+   "category": "groove",
+   "priority": 50,
+   "file": "assets/voices/announcer/announcer-gettin-groovy-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-gettin-groovy-01.wav",
+   "sha256": "c77d081de9957c8ba9024f634979b56db5b44f3b61c0f9126e0c62602c0719e7",
+   "bytes": 677376,
+   "durationSec": 3.84,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "it_s_gettin_groovyyyy______118_1mdb.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "go-for-broke-01",
+   "slug": "go-for-broke",
+   "take": 1,
+   "text": "Go for broke!",
+   "trigger": "fight",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-go-for-broke-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-go-for-broke-01.wav",
+   "sha256": "f5b53b5dc68a00cffad5e95a4be5a8773f25479f835a5dbe197a7fd9004c3391",
+   "bytes": 677376,
+   "durationSec": 3.84,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "go_for_broke__119_isb0.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "perfect-02",
+   "slug": "perfect",
+   "take": 2,
+   "text": "Perfect!",
+   "trigger": "perfect",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-perfect-02.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-perfect-02.wav",
+   "sha256": "fa890081ce405e878905e23442ff588c8a57668821d6fd2ab993d6bb2edf73e4",
+   "bytes": 620928,
+   "durationSec": 3.52,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "perfect_2_120_wzhx.wav"
+   ],
+   "duplicateUploads": []
+  },
+  {
+   "id": "flawless-01",
+   "slug": "flawless",
+   "take": 1,
+   "text": "Flawless!",
+   "trigger": "perfect",
+   "category": "match_flow",
+   "priority": 100,
+   "file": "assets/voices/announcer/announcer-flawless-01.wav",
+   "repoPath": "game/assets/voices/announcer/announcer-flawless-01.wav",
+   "sha256": "739f2a8d3503b330fd54fd0ae0c82ac09868375c183326722a7872543d5ae249",
+   "bytes": 564480,
+   "durationSec": 3.2,
+   "sampleRate": 44100,
+   "channels": 2,
+   "status": "recorded",
+   "sourceUploads": [
+    "flawlessss____121_lkfp.wav"
+   ],
+   "duplicateUploads": []
   }
  ],
  "toRecord": [
-  {
-   "id": "to-record-menu-welcome",
-   "trigger": "menu",
-   "text": "Welcome to Western Heart!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
   {
    "id": "to-record-menu-main",
    "trigger": "menu",
@@ -1405,93 +2596,9 @@
    "file": null
   },
   {
-   "id": "to-record-final-round",
-   "trigger": "final-round",
-   "text": "Final Round",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-time-up",
-   "trigger": "time-up",
-   "text": "Time Up",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-draw",
-   "trigger": "draw",
-   "text": "Draw",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-double-ko",
-   "trigger": "double-ko",
-   "text": "Double K.O.",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-new-challenger",
-   "trigger": "new-challenger",
-   "text": "A new challenger approaches!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-continue",
-   "trigger": "continue",
-   "text": "Continue?",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-continue-countdown",
-   "trigger": "continue",
-   "text": "9... 8... 7...",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
    "id": "to-record-game-over",
    "trigger": "game-over",
    "text": "Game over",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-first-attack",
-   "trigger": "first-attack",
-   "text": "First attack!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-big-damage",
-   "trigger": "big-damage",
-   "text": "Massive damage!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-combo",
-   "trigger": "combo",
-   "text": "What a combo!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-comeback",
-   "trigger": "comeback",
-   "text": "What a comeback!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-time-low",
-   "trigger": "time-low",
-   "text": "Time is running out!",
    "status": "not-yet-recorded",
    "file": null
   },
@@ -1506,20 +2613,6 @@
    "id": "to-record-match-point",
    "trigger": "match-point",
    "text": "Match point!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-flawless",
-   "trigger": "perfect",
-   "text": "Flawless!",
-   "status": "not-yet-recorded",
-   "file": null
-  },
-  {
-   "id": "to-record-counter-hit",
-   "trigger": "counter-hit",
-   "text": "Counter hit!",
    "status": "not-yet-recorded",
    "file": null
   },
@@ -1578,6 +2671,267 @@
    "text": "Try again!",
    "status": "not-yet-recorded",
    "file": null
+  },
+  {
+   "id": "to-record-finish-him",
+   "trigger": "finish-prompt",
+   "text": "Finish him!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-named-finisher",
+   "trigger": "finisher",
+   "text": "(named finisher call)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-mercy",
+   "trigger": "mercy",
+   "text": "Mercy!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-spare-him",
+   "trigger": "mercy",
+   "text": "Spare him!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-flawless-victory",
+   "trigger": "perfect",
+   "text": "Flawless victory!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-test-your-might",
+   "trigger": "bonus",
+   "text": "Test your might!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-character-name-calls",
+   "trigger": "character-select",
+   "text": "(character name calls)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-enter-your-name",
+   "trigger": "enter-name",
+   "text": "Enter your name",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-alpha-motivational",
+   "trigger": "random-comment",
+   "text": "(SF Alpha motivational randoms)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-double",
+   "trigger": "combo",
+   "text": "Double combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-triple",
+   "trigger": "combo",
+   "text": "Triple combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-super",
+   "trigger": "combo",
+   "text": "Super combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-hyper",
+   "trigger": "combo",
+   "text": "Hyper combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-brutal",
+   "trigger": "combo",
+   "text": "Brutal combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-master",
+   "trigger": "combo",
+   "text": "Master combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-killer",
+   "trigger": "combo",
+   "text": "Killer combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-ultra",
+   "trigger": "combo",
+   "text": "Ultra combo!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-combo-breaker",
+   "trigger": "combo-breaker",
+   "text": "Combo breaker!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-supreme-victory",
+   "trigger": "winner",
+   "text": "Supreme victory!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-stage-of-history",
+   "trigger": "stage-intro",
+   "text": "Welcome to the stage of history!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-heaven-or-hell",
+   "trigger": "pre-fight",
+   "text": "Heaven or hell \u2014 duel!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-pin-count",
+   "trigger": "pin-count",
+   "text": "1... 2... 3!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-rope-break",
+   "trigger": "rope-break",
+   "text": "Rope break!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-submission",
+   "trigger": "submission",
+   "text": "Submission!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-tap-out",
+   "trigger": "submission",
+   "text": "Tap out!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-count-out",
+   "trigger": "count-out",
+   "text": "Count out!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-launcher",
+   "trigger": "launcher",
+   "text": "Launcher!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-juggle",
+   "trigger": "juggle",
+   "text": "Juggle!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-wall-splat",
+   "trigger": "wall-splat",
+   "text": "Wall splat!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-ring-out",
+   "trigger": "ring-out",
+   "text": "Ring out!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-rage-full",
+   "trigger": "rage-full",
+   "text": "Rage full!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-both-low",
+   "trigger": "near-death",
+   "text": "One hit left for both!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-victory-speech",
+   "trigger": "winner",
+   "text": "(victory speech)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-select-long-speech",
+   "trigger": "character-select",
+   "text": "(character-select long speech)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-choose-fighter-style",
+   "trigger": "character-select",
+   "text": "Choose your fighter \u2014 choose your style!",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-sun-ra-cosmic",
+   "trigger": "sun-ra-secret",
+   "text": "(Sun Ra cosmic narrator lines \u2014 later, secret)",
+   "status": "not-yet-recorded",
+   "file": null
+  },
+  {
+   "id": "to-record-sun-ra-holder",
+   "trigger": "sun-ra-secret",
+   "text": "(holder of the games \u2014 later, secret)",
+   "status": "not-yet-recorded",
+   "file": null
   }
- ]
+ ],
+ "internalCanon": "SECRET in-fiction canon (owner 2026-12-21 00:50 CST, internal only, not a public reveal): the announcer voice is secretly Sun Ra \u2014 narrator and holder of the games, the one running the game; technically Sun Ra saying all of it. More Sun Ra lines later.",
+ "nextBattleNote": "Owner correction: are-you-ready-for-this / what-a-rush / have-what-it-takes pre-fight pool IS the get-ready-for-the-next-battle equivalent; no separate to-record slot."
 }
