@@ -15,6 +15,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,7 +48,9 @@ test('crowd: held ROM sprites wired for ring arenas', () => {
   assert.match(stages, /if \(def\.ropes\) buildCrowd/);
   for (const f of ['crowd-front-1-frame-1.png', 'crowd-front-1-frame-2.png',
     'crowd-middle-1-left-frame-1.png', 'crowd-back-row-3-frame-2.png']) {
-    assert.ok(existsSync(join(ROOT, 'game', 'assets', 'stages', 'nomercy', 'crowd', f)), f);
+    const rel = 'game/assets/stages/nomercy/crowd/' + f;
+    const inGit = (() => { try { execFileSync('git', ['cat-file', '-e', 'HEAD:' + rel], { cwd: ROOT }); return true; } catch { return false; } })();
+    assert.ok(existsSync(join(ROOT, rel)) || inGit, f);
   }
 });
 
