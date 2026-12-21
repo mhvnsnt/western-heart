@@ -4,7 +4,7 @@
 
 **44 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 22 · ⏳ running: 0 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 44 are drafts)
 
-_Generated 2026-12-21 20:56 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-21 20:57 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -18,7 +18,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 🔴 failing | [#1950](https://github.com/mhvnsnt/western-heart/pull/1950) Board item 7: roster 84/84 selectable verified (owner correction 14:22 CST) | ready | mhvnsnt / `muse/wh-roster-84-verify-20261221` | `1e5855b` | `main` | ✅ | ✅ | ✅ | ⊘ | 6✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-21 20:54 UTC |
 | 🔴 failing | [#1949](https://github.com/mhvnsnt/western-heart/pull/1949) Arena+roster gate: rig/unrigged gate, UR lit shell, measured denominators (items 5+7) | ready | mhvnsnt / `lane-arena-test-20261221` | `ba6f9a3` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 1❌ 4⏳ | mergeable (unstable) | 2026-12-21 20:54 UTC |
-| 🔴 failing | [#1945](https://github.com/mhvnsnt/western-heart/pull/1945) Proof invalid + rig gate: board item2 0% fight-proven, unrigged attires never fielded, ste | ready | mhvnsnt / `muse/wh-proof-rig-gate-20261221` | `65978d8` | `main` | ✅ | ✅ | ✅ | ❌ | 3✅ 8⏳ | mergeable (blocked) | 2026-12-21 20:49 UTC |
+| 🔴 failing | [#1945](https://github.com/mhvnsnt/western-heart/pull/1945) Proof invalid + rig gate: board item2 0% fight-proven, unrigged attires never fielded, ste | ready | mhvnsnt / `muse/wh-proof-rig-gate-20261221` | `65978d8` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 1❌ 5⏳ | mergeable (blocked) | 2026-12-21 20:49 UTC |
 | 🔴 failing | [#1942](https://github.com/mhvnsnt/western-heart/pull/1942) Announcer: land full vocal-chain demo in proof/ (104 clips) | ready | mhvnsnt / `announcer-chain-full-demo-20261221` | `7e1dd8e` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 1❌ 1⏳ | mergeable (unstable) | 2026-12-21 20:55 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
