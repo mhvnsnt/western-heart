@@ -26,7 +26,7 @@ const SETTINGS_KEY = 'wh_settings_v1';
 export const DEFAULT_SETTINGS = {
   master: 0.9, music: 0.28, sfx: 0.85,
   muted: false, quality: 'high', hints: true,
-  soundOn: true, jukebox: 'default',
+  soundOn: true, jukebox: 'default', announcerChain: false,
   // Lane 3 UI gaps (Gap 14 / Gap 21): T7 5.10 tournament lock +
   // streaming mode toggles, in-fight frame overlay toggle.
   frameOverlay: false, tournamentLock: false, streamingMode: false,
@@ -324,6 +324,7 @@ export function openOptions() {
     [['low', 'LOW'], ['med', 'MED'], ['high', 'HIGH']]), back);
   sheet.insertBefore(toggleRow('MUTE ALL', 'muted'), back);
   sheet.insertBefore(toggleRow('SOUND', 'soundOn'), back);
+  sheet.insertBefore(toggleRow('ANNOUNCER VOCAL CHAIN', 'announcerChain'), back);
   sheet.insertBefore(segRow('JUKEBOX', 'jukebox',
     [['default', 'STAGE ROTATION'], ['cape-jones', 'CAPE JONES'], ['nosferatu', 'NOSFERATU']]), back);
   sheet.insertBefore(toggleRow('CONTROL HINTS', 'hints'), back);

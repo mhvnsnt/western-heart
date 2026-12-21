@@ -121,7 +121,7 @@ class VoiceEngine {
     if (!this.enabled || !fighterId || !trigger) return;
     this._resolveClip(fighterId, trigger, variantIdx).then(clip => {
       if (!clip) return;
-      this._speak(fighterId, clip, SUBTITLED_TRIGGERS.has(trigger) ? clip.text : '');
+      this._speak(fighterId, fighterId === 'announcer' ? this._announcerVariant(clip) : clip, SUBTITLED_TRIGGERS.has(trigger) ? clip.text : '');
     }).catch(() => {});
   }
 
@@ -135,9 +135,21 @@ class VoiceEngine {
 
   /* Announcer director (2026-12-21 owner pack): play one exact clip
      chosen by game/js/announcer.js shuffle-bag pools. */
+  /* Announcer vocal chain toggle (owner 2026-12-21): default OFF =
+     plain original voice exactly as recorded; ON swaps playback to
+     the processed announcer-chain/ variant (manifest chainFile).
+     Read live from settings so the toggle switches without reload. */
+  _announcerVariant(clip) {
+    try {
+      const s = JSON.parse(localStorage.getItem('wh_settings_v1') || '{}');
+      if (s.announcerChain && clip && clip.chainFile) return { ...clip, file: clip.chainFile };
+    } catch (e) {}
+    return clip;
+  }
+
   announceClip(clip) {
     if (!this.enabled || !clip) return;
-    this._speak('announcer', clip, '').catch(() => {});
+    this._speak('announcer', this._announcerVariant(clip), '').catch(() => {});
   }
 
   /* Match-flow lines interrupt random commentary (CvS2 rule). */
