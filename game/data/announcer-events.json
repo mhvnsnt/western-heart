@@ -2,7 +2,7 @@
  "version": 2,
  "manifest": "game/data/voices/announcer.json",
  "engine": "game/js/announcer.js AnnouncerDirector + game/js/voice.js announceClip()",
- "rule": "Announcer calls ONLY. Owner-recorded pack 2026-12-21 (CvS2 Mark of the Millennium model). See docs/ANNOUNCER-PACK-20261221.md.",
+ "rule": "Announcer calls ONLY. Owner-recorded pack 2026-12-21 (CvS2 Mark of the Millennium). Full trigger pools in manifest pools; see docs/ANNOUNCER-PACK-20261221.md.",
  "counts": {
   "uploads": 69,
   "uniqueHashes": 53,
@@ -44,23 +44,176 @@
    "hard-hit": 9
   }
  },
+ "pools": {
+  "perfect": [
+   "perfect-01"
+  ],
+  "fight": [
+   "fight-01"
+  ],
+  "round-1": [
+   "round-1-01"
+  ],
+  "round-2": [
+   "round-2-01"
+  ],
+  "round-3": [
+   "round-3-01"
+  ],
+  "round-4": [
+   "round-4-01"
+  ],
+  "round-5": [
+   "round-5-01"
+  ],
+  "you-lose": [
+   "you-lose-01",
+   "you-lose-02"
+  ],
+  "ko": [
+   "ko-01"
+  ],
+  "sudden-death": [
+   "sudden-death-01"
+  ],
+  "powerful-hit": [
+   "aggressive-laugh-01"
+  ],
+  "random-comment": [
+   "violent-laughter-01",
+   "growl-01",
+   "aw-shit-01",
+   "round-laugh-01"
+  ],
+  "kill-ko": [
+   "annihilated-01",
+   "killshot-01"
+  ],
+  "clean-hit": [
+   "amazing-01",
+   "wonderful-01",
+   "phenomenal-01"
+  ],
+  "near-death": [
+   "conclude-this-01",
+   "destroy-them-01",
+   "bury-them-01",
+   "six-feet-under-01",
+   "take-him-to-the-grave-01",
+   "end-this-01",
+   "end-them-01",
+   "get-them-01",
+   "kill-them-01",
+   "its-over-01",
+   "its-over-02",
+   "its-over-03"
+  ],
+  "hype": [
+   "best-fight-ever-seen-01",
+   "fight-of-the-millennia-01",
+   "fight-of-the-century-01"
+  ],
+  "missed-counter": [
+   "pay-the-price-01"
+  ],
+  "pre-fight": [
+   "have-what-it-takes-01",
+   "have-what-it-takes-02",
+   "have-what-it-takes-03"
+  ],
+  "critical-hit": [
+   "killer-01",
+   "critical-01"
+  ],
+  "you-win": [
+   "you-win-01"
+  ],
+  "winner": [
+   "winner-01"
+  ],
+  "hard-hit": [
+   "devastating-01",
+   "oh-my-god-01",
+   "holy-shit-01",
+   "oh-damn-01",
+   "banger-01",
+   "secret-maneuver-01",
+   "holy-fuck-01",
+   "oh-damn-02",
+   "holy-shit-02"
+  ],
+  "hit-reaction": [
+   "amazing-01",
+   "wonderful-01",
+   "phenomenal-01",
+   "devastating-01",
+   "oh-my-god-01",
+   "holy-shit-01",
+   "oh-damn-01",
+   "banger-01",
+   "secret-maneuver-01",
+   "holy-fuck-01",
+   "oh-damn-02",
+   "holy-shit-02"
+  ],
+  "advantage": [
+   "best-fight-ever-seen-01",
+   "fight-of-the-millennia-01",
+   "fight-of-the-century-01",
+   "aggressive-laugh-01"
+  ]
+ },
  "events": {
-  "perfect": {
-   "trigger": "perfect",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
+  "round-start": {
+   "description": "Round call; deciding both-match-point round uses sudden-death in game.js.",
+   "trigger": "round-N / final-round",
    "clips": [
     {
-     "clipId": "perfect-01",
-     "trigger": "perfect",
-     "text": "Perfect!",
+     "clipId": "round-1",
+     "trigger": "round-1",
+     "text": "Round 1",
      "status": "recorded",
-     "file": "assets/voices/announcer/announcer-perfect-01.wav"
+     "file": "assets/voices/announcer/announcer-round-1-01.wav"
+    },
+    {
+     "clipId": "round-2",
+     "trigger": "round-2",
+     "text": "Round 2",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-2-01.wav"
+    },
+    {
+     "clipId": "round-3",
+     "trigger": "round-3",
+     "text": "Round 3",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-3-01.wav"
+    },
+    {
+     "clipId": "round-4",
+     "trigger": "round-4",
+     "text": "Round 4",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-4-01.wav"
+    },
+    {
+     "clipId": "round-5",
+     "trigger": "round-5",
+     "text": "Round 5",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-5-01.wav"
+    },
+    {
+     "clipId": "final-round",
+     "trigger": "final-round",
+     "text": "Final Round",
+     "status": "placeholder"
     }
-   ]
+   ],
+   "audioStatus": "recorded \u2014 owner pack 2026-12-21 (final-round to-record)"
   },
   "fight": {
    "trigger": "fight",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
    "clips": [
     {
      "clipId": "fight-01",
@@ -69,96 +222,11 @@
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-fight-01.wav"
     }
-   ]
-  },
-  "round-1": {
-   "trigger": "round-1",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "round-1-01",
-     "trigger": "round-1",
-     "text": "Round 1",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-1-01.wav"
-    }
-   ]
-  },
-  "round-2": {
-   "trigger": "round-2",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "round-2-01",
-     "trigger": "round-2",
-     "text": "Round 2",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-2-01.wav"
-    }
-   ]
-  },
-  "round-3": {
-   "trigger": "round-3",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "round-3-01",
-     "trigger": "round-3",
-     "text": "Round 3",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-3-01.wav"
-    }
-   ]
-  },
-  "round-4": {
-   "trigger": "round-4",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "round-4-01",
-     "trigger": "round-4",
-     "text": "Round 4",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-4-01.wav"
-    }
-   ]
-  },
-  "round-5": {
-   "trigger": "round-5",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "round-5-01",
-     "trigger": "round-5",
-     "text": "Round 5",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-5-01.wav"
-    }
-   ]
-  },
-  "you-lose": {
-   "trigger": "you-lose",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "you-lose-01",
-     "trigger": "you-lose",
-     "text": "You lose",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-you-lose-01.wav"
-    },
-    {
-     "clipId": "you-lose-02",
-     "trigger": "you-lose",
-     "text": "You lose",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-you-lose-02.wav"
-    }
-   ]
+   ],
+   "audioStatus": "recorded"
   },
   "ko": {
    "trigger": "ko",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
    "clips": [
     {
      "clipId": "ko-01",
@@ -167,295 +235,60 @@
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-ko-01.wav"
     }
-   ]
+   ],
+   "audioStatus": "recorded"
   },
-  "sudden-death": {
-   "trigger": "sudden-death",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
+  "double-ko": {
+   "trigger": "double-ko",
    "clips": [
     {
-     "clipId": "sudden-death-01",
-     "trigger": "sudden-death",
-     "text": "Sudden Death",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-sudden-death-01.wav"
+     "clipId": "double-ko-01",
+     "trigger": "double-ko",
+     "text": "Double K.O.",
+     "status": "placeholder"
     }
-   ]
+   ],
+   "audioStatus": "not-yet-recorded"
   },
-  "powerful-hit": {
-   "trigger": "powerful-hit",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
+  "perfect": {
+   "trigger": "perfect",
    "clips": [
     {
-     "clipId": "aggressive-laugh-01",
-     "trigger": "powerful-hit",
-     "text": "(aggressive laughing)",
+     "clipId": "perfect-01",
+     "trigger": "perfect",
+     "text": "Perfect!",
      "status": "recorded",
-     "file": "assets/voices/announcer/announcer-aggressive-laugh-01.wav"
+     "file": "assets/voices/announcer/announcer-perfect-01.wav"
     }
-   ]
+   ],
+   "audioStatus": "recorded"
   },
-  "random-comment": {
-   "trigger": "random-comment",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
+  "time-up": {
+   "trigger": "time-up",
    "clips": [
     {
-     "clipId": "violent-laughter-01",
-     "trigger": "random-comment",
-     "text": "(violent laughter)",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-violent-laughter-01.wav"
-    },
-    {
-     "clipId": "growl-01",
-     "trigger": "random-comment",
-     "text": "Argh! Arghhh!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-growl-01.wav"
-    },
-    {
-     "clipId": "aw-shit-01",
-     "trigger": "random-comment",
-     "text": "Aw shit!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-aw-shit-01.wav"
-    },
-    {
-     "clipId": "round-laugh-01",
-     "trigger": "random-comment",
-     "text": "(laughing)",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-round-laugh-01.wav"
+     "clipId": "time-up-01",
+     "trigger": "time-up",
+     "text": "Time Up",
+     "status": "placeholder"
     }
-   ]
+   ],
+   "audioStatus": "not-yet-recorded"
   },
-  "kill-ko": {
-   "trigger": "kill-ko",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
+  "draw": {
+   "trigger": "draw",
    "clips": [
     {
-     "clipId": "annihilated-01",
-     "trigger": "kill-ko",
-     "text": "Annihilated!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-annihilated-01.wav"
-    },
-    {
-     "clipId": "killshot-01",
-     "trigger": "kill-ko",
-     "text": "Killshot!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-killshot-01.wav"
+     "clipId": "draw-01",
+     "trigger": "draw",
+     "text": "Draw",
+     "status": "placeholder"
     }
-   ]
+   ],
+   "audioStatus": "not-yet-recorded"
   },
-  "clean-hit": {
-   "trigger": "clean-hit",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "amazing-01",
-     "trigger": "clean-hit",
-     "text": "Amazing!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-amazing-01.wav"
-    },
-    {
-     "clipId": "wonderful-01",
-     "trigger": "clean-hit",
-     "text": "Wonderful!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-wonderful-01.wav"
-    },
-    {
-     "clipId": "phenomenal-01",
-     "trigger": "clean-hit",
-     "text": "Phenomenal!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-phenomenal-01.wav"
-    }
-   ]
-  },
-  "near-death": {
-   "trigger": "near-death",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "conclude-this-01",
-     "trigger": "near-death",
-     "text": "Conclude this!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-conclude-this-01.wav"
-    },
-    {
-     "clipId": "destroy-them-01",
-     "trigger": "near-death",
-     "text": "Destroy them!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-destroy-them-01.wav"
-    },
-    {
-     "clipId": "bury-them-01",
-     "trigger": "near-death",
-     "text": "Bury them!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-bury-them-01.wav"
-    },
-    {
-     "clipId": "six-feet-under-01",
-     "trigger": "near-death",
-     "text": "Six feet under!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-six-feet-under-01.wav"
-    },
-    {
-     "clipId": "take-him-to-the-grave-01",
-     "trigger": "near-death",
-     "text": "Take him to the grave!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-take-him-to-the-grave-01.wav"
-    },
-    {
-     "clipId": "end-this-01",
-     "trigger": "near-death",
-     "text": "End this!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-end-this-01.wav"
-    },
-    {
-     "clipId": "end-them-01",
-     "trigger": "near-death",
-     "text": "End them!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-end-them-01.wav"
-    },
-    {
-     "clipId": "get-them-01",
-     "trigger": "near-death",
-     "text": "Get them!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-get-them-01.wav"
-    },
-    {
-     "clipId": "kill-them-01",
-     "trigger": "near-death",
-     "text": "Kill them!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-kill-them-01.wav"
-    },
-    {
-     "clipId": "its-over-01",
-     "trigger": "near-death",
-     "text": "It's over!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-its-over-01.wav"
-    },
-    {
-     "clipId": "its-over-02",
-     "trigger": "near-death",
-     "text": "It's over!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-its-over-02.wav"
-    },
-    {
-     "clipId": "its-over-03",
-     "trigger": "near-death",
-     "text": "It's over!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-its-over-03.wav"
-    }
-   ]
-  },
-  "hype": {
-   "trigger": "hype",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "best-fight-ever-seen-01",
-     "trigger": "hype",
-     "text": "This may be the best fight I've ever seen!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-best-fight-ever-seen-01.wav"
-    },
-    {
-     "clipId": "fight-of-the-millennia-01",
-     "trigger": "hype",
-     "text": "This is the fight of the millennia!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-fight-of-the-millennia-01.wav"
-    },
-    {
-     "clipId": "fight-of-the-century-01",
-     "trigger": "hype",
-     "text": "This is the fight of the century!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-fight-of-the-century-01.wav"
-    }
-   ]
-  },
-  "missed-counter": {
-   "trigger": "missed-counter",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "pay-the-price-01",
-     "trigger": "missed-counter",
-     "text": "It's time to pay the price!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-pay-the-price-01.wav"
-    }
-   ]
-  },
-  "pre-fight": {
-   "trigger": "pre-fight",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "have-what-it-takes-01",
-     "trigger": "pre-fight",
-     "text": "So you think you have what it takes?",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-have-what-it-takes-01.wav"
-    },
-    {
-     "clipId": "have-what-it-takes-02",
-     "trigger": "pre-fight",
-     "text": "Do you think you have what it takes?",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-have-what-it-takes-02.wav"
-    },
-    {
-     "clipId": "have-what-it-takes-03",
-     "trigger": "pre-fight",
-     "text": "You think you have what it takes?",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-have-what-it-takes-03.wav"
-    }
-   ]
-  },
-  "critical-hit": {
-   "trigger": "critical-hit",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "killer-01",
-     "trigger": "critical-hit",
-     "text": "Killer!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-killer-01.wav"
-    },
-    {
-     "clipId": "critical-01",
-     "trigger": "critical-hit",
-     "text": "Critical!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-critical-01.wav"
-    }
-   ]
-  },
-  "you-win": {
+  "win": {
    "trigger": "you-win",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
    "clips": [
     {
      "clipId": "you-win-01",
@@ -463,13 +296,7 @@
      "text": "You win!",
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-you-win-01.wav"
-    }
-   ]
-  },
-  "winner": {
-   "trigger": "winner",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
+    },
     {
      "clipId": "winner-01",
      "trigger": "winner",
@@ -477,305 +304,14 @@
      "status": "recorded",
      "file": "assets/voices/announcer/announcer-winner-01.wav"
     }
-   ]
-  },
-  "hard-hit": {
-   "trigger": "hard-hit",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "devastating-01",
-     "trigger": "hard-hit",
-     "text": "Devastating!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-devastating-01.wav"
-    },
-    {
-     "clipId": "oh-my-god-01",
-     "trigger": "hard-hit",
-     "text": "Oh my God!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-my-god-01.wav"
-    },
-    {
-     "clipId": "holy-shit-01",
-     "trigger": "hard-hit",
-     "text": "Holy shit!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-shit-01.wav"
-    },
-    {
-     "clipId": "oh-damn-01",
-     "trigger": "hard-hit",
-     "text": "Oh damn!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-damn-01.wav"
-    },
-    {
-     "clipId": "banger-01",
-     "trigger": "hard-hit",
-     "text": "Banger!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-banger-01.wav"
-    },
-    {
-     "clipId": "secret-maneuver-01",
-     "trigger": "hard-hit",
-     "text": "Secret maneuver!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-secret-maneuver-01.wav"
-    },
-    {
-     "clipId": "holy-fuck-01",
-     "trigger": "hard-hit",
-     "text": "Holy fuck!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-fuck-01.wav"
-    },
-    {
-     "clipId": "oh-damn-02",
-     "trigger": "hard-hit",
-     "text": "Oh damn!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-damn-02.wav"
-    },
-    {
-     "clipId": "holy-shit-02",
-     "trigger": "hard-hit",
-     "text": "Holy shit!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-shit-02.wav"
-    }
-   ]
-  },
-  "hit-reaction": {
-   "trigger": "hit-reaction",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "amazing-01",
-     "trigger": "hit-reaction",
-     "text": "Amazing!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-amazing-01.wav"
-    },
-    {
-     "clipId": "wonderful-01",
-     "trigger": "hit-reaction",
-     "text": "Wonderful!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-wonderful-01.wav"
-    },
-    {
-     "clipId": "phenomenal-01",
-     "trigger": "hit-reaction",
-     "text": "Phenomenal!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-phenomenal-01.wav"
-    },
-    {
-     "clipId": "devastating-01",
-     "trigger": "hit-reaction",
-     "text": "Devastating!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-devastating-01.wav"
-    },
-    {
-     "clipId": "oh-my-god-01",
-     "trigger": "hit-reaction",
-     "text": "Oh my God!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-my-god-01.wav"
-    },
-    {
-     "clipId": "holy-shit-01",
-     "trigger": "hit-reaction",
-     "text": "Holy shit!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-shit-01.wav"
-    },
-    {
-     "clipId": "oh-damn-01",
-     "trigger": "hit-reaction",
-     "text": "Oh damn!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-damn-01.wav"
-    },
-    {
-     "clipId": "banger-01",
-     "trigger": "hit-reaction",
-     "text": "Banger!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-banger-01.wav"
-    },
-    {
-     "clipId": "secret-maneuver-01",
-     "trigger": "hit-reaction",
-     "text": "Secret maneuver!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-secret-maneuver-01.wav"
-    },
-    {
-     "clipId": "holy-fuck-01",
-     "trigger": "hit-reaction",
-     "text": "Holy fuck!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-fuck-01.wav"
-    },
-    {
-     "clipId": "oh-damn-02",
-     "trigger": "hit-reaction",
-     "text": "Oh damn!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-oh-damn-02.wav"
-    },
-    {
-     "clipId": "holy-shit-02",
-     "trigger": "hit-reaction",
-     "text": "Holy shit!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-holy-shit-02.wav"
-    }
-   ]
-  },
-  "advantage": {
-   "trigger": "advantage",
-   "audioStatus": "recorded \u2014 owner pack 2026-12-21",
-   "clips": [
-    {
-     "clipId": "aggressive-laugh-01",
-     "trigger": "advantage",
-     "text": "(aggressive laughing)",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-aggressive-laugh-01.wav"
-    },
-    {
-     "clipId": "best-fight-ever-seen-01",
-     "trigger": "advantage",
-     "text": "This may be the best fight I've ever seen!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-best-fight-ever-seen-01.wav"
-    },
-    {
-     "clipId": "fight-of-the-millennia-01",
-     "trigger": "advantage",
-     "text": "This is the fight of the millennia!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-fight-of-the-millennia-01.wav"
-    },
-    {
-     "clipId": "fight-of-the-century-01",
-     "trigger": "advantage",
-     "text": "This is the fight of the century!",
-     "status": "recorded",
-     "file": "assets/voices/announcer/announcer-fight-of-the-century-01.wav"
-    }
-   ]
-  },
-  "menu": {
-   "trigger": "menu",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
+   ],
+   "audioStatus": "recorded"
   },
   "character-select": {
-   "trigger": "character-select",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "stage-select": {
-   "trigger": "stage-select",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "versus": {
-   "trigger": "versus",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "final-round": {
-   "trigger": "final-round",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "time-up": {
-   "trigger": "time-up",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "draw": {
-   "trigger": "draw",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "double-ko": {
-   "trigger": "double-ko",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "new-challenger": {
-   "trigger": "new-challenger",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "continue": {
-   "trigger": "continue",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "game-over": {
-   "trigger": "game-over",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "first-attack": {
-   "trigger": "first-attack",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "big-damage": {
-   "trigger": "big-damage",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "combo": {
-   "trigger": "combo",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "comeback": {
-   "trigger": "comeback",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "time-low": {
-   "trigger": "time-low",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "match-point": {
-   "trigger": "match-point",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "counter-hit": {
-   "trigger": "counter-hit",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "throw": {
-   "trigger": "throw",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "block": {
-   "trigger": "block",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
-  },
-  "whiff": {
-   "trigger": "whiff",
-   "audioStatus": "not-yet-recorded",
-   "clips": []
+   "trigger": null,
+   "clips": [],
+   "status": "needs-recording",
+   "audioStatus": "needs-recording \u2014 to-record slot in manifest"
   }
  }
 }
