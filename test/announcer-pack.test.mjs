@@ -50,4 +50,24 @@ ok(d.trigger('no-such-trigger') === null, 'unknown trigger is a silent no-op');
 if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }
 console.log('announcer-pack: all ok');
 
+// Vocal chain variant + toggle (owner 2026-12-21 03:14 CST)
+ok(man.clips.every(c => c.chainFile && c.chainRepoPath && c.chainSha256), 'every clip has chain variant in manifest');
+ok(man.vocalChain && /plain/.test(man.vocalChain.default), 'vocal chain default is plain original');
+const chainDir = join(root, 'game/assets/voices/announcer-chain');
+if (existsSync(chainDir)) {
+  for (const c of man.clips) {
+    const p = join(root, c.chainRepoPath);
+    if (!existsSync(p)) { failures.push('missing chain ' + c.chainRepoPath); continue; }
+    if (createHash('sha256').update(readFileSync(p)).digest('hex') !== c.chainSha256) failures.push('chain hash mismatch ' + c.id);
+  }
+  ok(!failures.length, 'every chain WAV hash matches manifest');
+}
+const menusSrc = readFileSync(join(root, 'game/js/menus.js'), 'utf8');
+ok(/announcerChain: false/.test(menusSrc), 'announcerChain default off in settings');
+ok(/ANNOUNCER VOCAL CHAIN/.test(menusSrc), 'announcer chain toggle row in settings UI');
+const voiceSrc = readFileSync(join(root, 'game/js/voice.js'), 'utf8');
+ok(/_announcerVariant/.test(voiceSrc) && /announcerChain/.test(voiceSrc) && /chainFile/.test(voiceSrc), 'voice playback swaps variant by toggle');
+if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }
+console.log('announcer-chain: all ok');
+
 process.exit(0); // imported audio modules may hold timers; test is done

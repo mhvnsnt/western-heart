@@ -72,6 +72,13 @@
   You Lose ending. Demo is a separate mix; source clips untouched.
 - Test: `test/announcer-pack.test.mjs`.
 
+## Proof verification record (sha256)
+
+- `proof/announcer-demo-20261221.mp3` — 4470a4ff8d09e3edce99d0d8430ac7c81ccf43e0de29ab26b16fb70e79da3a25
+- `proof/announcer-demo-20261221.mp4` — 1b3c8bebe4ec86bf0784f67514e4aff5d756766c653c945c59c83af1cd52114f
+- `proof/announcer-full-demo-20261221.mp3` — 6f9e8b0ec4647c2b328a6294ac48efded685fc1a90da4a736aa64e13d16849bc
+- `proof/announcer-full-demo-20261221.mp4` — 2b875162a2698a8459e2c6ab14b50a167dcd7a31707ca7d39beefe389152b66e
+
 ## Recording script — parallel line list to record next (CvS2-style)
 
 Owner wants MORE lines (menu + random fight chatter like CvS2) and a
