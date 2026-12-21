@@ -14,8 +14,8 @@
      (game/assets/stages/t3/stg_<letter>_atlas.png) decoded from the
      real stage texture ARCs (BNS 36-50) by the texture-atlas pipeline
      (docs/arenas/t3-texture-pipeline/). TMD per-packet RGB rides as
-     vertex colors. If an atlas fails to load, the builder falls back
-     to the palette tint (panoTint) so the stage still renders.
+     vertex colors. If an atlas fails to load, the failure is LOUD
+     (stageAssetError banner + console.error); no tint cover.
    ============================================================ */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -100,9 +100,8 @@ export async function fetchStageOBJ(path) {
    its GLB (fetched + cached, NOT parsed: parsing stays the builder's
    job at fight start), its texture atlas / pano — so the stage is
    already on disk when FIGHT is pressed. Never throws: a missing
-   asset (e.g. the private-build T7 GLB, absent from the public
-   repo) lands in `failed` and the builder's blockout fallback
-   still applies. In-flight calls for one stage share one promise.
+   asset lands in `failed` and is reported LOUD (console.error);
+   the builder then fails loud on screen — nothing procedural covers it. In-flight calls for one stage share one promise.
    Callers: main.js startFight (non-blocking, in parallel with the
    fighter loads) and the stage screen's show path. Reports the
    warmed fraction to load-progress.js when it is present, so the
@@ -116,7 +115,7 @@ export async function preloadStage(stageId) {
     const warmed = [], failed = [];
     const warm = async (kind, fn) => {
       try { await fn(); warmed.push(kind); }
-      catch (e) { failed.push(kind); console.warn(`[WH] stage preload ${def.id} ${kind} failed:`, e.message || e); }
+      catch (e) { failed.push(kind); console.error(`[WH][STAGE-ASSET-ERROR] preload stage=${def.id} kind=${kind} :: ${e.message || e}`); }
     };
     const warmFetch = async (url) => {
       const res = await fetch(url);
@@ -242,6 +241,50 @@ export function makeVeinSkyTexture() {
       ctx.stroke();
     }
   });
+}
+
+
+/* ---------------- FAIL-LOUD (lane 2, 2026-12-21) ----------------
+   Owner law: a missing stage asset is a LOUD error, never a silent
+   procedural substitute presented as the game. Every builder asset
+   failure routes here: console.error + on-screen banner naming the
+   stage, the asset kind and the exact path + a machine-readable
+   record on window.__whStageAssetErrors for gates/proof. The real
+   geometry that DID load still renders; nothing procedural is
+   invented to cover the hole. */
+export const STAGE_ASSET_ERRORS = [];
+export function stageAssetError(def, kind, path, err) {
+  const rec = { stage: def && def.id, kind, path,
+    message: String((err && err.message) || err || 'load failed'),
+    at: new Date().toISOString() };
+  STAGE_ASSET_ERRORS.push(rec);
+  console.error(`[WH][STAGE-ASSET-ERROR] stage=${rec.stage} kind=${kind} path=${path} :: ${rec.message}`);
+  if (typeof window !== 'undefined') {
+    window.__whStageAssetErrors = STAGE_ASSET_ERRORS;
+    try { window.dispatchEvent(new CustomEvent('wh-stage-asset-error', { detail: rec })); } catch {}
+    try {
+      let el = document.getElementById('wh-stage-asset-error');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'wh-stage-asset-error';
+        el.setAttribute('role', 'alert');
+        el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;' +
+          'background:#7a0d0d;color:#fff;font:600 13px/1.45 system-ui,sans-serif;' +
+          'padding:8px 12px;white-space:pre-wrap;pointer-events:none';
+        document.body.appendChild(el);
+      }
+      el.textContent = STAGE_ASSET_ERRORS.map(r =>
+        `STAGE ASSET MISSING — ${r.stage} ${r.kind}: ${r.path} (${r.message})`).join('\n');
+    } catch {}
+  }
+  return rec;
+}
+export function clearStageAssetErrors() {
+  STAGE_ASSET_ERRORS.length = 0;
+  if (typeof document !== 'undefined') {
+    const el = document.getElementById('wh-stage-asset-error');
+    if (el) el.remove();
+  }
 }
 
 /* ---------------- stage registry ----------------
@@ -640,56 +683,16 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
 }
 
 
-/* ---------------- WWF NO MERCY ARENAS (teardown-integration 2026-10-19) ----
-   17 real arena assemblies from teardown/wwf-no-mercy/arenas/ (see ARENAS.md
-   there): 11 show/PPV arenas + cage + 6 backstage areas. Geometry is the
-   actual AkiModel pieces; vertex colors from the teardown .vc sidecars. */
-const NO_MERCY = [
-  // file, name, description, skyTop, skyMid, sun, floorTint
-  ['arena_raw', 'RAW IS WAR', 'The Monday-night war room — ring, ramp, trons and a full crowd bowl.', '#0a0a18', '#2a0a14', '#ff3a3a', '#6a5a52'],
-  ['arena_smackdown', 'SMACKDOWN', 'Blue-brand arena bowl with the fist-era staging bones.', '#0a0a20', '#101a3a', '#3a7aff', '#5a6068'],
-  ['arena_royal_rumble', 'ROYAL RUMBLE', 'January classic bowl — every fighter for themselves.', '#120a20', '#241040', '#8a4aff', '#605a68'],
-  ['arena_wrestlemania', 'WRESTLEMANIA', 'The grandest stage of them all, No Mercy vintage.', '#0c0c1c', '#1c1440', '#ffd76a', '#6a6058'],
-  ['arena_king_of_the_ring', 'KING OF THE RING', 'Tournament-night arena. Win three and take the crown.', '#100c08', '#2a1c0c', '#ffb03a', '#6a5c4a'],
-  ['arena_summerslam', 'SUMMERSLAM', 'The biggest party of the summer, year-2000 edition.', '#081018', '#0c2a3a', '#3ad0ff', '#5a6660'],
-  ['arena_survivor_series', 'SURVIVOR SERIES', 'Thanksgiving-tradition arena — teams of five strive to survive.', '#140c0c', '#301414', '#ff6a3a', '#66584e'],
-  ['arena_backlash', 'BACKLASH', 'Post-WrestleMania fallout bowl.', '#0c0814', '#1c1030', '#b03aff', '#5c565e'],
-  ['arena_armageddon', 'ARMAGEDDON', 'End-of-the-world PPV arena, six-man cell energy.', '#100808', '#2c0c0c', '#ff2a2a', '#605450'],
-  ['arena_no_mercy', 'NO MERCY', 'The namesake show — barricades, bowl and bad intentions.', '#0a0c14', '#14202c', '#7ab0ff', '#5e6058'],
-  ['arena_cage', 'STEEL CAGE', 'Cage-match ring — the walls are part of the fight.', '#0a0a0c', '#18181c', '#c0c8d0', '#565a60'],
-  ['backstage_bar_lounge', 'BACKSTAGE: BAR LOUNGE', 'Where the brawls spill after last call.', '#120c08', '#241408', '#ff9a4a', '#5c4a3a'],
-  ['backstage_boiler_room', 'BACKSTAGE: BOILER ROOM', 'Steam, pipes and Mankind energy.', '#0c0a08', '#1c140c', '#ff7a2a', '#54483e'],
-  ['backstage_hallway', 'BACKSTAGE: HALLWAY', 'Gorilla-adjacent corridor — anything can happen here.', '#0c0c10', '#181820', '#aab4c0', '#585c60'],
-  ['backstage_locker_room', 'BACKSTAGE: LOCKER ROOM', 'Benches, lockers and grudges.', '#0a0e0c', '#14201a', '#6aff9a', '#4e5c50'],
-  ['backstage_parking_lot', 'BACKSTAGE: PARKING LOT', 'Asphalt rules. Cars are furniture.', '#080a10', '#101820', '#8ab4d8', '#4c5054'],
-  ['lobby', 'THE LOBBY', 'Gorilla position — one corridor from the curtain.', '#0e0c0a', '#201a12', '#ffd9a0', '#5e584c'],
-];
-for (const [file, name, desc, skyTop, skyMid, sunC, floorTint] of NO_MERCY) {
-  STAGES.push({
-    id: `nm-${file.replace(/_/g, '-')}`,
-    name: `NO MERCY: ${name}`,
-    tier: 'WRESTLING',
-    universe: 'WWF No Mercy (AKI)',
-    element: 'Ring',
-    description: desc,
-    dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
-    spawns: { p1: -3.5, p2: 3.5 },
-    lighting: {
-      sky: [[0.0, skyTop], [0.55, skyMid], [0.85, sunC], [1.0, skyTop]],
-      fog: [skyTop, 22, 80],
-      hemi: ['#8a8aa8', '#1a1420', 1.5],
-      sun: [sunC, 2.2, [-10, 8, 5]],
-      rim: [sunC, 0.6, [8, 6, -7]],
-      fill: ['#ffe0c0', 0.8, [0, 4, 10]],
-    },
-    floor: { kind: 'stone', tint: floorTint, repeat: 26, platformTint: floorTint, platformRepeat: 6 },
-    swatch: [skyTop, sunC],
-    builder: 'nomercy',
-    obj: `assets/stages/no-mercy/${file}.obj`,
-    panoTint: '#ffffff',
-  });
-}
-
+/* ---------------- WWF NO MERCY ARENAS ----------------
+   DEDUPED (lane 2, 2026-12-21): the 17 arenas were registered TWICE —
+   an OBJ tier (tier 'WRESTLING', ids nm-arena-…, nm-backstage-…, nm-lobby,
+   game/assets/stages/no-mercy/ OBJ files) and a GLB tier (tier 'WWF NO MERCY',
+   ids nm-…, game/assets/stages/nomercy/ GLB files) — the same arena twice in
+   stage select. The GLB tier is canonical (real AKI geometry + ring
+   ropes/posts, per-arena dims/camera/interior tuning) and is the only
+   registration now: one entry per arena. The OBJ files stay in the repo
+   (nothing deleted); buildNoMercy's def.obj path stays for any future
+   OBJ-only arena. No code referenced the retired OBJ-tier ids. */
 
 /* ---------------- URBAN REIGN ARENAS (Lane 4 follow-ons, 2026-11-08) ----
    6 real arena shells from teardown/urban-reign/stages/ (stage003/004/028/
@@ -717,7 +720,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     tier: 'URBAN REIGN',
     universe: 'Urban Reign (legacy)',
     element: 'Retro',
-    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk. PROPOSED name — Jay names this arena. Vertex colors only; textures not wired yet.`,
+    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk. PROPOSED name — Jay names this arena. Vertex colors only; stage textures not yet decoded (decoder not held — see lane-2 handoff).`,
     dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
     spawns: { p1: -3.5, p2: 3.5 },
     lighting: {
@@ -970,7 +973,8 @@ function buildBase(g, def, api) {
   // wearing the original game's background art, behind the procedural sky.
   if (def.pano) {
     try {
-      const panoTex = new THREE.TextureLoader().load(def.pano);
+      const panoTex = new THREE.TextureLoader().load(def.pano, undefined, undefined,
+        (e) => stageAssetError(def, 'pano', def.pano, e));
       panoTex.colorSpace = THREE.SRGBColorSpace;
       // The teardown panos are 580px-wide 2D backdrops: repeat 3x around so
       // the art reads at a sane scale instead of one stretched wrap.
@@ -984,7 +988,7 @@ function buildBase(g, def, api) {
       );
       pano.position.y = 3.5; g.add(pano);
     } catch (e) {
-      console.warn(`[WH] stage ${def.id}: pano ${def.pano} failed (${e.message})`);
+      stageAssetError(def, 'pano', def.pano, e);
     }
   }
   // ground far plane
@@ -1294,9 +1298,7 @@ function buildParFang(g, def, api) {
 }
 
 /* ---- HELIX PALACE: Pink Narwhal club interior (teardown-sourced detail pass) ----
-   Arena upgrade pipeline, Stage 3: the procedural spiral blockout below is kept
-   as the no-GLB fallback (it is the saved Stage-2 draft in arenas/drafts/); the
-   real geometry is the Pink Narwhal club map (SmutBase Virt-A-Mate scene,
+   Arena upgrade pipeline, Stage 3: the real geometry is the Pink Narwhal club map (SmutBase Virt-A-Mate scene,
    converted by tools/stage-arena-pull/convert_pinknarwhal.py). The five canon
    desire rooms ride as glowing pods marking the club's five zones. */
 async function buildHelix(g, def, api) {
@@ -1316,17 +1318,8 @@ async function buildHelix(g, def, api) {
       g.add(club);
       detailed = true;
     } catch (e) {
-      console.warn(`[WH] stage ${def.id}: GLB ${def.glb} failed (${e.message}), blockout fallback`);
-    }
-  }
-  if (!detailed) {
-    // Stage-2 blockout fallback: spiral palace walls (the approved blockout).
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x3a3a4e, roughness: 0.4, metalness: 0.8 });
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2.6, r = 12 + i * 0.25;
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.5, 0.4), wallMat);
-      seg.position.set(Math.cos(a) * r, 2.6, Math.sin(a) * r);
-      seg.lookAt(0, 2.6, 0); g.add(seg);
+      // FAIL-LOUD: no procedural blockout stands in for the real club GLB.
+      stageAssetError(def, 'glb', def.glb, e);
     }
   }
   // Five desire rooms (canon): Greed, Appetite, Immortality, Sexual Desire,
@@ -1470,12 +1463,13 @@ async function buildT3Retro(g, def, api) {
           side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {
-        console.warn(`[WH] stage ${def.id}: atlas ${def.map} failed (${e.message}), tint fallback`);
+        stageAssetError(def, 'atlas', def.map, e);
       }
     }
-    if (!mat) { // untextured fallback: palette-tinted shell
+    if (!mat) { // atlas missing (already reported loud): real shell, vertex colors only
       mat = new THREE.MeshBasicMaterial({
-        color: _hex(def.panoTint), side: THREE.DoubleSide, fog: true,
+        vertexColors: !!geo.getAttribute('color'),
+        side: THREE.DoubleSide, fog: true,
       });
     }
     const shell = new THREE.Mesh(geo, mat);
@@ -1484,13 +1478,65 @@ async function buildT3Retro(g, def, api) {
     shell.position.y = 6;
     g.add(shell);
   } catch (e) {
-    console.warn(`[WH] stage ${def.id}: panorama failed (${e.message}), palette backdrop only`);
+    stageAssetError(def, 'obj', def.obj, e);
   }
   // arena edge markers in the stage palette
   const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
     new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
   edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
   return { updaters, skyTex, fog };
+}
+
+
+/* ---- CROWD (lane 2, 2026-12-21): held No Mercy crowd sprites ----
+   The ROM's own animated crowd: 2-frame sprite rows decoded in
+   teardown/wwf-no-mercy/textures/rom-corrected/misc/ (Crowd_Front_*,
+   Crowd_Middle_*, Crowd_Back_Row_*, Upper_Level_Crowd_Balcony_*),
+   copied verbatim to game/assets/stages/nomercy/crowd/. Ring arenas
+   (def.ropes) get three sprite rows around the bowl, frame-flipping
+   like the N64 original. Held pieces only — no procedural crowd.
+   A missing sprite is fail-loud like every other stage asset. */
+const CROWD_ROWS = [
+  { r: 15, y: 3.1, h: 1.25, files: ['crowd-front-1', 'crowd-front-2', 'crowd-front-3', 'crowd-front-4', 'crowd-front-5', 'crowd-front-6', 'crowd-front-7'] },
+  { r: 17, y: 4.7, h: 1.35, files: ['crowd-middle-1-left', 'crowd-middle-1-right', 'crowd-middle-2-left', 'crowd-middle-2-right'] },
+  { r: 19, y: 6.3, h: 1.15, files: ['crowd-back-row-1', 'crowd-back-row-2', 'crowd-back-row-3'] },
+];
+function buildCrowd(g, def, updaters) {
+  const loader = new THREE.TextureLoader();
+  const mats = [];
+  for (const row of CROWD_ROWS) {
+    const segs = 16;
+    for (let i = 0; i < segs; i++) {
+      const name = row.files[i % row.files.length];
+      const frames = [1, 2].map(f => {
+        const path = `assets/stages/nomercy/crowd/${name}-frame-${f}.png`;
+        const t = loader.load(path, undefined, undefined,
+          (e) => stageAssetError(def, 'crowd', path, e));
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = THREE.RepeatWrapping; t.repeat.set(5, 1);
+        t.magFilter = THREE.NearestFilter;
+        return t;
+      });
+      const mat = new THREE.MeshBasicMaterial({
+        map: frames[0], transparent: true, alphaTest: 0.35,
+        side: THREE.DoubleSide, fog: true,
+      });
+      mats.push({ mat, frames, phase: (i % 4) * 0.13 });
+      const a = (i / segs) * Math.PI * 2;
+      const w = (2 * Math.PI * row.r) / segs * 1.02;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, row.h), mat);
+      m.position.set(Math.cos(a) * row.r, row.y, Math.sin(a) * row.r);
+      m.lookAt(0, row.y, 0);
+      g.add(m);
+    }
+  }
+  updaters.push((dt, t) => {
+    for (const c of mats) {
+      const f = Math.floor((t + c.phase) * 2.4) % 2;
+      if (c.mat.map !== c.frames[f]) { c.mat.map = c.frames[f]; c.mat.needsUpdate = true; }
+    }
+  });
+  return mats.length;
 }
 
 /* ---- WWF NO MERCY: real N64 arena GLB + procedural ropes ----
@@ -1516,7 +1562,7 @@ async function buildNoMercy(g, def, api) {
         });
         g.add(arena);
       } catch (e) {
-        console.warn(`[WH] stage ${def.id}: GLB ${def.glb} failed (${e.message})`);
+        stageAssetError(def, 'glb', def.glb, e);
       }
       if (def.interior) {
         // enclosed backstage rooms: warm ceiling lights (the sun/rim rig is
@@ -1595,6 +1641,7 @@ async function buildNoMercy(g, def, api) {
           }
         }
       }
+      if (def.ropes) buildCrowd(g, def, updaters); // held ROM crowd sprites
       // arena edge marker in the stage palette
       const edge = new THREE.Mesh(new THREE.TorusGeometry(def.dims.wallDistance, 0.07, 10, 48),
         new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
@@ -1617,7 +1664,7 @@ async function buildNoMercy(g, def, api) {
         const shell = new THREE.Mesh(geo, mat);
         g.add(shell);
       } catch (e) {
-        console.warn(`[WH] stage ${def.id}: arena shell failed (${e.message}), palette backdrop only`);
+        stageAssetError(def, 'obj', def.obj, e);
       }
   }
   return { updaters, skyTex, fog };
@@ -1636,7 +1683,21 @@ async function buildURStage(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
   try {
     const geo = await fetchStageOBJ(def.obj);
-    const mat = new THREE.MeshBasicMaterial({
+    let mat = null;
+    if (def.map) { // decoded UR texture atlas, when it lands (see registry note)
+      try {
+        const tex = await new THREE.TextureLoader().loadAsync(def.map);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        mat = new THREE.MeshBasicMaterial({
+          map: tex, vertexColors: !!geo.getAttribute('color'),
+          side: THREE.DoubleSide, fog: true,
+        });
+      } catch (e) {
+        stageAssetError(def, 'atlas', def.map, e);
+      }
+    }
+    if (!mat) mat = new THREE.MeshBasicMaterial({
       vertexColors: !!geo.getAttribute('color'),
       color: _hex(def.panoTint),
       side: THREE.DoubleSide, fog: true,
@@ -1644,7 +1705,7 @@ async function buildURStage(g, def, api) {
     const shell = new THREE.Mesh(geo, mat);
     g.add(shell);
   } catch (e) {
-    console.warn(`[WH] stage ${def.id}: UR shell failed (${e.message}), palette backdrop only`);
+    stageAssetError(def, 'obj', def.obj, e);
   }
   const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
     new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
@@ -1669,7 +1730,7 @@ async function buildT7Glb(g, def, api) {
       const pl = new THREE.PointLight(0xff9a4a, 12, 18, 2); pl.position.set(x, 2, z); g.add(pl);
     }
   } catch (e) {
-    console.warn(`[WH] stage ${def.id}: GLB ${def.glb} failed (${e.message})`);
+    stageAssetError(def, 'glb', def.glb, e);
   }
   return { updaters, skyTex, fog };
 }
@@ -1849,7 +1910,12 @@ const BUILDERS = {
 export async function buildStage(def, api) {
   const g = new THREE.Group();
   g.name = `stage-${def.id}`;
-  const builder = BUILDERS[def.builder] || buildShrine;
+  const builder = BUILDERS[def.builder];
+  if (!builder) {
+    stageAssetError(def, 'builder', String(def.builder), new Error('unknown stage builder'));
+    throw new Error(`[WH] stage ${def.id}: unknown builder '${def.builder}'`);
+  }
+  clearStageAssetErrors();
   const { updaters, skyTex, fog } = await builder(g, def, api);
   return {
     group: g, def, skyTex, fog,
@@ -1873,7 +1939,7 @@ export function disposeStage(group) {
 }
 
 /* Tier order for the stage-select screen. */
-export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'WRESTLING', 'URBAN REIGN', 'BOSS STAGES'];
+export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'URBAN REIGN', 'BOSS STAGES'];
 
 /* ---------------- SUN RĀ — THE STARING SKY ----------------
    Boss stage. Kevin's home base (he takes Baek's roster slot; can fight
@@ -2015,7 +2081,7 @@ async function buildSunRa(g, def, api) {
     marsHead.rotation.y = -Math.PI / 2; // face the arena (+z); the slow spin continues from here
     g.add(marsHead);
   } catch (e) {
-    console.warn(`[WH] stage sunra: mars-sky.glb failed (${e.message}) — portal + planets carry the sky`);
+    stageAssetError(def, 'glb', 'assets/stages/sunra/mars-sky.glb', e);
   }
 
   // ---- 9 planets: real relative diameters, inclined orbits around Mars ----
@@ -2091,12 +2157,12 @@ async function buildSunRa(g, def, api) {
       const tex = await new THREE.TextureLoader().loadAsync('assets/stages/t3/stg_n_atlas.png');
       tex.colorSpace = THREE.SRGBColorSpace;
       mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: !!geo.getAttribute('color'), side: THREE.DoubleSide, fog: true, color: 0x8a7ab8 });
-    } catch (e) { mat = new THREE.MeshBasicMaterial({ color: 0x2a1a4a, side: THREE.DoubleSide, fog: true }); }
+    } catch (e) { stageAssetError(def, 'atlas', 'assets/stages/t3/stg_n_atlas.png', e); mat = new THREE.MeshBasicMaterial({ vertexColors: !!geo.getAttribute('color'), side: THREE.DoubleSide, fog: true, color: 0x8a7ab8 }); }
     const shell = new THREE.Mesh(geo, mat);
     shell.position.y = 7; shell.rotation.y = Math.PI;
     g.add(shell);
   } catch (e) {
-    console.warn(`[WH] stage sunra: T3 shell failed (${e.message}) — sky gradient carries the backdrop`);
+    stageAssetError(def, 'obj', 'assets/stages/t3/stg_n_panorama.obj', e);
   }
 
   // ---- datamosh reality-shift: glitch slices + planet smear + portal shockwave ----

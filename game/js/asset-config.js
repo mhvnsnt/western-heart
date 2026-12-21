@@ -154,9 +154,52 @@ function isModelUrl(url) {
  * then the local URL (dev/CI serve the full repo; on the Pages shell
  * it 404s fast), then jsDelivr as a last resort. Non-model URLs are
  * never rewritten — they ship in the shell. */
+/* Bundled models OVER the Cloudflare Pages 25 MiB per-file cap
+ * (26,214,400 B): the full build cannot carry them, so on that host the
+ * local candidate is a guaranteed 404 (measured live 2026-12-21:
+ * demonio attire1 28,793,068 B, king-tyrant, yukihyo a2/a3 all
+ * Pages-404 / Worker-200). Remote-first there kills the 404; every
+ * other host keeps its existing order (the GH Pages shell and dev
+ * really do carry these files locally). */
+export const OVER_CAP_REMOTE_FIRST = new Set([
+  'roster/demonio/attires/attire1/model.glb', // 28,793,068 B
+  'game/assets/models/king-tyrant.glb', // 26,682,804 B repo / 25,643,940 B bucket
+  'roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged.glb', // 33,257,868 B
+  'roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged.glb', // 32,100,272 B
+  // Whole-roster gate 2026-12-21 (lane 2): these attire-1 models also
+  // Pages-404 / Worker-200 on the full build (over cap or outside the
+  // deploy closure); remote-first there, local order kept elsewhere.
+  'roster/zen/attires/attire1/model-rigged.glb', // 29,237,496 B
+  'roster/phantom/attires/attire1/model-rerig.glb',
+  'roster/skull/attires/attire1/model-rerig.glb',
+  'roster/sam-ur-a1/attires/attire1/model-rerig.glb',
+  'roster/sakura/attires/attire1/model-rerig.glb',
+  'roster/zui/attires/attire1/model-rigged.glb',
+  'roster/kinpo/attires/attire1/model-intake.glb',
+  'roster/awa-pop/attires/attire2/model-rigged.glb',
+  'roster/nightwolf/attires/attire1/model-rigged.glb',
+  'roster/michiko/attires/attire1/model-rigged.glb',
+  'game/assets/models/torch-tripo-a1.glb',
+  'roster/bruno/attires/attire2/source/bruno-a2-sail-the-sea-rigged.glb',
+  'roster/yukihyo/attires/attire1/source/yukihyo-a1-rigged.glb',
+  'roster/slice/attires/attire1/model-rigged.glb',
+  'roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb',
+  'roster/kronos/attires/attire1/model-rerig.glb',
+  'roster/ryuji-rock/attires/attire1/model-rigged.glb',
+  'roster/buffalo-bill/attires/attire3/model-rigged.glb',
+  'roster/vainabel/attires/attire1/model-rigged.glb',
+  'roster/chordz/attires/attire1/model-rigged.glb',
+  'roster/panda/attires/attire1/source/aotsuki-a1-rigged.glb',
+  'roster/silvertongue/attires/attire1/model-rigged.glb',
+]);
+
 export function resolveAssetCandidates(url) {
   if (!isModelUrl(url)) return [url];
   const repoPath = repoPathForModelUrl(url);
+  if (isFullSiteHost() && isRemoteReady() && OVER_CAP_REMOTE_FIRST.has(repoPath)) {
+    return [`${ASSET_CONFIG.remoteBase}/${repoPath}`, url,
+      `${ASSET_CONFIG.jsdelivrBase}/${repoPath}`];
+  }
   // Bundled models still load local-first, but a build that trimmed one
   // out (itch caps, a sparse dev checkout) falls through to the remote
   // base instead of failing outright (select attire fix, 2026-11-01:
