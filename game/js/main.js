@@ -24,7 +24,7 @@ import { mark } from './loadperf.js';
 import * as THREE from 'three';
 import { whUiEnabled, mountWhUi } from './ui-wh-bridge.js';
 import { getCustomFighter, customFighterToRoster } from './custom-fighter.js';
-import { resolveFighterAttire } from './attires.js';
+import { resolveFighterAttire, selectableAttires } from './attires.js';
 import { createSelectScreen } from './select-screen.js';
 import { applySoulSpirit } from './soul-spirit.js';
 import { STAGES, STAGE_TIERS, getStage, randomStageId, preloadStage } from './stages.js';
@@ -803,7 +803,7 @@ function stopSelectTimer() {
 /* Random opponent different from the player */
 function randomEnemy(excludeId) {
   // Never field a MODEL PENDING fighter (no own model; owner 2026-10-23).
-  const pool = ROSTER.filter(c => c.id !== excludeId && !c.modelPending && c.model);
+  const pool = ROSTER.filter(c => c.id !== excludeId && !c.modelPending && c.model && selectableAttires(c).length > 0); // rig gate 2026-12-21
   // Owner pt213u: enemies wear attire 1 (owner model first), not the raw roster key.
   return resolveFighterAttire(pool[Math.floor(Math.random() * pool.length)]);
 }
@@ -1432,7 +1432,7 @@ async function startFight(playerId, enemyId, opts = {}) {
   // modes lane: opts may carry full char-entry overrides (force-buffed
   // player, scaled-AI foe, the Assembled Soul boss, training dummy).
   // Stream 4: the player's selected attire applies in every mode.
-  const firstReady = (ROSTER.find(c => !c.modelPending && c.model) || ROSTER[0]).id;
+  const firstReady = (ROSTER.find(c => !c.modelPending && c.model && selectableAttires(c).length > 0) || ROSTER[0]).id; // rig gate 2026-12-21
   let player = resolveFighterAttire(
     opts.playerChar || getCharacterWithCustom(selectedChar || firstReady));
   // MODEL PENDING fighters (no own model yet) never enter a fight on another body.
