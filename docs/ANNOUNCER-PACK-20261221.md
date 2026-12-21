@@ -34,9 +34,10 @@
 
 ## Measured counts (sha256 of all 69 uploads)
 
-- Total uploads: **121** (first 69: owner's ~53–54 unique estimate was exactly right at 53)
-- Unique hashes (landed clips): **104**
-- Unique lines: **91**
+- Total uploads: **132** (121 in the first pack + 11 in the 14:18 CST batch below)
+- Unique hashes (landed clips): **115**
+- Unique lines: **101**
+- Batch 2026-12-21 14:18 CST (11 WAVs, order for other agents): match_point_2_4_auub.wav, locked_up_0_9tqy.wav, 1_2_3_3_lfjq.wav, kick_out_1_xhg5.wav, pinfall_2_az9q.wav, rope_break_5_2ma4.wav, submission_he_submits_6_49by.wav, tap_ouuuttt_7_f1vw.wav, count_out_8_uucy.wav, stage_select_select_your_arena_9_7qku.wav, match_Point_10_ciku.wav. Hash-deduped against the existing 104 clips: **all 11 new unique hashes, 0 duplicates**, +10 unique lines (match-point is 2 takes of one line). Wired triggers: match-point (2 takes, game.js round flow), grapple-lock/locked-up, pin-count 1-2-3, kick-out, pinfall, rope-break, submission (he submits), tap-out, count-out (pool recorded; ring-out count system still owed), stage-select/select-your-arena (main.js stage screen). Exact originals in `game/assets/voices/announcer/`, chain renders in `game/assets/voices/announcer-chain/` (same filenames), manifest pools/counts updated, 10 to-record slots filled and removed.
 - Hash-duplicate uploads: 17 (exact pairs: round 2/3/4/5 second uploads,
   you-lose, KO, sudden-death, six-feet-under take 2, it's-over 29=31,
   holy-shit 47=56, oh-damn 45=51, banger 46=53, secret-maneuver 48=52,
@@ -50,7 +51,7 @@
 ## Where it lives / how it is wired
 
 - Audio (exact original WAV bytes, no re-encode, PCM 44.1 kHz stereo):
-  `game/assets/voices/announcer/announcer-<line>-<take>.wav` (104 files)
+  `game/assets/voices/announcer/announcer-<line>-<take>.wav` (115 files)
 - Manifest/registry: `game/data/voices/announcer.json` — every clip with
   clean id, line text, trigger, category, priority, sha256, duration,
   sample rate/channels, original upload filename(s); `pools` by trigger;
