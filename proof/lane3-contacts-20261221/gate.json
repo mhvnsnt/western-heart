@@ -1,0 +1,6308 @@
+{
+ "format": "wh-lane3-contacts-gate/1",
+ "date": "2026-12-21",
+ "fighter": "pantera (King base)",
+ "default_match": "Tekken KO/rounds/health (pin/submission are match-rule/match-type only, not default); WH extra systems kept additive",
+ "contacts_before": "16/86",
+ "contacts_after": "85/86",
+ "method": "held tools/anim/t7_throw_contacts.py regenerated on held clips; GRAB extended with feet/toes (measured leg-lock grips); receiver reaction = held receiver clip, hand IK contact frames measured <0.30m",
+ "classification_counts": {
+  "throw (front command/generic)": 14,
+  "throw (side)": 2,
+  "throw (back)": 3,
+  "submission-type chain grapple": 56,
+  "submission-type (figure-four leg lock, by clip name Kg_leg4)": 1,
+  "throw (crouching-opponent)": 3,
+  "air-throw/slam": 5,
+  "air-throw/slam (chain)": 2
+ },
+ "ungated": [
+  {
+   "pair": "rotsm_843|rotsm_844",
+   "motion_name": "Kg_MEX236_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kg_MEX235_n",
+     "motion_name": "Kg_MEX236_n",
+     "receiver_name": "Kg_MEX236_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 22,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": false,
+   "first_contact_frame": null,
+   "contact_frames": 0,
+   "hands_in_contact": [],
+   "grab_joints": [],
+   "min_hand_gap_m": 0.5094,
+   "thrower_facing_dot_to_receiver_f0": 0.951,
+   "receiver_facing_dot_to_thrower_f0": -0.526,
+   "receiver_root_max_step_m_per_frame": 0.2912,
+   "frames": [
+    78,
+    78
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "rotsm_574|rotsm_575",
+   "motion_name": "Kg_FLnage00_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "1+3",
+     "situation": "front",
+     "motion_name": "Kg_FLnage00_n",
+     "receiver_name": "Kg_FLnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 61,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "1+3",
+     "situation": "front",
+     "motion_name": "Kg_FLnage00_n",
+     "receiver_name": "Kg_FLnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 61,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+1+3",
+     "situation": "front",
+     "motion_name": "Kg_FLnage00_n",
+     "receiver_name": "Kg_FLnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 61,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 68,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "Neck",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0596,
+   "thrower_facing_dot_to_receiver_f0": 0.869,
+   "receiver_facing_dot_to_thrower_f0": 0.884,
+   "receiver_root_max_step_m_per_frame": 0.1439,
+   "frames": [
+    130,
+    130
+   ]
+  },
+  {
+   "pair": "rotsm_578|rotsm_579",
+   "motion_name": "Kg_FRnage00_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "2+4",
+     "situation": "front",
+     "motion_name": "Kg_FRnage00_n",
+     "receiver_name": "Kg_FRnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 77,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "front",
+     "motion_name": "Kg_FRnage00_n",
+     "receiver_name": "Kg_FRnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 77,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+2+4",
+     "situation": "front",
+     "motion_name": "Kg_FRnage00_n",
+     "receiver_name": "Kg_FRnage00_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 77,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 82,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.072,
+   "thrower_facing_dot_to_receiver_f0": 0.981,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.1858,
+   "frames": [
+    138,
+    138
+   ]
+  },
+  {
+   "pair": "rotsm_588|rotsm_589",
+   "motion_name": "Kg_Lnage_n",
+   "tekken_grapple_type": "throw (side)",
+   "contexts": [
+    {
+     "input": "1+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "1+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,1+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,2+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "b+1+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "b,n,f+1+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b+2+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b,n,f+2+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+1+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+1+3",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+2+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+1",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,D/F+1+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,df+1+4",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/b,b+1+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/f,f+1",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u+1+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u/b+1+2",
+     "situation": "left",
+     "motion_name": "Kg_Lnage_n",
+     "receiver_name": "Kg_Lnage_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 20.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 181,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0515,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.042,
+   "receiver_root_max_step_m_per_frame": 0.1903,
+   "frames": [
+    226,
+    241
+   ]
+  },
+  {
+   "pair": "rotsm_590|rotsm_591",
+   "motion_name": "Kg_Rnage_n",
+   "tekken_grapple_type": "throw (side)",
+   "contexts": [
+    {
+     "input": "1+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "1+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,1+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,2+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "b+1+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "b,n,f+1+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b+2+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b,n,f+2+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+1+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+1+3",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+2+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+1",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,D/F+1+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,df+1+4",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/b,b+1+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/f,f+1",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u+1+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u/b+1+2",
+     "situation": "right",
+     "motion_name": "Kg_Rnage_n",
+     "receiver_name": "Kg_Rnage_y",
+     "damage_total": 42.0,
+     "damage_events": [
+      {
+       "amount": 42.0,
+       "frame": 109,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 122,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0124,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.015,
+   "receiver_root_max_step_m_per_frame": 0.1427,
+   "frames": [
+    160,
+    160
+   ]
+  },
+  {
+   "pair": "rotsm_592|rotsm_593",
+   "motion_name": "Kg_BLnage_n",
+   "tekken_grapple_type": "throw (back)",
+   "contexts": [
+    {
+     "input": "1+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "1+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,1+4",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,2+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "b+1+2",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b+2+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+1+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+4",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+1+3",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+1",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,D/F+1+4",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,df+1+4",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/b,b+1+2",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/f,f+1",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u+1+2",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "u/b+1+2",
+     "situation": "back",
+     "motion_name": "Kg_BLnage_n",
+     "receiver_name": "Kg_BLnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 117,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0648,
+   "thrower_facing_dot_to_receiver_f0": 0.983,
+   "receiver_facing_dot_to_thrower_f0": -1.0,
+   "receiver_root_max_step_m_per_frame": 0.0687,
+   "frames": [
+    203,
+    202
+   ]
+  },
+  {
+   "pair": "rotsm_594|rotsm_595",
+   "motion_name": "Kg_BRnage_n",
+   "tekken_grapple_type": "throw (back)",
+   "contexts": [
+    {
+     "input": "2+4",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "2+4",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/b,n,f+2+4",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d/f+2+3",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+2+4",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+2",
+     "situation": "back",
+     "motion_name": "Kg_BRnage_n",
+     "receiver_name": "Kg_BRnage_y",
+     "damage_total": 60.0,
+     "damage_events": [
+      {
+       "amount": 60.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 202,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.021,
+   "thrower_facing_dot_to_receiver_f0": 0.766,
+   "receiver_facing_dot_to_thrower_f0": -0.766,
+   "receiver_root_max_step_m_per_frame": 0.0902,
+   "frames": [
+    240,
+    239
+   ]
+  },
+  {
+   "pair": "rotsm_596|rotsm_597",
+   "motion_name": "Kg_BCnage_n",
+   "tekken_grapple_type": "throw (back)",
+   "contexts": [
+    {
+     "input": "b,n,f+1+2",
+     "situation": "back",
+     "motion_name": "Kg_BCnage_n",
+     "receiver_name": "Kg_BCnage_y",
+     "damage_total": 75.0,
+     "damage_events": [
+      {
+       "amount": 75.0,
+       "frame": 135,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 131,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0329,
+   "thrower_facing_dot_to_receiver_f0": 0.982,
+   "receiver_facing_dot_to_thrower_f0": -1.0,
+   "receiver_root_max_step_m_per_frame": 0.2449,
+   "frames": [
+    165,
+    165
+   ]
+  },
+  {
+   "pair": "rotsm_598|rotsm_599",
+   "motion_name": "Kg_gsw_00n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "f,n,b,d/b,d,f+1",
+     "situation": "front",
+     "motion_name": "Kg_gsw_00n",
+     "receiver_name": "Kg_gsw_00y",
+     "damage_total": 65.0,
+     "damage_events": [
+      {
+       "amount": 45.0,
+       "frame": 269,
+       "prop": "0x821d",
+       "who": "receiver"
+      },
+      {
+       "amount": 20.0,
+       "frame": 272,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 237,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0358,
+   "thrower_facing_dot_to_receiver_f0": 0.983,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.2366,
+   "frames": [
+    323,
+    300
+   ]
+  },
+  {
+   "pair": "rotsm_602|rotsm_603",
+   "motion_name": "Kg_tiger_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "n,d,d/f,f+1",
+     "situation": "front",
+     "motion_name": "Kg_tiger_n",
+     "receiver_name": "Kg_tiger_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 144,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 150,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.063,
+   "thrower_facing_dot_to_receiver_f0": 0.748,
+   "receiver_facing_dot_to_thrower_f0": 0.652,
+   "receiver_root_max_step_m_per_frame": 0.1823,
+   "frames": [
+    213,
+    221
+   ]
+  },
+  {
+   "pair": "rotsm_606|rotsm_607",
+   "motion_name": "tigerEX_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_tiger_n",
+     "motion_name": "tigerEX_n",
+     "receiver_name": "tigerEX_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 144,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 10,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Hips",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0729,
+   "thrower_facing_dot_to_receiver_f0": 0.971,
+   "receiver_facing_dot_to_thrower_f0": -0.719,
+   "receiver_root_max_step_m_per_frame": 0.0118,
+   "frames": [
+    10,
+    10
+   ]
+  },
+  {
+   "pair": "rotsm_608|rotsm_609",
+   "motion_name": "tiger2_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "tigerEX_n",
+     "motion_name": "tiger2_n",
+     "receiver_name": "tiger2_y",
+     "damage_total": 35.0,
+     "damage_events": [
+      {
+       "amount": 35.0,
+       "frame": 56,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 55,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "Neck",
+    "RightArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0621,
+   "thrower_facing_dot_to_receiver_f0": 0.994,
+   "receiver_facing_dot_to_thrower_f0": -0.648,
+   "receiver_root_max_step_m_per_frame": 0.2051,
+   "frames": [
+    120,
+    90
+   ]
+  },
+  {
+   "pair": "rotsm_610|rotsm_611",
+   "motion_name": "boston_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_tiger_n",
+     "motion_name": "boston_n",
+     "receiver_name": "boston_y",
+     "damage_total": 45.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 54,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 15.0,
+       "frame": 204,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "3",
+      "4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 243,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0779,
+   "thrower_facing_dot_to_receiver_f0": 0.936,
+   "receiver_facing_dot_to_thrower_f0": -0.738,
+   "receiver_root_max_step_m_per_frame": 0.1823,
+   "frames": [
+    274,
+    274
+   ]
+  },
+  {
+   "pair": "rotsm_614|rotsm_615",
+   "motion_name": "nagexx1e_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "b,n,f+1+2",
+     "situation": "front",
+     "motion_name": "nagexx1e_n",
+     "receiver_name": "nagexx1e_y",
+     "damage_total": 50.0,
+     "damage_events": [
+      {
+       "amount": 50.0,
+       "frame": 169,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d,d/b,b+1+2",
+     "situation": "front",
+     "motion_name": "nagexx1e_n",
+     "receiver_name": "nagexx1e_y",
+     "damage_total": 50.0,
+     "damage_events": [
+      {
+       "amount": 50.0,
+       "frame": 169,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 205,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0432,
+   "thrower_facing_dot_to_receiver_f0": 0.98,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.798,
+   "frames": [
+    244,
+    244
+   ]
+  },
+  {
+   "pair": "rotsm_616|rotsm_617",
+   "motion_name": "Kg_neck_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "u+1+2",
+     "situation": "front",
+     "motion_name": "Kg_neck_n",
+     "receiver_name": "Kg_neck_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 114,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ]
+    },
+    {
+     "input": "u/b+1+2",
+     "situation": "front",
+     "motion_name": "Kg_neck_n",
+     "receiver_name": "Kg_neck_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 114,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 91,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0355,
+   "thrower_facing_dot_to_receiver_f0": 0.98,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.4174,
+   "frames": [
+    130,
+    140
+   ]
+  },
+  {
+   "pair": "rotsm_620|rotsm_621",
+   "motion_name": "Kg_td_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "d/b,n,f+2+4",
+     "situation": "front",
+     "motion_name": "Kg_td_n",
+     "receiver_name": "Kg_td_y",
+     "damage_total": 58.0,
+     "damage_events": [
+      {
+       "amount": 58.0,
+       "frame": 131,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 168,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0957,
+   "thrower_facing_dot_to_receiver_f0": 0.982,
+   "receiver_facing_dot_to_thrower_f0": 0.883,
+   "receiver_root_max_step_m_per_frame": 0.1913,
+   "frames": [
+    214,
+    220
+   ]
+  },
+  {
+   "pair": "rotsm_624|rotsm_625",
+   "motion_name": "Kg_leg4_n",
+   "tekken_grapple_type": "submission-type (figure-four leg lock, by clip name Kg_leg4)",
+   "contexts": [
+    {
+     "input": "d/b+2+3",
+     "situation": "front",
+     "motion_name": "Kg_leg4_n",
+     "receiver_name": "Kg_leg4_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 141,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "RightFoot",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0422,
+   "thrower_facing_dot_to_receiver_f0": 0.866,
+   "receiver_facing_dot_to_thrower_f0": 0.537,
+   "receiver_root_max_step_m_per_frame": 0.072,
+   "frames": [
+    150,
+    150
+   ]
+  },
+  {
+   "pair": "rotsm_632|rotsm_633",
+   "motion_name": "Kg_Dbuster_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "f,n,b,d/b,d,f+2",
+     "situation": "front",
+     "motion_name": "Kg_Dbuster_n",
+     "receiver_name": "Kg_Dbuster_y",
+     "damage_total": 50.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 124,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 35.0,
+       "frame": 147,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 166,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.1184,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": 0.973,
+   "receiver_root_max_step_m_per_frame": 0.1979,
+   "frames": [
+    215,
+    215
+   ]
+  },
+  {
+   "pair": "rotsm_634|rotsm_635",
+   "motion_name": "Kg_coco_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "d/f+2+3",
+     "situation": "front",
+     "motion_name": "Kg_coco_n",
+     "receiver_name": "Kg_coco_y",
+     "damage_total": 40.0,
+     "damage_events": [
+      {
+       "amount": 40.0,
+       "frame": 64,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 83,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.0499,
+   "thrower_facing_dot_to_receiver_f0": 0.759,
+   "receiver_facing_dot_to_thrower_f0": 0.769,
+   "receiver_root_max_step_m_per_frame": 0.0914,
+   "frames": [
+    130,
+    130
+   ]
+  },
+  {
+   "pair": "rotsm_636|rotsm_637",
+   "motion_name": "Kg_rope_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "b+1+2",
+     "situation": "front",
+     "motion_name": "Kg_rope_n",
+     "receiver_name": "Kg_rope_y",
+     "damage_total": 0,
+     "damage_events": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 85,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "LeftArm",
+    "LeftForeArm",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0568,
+   "thrower_facing_dot_to_receiver_f0": 0.962,
+   "receiver_facing_dot_to_thrower_f0": 0.797,
+   "receiver_root_max_step_m_per_frame": 0.1204,
+   "frames": [
+    116,
+    125
+   ]
+  },
+  {
+   "pair": "rotsm_654|rotsm_655",
+   "motion_name": "Kg_bd_n",
+   "tekken_grapple_type": "throw (crouching-opponent)",
+   "contexts": [
+    {
+     "input": "d+2+4",
+     "situation": "front_crouch",
+     "motion_name": "Kg_bd_n",
+     "receiver_name": "Kg_bd_y",
+     "damage_total": 45.0,
+     "damage_events": [
+      {
+       "amount": 45.0,
+       "frame": 120,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 118,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0781,
+   "thrower_facing_dot_to_receiver_f0": 0.91,
+   "receiver_facing_dot_to_thrower_f0": 0.909,
+   "receiver_root_max_step_m_per_frame": 0.1675,
+   "frames": [
+    165,
+    165
+   ]
+  },
+  {
+   "pair": "rotsm_656|rotsm_657",
+   "motion_name": "Kg_Knuckle_n",
+   "tekken_grapple_type": "throw (crouching-opponent)",
+   "contexts": [
+    {
+     "input": "d+1+3",
+     "situation": "front_crouch",
+     "motion_name": "Kg_Knuckle_n",
+     "receiver_name": "Kg_Knuckle_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 23,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 53,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.087,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": 0.931,
+   "receiver_root_max_step_m_per_frame": 0.1094,
+   "frames": [
+    77,
+    77
+   ]
+  },
+  {
+   "pair": "rotsm_716|rotsm_717",
+   "motion_name": "Kg_AirDragon_n",
+   "tekken_grapple_type": "air-throw/slam",
+   "contexts": [
+    {
+     "input": "2+4",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirDragon_n",
+     "receiver_name": "Kg_AirDragon_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 15.9,
+       "frame": 25,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 14.1,
+       "frame": 40,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+2+4",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirDragon_n",
+     "receiver_name": "Kg_AirDragon_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 15.9,
+       "frame": 25,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 14.1,
+       "frame": 40,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 69,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.1216,
+   "thrower_facing_dot_to_receiver_f0": 0.896,
+   "receiver_facing_dot_to_thrower_f0": 0.137,
+   "receiver_root_max_step_m_per_frame": 0.1647,
+   "frames": [
+    90,
+    90
+   ]
+  },
+  {
+   "pair": "rotsm_718|rotsm_719",
+   "motion_name": "Kg_AirHizaj_n",
+   "tekken_grapple_type": "air-throw/slam",
+   "contexts": [
+    {
+     "input": "1+3",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirHizaj_n",
+     "receiver_name": "Kg_AirHizaj_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 59,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f+1+3",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirHizaj_n",
+     "receiver_name": "Kg_AirHizaj_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 59,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 114,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0387,
+   "thrower_facing_dot_to_receiver_f0": 0.895,
+   "receiver_facing_dot_to_thrower_f0": 0.116,
+   "receiver_root_max_step_m_per_frame": 0.0983,
+   "frames": [
+    155,
+    155
+   ]
+  },
+  {
+   "pair": "rotsm_720|rotsm_721",
+   "motion_name": "Kg_AirRRbom_n2",
+   "tekken_grapple_type": "air-throw/slam",
+   "contexts": [
+    {
+     "input": "3+4,1+4",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirRRbom_n2",
+     "receiver_name": "Kg_AirRRbom_y",
+     "damage_total": 65.0,
+     "damage_events": [
+      {
+       "amount": 65.0,
+       "frame": 76,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,2+3",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirRRbom_n2",
+     "receiver_name": "Kg_AirRRbom_y",
+     "damage_total": 65.0,
+     "damage_events": [
+      {
+       "amount": 65.0,
+       "frame": 76,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 100,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0518,
+   "thrower_facing_dot_to_receiver_f0": 0.9,
+   "receiver_facing_dot_to_thrower_f0": -0.002,
+   "receiver_root_max_step_m_per_frame": 0.5444,
+   "frames": [
+    170,
+    170
+   ]
+  },
+  {
+   "pair": "rotsm_722|rotsm_723",
+   "motion_name": "Kg_AirRollbom_n",
+   "tekken_grapple_type": "air-throw/slam",
+   "contexts": [
+    {
+     "input": "f,n,b,d/b,d,f+1",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirRollbom_n",
+     "receiver_name": "Kg_AirRollbom_y",
+     "damage_total": 55.0,
+     "damage_events": [
+      {
+       "amount": 55.0,
+       "frame": 76,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,b,d/b,d,f+2",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirRollbom_n",
+     "receiver_name": "Kg_AirRollbom_y",
+     "damage_total": 55.0,
+     "damage_events": [
+      {
+       "amount": 55.0,
+       "frame": 76,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 103,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Hips",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0499,
+   "thrower_facing_dot_to_receiver_f0": 0.903,
+   "receiver_facing_dot_to_thrower_f0": 0.083,
+   "receiver_root_max_step_m_per_frame": 0.5445,
+   "frames": [
+    170,
+    170
+   ]
+  },
+  {
+   "pair": "rotsm_724|rotsm_725",
+   "motion_name": "Kg_AirWaki_n",
+   "tekken_grapple_type": "air-throw/slam",
+   "contexts": [
+    {
+     "input": "d+1+3",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirWaki_n",
+     "receiver_name": "Kg_AirWaki_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 38,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "d+2+4",
+     "situation": "air_front_faceup",
+     "motion_name": "Kg_AirWaki_n",
+     "receiver_name": "Kg_AirWaki_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 38,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 98,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightLeg"
+   ],
+   "min_hand_gap_m": 0.0322,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": 0.093,
+   "receiver_root_max_step_m_per_frame": 0.1734,
+   "frames": [
+    125,
+    125
+   ]
+  },
+  {
+   "pair": "rotsm_726|rotsm_727",
+   "motion_name": "Kg_AirFlap_n",
+   "tekken_grapple_type": "air-throw/slam (chain)",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_AirWaki_n",
+     "motion_name": "Kg_AirFlap_n",
+     "receiver_name": "Kg_AirFlap_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 64,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 94,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0367,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -1.0,
+   "receiver_root_max_step_m_per_frame": 0.2239,
+   "frames": [
+    140,
+    140
+   ]
+  },
+  {
+   "pair": "rotsm_728|rotsm_729",
+   "motion_name": "Kg_AirGsw_n",
+   "tekken_grapple_type": "air-throw/slam (chain)",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_AirWaki_n",
+     "motion_name": "Kg_AirGsw_n",
+     "receiver_name": "Kg_AirGsw_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 12.0,
+       "frame": 175,
+       "prop": "0x821d",
+       "who": "receiver"
+      },
+      {
+       "amount": 13.0,
+       "frame": 177,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 157,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "RightFoot",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0329,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -1.0,
+   "receiver_root_max_step_m_per_frame": 0.2336,
+   "frames": [
+    215,
+    207
+   ]
+  },
+  {
+   "pair": "rotsm_741|rotsm_742",
+   "motion_name": "Kg_Wgyak_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "d/f+1+3",
+     "situation": "front",
+     "motion_name": "Kg_Wgyak_n",
+     "receiver_name": "Kg_Wgyak_y",
+     "damage_total": 22.0,
+     "damage_events": [
+      {
+       "amount": 22.0,
+       "frame": 58,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 71,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "LeftForeArm",
+    "Neck",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0121,
+   "thrower_facing_dot_to_receiver_f0": 0.735,
+   "receiver_facing_dot_to_thrower_f0": 0.767,
+   "receiver_root_max_step_m_per_frame": 0.2083,
+   "frames": [
+    90,
+    90
+   ]
+  },
+  {
+   "pair": "rotsm_743|rotsm_744",
+   "motion_name": "Kg_Wbd2_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wgyak_n",
+     "motion_name": "Kg_Wbd2_n",
+     "receiver_name": "Kg_Wbd2_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 160,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 207,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0467,
+   "thrower_facing_dot_to_receiver_f0": 0.868,
+   "receiver_facing_dot_to_thrower_f0": -0.098,
+   "receiver_root_max_step_m_per_frame": 0.1296,
+   "frames": [
+    218,
+    218
+   ]
+  },
+  {
+   "pair": "rotsm_745|rotsm_746",
+   "motion_name": "Kg_Wgm3_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wbd2_n",
+     "motion_name": "Kg_Wgm3_n",
+     "receiver_name": "Kg_Wgm3_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 115,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 177,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.058,
+   "thrower_facing_dot_to_receiver_f0": 0.88,
+   "receiver_facing_dot_to_thrower_f0": -0.229,
+   "receiver_root_max_step_m_per_frame": 0.1331,
+   "frames": [
+    238,
+    237
+   ]
+  },
+  {
+   "pair": "rotsm_747|rotsm_748",
+   "motion_name": "Kg_Wpb4_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wgm3_n",
+     "motion_name": "Kg_Wpb4_n",
+     "receiver_name": "Kg_Wpb4_y",
+     "damage_total": 22.0,
+     "damage_events": [
+      {
+       "amount": 22.0,
+       "frame": 171,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 217,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0436,
+   "thrower_facing_dot_to_receiver_f0": 0.948,
+   "receiver_facing_dot_to_thrower_f0": -0.969,
+   "receiver_root_max_step_m_per_frame": 0.1474,
+   "frames": [
+    240,
+    240
+   ]
+  },
+  {
+   "pair": "rotsm_749|rotsm_750",
+   "motion_name": "Kg_Wgs5A_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wpb4_n",
+     "motion_name": "Kg_Wgs5A_n",
+     "receiver_name": "Kg_Wgs5A_y",
+     "damage_total": 0,
+     "damage_events": [],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 200,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0711,
+   "thrower_facing_dot_to_receiver_f0": -1.0,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.36,
+   "frames": [
+    200,
+    200
+   ]
+  },
+  {
+   "pair": "rotsm_751|rotsm_752",
+   "motion_name": "Kg_Wgs5B_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kg_Wgs5A_n",
+     "motion_name": "Kg_Wgs5B_n",
+     "receiver_name": "Kg_Wgs5B_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 20,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 2,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftToeBase",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.062,
+   "thrower_facing_dot_to_receiver_f0": 0.842,
+   "receiver_facing_dot_to_thrower_f0": 0.992,
+   "receiver_root_max_step_m_per_frame": 0.2912,
+   "frames": [
+    96,
+    96
+   ]
+  },
+  {
+   "pair": "rotsm_753|rotsm_754",
+   "motion_name": "Kg_Wbus5_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wpb4_n",
+     "motion_name": "Kg_Wbus5_n",
+     "receiver_name": "Kg_Wbus5_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 151,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 186,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0453,
+   "thrower_facing_dot_to_receiver_f0": -1.0,
+   "receiver_facing_dot_to_thrower_f0": 0.686,
+   "receiver_root_max_step_m_per_frame": 1.0748,
+   "frames": [
+    225,
+    225
+   ]
+  },
+  {
+   "pair": "rotsm_763|rotsm_764",
+   "motion_name": "Kg_com01_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "f,n,d,D/F+1+4",
+     "situation": "front",
+     "motion_name": "Kg_com01_n",
+     "receiver_name": "Kg_com01_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 67,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "f,n,d,df+1+4",
+     "situation": "front",
+     "motion_name": "Kg_com01_n",
+     "receiver_name": "Kg_com01_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 67,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 4,
+   "contact_frames": 61,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftForeArm"
+   ],
+   "min_hand_gap_m": 0.1764,
+   "thrower_facing_dot_to_receiver_f0": 0.866,
+   "receiver_facing_dot_to_thrower_f0": 0.866,
+   "receiver_root_max_step_m_per_frame": 0.0973,
+   "frames": [
+    130,
+    130
+   ]
+  },
+  {
+   "pair": "rotsm_765|rotsm_766",
+   "motion_name": "Kg_com02_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com01_n",
+     "motion_name": "Kg_com02_n",
+     "receiver_name": "Kg_com02_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 12.0,
+       "frame": 33,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 18.0,
+       "frame": 100,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 71,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftForeArm"
+   ],
+   "min_hand_gap_m": 0.0678,
+   "thrower_facing_dot_to_receiver_f0": -0.852,
+   "receiver_facing_dot_to_thrower_f0": 0.999,
+   "receiver_root_max_step_m_per_frame": 0.2172,
+   "frames": [
+    198,
+    199
+   ]
+  },
+  {
+   "pair": "rotsm_767|rotsm_768",
+   "motion_name": "Kg_com03_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com01_n",
+     "motion_name": "Kg_com03_n",
+     "receiver_name": "Kg_com03_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 116,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "4",
+      "2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 143,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.092,
+   "thrower_facing_dot_to_receiver_f0": -0.874,
+   "receiver_facing_dot_to_thrower_f0": 0.999,
+   "receiver_root_max_step_m_per_frame": 0.2162,
+   "frames": [
+    190,
+    190
+   ]
+  },
+  {
+   "pair": "rotsm_769|rotsm_770",
+   "motion_name": "Kg_com05_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com01_n",
+     "motion_name": "Kg_com05_n",
+     "receiver_name": "Kg_com05_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 138,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "1+2+3"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 156,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.0941,
+   "thrower_facing_dot_to_receiver_f0": -0.869,
+   "receiver_facing_dot_to_thrower_f0": 1.0,
+   "receiver_root_max_step_m_per_frame": 0.1122,
+   "frames": [
+    194,
+    194
+   ]
+  },
+  {
+   "pair": "rotsm_771|rotsm_772",
+   "motion_name": "Kg_com04_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com03_n",
+     "motion_name": "Kg_com04_n",
+     "receiver_name": "Kg_com04_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 174,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "4",
+      "3",
+      "4",
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 166,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftForeArm"
+   ],
+   "min_hand_gap_m": 0.1062,
+   "thrower_facing_dot_to_receiver_f0": 0.772,
+   "receiver_facing_dot_to_thrower_f0": -0.245,
+   "receiver_root_max_step_m_per_frame": 0.0529,
+   "frames": [
+    254,
+    254
+   ]
+  },
+  {
+   "pair": "rotsm_773|rotsm_774",
+   "motion_name": "Kg_com06_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com05_n",
+     "motion_name": "Kg_com06_n",
+     "receiver_name": "Kg_com06_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 104,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "1+2+4",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 126,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.0472,
+   "thrower_facing_dot_to_receiver_f0": 0.783,
+   "receiver_facing_dot_to_thrower_f0": -0.692,
+   "receiver_root_max_step_m_per_frame": 0.1481,
+   "frames": [
+    170,
+    170
+   ]
+  },
+  {
+   "pair": "rotsm_775|rotsm_776",
+   "motion_name": "Kg_com07_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_com05_n",
+     "motion_name": "Kg_com07_n",
+     "receiver_name": "Kg_com07_y",
+     "damage_total": 26.0,
+     "damage_events": [
+      {
+       "amount": 0.78,
+       "frame": 85,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 0.78,
+       "frame": 110,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 1.82,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 1.82,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 1.82,
+       "frame": 155,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 2.86,
+       "frame": 165,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 2.86,
+       "frame": 180,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 2.86,
+       "frame": 195,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 2.86,
+       "frame": 210,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 2.86,
+       "frame": 225,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 4.68,
+       "frame": 240,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+3",
+      "3+4",
+      "2+4",
+      "1+2",
+      "1+2+3"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 239,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0488,
+   "thrower_facing_dot_to_receiver_f0": 0.775,
+   "receiver_facing_dot_to_thrower_f0": -0.768,
+   "receiver_root_max_step_m_per_frame": 0.1068,
+   "frames": [
+    250,
+    250
+   ]
+  },
+  {
+   "pair": "rotsm_777|rotsm_778",
+   "motion_name": "Kg_com08_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kg_com07_n",
+     "motion_name": "Kg_com08_n",
+     "receiver_name": "Kg_com08_y",
+     "damage_total": 44.0,
+     "damage_events": [
+      {
+       "amount": 3.96,
+       "frame": 2,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 15,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 30,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 45,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 60,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 75,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 90,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 105,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 120,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 3.96,
+       "frame": 135,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 4.4,
+       "frame": 150,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 197,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0191,
+   "thrower_facing_dot_to_receiver_f0": 0.967,
+   "receiver_facing_dot_to_thrower_f0": -0.95,
+   "receiver_root_max_step_m_per_frame": 0.1107,
+   "frames": [
+    220,
+    220
+   ]
+  },
+  {
+   "pair": "rotsm_783|rotsm_784",
+   "motion_name": "Kgnewco_1_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "d/f+2+4",
+     "situation": "front",
+     "motion_name": "Kgnewco_1_n",
+     "receiver_name": "Kgnewco_1_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 170,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 1,
+   "contact_frames": 190,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0098,
+   "thrower_facing_dot_to_receiver_f0": 0.794,
+   "receiver_facing_dot_to_thrower_f0": 0.77,
+   "receiver_root_max_step_m_per_frame": 0.4216,
+   "frames": [
+    242,
+    242
+   ]
+  },
+  {
+   "pair": "rotsm_785|rotsm_786",
+   "motion_name": "KgnewcoL_1Bn",
+   "tekken_grapple_type": "throw (crouching-opponent)",
+   "contexts": [
+    {
+     "input": "n,d/f,n,d/f+1+3",
+     "situation": "front_crouch",
+     "motion_name": "KgnewcoL_1Bn",
+     "receiver_name": "KgnewcoL_1By",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 157,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "n,d/f,n,d/f+2+4",
+     "situation": "front_crouch",
+     "motion_name": "KgnewcoR_1Bn",
+     "receiver_name": "KgnewcoR_1By",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 157,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 170,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0199,
+   "thrower_facing_dot_to_receiver_f0": 0.997,
+   "receiver_facing_dot_to_thrower_f0": 0.915,
+   "receiver_root_max_step_m_per_frame": 0.4217,
+   "frames": [
+    229,
+    229
+   ]
+  },
+  {
+   "pair": "rotsm_789|rotsm_790",
+   "motion_name": "Kgnewco_2_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewco_1_n",
+     "motion_name": "Kgnewco_2_n",
+     "receiver_name": "Kgnewco_2_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 138,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "KgnewcoL_1Bn",
+     "motion_name": "Kgnewco_2_n",
+     "receiver_name": "Kgnewco_2_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 138,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "KgnewcoR_1Bn",
+     "motion_name": "Kgnewco_2_n",
+     "receiver_name": "Kgnewco_2_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 138,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 146,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0597,
+   "thrower_facing_dot_to_receiver_f0": 0.987,
+   "receiver_facing_dot_to_thrower_f0": 0.195,
+   "receiver_root_max_step_m_per_frame": 0.302,
+   "frames": [
+    202,
+    202
+   ]
+  },
+  {
+   "pair": "rotsm_791|rotsm_792",
+   "motion_name": "Kgnewcok2Bn",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewco_2_n",
+     "motion_name": "Kgnewcok2Bn",
+     "receiver_name": "Kgnewcok2By",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 142,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0145,
+   "thrower_facing_dot_to_receiver_f0": 0.581,
+   "receiver_facing_dot_to_thrower_f0": -0.95,
+   "receiver_root_max_step_m_per_frame": 0.17,
+   "frames": [
+    215,
+    215
+   ]
+  },
+  {
+   "pair": "rotsm_793|rotsm_794",
+   "motion_name": "Kgnewcok3_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewco_2_n",
+     "motion_name": "Kgnewcok3_n",
+     "receiver_name": "Kgnewcok3_y",
+     "damage_total": 22.0,
+     "damage_events": [
+      {
+       "amount": 22.0,
+       "frame": 125,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 148,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0399,
+   "thrower_facing_dot_to_receiver_f0": 0.66,
+   "receiver_facing_dot_to_thrower_f0": -0.97,
+   "receiver_root_max_step_m_per_frame": 0.3277,
+   "frames": [
+    185,
+    185
+   ]
+  },
+  {
+   "pair": "rotsm_795|rotsm_796",
+   "motion_name": "Kgnewcok3Bn",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewcok2Bn",
+     "motion_name": "Kgnewcok3Bn",
+     "receiver_name": "Kgnewcok3By",
+     "damage_total": 18.0,
+     "damage_events": [
+      {
+       "amount": 18.0,
+       "frame": 145,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 165,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0153,
+   "thrower_facing_dot_to_receiver_f0": 0.93,
+   "receiver_facing_dot_to_thrower_f0": 0.961,
+   "receiver_root_max_step_m_per_frame": 0.1135,
+   "frames": [
+    210,
+    210
+   ]
+  },
+  {
+   "pair": "rotsm_797|rotsm_798",
+   "motion_name": "Kgnewcok4_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewcok3_n",
+     "motion_name": "Kgnewcok4_n",
+     "receiver_name": "Kgnewcok4_y",
+     "damage_total": 0,
+     "damage_events": [],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 200,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightLeg"
+   ],
+   "min_hand_gap_m": 0.0967,
+   "thrower_facing_dot_to_receiver_f0": -0.589,
+   "receiver_facing_dot_to_thrower_f0": 0.142,
+   "receiver_root_max_step_m_per_frame": 0.2239,
+   "frames": [
+    200,
+    200
+   ]
+  },
+  {
+   "pair": "rotsm_799|rotsm_800",
+   "motion_name": "Kgnewcok5_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kgnewcok4_n",
+     "motion_name": "Kgnewcok5_n",
+     "receiver_name": "Kgnewcok5_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 30,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 7,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftToeBase",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0779,
+   "thrower_facing_dot_to_receiver_f0": 0.993,
+   "receiver_facing_dot_to_thrower_f0": 0.652,
+   "receiver_root_max_step_m_per_frame": 0.2715,
+   "frames": [
+    87,
+    87
+   ]
+  },
+  {
+   "pair": "rotsm_801|rotsm_802",
+   "motion_name": "Kgnewcok4Bn",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewcok3Bn",
+     "motion_name": "Kgnewcok4Bn",
+     "receiver_name": "Kgnewcok4By",
+     "damage_total": 0,
+     "damage_events": [],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 10,
+   "contact_frames": 190,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "RightFoot",
+    "RightLeg",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0913,
+   "thrower_facing_dot_to_receiver_f0": 0.975,
+   "receiver_facing_dot_to_thrower_f0": -0.763,
+   "receiver_root_max_step_m_per_frame": 0.252,
+   "frames": [
+    200,
+    200
+   ]
+  },
+  {
+   "pair": "rotsm_803|rotsm_804",
+   "motion_name": "Kgnewcok5Bn",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kgnewcok4Bn",
+     "motion_name": "Kgnewcok5Bn",
+     "receiver_name": "Kgnewcok5By",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 21,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 1,
+   "hands_in_contact": [
+    "LeftHand"
+   ],
+   "grab_joints": [
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.2327,
+   "thrower_facing_dot_to_receiver_f0": 0.939,
+   "receiver_facing_dot_to_thrower_f0": -0.444,
+   "receiver_root_max_step_m_per_frame": 0.292,
+   "frames": [
+    78,
+    78
+   ]
+  },
+  {
+   "pair": "rotsm_805|rotsm_806",
+   "motion_name": "Kgnewco_6_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewcok3_n",
+     "motion_name": "Kgnewco_6_n",
+     "receiver_name": "Kgnewcok6_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 151,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 186,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0451,
+   "thrower_facing_dot_to_receiver_f0": -0.528,
+   "receiver_facing_dot_to_thrower_f0": 0.5,
+   "receiver_root_max_step_m_per_frame": 1.0748,
+   "frames": [
+    225,
+    225
+   ]
+  },
+  {
+   "pair": "rotsm_807|rotsm_808",
+   "motion_name": "Kgnewcok6Bn",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kgnewcok3Bn",
+     "motion_name": "Kgnewcok6Bn",
+     "receiver_name": "Kgnewcok6By",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 147,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 179,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0373,
+   "thrower_facing_dot_to_receiver_f0": 0.893,
+   "receiver_facing_dot_to_thrower_f0": -0.959,
+   "receiver_root_max_step_m_per_frame": 1.0748,
+   "frames": [
+    218,
+    218
+   ]
+  },
+  {
+   "pair": "rotsm_833|rotsm_834",
+   "motion_name": "Kg_MEX2_1_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_Wbd2_n",
+     "motion_name": "Kg_MEX2_1_n",
+     "receiver_name": "Kg_MEX2_1_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 143,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 168,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.047,
+   "thrower_facing_dot_to_receiver_f0": 0.747,
+   "receiver_facing_dot_to_thrower_f0": -0.116,
+   "receiver_root_max_step_m_per_frame": 0.25,
+   "frames": [
+    204,
+    204
+   ]
+  },
+  {
+   "pair": "rotsm_835|rotsm_836",
+   "motion_name": "Kg_MEX232_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX2_1_n",
+     "motion_name": "Kg_MEX232_n",
+     "receiver_name": "Kg_MEX232_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 133,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 138,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0418,
+   "thrower_facing_dot_to_receiver_f0": 0.635,
+   "receiver_facing_dot_to_thrower_f0": -0.884,
+   "receiver_root_max_step_m_per_frame": 0.1771,
+   "frames": [
+    215,
+    215
+   ]
+  },
+  {
+   "pair": "rotsm_837|rotsm_838",
+   "motion_name": "Kg_MEX233_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX232_n",
+     "motion_name": "Kg_MEX233_n",
+     "receiver_name": "Kg_MEX233_y",
+     "damage_total": 18.0,
+     "damage_events": [
+      {
+       "amount": 18.0,
+       "frame": 146,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 163,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.043,
+   "thrower_facing_dot_to_receiver_f0": 0.857,
+   "receiver_facing_dot_to_thrower_f0": 0.955,
+   "receiver_root_max_step_m_per_frame": 0.096,
+   "frames": [
+    210,
+    210
+   ]
+  },
+  {
+   "pair": "rotsm_839|rotsm_840",
+   "motion_name": "Kg_MEX234_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX233_n",
+     "motion_name": "Kg_MEX234_n",
+     "receiver_name": "Kg_MEX234_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 146,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 179,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0338,
+   "thrower_facing_dot_to_receiver_f0": 0.905,
+   "receiver_facing_dot_to_thrower_f0": -0.999,
+   "receiver_root_max_step_m_per_frame": 1.0748,
+   "frames": [
+    218,
+    218
+   ]
+  },
+  {
+   "pair": "rotsm_841|rotsm_842",
+   "motion_name": "Kg_MEX235_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX233_n",
+     "motion_name": "Kg_MEX235_n",
+     "receiver_name": "Kg_MEX235_y",
+     "damage_total": 0,
+     "damage_events": [],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 191,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "RightFoot",
+    "RightLeg",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0823,
+   "thrower_facing_dot_to_receiver_f0": 0.988,
+   "receiver_facing_dot_to_thrower_f0": -0.949,
+   "receiver_root_max_step_m_per_frame": 0.2669,
+   "frames": [
+    200,
+    200
+   ]
+  },
+  {
+   "pair": "rotsm_843|rotsm_844",
+   "motion_name": "Kg_MEX236_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kg_MEX235_n",
+     "motion_name": "Kg_MEX236_n",
+     "receiver_name": "Kg_MEX236_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 22,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": false,
+   "first_contact_frame": null,
+   "contact_frames": 0,
+   "hands_in_contact": [],
+   "grab_joints": [],
+   "min_hand_gap_m": 0.5094,
+   "thrower_facing_dot_to_receiver_f0": 0.951,
+   "receiver_facing_dot_to_thrower_f0": -0.526,
+   "receiver_root_max_step_m_per_frame": 0.2912,
+   "frames": [
+    78,
+    78
+   ]
+  },
+  {
+   "pair": "rotsm_845|rotsm_846",
+   "motion_name": "Kg_MEX331_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX2_1_n",
+     "motion_name": "Kg_MEX331_n",
+     "receiver_name": "Kg_MEX331_y",
+     "damage_total": 22.0,
+     "damage_events": [
+      {
+       "amount": 22.0,
+       "frame": 130,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 149,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0523,
+   "thrower_facing_dot_to_receiver_f0": 0.652,
+   "receiver_facing_dot_to_thrower_f0": -0.976,
+   "receiver_root_max_step_m_per_frame": 0.3275,
+   "frames": [
+    185,
+    185
+   ]
+  },
+  {
+   "pair": "rotsm_847|rotsm_848",
+   "motion_name": "Kg_MEX332_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX331_n",
+     "motion_name": "Kg_MEX332_n",
+     "receiver_name": "Kg_MEX332_y",
+     "damage_total": 30.0,
+     "damage_events": [
+      {
+       "amount": 30.0,
+       "frame": 152,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 186,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.046,
+   "thrower_facing_dot_to_receiver_f0": -0.9,
+   "receiver_facing_dot_to_thrower_f0": 0.718,
+   "receiver_root_max_step_m_per_frame": 1.0748,
+   "frames": [
+    225,
+    225
+   ]
+  },
+  {
+   "pair": "rotsm_849|rotsm_850",
+   "motion_name": "Kg_MEX333_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MEX331_n",
+     "motion_name": "Kg_MEX333_n",
+     "receiver_name": "Kg_MEX333_y",
+     "damage_total": 0,
+     "damage_events": [],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 197,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0643,
+   "thrower_facing_dot_to_receiver_f0": -0.892,
+   "receiver_facing_dot_to_thrower_f0": 0.215,
+   "receiver_root_max_step_m_per_frame": 0.251,
+   "frames": [
+    200,
+    200
+   ]
+  },
+  {
+   "pair": "rotsm_851|rotsm_852",
+   "motion_name": "Kg_MEX334_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "end",
+     "chain_from": "Kg_MEX333_n",
+     "motion_name": "Kg_MEX334_n",
+     "receiver_name": "Kg_MEX334_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 27,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": []
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 10,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftToeBase",
+    "RightFoot",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0672,
+   "thrower_facing_dot_to_receiver_f0": 0.998,
+   "receiver_facing_dot_to_thrower_f0": 0.692,
+   "receiver_root_max_step_m_per_frame": 0.2727,
+   "frames": [
+    87,
+    87
+   ]
+  },
+  {
+   "pair": "rotsm_898|rotsm_899",
+   "motion_name": "Kg_TTT1a_n",
+   "tekken_grapple_type": "throw (front command/generic)",
+   "contexts": [
+    {
+     "input": "3+4,1+4",
+     "situation": "front",
+     "motion_name": "Kg_TTT1a_n",
+     "receiver_name": "Kg_TTT1a_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 114,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    },
+    {
+     "input": "3+4,2+3",
+     "situation": "front",
+     "motion_name": "Kg_TTT1b_n",
+     "receiver_name": "Kg_TTT1b_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 114,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 142,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0282,
+   "thrower_facing_dot_to_receiver_f0": 0.979,
+   "receiver_facing_dot_to_thrower_f0": 0.917,
+   "receiver_root_max_step_m_per_frame": 0.0682,
+   "frames": [
+    175,
+    175
+   ]
+  },
+  {
+   "pair": "rotsm_902|rotsm_903",
+   "motion_name": "Kg_TTT2_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1a_n",
+     "motion_name": "Kg_TTT2_n",
+     "receiver_name": "Kg_TTT2_y",
+     "damage_total": 12.0,
+     "damage_events": [
+      {
+       "amount": 12.0,
+       "frame": 148,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1b_n",
+     "motion_name": "Kg_TTT2_n",
+     "receiver_name": "Kg_TTT2_y",
+     "damage_total": 12.0,
+     "damage_events": [
+      {
+       "amount": 12.0,
+       "frame": 148,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 193,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.0484,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.993,
+   "receiver_root_max_step_m_per_frame": 0.1182,
+   "frames": [
+    220,
+    220
+   ]
+  },
+  {
+   "pair": "rotsm_904|rotsm_905",
+   "motion_name": "Kg_TTT3a_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT2_n",
+     "motion_name": "Kg_TTT3a_n",
+     "receiver_name": "Kg_TTT3a_y",
+     "damage_total": 13.0,
+     "damage_events": [
+      {
+       "amount": 13.0,
+       "frame": 124,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "1+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT2_n",
+     "motion_name": "Kg_TTT3b_n",
+     "receiver_name": "Kg_TTT3b_y",
+     "damage_total": 13.0,
+     "damage_events": [
+      {
+       "amount": 13.0,
+       "frame": 124,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 162,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm"
+   ],
+   "min_hand_gap_m": 0.0533,
+   "thrower_facing_dot_to_receiver_f0": 0.92,
+   "receiver_facing_dot_to_thrower_f0": -0.988,
+   "receiver_root_max_step_m_per_frame": 0.1709,
+   "frames": [
+    190,
+    190
+   ]
+  },
+  {
+   "pair": "rotsm_908|rotsm_909",
+   "motion_name": "Kg_TTT4a_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3a_n",
+     "motion_name": "Kg_TTT4a_n",
+     "receiver_name": "Kg_TTT4a_y",
+     "damage_total": 16.0,
+     "damage_events": [
+      {
+       "amount": 16.0,
+       "frame": 180,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1",
+      "2",
+      "1+2+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3a_n",
+     "motion_name": "Kg_TTT4b_n",
+     "receiver_name": "Kg_TTT4b_y",
+     "damage_total": 16.0,
+     "damage_events": [
+      {
+       "amount": 16.0,
+       "frame": 180,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1",
+      "2",
+      "1+2+4"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3b_n",
+     "motion_name": "Kg_TTT4a_n",
+     "receiver_name": "Kg_TTT4a_y",
+     "damage_total": 16.0,
+     "damage_events": [
+      {
+       "amount": 16.0,
+       "frame": 180,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1",
+      "2",
+      "1+2+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3b_n",
+     "motion_name": "Kg_TTT4b_n",
+     "receiver_name": "Kg_TTT4b_y",
+     "damage_total": 16.0,
+     "damage_events": [
+      {
+       "amount": 16.0,
+       "frame": 180,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "1",
+      "2",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 213,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0792,
+   "thrower_facing_dot_to_receiver_f0": -0.113,
+   "receiver_facing_dot_to_thrower_f0": -0.664,
+   "receiver_root_max_step_m_per_frame": 0.284,
+   "frames": [
+    250,
+    250
+   ]
+  },
+  {
+   "pair": "rotsm_912|rotsm_913",
+   "motion_name": "Kg_TTT4c_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3a_n",
+     "motion_name": "Kg_TTT4c_n",
+     "receiver_name": "Kg_TTT4c_y",
+     "damage_total": 24.0,
+     "damage_events": [
+      {
+       "amount": 24.0,
+       "frame": 170,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "3",
+      "1",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT3b_n",
+     "motion_name": "Kg_TTT4c_n",
+     "receiver_name": "Kg_TTT4c_y",
+     "damage_total": 24.0,
+     "damage_events": [
+      {
+       "amount": 24.0,
+       "frame": 170,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "3",
+      "1",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 179,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Hips",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0355,
+   "thrower_facing_dot_to_receiver_f0": -0.121,
+   "receiver_facing_dot_to_thrower_f0": -0.669,
+   "receiver_root_max_step_m_per_frame": 0.108,
+   "frames": [
+    255,
+    255
+   ]
+  },
+  {
+   "pair": "rotsm_914|rotsm_915",
+   "motion_name": "Kg_TTT5a_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT4a_n",
+     "motion_name": "Kg_TTT5a_n",
+     "receiver_name": "Kg_TTT5a_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 111,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT4b_n",
+     "motion_name": "Kg_TTT5a_n",
+     "receiver_name": "Kg_TTT5a_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 111,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 126,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0765,
+   "thrower_facing_dot_to_receiver_f0": 0.999,
+   "receiver_facing_dot_to_thrower_f0": -0.984,
+   "receiver_root_max_step_m_per_frame": 0.2083,
+   "frames": [
+    170,
+    170
+   ]
+  },
+  {
+   "pair": "rotsm_916|rotsm_917",
+   "motion_name": "Kg_TTT5b_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT4a_n",
+     "motion_name": "Kg_TTT5b_n",
+     "receiver_name": "Kg_TTT5b_y",
+     "damage_total": 13.0,
+     "damage_events": [
+      {
+       "amount": 13.0,
+       "frame": 139,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT4b_n",
+     "motion_name": "Kg_TTT5b_n",
+     "receiver_name": "Kg_TTT5b_y",
+     "damage_total": 13.0,
+     "damage_events": [
+      {
+       "amount": 13.0,
+       "frame": 139,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 155,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0797,
+   "thrower_facing_dot_to_receiver_f0": 0.999,
+   "receiver_facing_dot_to_thrower_f0": -0.994,
+   "receiver_root_max_step_m_per_frame": 0.3341,
+   "frames": [
+    202,
+    202
+   ]
+  },
+  {
+   "pair": "rotsm_918|rotsm_919",
+   "motion_name": "Kg_TTT6a_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT5a_n",
+     "motion_name": "Kg_TTT6a_n",
+     "receiver_name": "Kg_TTT6a_y",
+     "damage_total": 18.0,
+     "damage_events": [
+      {
+       "amount": 18.0,
+       "frame": 193,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "3",
+      "4",
+      "1+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT5a_n",
+     "motion_name": "Kg_TTT6b_n",
+     "receiver_name": "Kg_TTT6b_y",
+     "damage_total": 18.0,
+     "damage_events": [
+      {
+       "amount": 18.0,
+       "frame": 193,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "3",
+      "4",
+      "2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 204,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0395,
+   "thrower_facing_dot_to_receiver_f0": 0.96,
+   "receiver_facing_dot_to_thrower_f0": -0.958,
+   "receiver_root_max_step_m_per_frame": 0.3344,
+   "frames": [
+    238,
+    238
+   ]
+  },
+  {
+   "pair": "rotsm_922|rotsm_923",
+   "motion_name": "Kg_TTT6c_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT5a_n",
+     "motion_name": "Kg_TTT6c_n",
+     "receiver_name": "Kg_TTT6c_y",
+     "damage_total": 27.0,
+     "damage_events": [
+      {
+       "amount": 11.88,
+       "frame": 103,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 15.12,
+       "frame": 193,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1+2",
+      "4",
+      "1+2",
+      "1+2+3"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 206,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "Neck",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0469,
+   "thrower_facing_dot_to_receiver_f0": 0.945,
+   "receiver_facing_dot_to_thrower_f0": -0.957,
+   "receiver_root_max_step_m_per_frame": 0.0645,
+   "frames": [
+    287,
+    287
+   ]
+  },
+  {
+   "pair": "rotsm_924|rotsm_925",
+   "motion_name": "Kg_TTT7a_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT6a_n",
+     "motion_name": "Kg_TTT7a_n",
+     "receiver_name": "Kg_TTT7a_y",
+     "damage_total": 32.0,
+     "damage_events": [
+      {
+       "amount": 32.0,
+       "frame": 198,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "3+4",
+      "1+3",
+      "1+2",
+      "1+2+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT6a_n",
+     "motion_name": "Kg_TTT7b_n",
+     "receiver_name": "Kg_TTT7b_y",
+     "damage_total": 32.0,
+     "damage_events": [
+      {
+       "amount": 32.0,
+       "frame": 198,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "3+4",
+      "1+3",
+      "1+2",
+      "1+2+4"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT6b_n",
+     "motion_name": "Kg_TTT7a_n",
+     "receiver_name": "Kg_TTT7a_y",
+     "damage_total": 32.0,
+     "damage_events": [
+      {
+       "amount": 32.0,
+       "frame": 198,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "3+4",
+      "1+3",
+      "1+2",
+      "1+2+3"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT6b_n",
+     "motion_name": "Kg_TTT7b_n",
+     "receiver_name": "Kg_TTT7b_y",
+     "damage_total": 32.0,
+     "damage_events": [
+      {
+       "amount": 32.0,
+       "frame": 198,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "3+4",
+      "1+3",
+      "1+2",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 230,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0175,
+   "thrower_facing_dot_to_receiver_f0": 0.995,
+   "receiver_facing_dot_to_thrower_f0": -0.982,
+   "receiver_root_max_step_m_per_frame": 0.3873,
+   "frames": [
+    284,
+    284
+   ]
+  },
+  {
+   "pair": "rotsm_943|rotsm_944",
+   "motion_name": "Kg_StSH2_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1a_n",
+     "motion_name": "Kg_StSH2_n",
+     "receiver_name": "Kg_StSH2_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 80,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "1+2",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1b_n",
+     "motion_name": "Kg_StSH2_n",
+     "receiver_name": "Kg_StSH2_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 80,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "2+4",
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 82,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "LeftArm",
+    "Neck",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0479,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.996,
+   "receiver_root_max_step_m_per_frame": 0.3408,
+   "frames": [
+    157,
+    157
+   ]
+  },
+  {
+   "pair": "rotsm_945|rotsm_946",
+   "motion_name": "Kg_StSH3_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1a_n",
+     "motion_name": "Kg_StSH3_n",
+     "receiver_name": "Kg_StSH3_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 93,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "3+4",
+      "1+2"
+     ]
+    },
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT1b_n",
+     "motion_name": "Kg_StSH3_n",
+     "receiver_name": "Kg_StSH3_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 93,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 169,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0296,
+   "thrower_facing_dot_to_receiver_f0": 1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.994,
+   "receiver_root_max_step_m_per_frame": 0.0887,
+   "frames": [
+    190,
+    190
+   ]
+  },
+  {
+   "pair": "rotsm_947|rotsm_948",
+   "motion_name": "Kg_StSH4_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_StSH3_n",
+     "motion_name": "Kg_StSH4_n",
+     "receiver_name": "Kg_StSH4_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 4.0,
+       "frame": 81,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 4.0,
+       "frame": 103,
+       "prop": "0x821c",
+       "who": "thrower"
+      },
+      {
+       "amount": 12.0,
+       "frame": 145,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "1",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 164,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "Neck",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "min_hand_gap_m": 0.0424,
+   "thrower_facing_dot_to_receiver_f0": 0.972,
+   "receiver_facing_dot_to_thrower_f0": -0.861,
+   "receiver_root_max_step_m_per_frame": 0.0307,
+   "frames": [
+    205,
+    205
+   ]
+  },
+  {
+   "pair": "rotsm_949|rotsm_950",
+   "motion_name": "Kg_StSH5_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_StSH3_n",
+     "motion_name": "Kg_StSH5_n",
+     "receiver_name": "Kg_StSH5_y",
+     "damage_total": 23.0,
+     "damage_events": [
+      {
+       "amount": 23.0,
+       "frame": 133,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "4",
+      "1+2",
+      "3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 178,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "LeftArm",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0534,
+   "thrower_facing_dot_to_receiver_f0": 0.978,
+   "receiver_facing_dot_to_thrower_f0": -0.85,
+   "receiver_root_max_step_m_per_frame": 0.0642,
+   "frames": [
+    196,
+    196
+   ]
+  },
+  {
+   "pair": "rotsm_959|rotsm_960",
+   "motion_name": "Kg_TTTMHD_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT5b_n",
+     "motion_name": "Kg_TTTMHD_n",
+     "receiver_name": "Kg_TTTMHD_y",
+     "damage_total": 12.0,
+     "damage_events": [
+      {
+       "amount": 12.0,
+       "frame": 132,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3+4",
+      "1+2",
+      "1+2+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 146,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0463,
+   "thrower_facing_dot_to_receiver_f0": 0.992,
+   "receiver_facing_dot_to_thrower_f0": -0.975,
+   "receiver_root_max_step_m_per_frame": 0.2623,
+   "frames": [
+    215,
+    215
+   ]
+  },
+  {
+   "pair": "rotsm_961|rotsm_962",
+   "motion_name": "Kg_MHDtoDOC_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTTMHD_n",
+     "motion_name": "Kg_MHDtoDOC_n",
+     "receiver_name": "Kg_MHDtoDOC_y",
+     "damage_total": 15.0,
+     "damage_events": [
+      {
+       "amount": 15.0,
+       "frame": 140,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4",
+      "1+2"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 155,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightForeArm",
+    "RightLeg",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0369,
+   "thrower_facing_dot_to_receiver_f0": 0.881,
+   "receiver_facing_dot_to_thrower_f0": 0.957,
+   "receiver_root_max_step_m_per_frame": 0.1707,
+   "frames": [
+    210,
+    210
+   ]
+  },
+  {
+   "pair": "rotsm_963|rotsm_964",
+   "motion_name": "Kg_DOCtoBUS_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MHDtoDOC_n",
+     "motion_name": "Kg_DOCtoBUS_n",
+     "receiver_name": "Kg_DOCtoBUS_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 142,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 178,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.015,
+   "thrower_facing_dot_to_receiver_f0": 0.999,
+   "receiver_facing_dot_to_thrower_f0": -0.993,
+   "receiver_root_max_step_m_per_frame": 0.89,
+   "frames": [
+    218,
+    218
+   ]
+  },
+  {
+   "pair": "rotsm_965|rotsm_966",
+   "motion_name": "Kg_DOCtoGSW_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_MHDtoDOC_n",
+     "motion_name": "Kg_DOCtoGSW_n",
+     "receiver_name": "Kg_DOCtoGSW_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 203,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 5,
+   "contact_frames": 177,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftLeg",
+    "RightFoot",
+    "RightLeg",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0362,
+   "thrower_facing_dot_to_receiver_f0": 0.997,
+   "receiver_facing_dot_to_thrower_f0": -0.794,
+   "receiver_root_max_step_m_per_frame": 0.2367,
+   "frames": [
+    256,
+    233
+   ]
+  },
+  {
+   "pair": "rotsm_967|rotsm_968",
+   "motion_name": "Kg_TTTPWB_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTT5b_n",
+     "motion_name": "Kg_TTTPWB_n",
+     "receiver_name": "Kg_TTTPWB_y",
+     "damage_total": 16.0,
+     "damage_events": [
+      {
+       "amount": 16.0,
+       "frame": 122,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 166,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Chest",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0776,
+   "thrower_facing_dot_to_receiver_f0": 0.991,
+   "receiver_facing_dot_to_thrower_f0": -0.977,
+   "receiver_root_max_step_m_per_frame": 0.3562,
+   "frames": [
+    185,
+    185
+   ]
+  },
+  {
+   "pair": "rotsm_969|rotsm_970",
+   "motion_name": "Kg_PWBtoBUS_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTTPWB_n",
+     "motion_name": "Kg_PWBtoBUS_n",
+     "receiver_name": "Kg_PWBtoBUS_y",
+     "damage_total": 25.0,
+     "damage_events": [
+      {
+       "amount": 25.0,
+       "frame": 150,
+       "prop": "0x821c",
+       "who": "thrower"
+      }
+     ],
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 185,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase",
+    "RightUpLeg"
+   ],
+   "min_hand_gap_m": 0.0139,
+   "thrower_facing_dot_to_receiver_f0": -1.0,
+   "receiver_facing_dot_to_thrower_f0": -0.998,
+   "receiver_root_max_step_m_per_frame": 0.89,
+   "frames": [
+    225,
+    225
+   ]
+  },
+  {
+   "pair": "rotsm_971|rotsm_972",
+   "motion_name": "Kg_PWBtoGSW_n",
+   "tekken_grapple_type": "submission-type chain grapple",
+   "contexts": [
+    {
+     "input": "chain",
+     "situation": "seq",
+     "chain_from": "Kg_TTTPWB_n",
+     "motion_name": "Kg_PWBtoGSW_n",
+     "receiver_name": "Kg_PWBtoGSW_y",
+     "damage_total": 20.0,
+     "damage_events": [
+      {
+       "amount": 20.0,
+       "frame": 203,
+       "prop": "0x821d",
+       "who": "receiver"
+      }
+     ],
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "contact_gated": true,
+   "first_contact_frame": 0,
+   "contact_frames": 182,
+   "hands_in_contact": [
+    "LeftHand",
+    "RightHand"
+   ],
+   "grab_joints": [
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftLeg",
+    "RightFoot",
+    "RightForeArm",
+    "RightLeg",
+    "RightToeBase"
+   ],
+   "min_hand_gap_m": 0.0346,
+   "thrower_facing_dot_to_receiver_f0": 0.665,
+   "receiver_facing_dot_to_thrower_f0": -1.0,
+   "receiver_root_max_step_m_per_frame": 0.2367,
+   "frames": [
+    256,
+    233
+   ]
+  }
+ ]
+}

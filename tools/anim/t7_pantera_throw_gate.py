@@ -9,7 +9,7 @@ Checks, from held repo data only:
 Exit 1 on a broken reference or a stale index. Ungated contacts are reported,
 not failed, until contacts coverage reaches all unique pairs.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 THROWS = ROOT / "game/assets/anim/t7/king/throws"
 def main():
@@ -30,7 +30,9 @@ def main():
         for role, clip in (("motion", m), ("receiver", r)):
             if clip["key"] not in pairs["clips"]:
                 errors.append(f"{label} {role} {clip['key']} not in pairs.clips")
-        if not m["name"].endswith("_n") or not r["name"].endswith("_y"):
+        # attacker motion names end n / n2 / 00n / Bn in held data; receiver names end y (2026-12-21 lane 3:
+        # the old _n/_y-only check false-failed 10 correctly paired rows, e.g. Kg_AirRRbom_n2/Kg_AirRRbom_y)
+        if not re.search(r"n\d*$", m["name"]) or not r["name"].endswith("y"):
             errors.append(f"{label} pairing swapped/mislabeled: {m['name']} / {r['name']}")
     listed = set(index.get("clips", {}))
     if listed != set(pairs["clips"]):

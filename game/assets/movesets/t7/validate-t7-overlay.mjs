@@ -101,7 +101,7 @@ for (const [slug, meta] of Object.entries(fighters)) {
 }
 
 if (index.after.overlay_moves !== totalMoves) failures.push(`INDEX after.overlay_moves ${index.after.overlay_moves} != counted ${totalMoves}`);
-if (Object.keys(fighters).length !== 36) failures.push(`expected 36 overlay fighters (rescoped: 9 slugs held for reconciliation handoff), got ${Object.keys(fighters).length}`);
+if (Object.keys(fighters).length !== 41) failures.push(`expected 41 overlay fighters (36 TheBigTuna/TekkenDocs + 5 rbnorway-CSV fills 2026-12-21; 9 reconciliation slugs still held), got ${Object.keys(fighters).length}`);
 
 const made = read(path.join(dir, "MADE-WIRING.json"));
 if (made.parsed_count !== 188) failures.push(`MADE-WIRING parsed ${made.parsed_count}, expected 188`);
