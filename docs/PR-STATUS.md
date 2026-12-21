@@ -4,7 +4,7 @@
 
 **41 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 20 · ⏳ running: 0 · ⚔️ conflicted: 21** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 41 are drafts)
 
-_Generated 2026-12-21 12:37 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-21 12:39 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1939](https://github.com/mhvnsnt/western-heart/pull/1939) Lane A: playable match proof video + menus/modes gaps (items 2+6) | ready | mhvnsnt / `laneA-playable-match-menus-20261221` | `80cfd01` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 6⏳ | mergeable (blocked) | 2026-12-21 12:36 UTC |
+| 🔴 failing | [#1939](https://github.com/mhvnsnt/western-heart/pull/1939) Lane A: playable match proof video + menus/modes gaps (items 2+6) | ready | mhvnsnt / `laneA-playable-match-menus-20261221` | `80cfd01` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 4⏳ | mergeable (blocked) | 2026-12-21 12:38 UTC |
 | 🔴 failing | [#1937](https://github.com/mhvnsnt/western-heart/pull/1937) Wrestling systems: pin 1-2-3/kick-out, submission/tap-out, rope break, paired grapple (own | ready | mhvnsnt / `claude/wrestling-systems-item4-dec21` | `a370daf` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-21 12:12 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
