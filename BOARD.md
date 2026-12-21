@@ -23,6 +23,7 @@ Note: `docs/team/TASKBOARD.md` already exists in this repo. This root `BOARD.md`
 | Date | Agent | Files / area | Doing what | State left behind |
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | Muse (boss's session) | Docs only: `WORKSHOP.md`, `BOARD.md`, `WORK_QUEUE.md`, `PIPELINES.md`, `TOOLCHAIN.md`, `AGENT_WORKFLOW.md`, `INDUSTRY_STANDARD.md` (new files, repo root) | Setting up the workshop/studio document set for this repo, matched to its real state | Game files untouched by this change; no deletions |
+| 2026-12-21 | Muse wrestling-systems lane (owner item 4) | `game/js/wrestling-systems.js` (new), `game/js/game.js`, `game/js/announcer.js`, `game/data/voices/announcer.json`, `test/wrestling-systems.test.mjs`, `test/announcer-pack.test.mjs`, `docs/WRESTLING-SYSTEMS-20261221.md`, `proof/wrestling-systems-20261221.*` | Pin 1-2-3/kick-out, submission/tap-out (ChronoGrapple called from the fight at last), rope break, paired grapple entry, announcer to-record slots; opt-in wrestling rules | See PR; proof video + event log in `proof/` |
 | 2026-12-12 | Muse all-models animation lane | Docs/data landing now; Batch 1 claim: `game/js/fighter.js`, `game/js/t3anims.js`, `game/assets/movesets/index.json`, `game/assets/anim/ur-charNNN/` | Inventory + batch plan landed; Batch 1 is 25 bf-* donor-bound + Bannon bank fix | Code/proof execution blocked on Jay explicit approval to process quarantined checkout content; no game code changed in docs PR |
 
 ## Standing ownership (from `HANDOFF.md`, until triage says otherwise)

@@ -27,6 +27,10 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'random-comment': 11000, 'first-attack': 0, combo: 9000, 'big-damage': 8000,
   'counter-hit': 7000, 'time-low': 15000, comeback: 12000, 'quick-strike': 8000,
   'double-ko': 0, draw: 0, continue: 0, 'continue-count': 0, 'new-challenger': 0,
+  // Wrestling beats (owner item 4): match-flow priority, no cooldown —
+  // the count must land on every count once the lines are recorded.
+  'pin-count': 0, 'kick-out': 0, pinfall: 0, submission: 0, 'rope-break': 0,
+  'grapple-lock': 0, 'count-out': 0,
   menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
 };
 
@@ -95,7 +99,15 @@ export class AnnouncerDirector {
       if (!pool.length) {
         // First trigger before manifest loads: load, then replay
         // match-flow calls so Round 1 / Fight are never lost.
-        this.load().then(() => { if ((opts.priority ?? 100) >= 90) this.trigger(name, opts); });
+        // Manifest already loaded + no pool = a to-record slot
+        // (e.g. pin-count): stay silent. Replaying here looped
+        // forever, since load() returns instantly once pools exist
+        // and the to-record pool never appears (2026-12-21 fix).
+        if (!Object.keys(this.pools).length) {
+          this.load().then(() => {
+            if ((opts.priority ?? 100) >= 90 && (this.pools[name] || []).length) this.trigger(name, opts);
+          });
+        }
         return null;
       }
       if (opts.chance != null && this._random() > opts.chance) return null;

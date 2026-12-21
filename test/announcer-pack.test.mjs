@@ -46,6 +46,10 @@ ok(d.trigger('random-comment') === null, 'random does not stomp speaking line');
 ok(!!d.trigger('ko'), 'match-flow KO interrupts');
 ok(stopped === 1, 'interrupt stopped the random line');
 ok(d.trigger('no-such-trigger') === null, 'unknown trigger is a silent no-op');
+// Wrestling to-record triggers (owner item 4): silent, and no replay
+// loop — this test completing at all is the regression gate.
+for (const t of ['pin-count','kick-out','pinfall','submission','rope-break','grapple-lock','count-out'])
+  ok(d.trigger(t, { priority: 100 }) === null, 'to-record trigger ' + t + ' is a silent no-op');
 
 if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }
 console.log('announcer-pack: all ok');
