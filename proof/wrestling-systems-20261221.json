@@ -1,0 +1,71 @@
+{
+ "wrestlingRules": true,
+ "roundState": "fight",
+ "wins": {
+  "p1": 1,
+  "p2": 0
+ },
+ "events": [
+  {
+   "type": "grapple",
+   "count": 0,
+   "trigger": "grapple-lock",
+   "slot": "to-record-grapple-lock"
+  },
+  {
+   "type": "submission",
+   "count": 0,
+   "trigger": "submission",
+   "slot": "to-record-submission"
+  },
+  {
+   "type": "tapOut",
+   "count": 0,
+   "trigger": "submission",
+   "slot": "to-record-tap-out"
+  },
+  {
+   "type": "grapple",
+   "count": 0,
+   "trigger": "grapple-lock",
+   "slot": "to-record-grapple-lock"
+  },
+  {
+   "type": "ropeBreak",
+   "count": 0,
+   "trigger": "rope-break",
+   "slot": "to-record-rope-break"
+  },
+  {
+   "type": "grapple",
+   "count": 0,
+   "trigger": "grapple-lock",
+   "slot": "to-record-grapple-lock"
+  },
+  {
+   "type": "pinCount",
+   "count": 1,
+   "trigger": "pin-count",
+   "slot": "to-record-pin-count"
+  },
+  {
+   "type": "pinCount",
+   "count": 2,
+   "trigger": "pin-count",
+   "slot": "to-record-pin-count"
+  },
+  {
+   "type": "pinCount",
+   "count": 3,
+   "trigger": "pin-count",
+   "slot": "to-record-pin-count"
+  },
+  {
+   "type": "pinfall",
+   "count": 3,
+   "trigger": "pinfall",
+   "slot": "to-record-pinfall"
+  }
+ ],
+ "banner": "FIGHT!"
+}
