@@ -15,6 +15,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,7 +48,12 @@ test('crowd: held ROM sprites wired for ring arenas', () => {
   assert.match(stages, /if \(def\.ropes\) buildCrowd/);
   for (const f of ['crowd-front-1-frame-1.png', 'crowd-front-1-frame-2.png',
     'crowd-middle-1-left-frame-1.png', 'crowd-back-row-3-frame-2.png']) {
-    assert.ok(existsSync(join(ROOT, 'game', 'assets', 'stages', 'nomercy', 'crowd', f)), f);
+    // Sparse CI checkout may not materialise game/assets: fall back to
+    // git's object store (the commit under test), like cf-pages test.
+    const rel = join('game', 'assets', 'stages', 'nomercy', 'crowd', f);
+    let ok = existsSync(join(ROOT, rel));
+    if (!ok) { try { execFileSync('git', ['cat-file', '-e', `HEAD:${rel}`], { cwd: ROOT }); ok = true; } catch {} }
+    assert.ok(ok, f);
   }
 });
 

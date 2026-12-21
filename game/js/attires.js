@@ -453,7 +453,11 @@ export function selectedAttireModel(fighter) {
  * in the config (their per-attire data, like eyeGlow, is wired and waiting)
  * but are hidden from selection until their model lands. */
 export function selectableAttires(fighter) {
-  return attiresFor(fighter).filter(a => !a.pending);
+  // Owner verdict 2026-12-21 (match proof fighters unrigged/no animation):
+  // a slot labelled UNRIGGED is never selectable in default select/proof,
+  // same as pending. The slot stays in the ladder data (nothing deleted)
+  // and returns automatically when its rigged build replaces the label.
+  return attiresFor(fighter).filter(a => !a.pending && !/UNRIGGED/i.test(a.label || ''));
 }
 
 /** Per-attire eye-glow config for a model id (owner 2026-10-22): each attire
