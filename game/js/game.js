@@ -1081,6 +1081,7 @@ export class Game {
       this._downT[key] = f.state === 'down' ? this._downT[key] + dt : 0;
     }
     if (!wm.active) {
+      this._wrestlingAnchor = null;
       for (const [atk, def, defKey] of [[this.p1, this.p2, 'p2'], [this.p2, this.p1, 'p1']]) {
         if (def.state !== 'down' || atk.state === 'down' || atk.hp <= 0 || def.hp <= 0) continue;
         const dist = Math.abs(atk.root.position.x - def.root.position.x);
@@ -1097,6 +1098,14 @@ export class Game {
       return;
     }
     const def = wm.defender;
+    // Hold the pair at the grapple anchor: a cover/lock is contact,
+    // the pair does not drift apart while the count/chain runs.
+    if (!this._wrestlingAnchor) {
+      this._wrestlingAnchor = { ax: wm.attacker.root.position.x, dx: def.root.position.x };
+    }
+    wm.attacker.root.position.x = this._wrestlingAnchor.ax;
+    def.root.position.x = this._wrestlingAnchor.dx;
+    wm.attacker.vx = 0; def.vx = 0;
     let struggle = 0;
     if (def === this.p1 && !this.ai1) {
       const held = this.input.held || {};
