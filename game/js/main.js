@@ -122,8 +122,10 @@ function show(name) {
     // groove line on select, new-challenger on versus/stage.
     try {
       if (name === 'menu') { announcer.trigger('menu'); announcer.trigger('intro', { delayMs: 2600 }); }
-      else if (name === 'select') announcer.trigger('groove-select');
-      else if (name === 'stage') announcer.trigger('new-challenger');
+      // To-record slots first (silent until recorded), recorded line as
+      // fallback so select/stage are never announced with silence.
+      else if (name === 'select') { if (!announcer.trigger('character-select')) announcer.trigger('groove-select'); }
+      else if (name === 'stage') { if (!announcer.trigger('stage-select')) announcer.trigger('new-challenger'); }
     } catch (e) {}
   } catch (e) {}
 }

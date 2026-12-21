@@ -82,6 +82,13 @@
   }
  },
  "pools": {
+  "final-round": [],
+  "game-over": [],
+  "champion": [],
+  "character-select": [],
+  "stage-select": [],
+  "versus": [],
+  "match-point": [],
   "perfect": [
    "perfect-01",
    "perfect-02",
@@ -2667,7 +2674,7 @@
   },
   {
    "id": "to-record-champion",
-   "trigger": "winner",
+   "trigger": "champion",
    "text": "Champion!",
    "status": "not-yet-recorded",
    "file": null
