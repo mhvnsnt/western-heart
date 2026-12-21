@@ -1,0 +1,63 @@
+# Western Heart Announcer — Vocal Chain (2026-12-21)
+
+Owner order 03:14 CST: vocal chain version with settings toggle, on top of
+all 121 uploads / 104 unique clips / 91 unique lines wired into the game.
+
+## Plain vs chain (answer to owner's question)
+
+The clips merged in PR #1933 are the owner's exact originals — NO vocal
+chain or mastering was applied to the clips themselves (the demo reels were
+sequencing + overall loudness only). They already sound good raw, so:
+
+- **Default: plain original voice exactly as recorded.**
+- **Settings > ANNOUNCER VOCAL CHAIN** (`wh_settings_v1.announcerChain`,
+  default `false`, persisted, live switch) swaps playback to the processed
+  variant set. Originals stay exact and untouched either way.
+
+## Variant set
+
+- Plain: `game/assets/voices/announcer/*.wav` (104, exact owner WAVs)
+- Chain: `game/assets/voices/announcer-chain/*.wav` (104, same filenames)
+- Manifest `game/data/voices/announcer.json`: every clip carries
+  `chainFile` / `chainRepoPath` / `chainSha256` / `chainBytes`;
+  top-level `vocalChain` block records default + toggle.
+- Playback: `voice.js` `_announcerVariant()` reads the setting live on
+  every announcer call (director clips and announce() path both).
+- UI: `menus.js` DEFAULT_SETTINGS `announcerChain: false` +
+  toggleRow('ANNOUNCER VOCAL CHAIN', 'announcerChain') after SOUND.
+
+## Chain spec (ffmpeg 9.1, per clip, intelligibility first)
+
+Analysis first: sampled clips measured mean volume -32.5..-19.4 dB,
+peaks to 0.0 dBFS — wide level spread, hence compression + loudness
+normalization to one consistent target, limiter ceiling below clipping.
+
+1. Pad 1.4 s tail (reverb ring-out room)
+2. High-pass 75 Hz (rumble cleanup)
+3. Body EQ +1.5 dB @ 180 Hz Q0.8; presence +2.5 dB @ 3.2 kHz Q1.0;
+   air +1.5 dB @ 6.5 kHz Q1.0
+4. De-ess (i=0.35, m=0.5, f=0.5)
+5. Compression: threshold -18 dB, ratio 3:1, attack 5 ms, release 120 ms,
+   makeup +3 dB (even, no pumping)
+6. Exciter: amount 1.2, drive 2, blend 2, freq 6 kHz (subtle saturation)
+7. Soft clip tanh, threshold 0.85, output 0.9 (glue)
+8. Dungeon/arena plate-hall: generated stereo IR (1.6 s, 25 ms predelay,
+   exponential decay, decorrelated, lowpassed noise), convolution wet
+   mixed at 0.16 under dry — MK dungeon + CvS2/Tekken arena blend
+9. Slap delay: 110 ms, decay 0.12, low in the mix
+10. Stereo widen: delay 12, feedback 0.25, crossfeed 0.25, drymix 0.9
+11. Lookahead limiter: limit 0.89, attack 2 ms, release 60 ms
+12. Loudness: EBU R128 loudnorm I=-16 LUFS, TP=-1.5 dBTP, LRA=9 —
+    consistent level across all 104 clips, no clipping
+
+Renders are WAV 44.1 kHz stereo, same names as plain set.
+
+## Proof
+
+- A/B reel: `proof/announcer-chain-ab-20261221.mp3` + `.mp4` — 16
+  representative lines, each plain then chain, labeled on screen.
+- Full every-line demo (plain): `proof/announcer-full-demo-20261221.*`
+  (104 clips once each). Chain full demo not rendered; all 104 chain
+  clips are in repo + A/B proof is the deliverable for the chain.
+- Test: `test/announcer-pack.test.mjs` asserts chain variant exists for
+  every clip, toggle default off, voice variant swap both ways.
