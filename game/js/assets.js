@@ -1827,7 +1827,9 @@ class AssetManager {
       }
     });
     if (skinnedCount === 0) {
-      console.error(`[WH] createInstance(${fighterId}): ZERO skinned meshes — fighter will be invisible!`);
+      // FAIL-LOUD (owner 2026-12-21 verdict): an unrigged model must never
+      // enter a match/proof as an invisible or bind-posed fighter.
+      throw new Error(`[WH] RIG GATE FAILED createInstance(${fighterId}): ZERO skinned meshes — unrigged model refused`);
     }
 
     const bones = {};
@@ -1849,6 +1851,13 @@ class AssetManager {
       if (!bones.Spine2 && bones.Chest) bones.Spine2 = bones.Chest;
     }
 
+    const boneCount = Object.keys(bones).length;
+    if (boneCount < 15) {
+      throw new Error(`[WH] RIG GATE FAILED createInstance(${fighterId}): only ${boneCount} bones — not an animated fighter rig`);
+    }
+    if (typeof window !== 'undefined') {
+      (window.__whRigGate = window.__whRigGate || {})[fighterId] = { skinnedCount, boneCount };
+    }
     const mixer = new THREE.AnimationMixer(model);
     const actions = {};
     const clips = this.clips[fighterId] || {};
