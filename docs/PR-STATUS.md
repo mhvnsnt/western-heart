@@ -4,7 +4,7 @@
 
 **41 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 20 · ⏳ running: 0 · ⚔️ conflicted: 21** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 41 are drafts)
 
-_Generated 2026-12-21 10:07 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-21 10:09 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,8 +16,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1937](https://github.com/mhvnsnt/western-heart/pull/1937) Wrestling systems: pin 1-2-3/kick-out, submission/tap-out, rope break, paired grapple (own | ready | mhvnsnt / `claude/wrestling-systems-item4-dec21` | `05d947b` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-21 10:06 UTC |
-| 🔴 failing | [#1936](https://github.com/mhvnsnt/western-heart/pull/1936) Tekken 7 moves census + Pantera throw index/gate/proof (item 3) | ready | mhvnsnt / `lane/tekken7-moves-census-dec21` | `c26b4f5` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 5⏳ | mergeable (unstable) | 2026-12-21 10:04 UTC |
+| 🔴 failing | [#1937](https://github.com/mhvnsnt/western-heart/pull/1937) Wrestling systems: pin 1-2-3/kick-out, submission/tap-out, rope break, paired grapple (own | ready | mhvnsnt / `claude/wrestling-systems-item4-dec21` | `05d947b` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 4⏳ | mergeable (blocked) | 2026-12-21 10:09 UTC |
+| 🔴 failing | [#1936](https://github.com/mhvnsnt/western-heart/pull/1936) Tekken 7 moves census + Pantera throw index/gate/proof (item 3) | ready | mhvnsnt / `lane/tekken7-moves-census-dec21` | `c26b4f5` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 4⏳ | mergeable (unstable) | 2026-12-21 10:04 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
