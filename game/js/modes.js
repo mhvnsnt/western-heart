@@ -288,6 +288,8 @@ export const MODE_LIST = [
     desc: 'Climb the 6-fight ladder. One life. Diablo waits near the top.' },
   { key: 'versus',    name: 'VERSUS',              origin: 'tekken', debut: 'Tekken',
     desc: 'Two players, best of 3. No reincarnation.' },
+  { key: 'wrestling', name: 'WRESTLING',           origin: 'wh', canon: 'Owner item 4 (2026-12-21)',
+    desc: 'One fall. Pin 1-2-3, submission, rope break, ring-out 10-count. Cover them or lock them up.' },
   { key: 'story',     name: 'STORY',               origin: 'wh', canon: 'CANON.md §5 The Trial',
     desc: 'Walk the Trial. Death is not the end — it is reincarnation.' },
   { key: 'training',  name: 'TRAINING',            origin: 'tekken', debut: 'Tekken (Practice)',
@@ -495,6 +497,7 @@ export class ModeController {
     this.arcade = null; this.story = null; this.training = null;
     this.fightlab = null;
     this.survival = null; this.timeattack = null; this.team = null;
+    this._lastWrestling = null;
     this.qombat = null; this.surge = null; this.trader = null; this.treasure = null;
     this._teamPending = [];
     if (this._teamTray) { this._teamTray.remove(); this._teamTray = null; }
@@ -515,6 +518,8 @@ export class ModeController {
     if (!hint) return;
     if (mode === 'versus') {
       hint.textContent = 'VERSUS — no reincarnation. Player 1: choose your soul.';
+    } else if (mode === 'wrestling') {
+      hint.textContent = 'WRESTLING — one fall: pin, submission, rope break, ring-out 10-count. Player 1: choose your soul.';
     } else if (mode === 'arcade') {
       hint.textContent = 'ARCADE — climb the 6-fight ladder. One life. Diablo waits at the top… almost.';
     } else if (mode === 'story') {
@@ -572,6 +577,23 @@ export class ModeController {
       const p1 = this.vsP1, p2 = selectedId;
       this.vsStep = 0; this.vsP1 = null;
       this._beginVersus(p1, p2);
+      return true;
+    }
+    if (this.mode === 'wrestling' && this.vsStep === 0) {
+      this.vsP1 = selectedId;
+      this.vsStep = 1;
+      document.querySelectorAll('.char-card').forEach((x) => x.classList.remove('selected'));
+      const confirmBtn = this._el('confirm-fighter');
+      if (confirmBtn) confirmBtn.disabled = true;
+      const hint = this._el('select-hint');
+      if (hint) hint.textContent = 'WRESTLING — Player 2: choose your soul.';
+      this.audio && this.audio.uiClick && this.audio.uiClick();
+      return false; // flow continues; main.js must clear its selectedChar
+    }
+    if (this.mode === 'wrestling') {
+      const p1 = this.vsP1, p2 = selectedId;
+      this.vsStep = 0; this.vsP1 = null;
+      this._beginWrestling(p1, p2);
       return true;
     }
     if (this.mode === 'arcade') {
@@ -736,6 +758,30 @@ export class ModeController {
     // Next fighter steps in at the SAME arena — no arena re-pick mid-battle.
     this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus', stage: this.game._stageId, skipStage: true });
   }
+  /* ---------- WRESTLING: real menu entry, wrestling rules ----------
+     One fall (roundsToWin 1): pin 1-2-3 / kick-out, submission /
+     tap-out, rope break, cover/lock poses and the ring-out
+     10-count all run under game.js wrestling rules
+     (opts.wrestling). Stage select rides the versus route in
+     main.js startFightViaStage. Rematch replays the same pair
+     in the same arena. */
+  _beginWrestling(p1id, p2id, resume = null) {
+    const p1 = this.getChar(p1id), p2 = this.getChar(p2id);
+    if (!p1 || !p2) return;
+    this._lastWrestling = [p1id, p2id];
+    this._badge(`WRESTLING · ${p1.name} VS ${p2.name}`);
+    this.game.onMatchEnd = (won) => this._wrestlingEnd(won);
+    const opts = { mode: 'wrestling', wrestling: true, roundsToWin: 1 };
+    if (resume && resume.stage) { opts.stage = resume.stage; opts.skipStage = true; }
+    this.startFight(p1id, p2id, opts);
+  }
+  _wrestlingEnd(playerWon) {
+    this.game.onMatchEnd = null;
+    const wl = whGetRecords().wrestlingWL || { w: 0, l: 0 };
+    if (playerWon) wl.w++; else wl.l++;
+    whSetRecord('wrestlingWL', wl);
+    this.ui.matchOver(playerWon); // classic result screen: REMATCH / MENU
+  }
   _versusEnd(playerWon) {
     this.game.onMatchEnd = null;
     // Lane 3 UI gaps (Gap 15): versus W-L record feeds the VS screen.
@@ -749,6 +795,9 @@ export class ModeController {
     // TTT2: rematch a team battle with the same draft.
     if (this.mode === 'versus' && this._lastTeamDraft) {
       this._beginTeamVersus(this._lastTeamDraft, this.game._stageId || null);
+    } else if (this.mode === 'wrestling' && this._lastWrestling) {
+      const stage = this.game._stageId || null;
+      this._beginWrestling(this._lastWrestling[0], this._lastWrestling[1], stage ? { stage } : null);
     } else if (this.mode === 'versus' && this._lastVersus) {
       // Same fighters, same arena, straight to the rematch intro (Tekken
       // rematch rule). Without the stage, _beginVersus routes through

@@ -30,7 +30,7 @@ import { audio } from './audio.js';
 import { feedT7GraphInput } from './t7-graph-input.js'; // its tekkenDirOf is this file's _tekkenDir (same body, test-checked)
 import { voice } from './voice.js';
 import { announcer } from './announcer.js'; // owner announcer pack 2026-12-21 (CvS2 model)
-import { WrestlingMatch } from './wrestling-systems.js'; // owner item 4: pin/submission/rope-break (2026-12-21)
+import { WrestlingMatch, poseForKind } from './wrestling-systems.js'; // owner item 4: pin/submission/rope-break + cover/lock poses + count-out (2026-12-21)
 import { music } from './music.js';
 import { getStage } from './stages.js';
 import { applyFighterProfile } from './customization-consumer.js';
@@ -227,11 +227,23 @@ export class Game {
     // Lane 4: stage selection drives arena, collision bounds, spawns.
     const stage = getStage(stageId || 'shrine');
     setArenaLimit(stage.dims.wallDistance); this._arenaLimit = stage.dims.wallDistance;
-    // Wrestling rules: the stage wall is the rope line for rope breaks.
+    // Wrestling rules: on a real ring stage (No Mercy ropes,
+    // stages.js: mat +-3.64 m, posts/ropes at +-3.95 m, wall
+    // 5.2 m) the ropes are the rope-break line and beyond them
+    // is outside for the referee count-out. On a non-ring stage
+    // the arena wall is the rope line and the outer strip
+    // inside it is outside. ?wrestling=1 stays as a QA flag;
+    // the real entry is the WRESTLING menu mode.
     this.wrestlingRules = opts.wrestling != null ? !!opts.wrestling
       : (typeof location !== 'undefined' && new URLSearchParams(location.search).has('wrestling'));
+    const _ringStage = !!stage.ropes;
     this.wrestling = this.wrestlingRules
-      ? new WrestlingMatch({ ropeX: stage.dims.wallDistance, onEvent: (ev) => this._onWrestlingEvent(ev) })
+      ? new WrestlingMatch({
+          ropeX: _ringStage ? 3.95 : stage.dims.wallDistance,
+          ringOutX: _ringStage ? 3.95 : Math.max(1, stage.dims.wallDistance - 0.6),
+          ringOutZ: _ringStage ? 3.95 : Infinity,
+          onEvent: (ev) => this._onWrestlingEvent(ev),
+        })
       : null;
     this._wrestlingFinish = null;
     this._stageId = stage.id;
@@ -1090,7 +1102,17 @@ export class Game {
     }
     if (!wm.active) {
       wm.tick(dt, {}); // decay post-break re-grapple immunity
+      // Ring-out referee count (pauses itself while a pin or
+      // submission is active; fires the recorded count-out
+      // announcer pool at 10 through _onWrestlingEvent).
+      if (wm.state !== 'over') wm.tickRingOut(dt, [this.p1, this.p2]);
       this._wrestlingAnchor = null;
+      // Cover/lock pose states never leak into neutral.
+      for (const f of [this.p1, this.p2]) {
+        if (f.state === 'wrestlingCover' || f.state === 'wrestlingLock') {
+          f.state = 'idle'; f.stateT = 0; f._wrestlingPose = null;
+        }
+      }
       for (const [atk, def, defKey] of [[this.p1, this.p2, 'p2'], [this.p2, this.p1, 'p1']]) {
         if (def.state !== 'down' || atk.state === 'down' || atk.hp <= 0 || def.hp <= 0) continue;
         const dist = Math.abs(atk.root.position.x - def.root.position.x);
@@ -1115,6 +1137,7 @@ export class Game {
     wm.attacker.root.position.x = this._wrestlingAnchor.ax;
     def.root.position.x = this._wrestlingAnchor.dx;
     wm.attacker.vx = 0; def.vx = 0;
+    this._applyWrestlingPose(wm);
     let struggle = 0;
     if (def === this.p1 && !this.ai1) {
       const held = this.input.held || {};
@@ -1123,6 +1146,49 @@ export class Game {
       struggle = Math.max(0, Math.min(1, def.hp / def.maxHp));
     }
     wm.tick(dt, { struggle });
+  }
+
+  /* Cover/lock pose (held-source geometry in
+     wrestling-systems.js WRESTLING_POSES): the attacker enters
+     the pose state (own crouchHold/grab clip slot in
+     fighter.js) and the IK hand targets are read from the
+     real defender bones each tick — cover: right hand hooks
+     the defender's leg, left hand posts on the mat beside the
+     chest; lock: right hand on the collar (neck/shoulder),
+     left hand on the elbow. Falls back to root-relative
+     targets on a rig without those bones. */
+  _boneWorld(fighter, names, fallback) {
+    const bones = fighter && fighter.bones;
+    if (bones) {
+      for (const n of names) {
+        const b = bones[n];
+        if (b && b.getWorldPosition && typeof THREE !== 'undefined') {
+          const v = b.getWorldPosition(new THREE.Vector3());
+          return [v.x, v.y, v.z];
+        }
+      }
+    }
+    return fallback;
+  }
+  _applyWrestlingPose(wm) {
+    const atk = wm.attacker, def = wm.defender;
+    if (!atk || !def) return;
+    const pose = poseForKind(wm.kind);
+    if (atk.state !== pose.state) { atk.state = pose.state; atk.stateT = 0; }
+    const dx = def.root.position.x, dz = def.root.position.z;
+    const side = Math.sign(atk.root.position.x - dx) || 1;
+    let handR, handL;
+    if (wm.kind === 'pin') {
+      handR = this._boneWorld(def, ['RightLeg', 'RightFoot', 'LeftLeg'],
+        [dx + side * 0.25, 0.35, dz]);
+      handL = [dx - side * 0.15, 0.05, dz + 0.45];
+    } else {
+      handR = this._boneWorld(def, ['Neck', 'Head', 'Spine2'],
+        [dx, 0.55, dz]);
+      handL = this._boneWorld(def, ['LeftForeArm', 'LeftArm', 'RightForeArm'],
+        [dx + side * 0.3, 0.4, dz + 0.2]);
+    }
+    atk._wrestlingPose = { id: pose.id, kind: wm.kind, lean: pose.lean, handR, handL };
   }
 
   _onWrestlingEvent(ev) {
@@ -1136,6 +1202,18 @@ export class Game {
     else if (ev.type === 'ropeBreak') this.ui.hudNote('ROPE BREAK!');
     else if (ev.type === 'submission') this.ui.hudNote('SUBMISSION!');
     else if (ev.type === 'escape') this.ui.hudNote('ESCAPED!');
+    else if (ev.type === 'ringOutCount') {
+      const who = ev.fighter === this.p1 ? 'P1' : 'P2';
+      this.ui.hudNote('OUTSIDE THE RING — ' + who + ' COUNT: ' + ev.count + '/' + ev.limit);
+    }
+    else if (ev.type === 'ringOutReset') this.ui.hudNote('BACK IN THE RING — COUNT RESET');
+    else if (ev.type === 'countOut' || ev.type === 'doubleCountOut') {
+      // Count-out finish: named in _endRound, recorded
+      // count-out announcer pool already triggered above.
+      this._wrestlingFinish = ev;
+      if (ev.type === 'countOut' && ev.loser) ev.loser.hp = 0;
+      if (ev.type === 'doubleCountOut') { this.p1.hp = 0; this.p2.hp = 0; }
+    }
     else if (ev.type === 'pinfall' || ev.type === 'tapOut') {
       // Finish the round through the normal round flow, named
       // as a pinfall/tap-out in _endRound (never a fake K.O.).
@@ -1179,10 +1257,15 @@ export class Game {
     const p1Down = this.p1.hp <= 0, p2Down = this.p2.hp <= 0;
     // Wrestling finish (pinfall/tap-out) names itself, not K.O.
     const _wf = this._wrestlingFinish;
-    const _finishBanner = _wf ? (_wf.type === 'pinfall' ? 'PINFALL!' : 'TAP OUT!') : null;
+    const _finishBanner = _wf
+      ? (_wf.type === 'pinfall' ? 'PINFALL!'
+        : _wf.type === 'countOut' ? 'COUNT OUT!'
+        : _wf.type === 'doubleCountOut' ? 'DOUBLE COUNT OUT!'
+        : 'TAP OUT!')
+      : null;
     if (p1Down && !p2Down) { this.wins.p2++; this.p1._knockout(-1); this.p2.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
     else if (p2Down && !p1Down) { this.wins.p1++; this.p2._knockout(1); this.p1.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
-    else { this.wins.p1++; this.wins.p2++; this.ui.banner('DOUBLE K.O.'); }
+    else { this.wins.p1++; this.wins.p2++; this.ui.banner(_finishBanner || 'DOUBLE K.O.'); }
     // ANNOUNCER: K.O. call interrupts commentary; then Perfect (no-damage
     // winner) or a kill call (Killshot/Annihilated). Time-up/double-KO have
     // no recorded clip yet (to-record slots) — K.O. clip covers the beat.

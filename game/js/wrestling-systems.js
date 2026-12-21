@@ -6,6 +6,12 @@
    ?wrestling=1 or startMatch opts.wrestling; the default
    Tekken round flow is untouched).
 
+   COMPLETION (2026-12-21, on main f1c2661): cover/lock poses,
+   a real WRESTLING menu entry (modes.js/main.js/menus.js/
+   mainmenu.js, wrestling rules on), and the full ring-out
+   count-out system below (referee 10-count wired to the
+   recorded count-out announcer pool, PR #1951).
+
    REUSE, NOT REBUILD (audit 2026-12-21, main 31375f7):
    - Paired throws/grapples already exist in the match
      (game.js throw-lock + t3-throw.js file pairs + throw
@@ -22,8 +28,8 @@
      pin count 1-2-3, kick-out, pinfall, rope-break,
      submission/he-submits, tap-out, count-out). Events carry
      the trigger + slot id; announcer.js plays the recorded
-     pool for the trigger. Count-out has its recorded pool
-     ready; the ring-out count system itself is still owed.
+     pool for the trigger. The ring-out count system
+     (tickRingOut) fires the recorded count-out pool at 10.
 
    Pure module: no THREE, no DOM, no fetch, no Math.random.
    Fighters are duck-typed ({ hp, maxHp, state, root } —
@@ -34,7 +40,7 @@
    ============================================================ */
 import { ChronoGrapple, CHAINS } from './chrono-grapple.js';
 
-export const WRESTLING_VERSION = '1.0.0-20261221';
+export const WRESTLING_VERSION = '1.1.0-20261221';
 
 /* Announcer trigger + manifest slot for every wrestling beat.
    trigger = announcer.js pool name; slot = toRecord id in
@@ -50,9 +56,47 @@ export const WRESTLING_ANNOUNCER = {
   ropeBreak:  { trigger: 'rope-break',   slot: 'to-record-rope-break',   text: 'Rope break!' },
   escape:     { trigger: 'submission',   slot: 'to-record-submission',   text: 'Submission!' },
   countOut:   { trigger: 'count-out',    slot: 'to-record-count-out',    text: 'Count out!' },
+  doubleCountOut: { trigger: 'count-out', slot: 'to-record-count-out', text: 'Double count out!' },
 };
 
 export const SUBMISSION_CHAINS = Object.keys(CHAINS);
+
+/* Cover / lock poses — held-source geometry, not invented clips.
+   Pin cover numbers are the MEASURED normal-pin-cover gate from
+   mhvnsnt/M-Endorphin docs/TIRED_PIN_GATE.md (owner correction
+   2026-12-18): chest separation <= 0.40 m XZ, pelvis separation
+   <= 0.90 m, defender knee raised >= 0.20 m with the attacker's
+   hand <= 0.40 m from the defender's leg/foot (the leg hook);
+   normal-pin branches named there: Slapjack, Running Knee
+   Strike 6, Rolling Pin. The lock is the collar-and-elbow
+   lockup (owner verdict 2026-12-20, Bannon: grapple lockup is
+   collar-and-elbow, exact from the 2K26/M-Endorphin source):
+   one hand on the collar (neck/shoulder), one hand on the
+   elbow, chest-to-chest contact. Poses ride the fighter's OWN
+   held clip slots (crouchHold for the cover, grab for the
+   lock — never another character's clips) with the existing
+   two-bone IK solver (fighter.js _ik) placing the hands on
+   these targets; game.js feeds the targets from the real
+   defender bones every tick. */
+export const WRESTLING_POSES = {
+  cover: {
+    id: 'pin-cover', state: 'wrestlingCover',
+    clip: 'crouchHold', clipFallback: 'crouch', lean: 0.55,
+    geometry: { chestSepMax: 0.40, pelvisSepMax: 0.90, kneeRaiseMin: 0.20, handToLegMax: 0.40 },
+    hands: { right: 'defender-leg-hook', left: 'mat-beside-defender-chest' },
+    source: 'M-Endorphin docs/TIRED_PIN_GATE.md measured NORMAL-PIN-COVER (Slapjack / Running Knee Strike 6 / Rolling Pin branches)',
+  },
+  lock: {
+    id: 'collar-elbow-lock', state: 'wrestlingLock',
+    clip: 'grab', clipFallback: 'stance', lean: 0.30,
+    geometry: { chestSepMax: 0.55, pelvisSepMax: 0.90 },
+    hands: { right: 'defender-collar', left: 'defender-elbow' },
+    source: 'Owner 2026-12-20 collar-and-elbow lockup verdict (Bannon, 2K26/M-Endorphin source pairing)',
+  },
+};
+export function poseForKind(kind) {
+  return kind === 'pin' ? WRESTLING_POSES.cover : WRESTLING_POSES.lock;
+}
 
 function posOf(f) {
   const p = (f && f.root && f.root.position) || (f && f.position) || f || {};
@@ -67,13 +111,20 @@ export class WrestlingMatch {
   /* opts: ropeX (ring rope line |x|, default arena wall 8.4),
      ropeReach (defender within this of the ropes breaks),
      pinInterval (seconds per count), grappleRange (pairing
-     distance), onEvent(event), grapple (injectable
-     ChronoGrapple for tests). */
+     distance), ringOutX/ringOutZ (outside the ring/apron
+     beyond these; default = ropeX on x, unbounded on z),
+     countOutLimit (referee count, default 10),
+     countInterval (seconds per referee count, default 1),
+     onEvent(event), grapple (injectable ChronoGrapple). */
   constructor(opts = {}) {
     this.ropeX = opts.ropeX ?? 8.4;
     this.ropeReach = opts.ropeReach ?? 0.9;
     this.pinInterval = opts.pinInterval ?? 0.85;
     this.grappleRange = opts.grappleRange ?? 1.7;
+    this.ringOutX = opts.ringOutX ?? this.ropeX;
+    this.ringOutZ = opts.ringOutZ ?? Infinity;
+    this.countOutLimit = opts.countOutLimit ?? 10;
+    this.countInterval = opts.countInterval ?? 1.0;
     this.onEvent = opts.onEvent || null;
     this.grapple = opts.grapple || new ChronoGrapple();
     this.events = [];          // every beat, in order (proof/gate)
@@ -91,8 +142,9 @@ export class WrestlingMatch {
     this.kickMeter = 0;        // defender struggle accumulated
     this.submissionProgress = 0;
     this.winner = null;
-    this.result = null;        // pinfall | tap | snap | kick-out | rope-break | escape
+    this.result = null;        // pinfall | tap | snap | kick-out | rope-break | escape | count-out | double-count-out
     this.immunityT = 0;        // post-break re-grapple lockout
+    this.ringOut = new Map();  // fighter -> { count, t } referee count state
     this.grapple.reset();
   }
 
@@ -118,7 +170,7 @@ export class WrestlingMatch {
     if (this.attacker) this.attacker._wrestlingPair = null;
     if (this.defender) this.defender._wrestlingPair = null;
     this.result = result;
-    this.state = (result === 'pinfall' || result === 'tap' || result === 'snap') ? 'over' : 'idle';
+    this.state = (result === 'pinfall' || result === 'tap' || result === 'snap' || result === 'count-out' || result === 'double-count-out') ? 'over' : 'idle';
     if (this.state === 'over') this.winner = this.attacker;
     else this.immunityT = 1.5;
     this.grapple.reset();
@@ -237,5 +289,76 @@ export class WrestlingMatch {
       return fired;
     }
     return fired;
+  }
+
+  /* Ring-out / count-out: a fighter outside the ring bounds
+     (beyond the ropes/apron: |x| > ringOutX or |z| > ringOutZ)
+     is counted by the referee, one count per countInterval,
+     up to countOutLimit (10). Re-entering the ring resets that
+     fighter's count to zero. Both fighters outside are both
+     counted; both reaching the limit on the same tick is a
+     double count-out (draw). The count pauses while a pin or
+     submission is active (the finish in the ring owns the
+     referee) and after the match is over. At the limit the
+     recorded count-out announcer pool fires (trigger
+     'count-out', owner 14:18 CST batch) and the fighter still
+     inside wins. Returns the events fired this tick:
+     ringOutCount {fighter, count}, ringOutReset {fighter},
+     countOut {winner, loser, count}, doubleCountOut {count}. */
+  isOutside(fighter) {
+    const p = posOf(fighter);
+    return Math.abs(p.x) > this.ringOutX || Math.abs(p.z) > this.ringOutZ;
+  }
+
+  tickRingOut(dt, fighters) {
+    const fired = [];
+    if (this.state === 'over' || this.active || !fighters) return fired;
+    const push = (ev) => { fired.push(ev); return ev; };
+    const countedOut = [];
+    for (const f of fighters) {
+      if (!f || f.hp <= 0) { this.ringOut.delete(f); continue; }
+      if (!this.isOutside(f)) {
+        if (this.ringOut.has(f)) {
+          this.ringOut.delete(f);
+          push(this._emit('ringOutReset', { fighter: f, count: 0 }));
+        }
+        continue;
+      }
+      let st = this.ringOut.get(f);
+      if (!st) { st = { count: 0, t: 0 }; this.ringOut.set(f, st); }
+      st.t += dt;
+      while (st.t >= this.countInterval && st.count < this.countOutLimit) {
+        st.t -= this.countInterval;
+        st.count += 1;
+        push(this._emit('ringOutCount', { fighter: f, count: st.count, limit: this.countOutLimit }));
+      }
+      if (st.count >= this.countOutLimit) countedOut.push(f);
+    }
+    if (countedOut.length >= 2) {
+      this.winner = null;
+      this.result = 'double-count-out';
+      this.state = 'over';
+      push(this._emit('doubleCountOut', { count: this.countOutLimit, fighters: countedOut.slice() }));
+      // doubleCountOut shares the recorded count-out pool.
+      const ev = fired[fired.length - 1];
+      ev.trigger = WRESTLING_ANNOUNCER.countOut.trigger;
+      ev.slot = WRESTLING_ANNOUNCER.countOut.slot;
+      ev.text = WRESTLING_ANNOUNCER.countOut.text;
+    } else if (countedOut.length === 1) {
+      const loser = countedOut[0];
+      const winner = fighters.find((f) => f && f !== loser) || null;
+      this.winner = winner;
+      this.result = 'count-out';
+      this.state = 'over';
+      this.attacker = winner; this.defender = loser;
+      push(this._emit('countOut', { winner, loser, count: this.countOutLimit }));
+    }
+    return fired;
+  }
+
+  /* Current referee count for a fighter (0 = inside / no count). */
+  ringOutCountOf(fighter) {
+    const st = this.ringOut.get(fighter);
+    return st ? st.count : 0;
   }
 }

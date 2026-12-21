@@ -57,6 +57,7 @@ const SUBMENUS = {
   versus: { title: 'VERSUS', cards: [
     { t: '1V1 VERSUS', d: 'Two souls, one shrine. Local versus — set the rules, then fight.', badge: 'live', setup: 'versus' },
     { t: 'TEAM BATTLE', d: 'Pick 3 fighters. Winner stays on. Tekken Tag rules, Western Heart souls.', badge: 'live', action: 'mode-team' },
+    { t: 'WRESTLING', d: 'One fall. Pin 1-2-3, submission, rope break, ring-out 10-count. Cover them or lock them up.', badge: 'live', action: 'mode-wrestling' },
   ]},
   online: { title: 'ONLINE', cards: [
     { t: 'RANKED BATTLE', d: 'Offline ranked vs the CPU. Wins and losses move your per-character rank — promotion series are best-of-N.', badge: 'live', action: 'mode-rankbattle' },
