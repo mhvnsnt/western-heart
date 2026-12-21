@@ -1,0 +1,128 @@
+{
+  "schema": "wh-xbox-steam-inventory/1",
+  "date": "2026-12-21",
+  "source": "main-chat verified inventory relayed 2026-12-21 02:58 CST; no sign-ins in this lane",
+  "base_main": "01b2574c314d7e01c633395aba85c4c1dcaf071c",
+  "doc": "docs/XBOX-STEAM-INVENTORY-WESTERN-HEART-2026-12-21.md",
+  "doc_sha256": "d69198314d8501144081a3b38cfe0b2ef3f4f737927b52870eac2181f6b5d335",
+  "cross_repo_registry": {
+    "repo": "mhvnsnt/Bannon-game",
+    "path": "docs/XBOX_STEAM_MODDING_REGISTRY_2026-12-20.md",
+    "blob_sha": "bb19fe931cc7d365dd3052068db6b32af7463ed3"
+  },
+  "xbox": [
+    {
+      "title": "WWE 2K26",
+      "edition": "Monday Night War Edition + Season/Ringside packs 1-6 + Street Fighter pack",
+      "supplies": "wrestling paired banks, ring/arena/crowd, creator parts, entrances, referee reference",
+      "state": "owned_verified_files_not_in_hand_from_xbox"
+    },
+    {
+      "title": "GTA VI",
+      "edition": "Ultimate",
+      "supplies": "world/layout/stage reference, Save Garage catalogue/schema",
+      "state": "owned_verified_held_saves_layout_only_0_meshes_clips"
+    },
+    {
+      "title": "UFC 6",
+      "edition": "Ultimate",
+      "supplies": "striking/grappling/clinch/ground systems reference",
+      "state": "owned_verified_no_held_retail_files_extraction_unverified"
+    },
+    {
+      "title": "Game Pass",
+      "edition": "subscription",
+      "supplies": "access route while subscribed",
+      "state": "active_subscription_not_ownership"
+    }
+  ],
+  "steam": [
+    {
+      "title": "TEKKEN 7",
+      "supplies": "base skeleton/movesets/models/stages/customization",
+      "state": "owned_verified_held_in_repos"
+    },
+    {
+      "title": "WWE 2K22",
+      "supplies": "wrestling banks/arenas/parts",
+      "state": "owned_verified"
+    },
+    {
+      "title": "WWE 2K20",
+      "supplies": "wrestling banks/arenas/parts",
+      "state": "owned_verified"
+    },
+    {
+      "title": "WWE 2K19",
+      "supplies": "wrestling banks/arenas/parts; arena batches held in Bannon-game",
+      "state": "owned_verified_held_work_in_bannon_game"
+    },
+    {
+      "title": "Wrestling Empire",
+      "supplies": "booking/match-flow/career systems reference",
+      "state": "owned_verified_reference_only"
+    },
+    {
+      "title": "Fire Pro Wrestling World",
+      "supplies": "CPU logic/pacing/edit creation reference",
+      "state": "owned_verified_held_batch_in_bannon_game"
+    },
+    {
+      "title": "Gang Beasts",
+      "supplies": "physics grappling/throw feel reference",
+      "state": "owned_verified_reference_only"
+    }
+  ],
+  "held_wireable_paths": [
+    "game/assets/models/",
+    "game/assets/king_moves.json",
+    "moveset-library/",
+    "teardown/",
+    "game/assets/stages/",
+    "mhvnsnt/Bannon-game:docs/XBOX_STEAM_MODDING_REGISTRY_2026-12-20.md",
+    "mhvnsnt/Bannon-game:docs/ARENA_2K19_BATCH1_2026-12-15.md",
+    "mhvnsnt/Bannon-game:docs/FIREPRO_BATCH_2026-12-15.md",
+    "mhvnsnt/teardown-tekken7",
+    "mhvnsnt/M-Endorphin"
+  ],
+  "needs_ranked": [
+    "tekken7_skeleton_exact_completeness",
+    "wwe2k26_paired_banks",
+    "real_ring_arena_crowd_kit",
+    "creator_parts_library",
+    "ufc6_reference_then_extraction_test",
+    "gta6_layout_reference",
+    "firepro_wrestling_empire_systems",
+    "gang_beasts_physics_feel",
+    "street_fighter_pack_parts",
+    "game_pass_catalogue_sweep"
+  ],
+  "blockers": {
+    "sign_ins": "main chat only",
+    "xbox_files": "encrypted, owned is not in hand",
+    "gta6": "no readable RPF9 archive held",
+    "ufc": "extraction unverified until owned-install test"
+  },
+  "addenda_0301_cst": {
+    "game_pass_ultimate_active_to": "2027-01-12",
+    "series_x_on_account": true,
+    "steam_account": "vil3m",
+    "steam_licenses": 90,
+    "wwe_2k22": "nWo edition",
+    "wwe_2k20": "Digital Deluxe",
+    "wwe_2k19": "Digital Deluxe",
+    "brawlhalla": true,
+    "gta_on_steam": false,
+    "steam_mobile": "cloud re-check only, ownership verified, no code needed",
+    "broadcast_to": [
+      "So Real",
+      "God Molecule",
+      "Cape Jones",
+      "Western Heart",
+      "Bannon",
+      "M-Endorphin",
+      "XXXSL"
+    ],
+    "sign_ins": "saved sign-ins via main/browser, no own sign-in homework"
+  }
+}
