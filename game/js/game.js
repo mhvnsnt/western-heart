@@ -1081,6 +1081,7 @@ export class Game {
       this._downT[key] = f.state === 'down' ? this._downT[key] + dt : 0;
     }
     if (!wm.active) {
+      wm.tick(dt, {}); // decay post-break re-grapple immunity
       this._wrestlingAnchor = null;
       for (const [atk, def, defKey] of [[this.p1, this.p2, 'p2'], [this.p2, this.p1, 'p1']]) {
         if (def.state !== 'down' || atk.state === 'down' || atk.hp <= 0 || def.hp <= 0) continue;
