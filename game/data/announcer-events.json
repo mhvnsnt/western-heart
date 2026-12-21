@@ -1,31 +1,322 @@
 {
- "version": 1,
+ "version": 2,
  "manifest": "game/data/voices/announcer.json",
- "engine": "game/js/voice.js announce(trigger) + game/js/announcer-events.js resolveAnnouncerClip()",
- "rule": "Announcer calls ONLY. No stage sounds, music, or SFX are presented as dialogue in this table. Character voice banks are dialogue for their own fighters; the announcer bank is separate.",
- "audit2026-10-24": "Announcer manifest holds 11 clips, all status placeholder, all file null (subtitle-only). No announcer audio bytes exist in the repo. No voice.announce() call site was found in main.js, game.js, modes.js, fighter.js, select-screen.js, episodes.js, versus-setup.js, stage-intros.js, combat-core.js, or wh-boot.js. This table wires the events; the call-site edits belong to the fight/select lanes, not this lane (fighter.js, menus/HTML, and story files are out of this lane's scope).",
+ "engine": "game/js/announcer.js AnnouncerDirector + game/js/voice.js announceClip()",
+ "rule": "Announcer calls ONLY. Owner-recorded pack 2026-12-21 (CvS2 Mark of the Millennium). Full pools in manifest; docs/ANNOUNCER-PACK-20261221.md.",
+ "counts": {
+  "uploads": 121,
+  "uniqueHashes": 104,
+  "uniqueLines": 91,
+  "byCategory": {
+   "match_flow": 19,
+   "powerful_hit": 1,
+   "random_comment": 12,
+   "kill_ko": 2,
+   "clean_hit": 4,
+   "near_death": 15,
+   "hype": 5,
+   "pre_fight": 6,
+   "critical_hit": 2,
+   "hard_hit": 9,
+   "first_attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double_ko": 2,
+   "new_challenger": 1,
+   "draw": 1,
+   "continue": 5,
+   "intro": 1,
+   "combo": 3,
+   "counter_hit": 1,
+   "time_low": 2,
+   "quick_strike": 4,
+   "big_damage": 4,
+   "groove": 1
+  },
+  "byTrigger": {
+   "perfect": 3,
+   "fight": 4,
+   "round-1": 1,
+   "round-2": 1,
+   "round-3": 1,
+   "round-4": 1,
+   "round-5": 1,
+   "you-lose": 2,
+   "ko": 1,
+   "sudden-death": 1,
+   "powerful-hit": 1,
+   "random-comment": 12,
+   "kill-ko": 2,
+   "clean-hit": 4,
+   "near-death": 14,
+   "hype": 5,
+   "missed-counter": 1,
+   "pre-fight": 6,
+   "critical-hit": 2,
+   "you-win": 1,
+   "winner": 1,
+   "hard-hit": 9,
+   "first-attack": 1,
+   "menu": 1,
+   "comeback": 2,
+   "double-ko": 2,
+   "new-challenger": 1,
+   "draw": 1,
+   "continue": 4,
+   "time-up": 1,
+   "continue-count": 1,
+   "intro": 1,
+   "combo": 3,
+   "counter-hit": 1,
+   "time-low": 2,
+   "quick-strike": 4,
+   "big-damage": 4,
+   "groove-select": 1
+  }
+ },
+ "pools": {
+  "perfect": [
+   "perfect-01",
+   "perfect-02",
+   "flawless-01"
+  ],
+  "fight": [
+   "fight-01",
+   "live-and-let-die-fight-01",
+   "match-to-remember-01",
+   "go-for-broke-01"
+  ],
+  "round-1": [
+   "round-1-01"
+  ],
+  "round-2": [
+   "round-2-01"
+  ],
+  "round-3": [
+   "round-3-01"
+  ],
+  "round-4": [
+   "round-4-01"
+  ],
+  "round-5": [
+   "round-5-01"
+  ],
+  "you-lose": [
+   "you-lose-01",
+   "you-lose-02"
+  ],
+  "ko": [
+   "ko-01"
+  ],
+  "sudden-death": [
+   "sudden-death-01"
+  ],
+  "powerful-hit": [
+   "aggressive-laugh-01"
+  ],
+  "random-comment": [
+   "violent-laughter-01",
+   "growl-01",
+   "aw-shit-01",
+   "round-laugh-01",
+   "to-be-alive-01",
+   "intensity-in-their-eyes-01",
+   "moneys-right-01",
+   "calm-before-the-thunder-01",
+   "growl-02",
+   "growl-03",
+   "look-at-their-faces-01",
+   "heart-beating-01"
+  ],
+  "kill-ko": [
+   "annihilated-01",
+   "killshot-01"
+  ],
+  "clean-hit": [
+   "amazing-01",
+   "wonderful-01",
+   "phenomenal-01",
+   "art-of-war-01"
+  ],
+  "near-death": [
+   "conclude-this-01",
+   "destroy-them-01",
+   "bury-them-01",
+   "six-feet-under-01",
+   "take-him-to-the-grave-01",
+   "end-this-01",
+   "end-them-01",
+   "get-them-01",
+   "kill-them-01",
+   "its-over-01",
+   "its-over-02",
+   "its-over-03",
+   "die-alone-01",
+   "calm-before-the-storm-01"
+  ],
+  "hype": [
+   "best-fight-ever-seen-01",
+   "fight-of-the-millennia-01",
+   "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01"
+  ],
+  "missed-counter": [
+   "pay-the-price-01"
+  ],
+  "pre-fight": [
+   "have-what-it-takes-01",
+   "have-what-it-takes-02",
+   "have-what-it-takes-03",
+   "live-and-let-die-01",
+   "are-you-ready-01",
+   "what-a-rush-01"
+  ],
+  "critical-hit": [
+   "killer-01",
+   "critical-01"
+  ],
+  "you-win": [
+   "you-win-01"
+  ],
+  "winner": [
+   "winner-01"
+  ],
+  "hard-hit": [
+   "devastating-01",
+   "oh-my-god-01",
+   "holy-shit-01",
+   "oh-damn-01",
+   "banger-01",
+   "secret-maneuver-01",
+   "holy-fuck-01",
+   "oh-damn-02",
+   "holy-shit-02"
+  ],
+  "first-attack": [
+   "sneaky-surprise-01"
+  ],
+  "menu": [
+   "western-heart-title-01"
+  ],
+  "comeback": [
+   "die-with-me-01",
+   "making-a-comeback-01"
+  ],
+  "double-ko": [
+   "double-kill-01",
+   "theyre-dead-01"
+  ],
+  "new-challenger": [
+   "here-they-come-01"
+  ],
+  "draw": [
+   "kill-them-both-01"
+  ],
+  "continue": [
+   "keep-fighting-01",
+   "dont-stop-now-01",
+   "hes-gonna-give-up-01",
+   "continue-01"
+  ],
+  "time-up": [
+   "times-up-01"
+  ],
+  "continue-count": [
+   "continue-count-01"
+  ],
+  "intro": [
+   "nobody-believed-01"
+  ],
+  "combo": [
+   "unstoppable-01",
+   "beautiful-combo-01",
+   "keep-swinging-01"
+  ],
+  "counter-hit": [
+   "stop-him-01"
+  ],
+  "time-low": [
+   "hurry-01",
+   "times-running-out-whisper-01"
+  ],
+  "quick-strike": [
+   "quick-strike-question-01",
+   "quick-strike-question-02",
+   "quick-strike-question-03",
+   "didnt-see-that-coming-01"
+  ],
+  "big-damage": [
+   "kill-him-01",
+   "do-it-01",
+   "yesss-01",
+   "get-them-02"
+  ],
+  "groove-select": [
+   "gettin-groovy-01"
+  ],
+  "hit-reaction": [
+   "amazing-01",
+   "wonderful-01",
+   "phenomenal-01",
+   "art-of-war-01",
+   "devastating-01",
+   "oh-my-god-01",
+   "holy-shit-01",
+   "oh-damn-01",
+   "banger-01",
+   "secret-maneuver-01",
+   "holy-fuck-01",
+   "oh-damn-02",
+   "holy-shit-02"
+  ],
+  "advantage": [
+   "best-fight-ever-seen-01",
+   "fight-of-the-millennia-01",
+   "fight-of-the-century-01",
+   "too-strong-01",
+   "about-to-explode-01",
+   "aggressive-laugh-01"
+  ]
+ },
  "events": {
   "round-start": {
-   "description": "Round call at the start of each round; the deciding round uses final-round instead of round-N.",
    "trigger": "round-N / final-round",
    "clips": [
     {
      "clipId": "round-1",
      "trigger": "round-1",
      "text": "Round 1",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-1-01.wav"
     },
     {
      "clipId": "round-2",
      "trigger": "round-2",
      "text": "Round 2",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-2-01.wav"
     },
     {
      "clipId": "round-3",
      "trigger": "round-3",
      "text": "Round 3",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-3-01.wav"
+    },
+    {
+     "clipId": "round-4",
+     "trigger": "round-4",
+     "text": "Round 4",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-4-01.wav"
+    },
+    {
+     "clipId": "round-5",
+     "trigger": "round-5",
+     "text": "Round 5",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-round-5-01.wav"
     },
     {
      "clipId": "final-round",
@@ -34,142 +325,153 @@
      "status": "placeholder"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('round-1' | 'round-2' | 'round-3' | 'final-round')",
-    "callSite": "fight flow, round start (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)",
-    "musicDucking": "voice.js ducks BGM while announcer speaks"
-   }
+   "audioStatus": "recorded (final-round to-record)"
   },
   "fight": {
-   "description": "FIGHT! call when the round opens.",
    "trigger": "fight",
    "clips": [
     {
      "clipId": "fight-01",
      "trigger": "fight",
      "text": "Fight!",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-fight-01.wav"
+    },
+    {
+     "clipId": "live-and-let-die-fight-01",
+     "trigger": "fight",
+     "text": "Live and let die \u2014 fight!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-live-and-let-die-fight-01.wav"
+    },
+    {
+     "clipId": "match-to-remember-01",
+     "trigger": "fight",
+     "text": "This is gonna be a match to remember \u2014 fight!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-match-to-remember-01.wav"
+    },
+    {
+     "clipId": "go-for-broke-01",
+     "trigger": "fight",
+     "text": "Go for broke!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-go-for-broke-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('fight')",
-    "callSite": "fight flow, round open (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "ko": {
-   "description": "K.O. call on knockout.",
    "trigger": "ko",
    "clips": [
     {
      "clipId": "ko-01",
      "trigger": "ko",
      "text": "K.O.",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-ko-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('ko')",
-    "callSite": "fight flow, KO (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "double-ko": {
-   "description": "Double K.O. call when both fighters fall together.",
    "trigger": "double-ko",
    "clips": [
     {
-     "clipId": "double-ko-01",
+     "clipId": "double-kill-01",
      "trigger": "double-ko",
-     "text": "Double K.O.",
-     "status": "placeholder"
+     "text": "Double kill!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-double-kill-01.wav"
+    },
+    {
+     "clipId": "theyre-dead-01",
+     "trigger": "double-ko",
+     "text": "They're dead!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-theyre-dead-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('double-ko')",
-    "callSite": "fight flow, double KO (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "perfect": {
-   "description": "Perfect! call on a no-damage round win.",
    "trigger": "perfect",
    "clips": [
     {
      "clipId": "perfect-01",
      "trigger": "perfect",
      "text": "Perfect!",
-     "status": "placeholder"
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-perfect-01.wav"
+    },
+    {
+     "clipId": "perfect-02",
+     "trigger": "perfect",
+     "text": "Perfect!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-perfect-02.wav"
+    },
+    {
+     "clipId": "flawless-01",
+     "trigger": "perfect",
+     "text": "Flawless!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-flawless-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('perfect')",
-    "callSite": "fight flow, perfect round (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "time-up": {
-   "description": "Time Up call on a timeout finish.",
    "trigger": "time-up",
    "clips": [
     {
      "clipId": "time-up-01",
      "trigger": "time-up",
-     "text": "Time Up",
-     "status": "placeholder"
+     "text": "Time's up!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-times-up-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('time-up')",
-    "callSite": "fight flow, timeout (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "draw": {
-   "description": "Draw call on a tied finish.",
    "trigger": "draw",
    "clips": [
     {
      "clipId": "draw-01",
      "trigger": "draw",
-     "text": "Draw",
-     "status": "placeholder"
+     "text": "Kill them both!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-kill-them-both-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('draw')",
-    "callSite": "fight flow, draw (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "win": {
-   "description": "You Win call at match end (music.playVictory already fires from main.js; the announcer win call is the missing half).",
    "trigger": "you-win",
    "clips": [
     {
      "clipId": "you-win-01",
      "trigger": "you-win",
-     "text": "You Win",
-     "status": "placeholder"
+     "text": "You win!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-you-win-01.wav"
+    },
+    {
+     "clipId": "winner-01",
+     "trigger": "winner",
+     "text": "Winner!",
+     "status": "recorded",
+     "file": "assets/voices/announcer/announcer-winner-01.wav"
     }
    ],
-   "audioStatus": "placeholder — subtitle-only, no audio bytes in repo",
-   "hook": {
-    "engineCall": "voice.announce('you-win')",
-    "callSite": "fight flow, match end, alongside music.playVictory() (NO call site found in audited files 2026-10-24 — wiring belongs to the fight lane)"
-   }
+   "audioStatus": "recorded"
   },
   "character-select": {
-   "description": "Announcer call on character select / lock-in. NO clip exists in the announcer manifest — this event is NEEDS RECORDING. No line text is invented here and no synth placeholder may be presented as final audio.",
    "trigger": null,
    "clips": [],
    "status": "needs-recording",
-   "audioStatus": "needs-recording — no clip, no audio bytes, no line text yet",
-   "hook": {
-    "engineCall": "voice.announce('<trigger TBD by canon/voice lane>') once the line is written and recorded",
-    "callSite": "select flow, fighter lock-in (NO call site found in audited files 2026-10-24 — wiring belongs to the select lane)"
-   }
+   "audioStatus": "needs-recording \u2014 to-record slot in manifest"
   }
  }
 }

@@ -133,6 +133,19 @@ class VoiceEngine {
     this.play('announcer', trigger, variantIdx);
   }
 
+  /* Announcer director (2026-12-21 owner pack): play one exact clip
+     chosen by game/js/announcer.js shuffle-bag pools. */
+  announceClip(clip) {
+    if (!this.enabled || !clip) return;
+    this._speak('announcer', clip, '').catch(() => {});
+  }
+
+  /* Match-flow lines interrupt random commentary (CvS2 rule). */
+  stopAnnouncer() {
+    try { if (this._announcerSrc) this._announcerSrc.stop(); } catch (e) {}
+    this._announcerSrc = null;
+  }
+
   /* Awaitable explicit line: used by intro interactions & cutscenes.
      subtitleOverride lets the beat text differ from the manifest text. */
   async playLine(fighterId, clipId, subtitleOverride) {
@@ -195,6 +208,7 @@ class VoiceEngine {
       if (buf && audio.ctx && audio.enabled) {
         try {
           const src = audio.ctx.createBufferSource();
+          if (fighterId === 'announcer') this._announcerSrc = src;
           src.buffer = buf;
           const bus = (typeof audio.voiceBus === 'function') ? audio.voiceBus() : null;
           src.connect(bus || audio.ctx.destination);

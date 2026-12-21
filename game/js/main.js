@@ -10,6 +10,7 @@ import { Game } from './game.js';
 import { InputManager } from './input.js';
 import { audio } from './audio.js';
 import { voice } from './voice.js';
+import { announcer } from './announcer.js'; // owner announcer pack 2026-12-21
 import { music } from './music.js';
 import { assets } from './assets.js';
 import { ROSTER, getCharacter } from './characters.js';
@@ -117,6 +118,13 @@ function show(name) {
     else if (name === 'select') music.playMenu('select');
     else if (name === 'stage') music.playMenu('versus');
     else if (name === 'online') music.playMenu('online');
+    // ANNOUNCER menu places (owner pack): title+intro on menu,
+    // groove line on select, new-challenger on versus/stage.
+    try {
+      if (name === 'menu') { announcer.trigger('menu'); announcer.trigger('intro', { delayMs: 2600 }); }
+      else if (name === 'select') announcer.trigger('groove-select');
+      else if (name === 'stage') announcer.trigger('new-challenger');
+    } catch (e) {}
   } catch (e) {}
 }
 
@@ -369,8 +377,11 @@ const ui = {
       ? 'The multiverse remembers this one.'
       : 'The shrine is silent. Run it back.';
     try { music.playVictory(); } catch (e) {}
-    // ANNOUNCER (2026-10-30): classic-path win call only, alongside playVictory. Mode results consume via onMatchEnd and never reach this screen, so a loss announces nothing — no loss clip exists in the announcer manifest.
-    if (playerWon) { try { voice.announce('you-win'); } catch (e) {} }
+    // ANNOUNCER (owner pack 2026-12-21): win AND lose calls now recorded.
+    try {
+      if (playerWon) { announcer.trigger('you-win'); announcer.trigger('winner', { delayMs: 1700 }); announcer.trigger('next-battle', { delayMs: 4200 }); }
+      else { announcer.trigger('you-lose'); announcer.trigger('continue', { delayMs: 2200 }); announcer.trigger('continue-count', { delayMs: 5200 }); }
+    } catch (e) {}
     show('result');
   },
 };
