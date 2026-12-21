@@ -116,3 +116,26 @@ Owner verbatim: "get all of the voice lines together and made and attached to ap
 Audit: 121 uploads = 104 unique hash clips / 91 unique lines / 17 hash-duplicate aliases. All 104 clips in manifest pools, files on disk hash-match manifest. Attachment fixes this pass: critical-hit (counter+heavy), powerful-hit (>=30% HP), hype (combo>=7), quick-strike (light hits), menu title+intro, groove-select on select screen, new-challenger on versus/stage, next-battle after winner, continue + continue-count after you-lose — every pool now has a live hook.
 
 Full demo: `proof/announcer-full-demo-20261221.mp3` + `.mp4` (labeled frames, category cards) + `proof/announcer-full-demo-20261221-tracklist.md`. Every unique clip exactly once (104); hash-duplicates identical audio, aliased. Source WAVs untouched, demo mix only.
+
+## Lane A wiring (2026-12-21): playable match + menus/modes
+
+- To-record trigger slots now fire at their real places and stay silent
+  until recorded (never fake voice): `final-round` + `match-point`
+  (game.js deciding round, FINAL ROUND banner, round-call fallback so
+  the round is never announced with silence), `character-select`
+  (main.js select screen, groove line fallback), `stage-select`
+  (stage screen, new-challenger fallback), `versus` (menus.js VS
+  screen), `champion` / `game-over` (modes.js mode-win screen).
+  Champion slot trigger corrected `winner` -> `champion` with its own
+  empty pool in the manifest, same for the other wired slots.
+- Director fix: triggering an empty to-record pool no longer loops
+  `load() -> trigger()` forever; replay only happens before the
+  manifest itself has loaded.
+- Double announcer removed: the 2026-10-24 menus.js legacy hook played
+  Round/Fight/KO/Perfect/You-Win clips a second time over the director.
+  Retired to voice unlock + manifest load; director owns every call.
+- Arcade ladder loss now runs CONTINUE? at the same rung against the
+  recorded continue + 10-count clips (12 s), then GAME OVER with
+  RETRY LADDER; CONTINUE retries the same rung, GIVE UP ends the run.
+- Test: `test/match-flow-menus.test.mjs`. Proof video + stage log:
+  `proof/playable-match-20261221.md`.

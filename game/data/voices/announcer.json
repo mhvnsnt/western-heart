@@ -82,6 +82,13 @@
   }
  },
  "pools": {
+  "final-round": [],
+  "game-over": [],
+  "champion": [],
+  "character-select": [],
+  "stage-select": [],
+  "versus": [],
+  "match-point": [],
   "perfect": [
    "perfect-01",
    "perfect-02",
@@ -314,7 +321,11 @@
    "sourceUploads": [
     "perfect_1_xyic.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-perfect-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-perfect-01.wav",
+   "chainSha256": "51199c26dda44ca9d12844fb39119c773295eeb73b658d2153ec27c7fb2506f2",
+   "chainBytes": 717982
   },
   {
    "id": "fight-01",
@@ -335,7 +346,11 @@
    "sourceUploads": [
     "fight_3_z390.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-fight-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-fight-01.wav",
+   "chainSha256": "04ee8bab1ce810236549ca14d2b2c4b357ea68e47f8013b7cd76b3f191edf77d",
+   "chainBytes": 661534
   },
   {
    "id": "round-1-01",
@@ -356,7 +371,11 @@
    "sourceUploads": [
     "round_1_2_l9pw.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-1-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-1-01.wav",
+   "chainSha256": "46b325734d935465371cd3126c7e8b9206899d3357d8888dfa66c28528c1a0b7",
+   "chainBytes": 717982
   },
   {
    "id": "round-2-01",
@@ -380,7 +399,11 @@
    ],
    "duplicateUploads": [
     "round_2_68_7wrf.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-2-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-2-01.wav",
+   "chainSha256": "8bd06b07d699a641f1256b613133789f29bce7c579c329636c0cbb2eac553904",
+   "chainBytes": 774430
   },
   {
    "id": "round-3-01",
@@ -404,7 +427,11 @@
    ],
    "duplicateUploads": [
     "round_three_69_dr5k.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-3-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-3-01.wav",
+   "chainSha256": "513cd59942d6b805900322a2c50b3b8067a1db29ae661c6c847b37a43133327c",
+   "chainBytes": 774430
   },
   {
    "id": "round-4-01",
@@ -428,7 +455,11 @@
    ],
    "duplicateUploads": [
     "round_4_67_mag8.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-4-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-4-01.wav",
+   "chainSha256": "d6bdbe9a1fdd8b5eece7e11813a1e77029896ed5f10cfc73e435798b18a67d16",
+   "chainBytes": 943774
   },
   {
    "id": "round-5-01",
@@ -452,7 +483,11 @@
    ],
    "duplicateUploads": [
     "round_5_66_jdpi.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-5-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-5-01.wav",
+   "chainSha256": "7eaa8464abe1aded4132a77a59b6b174ff103df77973862936fae2cd2ca67519",
+   "chainBytes": 774430
   },
   {
    "id": "you-lose-01",
@@ -476,7 +511,11 @@
    ],
    "duplicateUploads": [
     "you_lose_65_xsyr.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-you-lose-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-you-lose-01.wav",
+   "chainSha256": "6845252568f5f8222ec0f656fb78662e1945fce4732f069d138a65b09661ce2a",
+   "chainBytes": 774430
   },
   {
    "id": "ko-01",
@@ -500,7 +539,11 @@
    ],
    "duplicateUploads": [
     "k.o._64_pusb.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-ko-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-ko-01.wav",
+   "chainSha256": "5e52b9fbfd30284319cfae64e545af2a139fe76d350ce445e031b7c844c718a9",
+   "chainBytes": 830878
   },
   {
    "id": "sudden-death-01",
@@ -524,7 +567,11 @@
    ],
    "duplicateUploads": [
     "sudden_death_63_haf5.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-sudden-death-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-sudden-death-01.wav",
+   "chainSha256": "fc5987e47dafa524371c391705304dd7fd6b25e65d72badfa9622b43d63ba44a",
+   "chainBytes": 830878
   },
   {
    "id": "aggressive-laugh-01",
@@ -545,7 +592,11 @@
    "sourceUploads": [
     "aggressive_laughing_announcer_random_powerful_hit_13_x9xl.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-aggressive-laugh-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-aggressive-laugh-01.wav",
+   "chainSha256": "eb6a2ca0bfcfb73a0dc983801dc7f7b95e77150eb78ede418ce2cad2b7186810",
+   "chainBytes": 943774
   },
   {
    "id": "violent-laughter-01",
@@ -566,7 +617,11 @@
    "sourceUploads": [
     "violent_laughter_announcer_random_11_3omz.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-violent-laughter-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-violent-laughter-01.wav",
+   "chainSha256": "07c9e8f4115b91a1242f63129e2bc0eb5d71b2fedbfe561358c016305db41a88",
+   "chainBytes": 1056670
   },
   {
    "id": "growl-01",
@@ -587,7 +642,11 @@
    "sourceUploads": [
     "announcer_random_growl_argh_argghhhh_12_eu51.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-growl-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-growl-01.wav",
+   "chainSha256": "f48c495e8d76dcdba81b47748960243274a5f42c2bb3f6748b33e3f62dd565e3",
+   "chainBytes": 830878
   },
   {
    "id": "annihilated-01",
@@ -608,7 +667,11 @@
    "sourceUploads": [
     "annihilated_on_kill_or_ko_random_announcer_saying_14_9rhw.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-annihilated-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-annihilated-01.wav",
+   "chainSha256": "eb79e853383e924829989128f3dc3b22e2cb998ac54c4b27beaa30c4a3ff14bb",
+   "chainBytes": 774430
   },
   {
    "id": "amazing-01",
@@ -629,7 +692,11 @@
    "sourceUploads": [
     "amazing_random_announcer_saying_on._clean_hit_15_0ljj.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-amazing-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-amazing-01.wav",
+   "chainSha256": "5a1b681cef6cc37eb53ce7534ed7257eac3f6d020599cf6388f373a0adb7cdf2",
+   "chainBytes": 717982
   },
   {
    "id": "wonderful-01",
@@ -650,7 +717,11 @@
    "sourceUploads": [
     "wonderful_random_announcer_shriek_on_clean_hit_16_495a.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-wonderful-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-wonderful-01.wav",
+   "chainSha256": "5ca5928303c59e21a2105b497595868640431dbc6e7525f070bd681f585189d0",
+   "chainBytes": 1000222
   },
   {
    "id": "conclude-this-01",
@@ -671,7 +742,11 @@
    "sourceUploads": [
     "conclude_this_random_announcer_saying_18_7og0.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-conclude-this-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-conclude-this-01.wav",
+   "chainSha256": "ca471da1226a2c49d79887988b4261e507818f78727560b28e00ee1afb590639",
+   "chainBytes": 830878
   },
   {
    "id": "destroy-them-01",
@@ -692,7 +767,11 @@
    "sourceUploads": [
     "destroy_them_random_announcer_shriek_17_9fcs.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-destroy-them-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-destroy-them-01.wav",
+   "chainSha256": "5a3f78e4be7ddfc0fb15c59f6617697be4ce486cf508bc668c7bf250888f6feb",
+   "chainBytes": 943774
   },
   {
    "id": "bury-them-01",
@@ -713,7 +792,11 @@
    "sourceUploads": [
     "bury_them_random_announcer_saying_19_de2i.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-bury-them-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-bury-them-01.wav",
+   "chainSha256": "76f7043b2d5c0fa6db9239811b22b402c384c499f7ec7eefcd18b59b3c4ec324",
+   "chainBytes": 661534
   },
   {
    "id": "six-feet-under-01",
@@ -737,7 +820,11 @@
    ],
    "duplicateUploads": [
     "6_ft_under_random_announcer_saying_21_28gl.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-six-feet-under-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-six-feet-under-01.wav",
+   "chainSha256": "dc9ee9a19c198b535ee92d29291e69d1390dd19c0c8715e15bf9cd547fb5008a",
+   "chainBytes": 830878
   },
   {
    "id": "take-him-to-the-grave-01",
@@ -758,7 +845,11 @@
    "sourceUploads": [
     "take_him_to_the_grave_announcer_saying_22_lv3y.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-take-him-to-the-grave-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-take-him-to-the-grave-01.wav",
+   "chainSha256": "59cf1a588a7df1707b9b4c44461a8e78a4188fcbc06c0df386d4c2bbee28bc47",
+   "chainBytes": 774430
   },
   {
    "id": "end-this-01",
@@ -779,7 +870,11 @@
    "sourceUploads": [
     "end_this_random_announcer_saying_24_l5c6.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-end-this-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-end-this-01.wav",
+   "chainSha256": "989e872872e526279abf81295293a451008f264a095d25df5bc834e794b16f71",
+   "chainBytes": 717982
   },
   {
    "id": "end-them-01",
@@ -800,7 +895,11 @@
    "sourceUploads": [
     "end_them_random_announcer_saying_23_kgz0.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-end-them-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-end-them-01.wav",
+   "chainSha256": "d4754232aabad97af896fffe046cce3dd33e0eb8e79951e6b88fd06226fde33f",
+   "chainBytes": 830878
   },
   {
    "id": "get-them-01",
@@ -821,7 +920,11 @@
    "sourceUploads": [
     "get_them_random_announcer_saying_25_u4rn.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-get-them-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-get-them-01.wav",
+   "chainSha256": "79bfa329b5a2ea283b771ad65202ac60c75ec5c8d1a65f2162dceaae17ff18a1",
+   "chainBytes": 661534
   },
   {
    "id": "kill-them-01",
@@ -842,7 +945,11 @@
    "sourceUploads": [
     "random_saying_kill_them_announcer_26_tv2a.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-kill-them-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-kill-them-01.wav",
+   "chainSha256": "2d0b63d849dee04affb7cf069ff25c00fa03e459e974fe69e482b60270d8d8aa",
+   "chainBytes": 774430
   },
   {
    "id": "best-fight-ever-seen-01",
@@ -863,7 +970,11 @@
    "sourceUploads": [
     "this_may_be_the_best_fight_I_ve_ever_seen_random_30_vyav.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-best-fight-ever-seen-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-best-fight-ever-seen-01.wav",
+   "chainSha256": "a8fbd56ccf323c11b2156c44cb5ee11ce95d78ab8b68ad1d614427b077dd25f0",
+   "chainBytes": 943774
   },
   {
    "id": "fight-of-the-millennia-01",
@@ -884,7 +995,11 @@
    "sourceUploads": [
     "fight_of_the_milennia_random_saying_27_ewiq.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-fight-of-the-millennia-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-fight-of-the-millennia-01.wav",
+   "chainSha256": "e560ebf128ef683116897504621ef2fb98823ded6be68206a578eaed1f00ca68",
+   "chainBytes": 943774
   },
   {
    "id": "fight-of-the-century-01",
@@ -905,7 +1020,11 @@
    "sourceUploads": [
     "fight_of_the_century_random_announcer_28_61fv.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-fight-of-the-century-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-fight-of-the-century-01.wav",
+   "chainSha256": "12d429df7f570084c192d4560d937bd166a2f7a253576a3d14d98e808a270854",
+   "chainBytes": 887326
   },
   {
    "id": "its-over-01",
@@ -929,7 +1048,11 @@
    ],
    "duplicateUploads": [
     "it_s_over_near_death_random_announcer_saying_3_31_nxgs.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-its-over-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-its-over-01.wav",
+   "chainSha256": "a19fff6d786dbdb124a147f9766cf7054606dc6e0c2e33e6b0b21a4db5fc256e",
+   "chainBytes": 717982
   },
   {
    "id": "its-over-02",
@@ -950,7 +1073,11 @@
    "sourceUploads": [
     "it_s_over_near_death_2_random_announcer_saying_33_d3xa.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-its-over-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-its-over-02.wav",
+   "chainSha256": "7ab40a9acf566319739e13494e72027b9d2590100a2b766f63816146aec37645",
+   "chainBytes": 830878
   },
   {
    "id": "pay-the-price-01",
@@ -971,7 +1098,11 @@
    "sourceUploads": [
     "pay_the_pri_missed_counter_random_announcer_saying_32_9ksg.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-pay-the-price-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-pay-the-price-01.wav",
+   "chainSha256": "1dcc0eb1c841c2c29296bf4aba446b28cc1b96afeedce40318a58384521a7e96",
+   "chainBytes": 887326
   },
   {
    "id": "have-what-it-takes-01",
@@ -992,7 +1123,11 @@
    "sourceUploads": [
     "have_what_it_takes_3_34_9mhl.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-have-what-it-takes-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-have-what-it-takes-01.wav",
+   "chainSha256": "1f0f7f0709d921eaf44fd92a6d87ab66886cb77e9778612037f6bb8c93e2b6a8",
+   "chainBytes": 1169566
   },
   {
    "id": "have-what-it-takes-02",
@@ -1013,7 +1148,11 @@
    "sourceUploads": [
     "have_what_it_takes_before_fight_2_35_tfzc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-have-what-it-takes-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-have-what-it-takes-02.wav",
+   "chainSha256": "294bac2735196c61a86e8666ba0f4084fce47704659d264392ff4c38c6d52119",
+   "chainBytes": 1000222
   },
   {
    "id": "have-what-it-takes-03",
@@ -1034,7 +1173,11 @@
    "sourceUploads": [
     "you_think_you_have_what_it_takes_before_fight_say_40_el3k.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-have-what-it-takes-03.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-have-what-it-takes-03.wav",
+   "chainSha256": "6e32e65de176319376b57d54aef6978fc29a1fc335865493a37df2d9d3d4f2c0",
+   "chainBytes": 830878
   },
   {
    "id": "killer-01",
@@ -1055,7 +1198,11 @@
    "sourceUploads": [
     "killer_random_announcer_saying_on_clean_critical_39_ovxe.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-killer-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-killer-01.wav",
+   "chainSha256": "aff1ce0b8a68499641107722cecab864042466063827ff718b800b44c1406558",
+   "chainBytes": 605086
   },
   {
    "id": "you-win-01",
@@ -1076,7 +1223,11 @@
    "sourceUploads": [
     "you_win_random_announcer_win_36_wklx.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-you-win-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-you-win-01.wav",
+   "chainSha256": "78d7d8be9ea518b7ebdd2fdff43a61c60ef4b92703ecb197e68de58d46b63f30",
+   "chainBytes": 830878
   },
   {
    "id": "winner-01",
@@ -1097,7 +1248,11 @@
    "sourceUploads": [
     "winner_announcer_saying_random_win_37_0q7i.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-winner-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-winner-01.wav",
+   "chainSha256": "7adbbb982cdc745c2da6ca07d8c608d8208cc16b4bdadda13e3fdda5de586b74",
+   "chainBytes": 717982
   },
   {
    "id": "you-lose-02",
@@ -1118,7 +1273,11 @@
    "sourceUploads": [
     "you_lose_number_2_I_think_38_2dz8.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-you-lose-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-you-lose-02.wav",
+   "chainSha256": "1d5a429643228060a31d35df663e216725385b028fda3febf9e60116fe8361e0",
+   "chainBytes": 887326
   },
   {
    "id": "its-over-03",
@@ -1139,7 +1298,11 @@
    "sourceUploads": [
     "it_s_over_random_announcer_saying_near_death_41_za1t.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-its-over-03.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-its-over-03.wav",
+   "chainSha256": "ca81cb15ce3415c8a528e5d7529a4164e5092c96707557cc1dddd045a0db7ea5",
+   "chainBytes": 774430
   },
   {
    "id": "critical-01",
@@ -1160,7 +1323,11 @@
    "sourceUploads": [
     "random_announcer_saying_on_clean_critical_hit_43_s29t.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-critical-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-critical-01.wav",
+   "chainSha256": "9cbef433a8e2b2213e2e3e963eaf6b4009fe35d8d7ad906f00d0e427278c13f2",
+   "chainBytes": 774430
   },
   {
    "id": "phenomenal-01",
@@ -1181,7 +1348,11 @@
    "sourceUploads": [
     "phenomenal_random_announcer_saying_on_clean_hit_42_xmgg.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-phenomenal-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-phenomenal-01.wav",
+   "chainSha256": "065a115e1037bc351c5ff8614592a8dbec9286595114c0b5a21175533a6a9c5c",
+   "chainBytes": 830878
   },
   {
    "id": "devastating-01",
@@ -1202,7 +1373,11 @@
    "sourceUploads": [
     "devastating_random_announcer_on_hard_hit_44_mgmc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-devastating-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-devastating-01.wav",
+   "chainSha256": "80d3457639ab138dc220b1df3c976b2510cf6ecc222a023850a25f07eb32e81e",
+   "chainBytes": 774430
   },
   {
    "id": "oh-my-god-01",
@@ -1223,7 +1398,11 @@
    "sourceUploads": [
     "oh_my_God_random_announcer_on_hard_hit_49_m765.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-oh-my-god-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-oh-my-god-01.wav",
+   "chainSha256": "df3107590734d979de2547e9f38e8dc4c7c2beb7dfb87594704c18e036cd06c4",
+   "chainBytes": 887326
   },
   {
    "id": "holy-shit-01",
@@ -1247,7 +1426,11 @@
    ],
    "duplicateUploads": [
     "holy_shit_random_announcer_saying_on_hard_hit_56_c788.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-holy-shit-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-holy-shit-01.wav",
+   "chainSha256": "4cee36bf216cb7fcd6b0b808ba707ddc0b1250a99393bd724cabe6f7bd9a960f",
+   "chainBytes": 830878
   },
   {
    "id": "oh-damn-01",
@@ -1271,7 +1454,11 @@
    ],
    "duplicateUploads": [
     "oh_damn_random_announcer_on_hard_hit_51_4o14.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-oh-damn-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-oh-damn-01.wav",
+   "chainSha256": "91e4049e75593b2bd3bb627a0a71864e79f7258e3fae56e9c126523bcccaefc9",
+   "chainBytes": 661534
   },
   {
    "id": "banger-01",
@@ -1295,7 +1482,11 @@
    ],
    "duplicateUploads": [
     "banger_random_announcer_saying_on_hard_hit_53_5c3o.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-banger-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-banger-01.wav",
+   "chainSha256": "981ad650f31415522bedf1ce79e9c0674a3cf0e62d91b5a7b73f29b495276f89",
+   "chainBytes": 605086
   },
   {
    "id": "secret-maneuver-01",
@@ -1319,7 +1510,11 @@
    ],
    "duplicateUploads": [
     "secret_maneuver_saying_announcer_52_lnvx.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-secret-maneuver-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-secret-maneuver-01.wav",
+   "chainSha256": "49509b1c9e0b4700dc715ba68654cca52a7e8a73d95cd1837dc10a481fa2a668",
+   "chainBytes": 1282462
   },
   {
    "id": "holy-fuck-01",
@@ -1343,7 +1538,11 @@
    ],
    "duplicateUploads": [
     "holy_fuck_random_announcer_saying_on_hard_hit_54_6xth.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-holy-fuck-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-holy-fuck-01.wav",
+   "chainSha256": "ce46493e31a15e2a1b65105d9ee94339ff1f85f53b5789ab46218952086fd15d",
+   "chainBytes": 774430
   },
   {
    "id": "oh-damn-02",
@@ -1364,7 +1563,11 @@
    "sourceUploads": [
     "oh_damn_on_hard_hit_random_announcer_saying_55_9zyc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-oh-damn-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-oh-damn-02.wav",
+   "chainSha256": "7a34a78d0df15b54979ea833c97b5b6e7b1ba044f0b01c10197c52e7293fa7b1",
+   "chainBytes": 887326
   },
   {
    "id": "holy-shit-02",
@@ -1385,7 +1588,11 @@
    "sourceUploads": [
     "holy_shit_random_announcer_saying_on_clean_hardhit_58_gyt9.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-holy-shit-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-holy-shit-02.wav",
+   "chainSha256": "db7a86a9c69a5c7105669786dfe774784279409391841bbb9aca10681f791471",
+   "chainBytes": 830878
   },
   {
    "id": "aw-shit-01",
@@ -1409,7 +1616,11 @@
    ],
    "duplicateUploads": [
     "aw_shit_random_announcer_comment_61_2mqg.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-aw-shit-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-aw-shit-01.wav",
+   "chainSha256": "e461c0618021c6cdaf0174d668b53b76c8588b87958a05f40bd37a2d31513cc9",
+   "chainBytes": 830878
   },
   {
    "id": "round-laugh-01",
@@ -1433,7 +1644,11 @@
    ],
    "duplicateUploads": [
     "round_random_laugh_60_zqpr.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-round-laugh-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-round-laugh-01.wav",
+   "chainSha256": "469d517f7373448fcfa60e26648b923c0d4be4d9ef983d62a9d0e75086b00869",
+   "chainBytes": 943774
   },
   {
    "id": "killshot-01",
@@ -1454,7 +1669,11 @@
    "sourceUploads": [
     "killshot_62_irpl.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-killshot-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-killshot-01.wav",
+   "chainSha256": "560ed7862d57ebe43f87dd0c347ba8f8b83610d3b3100340619152408f6120d6",
+   "chainBytes": 717982
   },
   {
    "id": "live-and-let-die-01",
@@ -1475,7 +1694,11 @@
    "sourceUploads": [
     "live_and_let_die_standalone_70_tokf.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-live-and-let-die-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-live-and-let-die-01.wav",
+   "chainSha256": "256292989d2e933a8ce1e8c18a0ab0b302b19af2cdb1899925183d3b8a8b37d9",
+   "chainBytes": 830878
   },
   {
    "id": "sneaky-surprise-01",
@@ -1496,7 +1719,11 @@
    "sourceUploads": [
     "sneaky_surprise_announcer_line_71_b71l.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-sneaky-surprise-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-sneaky-surprise-01.wav",
+   "chainSha256": "aa1d69d5fa06dc9c93868d817d36951e6df3f5f4783de1a57978061497e37990",
+   "chainBytes": 887326
   },
   {
    "id": "western-heart-title-01",
@@ -1517,7 +1744,11 @@
    "sourceUploads": [
     "Western_heart__title_call_72_ri4b.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-western-heart-title-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-western-heart-title-01.wav",
+   "chainSha256": "710646e33224483fa1a7d88e45cb93993c91fae28e2e3fc055467cd28bb5f4b5",
+   "chainBytes": 1000222
   },
   {
    "id": "live-and-let-die-fight-01",
@@ -1538,7 +1769,11 @@
    "sourceUploads": [
     "live_and_let_die__fight__73_gacx.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-live-and-let-die-fight-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-live-and-let-die-fight-01.wav",
+   "chainSha256": "8eeadd47e518a9d386d88f69f6a265c57ef3927070bf0934572b33784ec7718f",
+   "chainBytes": 1113118
   },
   {
    "id": "die-alone-01",
@@ -1559,7 +1794,11 @@
    "sourceUploads": [
     "die_alone__74_r1hq.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-die-alone-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-die-alone-01.wav",
+   "chainSha256": "2214abb00996aca61877f3e85e5a46128f2149542cfc26c9051a79896fbccd3a",
+   "chainBytes": 774430
   },
   {
    "id": "die-with-me-01",
@@ -1580,7 +1819,11 @@
    "sourceUploads": [
     "die_with_me____force_tie_comeback_kill_opp_too__75_yv8i.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-die-with-me-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-die-with-me-01.wav",
+   "chainSha256": "4eb59711e918061120cd7584c1f4904583a4b15310b3f6341ea4516820adb7da",
+   "chainBytes": 830878
   },
   {
    "id": "double-kill-01",
@@ -1601,7 +1844,11 @@
    "sourceUploads": [
     "double_kill___tie__76_kqxo.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-double-kill-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-double-kill-01.wav",
+   "chainSha256": "d2586988e036b9de1e409fb523d1b00bb0253da270916cc563b104e6375ad8c2",
+   "chainBytes": 717982
   },
   {
    "id": "match-to-remember-01",
@@ -1622,7 +1869,11 @@
    "sourceUploads": [
     "this_is_gonna_be_a_match_to_remember__fight._77_4chw.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-match-to-remember-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-match-to-remember-01.wav",
+   "chainSha256": "3bd5cc65f9b9eed9fa0f93245d1a12c22a25eb4f2527d3aa65090b84ea93386b",
+   "chainBytes": 1451806
   },
   {
    "id": "are-you-ready-01",
@@ -1643,7 +1894,11 @@
    "sourceUploads": [
     "are_you_ready_for_this_78_ms1n.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-are-you-ready-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-are-you-ready-01.wav",
+   "chainSha256": "10f2e8846b29f1cf7e10ad23841809745c3cb98877fe751013567cbf51f84b27",
+   "chainBytes": 1451806
   },
   {
    "id": "here-they-come-01",
@@ -1664,7 +1919,11 @@
    "sourceUploads": [
     "here_they_come.__new_challenger__79_8mk9.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-here-they-come-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-here-they-come-01.wav",
+   "chainSha256": "1175622847367c1a351f94c1d90d1d82daf51e57829675a94831cc4892f81e5f",
+   "chainBytes": 774430
   },
   {
    "id": "what-a-rush-01",
@@ -1685,7 +1944,11 @@
    "sourceUploads": [
     "ughhhhh_what_a_rushhhh__pre_fight_match_start__80_m804.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-what-a-rush-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-what-a-rush-01.wav",
+   "chainSha256": "4bd07bdfcf0970dddd046d569e869b6cb8bd17d0f9a24c6bd8b34d3d05ce42d6",
+   "chainBytes": 1451806
   },
   {
    "id": "to-be-alive-01",
@@ -1706,7 +1969,11 @@
    "sourceUploads": [
     "this_is_what_s_it_s_like_to_be_alive__random_annou_81_y2cu.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-to-be-alive-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-to-be-alive-01.wav",
+   "chainSha256": "bbab0387319dd0c230afbfd256b27a44b69754a02b45ce085a1b31d21103db89",
+   "chainBytes": 1113118
   },
   {
    "id": "art-of-war-01",
@@ -1727,7 +1994,11 @@
    "sourceUploads": [
     "a_beautiful_example_of_the_art_of_war__clean_hit_82_pz2g.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-art-of-war-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-art-of-war-01.wav",
+   "chainSha256": "8006aaae8fc4b3274015a48fd08c73458e751d875fd42eedd896164017ad0b1a",
+   "chainBytes": 1056670
   },
   {
    "id": "intensity-in-their-eyes-01",
@@ -1748,7 +2019,11 @@
    "sourceUploads": [
     "you_can_see_the_intensity_in_their_eyes_mid_fight_83_rub3.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-intensity-in-their-eyes-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-intensity-in-their-eyes-01.wav",
+   "chainSha256": "83983448c546a9e9deb499eb77f1cd1ee1f3514e2f32ae9e8611996e8745c355",
+   "chainBytes": 1846942
   },
   {
    "id": "moneys-right-01",
@@ -1769,7 +2044,11 @@
    "sourceUploads": [
     "will_he_perform_when_the_moneys_right_in_front_of_84_mp9v.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-moneys-right-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-moneys-right-01.wav",
+   "chainSha256": "f7b03dda012d28be4398811006f3d4d1dae72f5d35adf567d3dc61645d7dfa87",
+   "chainBytes": 1056670
   },
   {
    "id": "kill-them-both-01",
@@ -1790,7 +2069,11 @@
    "sourceUploads": [
     "kill_them_both__draw_tie__85_i0s7.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-kill-them-both-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-kill-them-both-01.wav",
+   "chainSha256": "671b39cdede44748bfd0d14d486a8f40a1fa0aba2341cc278d37859988d3adbd",
+   "chainBytes": 830878
   },
   {
    "id": "keep-fighting-01",
@@ -1811,7 +2094,11 @@
    "sourceUploads": [
     "keep_fighting___continue_countdown__86_43ep.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-keep-fighting-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-keep-fighting-01.wav",
+   "chainSha256": "de3b0aaeb629409fc9efe4f460776bb47644ad5e6fc122bb022631f7d3738f6a",
+   "chainBytes": 1000222
   },
   {
    "id": "calm-before-the-thunder-01",
@@ -1832,7 +2119,11 @@
    "sourceUploads": [
     "the_calm_before_the_thunder_strikes_random_annou_87_qqeq.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-calm-before-the-thunder-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-calm-before-the-thunder-01.wav",
+   "chainSha256": "a154a975bd9071a88029c154877126d2cd1d0db556d2c8c3e8a4507d30c8dca3",
+   "chainBytes": 1226014
   },
   {
    "id": "too-strong-01",
@@ -1853,7 +2144,11 @@
    "sourceUploads": [
     "their_too_strong_random_mid_fight_announcement_88_fhur.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-too-strong-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-too-strong-01.wav",
+   "chainSha256": "a3d5917cb7a09920f1b6c14ea8997114063dad2fa279b780ac1bcdf88027ff2a",
+   "chainBytes": 1846942
   },
   {
    "id": "dont-stop-now-01",
@@ -1877,7 +2172,11 @@
    ],
    "duplicateUploads": [
     "don_t_stop_now___continue_countdown__90_hv9a.wav"
-   ]
+   ],
+   "chainFile": "assets/voices/announcer-chain/announcer-dont-stop-now-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-dont-stop-now-01.wav",
+   "chainSha256": "7611a8eae09b092e1809bed8f42212993e456718cb6e61c7bc0e09f985c7dda4",
+   "chainBytes": 830878
   },
   {
    "id": "hes-gonna-give-up-01",
@@ -1898,7 +2197,11 @@
    "sourceUploads": [
     "he_s_gonna_give_up___laugh__continue_countdown__91_vcas.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-hes-gonna-give-up-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-hes-gonna-give-up-01.wav",
+   "chainSha256": "7042e09b64291eb441326fdcc86a597015b131251ce865a4d2337c7d7b8a6223",
+   "chainBytes": 1056670
   },
   {
    "id": "times-up-01",
@@ -1919,7 +2222,11 @@
    "sourceUploads": [
     "times_up__time_over__92_tox5.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-times-up-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-times-up-01.wav",
+   "chainSha256": "1bc912e0261a13e16a1a0f95791afb45e0a19e55b8be471ef704bb986dc0a5bf",
+   "chainBytes": 774430
   },
   {
    "id": "continue-count-01",
@@ -1940,7 +2247,11 @@
    "sourceUploads": [
     "10_count__continue_countdown_actual_count__93_hbph.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-continue-count-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-continue-count-01.wav",
+   "chainSha256": "18aafcdd558aab7f9e15398daf4897368b0cadf83bcf82c78af1ad34d765077f",
+   "chainBytes": 3879070
   },
   {
    "id": "continue-01",
@@ -1961,7 +2272,11 @@
    "sourceUploads": [
     "continue__continue_countdown__94_28h8.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-continue-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-continue-01.wav",
+   "chainSha256": "a635ef5d02e4b9838ca8f44cc1a380fd32f453c127be8ed8605606f3993f7559",
+   "chainBytes": 661534
   },
   {
    "id": "nobody-believed-01",
@@ -1982,7 +2297,11 @@
    "sourceUploads": [
     "nobody_believed_but_you_see_it_s_true_95_4vq4.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-nobody-believed-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-nobody-believed-01.wav",
+   "chainSha256": "001ac1fd89bbb139706e565861eeeb775f08aea162e0c6daf60ea412153a50d6",
+   "chainBytes": 2072734
   },
   {
    "id": "growl-02",
@@ -2003,7 +2322,11 @@
    "sourceUploads": [
     "growling_2_random_announcer_96_8jr3.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-growl-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-growl-02.wav",
+   "chainSha256": "06477181676f193e0ea034eb10df49d61d220242c547841feae94b74be094eef",
+   "chainBytes": 774430
   },
   {
    "id": "unstoppable-01",
@@ -2024,7 +2347,11 @@
    "sourceUploads": [
     "unstoppable_______combo__97_v0xu.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-unstoppable-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-unstoppable-01.wav",
+   "chainSha256": "a9b38bc0dfe44572cfe66236162aa5177ac4437dd29f91ce739f7b3228d3e8ec",
+   "chainBytes": 830878
   },
   {
    "id": "beautiful-combo-01",
@@ -2045,7 +2372,11 @@
    "sourceUploads": [
     "beautifulllllll______combo__98_ovp3.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-beautiful-combo-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-beautiful-combo-01.wav",
+   "chainSha256": "96e61307096b03ea1241c2df59e21a8ea6cdf5281744b8afb626288deeba20c9",
+   "chainBytes": 943774
   },
   {
    "id": "growl-03",
@@ -2066,7 +2397,11 @@
    "sourceUploads": [
     "growling_3_random_announcer_99_mgks.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-growl-03.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-growl-03.wav",
+   "chainSha256": "e3424518fca5157d9de2eb889fd04b2bde075c477c851642c48f9a883bf2666c",
+   "chainBytes": 887326
   },
   {
    "id": "stop-him-01",
@@ -2087,7 +2422,11 @@
    "sourceUploads": [
     "stop_him___counter_hit__100_jnlr.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-stop-him-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-stop-him-01.wav",
+   "chainSha256": "1e0022c7dbe66725e80e3645f1a646a7d8ba835f559b6f1e61841f1b31472bb9",
+   "chainBytes": 717982
   },
   {
    "id": "hurry-01",
@@ -2108,7 +2447,11 @@
    "sourceUploads": [
     "hurry___times_running_out__101_ue4n.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-hurry-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-hurry-01.wav",
+   "chainSha256": "1fc8d541350d7b2f20e140504de1b3e44fe33ae0ce7fc2284665bc804dfd0b8c",
+   "chainBytes": 774430
   },
   {
    "id": "calm-before-the-storm-01",
@@ -2129,7 +2472,11 @@
    "sourceUploads": [
     "calm_before_the_storm_near_death_announcement_102_juak.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-calm-before-the-storm-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-calm-before-the-storm-01.wav",
+   "chainSha256": "405b32b6bba3d40075ac92c008b8120eac4480b2fa8ebf16175d5b0d6c2e7501",
+   "chainBytes": 887326
   },
   {
    "id": "times-running-out-whisper-01",
@@ -2150,7 +2497,11 @@
    "sourceUploads": [
     "times_running_out_whisper__times_running_out__103_0y3f.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-times-running-out-whisper-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-times-running-out-whisper-01.wav",
+   "chainSha256": "5514bed712148cfe88c33ec250a75d94d4d3480b3833bf0ac80bd210cf01f6ce",
+   "chainBytes": 1113118
   },
   {
    "id": "look-at-their-faces-01",
@@ -2171,7 +2522,11 @@
    "sourceUploads": [
     "look_at_their_faces____random_announcement_104_iiky.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-look-at-their-faces-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-look-at-their-faces-01.wav",
+   "chainSha256": "9c48afaa16f924ef2c5bce7cdbe69693b63d8d3e952926e6a52819e7b61be77c",
+   "chainBytes": 1000222
   },
   {
    "id": "theyre-dead-01",
@@ -2192,7 +2547,11 @@
    "sourceUploads": [
     "their_dead___tie_double_ko_draw__105_w26s.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-theyre-dead-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-theyre-dead-01.wav",
+   "chainSha256": "e424d8f02c2ad52d7025174309d51b6dbc546c75b5f2c82d8a83376873e2b509",
+   "chainBytes": 774430
   },
   {
    "id": "quick-strike-question-01",
@@ -2213,7 +2572,11 @@
    "sourceUploads": [
     "hmmm_quick_strike_question_106_4kdn.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-quick-strike-question-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-quick-strike-question-01.wav",
+   "chainSha256": "c1ab1df3de457128f2cba179b64a264bcb8adc5d5dac6193b44b39e3fd34a8e9",
+   "chainBytes": 661534
   },
   {
    "id": "quick-strike-question-02",
@@ -2234,7 +2597,11 @@
    "sourceUploads": [
     "ahhh_quick_strike_question_107_spvo.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-quick-strike-question-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-quick-strike-question-02.wav",
+   "chainSha256": "d1112b7220384db925df5d1ad63236288b24a328f1d4aad4182b57ae3d5f1023",
+   "chainBytes": 717982
   },
   {
    "id": "quick-strike-question-03",
@@ -2255,7 +2622,11 @@
    "sourceUploads": [
     "oh_quick_strike_question_108_5fdc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-quick-strike-question-03.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-quick-strike-question-03.wav",
+   "chainSha256": "cd875820ad54cbfdcdc39f29de245baa2ea0f605a2af571b8eecee638ba4c72e",
+   "chainBytes": 661534
   },
   {
    "id": "didnt-see-that-coming-01",
@@ -2276,7 +2647,11 @@
    "sourceUploads": [
     "didn_t_see_that_coming_quick_strike_question_109_tjgc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-didnt-see-that-coming-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-didnt-see-that-coming-01.wav",
+   "chainSha256": "58e174bfc398b9805c943f389794aeec7e5e121f7cb87349255d264922911e07",
+   "chainBytes": 887326
   },
   {
    "id": "heart-beating-01",
@@ -2297,7 +2672,11 @@
    "sourceUploads": [
     "you_can_feel_your_heart_beating_out_of_random_line_110_twdv.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-heart-beating-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-heart-beating-01.wav",
+   "chainSha256": "f473475548f5be8e54c845781677fe37e64271ebdac39b99dca04d67a6027621",
+   "chainBytes": 1113118
   },
   {
    "id": "keep-swinging-01",
@@ -2318,7 +2697,11 @@
    "sourceUploads": [
     "keep_swinging__combo_111_0bps.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-keep-swinging-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-keep-swinging-01.wav",
+   "chainSha256": "a6e3a82f43c26b5593931ff179052db34da49fecf5de9f653904f66bca202fed",
+   "chainBytes": 830878
   },
   {
    "id": "kill-him-01",
@@ -2339,7 +2722,11 @@
    "sourceUploads": [
     "kill_himmmm__big_damage_112_v2w1.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-kill-him-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-kill-him-01.wav",
+   "chainSha256": "d2078c0b8183eada479289a3d68288b29f4e87ac874e95cb1be66fdd969d9611",
+   "chainBytes": 830878
   },
   {
    "id": "do-it-01",
@@ -2360,7 +2747,11 @@
    "sourceUploads": [
     "do_it__big_damage_113_vn61.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-do-it-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-do-it-01.wav",
+   "chainSha256": "94250d9509218821c2068060641271e6b17295a6057bace2bec78c5de00c1192",
+   "chainBytes": 717982
   },
   {
    "id": "yesss-01",
@@ -2381,7 +2772,11 @@
    "sourceUploads": [
     "yesssss_____big_damage_114_kanc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-yesss-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-yesss-01.wav",
+   "chainSha256": "00e5da8dd959e4a86d77c0a0567a38577dedb84f864af5d3e7469328b2e664a5",
+   "chainBytes": 774430
   },
   {
    "id": "get-them-02",
@@ -2402,7 +2797,11 @@
    "sourceUploads": [
     "get_them__big_damage_115_tmdh.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-get-them-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-get-them-02.wav",
+   "chainSha256": "3034558d6f0e8104f8934cc1d69a6a6932bf0776ceafdae3a5dc9af54587bcc0",
+   "chainBytes": 830878
   },
   {
    "id": "about-to-explode-01",
@@ -2423,7 +2822,11 @@
    "sourceUploads": [
     "he_s_about_to_explode__random_announcement_116_3exc.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-about-to-explode-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-about-to-explode-01.wav",
+   "chainSha256": "372045e761848b55635327c9d2c5d27c6efe688680c6d67c27c41f3264176f1c",
+   "chainBytes": 1113118
   },
   {
    "id": "making-a-comeback-01",
@@ -2444,7 +2847,11 @@
    "sourceUploads": [
     "he_s_making_a_comeback_comeback_117_995j.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-making-a-comeback-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-making-a-comeback-01.wav",
+   "chainSha256": "6b351fa762f0906143ed9db17d3775eca8c23f6aadae5e71d534788dd327f57c",
+   "chainBytes": 887326
   },
   {
    "id": "gettin-groovy-01",
@@ -2465,7 +2872,11 @@
    "sourceUploads": [
     "it_s_gettin_groovyyyy______118_1mdb.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-gettin-groovy-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-gettin-groovy-01.wav",
+   "chainSha256": "dc839351357d286dee05c30ded48f0af4d821336ac2b6dbf3bd13b5730e96f8b",
+   "chainBytes": 943774
   },
   {
    "id": "go-for-broke-01",
@@ -2486,7 +2897,11 @@
    "sourceUploads": [
     "go_for_broke__119_isb0.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-go-for-broke-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-go-for-broke-01.wav",
+   "chainSha256": "859093f0289f139e0aa1ec390606907df0c963c4024946f675a0bfd2a085713d",
+   "chainBytes": 943774
   },
   {
    "id": "perfect-02",
@@ -2507,7 +2922,11 @@
    "sourceUploads": [
     "perfect_2_120_wzhx.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-perfect-02.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-perfect-02.wav",
+   "chainSha256": "691146d043208b54acb498c2662be87f29a2ed51470da1f2e572caa10478170c",
+   "chainBytes": 887326
   },
   {
    "id": "flawless-01",
@@ -2528,7 +2947,11 @@
    "sourceUploads": [
     "flawlessss____121_lkfp.wav"
    ],
-   "duplicateUploads": []
+   "duplicateUploads": [],
+   "chainFile": "assets/voices/announcer-chain/announcer-flawless-01.wav",
+   "chainRepoPath": "game/assets/voices/announcer-chain/announcer-flawless-01.wav",
+   "chainSha256": "2c93457cac653d199b34da785299461c1b17423587cb6f7a00758457604daf90",
+   "chainBytes": 830878
   }
  ],
  "toRecord": [
@@ -2667,7 +3090,7 @@
   },
   {
    "id": "to-record-champion",
-   "trigger": "winner",
+   "trigger": "champion",
    "text": "Champion!",
    "status": "not-yet-recorded",
    "file": null
@@ -2961,5 +3384,12 @@
   }
  ],
  "internalCanon": "SECRET in-fiction canon (owner 2026-12-21 00:50 CST, internal only, not a public reveal): the announcer voice is secretly Sun Ra \u2014 narrator and holder of the games, the one running the game; technically Sun Ra saying all of it. More Sun Ra lines later.",
- "nextBattleNote": "Owner correction: are-you-ready-for-this / what-a-rush / have-what-it-takes pre-fight pool IS the get-ready-for-the-next-battle equivalent; no separate to-record slot."
+ "nextBattleNote": "Owner correction: are-you-ready-for-this / what-a-rush / have-what-it-takes pre-fight pool IS the get-ready-for-the-next-battle equivalent; no separate to-record slot.",
+ "vocalChain": {
+  "default": "plain original voice exactly as recorded (toggle OFF)",
+  "toggle": "Settings > ANNOUNCER VOCAL CHAIN (wh_settings_v1.announcerChain, default false, live switch, persisted)",
+  "variantDir": "game/assets/voices/announcer-chain/",
+  "spec": "docs/ANNOUNCER-VOCAL-CHAIN-20261221.md",
+  "clips": 104
+ }
 }

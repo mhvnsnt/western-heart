@@ -32,6 +32,9 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'pin-count': 0, 'kick-out': 0, pinfall: 0, submission: 0, 'rope-break': 0,
   'grapple-lock': 0, 'count-out': 0,
   menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
+  // To-record slots (wired 2026-12-21 lane A; silent until owner records):
+  'game-over': 0, champion: 0, 'character-select': 30000, 'stage-select': 30000,
+  versus: 0, 'match-point': 0,
 };
 
 export function poolsFromManifest(manifest) {

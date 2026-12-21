@@ -454,7 +454,7 @@ export class Game {
     music.setIntensity(0.55);
     if (this._musicFinal) music.playFinalRound();
     this._roundLockT = 1.6;
-    this.ui.banner(`ROUND ${this.round}`);
+    this.ui.banner(this._musicFinal && this.round > 1 ? 'FINAL ROUND' : `ROUND ${this.round}`);
     // ANNOUNCER (owner pack 2026-12-21, CvS2 Mark of the Millennium model):
     // round 1 opens with a pre-fight saying, then the round call; a deciding
     // round where BOTH fighters are on match point is Sudden Death.
@@ -464,8 +464,16 @@ export class Game {
       announcer.reset();
       announcer.trigger('pre-fight');
       announcer.trigger(`round-${this.round}`, { delayMs: 2100 });
+    } else if (_deciding) {
+      announcer.trigger('sudden-death');
+    } else if (this._musicFinal) {
+      // Final-round line is a to-record slot: trigger it so the recorded
+      // clip slots straight in; until then fall back to the round call
+      // so the round is never announced with silence.
+      if (!announcer.trigger('final-round')) announcer.trigger(`round-${Math.min(this.round, 5)}`);
+      announcer.trigger('match-point', { delayMs: 1600 });
     } else {
-      announcer.trigger(_deciding ? 'sudden-death' : `round-${Math.min(this.round, 5)}`);
+      announcer.trigger(`round-${Math.min(this.round, 5)}`);
     }
     this.ui.updateHP(this.p1, this.p2);
     this.ui.updateMeter(this.p1, this.p2);
