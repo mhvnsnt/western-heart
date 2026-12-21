@@ -461,7 +461,7 @@ export function selectedAttireModel(fighter) {
    zangief-attire1); selectable = rigged + animated only. Pantera's
    throws are the quality floor. Test: test/rig-gate.test.mjs. */
 export function isRiggedAttire(a) {
-  return !!a && !a.pending && !/unrigged/i.test(a.label || '');
+  return !!a && !a.pending && !/UNRIGGED/i.test(a.label || '');
 }
 
 export function selectableAttires(fighter) {
