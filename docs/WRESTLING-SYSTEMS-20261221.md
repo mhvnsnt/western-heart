@@ -1,5 +1,13 @@
 # Western Heart wrestling systems — owner item 4 (2026-12-21)
 
+PARTIAL: the five named systems work in match flow (proof below);
+cover/lock pose clips, a wrestling mode/menu entry, count-out, and
+the recorded announcer lines are still outstanding (see Defects).
+Proof record: proof/wrestling-systems-20261221.mp4
+SHA-256 86463222c973c7c1699146999275ccd7ea0bae0d3f76069b91d7c2607d96fec8
+(446476 bytes, 640x360, 11.67s) + proof/wrestling-systems-20261221.json
+SHA-256 5e85367fbc94d59118d6a41806b8e584280f0f630c3eeff0808e3b48aad6e41b.
+
 Owner order (7-item 100% list, item 4): wrestling systems — pin count,
 submission/tap-out, rope break, paired grapples in the match flow, with
 announcer trigger slots. Owner holdings noted in the order: WWE 2K26
