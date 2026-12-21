@@ -486,15 +486,16 @@ export function createSelectScreen(deps) {
   // is rigged and wired ('gyou-attire1'), meeting the redesign's return
   // condition (a real body of his own). Batch C (same day): TOU comes off too —
   // his own Paul body was extracted from the held T7 pak and assembled
-  // ('tou-body'). 2026-12-14: BYOU's own body (the owner's Tripo lizard
-  // spirit, rigged 2026-11-29, release byou-model-20261129) is now wired as
-  // 'byou' and meets the return condition, but byou stays hidden one more step:
-  // his select portrait must be re-captured from that body with
-  // tools/portraits/capture.mjs (needs a browser), or the portrait gate
-  // (test/portraits.test.mjs) rightly fails on the old steve-fox card.
-  // Remove 'byou' here in the same commit as that capture.
+  // ('tou-body'). 2026-12-21 (lane 2): BYOU and ZEN come off too. BYOU's
+  // portrait was re-captured from his own Tripo lizard-spirit body
+  // (tools/portraits/capture.mjs path; manifest model 'byou', 79 bones,
+  // tekken-bank stance) replacing the steve-fox card — the exact return
+  // condition named here on 2026-12-14. ZEN's portrait already matched his
+  // attire-1 spirit body (manifest 'zen-attire1', stance applied) and his
+  // model loads (Worker 200, 29,237,496 B); no current blocker was recorded
+  // for him, and the redesign note above says Zen stays selectable.
   const SELECT_HIDDEN = new Set([
-    'byou', 'jin_soul', 'zen',
+    'jin_soul',
     'doc-frank-machine-shop',
 
   ]);
