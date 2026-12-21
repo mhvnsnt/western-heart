@@ -29,8 +29,14 @@ test('on the Cloudflare full site a model loads from the page first, then remote
   const save = globalThis.location;
   try {
     globalThis.location = { hostname: 'western-heart.pages.dev' };
-    const c = AC.resolveAssetCandidates(url);
-    assert.equal(c[0], url);
+    // yukihyo-a1 is over the 25 MiB Pages cap: measured Pages-404/Worker-200,
+    // so it is remote-first even on the full site (demonio attire1 fix,
+    // 2026-12-21). A model under the cap keeps page-first order.
+    const over = AC.resolveAssetCandidates(url);
+    assert.ok(over[0].startsWith(AC.ASSET_CONFIG.remoteBase), over[0]);
+    const small = '../roster/example/attires/attire1/model.glb';
+    const c = AC.resolveAssetCandidates(small);
+    assert.equal(c[0], small);
     assert.ok(c[c.length - 1].startsWith(AC.ASSET_CONFIG.jsdelivrBase));
   } finally {
     if (save === undefined) delete globalThis.location; else globalThis.location = save;
