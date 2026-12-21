@@ -9,7 +9,7 @@
   "format": "exact original WAV bytes, no re-encode"
  },
  "crossUse": "Shared pack (owner 2026-12-21 00:14 CST): same manifest/triggers wire into the Cape Jones Pantera fight episode and Immortal Kombat (the Cape Jones version of Western Heart); Cape Jones lane pulls game/data/voices/announcer.json + game/assets/voices/announcer/ from this repo.",
- "recordingStatus": "recorded \u2014 104 unique clips from 121 uploads (17 hash-duplicate uploads aliased, not re-landed)",
+ "recordingStatus": "recorded \u2014 104 unique clips from 121 uploads (17 hash-duplicate uploads aliased, not re-landed) | Lane G 2026-12-21: owner-confirmed recorded menu lines (choose-your-soul, choose-your-spirit, versus 2-3 takes, final-round, champion, game-over, match-point 2 takes, stage-select) are NOT in the 121-upload/104-clip pack and were not located in held material searched; slots marked recorded-owner-confirmed-clip-not-located, never re-ask. Wrestling 8 (pin-count, kick-out, pinfall, submission, tap-out, rope-break, grapple-lock, count-out) confirmed still to record.",
  "counts": {
   "uploads": 121,
   "uniqueHashes": 104,
@@ -299,7 +299,16 @@
    "live-and-let-die-01",
    "are-you-ready-01",
    "what-a-rush-01"
-  ]
+  ],
+  "spirit-select": [],
+  "pin-count": [],
+  "kick-out": [],
+  "pinfall": [],
+  "submission": [],
+  "tap-out": [],
+  "rope-break": [],
+  "grapple-lock": [],
+  "count-out": []
  },
  "clips": [
   {
@@ -2959,8 +2968,9 @@
    "id": "to-record-final-round",
    "trigger": "final-round",
    "text": "Final Round",
-   "status": "not-yet-recorded",
-   "file": null
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G (see docs/LANE-G-ANNOUNCER-SEARCH-20261221.md). Do not ask re-record; wire on location."
   },
   {
    "id": "to-record-menu-main",
@@ -3000,23 +3010,26 @@
   {
    "id": "to-record-select-fighter",
    "trigger": "character-select",
-   "text": "Select your fighter!",
-   "status": "not-yet-recorded",
-   "file": null
+   "text": "Choose your soul!",
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner canon 2026-12-21: character-select line is \"Choose your soul\" (each character is a soul), DONE/recorded. Clip bytes not located in held batches searched by Lane G; wire on location, variants may come later."
   },
   {
    "id": "to-record-select-stage",
    "trigger": "stage-select",
-   "text": "Select your stage!",
-   "status": "not-yet-recorded",
-   "file": null
+   "text": "Choose your stage!",
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: stage-select line reportedly added by another lane; not found on main, open PRs, or local lane stages by Lane G. Verify/wire on location; do not ask re-record."
   },
   {
    "id": "to-record-versus",
    "trigger": "versus",
    "text": "Versus!",
-   "status": "not-yet-recorded",
-   "file": null
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: recorded 2-3 takes; clip bytes not located in held batches searched by Lane G. Do not ask re-record; wire all takes on location."
   },
   {
    "id": "to-record-get-ready",
@@ -3029,8 +3042,9 @@
    "id": "to-record-game-over",
    "trigger": "game-over",
    "text": "Game over",
-   "status": "not-yet-recorded",
-   "file": null
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G. Do not ask re-record."
   },
   {
    "id": "to-record-low-health",
@@ -3043,8 +3057,9 @@
    "id": "to-record-match-point",
    "trigger": "match-point",
    "text": "Match point!",
-   "status": "not-yet-recorded",
-   "file": null
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: recorded twice (two takes exist); clip bytes not located in held batches searched by Lane G. Do not ask re-record; wire both takes on location."
   },
   {
    "id": "to-record-throw",
@@ -3092,8 +3107,9 @@
    "id": "to-record-champion",
    "trigger": "champion",
    "text": "Champion!",
-   "status": "not-yet-recorded",
-   "file": null
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G. Do not ask re-record."
   },
   {
    "id": "to-record-try-again",
@@ -3272,7 +3288,7 @@
   },
   {
    "id": "to-record-tap-out",
-   "trigger": "submission",
+   "trigger": "tap-out",
    "text": "Tap out!",
    "status": "not-yet-recorded",
    "file": null
@@ -3362,11 +3378,12 @@
    "file": null
   },
   {
-   "id": "to-record-choose-fighter-style",
-   "trigger": "character-select",
-   "text": "Choose your fighter \u2014 choose your style!",
-   "status": "not-yet-recorded",
-   "file": null
+   "id": "to-record-spirit-select",
+   "trigger": "spirit-select",
+   "text": "Choose your spirit!",
+   "status": "recorded-owner-confirmed-clip-not-located",
+   "file": null,
+   "note": "Owner canon 2026-12-21: \"Choose your spirit\" (his version instead of choose your style), DONE/recorded; wire to style/spirit-select beat. Clip bytes not located in held batches searched by Lane G; variants may come later."
   },
   {
    "id": "to-record-sun-ra-cosmic",
