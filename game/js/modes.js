@@ -696,7 +696,12 @@ export class ModeController {
     if (!st || st.vsMode !== 'team' || !st.vsTeamsDone) return null;
     return st.vsTeamsDone;
   }
-  _beginTeamVersus(draft) {
+  _beginTeamVersus(draft, rematchStage = null) {
+    // REMATCH (2026-12-21): a rematch replays the same arena straight into
+    // the intro — startFightViaStage would otherwise park versus mode on
+    // the arena-select screen (mode 'versus' without skipStage), so the
+    // rematch intro never plays until the player re-picks an arena.
+    const stageOpts = rematchStage ? { stage: rematchStage, skipStage: true } : {};
     const { p1, p2, size } = draft;
     if (size === 2) {
       // TTT2 tag: 2v2 with tag mechanics.
@@ -705,7 +710,7 @@ export class ModeController {
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TAG BATTLE · ${n1 ? n1.name : p1[0]} & ${this.getChar(p1[1]).name} VS ${n2 ? n2.name : p2[0]} & ${this.getChar(p2[1]).name}`);
       this.game.onMatchEnd = (won) => this._versusEnd(won);
-      this.startFight(p1[0], p2[0], { mode: 'versus', tagTeams: { p1, p2 } });
+      this.startFight(p1[0], p2[0], { mode: 'versus', tagTeams: { p1, p2 }, ...stageOpts });
     } else {
       // TTT2 Team Battle elimination: 3-8 per team, KO → next steps in.
       this._lastTeamDraft = draft;
@@ -713,7 +718,7 @@ export class ModeController {
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TEAM BATTLE ${size}v${size} · ${n1.name} VS ${n2.name}`);
       this.game.onMatchEnd = (won) => this._teamElimEnd(won);
-      this.startFight(p1[0], p2[0], { mode: 'versus', hpCarry: null });
+      this.startFight(p1[0], p2[0], { mode: 'versus', hpCarry: null, ...stageOpts });
     }
   }
   _teamElimEnd(playerWon) {
@@ -728,7 +733,8 @@ export class ModeController {
     }
     const n1 = this.getChar(e.p1[e.idx1]), n2 = this.getChar(e.p2[e.idx2]);
     this._badge(`TEAM BATTLE · ${n1.name} VS ${n2.name}`);
-    this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus' });
+    // Next fighter steps in at the SAME arena — no arena re-pick mid-battle.
+    this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus', stage: this.game._stageId, skipStage: true });
   }
   _versusEnd(playerWon) {
     this.game.onMatchEnd = null;
@@ -742,9 +748,13 @@ export class ModeController {
     // Re-run the current mode's fight setup.
     // TTT2: rematch a team battle with the same draft.
     if (this.mode === 'versus' && this._lastTeamDraft) {
-      this._beginTeamVersus(this._lastTeamDraft);
+      this._beginTeamVersus(this._lastTeamDraft, this.game._stageId || null);
     } else if (this.mode === 'versus' && this._lastVersus) {
-      this._beginVersus(this._lastVersus[0], this._lastVersus[1]);
+      // Same fighters, same arena, straight to the rematch intro (Tekken
+      // rematch rule). Without the stage, _beginVersus routes through
+      // arena select and the intro never plays on its own.
+      const stage = this.game._stageId || null;
+      this._beginVersus(this._lastVersus[0], this._lastVersus[1], stage ? { stage } : null);
     } else if (this.mode === 'arcade' && this.arcade) {
       this._arcadeFight();
     } else if (this.mode === 'story' && this.story) {
