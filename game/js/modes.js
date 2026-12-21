@@ -27,6 +27,7 @@
    DOM and the Game.
    ============================================================ */
 import { getRules } from './rules.js';
+import { announcer } from './announcer.js';
 
 import { playCutscene, EM_CUTSCENES } from './cutscenes.js';
 
@@ -487,6 +488,7 @@ export class ModeController {
 
   /* ---------- mode entry (called from menu buttons) ---------- */
   clearState() {
+    if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; }
     if (this.timeattack && this.timeattack._watch) { clearInterval(this.timeattack._watch); }
     this.mode = null;
     this.vsStep = 0; this.vsP1 = null; this._lastVersus = null;
@@ -792,9 +794,31 @@ export class ModeController {
       this.arcade.idx++;
       this._arcadeNext();
     } else {
-      this._modeWin(false, 'GAME OVER', 'The ladder stands. The shrine is silent. Climb again.',
-        [{ label: 'RETRY LADDER', fn: () => { this.arcade.idx = 0; this.arcade.wins = 0; this._arcadeNext(); } }]);
+      this._arcadeContinue();
     }
+  }
+  /* CONTINUE? (classic ladder rule): losing a rung offers a continue at
+     the SAME rung against the 10-count (owner continue + continue-count
+     clips); letting it run out, or giving up, is GAME OVER. */
+  _arcadeContinue() {
+    const rung = ARCADE_LADDER[this.arcade.idx];
+    try {
+      announcer.trigger('continue');
+      announcer.trigger('continue-count', { delayMs: 2400 });
+    } catch (e) {}
+    const clearTimer = () => { if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; } };
+    clearTimer();
+    this._continueTimer = setTimeout(() => { this._continueTimer = null; this._arcadeGameOver(); }, 12000);
+    this._modeWin(false, 'CONTINUE?',
+      `The ladder stands at fight ${rung ? rung.n : '?'}/6. Continue before the count ends, or the shrine closes.`,
+      [
+        { label: 'CONTINUE', fn: () => { clearTimer(); this._arcadeFight(); } },
+        { label: 'GIVE UP', fn: () => { clearTimer(); this._arcadeGameOver(); } },
+      ]);
+  }
+  _arcadeGameOver() {
+    this._modeWin(false, 'GAME OVER', 'The ladder stands. The shrine is silent. Climb again.',
+      [{ label: 'RETRY LADDER', fn: () => { this.arcade.idx = 0; this.arcade.wins = 0; this._arcadeNext(); } }]);
   }
   _arcadeClear() {
     // Story endings layer BESIDE win taunts — the taunt already played in-fight.
@@ -1448,6 +1472,13 @@ export class ModeController {
   }
   _modeWin(won, title, sub, extraButtons) {
     this.game.onMatchEnd = null;
+    // To-record slots (silent until owner records, never fake voice):
+    // champion for mode clears, game-over for run-ending losses.
+    // CONTINUE? keeps its own recorded continue/count clips instead.
+    try {
+      if (won) announcer.trigger('champion');
+      else if (title !== 'CONTINUE?') announcer.trigger('game-over');
+    } catch (e) {}
     this._el('modewin-title').textContent = title;
     this._el('modewin-title').className = won ? 'win' : 'lose';
     this._el('modewin-sub').textContent = sub;

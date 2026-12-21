@@ -15,6 +15,7 @@
 import { audio } from './audio.js';
 import { lazy, preloadNextFight } from './lazy.js';
 import { voice } from './voice.js';
+import { announcer } from './announcer.js';
 import { initMainMenu } from './mainmenu.js';
 import { initVersusSetup } from './versus-setup.js';
 // Clothing layer system (worker 64): per-mesh clothing toggles, in-game.
@@ -26,7 +27,7 @@ const SETTINGS_KEY = 'wh_settings_v1';
 export const DEFAULT_SETTINGS = {
   master: 0.9, music: 0.28, sfx: 0.85,
   muted: false, quality: 'high', hints: true,
-  soundOn: true, jukebox: 'default',
+  soundOn: true, jukebox: 'default', announcerChain: false,
   // Lane 3 UI gaps (Gap 14 / Gap 21): T7 5.10 tournament lock +
   // streaming mode toggles, in-fight frame overlay toggle.
   frameOverlay: false, tournamentLock: false, streamingMode: false,
@@ -155,6 +156,7 @@ export function hideLoading() {
 
 /* ---------------- VS screen ---------------- */
 export function showVs(pChar, eChar, stageName, modeLabel) {
+  try { announcer.trigger('versus'); } catch (e) {} // to-record slot, silent until recorded
   const o = document.getElementById('wh-vs');
   if (!o) return;
   const card = (c, side) => `
@@ -324,6 +326,7 @@ export function openOptions() {
     [['low', 'LOW'], ['med', 'MED'], ['high', 'HIGH']]), back);
   sheet.insertBefore(toggleRow('MUTE ALL', 'muted'), back);
   sheet.insertBefore(toggleRow('SOUND', 'soundOn'), back);
+  sheet.insertBefore(toggleRow('ANNOUNCER VOCAL CHAIN', 'announcerChain'), back);
   sheet.insertBefore(segRow('JUKEBOX', 'jukebox',
     [['default', 'STAGE ROTATION'], ['cape-jones', 'CAPE JONES'], ['nosferatu', 'NOSFERATU']]), back);
   sheet.insertBefore(toggleRow('CONTROL HINTS', 'hints'), back);
@@ -663,62 +666,22 @@ export function setModeTag(text) {
 }
 
 /* ---------------- Hooks ---------------- */
-/* ---------------- Announcer + rematch preload (2026-10-24) --------
-   voice.announce() existed but had ZERO call sites — round/KO calls never
-   played. Wrapped here (same pattern as hookStartMatch) so game.js — which
-   the music-rotation lane touches — is not edited. Every call is
-   fire-and-forget and guarded: a voice failure can never break a round.
-   Announcer clips are subtitle-only placeholders until the proprietary
-   announcer is recorded (game/data/voices/announcer.json; the exact line
-   list is in docs/decisions/2026-10-24-audio-jukebox-streaming.md).
-   Round call: 'final-round' when the match is at match point (the same
-   _musicFinal flag the music lane sets in _startRound), else round-N.
-   'fight' fires on the same 1100 ms beat as the FIGHT! banner, guarded by
-   roundState so a paused/ended round never announces. End call: both
-   down -> double-ko; timer at 0 -> time-up (the loop zeroes the timer
-   before _timeOut); otherwise the winner at full HP -> perfect, else ko.
-   Match end: you-win only when the player (P1) took the match — the
-   manifest has no you-lose line, so a loss stays silent. */
+/* ---------------- Announcer (owner pack 2026-12-21, lane A) --------
+   The announcer director (game/js/announcer.js) owns every call:
+   menu/select/stage in main.js, pre-fight/round/FIGHT/K.O. in game.js,
+   win/lose/continue in main.js + modes.js, versus slot in showVs above.
+   The 2026-10-24 legacy hook that also played round/Fight/KO clips from
+   here doubled the director, so it is retired to an unlock/load only. */
 function hookAnnouncer(g) {
+  // Announcer director (game/js/announcer.js, owner pack 2026-12-21) owns
+  // every round/FIGHT/K.O./win call from game.js + main.js. The old
+  // legacy voice-announce hook here played the SAME manifest clips a second
+  // time over the director (double Round/Fight/KO), so it is retired:
+  // this hook now only unlocks voice on first fight entry.
   if (!g || g._whAnnouncerHooked) return;
   g._whAnnouncerHooked = true;
   try { voice.unlock(); } catch (e) {}
-  const origStart = g._startRound.bind(g);
-  g._startRound = function () {
-    const r = origStart();
-    try {
-      voice.announce(g._musicFinal ? 'final-round' : `round-${g.round}`);
-      setTimeout(() => {
-        try { if (g.running && !g.paused && g.roundState === 'fight') voice.announce('fight'); } catch (e) {}
-      }, 1100);
-    } catch (e) {}
-    return r;
-  };
-  const origEnd = g._endRound.bind(g);
-  g._endRound = function () {
-    const was = g.roundState;
-    const r = origEnd();
-    try {
-      if (was === 'fight' && g.roundState === 'over') {
-        const p1Down = g.p1.hp <= 0, p2Down = g.p2.hp <= 0;
-        if (p1Down && p2Down) voice.announce('double-ko');
-        else if (g.timer <= 0) voice.announce('time-up');
-        else {
-          const winner = p1Down ? g.p2 : g.p1;
-          voice.announce(winner.hp >= winner.maxHp ? 'perfect' : 'ko');
-        }
-      }
-    } catch (e) {}
-    return r;
-  };
-  if (typeof g._afterRound === 'function') {
-    const origAfter = g._afterRound.bind(g);
-    g._afterRound = function () {
-      const r = origAfter();
-      try { if (!g.running && g.wins.p1 > g.wins.p2) voice.announce('you-win'); } catch (e) {}
-      return r;
-    };
-  }
+  try { announcer.load(); } catch (e) {}
 }
 
 function hookStartMatch() {
