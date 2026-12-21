@@ -104,7 +104,7 @@ export class AnnouncerDirector {
       const priority = opts.priority ?? pool[0].priority ?? 30;
       const busy = now < this._busyUntil;
       if (busy && priority < 100 && priority <= this._busyPriority && !opts.delayMs) return null;
-      const clip = this._draw(name);
+      const clip = opts.clipId ? (pool.find((c) => c.id === opts.clipId) || this._draw(name)) : this._draw(name);
       if (!clip) return null;
       const startAt = now + (opts.delayMs || 0);
       this._lastAt.set(name, startAt);

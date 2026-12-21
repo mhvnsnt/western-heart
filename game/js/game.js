@@ -455,7 +455,7 @@ export class Game {
       music.setIntensity(this._musicFinal ? 0.85 : 0.7);
       audio.bell();
       // ANNOUNCER (2026-10-30): FIGHT! call on the round open, alongside the bell.
-      announcer.trigger('fight');
+      announcer.trigger('fight', this.round === 1 ? { clipId: 'fight-01' } : {}); // round 1 classic FIGHT, later rounds shuffle variants
       this.roundState = 'fight';
       if (this.p1.endShow) this.p1.endShow();
       if (this.p2.endShow) this.p2.endShow();
