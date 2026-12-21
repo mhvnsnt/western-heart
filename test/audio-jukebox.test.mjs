@@ -141,8 +141,8 @@ const ann = json('game/data/voices/announcer.json');
 const want = ['round-1', 'round-2', 'round-3', 'fight', 'ko', 'perfect', 'you-win'];
 const have = new Set(ann.clips.map((c) => c.trigger));
 ok(want.every((t) => have.has(t)), 'announcer manifest covers recorded calls: ' + want.join(', '));
-ok(ann.clips.length === 104 && ann.clips.every((c) => c.status === 'recorded' && c.file),
-  'all 104 announcer clips are owner-recorded with files (2026-12-21 pack)');
+ok(ann.clips.length >= 104 && ann.clips.every((c) => c.status === 'recorded' && c.file),
+  'all announcer clips are owner-recorded with files (2026-12-21 pack, grows with batches)');
 ok(['double-ko', 'time-up', 'draw'].every((t) => have.has(t)),
   'double-ko/time-up/draw now recorded (owner batches 70-121)');
 ok((ann.toRecord || []).some((x) => x.trigger === 'final-round' && x.status === 'not-yet-recorded'),
