@@ -49,3 +49,5 @@ ok(d.trigger('no-such-trigger') === null, 'unknown trigger is a silent no-op');
 
 if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }
 console.log('announcer-pack: all ok');
+
+process.exit(0); // imported audio modules may hold timers; test is done
