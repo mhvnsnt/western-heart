@@ -78,6 +78,8 @@
 - `proof/announcer-demo-20261221.mp4` — 1b3c8bebe4ec86bf0784f67514e4aff5d756766c653c945c59c83af1cd52114f
 - `proof/announcer-full-demo-20261221.mp3` — 6f9e8b0ec4647c2b328a6294ac48efded685fc1a90da4a736aa64e13d16849bc
 - `proof/announcer-full-demo-20261221.mp4` — 2b875162a2698a8459e2c6ab14b50a167dcd7a31707ca7d39beefe389152b66e
+- `proof/announcer-full-demo-chain-20261221.mp3` — 1dbef9b79cccb39e9b7b850aa08eb5b9da2ee14f0d202ddfbc15ae6e72a8aff2
+- `proof/announcer-full-demo-chain-20261221.mp4` — 6b9181e6ebcc162fd37d5a735b17615c133bf0b8da79ed0d2e95bbecfed1957d
 
 ## Recording script — parallel line list to record next (CvS2-style)
 

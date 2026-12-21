@@ -56,8 +56,19 @@ Renders are WAV 44.1 kHz stereo, same names as plain set.
 
 - A/B reel: `proof/announcer-chain-ab-20261221.mp3` + `.mp4` — 16
   representative lines, each plain then chain, labeled on screen.
-- Full every-line demo (plain): `proof/announcer-full-demo-20261221.*`
-  (104 clips once each). Chain full demo not rendered; all 104 chain
-  clips are in repo + A/B proof is the deliverable for the chain.
+- Full every-line demo (plain): `proof/announcer-full-demo-20261221.mp4`
+  + `.mp3`, tracklist `proof/announcer-full-demo-20261221-tracklist.md`
+  (104 clips once each, already on main via PR #1938).
+- Full every-line demo (vocal chain): `proof/announcer-full-demo-chain-20261221.mp4`
+  (9116533 bytes, 1280x720, 380.3 s, 104 clips, sha256 6b9181e6ebcc162fd37d5a735b17615c133bf0b8da79ed0d2e95bbecfed1957d) +
+  `proof/announcer-full-demo-chain-20261221.mp3`
+  (9130153 bytes, 380.3 s, sha256 1dbef9b79cccb39e9b7b850aa08eb5b9da2ee14f0d202ddfbc15ae6e72a8aff2).
+  Provenance, stated honestly: this chain full demo was rebuilt from the
+  owner's original uploads using the documented chain spec above — an
+  equivalent chain, NOT byte-identical to the repo
+  `game/assets/voices/announcer-chain/` renders. Owner 13:44 CST ordered
+  the chain as DEFAULT with an ANNOUNCER VOICE EFFECTS on/off toggle
+  (plain voice when off); that default-on implementation lands in the
+  announcer batch lane. Ear verdict remains the owner's.
 - Test: `test/announcer-pack.test.mjs` asserts chain variant exists for
   every clip, toggle default off, voice variant swap both ways.
