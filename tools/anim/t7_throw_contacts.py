@@ -7,6 +7,11 @@ hand's offset from it. Frames whose gap is under CONTACT_MAX are the contact fra
 
 Usage: t7_throw_contacts.py game/assets/anim/t7/king   -> writes throws/contacts.json
 Pure data from the shipped T7 clips (no game files); deterministic.
+2026-12-21 lane 3: GRAB extended with LeftFoot/RightFoot/LeftToeBase/RightToeBase — measured leg-lock
+chain-end pairs (rotsm_751/803/851) grip the receiver's feet/toes (hand-to-toe 0.062-0.233 m) while
+no hand comes within 0.30 m of any previously listed joint. Regeneration took Pantera contacts
+16/86 (stale table) -> 85/86; rotsm_843|rotsm_844 remains ungated (min hand gap 0.509 m, named in
+proof/lane3-contacts-20261221/gate.json), never hand-tooled.
 """
 import json, os, sys
 import numpy as np
@@ -15,7 +20,8 @@ from scipy.spatial.transform import Rotation as R
 CONTACT_MAX = 0.30  # m; T7 hand-to-receiver gap in the grabs is 0.12-0.23 m (throw-pose-fix README)
 HANDS = ['LeftHand', 'RightHand']
 GRAB = ['Hips', 'Spine', 'Chest', 'Neck', 'Head', 'LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm',
-        'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg']
+        'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg',
+        'LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase']
 
 
 def fk_all(J, prest, clip):
