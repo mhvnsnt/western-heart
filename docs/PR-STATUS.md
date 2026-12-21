@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1933](https://github.com/mhvnsnt/western-heart/pull/1933) Announcer pack: 53 owner clips wired into the fight (CvS2 model) | ready | mhvnsnt / `announcer-pack-20261221` | `52cfc43` | `main` | ⏳ | ✅ | ✅ | ✅ | 4✅ 7⏳ | mergeable (blocked) | 2026-12-21 07:05 UTC |
+| ⏳ running | [#1933](https://github.com/mhvnsnt/western-heart/pull/1933) Announcer pack: 104 owner clips wired into the fight (CvS2 model) | ready | mhvnsnt / `announcer-pack-20261221` | `52cfc43` | `main` | ✅ | ✅ | ✅ | ⏳ | 5✅ 6⏳ | mergeable (blocked) | 2026-12-21 07:06 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
