@@ -14,8 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (rel) => existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8')
   : execFileSync('git', ['show', `HEAD:${rel}`], { cwd: ROOT, maxBuffer: 1 << 26 }).toString('utf8');
 const AC = await import(join(ROOT, 'game/js/asset-config.js'));
-// yukihyo-a1 joined OVER_CAP_REMOTE_FIRST (2026-12-21 roster lane): remote-first even on full site.
-const url = '../roster/example-fighter/attires/attire1/model.glb';
+const url = '../roster/yukihyo/attires/attire1/source/yukihyo-a1-rigged.glb';
 
 test('full-site host check matches only the Cloudflare Pages project', () => {
   assert.equal(AC.isFullSiteHost('western-heart.pages.dev'), true);
