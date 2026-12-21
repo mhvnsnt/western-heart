@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1940](https://github.com/mhvnsnt/western-heart/pull/1940) docs: canonical progress board 2026-12-21 (seven items, proof denominators) + Lane D audit | ready | mhvnsnt / `muse/wh-progress-board-20261221` | `cd3d79d` | `main` | ✅ | ✅ | ✅ | ⏳ | 7✅ 2⏳ | mergeable (blocked) | 2026-12-21 14:46 UTC |
+| ⏳ running | [#1940](https://github.com/mhvnsnt/western-heart/pull/1940) docs: canonical progress board 2026-12-21 (seven items, proof denominators) + Lane D audit | ready | mhvnsnt / `muse/wh-progress-board-20261221` | `cd3d79d` | `main` | ✅ | ✅ | ✅ | ⏳ | 7✅ 2⏳ | mergeable (blocked) | 2026-12-21 14:47 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
