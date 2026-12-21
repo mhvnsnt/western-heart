@@ -16,7 +16,8 @@ const src = (p) => readFileSync(join(root, p), 'utf8');
 
 const man = JSON.parse(src('game/data/voices/announcer.json'));
 const pools = poolsFromManifest(man);
-const SLOTS = ['final-round', 'game-over', 'champion', 'character-select', 'stage-select', 'versus', 'match-point'];
+const SLOTS = ['final-round', 'game-over', 'champion', 'character-select', 'versus'];
+const RECORDED = ['stage-select', 'match-point']; // owner 14:18 CST batch
 for (const t of SLOTS) {
   ok(Array.isArray(man.pools[t]), `manifest documents empty pool ${t}`);
   ok((pools[t] || []).length === 0, `pool ${t} has no fake clips`);
@@ -30,6 +31,8 @@ const d = new AnnouncerDirector({ play: () => played++, stop: () => {}, now: () 
 d.setManifest(man);
 for (const t of SLOTS) ok(d.trigger(t) === null, `trigger('${t}') silent until recorded`);
 ok(played === 0, 'no fake voice played for to-record slots');
+for (const t of RECORDED) ok(!!d.trigger(t, { priority: 100 }), `trigger('${t}') plays recorded clip (14:18 CST batch)`);
+ok((pools['match-point'] || []).length === 2, 'match-point pool has 2 takes');
 ok(!!d.trigger('fight'), 'recorded fight call still plays');
 
 // Wiring at the real places.

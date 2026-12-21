@@ -11,12 +11,12 @@ const failures = [];
 const ok = (c, m) => { if (!c) failures.push(m); else console.log('  ok: ' + m); };
 
 const man = JSON.parse(readFileSync(join(root, 'game/data/voices/announcer.json'), 'utf8'));
-ok(man.counts.uploads === 121, '121 uploads counted');
-ok(man.counts.uniqueHashes === 104, '104 unique hashes');
-ok(man.counts.uniqueLines === 91, '91 unique lines');
-ok(man.clips.length === 104, '104 landed clips');
-ok(new Set(man.clips.map(c => c.sha256)).size === 104, 'no hash landed twice');
-ok(man.clips.reduce((n, c) => n + c.sourceUploads.length, 0) === 121, 'every upload mapped to a clip');
+ok(man.counts.uploads === 132, '132 uploads counted (121 + 11 batch 14:18 CST)');
+ok(man.counts.uniqueHashes === 115, '115 unique hashes');
+ok(man.counts.uniqueLines === 101, '101 unique lines');
+ok(man.clips.length === 115, '115 landed clips');
+ok(new Set(man.clips.map(c => c.sha256)).size === 115, 'no hash landed twice');
+ok(man.clips.reduce((n, c) => n + c.sourceUploads.length, 0) === 132, 'every upload mapped to a clip');
 const audioDirPresent = existsSync(join(root, 'game/assets/voices/announcer'));
 if (!audioDirPresent) console.log('  ok: sparse CI checkout without audio assets — hash check skipped here, verified on full tree');
 for (const c of audioDirPresent ? man.clips : []) {
@@ -28,7 +28,7 @@ for (const c of audioDirPresent ? man.clips : []) {
 }
 ok(!failures.length, 'every landed WAV hash+size matches manifest');
 const pools = poolsFromManifest(man);
-for (const t of ['pre-fight','round-1','round-2','round-3','round-4','round-5','fight','ko','perfect','sudden-death','you-win','winner','you-lose','kill-ko','near-death','hype','first-attack','combo','big-damage','counter-hit','time-low','comeback','double-ko','draw','continue','new-challenger','menu','clean-hit','hard-hit','critical-hit','random-comment'])
+for (const t of ['pre-fight','round-1','round-2','round-3','round-4','round-5','fight','ko','perfect','sudden-death','you-win','winner','you-lose','kill-ko','near-death','hype','first-attack','combo','big-damage','counter-hit','time-low','comeback','double-ko','draw','continue','new-challenger','menu','clean-hit','hard-hit','critical-hit','random-comment','match-point','stage-select','grapple-lock','pin-count','kick-out','pinfall','submission','tap-out','rope-break','count-out'])
   ok((pools[t] || []).length >= 1, `pool ${t} has clips`);
 ok(man.toRecord.length >= 15 && man.toRecord.every(t => t.status === 'not-yet-recorded' && !t.file),
   'to-record slots marked, no fake audio');
@@ -46,10 +46,16 @@ ok(d.trigger('random-comment') === null, 'random does not stomp speaking line');
 ok(!!d.trigger('ko'), 'match-flow KO interrupts');
 ok(stopped === 1, 'interrupt stopped the random line');
 ok(d.trigger('no-such-trigger') === null, 'unknown trigger is a silent no-op');
-// Wrestling to-record triggers (owner item 4): silent, and no replay
-// loop — this test completing at all is the regression gate.
-for (const t of ['pin-count','kick-out','pinfall','submission','rope-break','grapple-lock','count-out'])
-  ok(d.trigger(t, { priority: 100 }) === null, 'to-record trigger ' + t + ' is a silent no-op');
+// Wrestling + menu triggers recorded in the owner 14:18 CST batch:
+// every pool plays its recorded clip (match-point has 2 takes).
+ok(pools['match-point'].length === 2, 'match-point pool has 2 takes');
+for (const t of ['grapple-lock','pin-count','kick-out','pinfall','submission','tap-out','rope-break','count-out','stage-select','match-point']) {
+  now += 20000;
+  ok(!!d.trigger(t, { priority: 100 }), 'recorded trigger ' + t + ' plays');
+}
+// Chain default ON (owner 13:44 CST): every clip carries a chain variant.
+ok(man.clips.every(c => c.chainFile && c.chainSha256), 'every clip has a vocal-chain variant');
+ok(/DEFAULT|default/i.test(man.vocalChain.default) && man.vocalChain.clips === 115, 'vocalChain block: chain default, 115 clips');
 
 if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }
 console.log('announcer-pack: all ok');

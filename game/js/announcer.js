@@ -3,7 +3,7 @@
    CvS2 Mark of the Millennium model: nonstop announcer —
    pre-fight sayings, random fight commentary, advantage/cool
    calls, near-death finish prompts, kill/KO, win/lose.
-   Clips: game/data/voices/announcer.json (104 unique recorded
+   Clips: game/data/voices/announcer.json (115 unique recorded
    clips) + game/assets/voices/announcer/*.wav (exact owner WAVs).
    Shared pack: Cape Jones Pantera fight episode + Immortal
    Kombat pull the same manifest/triggers (owner 2026-12-21).
@@ -27,10 +27,10 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'random-comment': 11000, 'first-attack': 0, combo: 9000, 'big-damage': 8000,
   'counter-hit': 7000, 'time-low': 15000, comeback: 12000, 'quick-strike': 8000,
   'double-ko': 0, draw: 0, continue: 0, 'continue-count': 0, 'new-challenger': 0,
-  // Wrestling beats (owner item 4): match-flow priority, no cooldown —
-  // the count must land on every count once the lines are recorded.
+  // Wrestling beats (owner item 4, recorded 2026-12-21 14:18 CST batch):
+  // match-flow priority, no cooldown — the count must land on every count.
   'pin-count': 0, 'kick-out': 0, pinfall: 0, submission: 0, 'rope-break': 0,
-  'grapple-lock': 0, 'count-out': 0,
+  'grapple-lock': 0, 'count-out': 0, 'tap-out': 0,
   menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
   // To-record slots (wired 2026-12-21 lane A; silent until owner records):
   'game-over': 0, champion: 0, 'character-select': 30000, 'stage-select': 30000,

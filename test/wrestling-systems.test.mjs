@@ -111,14 +111,15 @@ for (const chain of SUBMISSION_CHAINS) {
   ok(once() === once(), 'deterministic event sequence');
 }
 
-// --- announcer slots exist in the owner manifest, marked to-record ---
+// --- announcer beats resolve to recorded pools (owner 14:18 CST batch
+// filled every wrestling to-record slot; no slot remains to-record) ---
 {
   const man = JSON.parse(readFileSync(join(root, 'game/data/voices/announcer.json'), 'utf8'));
   const slots = new Map((man.toRecord || []).map(t => [t.id, t]));
   for (const [beat, ann] of Object.entries(WRESTLING_ANNOUNCER)) {
-    const s = slots.get(ann.slot);
-    ok(!!s && s.trigger === ann.trigger && s.status === 'not-yet-recorded' && !s.file,
-      beat + ' -> trigger ' + ann.trigger + ' slot ' + ann.slot + ' (to-record, no fake audio)');
+    ok(!slots.has(ann.slot), beat + ' slot ' + ann.slot + ' filled (no longer to-record)');
+    ok(((man.pools || {})[ann.trigger] || []).length >= 1,
+      beat + ' -> trigger ' + ann.trigger + ' has a recorded pool');
   }
 }
 

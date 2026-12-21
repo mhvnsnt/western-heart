@@ -17,13 +17,13 @@
      tap/snap/escape events drive the round. That contract
      was written 2026-10-23 but no fight code ever called
      stepCombat — this is the caller.
-   - Announcer lines are the owner's to-record slots already
-     in game/data/voices/announcer.json (pin-count,
-     rope-break, submission, tap-out, count-out) plus
-     kick-out / pinfall / grapple-lock added beside them.
-     No line is synth-presented as recorded: events carry
-     the trigger + slot id, announcer.js plays a clip only
-     when a recorded pool exists for the trigger.
+   - Announcer lines are the owner's recordings (14:18 CST
+     batch 2026-12-21 filled the to-record slots: locked-up,
+     pin count 1-2-3, kick-out, pinfall, rope-break,
+     submission/he-submits, tap-out, count-out). Events carry
+     the trigger + slot id; announcer.js plays the recorded
+     pool for the trigger. Count-out has its recorded pool
+     ready; the ring-out count system itself is still owed.
 
    Pure module: no THREE, no DOM, no fetch, no Math.random.
    Fighters are duck-typed ({ hp, maxHp, state, root } —
@@ -46,9 +46,10 @@ export const WRESTLING_ANNOUNCER = {
   kickOut:    { trigger: 'kick-out',     slot: 'to-record-kick-out',     text: 'Kick out!' },
   pinfall:    { trigger: 'pinfall',      slot: 'to-record-pinfall',      text: 'Pinfall!' },
   submission: { trigger: 'submission',   slot: 'to-record-submission',   text: 'Submission!' },
-  tapOut:     { trigger: 'submission',   slot: 'to-record-tap-out',      text: 'Tap out!' },
+  tapOut:     { trigger: 'tap-out',      slot: 'to-record-tap-out',      text: 'Tap out!' },
   ropeBreak:  { trigger: 'rope-break',   slot: 'to-record-rope-break',   text: 'Rope break!' },
   escape:     { trigger: 'submission',   slot: 'to-record-submission',   text: 'Submission!' },
+  countOut:   { trigger: 'count-out',    slot: 'to-record-count-out',    text: 'Count out!' },
 };
 
 export const SUBMISSION_CHAINS = Object.keys(CHAINS);

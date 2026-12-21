@@ -9,22 +9,23 @@ The clips merged in PR #1933 are the owner's exact originals — NO vocal
 chain or mastering was applied to the clips themselves (the demo reels were
 sequencing + overall loudness only). They already sound good raw, so:
 
-- **Default: plain original voice exactly as recorded.**
-- **Settings > ANNOUNCER VOCAL CHAIN** (`wh_settings_v1.announcerChain`,
-  default `false`, persisted, live switch) swaps playback to the processed
-  variant set. Originals stay exact and untouched either way.
+- **Default: vocal chain ON** (owner 2026-12-21 13:44 CST).
+- **Settings > ANNOUNCER VOICE EFFECTS** (`wh_settings_v1.announcerChain`,
+  default `true`/absent = on, persisted, live switch): ON plays the
+  processed variant set; OFF plays the plain original voice exactly as
+  recorded. Originals stay exact and untouched either way.
 
 ## Variant set
 
-- Plain: `game/assets/voices/announcer/*.wav` (104, exact owner WAVs)
-- Chain: `game/assets/voices/announcer-chain/*.wav` (104, same filenames)
+- Plain: `game/assets/voices/announcer/*.wav` (115, exact owner WAVs)
+- Chain: `game/assets/voices/announcer-chain/*.wav` (115, same filenames)
 - Manifest `game/data/voices/announcer.json`: every clip carries
   `chainFile` / `chainRepoPath` / `chainSha256` / `chainBytes`;
   top-level `vocalChain` block records default + toggle.
 - Playback: `voice.js` `_announcerVariant()` reads the setting live on
   every announcer call (director clips and announce() path both).
-- UI: `menus.js` DEFAULT_SETTINGS `announcerChain: false` +
-  toggleRow('ANNOUNCER VOCAL CHAIN', 'announcerChain') after SOUND.
+- UI: `menus.js` DEFAULT_SETTINGS `announcerChain: true` +
+  toggleRow('ANNOUNCER VOICE EFFECTS', 'announcerChain') after SOUND.
 
 ## Chain spec (ffmpeg 9.1, per clip, intelligibility first)
 
@@ -71,4 +72,5 @@ Renders are WAV 44.1 kHz stereo, same names as plain set.
   (plain voice when off); that default-on implementation lands in the
   announcer batch lane. Ear verdict remains the owner's.
 - Test: `test/announcer-pack.test.mjs` asserts chain variant exists for
-  every clip, toggle default off, voice variant swap both ways.
+  every clip, recorded wrestling/menu pools play, chain variant on
+  every clip (115).

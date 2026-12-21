@@ -135,14 +135,17 @@ class VoiceEngine {
 
   /* Announcer director (2026-12-21 owner pack): play one exact clip
      chosen by game/js/announcer.js shuffle-bag pools. */
-  /* Announcer vocal chain toggle (owner 2026-12-21): default OFF =
-     plain original voice exactly as recorded; ON swaps playback to
-     the processed announcer-chain/ variant (manifest chainFile).
-     Read live from settings so the toggle switches without reload. */
+  /* Announcer voice effects toggle (owner 2026-12-21 13:44 CST):
+     vocal chain is DEFAULT ON — playback uses the processed
+     announcer-chain/ variant (manifest chainFile) unless the owner
+     turns Settings > ANNOUNCER VOICE EFFECTS off, which plays the
+     plain original voice exactly as recorded. Absent setting = ON;
+     only an explicit announcerChain:false is plain. Read live from
+     settings so the toggle switches without reload. */
   _announcerVariant(clip) {
     try {
       const s = JSON.parse(localStorage.getItem('wh_settings_v1') || '{}');
-      if (s.announcerChain && clip && clip.chainFile) return { ...clip, file: clip.chainFile };
+      if (s.announcerChain !== false && clip && clip.chainFile) return { ...clip, file: clip.chainFile };
     } catch (e) {}
     return clip;
   }

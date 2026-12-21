@@ -8,12 +8,12 @@
 
 | # | Item | % (denominator) | Proof on main | What is still missing |
 |---|---|---|---|---|
-| 1 | Announcer | **100%** | PR #1933 merged `31375f7`; 104 unique clips / 91 unique lines; full every-line demo | Vocal-chain A/B toggle (PR #1938) — owner ear verdict pending; plain voice is default, chain default OFF |
+| 1 | Announcer | **100%** | PR #1933 merged `31375f7`; **115 unique clips / 101 unique lines / 132 uploads** after owner 14:18 CST batch (11 new unique, 0 dupes); full every-line demos plain + chain in `proof/` | Owner ear verdict on chain pending; **chain is DEFAULT ON** (owner 13:44 CST), Settings > ANNOUNCER VOICE EFFECTS off = plain original |
 | 2 | Playable match | **89% (8/9 stages)** | PR #1939 `761fdb9`; `proof/playable-match-20261221.mp4` | Rematch intro not proven headless (the 1/9); owner device playtest is next |
 | 3 | Tekken 7 moves/grapples | **Pantera wave complete on held material** (contacts 86/86, throws 267/267, pack 178 moves/101 clips, graph clips 772/772 gated); overlays **50/50 fighters, 8,660 moves**; roster gated **1/35 graph bases** | `docs/TEKKEN7-PANTERA-COMPLETE-2026-12-21.md`; `proof/tekken7-pantera-complete-dec21/` (gate.json + 12-segment named-move reel); owner approved Pantera throws 12:51 CST, method locked | Roster waves: remaining 34 graph bases gated in order (81,275 graph moves / 35,759 reachable / 22,863 clips denominator); 15 T7 bases unwired in T7_MOVES (named in doc) |
-| 4 | Wrestling systems | **5/5 named systems in match** | PR #1937 `6c69fab`; `proof/wrestling-systems-20261221.mp4`; `docs/WRESTLING-SYSTEMS-20261221.md` | No cover/lock pose clips; no menu entry (flag only); count-out is a slot only; 8 announcer lines still to-record |
+| 4 | Wrestling systems | **5/5 named systems in match** | PR #1937 `6c69fab`; `proof/wrestling-systems-20261221.mp4`; `docs/WRESTLING-SYSTEMS-20261221.md`; **8/8 wrestling announcer lines recorded** (14:18 CST batch: locked-up, pin count 1-2-3, kick-out, pinfall, rope-break, submission/he-submits, tap-out, count-out) | No cover/lock pose clips; no menu entry (flag only); count-out announcer pool recorded but ring-out count system still owed |
 | 5 | Arena | **~65–70%** (44/49 unique stages real-asset backed = 90% by count, dragged down by the zeros below) | Lane D audit: `docs/ARENA-ROSTER-AUDIT-2026-12-21.md` | Crowd 0%; fail-loud 0% (silent procedural fallbacks still live); Urban Reign textures 0/6 wired; No Mercy arenas duplicated (OBJ + GLB tiers = same arena twice in select) |
-| 6 | Menus/modes | **6/6 wired, 5/6 proven (83–100%)** | PR #1939 `761fdb9` | 7/7 menu announcer slots silent, to-record; the 6th mode proven only when its slot/owner check lands |
+| 6 | Menus/modes | **6/6 wired, 5/6 proven (83–100%)** | PR #1939 `761fdb9`; stage-select/select-your-arena + match-point (2 takes) recorded and wired (14:18 CST batch) | Remaining menu announcer slots silent to-record (final-round, game-over, champion, character-select, versus + menu/mode names); the 6th mode proven only when its slot/owner check lands |
 | 7 | Roster/models clean | **84/84 selectable = 100%**; clean-proven in match = **unmeasured** (dynamic whole-roster cleanliness gate not run, do not claim a clean %) | Lane 2 PR #1944 merged `a736425`; `docs/LANE2-ARENA-ROSTER-HANDOFF-2026-12-21.md`; `proof/03b-char-select.png` (84-card grid, eye-checked); re-verified on main `129cb45` 2026-12-21 | Dynamic crush/twist/handcuff/holes + facing==velocity gate per fighter in match; byou bucket copy upload (Worker 404, Pages 200) for non-CF hosts |
 
 ## Item notes (exact state, nothing rounded up)
@@ -42,3 +42,20 @@ No single blended % is claimed: the seven denominators measure different things 
 ## Landing note
 
 Docs-only landing: this board + `AGENT_COMMS.md` entry + Lane D audit (`docs/ARENA-ROSTER-AUDIT-2026-12-21.md`, verbatim). No game code run, no deletions.
+
+## Announcer batch update — 2026-12-21 14:18 CST
+
+Owner uploaded 11 WAVs (match-point ×2 takes, locked-up, pin count 1-2-3,
+kick-out, pinfall, rope-break, submission/he-submits, tap-out, count-out,
+stage-select/select-your-arena). Hash-deduped vs the existing 104 clips:
+all 11 new unique hashes, 0 duplicates. Totals now **132 uploads / 115
+unique clips / 101 unique lines**. Exact originals + vocal-chain renders
+landed, manifest pools/counts updated, 10 to-record slots filled.
+Director hooks: wrestling beats via `WRESTLING_ANNOUNCER` events in
+game.js, match-point in the round flow, stage-select on the stage
+screen. Count-out pool is recorded; the ring-out count system itself is
+still owed (item 4). Chain DEFAULT ON with ANNOUNCER VOICE EFFECTS
+toggle implemented per owner 13:44 CST (item 1); ear verdict remains
+the owner's. Items 1/4/6 announcer slots: wrestling 8/8 recorded,
+menu stage-select + match-point recorded, remaining menu slots named
+in item 6 above.
