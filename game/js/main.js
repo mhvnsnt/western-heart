@@ -118,6 +118,13 @@ function show(name) {
     else if (name === 'select') music.playMenu('select');
     else if (name === 'stage') music.playMenu('versus');
     else if (name === 'online') music.playMenu('online');
+    // ANNOUNCER menu places (owner pack): title+intro on menu,
+    // groove line on select, new-challenger on versus/stage.
+    try {
+      if (name === 'menu') { announcer.trigger('menu'); announcer.trigger('intro', { delayMs: 2600 }); }
+      else if (name === 'select') announcer.trigger('groove-select');
+      else if (name === 'stage') announcer.trigger('new-challenger');
+    } catch (e) {}
   } catch (e) {}
 }
 
@@ -372,8 +379,8 @@ const ui = {
     try { music.playVictory(); } catch (e) {}
     // ANNOUNCER (owner pack 2026-12-21): win AND lose calls now recorded.
     try {
-      if (playerWon) { announcer.trigger('you-win'); announcer.trigger('winner', { delayMs: 1700 }); }
-      else announcer.trigger('you-lose');
+      if (playerWon) { announcer.trigger('you-win'); announcer.trigger('winner', { delayMs: 1700 }); announcer.trigger('next-battle', { delayMs: 4200 }); }
+      else { announcer.trigger('you-lose'); announcer.trigger('continue', { delayMs: 2200 }); announcer.trigger('continue-count', { delayMs: 5200 }); }
     } catch (e) {}
     show('result');
   },

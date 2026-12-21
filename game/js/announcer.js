@@ -27,7 +27,7 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'random-comment': 11000, 'first-attack': 0, combo: 9000, 'big-damage': 8000,
   'counter-hit': 7000, 'time-low': 15000, comeback: 12000, 'quick-strike': 8000,
   'double-ko': 0, draw: 0, continue: 0, 'continue-count': 0, 'new-challenger': 0,
-  menu: 0, intro: 0, 'groove-select': 8000, 'time-up': 0,
+  menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
 };
 
 export function poolsFromManifest(manifest) {
@@ -92,19 +92,24 @@ export class AnnouncerDirector {
     try {
       const now = this._now();
       const pool = this.pools[name] || [];
-      if (!pool.length) { this.load(); return null; }
+      if (!pool.length) {
+        // First trigger before manifest loads: load, then replay
+        // match-flow calls so Round 1 / Fight are never lost.
+        this.load().then(() => { if ((opts.priority ?? 100) >= 90) this.trigger(name, opts); });
+        return null;
+      }
       if (opts.chance != null && this._random() > opts.chance) return null;
       const cooldown = opts.cooldownMs ?? ANNOUNCER_COOLDOWN_MS[name] ?? 6000;
       if (cooldown && now - (this._lastAt.get(name) || -Infinity) < cooldown) return null;
       const priority = opts.priority ?? pool[0].priority ?? 30;
       const busy = now < this._busyUntil;
-      if (busy && priority <= this._busyPriority && !opts.delayMs) return null;
+      if (busy && priority < 100 && priority <= this._busyPriority && !opts.delayMs) return null;
       const clip = this._draw(name);
       if (!clip) return null;
       const startAt = now + (opts.delayMs || 0);
       this._lastAt.set(name, startAt);
       this._busyUntil = startAt + (clip.durationSec || 2) * 1000;
-      const interrupt = busy && priority > this._busyPriority;
+      const interrupt = busy && priority >= this._busyPriority;
       const fire = () => { if (interrupt) this._stop(); this._play(clip); };
       this._busyPriority = priority;
       if (opts.delayMs) setTimeout(fire, opts.delayMs); else fire();

@@ -101,3 +101,11 @@ Owner 2026-12-21 00:50 CST: the announcer voice is secretly Sun Ra — narrator 
 Pre-fight pool (are-you-ready / what-a-rush / have-what-it-takes) is the owner's get-ready-for-the-next-battle equivalent, mapped as `next-battle` pool alias in the manifest — no separate slot to record.
 
 Expanded to-record list now in manifest: MK finish prompt/named finisher, mercy/spare, flawless victory, test-your-might bonus, character name calls, enter your name, SF Alpha motivational randoms, Killer Instinct combo ladder (double/triple/super/hyper/brutal/master/killer/ultra) + combo breaker + supreme victory, Soulcalibur stage-of-history welcome, Guilty Gear heaven-or-hell duel, wrestling pin count/rope break/submission/tap out/count-out, launcher/juggle/wall splat/ring out, rage meter full, both-low/one-hit-left, match point, game over/champion/victory speech, character-select long speech + choose fighter/style, Sun Ra cosmic narrator (later/secret).
+
+## Full demo + attachment audit (2026-12-21 02:09 CST)
+
+Owner verbatim: "get all of the voice lines together and made and attached to appropriate places and then make another demo reel that has every single one of the voice lines in the demo reel." / "make sure you're getting it all pushed and merged into main cleanly." / "Don't hold any files hostage on your computer in the home hatch or in the hidden folders make sure everything's getting pushed to the repos."
+
+Audit: 121 uploads = 104 unique hash clips / 91 unique lines / 17 hash-duplicate aliases. All 104 clips in manifest pools, files on disk hash-match manifest. Attachment fixes this pass: critical-hit (counter+heavy), powerful-hit (>=30% HP), hype (combo>=7), quick-strike (light hits), menu title+intro, groove-select on select screen, new-challenger on versus/stage, next-battle after winner, continue + continue-count after you-lose — every pool now has a live hook.
+
+Full demo: `proof/announcer-full-demo-20261221.mp3` + `.mp4` (labeled frames, category cards) + `proof/announcer-full-demo-20261221-tracklist.md`. Every unique clip exactly once (104); hash-duplicates identical audio, aliased. Source WAVs untouched, demo mix only.

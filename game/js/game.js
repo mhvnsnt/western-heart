@@ -436,6 +436,7 @@ export class Game {
     // ANNOUNCER (owner pack 2026-12-21, CvS2 Mark of the Millennium model):
     // round 1 opens with a pre-fight saying, then the round call; a deciding
     // round where BOTH fighters are on match point is Sudden Death.
+    announcer.load();
     const _deciding = this.wins.p1 >= _rtw - 1 && this.wins.p2 >= _rtw - 1 && this.round > 1;
     if (this.round === 1) {
       announcer.reset();
@@ -997,11 +998,15 @@ export class Game {
           if (this._announcerFirstHit) { this._announcerFirstHit = false; announcer.trigger('first-attack', { chance: 0.8 }); }
           else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25 && attacker.hp < attacker.maxHp * 0.25) announcer.trigger('comeback', { chance: 0.6 });
           else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25) announcer.trigger('near-death', { chance: 0.55 });
+          else if (dealt >= defender.maxHp * 0.30) announcer.trigger('powerful-hit', { chance: 0.5 });
+          else if (isCounter && isHeavy) announcer.trigger('critical-hit', { chance: 0.65 });
+          else if (combo >= 7) announcer.trigger('hype', { chance: 0.6 });
           else if (combo >= 4) announcer.trigger('combo', { chance: 0.65 });
           else if (dealt >= defender.maxHp * 0.18) announcer.trigger('big-damage', { chance: 0.6 });
           else if (isCounter) announcer.trigger('counter-hit', { chance: 0.6 });
           else if (isHeavy) announcer.trigger('hard-hit', { chance: 0.45 });
           else if (dealt >= defender.maxHp * 0.08) announcer.trigger('clean-hit', { chance: 0.4 });
+          else if (!isHeavy) announcer.trigger('quick-strike', { chance: 0.12 });
           else announcer.trigger('random-comment', { chance: 0.03 });
           // Owner 2026-11-11: no hit counter and no damage number in a normal fight (the reference battle HUD
           // has neither). Practice mode only: the attack-data panel (practice-attack-data.js).
