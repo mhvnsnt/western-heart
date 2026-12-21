@@ -1111,9 +1111,11 @@ export class Game {
     // Announcer slot for every beat (to-record lines stay silent
     // until recorded — announcer.js only plays a real pool).
     if (ev.trigger) announcer.trigger(ev.trigger, { priority: 100 });
-    if (ev.type === 'pinCount') this.ui.banner(String(ev.count));
-    else if (ev.type === 'kickOut') this.ui.banner('KICK OUT!');
-    else if (ev.type === 'ropeBreak') this.ui.banner('ROPE BREAK!');
+    // Mid-fight beats are HUD notes, never center-screen banners
+    // (owner immersion law 2026-10-25; no-midfight-banners gate).
+    if (ev.type === 'pinCount') this.ui.hudNote('PIN COUNT: ' + ev.count);
+    else if (ev.type === 'kickOut') this.ui.hudNote('KICK OUT!');
+    else if (ev.type === 'ropeBreak') this.ui.hudNote('ROPE BREAK!');
     else if (ev.type === 'submission') this.ui.hudNote('SUBMISSION!');
     else if (ev.type === 'escape') this.ui.hudNote('ESCAPED!');
     else if (ev.type === 'pinfall' || ev.type === 'tapOut') {
@@ -1159,9 +1161,9 @@ export class Game {
     const p1Down = this.p1.hp <= 0, p2Down = this.p2.hp <= 0;
     // Wrestling finish (pinfall/tap-out) names itself, not K.O.
     const _wf = this._wrestlingFinish;
-    const _finishBanner = _wf ? (_wf.type === 'pinfall' ? 'PINFALL!' : 'TAP OUT!') : 'K.O.';
-    if (p1Down && !p2Down) { this.wins.p2++; this.p1._knockout(-1); this.p2.victory(); this.ui.banner(_finishBanner); }
-    else if (p2Down && !p1Down) { this.wins.p1++; this.p2._knockout(1); this.p1.victory(); this.ui.banner(_finishBanner); }
+    const _finishBanner = _wf ? (_wf.type === 'pinfall' ? 'PINFALL!' : 'TAP OUT!') : null;
+    if (p1Down && !p2Down) { this.wins.p2++; this.p1._knockout(-1); this.p2.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
+    else if (p2Down && !p1Down) { this.wins.p1++; this.p2._knockout(1); this.p1.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
     else { this.wins.p1++; this.wins.p2++; this.ui.banner('DOUBLE K.O.'); }
     // ANNOUNCER: K.O. call interrupts commentary; then Perfect (no-damage
     // winner) or a kill call (Killshot/Annihilated). Time-up/double-KO have
