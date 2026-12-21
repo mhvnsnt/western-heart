@@ -28,6 +28,9 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'counter-hit': 7000, 'time-low': 15000, comeback: 12000, 'quick-strike': 8000,
   'double-ko': 0, draw: 0, continue: 0, 'continue-count': 0, 'new-challenger': 0,
   menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
+  // To-record slots (wired 2026-12-21 lane A; silent until owner records):
+  'game-over': 0, champion: 0, 'character-select': 30000, 'stage-select': 30000,
+  versus: 0, 'match-point': 0,
 };
 
 export function poolsFromManifest(manifest) {
@@ -93,9 +96,13 @@ export class AnnouncerDirector {
       const now = this._now();
       const pool = this.pools[name] || [];
       if (!pool.length) {
-        // First trigger before manifest loads: load, then replay
-        // match-flow calls so Round 1 / Fight are never lost.
-        this.load().then(() => { if ((opts.priority ?? 100) >= 90) this.trigger(name, opts); });
+        // To-record slot (manifest loaded, no clip yet): silent no-op,
+        // never fake voice. Only replay when the manifest itself has
+        // not loaded yet, so Round 1 / Fight are never lost — replaying
+        // an empty slot would loop load()->trigger() forever.
+        if (!Object.keys(this.pools).length) {
+          this.load().then(() => { if ((opts.priority ?? 100) >= 90) this.trigger(name, opts); });
+        }
         return null;
       }
       if (opts.chance != null && this._random() > opts.chance) return null;
