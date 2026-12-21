@@ -452,8 +452,20 @@ export function selectedAttireModel(fighter) {
 /** Attire slots the picker may offer: pending (not yet playable) slots stay
  * in the config (their per-attire data, like eyeGlow, is wired and waiting)
  * but are hidden from selection until their model lands. */
+/* RIG GATE (owner verdict 2026-12-21, playable-match proof invalid):
+   an attire labelled UNRIGGED (or pending its rig) can never be
+   selected, defaulted to, or fielded in a fight — a static statue
+   in a match is a proof failure, not a fighter. The material gate
+   alone let unrigged attires through (bruno-attire2, skull-tripo,
+   koreshi-attire1, waterfall-attire1, armor-king-attire1,
+   zangief-attire1); selectable = rigged + animated only. Pantera's
+   throws are the quality floor. Test: test/rig-gate.test.mjs. */
+export function isRiggedAttire(a) {
+  return !!a && !a.pending && !/UNRIGGED/i.test(a.label || '');
+}
+
 export function selectableAttires(fighter) {
-  return attiresFor(fighter).filter(a => !a.pending);
+  return attiresFor(fighter).filter(isRiggedAttire);
 }
 
 /** Per-attire eye-glow config for a model id (owner 2026-10-22): each attire
