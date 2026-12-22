@@ -4,7 +4,7 @@
 
 **40 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 18 · ⏳ running: 0 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 40 are drafts)
 
-_Generated 2026-12-22 16:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 16:24 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -22,7 +22,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔴 failing | [#1896](https://github.com/mhvnsnt/western-heart/pull/1896) Land Tekken 6 native-online sources | ready | mhvnsnt / `muse/land-tekken6-native-online` | `3baef01` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
 | 🔴 failing | [#1895](https://github.com/mhvnsnt/western-heart/pull/1895) Land devilwithin-coop + tekken5-t3-merge sources | ready | mhvnsnt / `muse/land-devilwithin-coop` | `c676a2a` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 02:59 UTC |
 | 🔴 failing | [#1894](https://github.com/mhvnsnt/western-heart/pull/1894) Land Tekken5_Tools source | ready | mhvnsnt / `muse/land-tekken5-tools` | `da396ed` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 02:51 UTC |
-| 🔴 failing | [#1892](https://github.com/mhvnsnt/western-heart/pull/1892) Land wavu Tekken 5 frame data (no-disk sweep) | ready | mhvnsnt / `muse/land-wavu-t5-framedata` | `c026319` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-22 16:23 UTC |
+| 🔴 failing | [#1892](https://github.com/mhvnsnt/western-heart/pull/1892) Land wavu Tekken 5 frame data (no-disk sweep) | ready | mhvnsnt / `muse/land-wavu-t5-framedata` | `c026319` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-22 16:24 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1818](https://github.com/mhvnsnt/western-heart/pull/1818) VM sweep: TNA Impact PS2 (3.5GB rar, split) | ready | mhvnsnt / `muse/vm-sweep-tna-2026-11-21` | `56c358a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-21 18:07 UTC |
 | 🔴 failing | [#1817](https://github.com/mhvnsnt/western-heart/pull/1817) VM sweep: WWE WrestleMania XIX (disc, extraction, w7, tools) | ready | mhvnsnt / `muse/vm-sweep-wmxix-2026-11-21` | `be0803c` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-21 18:06 UTC |
