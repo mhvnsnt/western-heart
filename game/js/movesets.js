@@ -172,7 +172,17 @@ const _g = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'un
    SOURCE-MERGE-2026-10-21.md) total ~30 MB; boot loads only assets/movesets/index.json
    (id -> display, base, t3_source, anim_bank, counts) and a fight loads its own fighters
    through ensureMovesets() before the Fighter objects are built. */
-export async function loadFighterMovesets() {
+/* REMATCH LOAD (2026-12-21 lane B): memoized like loadRealMovesets —
+   the index + input tables load once per page, not once per fight.
+   A load that got no index clears the memo so the next fight retries. */
+let _fighterMovesetsP = null;
+export function loadFighterMovesets() {
+  if (!_fighterMovesetsP) {
+    _fighterMovesetsP = _loadFighterMovesets().then((ok) => { if (!ok) _fighterMovesetsP = null; });
+  }
+  return _fighterMovesetsP;
+}
+async function _loadFighterMovesets() {
   _g.WH_MOVESETS = _g.WH_MOVESETS || {};
   try {
     const t = await fetch(MS_BASE + 't3_input_tables.json');
@@ -185,6 +195,7 @@ export async function loadFighterMovesets() {
   } catch (e) {
     console.warn('[WH] Could not load moveset index:', e);
   }
+  return !!_index;
 }
 
 function _fetchOne(id) {

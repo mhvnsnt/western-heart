@@ -373,15 +373,21 @@ const ui = {
   vParry() {
     this.surgeFlash(0x9fd8ff, 0xe8f6ff);
   },
-  matchOver(playerWon) {
-    document.getElementById('result-title').textContent = playerWon ? 'YOU WIN!' : 'YOU LOSE';
-    document.getElementById('result-sub').textContent = playerWon
-      ? 'The multiverse remembers this one.'
-      : 'The shrine is silent. Run it back.';
+  matchOver(playerWon, result) {
+    // DRAW (2026-12-21 lane B): tied rounds (DOUBLE K.O. to 2-2) read
+    // DRAW — the old playerWon=false path showed YOU LOSE on a draw.
+    const draw = result === 'draw';
+    document.getElementById('result-title').textContent = draw ? 'DRAW' : playerWon ? 'YOU WIN!' : 'YOU LOSE';
+    document.getElementById('result-sub').textContent = draw
+      ? 'Neither soul yields. Run it back.'
+      : playerWon
+        ? 'The multiverse remembers this one.'
+        : 'The shrine is silent. Run it back.';
     try { music.playVictory(); } catch (e) {}
-    // ANNOUNCER (owner pack 2026-12-21): win AND lose calls now recorded.
+    // ANNOUNCER (owner pack 2026-12-21): win, lose AND draw calls recorded.
     try {
-      if (playerWon) { announcer.trigger('you-win'); announcer.trigger('winner', { delayMs: 1700 }); announcer.trigger('next-battle', { delayMs: 4200 }); }
+      if (draw) { announcer.trigger('draw'); }
+      else if (playerWon) { announcer.trigger('you-win'); announcer.trigger('winner', { delayMs: 1700 }); announcer.trigger('next-battle', { delayMs: 4200 }); }
       else { announcer.trigger('you-lose'); announcer.trigger('continue', { delayMs: 2200 }); announcer.trigger('continue-count', { delayMs: 5200 }); }
     } catch (e) {}
     show('result');
@@ -1525,6 +1531,12 @@ async function startFight(playerId, enemyId, opts = {}) {
   // starts. (Versus shows the same line: both picks confirmed.)
   const loadLine = (suffix) => `Entering the arena… ${player.name || player.id} VS ${enemy.name || enemy.id}${swapNote ? ` — ${swapNote}` : ''}${suffix ? ` · ${suffix}` : ''}`;
   window.__whFightLoading = window.__whFightLoading || Date.now();  // menus.js keeps the overlay up while this is set
+  // LOAD PROFILE (2026-12-21 lane B): per-phase ms for this fight load,
+  // readable at window.__whLoadTimings (rematch included) so a slow
+  // phase is measured, never guessed. Marks only; no behavior change.
+  const _lt = { t0: performance.now() };
+  window.__whLoadTimings = _lt;
+  const _mark = (k) => { _lt[k] = Math.round(performance.now() - _lt.t0); };
   try {
     setPhase(loadLine());
     // LOADSPEED: fight-only modules (fighter/movesets/t3anims) stream in
@@ -1532,11 +1544,21 @@ async function startFight(playerId, enemyId, opts = {}) {
     // from cache. The real-Tekken moveset JSONs (~300KB) also load here
     // instead of at boot (they are fight data, not menu data).
     const [F, MS, T3] = await Promise.all([lazy.fighter(), lazy.movesets(), lazy.t3anims()]);
+    _mark('modulesMs');
     const { ensureMovesets } = MS;
     const { bankIdFor, loadRealMovesets, ownSlotBankFor } = F;
     const { loadT3Clips } = T3;
     setPhase('Loading move lists…');
-    await Promise.all([loadRealMovesets(), MS.loadFighterMovesets()]);
+    // REMATCH LOAD (2026-12-21 lane B): the moveset tables used to be
+    // awaited HERE, serially, before models/data could even start —
+    // and re-fetched on every rematch. Both loaders are now memoized
+    // (fighter.js/movesets.js) and this promise runs CONCURRENTLY with
+    // the model downloads + dataP below; it is awaited with dataP
+    // after the models, so Fighter construction still sees the full
+    // tables. Fail-soft inside both loaders, as before.
+    const movesetsP = Promise.all([loadRealMovesets(), MS.loadFighterMovesets()])
+      .then(() => _mark('movesetsMs'));
+    movesetsP.catch(() => {});
     // Show the TRANSFORM touch button only for fighters that can transform.
     const tBtn = document.querySelector('.act-btn.transform');
     if (tBtn) tBtn.style.display = (player.transform || player.forms) ? '' : 'none';
@@ -1572,6 +1594,7 @@ async function startFight(playerId, enemyId, opts = {}) {
         }
       }
       await ensureMovesets(msIds);
+      _mark('ensureMovesetsMs');
       setPhase('Loading real fight motion…');
       try {
         const banks = [...new Set([bankIdFor(player.id), bankIdFor(enemy.id),
@@ -1580,6 +1603,7 @@ async function startFight(playerId, enemyId, opts = {}) {
       } catch (e) {
         console.warn('[WH] T3 clips failed, using procedural fallback:', e.message || e);
       }
+      _mark('t3ClipsMs');
       // TEKKEN GRAPPLE (2026-10-24): load the throw tables
       // (reactions.json) and this match's two reaction packs BEFORE
       // the fight starts, so a connecting grab can bind its file
@@ -1595,6 +1619,7 @@ async function startFight(playerId, enemyId, opts = {}) {
       } catch (e) {
         console.warn('[WH] throw pairs unavailable, legacy throw lock:', e.message || e);
       }
+      _mark('throwPairsMs');
     })();
     dataP.catch(() => {});
     await assets.loadModels(need, (p, loaded, total, id) => {
@@ -1611,7 +1636,9 @@ async function startFight(playerId, enemyId, opts = {}) {
       if (hint) hint.textContent = t;
       if (stageHintEl) stageHintEl.textContent = t;
     });
-    await dataP;
+    _mark('modelsMs');
+    await Promise.all([dataP, movesetsP]);
+    _mark('dataMs');
   } catch (err) {
     console.error('[WH] fight load failed:', err);
     // Name the failing asset: a bare "check connection" hides a 404 for a
