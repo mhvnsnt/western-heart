@@ -364,7 +364,18 @@ export function layerOwnSlots(charId, clips, model, THREE_, instanceKey = null) 
   return clips;
 }
 
-export async function loadRealMovesets() {
+/* REMATCH LOAD (2026-12-21 lane B): memoized — a rematch used to
+   re-fetch + re-parse all 7 T3 moveset JSONs before anything else
+   could start. Same data, loaded once per page; a failed load
+   clears the memo so the next fight retries. */
+let _realMovesetsP = null;
+export function loadRealMovesets() {
+  if (!_realMovesetsP) {
+    _realMovesetsP = _loadRealMovesets().then((ok) => { if (!ok) _realMovesetsP = null; });
+  }
+  return _realMovesetsP;
+}
+async function _loadRealMovesets() {
   try {
     const names = ['king', 'demonio', 'bryan', 'heihachi', 'xiaoyu', 'yoshimitsu', 'gunjack'];
     // FIX (anim audit 2026-10-19): there is no assets/demonio_moves.json —
@@ -386,8 +397,10 @@ export async function loadRealMovesets() {
       window.WH_MOVESETS[fid] = byName[msName];
     }
     console.log('[WH] Real T3 movesets loaded for 36 fighters (7 T3 sources)');
+    return true;
   } catch (e) {
     console.warn('[WH] Could not load real movesets, using fallback:', e);
+    return false;
   }
 }
 
