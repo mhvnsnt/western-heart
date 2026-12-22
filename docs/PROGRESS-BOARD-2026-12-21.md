@@ -105,3 +105,39 @@ clean front/side) but dynamic FAIL L ankle twisted 53°. Madelyn
 base unnamed by canon; Zen bank intentionally unmapped until
 Dural/VF5 motion lands — no substitution either way. Selectable
 stays 84/84 = 100%, separate denominator.
+
+## Engines evaluation update — 2026-12-22 (FightingEngine + OpenKumite)
+
+Owner research relayed 2026-12-22, verbatim in
+`docs/ENGINES-FIGHTINGENGINE-OPENKUMITE-2026-12-22.md` with machine registry
+`docs/engines-registry-2026-12-22.json`. **No board percentage moves on this
+lane** — engines are accelerant only, approved material untouched (Pantera
+throws/rig locked floor, announcer chain DEFAULT ON, arena real-asset 49/49).
+
+- **OpenKumite: out and audited.** MIT Rust, v0.11.0 published 2026-12-21
+  (owner research said v0.10), source read via GitHub API text-only, nothing
+  built/run, no game data held or pulled (own-disc conversion only).
+  Verified: deterministic 60 Hz sim split from renderer (`kumite_sim`),
+  rollback/lockstep drivers with save/restore/checksum/step contract
+  (`kumite_net`, ggrs pinned), animated hitbox volumes, cross-fight
+  (Tekken 3/Tag/4 full game; VF4E/DOA2/Bloody Roar alpha), MIT own-disc
+  converters with resumable manifest/fingerprint. Wire order into Western
+  Heart's own JS (contracts, no Rust copy, no renderer swap): deterministic
+  tick + checksum harness gated on Pantera vs Tobi replay identity, then
+  snapshot/input-only replay, then hitbox volumes from held Tekken 7
+  contacts + Tekken 8 frame data 43/43 eye-checked over approved Pantera
+  reels, then rollback online as a new mode. It does **not** solve roster
+  dynamic-clean 16/84 = 19.0% or unwired-15 bake/assignment; those stay on
+  their existing routes.
+- **FightingEngine: not out.** Free release announced 2026-12-25
+  (fightingengine.com + tag-battle video Jin/Link/Shenlong/Yugo); as of
+  2026-12-22 no download, no license text, no source, no import-format spec
+  in public sources. Native engine/netcode, character/moveset management,
+  import-any-game, RL AI training are site/video claims; automatic
+  moves/frame-data/hitbox extraction and open-source are second-hand
+  comment claims, unproven. Dec 25 pull plan is in the doc: watch/pull/hash
+  legitimate free release only (no sign-in homework, no purchases),
+  license/source audit before any import, extraction claim tested against
+  held frame data, Pantera-only pilot vs approved reel, roster/moves/
+  announcer/arena import only if the pilot passes. Until then it blocks
+  nothing and changes no plan.
