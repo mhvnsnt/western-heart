@@ -114,6 +114,10 @@ const MOVESET_MAP = {
   // Brutal Fist pull-in (2026-11-08): T3 source bank per character; UR clip binding is the follow-up.
   'bf-aaron-ruben': 'king',
   'bf-bannon': 'king',
+  // Bannon (main roster, same body as bf-bannon): king bank stance/walk.
+  // Was unmapped, so bankIdFor returned null and he had no stance at all
+  // (2026-12-21 arena/roster finish wave; Jeffry base has no decoded bank).
+  bannon: 'king',
   'bf-brutus': 'king',
   'bf-cipher': 'xiaoyu',
   'bf-cody': 'jin',

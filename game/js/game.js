@@ -166,8 +166,12 @@ export class Game {
     this.feel = { hitstop: 1, shake: 1, knockback: 1, launch: 1 };
 
     /* ---- game-modes lane hooks (modes.js) ----
-       onMatchEnd(playerWon): fired when a full match (not a round) is
-       decided, instead of ui.matchOver. Null = classic behavior.
+       onMatchEnd(playerWon, result): fired when a full match (not a
+       round) is decided, instead of ui.matchOver. Null = classic.
+       result is 'win' | 'lose' | 'draw' (2026-12-21 lane B): a tied
+       match (e.g. DOUBLE K.O. to 2-2) is a DRAW, never a loss.
+       playerWon stays boolean (false on a draw) so ladder/story/etc.
+       handlers keep their not-a-win path unchanged.
        training: endless rounds vs a passive dummy; rounds auto-reset.
        matchStats: per-match player action counters, folded into the
        story reincarnation profile. Reset in startMatch. */
@@ -1213,10 +1217,12 @@ export class Game {
         this.wins.p2 >= (this.roundsToWin || ROUNDS_TO_WIN)) {
       this.running = false;
       const playerWon = this.wins.p1 > this.wins.p2;
+      const result = this.wins.p1 === this.wins.p2 ? 'draw' : playerWon ? 'win' : 'lose';
+      this.lastResult = result;
       // modes lane: a mode controller consumes the match result
       // (arcade ladder, story reincarnation, ...). Null = classic.
-      if (this.onMatchEnd) this.onMatchEnd(playerWon);
-      else this.ui.matchOver(playerWon);
+      if (this.onMatchEnd) this.onMatchEnd(playerWon, result);
+      else this.ui.matchOver(playerWon, result);
     } else {
       this.round++;
       this._startRound();

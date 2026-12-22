@@ -660,7 +660,7 @@ export class ModeController {
     const r = getRules();
     this._lastVersus = [p1id, p2id];
     this._badge(`VERSUS · ${p1.name} VS ${p2.name}`);
-    this.game.onMatchEnd = (won) => this._versusEnd(won);
+    this.game.onMatchEnd = (won, result) => this._versusEnd(won, result);
     const opts = {
       mode: 'versus',
       roundsToWin: r.roundsVs,
@@ -709,7 +709,7 @@ export class ModeController {
       this._lastTeamDraft = draft;
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TAG BATTLE · ${n1 ? n1.name : p1[0]} & ${this.getChar(p1[1]).name} VS ${n2 ? n2.name : p2[0]} & ${this.getChar(p2[1]).name}`);
-      this.game.onMatchEnd = (won) => this._versusEnd(won);
+      this.game.onMatchEnd = (won, result) => this._versusEnd(won, result);
       this.startFight(p1[0], p2[0], { mode: 'versus', tagTeams: { p1, p2 }, ...stageOpts });
     } else {
       // TTT2 Team Battle elimination: 3-8 per team, KO → next steps in.
@@ -717,18 +717,21 @@ export class ModeController {
       this._teamElim = { p1: [...p1], p2: [...p2], idx1: 0, idx2: 0 };
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TEAM BATTLE ${size}v${size} · ${n1.name} VS ${n2.name}`);
-      this.game.onMatchEnd = (won) => this._teamElimEnd(won);
+      this.game.onMatchEnd = (won, result) => this._teamElimEnd(won, result);
       this.startFight(p1[0], p2[0], { mode: 'versus', hpCarry: null, ...stageOpts });
     }
   }
-  _teamElimEnd(playerWon) {
+  _teamElimEnd(playerWon, result) {
     const e = this._teamElim;
-    if (!e) return this._versusEnd(playerWon);
+    if (!e) return this._versusEnd(playerWon, result);
     // Advance the loser's index; winner stays (TTT2 elimination).
-    if (playerWon) e.idx2++; else e.idx1++;
+    // A draw eliminates BOTH fighters (neither stays on).
+    if (result === 'draw') { e.idx1++; e.idx2++; }
+    else if (playerWon) e.idx2++; else e.idx1++;
     const p1left = e.idx1 < e.p1.length, p2left = e.idx2 < e.p2.length;
     if (!p1left || !p2left) {
       this._teamElim = null;
+      if (!p1left && !p2left) return this._versusEnd(false, 'draw');
       return this._versusEnd(p1left && !p2left);
     }
     const n1 = this.getChar(e.p1[e.idx1]), n2 = this.getChar(e.p2[e.idx2]);
@@ -736,13 +739,15 @@ export class ModeController {
     // Next fighter steps in at the SAME arena — no arena re-pick mid-battle.
     this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus', stage: this.game._stageId, skipStage: true });
   }
-  _versusEnd(playerWon) {
+  _versusEnd(playerWon, result) {
     this.game.onMatchEnd = null;
     // Lane 3 UI gaps (Gap 15): versus W-L record feeds the VS screen.
+    // A draw is neither: it counts in wl.d, never as a loss (lane B).
     const wl = whGetRecords().versusWL || { w: 0, l: 0 };
-    if (playerWon) wl.w++; else wl.l++;
+    if (result === 'draw') wl.d = (wl.d || 0) + 1;
+    else if (playerWon) wl.w++; else wl.l++;
     whSetRecord('versusWL', wl);
-    this.ui.matchOver(playerWon); // classic result screen: REMATCH / MENU
+    this.ui.matchOver(playerWon, result); // classic result screen: REMATCH / MENU
   }
   rematch() {
     // Re-run the current mode's fight setup.
@@ -788,43 +793,57 @@ export class ModeController {
     const foeEntry = { ...foe, ai: scaledAi(foe, rung.diff) };
     this._badge(`ARCADE · FIGHT ${rung.n}/6 · ${foeName}`);
     this.ui.hudNote(`FIGHT ${rung.n} — ${foeName}`);
-    this.game.onMatchEnd = (won) => this._arcadeEnd(won);
+    this.game.onMatchEnd = (won, result) => this._arcadeEnd(won, result);
     this._arcadeFoe = foeEntry;
     this.startFight(this.arcade.fighterId, null, { mode: 'arcade', enemyChar: foeEntry });
   }
   _arcadeFight() { // rematch current rung
     const rung = ARCADE_LADDER[this.arcade.idx];
     this._badge(`ARCADE · FIGHT ${rung.n}/6`);
-    this.game.onMatchEnd = (won) => this._arcadeEnd(won);
+    this.game.onMatchEnd = (won, result) => this._arcadeEnd(won, result);
     this.startFight(this.arcade.fighterId, null, { mode: 'arcade', enemyChar: this._arcadeFoe });
   }
-  _arcadeEnd(won) {
+  _arcadeEnd(won, result) {
     if (won) {
       this.arcade.wins++;
       this.arcade.idx++;
       this._arcadeNext();
     } else {
-      this._arcadeContinue();
+      // A draw does not clear the rung: same CONTINUE? offer as a loss,
+      // named as a draw on the continue screen (lane B).
+      this._arcadeContinue(result === 'draw');
     }
   }
   /* CONTINUE? (classic ladder rule): losing a rung offers a continue at
      the SAME rung against the 10-count (owner continue + continue-count
      clips); letting it run out, or giving up, is GAME OVER. */
-  _arcadeContinue() {
+  _arcadeContinue(wasDraw = false) {
     const rung = ARCADE_LADDER[this.arcade.idx];
     try {
       announcer.trigger('continue');
       announcer.trigger('continue-count', { delayMs: 2400 });
     } catch (e) {}
-    const clearTimer = () => { if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; } };
+    const clearTimer = () => {
+      if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; }
+      if (this._continueTick) { clearInterval(this._continueTick); this._continueTick = null; }
+    };
     clearTimer();
-    this._continueTimer = setTimeout(() => { this._continueTimer = null; this._arcadeGameOver(); }, 12000);
-    this._modeWin(false, 'CONTINUE?',
-      `The ladder stands at fight ${rung ? rung.n : '?'}/6. Continue before the count ends, or the shrine closes.`,
-      [
+    // Visible countdown (lane B): the 12 s count was announcer-only;
+    // the screen now shows the seconds left, ticking to GAME OVER.
+    const COUNT_SEC = 12;
+    const baseSub = `${wasDraw ? 'DRAW — the rung is not cleared. ' : ''}The ladder stands at fight ${rung ? rung.n : '?'}/6. Continue before the count ends, or the shrine closes.`;
+    let left = COUNT_SEC;
+    this._continueTimer = setTimeout(() => { clearTimer(); this._arcadeGameOver(); }, COUNT_SEC * 1000);
+    this._modeWin(false, 'CONTINUE?', `${baseSub} ${left}`, [
         { label: 'CONTINUE', fn: () => { clearTimer(); this._arcadeFight(); } },
         { label: 'GIVE UP', fn: () => { clearTimer(); this._arcadeGameOver(); } },
       ]);
+    this._continueTick = setInterval(() => {
+      left--;
+      const sub = this._el('modewin-sub');
+      if (sub && left >= 0) sub.textContent = `${baseSub} ${left}`;
+      if (left <= 0) { clearInterval(this._continueTick); this._continueTick = null; }
+    }, 1000);
   }
   _arcadeGameOver() {
     this._modeWin(false, 'GAME OVER', 'The ladder stands. The shrine is silent. Climb again.',
