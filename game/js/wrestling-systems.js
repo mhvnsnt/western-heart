@@ -17,13 +17,13 @@
      tap/snap/escape events drive the round. That contract
      was written 2026-10-23 but no fight code ever called
      stepCombat — this is the caller.
-   - Announcer lines are the owner's recordings (14:18 CST
-     batch 2026-12-21 filled the to-record slots: locked-up,
-     pin count 1-2-3, kick-out, pinfall, rope-break,
-     submission/he-submits, tap-out, count-out). Events carry
-     the trigger + slot id; announcer.js plays the recorded
-     pool for the trigger. Count-out has its recorded pool
-     ready; the ring-out count system itself is still owed.
+   - Announcer lines are the owner's to-record slots already
+     in game/data/voices/announcer.json (pin-count,
+     rope-break, submission, tap-out, count-out) plus
+     kick-out / pinfall / grapple-lock added beside them.
+     No line is synth-presented as recorded: events carry
+     the trigger + slot id, announcer.js plays a clip only
+     when a recorded pool exists for the trigger.
 
    Pure module: no THREE, no DOM, no fetch, no Math.random.
    Fighters are duck-typed ({ hp, maxHp, state, root } —
@@ -46,7 +46,7 @@ export const WRESTLING_ANNOUNCER = {
   kickOut:    { trigger: 'kick-out',     slot: 'to-record-kick-out',     text: 'Kick out!' },
   pinfall:    { trigger: 'pinfall',      slot: 'to-record-pinfall',      text: 'Pinfall!' },
   submission: { trigger: 'submission',   slot: 'to-record-submission',   text: 'Submission!' },
-  tapOut:     { trigger: 'tap-out',      slot: 'to-record-tap-out',      text: 'Tap out!' },
+  tapOut:     { trigger: 'submission',   slot: 'to-record-tap-out',      text: 'Tap out!' },
   ropeBreak:  { trigger: 'rope-break',   slot: 'to-record-rope-break',   text: 'Rope break!' },
   escape:     { trigger: 'submission',   slot: 'to-record-submission',   text: 'Submission!' },
   countOut:   { trigger: 'count-out',    slot: 'to-record-count-out',    text: 'Count out!' },
@@ -239,3 +239,55 @@ export class WrestlingMatch {
     return fired;
   }
 }
+
+/* ---- Count-out (Lane B 2026-12-21): wrestling match types only.
+   Outside the rope line the referee counts 1..limit (1s each);
+   re-entering resets that fighter. Both out at the limit =
+   double count-out draw. Pure/deterministic, announcer slot
+   count-out fires per count and at the finish. ---- */
+export class CountOut {
+  constructor(opts = {}) {
+    this.ropeX = opts.ropeX ?? 8.4;
+    this.limit = opts.limit ?? 10;      // 0 = off
+    this.onEvent = opts.onEvent || null;
+    this.events = []; this.reset();
+  }
+  reset() { this.counts = new Map(); this.t = new Map(); this.over = false; this.winner = null; this.result = null; }
+  _emit(type, fighter, count) {
+    const ann = WRESTLING_ANNOUNCER.countOut;
+    const ev = { type, fighter, count, trigger: ann.trigger, slot: ann.slot, text: ann.text };
+    this.events.push(ev); if (this.onEvent) this.onEvent(ev); return ev;
+  }
+  tick(dt, fighters) {
+    const fired = [];
+    if (!this.limit || this.over) return fired;
+    const out = fighters.filter((f) => Math.abs(posOf(f).x) > this.ropeX);
+    for (const f of fighters) {
+      if (!out.includes(f)) { this.counts.set(f, 0); this.t.set(f, 0); continue; }
+      this.t.set(f, (this.t.get(f) || 0) + dt);
+      while (this.t.get(f) >= 1) {
+        this.t.set(f, this.t.get(f) - 1);
+        const c = (this.counts.get(f) || 0) + 1; this.counts.set(f, c);
+        fired.push(this._emit('count', f, c));
+      }
+    }
+    const done = out.filter((f) => (this.counts.get(f) || 0) >= this.limit);
+    if (done.length) {
+      this.over = true;
+      if (done.length >= fighters.length) { this.result = 'double-count-out'; this.winner = null; }
+      else { this.result = 'count-out'; this.winner = fighters.find((f) => !done.includes(f)) || null; }
+      fired.push(this._emit(this.result, done[0], this.limit));
+    }
+    return fired;
+  }
+}
+
+/* Cover/lock pose contract: the pair binding (_wrestlingPair) is
+   the held paired-animation contract; these named poses are what
+   held Bannon/M-Endorphin pair clips bind to, per state. No pose
+   is faked — state names only, clips drive them when pulled. */
+export const WRESTLING_POSES = {
+  grapple: 'collar-elbow-lockup', pin: 'pin-cover', submission: 'submission-lock',
+  kickOut: 'kick-out', ropeBreak: 'rope-break-release', countOut: 'outside-count',
+};
+export function wrestlingPoseFor(state) { return WRESTLING_POSES[state] || null; }
