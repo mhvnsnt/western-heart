@@ -1,0 +1,30 @@
+{
+ "parent_pair": "rotsm_841|rotsm_842",
+ "segment_pair": "rotsm_843|rotsm_844",
+ "link": {
+  "from": "Kg_MEX235_n",
+  "kind": "end",
+  "motion_name": "Kg_MEX236_n",
+  "receiver_name": "Kg_MEX236_y",
+  "damage_total": 25.0
+ },
+ "seam_hips_delta_m": {
+  "attacker": 0.0048,
+  "receiver": 0.1158
+ },
+ "parent_last_contact_frame": 196,
+ "parent_last_contact": [
+  0.2099,
+  "RightHand",
+  "LeftToeBase"
+ ],
+ "segment_min_hand_gap_m": 0.5094,
+ "segment_min_at_frame": 0,
+ "segment_hips_m": [
+  2.029,
+  5.3
+ ],
+ "classification": "release-segment (post-release flight); hand IK correctly off; no contact row fabricated",
+ "errors": []
+}
+PASS release-segment gate: contacts 85/86 + release-verified 1/86 = 86/86 gated
