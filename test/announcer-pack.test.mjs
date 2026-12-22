@@ -30,8 +30,9 @@ ok(!failures.length, 'every landed WAV hash+size matches manifest');
 const pools = poolsFromManifest(man);
 for (const t of ['pre-fight','round-1','round-2','round-3','round-4','round-5','fight','ko','perfect','sudden-death','you-win','winner','you-lose','kill-ko','near-death','hype','first-attack','combo','big-damage','counter-hit','time-low','comeback','double-ko','draw','continue','new-challenger','menu','clean-hit','hard-hit','critical-hit','random-comment','match-point','stage-select','grapple-lock','pin-count','kick-out','pinfall','submission','tap-out','rope-break','count-out'])
   ok((pools[t] || []).length >= 1, `pool ${t} has clips`);
-ok(man.toRecord.length >= 15 && man.toRecord.every(t => t.status === 'not-yet-recorded' && !t.file),
-  'to-record slots marked, no fake audio');
+ok(man.toRecord.length >= 15 && man.toRecord.every(t =>
+  (t.status === 'not-yet-recorded' || t.status === 'recorded-owner-confirmed-clip-not-located') && !t.file),
+  'to-record slots marked (incl. owner-confirmed clip-not-located), no fake audio');
 
 // Director: shuffle bag no-repeat, cooldown, priority interrupt
 let now = 0; const played = []; let stopped = 0;

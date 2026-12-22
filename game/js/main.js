@@ -499,7 +499,7 @@ let pendingFight = null;
 function startFightViaStage(p1, p2, opts = {}) {
   // Versus SETUP: stage RANDOM skips the arena screen — the random stage
   // picked in modes.js _beginVersus rides opts.stage straight in.
-  if (opts.mode !== 'versus' || opts.skipStage) { startFight(p1, p2, opts); return; }
+  if ((opts.mode !== 'versus' && opts.mode !== 'wrestling') || opts.skipStage) { startFight(p1, p2, opts); return; }
   pendingFight = { p1, p2, opts };
   buildStageSelect();
   show('stage');
@@ -913,6 +913,9 @@ document.addEventListener('click', (e) => {
     }
     else if (a === 'mode-versus') {
       getModes().then(m => m.startMode('versus')).catch(() => menuFail('Could not load VERSUS — tap again'));
+    }
+    else if (a === 'mode-wrestling') {
+      getModes().then(m => m.startMode('wrestling')).catch(() => menuFail('Could not load WRESTLING — tap again'));
     }
     else if (a === 'mode-story') {
       getModes().then(m => m.startMode('story')).catch(() => menuFail('Could not load STORY — tap again'));

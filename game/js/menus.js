@@ -625,6 +625,10 @@ function buildMenuButtons() {
   // main.js handles 'mode-moveset' (no special delegation needed here).
   mk('MOVESET EDITOR', 'view · swap · save', 'mode-moveset', false,
     document.querySelector('[data-action="mode-episodes"]') || trader);
+  // Wrestling (owner item 4): real menu entry, wrestling rules
+  // on — routed by main.js data-action handler to modes.js.
+  mk('WRESTLING', 'pin · submission · count-out', 'mode-wrestling', false,
+    document.querySelector('[data-action="mode-moveset"]') || trader);
   mk('OPTIONS', null, 'mode-options', true, howto);
   mk('RECORDS', null, 'mode-records', true,
     document.querySelector('[data-action="mode-options"]') || howto);
@@ -721,7 +725,7 @@ function hookConfirm() {
     cf.addEventListener('click', () => {
       const m = window.__modes;
       // Versus routes to stage select (no model load yet); everything else loads now.
-      if (m && m.mode && m.mode !== 'versus') showLoading('ENTERING THE ARENA…');
+      if (m && m.mode && m.mode !== 'versus' && m.mode !== 'wrestling') showLoading('ENTERING THE ARENA…');
     });
   }
   const cs = document.getElementById('confirm-stage');
