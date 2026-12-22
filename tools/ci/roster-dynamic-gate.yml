@@ -1,0 +1,250 @@
+# Roster dynamic gate + arena remaining-5 assets/capture (owner items 5+7,
+# 2026-12-21). Manual dispatch on a lane branch: each job commits its
+# measured output (gate JSON, generated real assets, in-game captures)
+# back to that branch so nothing sits hostage in CI artifacts.
+# Never dispatch on main: generated commits belong on the lane branch,
+# reviewed in the PR.
+name: roster-dynamic-gate
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job to run
+        type: choice
+        options: [all, gate, assets, capture]
+        default: all
+concurrency:
+  group: roster-dynamic-gate-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  arena-assets:
+    if: ${{ inputs.job == 'all' || inputs.job == 'assets' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            teardown/eastern-mind/prologue-ending/bitmaps/D_ROCK
+            teardown/eastern-mind/stage-6-octagonal-shrine-par-fang/bitmaps/E_RM1
+            game/assets/stages/cape-beach
+            game/assets/stages/cape-house
+            game/assets/stages/eastern-mind/shrine
+            game/assets/stages/eastern-mind/tong-nou
+            proof/arena5-roster-gate-20261221
+          sparse-checkout-cone-mode: false
+      - name: Refuse main
+        run: test "${{ github.ref_name }}" != "main"
+      - name: Eastern Mind held bitmap panos (shrine + tong-nou)
+        run: |
+          set -euo pipefail
+          mkdir -p game/assets/stages/eastern-mind/shrine game/assets/stages/eastern-mind/tong-nou
+          cp teardown/eastern-mind/stage-6-octagonal-shrine-par-fang/bitmaps/E_RM1/E_RM1_b000_580x326.png \
+             game/assets/stages/eastern-mind/shrine/pano.png
+          cp teardown/eastern-mind/prologue-ending/bitmaps/D_ROCK/D_ROCK_b000_580x326.png \
+             game/assets/stages/eastern-mind/tong-nou/pano.png
+          sha256sum game/assets/stages/eastern-mind/shrine/pano.png game/assets/stages/eastern-mind/tong-nou/pano.png
+      - name: CC0 beach prop GLBs (3dassets.dev Beach Surf and Paddle Kit)
+        run: |
+          set -euo pipefail
+          mkdir -p game/assets/stages/cape-beach
+          base=https://cdn.3dassets.dev/assets
+          curl -fsSL $base/39429/v1/model.glb -o game/assets/stages/cape-beach/lifeguard-tower.glb
+          curl -fsSL $base/39463/v1/model.glb -o game/assets/stages/cape-beach/stocked-surfboard-rack.glb
+          curl -fsSL $base/39456/v1/model.glb -o game/assets/stages/cape-beach/beach-umbrella.glb
+          curl -fsSL $base/39443/v1/model.glb -o game/assets/stages/cape-beach/sand-castle.glb
+          curl -fsSL $base/39414/v1/model.glb -o game/assets/stages/cape-beach/longboard-surfboard.glb
+          ls -l game/assets/stages/cape-beach/
+          sha256sum game/assets/stages/cape-beach/*.glb
+      - name: Cape Jones living room GLB (Blender export of held blend)
+        run: |
+          set -euo pipefail
+          mkdir -p game/assets/stages/cape-house proof/arena5-roster-gate-20261221
+          curl -fsSL https://raw.githubusercontent.com/mhvnsnt/cape-jones/main/3d-assets/living_room.blend -o /tmp/living_room.blend
+          ls -l /tmp/living_room.blend
+          sudo apt-get update -qq && sudo apt-get install -y -qq blender > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
+          blender --version | head -1
+          cat > /tmp/export_room.py << 'PY'
+          import bpy, json, os
+          objs = [(o.name, o.type) for o in bpy.data.objects]
+          print('OBJECTS', json.dumps(objs))
+          for o in list(bpy.data.objects):
+              if o.type in ('CAMERA', 'LIGHT'):
+                  bpy.data.objects.remove(o, do_unlink=True)
+          out = os.path.abspath('game/assets/stages/cape-house/living-room.glb')
+          bpy.ops.export_scene.gltf(filepath=out, export_format='GLB',
+              export_apply=True, export_yup=True, export_cameras=False,
+              export_lights=False, export_animations=False)
+          print('EXPORTED', out, os.path.getsize(out))
+          PY
+          blender -b /tmp/living_room.blend --python /tmp/export_room.py 2>&1 | tee proof/arena5-roster-gate-20261221/living-room-export.log | tail -30
+          ls -l game/assets/stages/cape-house/living-room.glb
+      - name: Commit generated arena assets to lane branch
+        run: |
+          set -euo pipefail
+          git config user.name "mhvnsnt"
+          git config user.email "fmmg.mars@gmail.com"
+          git add game/assets/stages/eastern-mind/shrine/pano.png \
+                  game/assets/stages/eastern-mind/tong-nou/pano.png \
+                  game/assets/stages/cape-beach/*.glb \
+                  game/assets/stages/cape-house/living-room.glb \
+                  proof/arena5-roster-gate-20261221/living-room-export.log
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "no asset changes"; exit 0; fi
+          git commit -m "Arena5: real assets (EM panos, CC0 beach props, living-room GLB export)"
+          git push origin HEAD:${{ github.ref_name }}
+
+  roster-gate:
+    if: ${{ inputs.job == 'all' || inputs.job == 'gate' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            game/js
+            game/vendor
+            game/data
+            game/assets/movesets
+            game/assets/anim/t3
+            game/assets/anim/t7
+            game/assets/models/model-facing.json
+            game/assets/portraits/portraits-manifest.json
+            tools/anim
+            test
+            proof/arena5-roster-gate-20261221
+          sparse-checkout-cone-mode: false
+      - name: Refuse main
+        run: test "${{ github.ref_name }}" != "main"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Expand sparse checkout to every default model GLB
+        run: |
+          set -euo pipefail
+          node tools/anim/ci_sparse_models.mjs > /tmp/model-paths.txt
+          wc -l /tmp/model-paths.txt; head /tmp/model-paths.txt
+          git sparse-checkout add --no-cone $(cat /tmp/model-paths.txt)
+          df -h . | tail -1; du -sh game roster 2>/dev/null || true
+      - name: Roster dynamic gate --all (84 fighters, measured)
+        id: gate
+        run: |
+          set -uo pipefail
+          mkdir -p proof/arena5-roster-gate-20261221
+          node tools/anim/roster_dynamic_gate.mjs --all \
+            --json proof/arena5-roster-gate-20261221/roster-dynamic-gate.json \
+            2>&1 | tee proof/arena5-roster-gate-20261221/roster-dynamic-gate.log
+          echo "gate_exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          tail -5 proof/arena5-roster-gate-20261221/roster-dynamic-gate.log
+      - name: Bannon stance capture (clay render, game animation path)
+        run: |
+          set -uo pipefail
+          node tools/anim/clay_render.mjs --fighter bannon --clips stance \
+            --out proof/arena5-roster-gate-20261221/bannon-stance --fps 5 --secs 1 \
+            2>&1 | tee proof/arena5-roster-gate-20261221/bannon-stance.log || true
+          find proof/arena5-roster-gate-20261221/bannon-stance -type f | head -20
+      - name: Commit gate JSON + bannon capture to lane branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "mhvnsnt"
+          git config user.email "fmmg.mars@gmail.com"
+          git add proof/arena5-roster-gate-20261221/roster-dynamic-gate.json \
+                  proof/arena5-roster-gate-20261221/roster-dynamic-gate.log \
+                  proof/arena5-roster-gate-20261221/bannon-stance.log \
+                  proof/arena5-roster-gate-20261221/bannon-stance || true
+          git status --short | head -30
+          if git diff --cached --quiet; then echo "no gate changes"; else
+            git commit -m "Roster dynamic gate --all measured JSON + bannon stance capture"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+      - name: Gate verdict
+        run: |
+          echo "gate exit: ${{ steps.gate.outputs.gate_exit }}"
+          test "${{ steps.gate.outputs.gate_exit }}" = "0"
+
+  arena-capture:
+    if: ${{ inputs.job == 'all' || inputs.job == 'capture' }}
+    needs: [arena-assets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            game/js
+            game/vendor
+            game/data
+            game/index.html
+            game/styles.css
+            game/menus.css
+            game/assets/movesets
+            game/assets/anim/t3
+            game/assets/anim/t7
+            game/assets/models/model-facing.json
+            game/assets/portraits
+            game/assets/stages/eastern-mind/shrine
+            game/assets/stages/eastern-mind/tong-nou
+            game/assets/stages/cape-house
+            game/assets/stages/cape-beach
+            game/assets/stages/sunra
+            game/assets/stages/t3/stg_n_panorama.obj
+            game/assets/stages/t3/stg_n_atlas.png
+            game/assets/stages/nomercy/crowd
+            tools/anim
+            tools/proof-harness/arena5_capture.mjs
+            proof/arena5-roster-gate-20261221
+          sparse-checkout-cone-mode: false
+      - name: Refuse main
+        run: test "${{ github.ref_name }}" != "main"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Expand sparse checkout to capture fighters (pantera, yukihyo)
+        run: |
+          set -euo pipefail
+          node tools/anim/ci_sparse_models.mjs pantera yukihyo > /tmp/model-paths.txt
+          cat /tmp/model-paths.txt
+          git sparse-checkout add --no-cone $(cat /tmp/model-paths.txt)
+      - name: In-game capture, remaining 5 stages
+        id: capture
+        run: |
+          set -uo pipefail
+          npm install --prefix /tmp/pw playwright-core@latest > /tmp/npm.log 2>&1 || { tail -20 /tmp/npm.log; exit 1; }
+          python3 -m http.server 8765 > /tmp/http.log 2>&1 &
+          sleep 2
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          echo "chrome: $CHROME"; "$CHROME" --version || true
+          PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright-core/index.mjs \
+          CHROMIUM_PATH="$CHROME" PORT=8765 \
+            node tools/proof-harness/arena5_capture.mjs proof/arena5-roster-gate-20261221/capture \
+            2>&1 | tee proof/arena5-roster-gate-20261221/capture.log
+          echo "capture_exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          ls -l proof/arena5-roster-gate-20261221/capture/ || true
+      - name: Commit captures to lane branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "mhvnsnt"
+          git config user.email "fmmg.mars@gmail.com"
+          git add proof/arena5-roster-gate-20261221/capture \
+                  proof/arena5-roster-gate-20261221/capture.log || true
+          git status --short | head -30
+          if git diff --cached --quiet; then echo "no capture changes"; else
+            git commit -m "Arena5 in-game capture: remaining 5 stages eye-check proof"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+      - name: Capture verdict
+        run: test "${{ steps.capture.outputs.capture_exit }}" = "0"
