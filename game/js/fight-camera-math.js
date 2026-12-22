@@ -107,3 +107,34 @@ export function fightCameraCenterX(centerX, wallDistance = 8.4, margin = 1.2) {
   const c = Number.isFinite(centerX) ? centerX : 0;
   return Math.max(-lim, Math.min(lim, c));
 }
+
+/**
+ * Wall-break camera bound (2026-12-22, smooth-match proof defect):
+ * a wall break extends the fighters' arena limit past the stage def's
+ * wallDistance (stagebreaks WALL_EXTEND), but the fight camera kept
+ * clamping its center to the ORIGINAL wall (8.4 - 1.2 = 7.2 on
+ * Octagonal Shrine) while the fighters fought on past the breach —
+ * breach debris/glow sat between camera and fighters and covered
+ * them. Tekken/DOA knock-through: the camera follows the fight into
+ * the new area. The clamp bound is therefore the CURRENT arena
+ * limit when it is wider than the authored wall, never narrower.
+ */
+export function fightCameraWallDistance(stageWallDistance, arenaLimit) {
+  const stage = Number.isFinite(stageWallDistance) && stageWallDistance > 0
+    ? Math.abs(stageWallDistance) : 8.4;
+  const limit = Number.isFinite(arenaLimit) && arenaLimit > 0
+    ? Math.abs(arenaLimit) : 0;
+  return Math.max(stage, limit);
+}
+
+/**
+ * Break-debris fade (same defect): debris/shards/glow must clear the
+ * camera lane instead of settling opaque in front of the fighters.
+ * Opacity ramps to 0 over the last `fadeSecs` of life (was 0.6 s,
+ * after seconds opaque at the breach). Pure so it is unit-testable.
+ */
+export function debrisFadeOpacity(life, fadeSecs = 1.2) {
+  const l = Number.isFinite(life) ? life : 0;
+  const f = Number.isFinite(fadeSecs) && fadeSecs > 0 ? fadeSecs : 1.2;
+  return Math.max(0, Math.min(1, l / f));
+}

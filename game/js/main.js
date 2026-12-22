@@ -85,6 +85,12 @@ function show(name) {
   mark(name === 'select' ? 'select-open' : name === 'stage' ? 'stage-open' : `show:${name}`);
   // Worker 29: null-safe — screen-stage-intro has no element on main yet.
   Object.values(screens).forEach(s => { if (s) s.classList.remove('active'); });
+  // Tekken-flow screens (menu-flow-t7: title/customization/online/…)
+  // are .t7f-screen, outside the screens map: show() must clear them
+  // too, or the PRESS START title stays active over the fight and
+  // result screen and eats the REMATCH tap (menu-touch-e2e rematch
+  // timeout, CI 2026-12-22; same bug class as the vssetup cover).
+  document.querySelectorAll('.t7f-screen.active').forEach(s => s.classList.remove('active'));
   if (screens[name]) screens[name].classList.add('active');
   // Menu pad (menu-flow-t7 padSync) hides in-fight via body.in-fight;
   // nothing set it, so the pad covered the fight corners (measured

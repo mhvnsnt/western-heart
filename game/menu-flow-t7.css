@@ -22,3 +22,20 @@
 .t7f-y{grid-column:2;background:#2e7d32}.t7f-x{grid-column:1;grid-row:2;background:#1565c0}
 .t7f-b{grid-column:3;grid-row:2;background:#b71c1c}.t7f-a{grid-column:2;grid-row:3;background:#ef6c00}
 .t7f-back{align-self:flex-start;background:none;border:2px solid #ffd76a;color:#ffd76a;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
+/* Pad reserve (2026-12-22 menu-touch root): the floating pad's A button
+   sat exactly on #confirm-fighter's centre (390x844: confirm centre
+   301,815 covered by .t7f-a) so the flow tap timed out — the pad must
+   never cover a screen's primary action. Screens with a sticky footer
+   reserve the pad's height (ABXY grid 156 + padding 12) under the
+   footer; the pad sits in the reserved strip, nothing is covered. */
+#screen-select .hints-bar{margin-bottom:172px}
+#screen-stage .select-footer{margin-bottom:172px}
+#screen-result{padding-bottom:172px;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:500px){
+  .t7f-abxy{grid-template-columns:40px 40px 40px;grid-template-rows:40px 40px 40px}
+  .t7f-stick{width:80px;height:80px}
+  .t7f-knob{left:18px;top:18px}
+  #screen-select .hints-bar{margin-bottom:136px}
+  #screen-stage .select-footer{margin-bottom:136px}
+  #screen-result{padding-bottom:136px}
+}

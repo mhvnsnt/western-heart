@@ -22,6 +22,7 @@
 import * as THREE from 'three';
 import { audio } from './audio.js';
 import { DestructionSystem } from './destruction.js'; // voro++-based Voronoi fracture
+import { debrisFadeOpacity } from './fight-camera-math.js';
 // NOTE (loadspeed lane): this module must NOT statically import
 // fighter.js (setArenaLimit/setGroundY stream via lazy.js). The Game
 // injects them: bindStage(stageDef, fx) with
@@ -323,6 +324,16 @@ export class StageBreaks {
       if (this.broken.has(id)) continue;
       m.material.opacity = 0.28 + Math.sin(this._t * 3.1 + m.position.x) * 0.1;
     }
+    // Breach glow fades out and hides: it used to stay visible at
+    // opacity 0.22 forever, a permanent additive plane at the breach
+    // covering fighters who fought past the broken wall
+    // (2026-12-22 smooth-match wall-break occlusion).
+    for (const def of this.defs) {
+      if (!def._glow || !(def._glowT > 0)) continue;
+      def._glowT -= dt;
+      def._glow.material.opacity = 0.22 * debrisFadeOpacity(def._glowT, 1.4);
+      if (def._glowT <= 0) def._glow.visible = false;
+    }
     // debris physics
     for (let i = this._debris.length - 1; i >= 0; i--) {
       const d = this._debris[i];
@@ -334,8 +345,10 @@ export class StageBreaks {
       d.vel.y -= 18 * dt;
       d.mesh.position.addScaledVector(d.vel, dt);
       d.mesh.rotation.x += d.spin * dt; d.mesh.rotation.z += d.spin * 0.7 * dt;
-      const f = Math.min(1, d.life / 0.6);
-      d.mesh.material.opacity = f;
+      // Fade over the last 1.2 s (was 0.6 s): breach chunks settled
+      // opaque in the camera lane and covered the fighters after a
+      // wall break (2026-12-22 smooth-match defect).
+      d.mesh.material.opacity = debrisFadeOpacity(d.life);
       if (d.mesh.position.y < this.groundY - (d.depth || 0)) {
         d.mesh.position.y = this.groundY - (d.depth || 0);
         d.vel.set(0, 0, 0); d.spin = 0;
@@ -357,7 +370,7 @@ export class StageBreaks {
           sh._mesh.rotation.set(sh.rot.x, sh.rot.y, sh.rot.z);
         }
       }
-      f.mat.opacity = Math.min(1, minLife / 0.6);
+      f.mat.opacity = debrisFadeOpacity(minLife);
       if (minLife === Infinity) {
         this.group.remove(f.group); f.mat.dispose(); this._fractures.splice(i, 1);
       }
@@ -498,7 +511,7 @@ export class StageBreaks {
     for (let i = 0; i < 5; i++) {
       // PREBUILT BREAKS: the chunks were built (hidden) with the stage; a def built without them builds them here
       let chunk = def._chunks && def._chunks[i];
-      if (chunk) chunk.visible = true;
+      if (chunk) { chunk.visible = true; chunk.material.opacity = 1; }
       else {
         chunk = new THREE.Mesh(
           new THREE.BoxGeometry(0.7 + Math.random(), 0.5 + Math.random() * 0.8, 0.7),
@@ -521,7 +534,7 @@ export class StageBreaks {
         spin: (Math.random() - 0.5) * 10,
       });
     }
-    if (def._glow) def._glow.visible = true;
+    if (def._glow) { def._glow.visible = true; def._glow.material.opacity = 0.22; }
     else {
       const glow = new THREE.Mesh(
         new THREE.PlaneGeometry(7, 4),
@@ -530,7 +543,9 @@ export class StageBreaks {
       glow.position.set(bx + dir * 3.5, 2, 0);
       glow.rotation.y = Math.PI / 2;
       this.group.add(glow);
+      def._glow = glow;
     }
+    def._glowT = 1.4; // update() fades it out + hides it (occlusion fix)
     const bonus = this._bonusDamage(defender, WALL_BREAK_BONUS, attacker);
     const g = this.game;
     g.arena.shake(0.55, 0.45);
