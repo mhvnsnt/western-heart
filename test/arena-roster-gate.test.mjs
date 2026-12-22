@@ -44,7 +44,7 @@ test('arena: No Mercy GLB darkness fix (unlit vertex-color bake)', () => {
     'NM arena presents authored N64 vertex colors unlit');
 });
 
-test('arena: remaining 5 stages real-asset wired (49/49)', () => {
+test('arena: remaining 5 stages exact state after #1966 (cape GLB pending, not 49/49)', () => {
   // 49 unique = 44 real-asset + these 5, wired 2026-12-21
   // (docs/ARENA5-ROSTER-GATE-20261221.md): shrine/tong-nou held Eastern
   // Mind bitmap panos, cape-jones-arena living_room.blend GLB export,
@@ -54,20 +54,18 @@ test('arena: remaining 5 stages real-asset wired (49/49)', () => {
   assert.match(stages, /builder: 'shrine'/);
   assert.match(stages, /builder: 'tongnou'/);
   assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/octagonal-shrine\/pano-wh\.png'/, 'canon pano-wh shell wired');
-  assert.match(stages, /glb: 'assets\/stages\/cape-house\/living-room\.glb'/);
-  assert.match(stages, /glb: 'assets\/stages\/sunra\/mars-sky\.glb'/);
-  for (const f of ['lifeguard-tower.glb', 'stocked-surfboard-rack.glb', 'beach-umbrella.glb', 'sand-castle.glb', 'longboard-surfboard.glb'])
-    assert.ok(stages.includes(`'${f}'`), f);
+  // #1966 exact state: cape-house GLB is pending (glbPending), cape
+  // stages are real-glB:false in the registry — the old 49/49 claim
+  // is not asserted here. Sunra builder loads mars-sky.glb fail-loud.
+  assert.match(stages, /glbPending: 'stages\/cape-house\/living-room\.glb'/);
+  assert.match(stages, /'cape-jones-arena': \['real-glB', false\]/);
+  assert.ok(stages.includes("'assets/stages/sunra/mars-sky.glb'"), 'sunra mars sky wired in builder');
+  assert.match(stages, /builder: 'capehouse'/);
+  assert.match(stages, /builder: 'capebeach'/);
   // Sparse CI checkout excludes game/assets; file proof runs on full tree.
   const files = [
     'game/assets/stages/eastern-mind/octagonal-shrine/pano-wh.png',
-    'game/assets/stages/cape-house/living-room.glb',
     'game/assets/stages/sunra/mars-sky.glb',
-    'game/assets/stages/cape-beach/lifeguard-tower.glb',
-    'game/assets/stages/cape-beach/stocked-surfboard-rack.glb',
-    'game/assets/stages/cape-beach/beach-umbrella.glb',
-    'game/assets/stages/cape-beach/sand-castle.glb',
-    'game/assets/stages/cape-beach/longboard-surfboard.glb',
   ];
   for (const f of files) {
     if (!existsSync(fileURLToPath(new URL(f, root)))) continue;
