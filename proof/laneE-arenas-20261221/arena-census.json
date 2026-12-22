@@ -1,0 +1,530 @@
+{
+ "total": 49,
+ "tiers": {
+  "CANON LANDS": 8,
+  "CAPE JONES": 2,
+  "BOSS STAGES": 1,
+  "TEKKEN RETRO": 15,
+  "URBAN REIGN": 6,
+  "WWF NO MERCY": 17
+ },
+ "assetClass": {
+  "procedural": 4,
+  "real-pano": 6,
+  "partial": 1,
+  "real-obj-atlas": 15,
+  "real-obj-vertex": 6,
+  "real-glB": 17
+ },
+ "realBacked": 44,
+ "crowd": 11,
+ "lighting": 49,
+ "urTextures": 0,
+ "urTotal": 6,
+ "stages": [
+  {
+   "id": "shrine",
+   "name": "SHRINE OF THE BLADE",
+   "tier": "CANON LANDS",
+   "assetClass": "procedural",
+   "crowd": false,
+   "lighting": true,
+   "textures": "generated floor/sky"
+  },
+  {
+   "id": "tong-nou",
+   "name": "TONG-NOU",
+   "tier": "CANON LANDS",
+   "assetClass": "procedural",
+   "crowd": false,
+   "lighting": true,
+   "textures": "generated floor/sky"
+  },
+  {
+   "id": "tree-of-life",
+   "name": "TREE OF LIFE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "plains-of-chi-u",
+   "name": "PLAINS OF CHI-U",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "octagonal-shrine",
+   "name": "OCTAGONAL SHRINE PAR-FANG",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "helix-palace",
+   "name": "HELIX PALACE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "palace-of-dreaming",
+   "name": "PALACE OF DREAMING",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "phantom-marketplace",
+   "name": "PHANTOM MARKETPLACE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "crowd": false,
+   "lighting": true,
+   "textures": "pano-wh.png"
+  },
+  {
+   "id": "cape-jones-arena",
+   "name": "CAPE JONES ARENA",
+   "tier": "CAPE JONES",
+   "assetClass": "procedural",
+   "crowd": false,
+   "lighting": true,
+   "textures": "generated floor/sky"
+  },
+  {
+   "id": "cape-jones-halloween-beach",
+   "name": "HALLOWEEN BEACH",
+   "tier": "CAPE JONES",
+   "assetClass": "procedural",
+   "crowd": false,
+   "lighting": true,
+   "textures": "generated floor/sky"
+  },
+  {
+   "id": "sunra",
+   "name": "SUN RA \u2014 THE STARING SKY",
+   "tier": "BOSS STAGES",
+   "assetClass": "partial",
+   "crowd": false,
+   "lighting": true,
+   "textures": "planet textures + GLB sky"
+  },
+  {
+   "id": "t3-a",
+   "name": "T3 RETRO: PAUL / BRYAN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-b",
+   "name": "T3 RETRO: LAW / KUMA / PANDA",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-c",
+   "name": "T3 RETRO: YOSHIMITSU / MOKUJIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-d",
+   "name": "T3 RETRO: XIAOYU",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-e",
+   "name": "T3 RETRO: HWOARANG",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-f",
+   "name": "T3 RETRO: LEI",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-g",
+   "name": "T3 RETRO: OGRE",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-i",
+   "name": "T3 RETRO: JIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-j",
+   "name": "T3 RETRO: NINA / ANNA / GUN JACK",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-k",
+   "name": "T3 RETRO: EDDY / TIGER",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-l",
+   "name": "T3 RETRO: KING",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-m",
+   "name": "T3 RETRO: JULIA / HEIHACHI",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-n",
+   "name": "T3 RETRO: XIAOYU / JIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-t",
+   "name": "T3 RETRO: GON",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "t3-u",
+   "name": "T3 RETRO: DOCTOR B.",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "crowd": false,
+   "lighting": true,
+   "textures": "decoded atlas png"
+  },
+  {
+   "id": "ur-stage003",
+   "name": "UR Arena 003",
+   "tier": "URBAN REIGN",
+   "verts": 57621,
+   "tris": 36953,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "ur-stage004",
+   "name": "UR Arena 004",
+   "tier": "URBAN REIGN",
+   "verts": 38747,
+   "tris": 22769,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "ur-stage028",
+   "name": "UR Arena 028",
+   "tier": "URBAN REIGN",
+   "verts": 26759,
+   "tris": 16117,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "ur-stage029",
+   "name": "UR Arena 029",
+   "tier": "URBAN REIGN",
+   "verts": 77032,
+   "tris": 49442,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "ur-stage030",
+   "name": "UR Arena 030",
+   "tier": "URBAN REIGN",
+   "verts": 34873,
+   "tris": 20757,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "ur-stage031",
+   "name": "UR Arena 031",
+   "tier": "URBAN REIGN",
+   "verts": 46941,
+   "tris": 28017,
+   "assetClass": "real-obj-vertex",
+   "crowd": false,
+   "lighting": true,
+   "textures": "MISSING 0/6 vertex colours only"
+  },
+  {
+   "id": "nm-raw",
+   "name": "RAW IS WAR",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_raw",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-smackdown",
+   "name": "SMACKDOWN",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_smackdown",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-royal-rumble",
+   "name": "ROYAL RUMBLE",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_royal_rumble",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-wrestlemania",
+   "name": "WRESTLEMANIA",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_wrestlemania",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-king-of-the-ring",
+   "name": "KING OF THE RING",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_king_of_the_ring",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-summerslam",
+   "name": "SUMMERSLAM",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_summerslam",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-survivor-series",
+   "name": "SURVIVOR SERIES",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_survivor_series",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-backlash",
+   "name": "BACKLASH",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_backlash",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-armageddon",
+   "name": "ARMAGEDDON",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_armageddon",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-no-mercy",
+   "name": "NO MERCY",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_no_mercy",
+   "ropes": true,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-cage",
+   "name": "STEEL CAGE",
+   "tier": "WWF NO MERCY",
+   "glb": "arena_cage",
+   "ropes": true,
+   "cage": true,
+   "assetClass": "real-glB",
+   "crowd": true,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-bar",
+   "name": "BACKSTAGE: BAR",
+   "tier": "WWF NO MERCY",
+   "glb": "backstage_bar_lounge",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-boiler-room",
+   "name": "BACKSTAGE: BOILER ROOM",
+   "tier": "WWF NO MERCY",
+   "glb": "backstage_boiler_room",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-hallway",
+   "name": "BACKSTAGE: HALLWAY",
+   "tier": "WWF NO MERCY",
+   "glb": "backstage_hallway",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-locker-room",
+   "name": "BACKSTAGE: LOCKER ROOM",
+   "tier": "WWF NO MERCY",
+   "glb": "backstage_locker_room",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-parking-lot",
+   "name": "BACKSTAGE: PARKING LOT",
+   "tier": "WWF NO MERCY",
+   "glb": "backstage_parking_lot",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  },
+  {
+   "id": "nm-lobby-glb",
+   "name": "LOBBY",
+   "tier": "WWF NO MERCY",
+   "glb": "lobby",
+   "ropes": false,
+   "cage": false,
+   "assetClass": "real-glB",
+   "crowd": false,
+   "lighting": true,
+   "textures": "vertex colours (ROM)"
+  }
+ ]
+}
