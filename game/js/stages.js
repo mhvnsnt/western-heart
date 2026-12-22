@@ -127,6 +127,7 @@ export async function preloadStage(stageId) {
       def.glb ? warm('glb', () => warmFetch(resolveAssetCandidates(def.glb)[0])) : Promise.resolve(),
       def.map ? warm('map', () => warmFetch(def.map)) : Promise.resolve(),
       def.pano ? warm('pano', () => warmFetch(def.pano)) : Promise.resolve(),
+      ...(def.props || []).map(([f]) => warm('prop:' + f, () => warmFetch('assets/stages/cape-beach/' + f))),
     ]);
     const out = { stage: def.id, warmed, failed };
     if (typeof window !== 'undefined') {
@@ -315,6 +316,9 @@ export const STAGES = [
     floor: { kind: 'stone', tint: '#a89a90', repeat: 30, platformTint: '#b5a498', platformRepeat: 7 },
     swatch: ['#120e33', '#ff7a3c'],
     builder: 'shrine',
+    // Real held bitmap (2026-12-21): Eastern Mind teardown shrine room
+    // E_RM1_b000_580x326.png, same pano route as the other canon lands.
+    pano: 'assets/stages/eastern-mind/shrine/pano.png',
     associatedFighters: ['phantom', 'diablo'],
     // Stage-break lane (Tekken floor break): cracked crypt seal at center —
     // a heavy slam shatters it and the fight drops to the crypt below.
@@ -344,6 +348,11 @@ export const STAGES = [
     floor: { kind: 'dark', tint: '#1a2a1e', repeat: 24, platformTint: '#223a28', platformRepeat: 6 },
     swatch: ['#031008', '#3ae060'],
     builder: 'tongnou',
+    // Real held bitmap (2026-12-21): Eastern Mind prologue D_ROCK_b000
+    // mountain-head island, on a wide pano shell BEHIND the giant head
+    // (head centre z=-58 r=18, so the shell sits at r=85, never occluding).
+    pano: 'assets/stages/eastern-mind/tong-nou/pano.png',
+    panoRadius: 85, panoHeight: 34, panoY: 12,
     associatedFighters: ['diablo'],
   },
   {
@@ -569,6 +578,9 @@ export const STAGES = [
     floor: { kind: 'dark', tint: '#5a3a24', repeat: 24, platformTint: '#6a452a', platformRepeat: 6 },
     swatch: ['#1c1226', '#ffc890'],
     builder: 'capehouse',
+    // Real room geometry (2026-12-21): Blender GLB export of the held
+    // cape-jones living_room.blend (owner-locked palette, recliner empty).
+    glb: 'assets/stages/cape-house/living-room.glb',
     associatedFighters: ['cyborgx'],
     // Music coordination (music lane owns game/data/music-library.json):
     // pool id the Ghost Surf Rock rotation set is tagged with.
@@ -579,7 +591,7 @@ export const STAGES = [
     // stages/cape-house/STAGE-SPEC.md is 7.0 x 6.0 m (show-room scale).
     // If the user corrects the reading to literal room bounds, dims is a
     // one-line change — the set dressing does not move.
-    source: { show: 'Cape Jones 3D show', spec: 'stages/cape-house/STAGE-SPEC.md', blend: 'mhvnsnt/cape-jones:3d-assets/living_room.blend', glbPending: 'stages/cape-house/living-room.glb' },
+    source: { show: 'Cape Jones 3D show', spec: 'stages/cape-house/STAGE-SPEC.md', blend: 'mhvnsnt/cape-jones:3d-assets/living_room.blend', glb: 'game/assets/stages/cape-house/living-room.glb' },
   },
   {
     id: 'cape-jones-halloween-beach', name: 'HALLOWEEN BEACH', tier: 'CAPE JONES',
@@ -606,12 +618,22 @@ export const STAGES = [
     floor: { kind: 'sand', tint: '#7a6278', repeat: 26, platformTint: '#8a7088', platformRepeat: 6 },
     swatch: ['#241038', '#ff8a3a'],
     builder: 'capebeach',
+    // Real CC0 beach prop GLBs (2026-12-21, 3dassets.dev Beach Surf and
+    // Paddle Kit, CC0 1.0; see docs/ARENA5-ROSTER-GATE-20261221.md).
+    // [file, x, z, rotY, scale] — metres, origin at ground contact.
+    props: [
+      ['lifeguard-tower.glb', -14, -11, 0.5, 1],
+      ['stocked-surfboard-rack.glb', 11, -8, -0.4, 1],
+      ['beach-umbrella.glb', -8, -6, 0, 1],
+      ['sand-castle.glb', 7.5, -4.5, 0.3, 1],
+      ['longboard-surfboard.glb', 4, -7, 0.2, 1],
+    ],
     associatedFighters: ['cyborgx'],
     // Music coordination: NEW id the music lane must tag with the same
     // Ghost Surf Rock rotation set (Ghost Surf Rock first, interchange
     // tracks rotating around it) + modes ['battle'] for fight rotation.
     musicStageId: 'cape-jones-halloween-beach',
-    source: { reference: 'Malakor dark fantasy (TikTok visual reference: hooded figures, floating eyes, medieval mysticism, cosmic horror, deep purple + blue palettes, alchemical/occult symbols)', pack: 'reodesuxz Low Poly Beach Lifeguard & Boardwalk Pack (itch.io, GLB, free for commercial use, no attribution required)' },
+    source: { reference: 'Malakor dark fantasy (TikTok visual reference: hooded figures, floating eyes, medieval mysticism, cosmic horror, deep purple + blue palettes, alchemical/occult symbols)', pack: '3dassets.dev Beach Surf and Paddle Kit (CC0 1.0, GLB props in game/assets/stages/cape-beach/)' },
   },
 ];
 
@@ -762,6 +784,9 @@ STAGES.push({
   floor: { kind: 'dark', tint: '#8a8aa8', repeat: 40, platformTint: '#6a6a8a', platformRepeat: 8 },
   swatch: ['#050510', '#ff3a2a'],
   builder: 'sunra',
+  // Real sky body already held/wired in the builder; named on the def
+  // (2026-12-21) so preload + the arena denominator count it.
+  glb: 'assets/stages/sunra/mars-sky.glb',
   homeFighters: 'Sun Rā, Kevin',
   associatedFighters: ['sun-ra', 'baek'],
   // God Molecule canon: per-land musical palettes + continuous music across
@@ -981,13 +1006,14 @@ function buildBase(g, def, api) {
       // the art reads at a sane scale instead of one stretched wrap.
       panoTex.wrapS = THREE.RepeatWrapping;
       // panoCropTop: fraction of the bitmap's top edge to drop (v=1 is the top row).
-      panoTex.repeat.set(3, 1 - (def.panoCropTop || 0));
+      panoTex.repeat.set(def.panoRepeat || 3, 1 - (def.panoCropTop || 0));
+      const panoR = def.panoRadius || 30;
       const pano = new THREE.Mesh(
-        new THREE.CylinderGeometry(30, 30, 10, 48, 1, true),
+        new THREE.CylinderGeometry(panoR, panoR, def.panoHeight || 10, 48, 1, true),
         new THREE.MeshBasicMaterial({ map: panoTex, side: THREE.BackSide, fog: false,
           ...(def.panoCropTop ? { color: _hex(def.panoTint || '#ffffff') } : {}) })
       );
-      pano.position.y = 3.5; g.add(pano);
+      pano.position.y = def.panoY != null ? def.panoY : 3.5; g.add(pano);
     } catch (e) {
       stageAssetError(def, 'pano', def.pano, e);
     }
@@ -1762,45 +1788,70 @@ async function buildT7Glb(g, def, api) {
    the light-flicker gag rig lands) — no figure is ever seated there.
    Real geometry upgrade: cape-jones living_room.blend export to
    stages/cape-house/living-room.glb (pending; see design doc). */
-function buildCapeHouse(g, def, api) {
+async function buildCapeHouse(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
+  // Real room GLB (living_room.blend export, character/ceiling/exterior
+  // shell excluded): normalized to a 16-wide set, back wall z=-11. On success the procedural v1 set hides;
+  // on failure the error is LOUD (stageAssetError) and the v1 set stays.
+  const proc = new THREE.Group(); g.add(proc);
+  if (def.glb) {
+    try {
+      const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb);
+      const room = gltf.scene;
+      const bbox = new THREE.Box3().setFromObject(room);
+      const size = bbox.getSize(new THREE.Vector3());
+      // Measured export bbox 7.2 x 3.1 x 8.7 m (room + hall): scale to a
+      // 16-wide set (walls near the 8.4 wallDistance), floor just under
+      // the platform, back wall at z=-11 so the room floor runs under
+      // the fighters to z~+8. Eye-checked export render in proof/.
+      const k = 16 / Math.max(size.x, 0.001);
+      room.scale.setScalar(k);
+      const c = bbox.getCenter(new THREE.Vector3());
+      room.position.set(-c.x * k, -bbox.min.y * k - 0.02, -11 - bbox.min.z * k);
+      room.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      g.add(room);
+      proc.visible = false;
+    } catch (e) {
+      stageAssetError(def, 'glb', def.glb, e);
+    }
+  }
   const wallMat = new THREE.MeshStandardMaterial({ color: 0x2a1e2e, roughness: 0.95 });
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(30, 7, 0.6), wallMat);
-  backWall.position.set(0, 3.5, -9); g.add(backWall);
+  backWall.position.set(0, 3.5, -9); proc.add(backWall);
   for (const sx of [-1, 1]) {
     const side = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 14), wallMat);
-    side.position.set(sx * 12, 3.5, -2); g.add(side);
+    side.position.set(sx * 12, 3.5, -2); proc.add(side);
   }
   const sofaMat = new THREE.MeshStandardMaterial({ color: 0x4a2a3a, roughness: 1 });
   const sofa = new THREE.Mesh(new THREE.BoxGeometry(5, 1.1, 2), sofaMat);
-  sofa.position.set(-8.5, 0.55, -7.2); g.add(sofa);
+  sofa.position.set(-8.5, 0.55, -7.2); proc.add(sofa);
   const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(5, 1.4, 0.5), sofaMat);
-  sofaBack.position.set(-8.5, 1.4, -8.1); g.add(sofaBack);
+  sofaBack.position.set(-8.5, 1.4, -8.1); proc.add(sofaBack);
   const tableMat = new THREE.MeshStandardMaterial({ color: 0x3a2418, roughness: 0.9 });
   const table = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.15, 1.2), tableMat);
-  table.position.set(-8.5, 0.55, -5.4); g.add(table);
+  table.position.set(-8.5, 0.55, -5.4); proc.add(table);
   // CRT TV portal prop (cape-jones tools/crt-tv/ reference): dark shell,
   // glowing screen that flickers — the way in through the TV.
   const tvMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.6 });
   const tv = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.0, 1.4), tvMat);
-  tv.position.set(8.5, 1.4, -7.6); g.add(tv);
+  tv.position.set(8.5, 1.4, -7.6); proc.add(tv);
   const screenMat = new THREE.MeshBasicMaterial({ color: 0x9a7aff });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.5), screenMat);
-  screen.position.set(8.5, 1.45, -6.88); g.add(screen);
+  screen.position.set(8.5, 1.45, -6.88); proc.add(screen);
   const tvLight = new THREE.PointLight(0x9a7aff, 14, 16, 2);
   tvLight.position.set(8.5, 1.6, -6); g.add(tvLight);
   // LED wash strip along the back wall (canon living-room LED wash).
   const ledMat = new THREE.MeshBasicMaterial({ color: 0x7a4aff });
   const led = new THREE.Mesh(new THREE.BoxGeometry(20, 0.12, 0.12), ledMat);
-  led.position.set(0, 5.6, -8.65); g.add(led);
+  led.position.set(0, 5.6, -8.65); proc.add(led);
   const ledLight = new THREE.PointLight(0x7a4aff, 10, 22, 2);
   ledLight.position.set(0, 4.5, -6); g.add(ledLight);
   // Recliner: EMPTY, stage-right edge. Never seat a figure here.
   const recMat = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 1 });
   const recliner = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 1.4), recMat);
-  recliner.position.set(10.5, 0.45, -4.5); recliner.rotation.y = -0.5; g.add(recliner);
+  recliner.position.set(10.5, 0.45, -4.5); recliner.rotation.y = -0.5; proc.add(recliner);
   const recBack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.4), recMat);
-  recBack.position.set(10.8, 1.0, -5.1); recBack.rotation.y = -0.5; g.add(recBack);
+  recBack.position.set(10.8, 1.0, -5.1); recBack.rotation.y = -0.5; proc.add(recBack);
   updaters.push((dt, t) => {
     const fl = 0.8 + Math.sin(t * 9) * 0.12 + Math.sin(t * 23) * 0.08;
     tvLight.intensity = 14 * fl;
@@ -1819,8 +1870,26 @@ function buildCapeHouse(g, def, api) {
    accents + grinning lanterns carry the fun against the dark sky.
    Real-asset upgrade: open-source beach prop GLBs (see design doc);
    the eye texture is the game's own makeEyeTexture (marketplace eyes). */
-function buildCapeBeach(g, def, api) {
+async function buildCapeBeach(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
+  // Real CC0 prop GLBs (def.props): tower/rack/umbrella/castle/board on
+  // the sand. Halloween layer (hooded figures, eyes, lanterns, bats,
+  // locked purple sky) stays on top. Failures are LOUD per prop.
+  const proc = new THREE.Group(); g.add(proc);
+  let propsLoaded = 0;
+  for (const [file, x, z, ry, sc] of def.props || []) {
+    try {
+      const gltf = await loadGlbCandidates(new GLTFLoader(), 'assets/stages/cape-beach/' + file);
+      const prop = gltf.scene;
+      prop.position.set(x, 0, z); prop.rotation.y = ry || 0;
+      prop.scale.setScalar(sc || 1);
+      prop.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      g.add(prop); propsLoaded++;
+    } catch (e) {
+      stageAssetError(def, 'prop', 'assets/stages/cape-beach/' + file, e);
+    }
+  }
+  if (propsLoaded) proc.visible = false;
   const waterMat = new THREE.MeshStandardMaterial({ color: 0x1a1440, roughness: 0.25, metalness: 0.1 });
   const water = new THREE.Mesh(new THREE.PlaneGeometry(90, 16), waterMat);
   water.rotation.x = -Math.PI / 2; water.position.set(0, 0.02, -20); g.add(water);
@@ -1851,13 +1920,13 @@ function buildCapeBeach(g, def, api) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.6, 0.12),
       new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 }));
     b.position.set(-6 + i * 6, 1.1, -6.5 - (i % 2) * 0.8);
-    b.rotation.set(-0.25, (i - 1) * 0.3, 0.12); g.add(b);
+    b.rotation.set(-0.25, (i - 1) * 0.3, 0.12); proc.add(b);
   });
   const castleMat = new THREE.MeshStandardMaterial({ color: 0x5a4666, roughness: 1 });
   const castle = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.4, 8), castleMat);
-  castle.position.set(7.5, 0.7, -4.5); g.add(castle);
+  castle.position.set(7.5, 0.7, -4.5); proc.add(castle);
   const castleTop = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.0, 8), castleMat);
-  castleTop.position.set(7.5, 1.9, -4.5); g.add(castleTop);
+  castleTop.position.set(7.5, 1.9, -4.5); proc.add(castleTop);
   // Jack-o-lanterns: grinning orange, flickering — the Halloween fun.
   const lampMat = new THREE.MeshStandardMaterial({ color: 0xff7a1a, emissive: 0xff5a00, emissiveIntensity: 1.4, roughness: 0.8 });
   const lamps = [];
@@ -2086,7 +2155,7 @@ async function buildSunRa(g, def, api) {
   const eyeLight = new THREE.PointLight(0xff3a22, 25, 40, 2);
   eyeLight.position.set(0, 31.75, -40.4); // owner 2026-10-19: raised 25% on Y with the glow g.add(eyeLight);
   try {
-    const gltf = await loadGlbCandidates(new GLTFLoader(), 'assets/stages/sunra/mars-sky.glb');
+    const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb || 'assets/stages/sunra/mars-sky.glb');
     marsHead = gltf.scene;
     // normalize: fit head height to ~11 units, center it on MARS_POS
     const bbox = new THREE.Box3().setFromObject(marsHead);
