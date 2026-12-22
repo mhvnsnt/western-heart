@@ -13,8 +13,7 @@ Pantera method. Data-only checks, no game code executed:
   jul nightwolf julia/): every move references a clip; 21 bones, unit quats.
 - wire.json where present (jac/jin): contacts points at throws/contacts.json.
 - unwired-15 join registry: 15 characters, row counts and joined counts match
-  its totals, every row carries anim_lookup_key and UNMAPPED anim status (no
-  graph base held for any of the 15; nothing substituted).
+  its totals, every row carries anim_lookup_key and UNMAPPED anim status (Dec22 bake: graph bases baked+gated 15/15; WH assignment owner-owed, nothing substituted).
 Full FK contact/facing measurement: proof/tekken7-roster-wave7-dec21/gate.json.
 Exit 1 on any broken reference.
 """
@@ -84,10 +83,10 @@ def main():
         rows += len(c["moves"]); joined += c["joined_exact_notation"]
         unique += c["joined_unique"]; named += c["joined_unique_named"]
         if len(c["moves"]) != c["rows"]: errors.append(f"{slug} rows {len(c['moves'])} != {c['rows']}")
-        if c["graph_base_held"] or c["t7_moves_wired"]: errors.append(f"{slug} claims held/wired")
+        if not c["graph_base_held"] or c["t7_moves_wired"]: errors.append(f"{slug} bake/assignment state wrong (Dec22 bake: base held, WH wiring owner-owed)")
         for r in c["moves"]:
             if not r.get("anim_lookup_key"): errors.append(f"{slug} row {r.get('row')} no anim_lookup_key"); break
-            if r.get("anim_status") != "UNMAPPED_NO_GRAPH_BASE_HELD":
+            if r.get("anim_status") != "GRAPH_BASE_BAKED_WH_ASSIGNMENT_OWED":
                 errors.append(f"{slug} row {r.get('row')} anim_status {r.get('anim_status')}"); break
     t = join["totals"]
     if (rows, joined, unique, named) != (t["join_rows"], t["joined_exact_notation"], t["joined_unique"], t["joined_unique_named"]):
