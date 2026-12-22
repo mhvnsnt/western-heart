@@ -1697,9 +1697,12 @@ async function buildURStage(g, def, api) {
         stageAssetError(def, 'atlas', def.map, e);
       }
     }
-    if (!mat) mat = new THREE.MeshBasicMaterial({
+    // Lit material: unlit vertex-color basic rendered as a flat white void
+    // in proof (2026-12-21 eye-check). Standard shading gives the decoded
+    // geometry depth until original PPK textures land (0/6, see handoff).
+    if (!mat) mat = new THREE.MeshStandardMaterial({
       vertexColors: !!geo.getAttribute('color'),
-      color: _hex(def.panoTint),
+      color: _hex(def.panoTint), roughness: 0.95, metalness: 0,
       side: THREE.DoubleSide, fog: true,
     });
     const shell = new THREE.Mesh(geo, mat);
