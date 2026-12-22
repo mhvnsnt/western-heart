@@ -47,7 +47,7 @@ ok(debrisFadeOpacity(1.4, 1.4) === 1 && debrisFadeOpacity(0.7, 1.4) === 0.5,
   'glow fade window 1.4 s');
 const breaks = src('game/js/stagebreaks.js');
 ok(breaks.includes('debrisFadeOpacity(d.life)'), 'debris uses the fade');
-ok(breaks.includes('debrisFadeOpacity(minLife)'), 'shards use the fade');
+ok(breaks.includes('debrisFadeOpacity(minLife, 1.8)'), 'shards use the fade');
 ok(breaks.includes('def._glowT = 1.4') && breaks.includes('def._glow.visible = false'),
   'breach glow fades out and hides (not permanent)');
 ok(!breaks.includes('life / 0.6') && !breaks.includes('minLife / 0.6'),
