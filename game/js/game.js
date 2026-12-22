@@ -231,6 +231,7 @@ export class Game {
     // Lane 4: stage selection drives arena, collision bounds, spawns.
     const stage = getStage(stageId || 'shrine');
     setArenaLimit(stage.dims.wallDistance); this._arenaLimit = stage.dims.wallDistance;
+    if (this.arena && this.arena.setArenaLimit) this.arena.setArenaLimit(stage.dims.wallDistance);
     // Wrestling rules: on a real ring stage (No Mercy ropes,
     // stages.js: mat +-3.64 m, posts/ropes at +-3.95 m, wall
     // 5.2 m) the ropes are the rope-break line and beyond them
@@ -258,7 +259,17 @@ export class Game {
     // their real data. Modules come via lazy.js (loadspeed-safe).
     const msApi = await lazy.movesets();
     this._msApi = { playedMoveset: msApi.playedMoveset, getFighterMoveset: msApi.getFighterMoveset };
-    this._stageFx = { setArenaLimit, setGroundY };
+    // Wall break extends the bound through this fx: fighter clamp,
+    // game._arenaLimit AND the fight camera must all move together,
+    // or the camera stays behind the breach with debris covering the
+    // fighters (2026-12-22 smooth-match wall-break occlusion).
+    this._stageFx = {
+      setArenaLimit: (v) => {
+        setArenaLimit(v); this._arenaLimit = v;
+        if (this.arena && this.arena.setArenaLimit) this.arena.setArenaLimit(v);
+      },
+      setGroundY,
+    };
     if (!this.stageBreaks) this.stageBreaks = new StageBreaks(this);
     if (!this.rage) this.rage = new RageSystem(this);
     if (!this.soulurge) this.soulurge = new SoulUrge(this);
