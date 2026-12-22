@@ -4,7 +4,7 @@
 
 **32 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 8 · ⏳ running: 1 · ⚔️ conflicted: 23** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 32 are drafts)
 
-_Generated 2026-12-22 20:15 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 20:19 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,8 +16,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1977](https://github.com/mhvnsnt/western-heart/pull/1977) Wall-break occlusion follow-up: camera-lane fade + smooth proof + board (lane 2) | ready | mhvnsnt / `lane/wall-break-menu-touch-20261222` | `61cf8ae` | `main` | ✅ | ✅ | ✅ | ✅ | 5✅ 6⏳ | mergeable (unstable) | 2026-12-22 20:14 UTC |
-| 🔴 failing | [#1979](https://github.com/mhvnsnt/western-heart/pull/1979) Roster rig fixes (lane 1, item 7): clean 19/83=22.9% at 60Hz | ready | mhvnsnt / `lane/roster-rig-fixes-20261222` | `c07be23` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 1❌ 5⏳ | mergeable (blocked) | 2026-12-22 20:15 UTC |
+| ⏳ running | [#1977](https://github.com/mhvnsnt/western-heart/pull/1977) Wall-break occlusion follow-up: camera-lane fade + smooth proof + board (lane 2) | ready | mhvnsnt / `lane/wall-break-menu-touch-20261222` | `cf9df44` | `main` | ✅ | ✅ | ✅ | ✅ | 4✅ 7⏳ | mergeable (unstable) | 2026-12-22 20:18 UTC |
+| 🔴 failing | [#1979](https://github.com/mhvnsnt/western-heart/pull/1979) Roster rig fixes (lane 1, item 7): clean 19/83=22.9% at 60Hz | ready | mhvnsnt / `lane/roster-rig-fixes-20261222` | `c07be23` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 1❌ 4⏳ | mergeable (unstable) | 2026-12-22 20:15 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1714](https://github.com/mhvnsnt/western-heart/pull/1714) Hair fit v6: straight REFIT6B crown coverage; afro gate closure (no ship) | ready | mhvnsnt / `claude/hair-fit-v6-20261110` | `c6d4234` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-11-10 07:16 UTC |
