@@ -1,0 +1,22 @@
+name: roster-arena-gate
+on: [pull_request, workflow_dispatch]
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node test/roster-cleanliness-gate.mjs --static
+      - run: node test/arena-gate.mjs --static
+      - run: node --test test/arena-roster-gate.test.mjs
+  dynamic:
+    # Self-hosted Oracle A1 GPU lane; never slow CPU (TOP LAWS 1-2)
+    runs-on: [self-hosted, oracle-gpu]
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - run: WH_GPU_LANE=oracle node test/roster-cleanliness-gate.mjs --dynamic
+      - run: WH_GPU_LANE=oracle node test/arena-gate.mjs --dynamic
+      - uses: actions/upload-artifact@v4
+        with: { name: roster-arena-gate-proof, path: proof/roster-cleanliness/ }
