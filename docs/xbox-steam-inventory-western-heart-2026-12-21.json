@@ -4,7 +4,7 @@
   "source": "main-chat verified inventory relayed 2026-12-21 02:58 CST; no sign-ins in this lane",
   "base_main": "01b2574c314d7e01c633395aba85c4c1dcaf071c",
   "doc": "docs/XBOX-STEAM-INVENTORY-WESTERN-HEART-2026-12-21.md",
-  "doc_sha256": "d69198314d8501144081a3b38cfe0b2ef3f4f737927b52870eac2181f6b5d335",
+  "doc_sha256": "3a174ea756ea5e15da2e34ba81a720451225d127692c123ada383a09ad972267",
   "cross_repo_registry": {
     "repo": "mhvnsnt/Bannon-game",
     "path": "docs/XBOX_STEAM_MODDING_REGISTRY_2026-12-20.md",
@@ -28,6 +28,17 @@
       "edition": "Ultimate",
       "supplies": "striking/grappling/clinch/ground systems reference",
       "state": "owned_verified_no_held_retail_files_extraction_unverified"
+    },
+    {
+      "title": "TEKKEN 8",
+      "edition": "Standard (owner 2026-12-21 22:51 CST: just bought on Xbox, Standard so far; will get the pass another way later)",
+      "dlc_pass_characters": "not_owned_yet",
+      "supplies": "moves/animations, characters, arenas/stages, Heat/engager systems reference; roster/moveset expansion beyond Tekken 7 base",
+      "state": "owned_verified_xbox_standard_files_not_in_hand_encrypted_no_readable_install_held",
+      "extraction_routes": [
+        "tekken8_modding_community_ue5_pak_fmodel_style",
+        "readable_owned_copy_install_via_main"
+      ]
     },
     {
       "title": "Game Pass",
@@ -95,7 +106,8 @@
     "firepro_wrestling_empire_systems",
     "gang_beasts_physics_feel",
     "street_fighter_pack_parts",
-    "game_pass_catalogue_sweep"
+    "game_pass_catalogue_sweep",
+    "tekken8_xbox_standard_moves_characters_arenas"
   ],
   "blockers": {
     "sign_ins": "main chat only",
@@ -124,5 +136,11 @@
       "XXXSL"
     ],
     "sign_ins": "saved sign-ins via main/browser, no own sign-in homework"
+  },
+  "addendum_2251_cst": {
+    "tekken8_xbox": "owned 2026-12-21, Standard edition so far",
+    "tekken8_pass": "not owned yet; owner will get the pass another way later; DLC/pass characters not owned yet",
+    "tekken8_state": "owned_not_in_hand_xbox_encrypted_no_readable_install_held",
+    "base_main_at_update": "3b39ed671144fb6f4bc5bb3a57679401f94fff14"
   }
 }

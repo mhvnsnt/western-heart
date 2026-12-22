@@ -29,6 +29,7 @@ that is not verified in a repo with manifest/hash/read-back.
 | WWE 2K26 | Monday Night War Edition + Season/Ringside packs 1-6 + Street Fighter pack | Wrestling systems: paired grapple/strike banks, ring/arena/crowd, create-a-fighter parts, entrances, referee logic reference | Owned on Xbox; retail files NOT in hand from Xbox copy. Held 2K material lives in owner repos (below). Extraction route is PC/Steam copy + CakeTools/CakeView per Bannon registry, or already-held banks. |
 | GTA VI | Ultimate | World/layout reference: Leonida layout, stage/world dressing reference, Save Garage catalogue/schema | Owned on Xbox. Held material = saves/layout/catalogue/schema only; 0 RAGE code/meshes/animation clips held. Xbox package is encrypted; no readable RPF9 archive held. |
 | UFC 6 | Ultimate | Striking/grappling reference: clinch, takedown, ground game, stamina/health systems reference | Owned on Xbox; no held retail files verified in repos. Frostbite extraction (Frosty/FMT) unverified for UFC until tested against an owned install. |
+| TEKKEN 8 | Standard edition (owner 2026-12-21 22:51 CST: just bought on Xbox, Standard so far; will get the pass another way later — DLC/pass characters NOT owned yet) | Next-gen fighting supply/reference: moves/animations, characters, arenas/stages, and Heat/engager systems reference for Western Heart roster/moveset expansion beyond the Tekken 7 base | Owned on Xbox (Standard); owned is not in hand — Xbox install is encrypted, no readable install or T8 files held in any repo. Extraction route: Tekken 8 modding-community tools/data (UE5 pak / FModel-style routes) and/or a readable owned-copy install supplied via main; never claim T8 meshes/clips pulled until verified in a repo with manifest/hash/read-back. DLC characters not owned yet — do not plan on pass content until the owner confirms the pass is acquired. |
 | Game Pass Ultimate | subscription, active to Jan 12, 2027; Series X on account | Access route to additional titles while subscribed | Active to 2027-01-12 per owner addendum 03:01 CST. Subscription access is not ownership and not files in hand. |
 
 ### Steam
@@ -51,6 +52,25 @@ Main chat already broadcast this inventory + saved-browser access to So Real,
 God Molecule, Cape Jones, Western Heart, Bannon, M-Endorphin and XXXSL.
 Western Heart lane uses saved sign-ins via main/browser; no own sign-in
 homework in this lane.
+
+## Update 2026-12-21 22:51 CST — TEKKEN 8 Xbox Standard owned
+
+Owner bought TEKKEN 8 on Xbox on 2026-12-21. Edition is **Standard so far**;
+the owner will get the pass another way later, so **DLC/pass characters are
+not owned yet** — no agent may list pass characters/content as owned or plan
+extraction of them until the owner confirms the pass is acquired.
+
+Western Heart mapping: moves/animations and characters (roster/moveset
+expansion beyond the Tekken 7 base, incl. any T8-only fighters in the
+Standard roster), arenas/stages reference, and Heat/engager systems
+reference. Honest state: **owned, not in hand** — the Xbox install is
+encrypted and no readable T8 install, meshes, or animation clips are held in
+any owner repo. Extraction routes when needed: (1) Tekken 8 modding-community
+tools/data (UE5 pak / FModel-style extraction routes the community uses),
+landed with manifest/hash/read-back; (2) a readable owned-copy install
+supplied via main chat. Xbox copy alone does not yield files. Tekken 7
+remains the wired base (board item 3, 35/35 graph bases gated); T8 is a
+supply/reference addition, not a base swap, until the owner directs one.
 
 ## Already held / wireable for Western Heart (verified paths, 2026-12-21)
 
@@ -113,6 +133,12 @@ homework in this lane.
    once a PC extraction route exists. Blocker: same as #2.
 10. **Game Pass catalogue sweep** for other fighting/wrestling titles while
     subscribed. Route: main-chat library check. Blocker: main-chat session.
+11. **TEKKEN 8 (Xbox Standard, owned 2026-12-21) moves/characters/arenas**
+    as expansion supply beyond the Tekken 7 base. Route: modding-community
+    UE5 pak/FModel-style extraction and/or readable owned-copy install via
+    main, gated under the locked Pantera standard before wiring. Blocker:
+    Xbox install encrypted, no readable files held; DLC/pass characters not
+    owned yet (pass to be gotten another way later, per owner).
 
 ## Rules carried with this inventory
 
