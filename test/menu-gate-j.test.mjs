@@ -1,0 +1,55 @@
+// Lane J (2026-12-21): menus/modes gate 6/6 + roster gate 84/84.
+// Run from repo root: node test/menu-gate-j.test.mjs
+import { readFileSync, existsSync } from 'node:fs';
+import { MENU_GATE_SURFACES, SILENT_MENU_SLOTS, checkSilentSlots, continueCountdown, evaluateMenuGate } from '../game/js/menu-gate-j.js';
+import { AnnouncerDirector, ANNOUNCER_COOLDOWN_MS } from '../game/js/announcer.js';
+import { FULL_ROSTER } from '../game/js/roster-full.js';
+
+let fails = 0;
+const ok = (c, m) => { console.log((c ? '  ok: ' : '  FAIL: ') + m); if (!c) fails++; };
+const src = (p) => existsSync(p) ? readFileSync(p, 'utf8') : '';
+
+// --- Menus 6/6: denominator named, every route real in the shipped game ---
+ok(MENU_GATE_SURFACES.length === 6, 'menu denominator is exactly 6 surfaces');
+const index = src('game/index.html'), modes = src('game/js/modes.js'), mainmenu = src('game/js/mainmenu.js');
+const routeExists = (r) => index.includes(`id="${r}"`) || modes.includes(r) || mainmenu.includes(r);
+for (const s of MENU_GATE_SURFACES.slice(0, 5))
+  ok(routeExists(s.route), `surface ${s.id} route ${s.route} exists in game`);
+ok(modes.includes('_arcadeContinue()') && modes.includes("'CONTINUE?'") && modes.includes("'GAME OVER'"),
+  'continue/game-over flow in modes.js');
+const cd = continueCountdown(10);
+ok(cd.ticks.join(',') === '10,9,8,7,6,5,4,3,2,1,0' && cd.endTitle === 'GAME OVER',
+  'visible CONTINUE countdown ticks 10..0 to GAME OVER');
+
+// --- The 6th surface: 7 silent announcer slots, silence + pickup ---
+ok(SILENT_MENU_SLOTS.length === 7, '7 silent menu slots named');
+for (const slot of SILENT_MENU_SLOTS)
+  ok(slot in ANNOUNCER_COOLDOWN_MS, `slot ${slot} wired in announcer cooldown table`);
+const played = [];
+const director = new AnnouncerDirector({ play: (c) => played.push(c.id), stop: () => {} });
+director.pools = { fight: [{ id: 'fight-1', file: 'fight', durationSec: 1 }] };
+const check = checkSilentSlots(director);
+ok(check.silentOk, 'all 7 slots silent with no pool (no fake voice/TTS)');
+ok(check.pickupOk, 'all 7 slots pick up a recorded clip via same trigger, no code change');
+ok(played.length === 7 && played.every((id) => id.startsWith('gate-pickup-')),
+  'pickup clips are the only plays; nothing fake shipped in pools after');
+ok(SILENT_MENU_SLOTS.every((s) => !director.pools[s]), 'gate pools restored after check');
+
+const gate = evaluateMenuGate({ routeExists, director });
+ok(gate.label === '6/6', `menu gate evaluates ${gate.label}`);
+
+// --- Roster gate: 84/84 selectable on main (byou/zen in) ---
+ok(FULL_ROSTER.length === 84, `roster entries ${FULL_ROSTER.length}/84`);
+const ids = new Set(FULL_ROSTER.map((f) => f.id));
+ok(ids.size === 84, 'roster ids unique 84/84');
+ok(ids.has('byou') && ids.has('zen'), 'byou and zen in roster');
+ok(FULL_ROSTER.every((f) => f.model), 'every fighter has a model 84/84');
+const noMoveset = FULL_ROSTER.filter((f) => !f.moveset).map((f) => f.id);
+ok(noMoveset.join(',') === 'madelyn', `moveset field 83/84, named gap: ${noMoveset.join(',')} (lane D models lane)`);
+const select = src('game/js/select-screen.js');
+const hidden = (select.match(/SELECT_HIDDEN = new Set\(\[([\s\S]*?)\]\)/) || [, ''])[1];
+ok(!hidden.includes("'byou'") && !hidden.includes("'zen'"), 'byou/zen not in SELECT_HIDDEN (selectable)');
+ok(!/baker/i.test([...ids].join(' ')), 'Baker absent from roster');
+
+console.log(fails ? `menu-gate-j: ${fails} FAIL` : 'menu-gate-j: all ok (menus 6/6, roster 84/84)');
+process.exit(fails ? 1 : 0);

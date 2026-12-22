@@ -1,0 +1,29 @@
+  ok: menu denominator is exactly 6 surfaces
+  ok: surface character-select route screen-select exists in game
+  ok: surface choose-fighter-style route screen-vssetup exists in game
+  ok: surface versus route screen-vssetup exists in game
+  ok: surface ladder route mode-arcade exists in game
+  ok: surface continue-game-over route screen-modewin exists in game
+  ok: continue/game-over flow in modes.js
+  ok: visible CONTINUE countdown ticks 10..0 to GAME OVER
+  ok: 7 silent menu slots named
+  ok: slot final-round wired in announcer cooldown table
+  ok: slot game-over wired in announcer cooldown table
+  ok: slot champion wired in announcer cooldown table
+  ok: slot character-select wired in announcer cooldown table
+  ok: slot stage-select wired in announcer cooldown table
+  ok: slot versus wired in announcer cooldown table
+  ok: slot match-point wired in announcer cooldown table
+  ok: all 7 slots silent with no pool (no fake voice/TTS)
+  ok: all 7 slots pick up a recorded clip via same trigger, no code change
+  ok: pickup clips are the only plays; nothing fake shipped in pools after
+  ok: gate pools restored after check
+  ok: menu gate evaluates 6/6
+  ok: roster entries 84/84
+  ok: roster ids unique 84/84
+  ok: byou and zen in roster
+  ok: every fighter has a model 84/84
+  ok: moveset field 83/84, named gap: madelyn (lane D models lane)
+  ok: byou/zen not in SELECT_HIDDEN (selectable)
+  ok: Baker absent from roster
+menu-gate-j: all ok (menus 6/6, roster 84/84)
