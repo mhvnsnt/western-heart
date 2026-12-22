@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { getStage, buildStage, disposeStage } from './stages.js';
-import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance } from './fight-camera-math.js';
+import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance, occlusionOpacityCap, pointSegmentDistance } from './fight-camera-math.js';
 // Per-stage color grade (worker 27 lighting rig): tone-mapping exposure +
 // bloom strength from the stage's lighting.grade block. Serves the bible's
 // "luminous darkness" — each land gets its own grade.
@@ -99,7 +99,12 @@ export class Arena {
       }
       this._stage = built;
       this._nearClipOn = false;
+      this._occluders = [];
       built.group.traverse((o) => {
+        if (o.userData && o.userData.occluder && o.material) {
+          for (const m of [].concat(o.material)) { m.transparent = true; }
+          this._occluders.push(o);
+        }
         if (!o.userData || !o.userData.nearClip || !o.material) return;
         for (const m of [].concat(o.material)) m.clippingPlanes = [this._nearClip];
         this._nearClipOn = true;
@@ -260,6 +265,21 @@ export class Arena {
       this.camera.lookAt(this._camRig.centerX - ox, this._lookY, 0);
     } else {
       this.camera.lookAt(this.camera.position.x - ox, this._lookY, 0);
+    }
+    // Stage-prop occlusion fade: flagged props (shrine pillar ring)
+    // between camera and fight centre fade to a ghost instead of
+    // covering the fighters after a wall break moves the fight past
+    // the authored wall (2026-12-22 frames f01575/f01600).
+    if (this._occluders && this._occluders.length && fighterA && fighterB && this._camRig) {
+      const cx = this.camera.position.x, cz = this.camera.position.z;
+      const tx = this._camRig.centerX;
+      for (const o of this._occluders) {
+        const d = pointSegmentDistance(o.position.x, this._lookY, o.position.z,
+          cx, this._lookY, cz, tx, this._lookY, 0);
+        const cap = occlusionOpacityCap(d, 1.7);
+        for (const m of [].concat(o.material)) m.opacity = cap;
+        o.visible = cap > 0.13;
+      }
     }
   }
 

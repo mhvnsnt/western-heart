@@ -1325,10 +1325,16 @@ function buildParFang(g, def, api) {
   const capMat = new THREE.MeshStandardMaterial({ color: 0xc0a060, emissive: 0x6a4a1a, emissiveIntensity: 0.8, roughness: 0.6 });
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2 + Math.PI / 8, r = 12.5;
-    const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pilMat);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pilMat.clone());
     p.position.set(Math.cos(a) * r, 3.5, Math.sin(a) * r);
-    p.castShadow = true; p.receiveShadow = true; g.add(p);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 1.6), capMat);
+    p.castShadow = true; p.receiveShadow = true;
+    // Occlusion-fade candidate: after a wall break the fight/camera
+    // move past the authored wall into the pillar ring (r=12.5) and a
+    // front pillar covered both fighters (2026-12-22 frames
+    // f01575/f01600). Arena fades flagged props in the camera lane.
+    p.userData.occluder = true; g.add(p);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 1.6), capMat.clone());
+    cap.userData.occluder = true;
     cap.position.set(Math.cos(a) * r, 7.2, Math.sin(a) * r); g.add(cap);
   }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(7.6, 0.07, 8, 64),
