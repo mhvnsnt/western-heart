@@ -4,7 +4,7 @@
 
 **31 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 8 · ⏳ running: 1 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 31 are drafts)
 
-_Generated 2026-12-22 16:40 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 16:41 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,8 +16,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1973](https://github.com/mhvnsnt/western-heart/pull/1973) AGENT_COMMS: auto-land runner merged 11 held landing PRs (2026-12-22) | ready | mhvnsnt / `auto-land-comms-20261222` | `b7cb61c` | `main` | ⏳ | ⏳ | ✅ | ⏳ | 3✅ 6⏳ | mergeable (blocked) | 2026-12-22 16:39 UTC |
-| 🔴 failing | [#1972](https://github.com/mhvnsnt/western-heart/pull/1972) Byou/demonio exact-hosted loader workaround (lane 4, item 7) | ready | mhvnsnt / `lane/byou-demonio-exact-hosted-20261222` | `642a610` | `main` | ✅ | ✅ | ✅ | ❌ | 4✅ 6⏳ | mergeable (blocked) | 2026-12-22 16:38 UTC |
+| ⏳ running | [#1973](https://github.com/mhvnsnt/western-heart/pull/1973) AGENT_COMMS: auto-land runner merged 11 held landing PRs (2026-12-22) | ready | mhvnsnt / `auto-land-comms-20261222` | `b7cb61c` | `main` | ✅ | ✅ | ✅ | ✅ | 5✅ 4⏳ | mergeable (unstable) | 2026-12-22 16:39 UTC |
+| 🔴 failing | [#1972](https://github.com/mhvnsnt/western-heart/pull/1972) Byou/demonio exact-hosted loader workaround (lane 4, item 7) | ready | mhvnsnt / `lane/byou-demonio-exact-hosted-20261222` | `642a610` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 4⏳ | mergeable (blocked) | 2026-12-22 16:38 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1714](https://github.com/mhvnsnt/western-heart/pull/1714) Hair fit v6: straight REFIT6B crown coverage; afro gate closure (no ship) | ready | mhvnsnt / `claude/hair-fit-v6-20261110` | `c6d4234` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-11-10 07:16 UTC |
