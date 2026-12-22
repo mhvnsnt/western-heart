@@ -45,7 +45,7 @@ test('No Mercy dedupe: one registration per arena', () => {
 
 test('crowd: held ROM sprites wired for ring arenas', () => {
   assert.match(stages, /function buildCrowd/);
-  assert.match(stages, /if \(def\.ropes\) buildCrowd/);
+  assert.match(stages, /if \(def\.crowd\) buildCrowd/);
   for (const f of ['crowd-front-1-frame-1.png', 'crowd-front-1-frame-2.png',
     'crowd-middle-1-left-frame-1.png', 'crowd-back-row-3-frame-2.png']) {
     // Sparse CI checkout may not materialise game/assets: fall back to

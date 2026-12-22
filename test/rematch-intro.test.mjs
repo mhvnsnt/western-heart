@@ -19,7 +19,7 @@ const modes = readFileSync(join(root, 'game/js/modes.js'), 'utf8');
 const main = readFileSync(join(root, 'game/js/main.js'), 'utf8');
 
 // The routing rule that caused the bug stays explicit in main.js.
-ok(main.includes("if (opts.mode !== 'versus' || opts.skipStage)"),
+ok(main.includes("if ((opts.mode !== 'versus' && opts.mode !== 'wrestling') || opts.skipStage)"),
   'startFightViaStage: versus without skipStage goes to arena select');
 // Resume path turns a carried stage into skipStage.
 ok(modes.includes('opts.stage = resume.stage; opts.skipStage = true;'),

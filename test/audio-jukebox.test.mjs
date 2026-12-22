@@ -145,7 +145,9 @@ ok(ann.clips.length >= 104 && ann.clips.every((c) => c.status === 'recorded' && 
   'all announcer clips are owner-recorded with files (2026-12-21 pack, grows with batches)');
 ok(['double-ko', 'time-up', 'draw'].every((t) => have.has(t)),
   'double-ko/time-up/draw now recorded (owner batches 70-121)');
-ok((ann.toRecord || []).some((x) => x.trigger === 'final-round' && x.status === 'not-yet-recorded'),
+ok((ann.toRecord || []).some((x) => x.trigger === 'final-round' && !x.file &&
+    (x.status === 'not-yet-recorded' || x.status === 'recorded-owner-confirmed-clip-not-located')) &&
+  !(ann.pools && ann.pools['final-round'] && ann.pools['final-round'].length),
   'final-round remains an honest to-record slot, no fake audio');
 
 // ---- 5. Surgical-edit text checks ----

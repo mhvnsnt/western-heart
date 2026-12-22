@@ -34,7 +34,25 @@ async function page(breakModule) {
   // M1 core roster hides CI's checked-out light fighters; ?roster=all keeps
   // the same cards this test has always tapped (core-set.js).
   await p.goto(BASE + '/game/index.html?roster=all');
-  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 30000 });
+  // Tekken title flow (menu-flow-t7): PRESS START covers the menu until
+  // a tap/key. Tap it like a player, then the menu items are visible.
+  try {
+    await p.waitForSelector('#screen-title.active', { state: 'visible', timeout: 15000 });
+    await p.tap('#screen-title');
+    await p.waitForTimeout(500);
+  } catch { /* no title screen in this build */ }
+  try {
+    await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
+  } catch (e) {
+    const diag = await p.evaluate(() => ({
+      ready: document.readyState,
+      menu: (() => { const e = document.getElementById('screen-menu'); return e ? getComputedStyle(e).display + '/' + e.className : 'missing'; })(),
+      overlays: [...document.querySelectorAll('body > div')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.id || e.className).slice(0, 12),
+    })).catch(() => null);
+    console.log('BOOT FAIL diag:', JSON.stringify(diag));
+    await p.screenshot({ path: `${SHOTS}/00-boot-fail.png` }).catch(() => {});
+    throw e;
+  }
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   // Diagnostic: record every delegated data-action click so a dead tap can be
   // distinguished from a tap whose handler never ran.
@@ -60,6 +78,15 @@ async function hitCheck(p, tag) {
   }
   console.log(`${tag}: ${items.length} items, ${items.filter(i => i.hit).length} tappable`);
   await p.screenshot({ path: `${SHOTS}/${tag}.png` });
+}
+// Smooth match proof capture (owner item 2): stepped 30fps frames +
+// meta.json into SHOTS/smooth, uploaded with the shots artifact.
+// Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
+if (process.env.WH_SMOOTH_CAPTURE === '1') {
+  try {
+    const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
+    await runSmoothCapture(b, BASE, SHOTS);
+  } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
 }
 let p = await page(false);
 await hitCheck(p, '01-menu');

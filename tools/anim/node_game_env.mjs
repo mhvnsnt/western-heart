@@ -23,6 +23,18 @@ register('data:text/javascript,' + encodeURIComponent(hooks));
 
 const g = globalThis;
 if (!g.window) g.window = g;
+if (!g.Image) {
+  // GLTFLoader's ImageLoader for models with external texture files
+  // (the bf-* roster): Node has no Image, and the gate/clay path does
+  // not decode textures, so a 1x1 stub that loads immediately is exact
+  // for geometry/animation measurement. Without it every bf-* fighter
+  // errored 'Image is not defined' in the roster dynamic gate.
+  g.Image = class Image {
+    constructor() { this.width = 1; this.height = 1; this._src = ''; }
+    set src(v) { this._src = v; queueMicrotask(() => this.onload && this.onload()); }
+    get src() { return this._src; }
+  };
+}
 if (!g.localStorage) {
   const s = {};
   g.localStorage = { getItem: k => (k in s ? s[k] : null), setItem: (k, v) => { s[k] = String(v); }, removeItem: k => { delete s[k]; } };

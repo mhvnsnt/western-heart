@@ -15,7 +15,7 @@ const index = src('game/index.html'), modes = src('game/js/modes.js'), mainmenu 
 const routeExists = (r) => index.includes(`id="${r}"`) || modes.includes(r) || mainmenu.includes(r);
 for (const s of MENU_GATE_SURFACES.slice(0, 5))
   ok(routeExists(s.route), `surface ${s.id} route ${s.route} exists in game`);
-ok(modes.includes('_arcadeContinue()') && modes.includes("'CONTINUE?'") && modes.includes("'GAME OVER'"),
+ok(modes.includes('_arcadeContinue(') && modes.includes("'CONTINUE?'") && modes.includes("'GAME OVER'"),
   'continue/game-over flow in modes.js');
 const cd = continueCountdown(10);
 ok(cd.ticks.join(',') === '10,9,8,7,6,5,4,3,2,1,0' && cd.endTitle === 'GAME OVER',

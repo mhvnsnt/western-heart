@@ -76,12 +76,12 @@ test('both arenas use standard WH fight bounds and spawns', () => {
   }
 });
 
-test('zero external-asset keys: no obj/glb/pano/map, so no arena-asset 404 is possible in v1', () => {
-  for (const id of [HOUSE, BEACH]) {
-    const block = defBlock(id);
-    for (const key of ['obj:', 'glb:', 'pano:', 'map:']) {
-      assert.ok(!block.includes(key), `${id} must not name a ${key} asset in v1`);
-    }
+test('real-asset keys wired (item 5, 2026-12-21): house names the living-room GLB, beach stays builder props', () => {
+  assert.match(defBlock(HOUSE), /glb: 'assets\/stages\/cape-house\/living-room\.glb'/,
+    'cape-jones-arena names the held living_room.blend GLB export');
+  for (const key of ['obj:', 'pano:', 'map:']) {
+    assert.ok(!defBlock(HOUSE).includes(key), `${HOUSE} must not name a ${key} asset`);
+    assert.ok(!defBlock(BEACH).includes(key), `${BEACH} must not name a ${key} asset`);
   }
 });
 

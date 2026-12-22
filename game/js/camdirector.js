@@ -38,6 +38,13 @@ export class WHCamDirector {
     this.camera = camera;
     this.controls = new mod.default(camera, domElement);
     this.controls.smoothTime = 0.35;
+    // Opt-in means OFF until takeOver(): camera-controls defaults to
+    // enabled, and integration.js pumps update(dt) every frame, so an
+    // enabled-but-idle director rewrote the camera to its initial
+    // pose (0,1.8,7) after every fight-camera update — the fight
+    // camera never tracked the fighters (measured 2026-12-21 smooth
+    // capture: cam fixed at [0,1.8,7] while _camRig.centerX moved).
+    this.controls.enabled = false;
     this.ready = true;
     return this;
   }
