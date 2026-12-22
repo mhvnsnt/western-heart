@@ -68,6 +68,15 @@ ok(main.includes("querySelectorAll('.t7f-screen.active')"),
 const flow = src('game/js/menu-flow-t7.js');
 ok(flow.includes("!_params.has('quick')") && flow.includes("!_params.has('demo')"),
   'autostart ?quick=/?demo= skips PRESS START title');
+// Flow tap root (CI diag 2026-12-22): pad A button covered
+// #confirm-fighter centre (301,815 at 390x844). Footer reserve.
+const flowCss = src('game/menu-flow-t7.css');
+ok(flowCss.includes('#screen-select .hints-bar{margin-bottom:172px}'),
+  'select footer reserves pad height (confirm tappable)');
+ok(flowCss.includes('#screen-stage .select-footer{margin-bottom:172px}'),
+  'stage footer reserves pad height (FIGHT tappable)');
+ok(src('game/ui_sources.json').includes('"game/js/menu-flow-t7.js"'),
+  'menu-flow-t7.js listed in ui_sources (ui-sources gate)');
 
 if (fail) { console.error(fail + ' failures'); process.exit(1); }
 console.log('wall-break-occlusion: all ok');
