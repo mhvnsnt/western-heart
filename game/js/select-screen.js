@@ -497,6 +497,7 @@ export function createSelectScreen(deps) {
   const SELECT_HIDDEN = new Set([
     'jin_soul',
     'doc-frank-machine-shop',
+    'madelyn', // test rig (morphs/bones/joints/keys), not a roster fighter — owner 2026-12-22
 
   ]);
   // Milestone 1 (2026-10-29) showed the core 8 by default; the owner

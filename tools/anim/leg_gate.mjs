@@ -86,31 +86,73 @@ export function captureBind(model, L) {
   model.updateMatrixWorld(true);
   _frameRef = null;
   let { left, fwd } = bodyFrame(L);
-  // Prefer the foot MESH over toe bones (some rigs place ToeBase behind the ankle): vertices skinned to the feet,
-  // relative to the ankle bones, point where the body faces.
-  const mf = new THREE.Vector3(), v = new THREE.Vector3(), feet = new Set();
-  for (const s2 of ['L', 'R']) if (L[s2]) { feet.add(L[s2].foot); if (L[s2].toe) feet.add(L[s2].toe); }
-  for (const m of meshes) {
-    const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, p = g.attributes.position;
-    if (!si || !sw || !sw.getComponent) continue;
-    for (let i = 0; i < p.count; i += 2) for (let k = 0; k < 4; k++) {
-      if (sw.getComponent(i, k) < 0.5) continue;
-      const b = m.skeleton.bones[si.getComponent(i, k)];
-      if (!feet.has(b)) continue;
-      const ankle = (L.L && (b === L.L.foot || b === L.L.toe)) ? L.L.foot : L.R.foot;
-      v.fromBufferAttribute(p, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld);
-      mf.add(v.sub(wp(ankle)));
+  // Mesh facing (2026-12-22 roster rig lane): weighted vote along
+  // the toe direction's dominant horizontal axis, snapped to that
+  // axis. Instance facing is axis-aligned by construction
+  // (model-facing table applies half/quarter turns), and a diagonal
+  // fwd tilts left off the hinge axis so the shin-twist measure
+  // explodes at deep bend. Cues, each measured flipping somewhere:
+  //  - toe-bone direction (weight 2): behind the ankle on koreshi /
+  //    rave (template skeleton in a -Z mesh), where it alone
+  //    reported every knee bending backward;
+  //  - foot-weighted vertex centroid (weight 1): behind the ankle
+  //    on bf-* template rigs (bf-cody mf z=-16.7, toe bones and
+  //    rendered feet +Z) and diablo/burger;
+  //  - foot-weighted extent asymmetry (weight 1): toes reach
+  //    further than heels, but flips on pantera/diablo/charger.
+  // Toe weight 2 keeps diablo/bf-cody/pantera correct; centroid +
+  // extent together outvote a backward toe joint (koreshi). A
+  // genuinely backward mesh flips toe and centroid and still fails.
+  const toeCue = flat(fwd.clone());
+  if (toeCue.lengthSq() > 1e-8 && L.L && L.R) {
+    const axis = Math.abs(toeCue.z) >= Math.abs(toeCue.x) ? 'z' : 'x';
+    // Instance-space prior: assets.js turns every mesh to face +Z,
+    // so +Z gets two votes; a backward mesh must outvote it with
+    // toe + centroid + extent all pointing backward.
+    let vote = 2 * Math.sign(toeCue[axis]) + (axis === 'z' ? 2 : 0);
+    const feet = new Set();
+    for (const s2 of ['L', 'R']) if (L[s2]) { feet.add(L[s2].foot); if (L[s2].toe) feet.add(L[s2].toe); }
+    const pts = { L: [], R: [] }, v = new THREE.Vector3();
+    const toeLen = Math.max(1e-6, wp(L.L.toe).distanceTo(wp(L.L.foot)));
+    for (const m of meshes) {
+      const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, p = g.attributes.position;
+      if (!si || !sw || !sw.getComponent || !p) continue;
+      const step = Math.max(1, Math.floor(p.count / 60000));
+      for (let i = 0; i < p.count; i += step) for (let k = 0; k < 4; k++) {
+        if (sw.getComponent(i, k) < 0.5) continue;
+        const b = m.skeleton.bones[si.getComponent(i, k)];
+        if (!feet.has(b)) continue;
+        const side = (b === L.L.foot || b === L.L.toe) ? 'L' : 'R';
+        v.fromBufferAttribute(p, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld);
+        v.sub(wp(L[side].foot));
+        if (v.length() < 4 * toeLen) pts[side].push(v[axis]);
+      }
     }
+    let cen = 0, ext = 0, n = 0;
+    for (const side of ['L', 'R']) {
+      const vals = pts[side].sort((a, b) => a - b);
+      if (vals.length < 10) continue;
+      cen += vals.reduce((a, b) => a + b, 0); n += vals.length;
+      ext += vals[Math.floor(vals.length * 0.99)] + vals[Math.floor(vals.length * 0.01)];
+    }
+    if (n >= 20 && cen !== 0) vote += Math.sign(cen);
+    if (ext !== 0) vote += Math.sign(ext);
+    const sign = vote >= 0 ? 1 : -1;
+    fwd = axis === 'z' ? new THREE.Vector3(0, 0, sign) : new THREE.Vector3(sign, 0, 0);
+    left = new THREE.Vector3(0, 1, 0).cross(fwd).normalize();
   }
-  if (flat(mf).lengthSq() > 1e-8) { fwd = flat(mf); left = new THREE.Vector3(0, 1, 0).cross(fwd).normalize(); }
-  const ref = {};
+  const ref = { fwd: fwd.clone(), left: left.clone() };
   if (L.hips) _frameRef = fwd.clone().applyQuaternion(wq(L.hips).invert());
   for (const s of ['L', 'R']) {
     const g = L[s]; if (!g) continue;
     const loc = (b, v) => v.clone().applyQuaternion(wq(b).invert());
     const footDir = g.toe ? wp(g.toe).sub(wp(g.foot)) : fwd.clone();
+    // A toe joint placed behind the ankle (template skeleton in a turned
+    // mesh) is not where the foot points: the mesh facing is. Using the
+    // backward toe direction reported planted feet as toes-backward.
+    const footFwd = (flat(footDir).lengthSq() && flat(footDir).dot(fwd) > 0) ? flat(footDir) : fwd;
     ref[s] = { upLeft: loc(g.up, left), legLeft: loc(g.leg, left), footLeft: loc(g.foot, left), upFwd: loc(g.up, fwd),
-      footFwdLocal: loc(g.foot, flat(footDir).lengthSq() ? flat(footDir) : fwd) };
+      footFwdLocal: loc(g.foot, footFwd) };
   }
   return ref;
 }
@@ -137,10 +179,15 @@ export function measure(model, L, ref) {
     // comes from the feet, not from bone names). Measured from bone rotations and positions only.
     const flexSign = thighAxis.clone().cross(shinAxis).dot(thighLeft);
     const kneeBack = bend > 25 && flexSign < -0.25 * Math.sin(bend * Math.PI / 180) ? bend : 0;
-    // toes backward: only judged on a planted leg (shin within 30 deg of vertical), against the hips' forward
+    // toes backward: only judged on a planted, FLAT foot (shin within
+    // 30 deg of vertical and foot pitch within ~15 deg of horizontal),
+    // against the hips' forward. A toe-off foot points down-back by
+    // gait design (retsu/diablo/burger walk f0: toe behind ankle,
+    // heel raised, foot pitched ~25 deg) and is not toes-backward.
     const footFwd = r.footFwdLocal.clone().applyQuaternion(wq(g.foot));
     const planted = Math.abs(shinAxis.y) > Math.cos(30 * Math.PI / 180);
-    const toes = planted ? flat(footFwd).dot(fwd) : 1;
+    const flatFoot = Math.abs(footFwd.y) < 0.26;
+    const toes = planted && flatFoot ? flat(footFwd).dot(fwd) : 1;
     res[s] = { shinTwist, ankle, kneeBack, bend, toes };
   }
   return res;

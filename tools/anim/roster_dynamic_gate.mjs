@@ -17,7 +17,7 @@
        carried by hips rotation) dot hips travel direction; walking
        backward (facing away from velocity) fails
    Usage:
-     node tools/anim/roster_dynamic_gate.mjs --all [--json out.json]
+     node tools/anim/roster_dynamic_gate.mjs --all [--json out.json]   (60 Hz, test rigs excluded)
      node tools/anim/roster_dynamic_gate.mjs --fighter bannon,madelyn,bf-maime
    Exit 1 when any measured fighter fails; missing clip/bank is
    reported per fighter, never silently passed. */
@@ -82,7 +82,7 @@ function findBone(model, re) {
   return hit;
 }
 
-export async function gateFighterDynamic(fx, { fps = 10, secs = 1.5, id } = {}) {
+export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) { // 60 Hz frame audit (owner 2026-12-22)
   const { inst } = fx;
   const model = inst.model;
   const L = LG.findLegs(model);
@@ -95,6 +95,18 @@ export async function gateFighterDynamic(fx, { fps = 10, secs = 1.5, id } = {}) 
   const bindEdges = edgeLens(bindTris);
   const bindAreas = bindTris.map(triArea);
   const hips = findBone(model, /^(mixamorig[:_]?)?Hips$|pelvis/i);
+  // Body forward in HIPS-LOCAL space, captured at bind (leg_gate's
+  // facing vote). Assuming hips local +Z is forward false-positived
+  // handcuff/facing on rigs whose hips rest frame differs
+  // (diablo/retsu/burger: hips local +Z posed to (0.9,0,-0.45)
+  // while wrists sit in front at +Z; pantera's frame matches).
+  let hipsFwdLocal = new THREE.Vector3(0, 0, 1);
+  if (hips && ref && ref.fwd) {
+    hipsFwdLocal = ref.fwd.clone().applyQuaternion(
+      hips.getWorldQuaternion(new THREE.Quaternion()).invert());
+  }
+  const hipsFwd = () => hipsFwdLocal.clone()
+    .applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
   const wristL = findBone(model, /LeftHand$/i), wristR = findBone(model, /RightHand$/i);
   const out = { id, sampledTris: samples.length, clips: {} };
   for (const name of ['stance', 'walkFwd', 'light']) {
@@ -126,7 +138,7 @@ export async function gateFighterDynamic(fx, { fps = 10, secs = 1.5, id } = {}) 
       if (ref) for (const fail of LG.judge(LG.measure(model, L.legs, ref))) { const k = fail.replace(/-?\d+(\.\d+)?/g, '#'); if (![...legFails].some((f) => f.replace(/-?\d+(\.\d+)?/g, '#') === k)) legFails.add(fail); }
       if (hips && wristL && wristR && name !== 'light') {
         const hp = hips.getWorldPosition(new THREE.Vector3());
-        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
+        const fwd = hipsFwd();
         fwd.y = 0; fwd.normalize();
         const wl = wristL.getWorldPosition(new THREE.Vector3());
         const wr = wristR.getWorldPosition(new THREE.Vector3());
@@ -138,7 +150,7 @@ export async function gateFighterDynamic(fx, { fps = 10, secs = 1.5, id } = {}) 
         const hp = hips.getWorldPosition(new THREE.Vector3());
         if (!hipsStart) hipsStart = hp.clone();
         hipsEnd = hp.clone();
-        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
+        const fwd = hipsFwd();
         fwd.y = 0; if (fwd.lengthSq() > 1e-8) fwdSum.add(fwd.normalize());
       }
     }
@@ -168,7 +180,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const opt = (k, d = null) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
   const { FULL_ROSTER } = await import(join(ROOT, 'game/js/roster-full.js'));
-  const ids = args.includes('--all') ? FULL_ROSTER.map((r) => r.id)
+  // Test rigs (madelyn: morphs/bones/joints/keys reference, owner
+  // 2026-12-22) are not roster fighters: excluded from --all and
+  // from the clean denominator. --fighter madelyn still measures her.
+  const ids = args.includes('--all') ? FULL_ROSTER.filter((r) => !r.testRig).map((r) => r.id)
     : (opt('--fighter') || '').split(',').filter(Boolean);
   const report = [];
   let measured = 0, clean = 0;

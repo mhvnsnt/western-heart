@@ -38,18 +38,21 @@ ok(SILENT_MENU_SLOTS.every((s) => !director.pools[s]), 'gate pools restored afte
 const gate = evaluateMenuGate({ routeExists, director });
 ok(gate.label === '6/6', `menu gate evaluates ${gate.label}`);
 
-// --- Roster gate: 84/84 selectable on main (byou/zen in) ---
-ok(FULL_ROSTER.length === 84, `roster entries ${FULL_ROSTER.length}/84`);
+// --- Roster gate: 83 fighters selectable on main (byou/zen in) ---
+// 84 entries = 83 fighters + madelyn, the morph/bone/joint/key test
+// rig (owner 2026-12-22), excluded from fighter denominators.
+const FIGHTERS = FULL_ROSTER.filter((f) => !f.testRig);
+ok(FULL_ROSTER.length === 84, `roster entries ${FULL_ROSTER.length}/84 (83 fighters + 1 test rig)`);
 const ids = new Set(FULL_ROSTER.map((f) => f.id));
 ok(ids.size === 84, 'roster ids unique 84/84');
 ok(ids.has('byou') && ids.has('zen'), 'byou and zen in roster');
-ok(FULL_ROSTER.every((f) => f.model), 'every fighter has a model 84/84');
-const noMoveset = FULL_ROSTER.filter((f) => !f.moveset).map((f) => f.id);
-ok(noMoveset.join(',') === 'madelyn', `moveset field 83/84, named gap: ${noMoveset.join(',')} (lane D models lane)`);
+ok(FIGHTERS.every((f) => f.model), 'every fighter has a model 83/83');
+const noMoveset = FIGHTERS.filter((f) => !f.moveset).map((f) => f.id);
+ok(noMoveset.length === 0, `moveset field 83/83 fighters, named gap: ${noMoveset.join(',') || 'none'}`);
 const select = src('game/js/select-screen.js');
 const hidden = (select.match(/SELECT_HIDDEN = new Set\(\[([\s\S]*?)\]\)/) || [, ''])[1];
 ok(!hidden.includes("'byou'") && !hidden.includes("'zen'"), 'byou/zen not in SELECT_HIDDEN (selectable)');
 ok(!/baker/i.test([...ids].join(' ')), 'Baker absent from roster');
 
-console.log(fails ? `menu-gate-j: ${fails} FAIL` : 'menu-gate-j: all ok (menus 6/6, roster 84/84)');
+console.log(fails ? `menu-gate-j: ${fails} FAIL` : 'menu-gate-j: all ok (menus 6/6, roster 83 fighters + 1 test rig)');
 process.exit(fails ? 1 : 0);
