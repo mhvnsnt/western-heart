@@ -91,7 +91,11 @@ test('roster: selectable denominator + rigged/animated proof per entry', () => {
   }
   console.log(`roster: ${FULL_ROSTER.length} entries, selectable ${selectable}/${FULL_ROSTER.length}, ` +
     `rigged+stance-proven ${proven}/${selectable}, named-unproven: ${named.join(',')}`);
+  // 84 entries = 83 fighters + madelyn, the morph/bone/joint/key
+  // test rig (owner 2026-12-22), excluded from moveset/dynamic
+  // denominators; selectable 84/84 unchanged, material stays.
   assert.equal(FULL_ROSTER.length, 84);
+  assert.equal(FULL_ROSTER.filter((c) => c.testRig).map((c) => c.id).join(','), 'madelyn');
   assert.equal(selectable, 84);
   assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/84`); // bf-maime bones 58 measured 2026-12-21
 });
@@ -109,5 +113,5 @@ test('roster: bannon bank + madelyn exact state', () => {
   assert.equal(man.bannon.bones, 58);
   assert.equal(man.bannon.bank, 'king');
   assert.equal(man.madelyn.bones, 170);
-  assert.equal(man.madelyn.stance, false, 'madelyn stance unproven until owner names her base');
+  assert.equal(man.madelyn.stance, false, 'madelyn is the test rig (owner 2026-12-22): no stance/base, not a roster fighter');
 });
