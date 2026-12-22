@@ -54,6 +54,8 @@ ok(!breaks.includes('life / 0.6') && !breaks.includes('minLife / 0.6'),
 
 // Wiring: break extension reaches fighter clamp + game + camera.
 const game = src('game/js/game.js');
+ok(game.includes('this.stageBreaks.update(dt)'),
+  'fight tick integrates stage-break debris (was never called: debris froze opaque forever)');
 ok(game.includes('this.arena.setArenaLimit(v)'), 'stage fx pushes extended limit to the camera');
 ok(game.includes('this._arenaLimit = v'), 'stage fx keeps game._arenaLimit current');
 const scene = src('game/js/scene.js');

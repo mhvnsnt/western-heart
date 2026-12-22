@@ -836,6 +836,11 @@ export class Game {
     // SOUL-SPIRIT TOGGLE (worker 83): drift/bob the placeholder aura.
     updateSoulSpirit(this.p1, dt);
     updateSoulSpirit(this.p2, dt);
+    // Stage-break debris/shards/glow/shimmer integrator. This call
+    // was missing entirely: break debris froze opaque at the breach
+    // forever and covered the fighters (2026-12-22 smooth-match
+    // wall-break occlusion root cause; frames f00675-f01600).
+    if (this.stageBreaks) this.stageBreaks.update(dt);
   }
 
   /* Facing-relative Tekken direction from input state: f/b/u/d + diagonals. */
