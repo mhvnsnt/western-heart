@@ -2698,7 +2698,15 @@ function sourceKneeHinges(skel, t3Clips, THREE) {
   for (const s of ['Left', 'Right']) {
     const k = axis(s + 'UpLeg', s + 'Leg', 0.95); if (k) out[s] = k;
     // ankle: a looser hinge (inversion rides along), used only to carry its flex axis onto the knee's
-    const a = k && axis(s + 'Leg', s + 'Foot', 0.7); if (a) out[s + 'Ankle'] = a;
+    const a = k && axis(s + 'Leg', s + 'Foot', 0.7);
+    // Orient the ankle axis into the knee axis's hemisphere: axis()
+    // forces x>=0 per joint independently, so a bank whose ankle
+    // hinge naturally points -x beside a +x knee hinge measured
+    // 180-offset deg of ankle twist after the A(Foot) roll
+    // (kai/star R 111-131 deg, 2026-12-22 A/B). The hinge LINE is
+    // the same; only its direction sign was untargeted.
+    if (a && a.dot(k) < 0) a.negate();
+    if (a) out[s + 'Ankle'] = a;
   }
   skel._kneeHinge = (out.Left || out.Right) ? out : null;
   return skel._kneeHinge;
@@ -2787,18 +2795,23 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
   if (_layerOn('kneeHinge')) {
     const hinge = sourceKneeHinges(skel, t3Clips, THREE);
     for (const s of ['Left', 'Right']) {
-      if (!hinge || !hinge[s] || !hinge[s + 'Ankle']) continue;
-      // Ankle remap + A(Foot) roll stay OPT-IN: measured 2026-12-22
-      // A/B at 60 Hz, enabling them regressed skull clean -> L ankle
-      // 64 deg, kai R ankle 63 -> 171 deg, star R ankle 52 -> 175 deg
-      // (eddy/bryan banks), while rin only moved L 53 / R 66. The
-      // knee hinge roll above is the measured win; the ankle axis
-      // transport needs its own derivation before it ships.
-      if (!(globalThis.__WH_RETARGET_LAYERS && (globalThis.__WH_RETARGET_LAYERS.ankleHinge === true || globalThis.__WH_RETARGET_LAYERS.ankleRoll === true))) continue;
-      if (globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)
+      if (!hinge || !hinge[s]) continue;
+      // ANKLE ROLL ON by default (2026-12-22 A/B at 60 Hz): roll
+      // A(Foot) so the target foot's left lands on the bank's KNEE
+      // hinge axis (the target rig's ankle hinge is knee-parallel).
+      // Rolling onto the bank's own ankle axis instead regressed
+      // skull/sakura clean -> 52/60 deg and left kai/star R at
+      // 68/69 deg; the knee-axis roll kept pantera/skull/sakura
+      // clean, fixed bannon R, and cut kai R 63 -> 54, star R
+      // 52 -> 57 with L unchanged (residual = source ankle flex
+      // rotating the knee axis about its own ankle axis).
+      // Opt out with __WH_RETARGET_LAYERS.ankleRoll = false.
+      // The ankle hinge REMAP (ankleQ below) stays opt-in: paired
+      // with the roll it regressed kai/star R back to 64 deg.
+      if (!(globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleRoll === false))
+        (ankleAxis = ankleAxis || {})[s] = hinge[s];
+      if (hinge[s + 'Ankle'] && globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)
         (ankleQ = ankleQ || {})[s] = new THREE.Quaternion().setFromUnitVectors(hinge[s + 'Ankle'], hinge[s]);
-      if (globalThis.__WH_RETARGET_LAYERS.ankleRoll === true)
-        (ankleAxis = ankleAxis || {})[s] = hinge[s + 'Ankle'];
     }
     const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
     for (const s of ['Left', 'Right']) {
@@ -2834,9 +2847,9 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     // the swing left it and the ankle measured twisted (46 fighters
     // in the 2026-12-21 roster gate; Rin light L 52.6 deg at 60 Hz on
     // the jin bank). Roll A(Foot) about the source toe direction so
-    // the target left lands on the bank's measured ankle hinge axis,
-    // the same construction as the knee roll above. Toe direction is
-    // unchanged; only the foot's roll follows its source hinge.
+    // the target left lands on the bank's knee hinge axis, the same
+    // construction as the knee roll above. Toe direction is
+    // unchanged; only the foot's roll follows the hinge.
     if (ankleAxis && ankleAxis[s] && A[s + 'Foot'] && src.dirs[s + 'Foot'] && src.dirs[s + 'Foot'].lengthSq
         && rig.dirs[s + 'Foot'] !== 'leg' && src.dirs[s + 'Foot'] !== 'leg') {
       const d = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();

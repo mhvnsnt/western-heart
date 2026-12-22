@@ -95,8 +95,9 @@ function makeSampler(samples) {
       g.base[slot * 3 + 1] = bm[1] * x + bm[5] * y + bm[9] * z + bm[13];
       g.base[slot * 3 + 2] = bm[2] * x + bm[6] * y + bm[10] * z + bm[14];
       for (let k = 0; k < 4; k++) {
-        const w = sw ? sw.getComponent(vi, k) : (k === 0 ? 1 : 0);
-        const b = si ? si.getComponent(vi, k) : 0;
+        // getX..getW: InterleavedBufferAttribute has no getComponent
+        const w = sw ? sw[['getX', 'getY', 'getZ', 'getW'][k]](vi) : (k === 0 ? 1 : 0);
+        const b = si ? si[['getX', 'getY', 'getZ', 'getW'][k]](vi) : 0;
         g.skinIdx[slot * 4 + k] = b; g.skinW[slot * 4 + k] = w;
         if (w !== 0) usedBones.add(b);
       }
