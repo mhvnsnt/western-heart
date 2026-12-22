@@ -368,7 +368,20 @@ export function layerOwnSlots(charId, clips, model, THREE_, instanceKey = null) 
   return clips;
 }
 
-export async function loadRealMovesets() {
+/* REMATCH LOAD (2026-12-21 lane B): memoized — a rematch used to
+   re-fetch + re-parse all 7 T3 moveset JSONs before anything else
+   could start. Same data, loaded once per page; a failed load
+   clears the memo so the next fight retries. (Restored in the
+   wrestling-completion recreate: PR #1953 merge dropped it,
+   breaking test/match-flow-menus.test.mjs on current main.) */
+let _realMovesetsP = null;
+export function loadRealMovesets() {
+  if (!_realMovesetsP) {
+    _realMovesetsP = _loadRealMovesets().then((ok) => { if (!ok) _realMovesetsP = null; });
+  }
+  return _realMovesetsP;
+}
+async function _loadRealMovesets() {
   try {
     const names = ['king', 'demonio', 'bryan', 'heihachi', 'xiaoyu', 'yoshimitsu', 'gunjack'];
     // FIX (anim audit 2026-10-19): there is no assets/demonio_moves.json —
@@ -390,8 +403,10 @@ export async function loadRealMovesets() {
       window.WH_MOVESETS[fid] = byName[msName];
     }
     console.log('[WH] Real T3 movesets loaded for 36 fighters (7 T3 sources)');
+    return true;
   } catch (e) {
     console.warn('[WH] Could not load real movesets, using fallback:', e);
+    return false;
   }
 }
 
@@ -5380,6 +5395,12 @@ export class Fighter {
       case 'walk': t3Wanted = dirSign < 0 ? 'walkBack' : 'walkFwd'; break;
       case 'block': t3Wanted = 'block'; break;
       case 'crouch': t3Wanted = this.t3actions.crouchHold ? 'crouchHold' : 'crouch'; break;
+      // Wrestling cover/lock poses (owner item 4): own held clip
+      // slots only — crouchHold sells the pin cover, grab sells
+      // the collar-and-elbow lock; IK hands land on the real
+      // defender targets game.js feeds in _wrestlingPose.
+      case 'wrestlingCover': t3Wanted = this.t3actions.crouchHold ? 'crouchHold' : 'crouch'; break;
+      case 'wrestlingLock': t3Wanted = this.t3actions.grab ? 'grab' : 'stance'; break;
       case 'victory': t3Wanted = 'win'; break;
       case 'hitstun': t3Wanted = 'hit'; break;
       case 'knockdown': t3Wanted = 'launch'; break;
@@ -5652,6 +5673,29 @@ export class Fighter {
       case 'jump': {
         const jn = Math.abs(this.vx) < 0.4 ? 'jumpUp' : (Math.sign(this.vx) === this.facing ? 'jumpFwd' : 'jumpBack');
         if (!this._playT3Once(this.t3actions[jn] ? jn : 'jumpUp', 'jump')) { this._animJump(); this._stopT3(); }
+        break;
+      }
+      case 'wrestlingCover':
+      case 'wrestlingLock': {
+        // Held-source pose geometry (wrestling-systems.js
+        // WRESTLING_POSES): clip slot + lean + two-bone IK hands
+        // on the defender targets. No target feed = clip + lean
+        // only, never a guessed contact.
+        const wp = this._wrestlingPose || {};
+        this._leanT.x = wp.lean ?? (this.state === 'wrestlingCover' ? 0.55 : 0.30);
+        const clip = this.state === 'wrestlingCover'
+          ? (this.t3actions.crouchHold ? 'crouchHold' : 'crouch')
+          : (this.t3actions.grab ? 'grab' : 'stance');
+        if (this.t3actions[clip]) this._playT3(clip, { loop: true, fade: 0.12 });
+        else this._stopT3();
+        if (this.bones && wp.handR) {
+          _v2.set(wp.handR[0], wp.handR[1], wp.handR[2]);
+          this._ik(['RightArm', 'RightForeArm'], 'RightHand', _v2, 0.95);
+        }
+        if (this.bones && wp.handL) {
+          _v2.set(wp.handL[0], wp.handL[1], wp.handL[2]);
+          this._ik(['LeftArm', 'LeftForeArm'], 'LeftHand', _v2, 0.95);
+        }
         break;
       }
       default: {
