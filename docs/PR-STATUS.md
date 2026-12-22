@@ -4,7 +4,7 @@
 
 **41 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 18 · ⏳ running: 1 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 41 are drafts)
 
-_Generated 2026-12-22 09:46 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 09:48 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1970](https://github.com/mhvnsnt/western-heart/pull/1970) Tekken 7 unwired-15 graph registry (33,071 moves held decoded) + Tekken 8 frame data 43/43 | ready | mhvnsnt / `lane/unwired15-tekken8-pull-20261222` | `018c01d` | `main` | ⏳ | ✅ | ⏳ | ⏳ | 2✅ 8⏳ | mergeable (blocked) | 2026-12-22 09:46 UTC |
+| ⏳ running | [#1970](https://github.com/mhvnsnt/western-heart/pull/1970) Tekken 7 unwired-15 graph registry (33,071 moves held decoded) + Tekken 8 frame data 43/43 | ready | mhvnsnt / `lane/unwired15-tekken8-pull-20261222` | `018c01d` | `main` | ✅ | ✅ | ✅ | ⏳ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-22 09:48 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
