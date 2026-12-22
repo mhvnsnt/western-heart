@@ -76,9 +76,9 @@ test('both arenas use standard WH fight bounds and spawns', () => {
   }
 });
 
-test('real-asset keys wired (item 5, 2026-12-21): house names the living-room GLB, beach stays builder props', () => {
-  assert.match(defBlock(HOUSE), /glb: 'assets\/stages\/cape-house\/living-room\.glb'/,
-    'cape-jones-arena names the held living_room.blend GLB export');
+test('exact asset state after #1966: house GLB pending, beach builder props', () => {
+  assert.match(defBlock(HOUSE), /glbPending: 'stages\/cape-house\/living-room\.glb'/,
+    'cape-jones-arena living-room GLB is pending, not shipped (exact state)');
   for (const key of ['obj:', 'pano:', 'map:']) {
     assert.ok(!defBlock(HOUSE).includes(key), `${HOUSE} must not name a ${key} asset`);
     assert.ok(!defBlock(BEACH).includes(key), `${BEACH} must not name a ${key} asset`);

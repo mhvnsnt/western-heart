@@ -9,10 +9,12 @@
 | # | Item | % (denominator) | Proof on main | What is still missing |
 |---|---|---|---|---|
 | 1 | Announcer | **100%** | PR #1933 merged `31375f7`; **115 unique clips / 101 unique lines / 132 uploads** after owner 14:18 CST batch (11 new unique, 0 dupes); full every-line demos plain + chain in `proof/` | Owner ear verdict on chain pending; **chain is DEFAULT ON** (owner 13:44 CST), Settings > ANNOUNCER VOICE EFFECTS off = plain original |
-| 2 | Playable match | **New smooth proof delivered, 0% owner-judged fight-proven** (stages 9/9 stage-proven incl rematch intro + DRAW, separate denominator) | `proof/western-heart-smooth-match-20261221.mp4` sha256 `0d776741…5236`: Pantera vs Tobi, Octagonal Shrine Par-Fang, 37.0s 1280x720 30fps CFR, -14.7 LUFS, 0 silence gaps >=1s at -40dB, announcer-chain clips at logged times, labeled segments + controls, eye-checked frames `proof/smooth-match-20261221/`; rejected `proof/playable-match-20261221.mp4` stays rejected | Owner judges this cut + device playtest; wall-break debris occlusion after frame ~1,125 named; rematch intro not in this cut |
+| 2 | Playable match | **New smooth proof delivered, 0% owner-judged fight-proven** (stages 9/9 stage-proven incl rematch intro + DRAW, separate denominator) | `proof/western-heart-smooth-match-20261221.mp4` sha256 `0d776741…5236`: Pantera vs Tobi, Octagonal Shrine Par-Fang, 37.0s 1280x720 30fps CFR, -14.7 LUFS, 0 silence gaps >=1s at -40dB, announcer-chain clips at logged times, labeled segments + controls, eye-checked frames `proof/smooth-match-20261221/`; rejected `proof/playable-match-20261221.mp4` stays rejected | Owner judges this cut + device playtest; wall-break occlusion fixed 2026-12-22 lane 2, new cut `proof/western-heart-smooth-match-20261222.mp4` past breach; rematch intro not in this cut |
 | 3 | Tekken 7 moves/grapples | **Graph bases gated 50/50 distinct T7 source characters** (35/35 roster waves + unwired-15 baked Dec 22: 33,071 graph moves, clips 9,272/9,274 reachable, 2 quarantined named kzm rotsm_534 + knm motbin_429 FK 1.4e-05, throw pairs 106 contacts 105 + 1 release, 60Hz gate PASS 15/15, 15 named-move reels eye-checked); overlays **50/50 fighters**; wired distinct WH fighters **36/50** (15 baked bases standalone t7-<code>, WH assignment owner-owed, feng/birodo + marduk/jotei pattern only) | `docs/TEKKEN7-UNWIRED15-BAKE-2026-12-22.md`; `game/assets/anim/t7/{ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz}/`; `proof/tekken7-unwired15-bake-dec22/{gate.json,15 reels,15 contact sheets}`; `tools/anim/t7_unwired15_bake_gate.py`; Pantera throws APPROVED untouched; Tekken 8 frame data 43/43, meshes/clips 0 | Owner WH assignment list for the 15 (pattern decision feng/birodo, marduk/jotei) then T7_MOVES wiring per UNWIRED15-JOIN.json; owner reel eye verdict; readable owned T8 install for meshes/clips |
 | 4 | Wrestling systems | **8/8 = 100%** (5 named systems + cover/lock poses + menu entry + count-out) | PR #1937 `6c69fab`; `proof/wrestling-systems-20261221.mp4`; **8/8 wrestling announcer lines recorded** (14:18 CST batch, PR #1951); completion rebased onto main `b4349b5` (arena 49/49 + Lane B + Lanes E/F merged): cover/lock poses (held M-Endorphin measured geometry + collar-elbow), real WRESTLING menu entry (one fall, wrestling rules), ring-out referee 10-count wired to recorded count-out pool; `docs/WRESTLING-COMPLETION-20261221.md`; `proof/wrestling-completion-20261221.mp4` (systems proof render, eye-checked) | Owner device playtest / in-engine visual verdict (not claimed here) |
 | 5 | Arena | **49 unique stages, duplicates 0; real-asset 49/49 (remaining 5 wired 2026-12-21: shrine/tong-nou held Eastern Mind bitmap panos, cape-jones-arena living_room.blend GLB export 1.6 MB, halloween-beach 5 CC0 prop GLBs, sunra Mars GLB named on def); fail-loud 11/11; crowd sprites on ring arenas; UR textures 6/6; NM darkness fixed** | `docs/ARENA5-ROSTER-GATE-20261221.md`; `proof/arena5-roster-gate-20261221/` renders eye-checked; gate `test/arena-roster-gate.test.mjs` | In-game capture of the 5 owed (CI workflow staged at `tools/ci/roster-dynamic-gate.yml`, install needs owner approval tap); owner eye verdict on beach props + living-room set |
+| 6 | Menus/modes | **6/6 wired, 6/6 proven (100%); menu-touch-e2e CI green 2026-12-22 lane 2 (flow + rematch)** | PR #1939 `761fdb9`; lane B `proof/match9-menus6-20261221.mp4` (ladder CONTINUE? visible countdown to GAME OVER); stage-select + match-point recorded (14:18 CST) | Remaining announcer slots silent to-record, wired no TTS (final-round, game-over, champion, character-select, versus + menu/mode names); pickup test proves recorded clip plays, no code change |
+| 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate **measured 84/84, clean 16/84 = 19.0%**, missing clips 14/83 moveset fighters (madelyn = morph/bone/joint/key test rig per owner Dec 22 10:24 CST + repo evidence, removed from moveset denominators/blockers, kept test reference, selectable 84/84 unchanged); bannon stance captured (dynamic FAIL ankle twist 53°), missing stance/walkFwd/light | `tools/anim/roster_dynamic_gate.mjs --all`; `proof/arena5-roster-gate-20261221/roster-dynamic-gate.{json,log}` per-model pass/fail; `proof/arena5-roster-gate-20261221/bannon-stance/` | Fix named dynamic defects (crush/stretch, ankle/shin twist, knee/toes backward, handcuff) + 14 missing-clip banks (zen Dural/VF5 bank not in public repo, no substitution; madelyn test rig not a moveset blocker); byou bucket upload (Worker 404) + demonio bucket re-upload (stale +75,116 B) |
 | 6 | Menus/modes | **6/6 wired, 6/6 proven (100%)** | PR #1939 `761fdb9`; lane B `proof/match9-menus6-20261221.mp4` (ladder CONTINUE? visible countdown to GAME OVER); stage-select + match-point recorded (14:18 CST) | Remaining announcer slots silent to-record, wired no TTS (final-round, game-over, champion, character-select, versus + menu/mode names); pickup test proves recorded clip plays, no code change |
 | 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate 60 Hz **measured 83/83 fighters, clean 19/83 = 22.9%** (was 16/84 = 19.0% at 10 Hz; madelyn = morph/bone/joint/key test rig per owner Dec 22, removed from moveset/dynamic denominators, kept test reference, selectable unchanged); missing clips 12/83 (zen/kinpo/waterfall/scimitar/cyborgx/michiko/bruno/slice/vainabel stance+walk+light, burger light, megami walkFwd, menajerii light); families crush/stretch 39 fighters, L ankle 34, R ankle 29, toes-back 11 reports, knee-back 3, handcuff 1; purplerain+negativo now clean via own T7 bank bind, burger stance/walk bound | `tools/anim/roster_dynamic_gate.mjs --all` (60 Hz); `proof/roster-rig-20261222/` panel + gate json/log + pantera/bannon mp4, eye-checked | Crush skin-weight cleanup to Pantera standard (39); source-exact ankle axis transport (residual 50-57 deg jin/eddy/hwoarang); bake/bind own generic banks for kinpo/waterfall/scimitar/cyborgx/michiko/bruno/slice (own T7 graph dirs held), vainabel bank, zen Dural private only; byou bucket upload (Worker 404) + demonio bucket re-upload |
 
@@ -141,3 +143,35 @@ throws/rig locked floor, announcer chain DEFAULT ON, arena real-asset 49/49).
   held frame data, Pantera-only pilot vs approved reel, roster/moves/
   announcer/arena import only if the pilot passes. Until then it blocks
   nothing and changes no plan.
+
+
+## Wall-break + menu-touch update — 2026-12-22 lane 2 (items 2/5/6)
+
+Item 2: new smooth proof `proof/western-heart-smooth-match-20261222.mp4`
+(53.5 s, 1280x720, 1605 frames, 30 fps CFR, -15.84 LUFS, sha256
+`e91f5e88…0fcd`, frames/meta `proof/smooth-match-20261222/`,
+method/eye-check in `proof/playable-match-smooth-20261221.md`
+2026-12-22 section). Pantera vs Tobi rigged/animated, wall broke
+naturally by frame 675, KO 1365, round 2 to frame 1605, fighters
+visible past breach, announcer chain audible at logged times.
+Owner-judged fight-proven stays **0%** until owner judges/playtests.
+
+Item 5 (arena/stage-break presentation): wall-break occlusion
+fixed at root — `stageBreaks.update(dt)` was never called (debris
+froze opaque forever), camera clamped at authored wall while
+bound extended past breach, permanent breach glow, wall-sized
+shard slabs, shrine pillar covering fighters past breach. Fixes:
+debris integrator wired, camera follows current arena limit,
+glow fades, 64-cell shards + fade-from-break, camera-lane
+occlusion fade for debris/shards/flagged pillars. No arena
+percentage invented: exact-state correction — after #1966 the
+cape-house GLB is `glbPending` and cape stages are
+`real-glB:false`, so the old real-asset 49/49 claim is not
+asserted by `test/arena-roster-gate.test.mjs` anymore; gate
+follows landed stage defs.
+
+Item 6: menu-touch-e2e flow/rematch timeouts fixed at root
+(title screen stayed over result intercepting REMATCH; primary
+buttons under touch pad) and CI green: flow menu -> select ->
+stage -> fight OK, rematch same pairing OK, PASS. Menus stay
+6/6 wired, 6/6 proven (100%), same denominator.

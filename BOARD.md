@@ -32,7 +32,7 @@ Note: `docs/team/TASKBOARD.md` already exists in this repo. This root `BOARD.md`
 
 | 2026-12-22 | Muse lane 3 unwired-15 + Tekken 8 pull | `game/assets/movesets/t7/UNWIRED15-GRAPH-REGISTRY.json`, `game/assets/anim/t8/T8-PULL-REGISTRY.json`, `docs/t7t8-reference/frame-data-t8-full/{miary_zo,roger_jr}.json`, `tools/anim/t7_unwired15_registry_gate.py`, `docs/TEKKEN7-UNWIRED15-TEKKEN8-PULL-2026-12-22.md`, `AGENT_COMMS.md`, progress board item 3 | Graph-source registry for 15 + T8 frame-data 43/43 + extraction pipeline; no assignment invented | Done PR #1970 merged decefbd4; bake lane follow-up Dec 22 owner yes 10:23 CST, see AGENT_COMMS unwired-15 bake row; 0 deletions |
 
-| 2026-12-22 | Muse lane 2 wall-break + menu-touch (owner yes 10:23 CST) | `game/js/{fight-camera-math,scene,game,stagebreaks,main,menu-flow-t7}.js`, `test/wall-break-occlusion.test.mjs`, `test/e2e/menu-touch.e2e.mjs`, smooth proof re-capture, board items 2/5/6, `AGENT_COMMS.md` | Wall-break debris occlusion fix + menu-touch flow/rematch timeouts fix, tests green, smooth proof past the break | In progress; 0 deletions |
+| 2026-12-22 | Muse lane 2 wall-break + menu-touch (owner yes 10:23 CST) | `game/js/{fight-camera-math,scene,game,stagebreaks,main,menu-flow-t7}.js`, `test/wall-break-occlusion.test.mjs`, `test/e2e/menu-touch.e2e.mjs`, smooth proof re-capture, board items 2/5/6, `AGENT_COMMS.md` | Wall-break debris occlusion fix + menu-touch flow/rematch timeouts fix, tests green, smooth proof past the break | Done: PR #1975 merged main 0f9687d9 + follow-up PR #1977 (occlusion fade, proof, board/comms); menu-touch PASS, smooth proof past breach; 0 deletions |
 
 ## Standing ownership (from `HANDOFF.md`, until triage says otherwise)
 

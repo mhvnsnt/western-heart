@@ -158,3 +158,55 @@ judges this cut / playtests on device.
   crypt presentation is ugly (pano underside ceiling); menu-touch
   e2e still fails after capture (flow tap/rematch timeouts — see PR);
   game-unit-tests still has a failing test (see PR checks).
+
+
+## 2026-12-22 lane 2 update: wall-break occlusion + menu-touch fixed
+
+New cut: `proof/western-heart-smooth-match-20261222.mp4`
+sha256 `e91f5e88c60e754df60cc9be5366d83bb7a74dc4cd81b862c0fb1cadb37b0fcd`,
+53.5 s, 1280x720, 1605 frames, 30/1 CFR, -15.84 LUFS integrated,
+0 silence gaps >=1 s at -40 dB. Pantera vs Tobi, Octagonal Shrine
+Par-Fang, rigged/animated (tris Pantera 48,024 / Tobi 89,140 /
+scene 139,466), HUD names/health/timer + labeled segments visible.
+Wall broke naturally in the AI fight (already broken by frame 675,
+`placed:false`; no placement trigger used in this cut), KO frame
+1365, round 2 continues to frame 1605. Announcer-chain clips at
+logged times (have-what-it-takes, round-1, fight, pay-the-price,
+aggressive-laugh, making-a-comeback, ko, killshot, round-2,
+match-to-remember, match-point) + Pantera cries; Tobi voice
+manifest still missing/silent, named not faked. Frames/meta in
+`proof/smooth-match-20261222/` (f00060 VS, f00675 break debris,
+f00825/f01065/f01245 past breach, f01365 KO, f01600 round 2;
+menu 03-stage CONFIRM clear of pad, 06-result REMATCH visible,
+07-rematch-fight). Eye-checked: both fighters visible at break
+and past breach, debris translucent/fading, pillar ghosted in
+camera lane, no title/pad overlay, no T-pose. Owner verdict still
+owed: item 2 owner-judged fight-proven stays 0% until owner
+judges/playtests.
+
+Wall-break root causes (measured across re-captures):
+1. `stageBreaks.update(dt)` was never called in the fight tick:
+   debris/shards/glow froze opaque at the breach forever.
+2. Fight camera clamped to authored wallDistance-1.2 = 7.2 while
+   fighter bound extended +4.5 to 12.9 past the breach.
+3. Breach glow plane stayed visible at opacity 0.22 forever;
+   debris/shards faded only in last 0.6 s; wall shards were
+   wall-sized slabs (26 cells over 10x3.4 m).
+4. After the break the fight/camera enter the shrine pillar ring
+   (r=12.5); a front pillar covered both fighters.
+Fixes: update(dt) wired in; camera clamps against current arena
+limit (`fightCameraWallDistance`, `Arena.setArenaLimit`); glow
+fades/hides; 64-cell shards, shorter life, fade from break;
+camera-lane occlusion cap (`occlusionOpacityCap` /
+`pointSegmentDistance`) fades debris, shards and flagged stage
+props (shrine pillars `userData.occluder`) between camera and
+fight centre. Gate: `test/wall-break-occlusion.test.mjs`.
+
+Menu-touch roots: PRESS START title (`.t7f-screen`) stayed active
+over result and intercepted REMATCH (`show()` never cleared it,
+`?quick=` never skipped title); select/stage/result primary
+buttons sat under the touch pad (confirm centre hit pad A).
+Fixes: `show()` clears `.t7f-screen.active`, autostart skips
+title, screens reserve pad height, tap diagnostics log selector /
+elementFromPoint / Playwright call log. CI menu-touch-e2e PASS:
+flow menu -> select -> stage -> fight, rematch same pairing.
