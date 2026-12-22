@@ -98,6 +98,7 @@
     "game-over": [],
     "champion": [],
     "character-select": [],
+    "spirit-select": [],
     "stage-select": [
       "stage-select-01"
     ],
@@ -3286,8 +3287,9 @@
       "id": "to-record-final-round",
       "trigger": "final-round",
       "text": "Final Round",
-      "status": "not-yet-recorded",
-      "file": null
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G (see docs/LANE-G-ANNOUNCER-SEARCH-20261221.md). Do not ask re-record; wire on location."
     },
     {
       "id": "to-record-menu-main",
@@ -3327,16 +3329,18 @@
     {
       "id": "to-record-select-fighter",
       "trigger": "character-select",
-      "text": "Select your fighter!",
-      "status": "not-yet-recorded",
-      "file": null
+      "text": "Choose your soul!",
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner canon 2026-12-21: character-select line is \"Choose your soul\" (each character is a soul), DONE/recorded. Clip bytes not located in held batches searched by Lane G; wire on location, variants may come later."
     },
     {
       "id": "to-record-versus",
       "trigger": "versus",
       "text": "Versus!",
-      "status": "not-yet-recorded",
-      "file": null
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner 2026-12-21: recorded 2-3 takes; clip bytes not located in held batches searched by Lane G. Do not ask re-record; wire all takes on location."
     },
     {
       "id": "to-record-get-ready",
@@ -3349,8 +3353,9 @@
       "id": "to-record-game-over",
       "trigger": "game-over",
       "text": "Game over",
-      "status": "not-yet-recorded",
-      "file": null
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G. Do not ask re-record."
     },
     {
       "id": "to-record-low-health",
@@ -3405,8 +3410,9 @@
       "id": "to-record-champion",
       "trigger": "champion",
       "text": "Champion!",
-      "status": "not-yet-recorded",
-      "file": null
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner 2026-12-21: already recorded; clip bytes not located in held batches searched by Lane G. Do not ask re-record."
     },
     {
       "id": "to-record-try-again",
@@ -3619,13 +3625,6 @@
       "file": null
     },
     {
-      "id": "to-record-choose-fighter-style",
-      "trigger": "character-select",
-      "text": "Choose your fighter — choose your style!",
-      "status": "not-yet-recorded",
-      "file": null
-    },
-    {
       "id": "to-record-sun-ra-cosmic",
       "trigger": "sun-ra-secret",
       "text": "(Sun Ra cosmic narrator lines — later, secret)",
@@ -3638,6 +3637,14 @@
       "text": "(holder of the games — later, secret)",
       "status": "not-yet-recorded",
       "file": null
+    },
+    {
+      "id": "to-record-spirit-select",
+      "trigger": "spirit-select",
+      "text": "Choose your spirit!",
+      "status": "recorded-owner-confirmed-clip-not-located",
+      "file": null,
+      "note": "Owner canon 2026-12-21: \"Choose your spirit\" (his version instead of choose your style), DONE/recorded; wire to style/spirit-select beat. Clip bytes not located in held batches searched by Lane G; variants may come later."
     }
   ],
   "internalCanon": "SECRET in-fiction canon (owner 2026-12-21 00:50 CST, internal only, not a public reveal): the announcer voice is secretly Sun Ra — narrator and holder of the games, the one running the game; technically Sun Ra saying all of it. More Sun Ra lines later.",

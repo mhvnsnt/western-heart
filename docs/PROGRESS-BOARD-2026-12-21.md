@@ -9,19 +9,19 @@
 | # | Item | % (denominator) | Proof on main | What is still missing |
 |---|---|---|---|---|
 | 1 | Announcer | **100%** | PR #1933 merged `31375f7`; **115 unique clips / 101 unique lines / 132 uploads** after owner 14:18 CST batch (11 new unique, 0 dupes); full every-line demos plain + chain in `proof/` | Owner ear verdict on chain pending; **chain is DEFAULT ON** (owner 13:44 CST), Settings > ANNOUNCER VOICE EFFECTS off = plain original |
-| 2 | Playable match | **PROOF INVALID — 0% fight-proven** (stages 9/9 stage-proven incl rematch intro + DRAW, not counted as fight proof) | `proof/playable-match-20261221.mp4` REJECTED owner 12:51-12:52 CST; lane B `proof/match9-menus6-20261221.mp4`+`.md` stage proof (rematch load phases 1-2ms, DRAW 2-2 fixed) | New owner-judged proof owed: rigged+animated, real-time smooth, announcer audible, labeled, rematch intro (`proof/playable-match-smooth-20261221.md`) |
-| 3 | Tekken 7 moves/grapples | **Roster waves gated 31/35 graph bases** (Pantera complete + wave 2 kum/lar/law/lei/lil/ltn + wave 3 mig/mrx/mut/nin/nsa/pan + wave 4 pau/ste/xia/yos/zaf/aki + wave 5 ann/arb/asa/ask/bob-graph/bry + wave 6 dnc/dra/edd/frv/gan/hei: wave-6 graph clips 3,830/3,830, throw contacts 43/43 pairs measured (43 with contact frames, 0 release), 197/197 throw clips, 4 remain); overlays **50/50 fighters, 8,660 moves**; wired distinct 36/50 | `docs/TEKKEN7-PANTERA-COMPLETE-2026-12-21.md`, `docs/TEKKEN7-ROSTER-WAVE2-2026-12-21.md`, `docs/TEKKEN7-ROSTER-WAVE3-2026-12-21.md`, `docs/TEKKEN7-ROSTER-WAVE4-2026-12-21.md`, `docs/TEKKEN7-ROSTER-WAVE5-2026-12-21.md`, `docs/TEKKEN7-ROSTER-WAVE6-2026-12-21.md`; `proof/tekken7-roster-wave6-dec21/` (gate.json + 6 named-move reels + contact sheets); owner approved Pantera throws 12:51 CST, method locked | Roster waves: remaining **4 graph bases** (81,275 graph moves / 35,759 reachable / 22,863 clips denominator), next hwo/jac/jin/jul; 15 T7 bases unwired in T7_MOVES (named in Pantera doc) |
-| 4 | Wrestling systems | **5/5 named systems in match** | PR #1937 `6c69fab`; `proof/wrestling-systems-20261221.mp4`; `docs/WRESTLING-SYSTEMS-20261221.md`; **8/8 wrestling announcer lines recorded** (14:18 CST batch: locked-up, pin count 1-2-3, kick-out, pinfall, rope-break, submission/he-submits, tap-out, count-out) | No cover/lock pose clips; no menu entry (flag only); count-out announcer pool recorded but ring-out count system still to build |
+| 2 | Playable match | **New smooth proof delivered, 0% owner-judged fight-proven** (stages 9/9 stage-proven incl rematch intro + DRAW, separate denominator) | `proof/western-heart-smooth-match-20261221.mp4` sha256 `0d776741…5236`: Pantera vs Tobi, Octagonal Shrine Par-Fang, 37.0s 1280x720 30fps CFR, -14.7 LUFS, 0 silence gaps >=1s at -40dB, announcer-chain clips at logged times, labeled segments + controls, eye-checked frames `proof/smooth-match-20261221/`; rejected `proof/playable-match-20261221.mp4` stays rejected | Owner judges this cut + device playtest; wall-break debris occlusion after frame ~1,125 named; rematch intro not in this cut |
+| 3 | Tekken 7 moves/grapples | **Graph bases gated 50/50 distinct T7 source characters** (35/35 roster waves + unwired-15 baked Dec 22: 33,071 graph moves, clips 9,272/9,274 reachable, 2 quarantined named kzm rotsm_534 + knm motbin_429 FK 1.4e-05, throw pairs 106 contacts 105 + 1 release, 60Hz gate PASS 15/15, 15 named-move reels eye-checked); overlays **50/50 fighters**; wired distinct WH fighters **36/50** (15 baked bases standalone t7-<code>, WH assignment owner-owed, feng/birodo + marduk/jotei pattern only) | `docs/TEKKEN7-UNWIRED15-BAKE-2026-12-22.md`; `game/assets/anim/t7/{ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz}/`; `proof/tekken7-unwired15-bake-dec22/{gate.json,15 reels,15 contact sheets}`; `tools/anim/t7_unwired15_bake_gate.py`; Pantera throws APPROVED untouched; Tekken 8 frame data 43/43, meshes/clips 0 | Owner WH assignment list for the 15 (pattern decision feng/birodo, marduk/jotei) then T7_MOVES wiring per UNWIRED15-JOIN.json; owner reel eye verdict; readable owned T8 install for meshes/clips |
+| 4 | Wrestling systems | **8/8 = 100%** (5 named systems + cover/lock poses + menu entry + count-out) | PR #1937 `6c69fab`; `proof/wrestling-systems-20261221.mp4`; **8/8 wrestling announcer lines recorded** (14:18 CST batch, PR #1951); completion rebased onto main `b4349b5` (arena 49/49 + Lane B + Lanes E/F merged): cover/lock poses (held M-Endorphin measured geometry + collar-elbow), real WRESTLING menu entry (one fall, wrestling rules), ring-out referee 10-count wired to recorded count-out pool; `docs/WRESTLING-COMPLETION-20261221.md`; `proof/wrestling-completion-20261221.mp4` (systems proof render, eye-checked) | Owner device playtest / in-engine visual verdict (not claimed here) |
 | 5 | Arena | **49 unique stages, duplicates 0; real-asset 49/49 (remaining 5 wired 2026-12-21: shrine/tong-nou held Eastern Mind bitmap panos, cape-jones-arena living_room.blend GLB export 1.6 MB, halloween-beach 5 CC0 prop GLBs, sunra Mars GLB named on def); fail-loud 11/11; crowd sprites on ring arenas; UR textures 6/6; NM darkness fixed** | `docs/ARENA5-ROSTER-GATE-20261221.md`; `proof/arena5-roster-gate-20261221/` renders eye-checked; gate `test/arena-roster-gate.test.mjs` | In-game capture of the 5 owed (CI workflow staged at `tools/ci/roster-dynamic-gate.yml`, install needs owner approval tap); owner eye verdict on beach props + living-room set |
 | 6 | Menus/modes | **6/6 wired, 6/6 proven (100%)** | PR #1939 `761fdb9`; lane B `proof/match9-menus6-20261221.mp4` (ladder CONTINUE? visible countdown to GAME OVER); stage-select + match-point recorded (14:18 CST) | Remaining announcer slots silent to-record, wired no TTS (final-round, game-over, champion, character-select, versus + menu/mode names); pickup test proves recorded clip plays, no code change |
-| 7 | Roster/models clean | **84/84 selectable = 100%**; rigged+stance-proven **82/84** (bannon stance capture owed, madelyn base unnamed by canon); clean-proven in match = **unmeasured** (dynamic gate tool + CI workflow staged, --all run owed on owner approval tap; bannon stance capture in same run; madelyn base unnamed) | `docs/ARENA-ROSTER-FINISH-20261221.md`; `tools/anim/roster_dynamic_gate.mjs`; `proof/arena-roster-finish-20261221/roster-glb-probe.json` | Run dynamic gate --all; byou bucket upload (Worker 404) + demonio bucket re-upload (stale +75,116 B) |
+| 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate **measured 84/84, clean 16/84 = 19.0%**, missing clips 14/83 moveset fighters (madelyn = morph/bone/joint/key test rig per owner Dec 22 10:24 CST + repo evidence, removed from moveset denominators/blockers, kept test reference, selectable 84/84 unchanged); bannon stance captured (dynamic FAIL ankle twist 53°), missing stance/walkFwd/light | `tools/anim/roster_dynamic_gate.mjs --all`; `proof/arena5-roster-gate-20261221/roster-dynamic-gate.{json,log}` per-model pass/fail; `proof/arena5-roster-gate-20261221/bannon-stance/` | Fix named dynamic defects (crush/stretch, ankle/shin twist, knee/toes backward, handcuff) + 14 missing-clip banks (zen Dural/VF5 bank not in public repo, no substitution; madelyn test rig not a moveset blocker); byou bucket upload (Worker 404) + demonio bucket re-upload (stale +75,116 B) |
 
 ## Item notes (exact state, nothing rounded up)
 
 1. **Announcer — 100%.** Owner recordings landed and merged (PR #1933, `31375f7`): 121 uploads → 104 unique clips → 91 unique lines, with a full every-line demo. Canon: the announcer is secretly Sun Ra running/narrating the game; the get-ready equivalent is already recorded. The only open piece is taste, not completeness: PR #1938 adds a vocal-chain A/B toggle (default OFF, plain voice default) and waits on the owner's ear verdict.
 2. **Playable match — PROOF INVALID, 0% fight-proven (owner verdict 2026-12-21 12:51-12:52 CST).** Lagging/slow, sound cutting, announcer inaudible, unrigged fighters; Pantera throws APPROVED PERFECT, locked floor. Lane B stage proof (`proof/match9-menus6-20261221.mp4`): all 9 stages incl rematch intro (load phases 1-2ms after memoize+parallel fix; first load 121s phases headless) and DOUBLE K.O. 2-2 DRAW fixed — headless sparse frames, not smoothness proof, % stays 0 fight-proven. % moves only on new owner-judged proof (`proof/playable-match-smooth-20261221.md`).
-3. **Tekken 7 moves — Pantera complete, roster waves 2+3+4+5+6 gated, waves running.** Owner approved Pantera throws Dec 21 12:51 CST (method locked, approved throws unchanged). Pantera: contacts 86/86, throws 267/267, pack 178/101, graph clips 772/772. Wave 2 (kum/lar/law/lei/lil/ltn) merged PR #1952 main c04d115 (graph clips 4,050/4,050, contacts 38/38, 176/176 throw clips, Pantera overlays/contacts restored). Wave 3 (mig/mrx/mut/nin/nsa/pan) merged PR #1954: graph clips 3,712/3,712, contacts 38/38, 169/169 throw clips. Wave 4 (pau/ste/xia/yos/zaf/aki) merged PR #1957: graph clips 4,064/4,064, contacts 52/52, 221/221 throw clips. Wave 5 (ann/arb/asa/ask/bob-graph/bry) merged PR #1958 main 623071: graph clips 3,835/3,835, contacts 37/37, 172/172 throw clips. Wave 6 (next 6 after wave 5 in per-base order; identity file-stated in stance.json): dnc Lucky Chloe 2,183/978/604 packs ryusan 132/57 throws 6/6; dra Sergei Dragunov 2,254/977/620 packs slice 78/63 throws 9/9; edd Eddy Gordo 2,316/1,044/671 packs kai 265/75,kingtyrant 264/75,star 265/75 throws 7/7; frv Master Raven 2,338/1,022/643 packs pond 112/77 throws 7/7; gan Ganryu 2,265/983/644 packs thor 25/24 throws 6/6; hei Heihachi Mishima 2,480/1,078/648 packs diablo 20/20 throws 8/8 (graph total/reachable/clips gated); wave-6 totals 13,836 graph moves / 6,082 reachable, graph clips 3,830/3,830, throw contacts measured 43/43 unique pairs (43 with contact frames, 0 release), 197/197 throw clips gated, contacts.json landed all six (none on main before), wire.json contacts wired dnc/dra/edd/frv (gan/hei already wired via ganryu/heihachi named dirs, packs gated, untouched); 6 named-move reels + contact sheets eye-checked in `proof/tekken7-roster-wave6-dec21/`. Overlays 50/50 fighters, 8,660 moves (lane3 PR #1947 overlay overwrite restored by wave 2 PR #1952); distinct T7 characters wired 36/50, 15 unwired (named in Pantera doc). Full roster denominator: 35 graph bases, 81,275 graph moves, 35,759 reachable, 22,863 unique clips; gated on main **31/35** (Pantera + waves 2+3+4+5+6), remaining **4 bases** (next hwo, jac, jin, jul), board updated per wave. No blended % across denominators.
-4. **Wrestling systems — 5/5 named systems in match:** paired grapples, pin 1-2-3 + kickout, submission/tap, rope break, announcer slots (PR #1937 `6c69fab`, `proof/wrestling-systems-20261221.mp4`). Defects carried openly: no cover/lock pose clips yet, wrestling is reachable by flag only (no menu entry), count-out exists as a slot only, and 8 wrestling announcer lines are still to-record.
+3. **Tekken 7 moves — Pantera complete, roster waves 2+3+4+5+6+7 gated, 35/35 graph bases (final).** Owner approved Pantera throws Dec 21 12:51 CST (method locked, approved throws unchanged). Pantera: contacts 86/86, throws 267/267, pack 178/101, graph clips 772/772. Wave 2 (kum/lar/law/lei/lil/ltn) merged PR #1952 (graph clips 4,050/4,050, contacts 38/38). Wave 3 (mig/mrx/mut/nin/nsa/pan) PR #1954: 3,712/3,712, contacts 38/38. Wave 4 (pau/ste/xia/yos/zaf/aki) PR #1957: 4,064/4,064, contacts 52/52. Wave 5 (ann/arb/asa/ask/bob-graph/bry) PR #1958: 3,835/3,835, contacts 37/37. Wave 6 (dnc/dra/edd/frv/gan/hei) PR #1960 main f397d8b: 3,830/3,830, contacts 43/43. Wave 7 final (identity file-stated in stance.json): hwo Hwoarang 2,426/1,083/709 packs tobi 26/26 throws 9/9; jac Jack-7 2,345/1,027/630 packs samura1 109/67 throws 13/13; jin Jin Kazama 2,227/954/601 packs demonio 76/53,rin 73/52 throws 8/8; jul Julia Chang 2,323/989/660 packs nightwolf 25/25 throws 9/9 (graph total/reachable/clips gated); wave-7 totals 9,321 graph moves / 4,053 reachable, graph clips 2,600/2,600, throw contacts measured 39/39 unique pairs (38 with contact frames, 1 release hwo nagexx15_n empty rows), 157/157 throw clips gated, contacts.json landed hwo/jac/jin (jul already on main, recomputed match within 0.0001, untouched), wire.json contacts wired jac/jin (hwo/jul already wired via hwoarang/julia named dirs, packs untouched); 4 named-move reels + contact sheets eye-checked in `proof/tekken7-roster-wave7-dec21/`. All-wave graph clips gated 22,863/22,863 (81,275 graph moves / 35,759 reachable denominator), roster gated **35/35**, 0 graph bases remain. Overlays 50/50 fighters, 8,215 INDEX moves (lane F PR #1963). Distinct T7 characters wired 36/50. The 15 unwired (claudio, devil-jin, eliza, fahkumram, feng, geese, gigas, kazumi, kazuya, kunimitsu, leo, leroy, lidia, marduk, noctis; list verified exact vs Pantera doc) have no graph base/clips held under game/assets/anim/t7/ and no WH fighter/bank assigned (feng/birodo + marduk/jotei no-file pattern decisions owed; devil-jin only via demonio variants, wired base Jin), so T7_MOVES wiring was not faked by substitution; per-move join registry `game/assets/movesets/t7/UNWIRED15-JOIN.json` landed (2,013 rows, INDEX overlay total 1,973, exact-notation join to held t7chicken frame data 868 joined / 851 unique / 548 unique named, anim_lookup_key per row, UNMAPPED_NO_GRAPH_BASE_HELD) and INDEX entries point at it. Dec 22 lane 3 correction: decoded graph source for all 15 IS held in private GRE mothead (owner Steam T7 tkdata; 33,071 graph moves, 20,750 distinct anim refs, sha256 registry `game/assets/movesets/t7/UNWIRED15-GRAPH-REGISTRY.json`); baked WH clips still 0/15. Exact unblock: owner plain yes to execute bake (fresh clone execution-risk check) + owner WH assignment, then wire per move under the locked gate. Tekken 8 frame data 43/43 chars 6,676 moves Dec 22 (Miary Zo + Roger Jr. pulled); T8 meshes/clips/arenas/readable install still 0, pipeline in `game/assets/anim/t8/T8-PULL-REGISTRY.json`. No blended % across denominators.
+4. **Wrestling systems — 8/8 = 100%:** paired grapples, pin 1-2-3 + kickout, submission/tap, rope break, announcer slots 8/8 recorded (PR #1937 `6c69fab`, PR #1951), plus cover/lock poses from held source geometry (M-Endorphin measured pin-cover gate + collar-and-elbow lock, own clip slots + IK hand targets), a real WRESTLING menu entry (Versus submenu card + classic menu button, P1→P2 pick, stage select, one fall, wrestling rules on, rematch + record), and the full ring-out count-out system (referee 10-count, re-entry reset, double count-out, pause during pin/submission, recorded count-out pool at 10). Proof: `docs/WRESTLING-COMPLETION-20261221.md`, `proof/wrestling-completion-20261221.mp4` systems render eye-checked (API route, not in-engine capture); owner device playtest verdict owed and not claimed.
 5. **Arena — ~65–70%.** 49 unique stages, 44/49 real-asset backed. The percentage is held down by hard zeros: crowd 0%, fail-loud 0% (missing assets still degrade silently to procedural — the banned path), Urban Reign textures 0/6, and the No Mercy OBJ/GLB duplication defect. **Code/proof work here is blocked on the owner's explicit yes to process/run the checkout (BOARD.md rule 6)** — audit was text/API only, no game code run.
 6. **Menus/modes — 6/6 wired, 6/6 proven (100%).** All six wired (PR #1939) and proven incl. arcade ladder CONTINUE? visible ticking countdown expiring to GAME OVER / RETRY LADDER (lane B proof). Remaining announcer slots (final-round, game-over, champion, character-select, versus) silent to-record — wired, named, no substitute voice; stage-select + match-point recorded 14:18 CST. Silent-wired = system complete; owner records later, pickup test proves clip plays with no code change.
 7. **Roster — 84/84 selectable (100%), clean-proven unmeasured.** Owner correction 2026-12-21 14:22 CST confirmed: Bayou (`byou`) + Zen were made/landed today (Lane 2, PR #1944 merged `a736425`) and are selectable; board was stale at 82/84. Re-verified on main `129cb45`: `game/js/roster-full.js` holds exactly 84 unique entries (byou, zen, demonio present); `SELECT_HIDDEN` in `game/js/select-screen.js` contains only `jin_soul` + `doc-frank-machine-shop` (neither is a roster entry) and `selectVisible` returns true, so selectable = 84/84. Byou model `roster/byou/attires/attire1/model.glb` (25,878,588 B, Pages 200) parses as GLB with 1 skin / 79 joints / 4 animations (Battle_Idle, Idle, Skill_01, Skill_03) — his own Tripo lizard-spirit body, portrait re-captured from it (`game/assets/portraits/byou.png`). Zen `roster/zen/attires/attire1/model-rigged.glb` (Worker 200, 29,237,496 B) parses with 1 skin / 73 joints / 1 animation. Demonio attire1 404 fixed: `roster/demonio/attires/attire1/model.glb` is in `OVER_CAP_REMOTE_FIRST` (`game/js/asset-config.js`), Worker first candidate returns 200 (28,793,068 B, 1 skin / 73 joints); Pages copy still 404s over the 25 MiB cap by design of the fix. Select proof `proof/03b-char-select.png` eye-checked: 84 counter + full card grid. Static gate (Lane 2): 84/84 attire-1 keys resolve/reachable, 84/84 GLB headers skin + ≥49 joints. Honest separate numbers: selectable 84/84 = 100%; dynamic cleanliness (crush/twist/handcuff/holes, facing == velocity, per fighter in match) still unmeasured — no clean % claimed. Remaining named gap: byou bucket copy upload (Worker 404 today; Pages/full-site loads him 200, non-CF hosts fall through to local/jsDelivr).
@@ -34,9 +34,9 @@ No single blended % is claimed: the seven denominators measure different things 
 
 1. **Owner device playtest + ear verdict** — play the match (item 2 ninth stage, rematch intro) and judge the vocal-chain A/B (PR #1938). One session closes two verdicts.
 2. **Owner yes to process/run the checkout** — unblocks the arena fixes (fail-loud, No Mercy dedupe, UR textures, crowd) and the whole-roster cleanliness gate (items 5 + 7) under BOARD.md rule 6.
-3. **Roster waves (item 3)** — Pantera + waves 2+3+4+5+6 gated on main (31/35); gate the remaining 4 graph bases in order (hwo/jac/jin/jul) with the locked method, named-move reel + board update per wave; wire the 15 unwired T7 bases from held graph material where identity is file-stated.
-4. **Wrestling pose clips + menu entry** — cover/lock poses and a real menu route instead of flag-only; count-out from slot to system (item 4).
-5. **Record the to-record lines** — 7 menu slots + 8 wrestling slots = 15 lines, owner voice only, no substitute TTS.
+3. **Tekken 7 unwired 15 (item 3)** — roster graph bases gated 35/35 (final, wave 7 hwo/jac/jin/jul); extract each unwired character's own T7 graph/clips (claudio, devil-jin, eliza, fahkumram, feng, geese, gigas, kazumi, kazuya, kunimitsu, leo, leroy, lidia, marduk, noctis) and owner-assign WH fighter/bank (feng/birodo, marduk/jotei pattern decisions), then wire per move from UNWIRED15-JOIN.json under the locked Pantera gate with named-move reels.
+4. ~~Wrestling pose clips + menu entry + count-out~~ — done 2026-12-21 (item 4, 8/8); owner device playtest is the remaining verdict.
+5. **Record the to-record lines** — menu slots owner-confirmed recorded, clips not yet located for Choose your soul/spirit, Versus, Final Round, Champion, Game over (wire on location, do not re-record); wrestling 8/8 + match-point + stage-select recorded 14:18 CST. No substitute TTS.
 6. **Draw wording + ladder video** — final presentation polish once the above proof lands.
 
 ## Landing note
@@ -53,9 +53,91 @@ unique clips / 101 unique lines**. Exact originals + vocal-chain renders
 landed, manifest pools/counts updated, 10 to-record slots filled.
 Director hooks: wrestling beats via `WRESTLING_ANNOUNCER` events in
 game.js, match-point in the round flow, stage-select on the stage
-screen. Count-out pool is recorded; the ring-out count system itself is
-still to build (item 4). Chain DEFAULT ON with ANNOUNCER VOICE EFFECTS
+screen. Count-out pool is recorded and the ring-out count system
+landed with the wrestling completion update below (item 4). Chain DEFAULT ON with ANNOUNCER VOICE EFFECTS
 toggle implemented per owner 13:44 CST (item 1); ear verdict remains
 the owner's. Items 1/4/6 announcer slots: wrestling 8/8 recorded,
 menu stage-select + match-point recorded, remaining menu slots named
 in item 6 above.
+
+## Wrestling completion update — 2026-12-21 (item 4)
+
+Cover/lock poses, real WRESTLING menu entry and the ring-out
+count-out system (PR #1961, rebased onto main `b4349b5` with
+arena 49/49 + Lane B menu flow + Lanes E/F preserved; Lane B `CountOut`
+helper + pose-name contract kept beside the in-match
+`tickRingOut`). Item 4 moves to **8/8 = 100%** on systems
+proof; proof video `proof/wrestling-completion-20261221.mp4`
+sha256 `8629b4280303534f160cc7b936b59079dd5e6f4f0cad84c35dbc8f7fb6073e58`
+(systems proof render, eye-checked; API route because the
+local checkout was flagged — not an in-engine capture).
+Also fixed the pre-existing game-unit failure root: Lane G
+announcer slots (Choose your soul/spirit etc.) had been
+clobbered in `announcer.json` by the 14:18 batch merge;
+restored as recorded-owner-confirmed-clip-not-located, with
+match-point/stage-select/wrestling-8 now asserted as recorded
+pools. Owner device playtest / in-engine visual verdict
+remains open and unclaimed.
+
+## Smooth match + roster dynamic gate update — 2026-12-21 lane (owner yes 22:50 CST)
+
+Item 2: new smooth proof delivered (`proof/western-heart-smooth-match-20261221.mp4`,
+37.0 s, 1280x720, 30 fps CFR, -14.7 LUFS, sha256 in
+`proof/western-heart-smooth-match-20261221.sha256`, method/eye-check in
+`proof/playable-match-smooth-20261221.md`). Technical proof only:
+owner-judged fight-proven stays **0%** until the owner judges the cut /
+playtests on device. Fight-camera root cause fixed (camdirector
+controls default-enabled reset the camera every frame), title-screen
+and menu-pad overlays fixed, capture env-gated after this run.
+
+Item 7: dynamic gate measured **84/84, clean 16/84 = 19.0%**
+(pantera, phantom, skull, sakura, nightwolf, yukihyo,
+mariposa-monarch, pond, tobi, kronos, deathfang, ryuji-rock,
+buffalo-bill, chordz, gashadokuro, aotsuki), missing clips 15/84
+(zen, kinpo, waterfall, burger, scimitar, purplerain, cyborgx,
+michiko, bruno, negativo, slice, megami walkFwd only, menajerii
+light only, vainabel, madelyn). Per-model defects in
+`proof/arena5-roster-gate-20261221/roster-dynamic-gate.{json,log}`:
+crush/stretch 38 lines, ankle twisted 46, knee backward 17,
+handcuff 4, facing 1, holes 0 (line counts, not unique fighters).
+Bannon stance captured (`bannon-stance/stance-f002.png` eye-checked
+clean front/side) but dynamic FAIL L ankle twisted 53°. Madelyn
+base unnamed by canon; Zen bank intentionally unmapped until
+Dural/VF5 motion lands — no substitution either way. Selectable
+stays 84/84 = 100%, separate denominator.
+
+## Engines evaluation update — 2026-12-22 (FightingEngine + OpenKumite)
+
+Owner research relayed 2026-12-22, verbatim in
+`docs/ENGINES-FIGHTINGENGINE-OPENKUMITE-2026-12-22.md` with machine registry
+`docs/engines-registry-2026-12-22.json`. **No board percentage moves on this
+lane** — engines are accelerant only, approved material untouched (Pantera
+throws/rig locked floor, announcer chain DEFAULT ON, arena real-asset 49/49).
+
+- **OpenKumite: out and audited.** MIT Rust, v0.11.0 published 2026-12-21
+  (owner research said v0.10), source read via GitHub API text-only, nothing
+  built/run, no game data held or pulled (own-disc conversion only).
+  Verified: deterministic 60 Hz sim split from renderer (`kumite_sim`),
+  rollback/lockstep drivers with save/restore/checksum/step contract
+  (`kumite_net`, ggrs pinned), animated hitbox volumes, cross-fight
+  (Tekken 3/Tag/4 full game; VF4E/DOA2/Bloody Roar alpha), MIT own-disc
+  converters with resumable manifest/fingerprint. Wire order into Western
+  Heart's own JS (contracts, no Rust copy, no renderer swap): deterministic
+  tick + checksum harness gated on Pantera vs Tobi replay identity, then
+  snapshot/input-only replay, then hitbox volumes from held Tekken 7
+  contacts + Tekken 8 frame data 43/43 eye-checked over approved Pantera
+  reels, then rollback online as a new mode. It does **not** solve roster
+  dynamic-clean 16/84 = 19.0% or unwired-15 bake/assignment; those stay on
+  their existing routes.
+- **FightingEngine: not out.** Free release announced 2026-12-25
+  (fightingengine.com + tag-battle video Jin/Link/Shenlong/Yugo); as of
+  2026-12-22 no download, no license text, no source, no import-format spec
+  in public sources. Native engine/netcode, character/moveset management,
+  import-any-game, RL AI training are site/video claims; automatic
+  moves/frame-data/hitbox extraction and open-source are second-hand
+  comment claims, unproven. Dec 25 pull plan is in the doc: watch/pull/hash
+  legitimate free release only (no sign-in homework, no purchases),
+  license/source audit before any import, extraction claim tested against
+  held frame data, Pantera-only pilot vs approved reel, roster/moves/
+  announcer/arena import only if the pilot passes. Until then it blocks
+  nothing and changes no plan.

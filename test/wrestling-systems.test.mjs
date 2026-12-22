@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { WrestlingMatch, WRESTLING_ANNOUNCER, SUBMISSION_CHAINS } from '../game/js/wrestling-systems.js';
+import { WrestlingMatch, WRESTLING_ANNOUNCER, WRESTLING_POSES, poseForKind, SUBMISSION_CHAINS } from '../game/js/wrestling-systems.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -121,6 +121,74 @@ for (const chain of SUBMISSION_CHAINS) {
     ok(((man.pools || {})[ann.trigger] || []).length >= 1,
       beat + ' -> trigger ' + ann.trigger + ' has a recorded pool');
   }
+}
+
+// --- cover/lock poses: held-source geometry, own clip slots ---
+{
+  ok(poseForKind('pin') === WRESTLING_POSES.cover, 'pin uses the cover pose');
+  ok(poseForKind('submission') === WRESTLING_POSES.lock, 'submission uses the lock pose');
+  const g = WRESTLING_POSES.cover.geometry;
+  ok(g.chestSepMax === 0.40 && g.pelvisSepMax === 0.90 && g.kneeRaiseMin === 0.20 && g.handToLegMax === 0.40,
+    'cover geometry = measured M-Endorphin NORMAL-PIN-COVER gate');
+  ok(WRESTLING_POSES.cover.hands.right === 'defender-leg-hook', 'cover right hand hooks the leg');
+  ok(WRESTLING_POSES.lock.hands.right === 'defender-collar' && WRESTLING_POSES.lock.hands.left === 'defender-elbow',
+    'lock is collar-and-elbow');
+  ok(WRESTLING_POSES.cover.state === 'wrestlingCover' && WRESTLING_POSES.lock.state === 'wrestlingLock',
+    'pose states named for fighter.js');
+}
+
+// --- count-out: outside the ring, referee 10-count, pool fires ---
+{
+  const wm = new WrestlingMatch({ ropeX: 3.95, ringOutX: 3.95, ringOutZ: 3.95 });
+  const inside = fighter(0), outside = fighter(4.6);
+  const evs = [];
+  for (let t = 0; t < 12 && wm.state !== 'over'; t += DT) evs.push(...wm.tickRingOut(DT, [inside, outside]));
+  const counts = evs.filter(e => e.type === 'ringOutCount').map(e => e.count);
+  ok(JSON.stringify(counts) === '[1,2,3,4,5,6,7,8,9,10]', 'referee counts 1..10: ' + counts);
+  const co = evs.find(e => e.type === 'countOut');
+  ok(!!co && co.winner === inside && co.loser === outside, 'count-out: inside fighter wins');
+  ok(co.trigger === 'count-out', 'count-out fires the recorded announcer pool trigger');
+  ok(wm.state === 'over' && wm.winner === inside && wm.result === 'count-out', 'count-out ends it');
+}
+
+// --- count-out reset: re-entering before 10 clears the count ---
+{
+  const wm = new WrestlingMatch({ ringOutX: 3.95 });
+  const a = fighter(0), b = fighter(4.6);
+  for (let t = 0; t < 5.5; t += DT) wm.tickRingOut(DT, [a, b]);
+  ok(wm.ringOutCountOf(b) === 5, 'count reaches 5 outside');
+  b.root.position.x = 1;
+  const evs = wm.tickRingOut(DT, [a, b]);
+  ok(evs.some(e => e.type === 'ringOutReset'), 're-entry resets the count');
+  ok(wm.ringOutCountOf(b) === 0 && wm.state !== 'over', 'no count-out after re-entry');
+  b.root.position.x = 4.6;
+  for (let t = 0; t < 3.5; t += DT) wm.tickRingOut(DT, [a, b]);
+  ok(wm.ringOutCountOf(b) === 3, 'count restarts from zero on next exit');
+}
+
+// --- double count-out: both outside to 10 is a draw ---
+{
+  const wm = new WrestlingMatch({ ringOutX: 3.95 });
+  const a = fighter(-4.6), b = fighter(4.6);
+  const evs = [];
+  for (let t = 0; t < 12 && wm.state !== 'over'; t += DT) evs.push(...wm.tickRingOut(DT, [a, b]));
+  ok(evs.some(e => e.type === 'doubleCountOut' && e.trigger === 'count-out'),
+    'double count-out fires with count-out pool');
+  ok(wm.result === 'double-count-out' && wm.winner === null, 'double count-out is a draw');
+}
+
+// --- count pauses during a pin; inside fighters never counted ---
+{
+  const wm = new WrestlingMatch({ ringOutX: 3.95 });
+  const atk = fighter(0), def = fighter(1, 5, 'down');
+  wm.startGrapple(atk, def);
+  def.root.position.x = 9; // dragged outside mid-pin: referee owns the pin
+  const evs = wm.tickRingOut(5, [atk, def]);
+  ok(evs.length === 0 && wm.ringOutCountOf(def) === 0, 'count pauses while pin is active');
+  const wm2 = new WrestlingMatch({ ringOutX: 3.95 });
+  const evs2 = [];
+  for (let t = 0; t < 12; t += DT) evs2.push(...wm2.tickRingOut(DT, [fighter(3.9), fighter(-3.9)]));
+  ok(evs2.length === 0, 'fighters inside the ropes are never counted');
 }
 
 if (failures.length) { console.error('FAIL:\n' + failures.join('\n')); process.exit(1); }

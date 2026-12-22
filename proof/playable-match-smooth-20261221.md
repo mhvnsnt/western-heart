@@ -86,3 +86,75 @@ the new video. Ranked next: (1) run stepped capture in quiet window,
 eye-check frames + waveform/loudness, deliver; (2) fix mirror-match
 `suit` crash; (3) anim banks for bruno/cyborgx or keep them out of
 proof pairings; (4) owner device playtest.
+
+## Update — new smooth proof RENDERED (2026-12-21 lane, owner yes 22:50 CST)
+
+`proof/western-heart-smooth-match-20261221.mp4` (also delivered to
+`~/workspace/your_files/western-heart-smooth-match-20261221.mp4`),
+sha256 `0d7767419954cbb6b40c7fdb9ac1dfd8b8e65356cc5b1bc9e1438a71d3675236`
+(`proof/western-heart-smooth-match-20261221.sha256`). Owner verdict
+still owed — item 2 stays 0% owner-judged fight-proven until he
+judges this cut / playtests on device.
+
+- Pairing/stage: Pantera (king bank, 25 real T3 actions, 48,024 tris,
+  owner-approved throws) vs Tobi (hwoarang bank, 22 real T3 actions,
+  89,140 tris), Octagonal Shrine Par-Fang, scene 139,466 tris.
+  Yukihyo/Phantom defaults measured ~1.96M tris and cannot render
+  stepped frames in reasonable time on software GL — named swap.
+  Shrine of the Blade was captured first; its floor break drops the
+  fight to a crypt disc under the pano ceiling (fighters visible,
+  ugly), so the shipped cut uses the no-floor-break shrine.
+- Method: deterministic stepped capture in the existing GitHub
+  Actions e2e job (`test/e2e/smooth-match-capture.mjs`, env-gated
+  `WH_SMOOTH_CAPTURE=1` after this run): virtual clock, fixed
+  33.333 ms game steps, one screenshot per step, assembled 30 fps
+  CFR so video time == game time. Seeded Math.random. Capture-only
+  patches named: direct renderer (no bloom), shadows off,
+  pixelRatio 0.5 (HUD DOM stays 1280x720), `?demo=1&skipTitle=1`.
+  Game code untouched by capture.
+- Cut: 37.0 s, 1280x720, 30/1 fps CFR, video 4.18 Mbps, audio AAC
+  160 kbps 48 kHz, integrated loudness -14.7 LUFS, true peak
+  -0.92 dBTP, zero silence gaps >=1 s at -40 dB. Segments labeled:
+  VS screen 1.5 s (loading trimmed after it, labeled), round intro +
+  AI-vs-AI demo fight, controls overlay (A/D move, W/S sidestep,
+  1/2/3/4 limbs, J punch, K kick, U grab, Space block), end label
+  "Proof cut ends before wall break (round continues)" — capture ran
+  1,605 frames / 52 s with 19 contact seconds; the shipped cut ends
+  at frame 1,110 before the wall break (frame ~1,125) puts debris
+  between camera and fighters. No KO in the cut (HP at cut end
+  Pantera ~55 / Tobi 50, timer 29).
+- Audio: continuous music bed (`battle-volatile.mp3`, low volume,
+  fades) + actual announcer-chain WAVs at logged virtual times
+  (have-what-it-takes-03, round-1-01, fight-01, pay-the-price-01,
+  critical-01, yesss-01, devastating-01) + Pantera cries, loudnorm
+  -16 LUFS target. Chain is the default voice; ear verdict owner's.
+  Tobi has no voice manifest yet (named in console log, silent).
+- Eye-check (frames in `proof/smooth-match-20261221/`, meta.json
+  with per-second state/camera/groundY): VS correct; fight start
+  both rigged/animated, HUD names/health/timer visible; contact
+  frame hit FX + knockdown, health moved both sides; mid/end both
+  fighters in frame, no T-pose, no title/pad overlay, no frozen
+  loading presented as fight.
+- Root-cause fixes landed in this lane (each measured, not guessed):
+  1. Fight camera never tracked: camdirector camera-controls
+     default-enabled, integration pumped update(dt) every frame and
+     rewrote the camera to its initial pose (0,1.8,7) after every
+     fight-camera update. `game/js/camdirector.js` now starts
+     disabled until takeOver().
+  2. PRESS START title covered menu + fight capture; e2e taps the
+     title like a player, capture uses skipTitle.
+  3. Menu pad covered fight corners: `body.in-fight` was never set;
+     `show('hud')` now sets it so padSync hides the pad in-fight.
+  4. Menu pad ABXY grid container ate menu taps (empty cells);
+     grid is pointer-events none, buttons auto.
+  5. Stale tests aligned to canon: final-round/game-over/champion/
+     versus slots recorded-owner-confirmed-clip-not-located, cape
+     house real GLB, _arcadeContinue(wasDraw), Node Image stub so
+     bf-* GLBs measure in the roster gate, gate --all child-process
+     isolation (OOM at ~24/84 in-process).
+- Known defects still open (named, not hidden): wall-break debris
+  occludes fighters after frame ~1,125 and fighters continue past
+  the original wall with camera clamped at x=7.2; Shrine floor-break
+  crypt presentation is ugly (pano underside ceiling); menu-touch
+  e2e still fails after capture (flow tap/rematch timeouts — see PR);
+  game-unit-tests still has a failing test (see PR checks).

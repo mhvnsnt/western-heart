@@ -86,6 +86,10 @@ function show(name) {
   // Worker 29: null-safe — screen-stage-intro has no element on main yet.
   Object.values(screens).forEach(s => { if (s) s.classList.remove('active'); });
   if (screens[name]) screens[name].classList.add('active');
+  // Menu pad (menu-flow-t7 padSync) hides in-fight via body.in-fight;
+  // nothing set it, so the pad covered the fight corners (measured
+  // in the 2026-12-21 smooth-match capture frames).
+  document.body.classList.toggle('in-fight', name === 'hud');
   // Tekken 99s select timer: runs only on the select screen, and only once the
   // ~30MB assets are loaded — slow phones don't lose selection time to loading.
   if (name === 'select') {
@@ -499,7 +503,7 @@ let pendingFight = null;
 function startFightViaStage(p1, p2, opts = {}) {
   // Versus SETUP: stage RANDOM skips the arena screen — the random stage
   // picked in modes.js _beginVersus rides opts.stage straight in.
-  if (opts.mode !== 'versus' || opts.skipStage) { startFight(p1, p2, opts); return; }
+  if ((opts.mode !== 'versus' && opts.mode !== 'wrestling') || opts.skipStage) { startFight(p1, p2, opts); return; }
   pendingFight = { p1, p2, opts };
   buildStageSelect();
   show('stage');
@@ -913,6 +917,9 @@ document.addEventListener('click', (e) => {
     }
     else if (a === 'mode-versus') {
       getModes().then(m => m.startMode('versus')).catch(() => menuFail('Could not load VERSUS — tap again'));
+    }
+    else if (a === 'mode-wrestling') {
+      getModes().then(m => m.startMode('wrestling')).catch(() => menuFail('Could not load WRESTLING — tap again'));
     }
     else if (a === 'mode-story') {
       getModes().then(m => m.startMode('story')).catch(() => menuFail('Could not load STORY — tap again'));

@@ -31,10 +31,10 @@ const run = (co, pair, seconds) => { const evs = []; for (let t = 0; t < seconds
   const co = new CountOut({ ropeX: 8.4 });
   const a = fighter(0), b = fighter(9.5);
   run(co, [a, b], 5.5);
-  ok((co.counts.get(b) || {}).count === 5, 'count reaches 5 while outside');
+  ok(co.counts.get(b) === 5, 'count reaches 5 while outside'); // numeric counts: Lane B merged contract
   b.root.position.x = 1;
   const evs = co.tick(DT, [a, b]);
-  ok(!co.counts.has(b) && evs.some((e) => e.reset === true), 're-entry resets the count');
+  ok(co.counts.get(b) === 0 && evs.some((e) => e.reset === true), 're-entry resets the count');
   b.root.position.x = 9.5;
   run(co, [a, b], 9);
   ok(!co.over, 'fresh count does not carry the old 5 (not over at 9 more seconds)');
