@@ -43,7 +43,12 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
       p1st: g && g.p1 && g.p1.state, p2st: g && g.p2 && g.p2.state,
       p1atk: g && g.p1 && g.p1.attackName, p2atk: g && g.p2 && g.p2.attackName,
       p1id: g && g.p1 && g.p1.char && g.p1.char.id, p2id: g && g.p2 && g.p2.char && g.p2.char.id,
-      voice: (window.__voiceLog || []).length };
+      voice: (window.__voiceLog || []).length,
+      p1y: g && g.p1 && g.p1.root && +g.p1.root.position.y.toFixed(2),
+      p2y: g && g.p2 && g.p2.root && +g.p2.root.position.y.toFixed(2),
+      cam: g && g.arena && g.arena.camera && [g.arena.camera.position.x, g.arena.camera.position.y, g.arena.camera.position.z].map((v) => +v.toFixed(2)),
+      groundY: g && g.stageBreaks ? g.stageBreaks.groundY : null,
+      broken: g && g.stageBreaks ? [...g.stageBreaks.broken] : null };
   }).catch((e) => ({ err: String(e).slice(0, 160) }));
   const patch = () => page.evaluate(() => {
     const a = window.__game.arena;
