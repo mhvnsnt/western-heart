@@ -133,3 +133,14 @@ test('leg_gate toes: toe-off foot (pitched down-back) is not toes-backward', () 
   const m = LG.measure(model, L.legs, ref);
   assert.equal(m.L.toes, 1, 'toe-off foot not judged toes-backward');
 });
+
+test('ankle roll: A(Foot) rolls to the knee hinge axis by default, remap opt-in', () => {
+  const src = readFileSync(join(ROOT, 'game/js/t3anims.js'), 'utf8');
+  assert.match(src, /ankleRoll === false/, 'ankle roll on unless explicitly opted out');
+  assert.match(src, /\(ankleAxis = ankleAxis \|\| \{\}\)\[s\] = hinge\[s\];/,
+    'roll target is the knee hinge axis (target ankle hinge is knee-parallel)');
+  assert.match(src, /a\.dot\(k\) < 0\) a\.negate\(\)/,
+    'source ankle axis oriented into the knee axis hemisphere');
+  assert.match(src, /ankleHinge === true/,
+    'ankle hinge remap stays opt-in (regressed kai/star paired with the roll)');
+});
