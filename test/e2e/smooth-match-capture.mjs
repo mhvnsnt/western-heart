@@ -67,18 +67,18 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
   }
   console.log('smooth: menu ready', JSON.stringify(await state()));
   console.log('smooth:', await patch());
-  const meta = { fps: 30, pairing: 'pantera vs tobi', stage: 'shrine', segments: [], events: [] };
+  const meta = { fps: 30, pairing: 'pantera vs tobi', stage: 'octagonal-shrine', segments: [], events: [] };
   let frame = 0;
   const shot = async () => {
     const buf = await page.screenshot({ type: 'jpeg', quality: 82 });
     fs.writeFileSync(path.join(outDir, `f${String(frame).padStart(5, '0')}.jpg`), buf);
     frame++;
   };
-  await page.evaluate(() => window.__startFight('pantera', 'tobi', { stage: 'shrine' }));
+  await page.evaluate(() => window.__startFight('pantera', 'tobi', { stage: 'octagonal-shrine' }));
   meta.vsVnowStart = await page.evaluate(() => window.__vnow());
   const vsStart = frame;
   for (let i = 0; i < 45; i++) { await page.evaluate(() => window.__step(33.333)); await shot(); }
-  meta.segments.push({ label: 'VS screen - Pantera vs Tobi, Shrine of the Blade (loading trimmed after this segment)', startFrame: vsStart, endFrame: frame - 1 });
+  meta.segments.push({ label: 'VS screen - Pantera vs Tobi, Octagonal Shrine Par-Fang (loading trimmed after this segment)', startFrame: vsStart, endFrame: frame - 1 });
   console.log('smooth: VS segment done', JSON.stringify(await state()));
   const loadT0 = Date.now();
   let s;

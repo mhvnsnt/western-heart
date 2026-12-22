@@ -17,8 +17,8 @@
 .t7f-pad.on{display:flex}
 .t7f-stick{width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);position:relative;pointer-events:auto;touch-action:none}
 .t7f-knob{width:44px;height:44px;border-radius:50%;background:#ffb347;position:absolute;left:30px;top:30px}
-.t7f-abxy{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;pointer-events:auto}
-.t7f-abxy button{border-radius:50%;border:2px solid #fff;color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+.t7f-abxy{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;pointer-events:none}
+.t7f-abxy button{pointer-events:auto;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:900;font-size:18px;cursor:pointer}
 .t7f-y{grid-column:2;background:#2e7d32}.t7f-x{grid-column:1;grid-row:2;background:#1565c0}
 .t7f-b{grid-column:3;grid-row:2;background:#b71c1c}.t7f-a{grid-column:2;grid-row:3;background:#ef6c00}
 .t7f-back{align-self:flex-start;background:none;border:2px solid #ffd76a;color:#ffd76a;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
