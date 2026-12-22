@@ -123,7 +123,7 @@ export async function gateFighterDynamic(fx, { fps = 10, secs = 1.5, id } = {}) 
         holeTotal++;
         if (triArea(tri) < bindAreas[i] * 0.02) holes++;
       });
-      if (ref) for (const fail of LG.judge(LG.measure(model, L.legs, ref))) legFails.add(fail);
+      if (ref) for (const fail of LG.judge(LG.measure(model, L.legs, ref))) { const k = fail.replace(/-?\d+(\.\d+)?/g, '#'); if (![...legFails].some((f) => f.replace(/-?\d+(\.\d+)?/g, '#') === k)) legFails.add(fail); }
       if (hips && wristL && wristR && name !== 'light') {
         const hp = hips.getWorldPosition(new THREE.Vector3());
         const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
@@ -172,6 +172,32 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     : (opt('--fighter') || '').split(',').filter(Boolean);
   const report = [];
   let measured = 0, clean = 0;
+  if (args.includes('--all') && !process.env.WH_GATE_CHILD) {
+    // One child process per fighter: buildFighter caches GLTFs/banks
+    // in-process and the full 84-fighter run OOM-killed at ~24/84 on
+    // a 6GB VM (measured 2026-12-21). Isolation frees each model.
+    const { execFileSync } = await import('node:child_process');
+    const { mkdtempSync, readFileSync, rmSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const dir = mkdtempSync(join(tmpdir(), 'wh-gate-'));
+    for (const id of ids) {
+      const jf = join(dir, id + '.json');
+      let out = '';
+      try {
+        out = execFileSync(process.execPath, [process.argv[1], '--fighter', id, '--json', jf],
+          { env: { ...process.env, WH_GATE_CHILD: '1' }, encoding: 'utf8', timeout: 600000 });
+      } catch (e) { out = String(e.stdout || ''); if (!out) out = `${id}: ERROR child failed ${String(e.message || e).slice(0, 160)}\n`; }
+      process.stdout.write(out.split('\n').filter((l) => !l.startsWith('roster dynamic gate:')).join('\n'));
+      let r;
+      try { r = JSON.parse(readFileSync(jf, 'utf8'))[0]; } catch { r = { id, error: 'child produced no JSON' }; }
+      report.push(r);
+      if (!r.error) { measured++; if (!r.fails.length && !r.missingClips.length) clean++; }
+    }
+    rmSync(dir, { recursive: true, force: true });
+    console.log(`roster dynamic gate: measured ${measured}/${ids.length}, clean ${clean}/${ids.length}`);
+    if (opt('--json')) writeFileSync(opt('--json'), JSON.stringify(report, null, 1));
+    process.exit(clean === ids.length ? 0 : 1);
+  }
   for (const id of ids) {
     let r;
     try {

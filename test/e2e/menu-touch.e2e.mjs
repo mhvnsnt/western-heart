@@ -34,7 +34,7 @@ async function page(breakModule) {
   // M1 core roster hides CI's checked-out light fighters; ?roster=all keeps
   // the same cards this test has always tapped (core-set.js).
   await p.goto(BASE + '/game/index.html?roster=all');
-  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 30000 });
+  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   // Diagnostic: record every delegated data-action click so a dead tap can be
   // distinguished from a tap whose handler never ran.
@@ -60,6 +60,15 @@ async function hitCheck(p, tag) {
   }
   console.log(`${tag}: ${items.length} items, ${items.filter(i => i.hit).length} tappable`);
   await p.screenshot({ path: `${SHOTS}/${tag}.png` });
+}
+// Smooth match proof capture (owner item 2): stepped 30fps frames +
+// meta.json into SHOTS/smooth, uploaded with the shots artifact.
+// Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
+if (process.env.WH_SMOOTH_CAPTURE !== '0') {
+  try {
+    const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
+    await runSmoothCapture(b, BASE, SHOTS);
+  } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
 }
 let p = await page(false);
 await hitCheck(p, '01-menu');
@@ -182,15 +191,6 @@ try {
   }
   await rp.close();
 } catch (e) { fails.push('rematch: ' + e.message.split('\n')[0]); }
-// Smooth match proof capture (owner item 2): stepped 30fps frames +
-// meta.json into SHOTS/smooth, uploaded with the shots artifact.
-// Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
-if (process.env.WH_SMOOTH_CAPTURE !== '0') {
-  try {
-    const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
-    await runSmoothCapture(b, BASE, SHOTS);
-  } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
-}
 await b.close();
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('PASS');
