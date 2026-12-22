@@ -38,7 +38,7 @@ ok(SILENT_MENU_SLOTS.every((s) => !director.pools[s]), 'gate pools restored afte
 const gate = evaluateMenuGate({ routeExists, director });
 ok(gate.label === '6/6', `menu gate evaluates ${gate.label}`);
 
-// --- Roster gate: 83 fighters selectable on main (byou/zen in) ---
+// --- Roster gate: 84/84 selectable on main (byou/zen in) ---
 // 84 entries = 83 fighters + madelyn, the morph/bone/joint/key test
 // rig (owner 2026-12-22), excluded from fighter denominators.
 const FIGHTERS = FULL_ROSTER.filter((f) => !f.testRig);
@@ -54,5 +54,5 @@ const hidden = (select.match(/SELECT_HIDDEN = new Set\(\[([\s\S]*?)\]\)/) || [, 
 ok(!hidden.includes("'byou'") && !hidden.includes("'zen'"), 'byou/zen not in SELECT_HIDDEN (selectable)');
 ok(!/baker/i.test([...ids].join(' ')), 'Baker absent from roster');
 
-console.log(fails ? `menu-gate-j: ${fails} FAIL` : 'menu-gate-j: all ok (menus 6/6, roster 83 fighters + 1 test rig)');
+console.log(fails ? `menu-gate-j: ${fails} FAIL` : 'menu-gate-j: all ok (menus 6/6, roster 84/84 selectable, 83 fighters + 1 test rig)');
 process.exit(fails ? 1 : 0);

@@ -480,8 +480,8 @@ export const FULL_ROSTER = [
   // rig with 153 morph targets (92 body + 61 face, assets.js) vs
   // ~49-79 bones for fighters, absent from ROSTER.md/CANON.md.
   // Kept as the morph/bone/joint/key test-rig reference, material
-  // intact; excluded from fighter/roster/moveset denominators and
-  // hidden from select (select-screen SELECT_HIDDEN).
+  // intact; excluded from moveset/dynamic-clean denominators;
+  // selectable 84/84 unchanged (board item 7, owner Dec 22).
   { id: 'madelyn', name: 'MADELYN', model: 'madelyn', testRig: true },
 ];
 

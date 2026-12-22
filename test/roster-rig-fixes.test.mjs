@@ -39,7 +39,7 @@ test('madelyn is the test rig, excluded from fighter denominators, material kept
   assert.ok(fighters.every((f) => f.moveset), 'every fighter has a moveset 83/83');
   const select = readFileSync(join(ROOT, 'game/js/select-screen.js'), 'utf8');
   const hidden = select.match(/SELECT_HIDDEN = new Set\(\[([\s\S]*?)\]\)/)[1];
-  assert.ok(hidden.includes("'madelyn'"), 'madelyn hidden from select');
+  assert.ok(!hidden.includes("'madelyn'"), 'selectable 84/84 unchanged: madelyn not hidden from select');
   const gate = readFileSync(join(ROOT, 'tools/anim/roster_dynamic_gate.mjs'), 'utf8');
   assert.match(gate, /filter\(\(r\) => !r\.testRig\)/, 'dynamic gate --all excludes test rigs');
   assert.match(gate, /fps = 60/, 'dynamic gate defaults to 60 Hz frame audit');

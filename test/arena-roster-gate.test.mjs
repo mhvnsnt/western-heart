@@ -95,13 +95,12 @@ test('roster: selectable denominator + rigged/animated proof per entry', () => {
   console.log(`roster: ${FULL_ROSTER.length} entries, selectable ${selectable}/${FULL_ROSTER.length}, ` +
     `rigged+stance-proven ${proven}/${selectable}, named-unproven: ${named.join(',')}`);
   // 84 entries = 83 fighters + madelyn, the morph/bone/joint/key
-  // test rig (owner 2026-12-22), hidden from select and excluded
-  // from fighter denominators; her material stays in the repo.
+  // test rig (owner 2026-12-22), excluded from moveset/dynamic
+  // denominators; selectable 84/84 unchanged, material stays.
   assert.equal(FULL_ROSTER.length, 84);
   assert.equal(FULL_ROSTER.filter((c) => c.testRig).map((c) => c.id).join(','), 'madelyn');
-  assert.ok(hidden.has('madelyn'), 'madelyn test rig hidden from select');
-  assert.equal(selectable, 83);
-  assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/83`); // bf-maime bones 58 measured 2026-12-21
+  assert.equal(selectable, 84);
+  assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/84`); // bf-maime bones 58 measured 2026-12-21
 });
 
 test('roster: unrigged models refused at instance creation', () => {

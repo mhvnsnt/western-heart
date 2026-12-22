@@ -62,19 +62,112 @@ function skinnedSamples(model, maxTris = 2500) {
   return samples;
 }
 
-function samplePositions(samples) {
-  const v = new THREE.Vector3();
-  return samples.map(({ mesh, tri }) => tri.map((i) => {
-    v.fromBufferAttribute(mesh.geometry.attributes.position, i);
-    mesh.applyBoneTransform(i, v);
-    return v.clone().applyMatrix4(mesh.matrixWorld);
-  }));
+/* Fast sampled skinning (2026-12-22): identical math to
+   samplePositions via mesh.applyBoneTransform + matrixWorld, but
+   bone matrices (bone.matrixWorld * boneInverse) are computed once
+   per used bone per frame instead of once per vertex influence,
+   unique sampled vertices are skinned once, and positions/edges/
+   areas live in typed arrays. At 60 Hz the allocation-heavy path
+   cost ~40 s/fighter; this keeps the whole-roster audit runnable.
+   final = mesh.matrixWorld * bindMatrixInverse *
+           sum_k w_k (boneMW_k * boneInverse_k) * bindMatrix * p */
+function makeSampler(samples) {
+  const byMesh = new Map();
+  samples.forEach(({ mesh, tri }, ti) => {
+    let g = byMesh.get(mesh);
+    if (!g) { g = { mesh, tris: [], vertSlot: new Map(), verts: [] }; byMesh.set(mesh, g); }
+    g.tris.push(ti);
+    for (const vi of tri) if (!g.vertSlot.has(vi)) { g.vertSlot.set(vi, g.verts.length); g.verts.push(vi); }
+  });
+  const groups = [...byMesh.values()];
+  for (const g of groups) {
+    const geo = g.mesh.geometry, pos = geo.attributes.position;
+    const si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
+    const n = g.verts.length;
+    g.base = new Float64Array(n * 3); // bindMatrix * p
+    g.skinIdx = new Int32Array(n * 4);
+    g.skinW = new Float64Array(n * 4);
+    const bm = g.mesh.bindMatrix.elements;
+    const usedBones = new Set();
+    g.verts.forEach((vi, slot) => {
+      const x = pos.getX(vi), y = pos.getY(vi), z = pos.getZ(vi);
+      g.base[slot * 3] = bm[0] * x + bm[4] * y + bm[8] * z + bm[12];
+      g.base[slot * 3 + 1] = bm[1] * x + bm[5] * y + bm[9] * z + bm[13];
+      g.base[slot * 3 + 2] = bm[2] * x + bm[6] * y + bm[10] * z + bm[14];
+      for (let k = 0; k < 4; k++) {
+        const w = sw ? sw.getComponent(vi, k) : (k === 0 ? 1 : 0);
+        const b = si ? si.getComponent(vi, k) : 0;
+        g.skinIdx[slot * 4 + k] = b; g.skinW[slot * 4 + k] = w;
+        if (w !== 0) usedBones.add(b);
+      }
+    });
+    g.usedBones = [...usedBones];
+    g.boneMats = new Map(g.usedBones.map((b) => [b, new Float64Array(16)]));
+    g.positions = new Float64Array(n * 3);
+    g.triSlots = g.tris.map((ti) => samples[ti].tri.map((vi) => g.vertSlot.get(vi)));
+  }
+  const out = new Float64Array(samples.length * 9); // tri-major xyz x3
+  const tmpM = new THREE.Matrix4();
+  return {
+    sample() {
+      for (const g of groups) {
+        const skel = g.mesh.skeleton;
+        for (const b of g.usedBones) {
+          tmpM.multiplyMatrices(skel.bones[b].matrixWorld, skel.boneInverses[b]);
+          g.boneMats.get(b).set(tmpM.elements);
+        }
+        tmpM.multiplyMatrices(g.mesh.matrixWorld, g.mesh.bindMatrixInverse);
+        const e = tmpM.elements;
+        const n = g.verts.length;
+        for (let slot = 0; slot < n; slot++) {
+          const bx = g.base[slot * 3], by = g.base[slot * 3 + 1], bz = g.base[slot * 3 + 2];
+          let x = 0, y = 0, z = 0;
+          for (let k = 0; k < 4; k++) {
+            const w = g.skinW[slot * 4 + k];
+            if (w === 0) continue;
+            const m = g.boneMats.get(g.skinIdx[slot * 4 + k]);
+            x += w * (m[0] * bx + m[4] * by + m[8] * bz + m[12]);
+            y += w * (m[1] * bx + m[5] * by + m[9] * bz + m[13]);
+            z += w * (m[2] * bx + m[6] * by + m[10] * bz + m[14]);
+          }
+          g.positions[slot * 3] = e[0] * x + e[4] * y + e[8] * z + e[12];
+          g.positions[slot * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+          g.positions[slot * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+        }
+        g.tris.forEach((ti, gi) => {
+          const slots = g.triSlots[gi];
+          for (let c = 0; c < 3; c++) {
+            out[ti * 9 + c * 3] = g.positions[slots[c] * 3];
+            out[ti * 9 + c * 3 + 1] = g.positions[slots[c] * 3 + 1];
+            out[ti * 9 + c * 3 + 2] = g.positions[slots[c] * 3 + 2];
+          }
+        });
+      }
+      return out;
+    },
+  };
 }
-
-const edgeLens = (tris) => tris.flatMap(([a, b, c]) =>
-  [a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)]);
-const triArea = ([a, b, c]) =>
-  new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).length() / 2;
+const edgeLensArr = (p, nTri) => {
+  const edges = new Float64Array(nTri * 3);
+  for (let t = 0; t < nTri; t++) {
+    const o = t * 9;
+    for (let c = 0; c < 3; c++) {
+      const a = o + c * 3, b = o + ((c + 1) % 3) * 3;
+      edges[t * 3 + c] = Math.hypot(p[a] - p[b], p[a + 1] - p[b + 1], p[a + 2] - p[b + 2]);
+    }
+  }
+  return edges;
+};
+const triAreasArr = (p, nTri) => {
+  const areas = new Float64Array(nTri);
+  for (let t = 0; t < nTri; t++) {
+    const o = t * 9;
+    const ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2];
+    const vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
+    areas[t] = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+  }
+  return areas;
+};
 
 function findBone(model, re) {
   let hit = null;
@@ -91,9 +184,10 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
   if (!samples.length) return { id, error: 'no skinned triangles sampled', clips: {} };
   model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.pose(); });
   fx.root.updateMatrixWorld(true);
-  const bindTris = samplePositions(samples);
-  const bindEdges = edgeLens(bindTris);
-  const bindAreas = bindTris.map(triArea);
+  const sampler = makeSampler(samples);
+  const bindPos = sampler.sample().slice();
+  const bindEdges = edgeLensArr(bindPos, samples.length);
+  const bindAreas = triAreasArr(bindPos, samples.length);
   const hips = findBone(model, /^(mixamorig[:_]?)?Hips$|pelvis/i);
   // Body forward in HIPS-LOCAL space, captured at bind (leg_gate's
   // facing vote). Assuming hips local +Z is forward false-positived
@@ -122,19 +216,20 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
     for (let f = 0; f < nF; f++) {
       inst.mixer.update(f === 0 ? 0 : 1 / fps);
       fx.root.updateMatrixWorld(true);
-      const tris = samplePositions(samples);
-      const edges = edgeLens(tris);
+      const tris = sampler.sample();
+      const edges = edgeLensArr(tris, samples.length);
       for (let i = 0; i < edges.length; i++) {
         if (bindEdges[i] < 1e-5) continue;
         crushTotal++;
         const r = edges[i] / bindEdges[i];
         if (r < LIMITS.crushRatioLo || r > LIMITS.crushRatioHi) crushBad++;
       }
-      tris.forEach((tri, i) => {
-        if (bindAreas[i] < 1e-7) return;
+      const areas = triAreasArr(tris, samples.length);
+      for (let i = 0; i < areas.length; i++) {
+        if (bindAreas[i] < 1e-7) continue;
         holeTotal++;
-        if (triArea(tri) < bindAreas[i] * 0.02) holes++;
-      });
+        if (areas[i] < bindAreas[i] * 0.02) holes++;
+      }
       if (ref) for (const fail of LG.judge(LG.measure(model, L.legs, ref))) { const k = fail.replace(/-?\d+(\.\d+)?/g, '#'); if (![...legFails].some((f) => f.replace(/-?\d+(\.\d+)?/g, '#') === k)) legFails.add(fail); }
       if (hips && wristL && wristR && name !== 'light') {
         const hp = hips.getWorldPosition(new THREE.Vector3());
