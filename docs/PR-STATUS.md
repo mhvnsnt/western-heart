@@ -4,7 +4,7 @@
 
 **42 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 19 · ⏳ running: 1 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 42 are drafts)
 
-_Generated 2026-12-22 01:32 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 01:33 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1960](https://github.com/mhvnsnt/western-heart/pull/1960) Tekken 7 roster wave 6: Lucky Chloe Dragunov Eddy Raven Ganryu Heihachi gated (item 3) | ready | mhvnsnt / `lane/tekken7-roster-wave6-dec21` | `cdae5d3` | `main` | ✅ | ⏳ | ✅ | ⏳ | 1✅ 11⏳ | mergeable (blocked) | 2026-12-22 01:31 UTC |
+| ⏳ running | [#1960](https://github.com/mhvnsnt/western-heart/pull/1960) Tekken 7 roster wave 6: Lucky Chloe Dragunov Eddy Raven Ganryu Heihachi gated (item 3) | ready | mhvnsnt / `lane/tekken7-roster-wave6-dec21` | `cdae5d3` | `main` | ✅ | ✅ | ✅ | ⊘ | 1✅ 11⏳ | mergeable (unstable) | 2026-12-22 01:31 UTC |
 | 🔴 failing | [#1959](https://github.com/mhvnsnt/western-heart/pull/1959) Lane B: Tekken menu flow 26/26 | ready | mhvnsnt / `laneB-menu-flow-20261221` | `daeece4` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 3❌ 2⏳ | mergeable (unstable) | 2026-12-22 01:03 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
