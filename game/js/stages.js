@@ -725,7 +725,7 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
    the Editor on Windows. Names are PROPOSED labels (the PPK ids) — Jay
    names these arenas; the measured source place per arena is in
    UR-STAGE-MISSION-DECODE.md, NOT in the game strings (UR stage names stay
-   in the teardown). Textures are not wired yet (vertex colors only). */
+   in the teardown). Textures wired 2026-12-21: original PPK atlas + per-draw face groups (docs/ARENA-ROSTER-FINISH-20261221.md). Restored 2026-12-21 after lanes E/F (b4349b5) dropped the map wiring. */
 const URBAN_REIGN = [
   // ppk, PROPOSED label, verts, tris, panoTint, measured mean vertex color
   ['stage003', 'UR Arena 003', 57621, 36953, '#ffffff', '#cbcac9'],
@@ -742,7 +742,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     tier: 'URBAN REIGN',
     universe: 'Urban Reign (legacy)',
     element: 'Retro',
-    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk. PROPOSED name — Jay names this arena. Vertex colors only; stage textures not yet decoded (decoder not held — see lane-2 handoff).`,
+    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk with its original PPK texture atlas and per-draw face groups. PROPOSED name — Jay names this arena.`,
     dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
     spawns: { p1: -3.5, p2: 3.5 },
     lighting: {
@@ -757,6 +757,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     swatch: [meanHex, '#ffe0c0'],
     builder: 'urstage',
     obj: `assets/stages/ur/${ppk}.obj`,
+    map: `assets/stages/ur/${ppk}_atlas.png`,
     panoTint: tint,
     hidePlatform: true, // the decoded stage carries its own floor at y=0
   });
@@ -987,26 +988,25 @@ if (globalThis.__WH_PRIVATE_ASSETS) STAGES.push({
           had, so crowd:false is the finished state, not a gap.
           Canon/Cape/T3/UR/SunRa stages have no held crowd source
           that fits their setting; crowd:false, named in the census.
-   UR textures: atlas path is wired (builder above, fail-loud when
-   texturesReady flips with the atlas file in the same commit).
-   Decoder: tools/ur-stage-textures/extract_ur_textures.py scans the
-   held stage PPKs for TIM2 textures and packs the atlas. Until the
-   atlas lands texturesReady stays false and the real decoded shell
-   renders vertex colours — never a procedural substitute arena. */
+   UR textures: original PPK atlases landed 2026-12-21 (6/6,
+   game/assets/stages/ur/stage*_atlas.png) and wired via def.map;
+   texturesReady true. Lanes E/F (b4349b5) regressed this table to
+   procedural/partial + texturesReady false; restored to the merged
+   verified 49/49 state (board item 5). */
 const STAGE_COMPLETION = {
-  'shrine': ['procedural', false], 'tong-nou': ['procedural', false],
+  'shrine': ['real-pano', false], 'tong-nou': ['real-pano', false],
   'tree-of-life': ['real-pano', false], 'plains-of-chi-u': ['real-pano', false],
   'octagonal-shrine': ['real-pano', false], 'helix-palace': ['real-pano', false],
   'palace-of-dreaming': ['real-pano', false], 'phantom-marketplace': ['real-pano', false],
-  'cape-jones-arena': ['procedural', false], 'cape-jones-halloween-beach': ['procedural', false],
-  'sunra': ['partial', false],
+  'cape-jones-arena': ['real-glB', false], 'cape-jones-halloween-beach': ['real-glB', false],
+  'sunra': ['real-glB', false],
 };
 for (const s of STAGES) {
   if (s.tier === 'TEKKEN RETRO') STAGE_COMPLETION[s.id] = ['real-obj-atlas', false];
   if (s.tier === 'URBAN REIGN') {
-    STAGE_COMPLETION[s.id] = ['real-obj-vertex', false];
+    STAGE_COMPLETION[s.id] = ['real-obj-atlas', false];
     s.atlas = `assets/stages/ur/${s.id.replace('ur-', '')}_atlas.png`;
-    s.texturesReady = false; // flip ONLY in the commit that adds s.atlas
+    s.texturesReady = true; // atlases landed 2026-12-21, wired via def.map
   }
   if (s.tier === 'WWF NO MERCY') STAGE_COMPLETION[s.id] = ['real-glB', !!s.ropes];
   if (s.tier === 'TEKKEN 7') STAGE_COMPLETION[s.id] = ['real-glB', false];
@@ -1538,8 +1538,12 @@ async function buildT3Retro(g, def, api) {
         const tex = await new THREE.TextureLoader().loadAsync(def.map);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
-        mat = new THREE.MeshBasicMaterial({
+        // Original textures (atlas + per-draw face groups) over the
+        // decoded vertex-color bake. alphaTest cuts the alpha pages
+        // (fences/signs) instead of drawing them as opaque quads.
+        mat = new THREE.MeshStandardMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
+          roughness: 0.95, metalness: 0, alphaTest: 0.35,
           side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {
@@ -1632,12 +1636,17 @@ async function buildNoMercy(g, def, api) {
       try {
         const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb);
         const arena = gltf.scene;
+        // No Mercy darkness fix (2026-12-21, restored after lanes E/F
+        // b4349b5 dropped it): N64 vertex colors ARE the final lighting
+        // bake. The lit Standard material re-lit that bake under the
+        // dark arena rig and double-darkened it (measured proof
+        // luminance 16 -> 69). Unlit basic presents the authored
+        // colors exactly, like the ROM and the OBJ path below.
+        const nmMat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
         arena.traverse((o) => {
           if (o.isMesh) {
-            o.castShadow = true; o.receiveShadow = true;
-            // GLBs ship vertex colors; make sure the material honors them.
-            if (o.material && o.geometry.getAttribute('color'))
-              o.material.vertexColors = true;
+            o.castShadow = false; o.receiveShadow = false;
+            if (o.geometry.getAttribute('color')) o.material = nmMat;
           }
         });
         g.add(arena);
@@ -1756,8 +1765,8 @@ async function buildNoMercy(g, def, api) {
    VMD through the Redux Editor's meshes.load to OBJ (game/assets/stages/ur/).
    Units are metres (world space) — NO scale, unlike the T3 (0.015) and
    No Mercy (0.012) shells. Vertex colors are the VMD's decoded colors;
-   textures are NOT wired yet (no map — the follow-up adds the decoded
-   texture atlas). stage020's VMD fails read_mesh in-VM and is NOT
+   original PPK texture atlas wired via def.map (2026-12-21, restored
+   after lanes E/F dropped it). stage020's VMD fails read_mesh in-VM and is NOT
    registered. See UR-STAGE-MISSION-DECODE.md. */
 async function buildURStage(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
@@ -1770,17 +1779,24 @@ async function buildURStage(g, def, api) {
         const tex = await new THREE.TextureLoader().loadAsync(atlasPath);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
-        mat = new THREE.MeshBasicMaterial({
+        // Original textures (atlas + per-draw face groups) over the
+        // decoded vertex-color bake. alphaTest cuts the alpha pages
+        // (fences/signs) instead of drawing them as opaque quads.
+        mat = new THREE.MeshStandardMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
+          roughness: 0.95, metalness: 0, alphaTest: 0.35,
           side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {
         stageAssetError(def, 'atlas', atlasPath, e);
       }
     }
-    if (!mat) mat = new THREE.MeshBasicMaterial({
+    // Lit fallback only if the atlas failed loud above: unlit
+    // vertex-color basic rendered as a flat white void in proof
+    // (2026-12-21 eye-check). Standard shading gives depth.
+    if (!mat) mat = new THREE.MeshStandardMaterial({
       vertexColors: !!geo.getAttribute('color'),
-      color: _hex(def.panoTint),
+      color: _hex(def.panoTint), roughness: 0.95, metalness: 0,
       side: THREE.DoubleSide, fog: true,
     });
     const shell = new THREE.Mesh(geo, mat);
