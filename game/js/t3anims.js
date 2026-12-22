@@ -714,12 +714,14 @@ export function getT3Clips(bankId = 'king') { return _t3clipCache[bankId] || nul
    (jin / jin / bryan, from each moveset's t3_source), so they shared Demonio's / Skull's stance; each now stands in
    its own base's real T7 stance (owner 2026-10-23 for Chordz: "pull their animations ... and their stances and
    poses"). Every other action stays the bound bank's. */
+// 2026-12-22: burger/purplerain/negativo bank fields name their OWN T7 generic bank
+// (fighter.js own-bank bind), not the old proxy bank that never bound for them.
 export const T7_STANCES = {
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
   retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
-  burger: { bank: 'bryan', dir: 'assets/anim/t7/bob/' },
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob/' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   phantom: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
@@ -730,9 +732,9 @@ export const T7_STANCES = {
   gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
   aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
   nightwolf: { bank: 'julia', dir: 'assets/anim/t7/julia/' },
-  purplerain: { bank: 'jin', dir: 'assets/anim/t7/lee/' },
+  purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
   chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
-  negativo: { bank: 'bryan', dir: 'assets/anim/t7/negan/' },
+  negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   // 2026-11-10: Thor (canon base Ganryu) stands in Ganryu's own T7 kamae (0xC8, ganrotsm clip 198), not the Tekken 3
   // Bryan stance his retarget could not reproduce (docs/proof/2026-11-09/refit-thor/: torso 12.6 / arms 11-12 deg off).
   thor: { bank: 'bryan', dir: 'assets/anim/t7/ganryu/' },
@@ -766,7 +768,7 @@ export const T7_REST_POSES = {
   scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
   cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
   // Burger keeps his Bob stance (T7_STANCES bob/); bob-graph is captured only as the rest pose of his Bob T7 move pack
-  burger: { bank: 'bryan', dir: 'assets/anim/t7/bob-graph/' },
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
   // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
   // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
   // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
@@ -831,9 +833,9 @@ export const T7_MOVES = {
   // Demonio <- Jin (shared code: own pack). Same loader, same retarget, same exact-damage path as Pantera.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.demonio.pack.json' },
-  negativo: { bank: 'bryan', dir: 'assets/anim/t7/negan/' },
+  negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
-  purplerain: { bank: 'jin', dir: 'assets/anim/t7/lee/' },
+  purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
   chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
   // 2026-11-01: the rest of the single-source fighters (same pipeline). Fighters sharing a base dir each have their
   // own pack (`pack`); every pack loads page first, then jsDelivr (fetchT7Json).
@@ -871,7 +873,7 @@ export const T7_MOVES = {
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
-  burger: { bank: 'bryan', dir: 'assets/anim/t7/bob-graph/' },
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
   kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
   waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
@@ -2696,7 +2698,15 @@ function sourceKneeHinges(skel, t3Clips, THREE) {
   for (const s of ['Left', 'Right']) {
     const k = axis(s + 'UpLeg', s + 'Leg', 0.95); if (k) out[s] = k;
     // ankle: a looser hinge (inversion rides along), used only to carry its flex axis onto the knee's
-    const a = k && axis(s + 'Leg', s + 'Foot', 0.7); if (a) out[s + 'Ankle'] = a;
+    const a = k && axis(s + 'Leg', s + 'Foot', 0.7);
+    // Orient the ankle axis into the knee axis's hemisphere: axis()
+    // forces x>=0 per joint independently, so a bank whose ankle
+    // hinge naturally points -x beside a +x knee hinge measured
+    // 180-offset deg of ankle twist after the A(Foot) roll
+    // (kai/star R 111-131 deg, 2026-12-22 A/B). The hinge LINE is
+    // the same; only its direction sign was untargeted.
+    if (a && a.dot(k) < 0) a.negate();
+    if (a) out[s + 'Ankle'] = a;
   }
   skel._kneeHinge = (out.Left || out.Right) ? out : null;
   return skel._kneeHinge;
@@ -2772,12 +2782,36 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
   // and the foot turns. Fix: roll A(UpLeg) and A(Leg) about the source bone direction so the target's own knee hinge
   // (the body's left at rest) lands on the source hinge. The knee then faces where the source knee faces and bends
   // in its own plane. T3 banks only (identity-rest rigs); T7-data banks keep their exact transfer.
-  let ankleQ = null, legRoll = null;
-  if (!t7data && _layerOn('kneeHinge')) {
+  let ankleQ = null, legRoll = null, ankleAxis = null;
+  // 2026-12-22 roster rig lane: the hinge roll also runs on T7-data
+  // banks. Exempting them left Diablo (t7_heihachi own slots + T7
+  // stance) with shin twist -38 deg and knee-back 64 deg in stance
+  // while the same rig on t7_bryan (Retsu) measured clean legs: the
+  // source hinge axis, not the mesh, was untargeted. The roll is
+  // measured from the bank's own clips (sourceKneeHinges) and is
+  // ~0 where the axis already lands on the body's left (Pantera /
+  // king + t7_king measured clean, ankle <=19.4 deg, shin <=3.4 deg
+  // at 60 Hz), so approved throws keep their exact transfer.
+  if (_layerOn('kneeHinge')) {
     const hinge = sourceKneeHinges(skel, t3Clips, THREE);
     for (const s of ['Left', 'Right']) {
-      if (!hinge || !hinge[s] || !hinge[s + 'Ankle'] || !(globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)) continue;
-      (ankleQ = ankleQ || {})[s] = new THREE.Quaternion().setFromUnitVectors(hinge[s + 'Ankle'], hinge[s]);
+      if (!hinge || !hinge[s]) continue;
+      // ANKLE ROLL ON by default (2026-12-22 A/B at 60 Hz): roll
+      // A(Foot) so the target foot's left lands on the bank's KNEE
+      // hinge axis (the target rig's ankle hinge is knee-parallel).
+      // Rolling onto the bank's own ankle axis instead regressed
+      // skull/sakura clean -> 52/60 deg and left kai/star R at
+      // 68/69 deg; the knee-axis roll kept pantera/skull/sakura
+      // clean, fixed bannon R, and cut kai R 63 -> 54, star R
+      // 52 -> 57 with L unchanged (residual = source ankle flex
+      // rotating the knee axis about its own ankle axis).
+      // Opt out with __WH_RETARGET_LAYERS.ankleRoll = false.
+      // The ankle hinge REMAP (ankleQ below) stays opt-in: paired
+      // with the roll it regressed kai/star R back to 64 deg.
+      if (!(globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleRoll === false))
+        (ankleAxis = ankleAxis || {})[s] = hinge[s];
+      if (hinge[s + 'Ankle'] && globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)
+        (ankleQ = ankleQ || {})[s] = new THREE.Quaternion().setFromUnitVectors(hinge[s + 'Ankle'], hinge[s]);
     }
     const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
     for (const s of ['Left', 'Right']) {
@@ -2806,6 +2840,28 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       const v = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();
       const w = v.clone().applyQuaternion(legRoll[s]);
       A[s + 'Foot'].premultiply(legRoll[s]).premultiply(new THREE.Quaternion().setFromUnitVectors(w, v));
+    }
+    // ANKLE HINGE ROLL (2026-12-22): A(Foot) is a swing onto the toe
+    // direction; its roll about that direction was unconstrained, so
+    // the target foot's left (its ankle hinge at rest) landed wherever
+    // the swing left it and the ankle measured twisted (46 fighters
+    // in the 2026-12-21 roster gate; Rin light L 52.6 deg at 60 Hz on
+    // the jin bank). Roll A(Foot) about the source toe direction so
+    // the target left lands on the bank's knee hinge axis, the same
+    // construction as the knee roll above. Toe direction is
+    // unchanged; only the foot's roll follows the hinge.
+    if (ankleAxis && ankleAxis[s] && A[s + 'Foot'] && src.dirs[s + 'Foot'] && src.dirs[s + 'Foot'].lengthSq
+        && rig.dirs[s + 'Foot'] !== 'leg' && src.dirs[s + 'Foot'] !== 'leg') {
+      const d = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();
+      const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
+      const a = leftT.clone().applyQuaternion(A[s + 'Foot']); a.sub(d.clone().multiplyScalar(a.dot(d)));
+      const hS = ankleAxis[s].clone().applyQuaternion(F);
+      const b = hS.clone().sub(d.clone().multiplyScalar(hS.dot(d)));
+      if (a.lengthSq() > 1e-6 && b.lengthSq() > 1e-6) {
+        a.normalize(); b.normalize();
+        const ang = Math.atan2(a.clone().cross(b).dot(d), a.dot(b));
+        A[s + 'Foot'].premultiply(new THREE.Quaternion().setFromAxisAngle(d, ang));
+      }
     }
     A[s + 'Hand'] = A[s + 'ForeArm']; A[s + 'ToeBase'] = A[s + 'Foot'];
   }
@@ -2931,8 +2987,10 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
           G[jn].premultiply(tmpQ);
         }
       }
-      // ANKLE HINGE REMAP (2026-12-18, OFF by default: on 8 gated fighters it moved the ankle-gate fails 47 -> 44
-      // frames, too small a win for a change to every foot; opt in with __WH_RETARGET_LAYERS.ankleHinge = true).
+      // ANKLE HINGE REMAP (2026-12-18, OFF by default; opt in with
+      // __WH_RETARGET_LAYERS.ankleHinge = true). 2026-12-22 A/B with
+      // the A(Foot) ankle roll regressed eddy/bryan-bank ankles
+      // (kai 63 -> 171 deg), so the pair stays opt-in only.
       // The bank's ankle flexes about its own axis, up to ~36 deg off its knee
       // axis (eddy); the target's ankle hinge runs parallel to its knee. The foot's local rotation (in the shin
       // frame) is re-expressed about the knee-parallel axis: L' = Q L Q^-1, Q taking the ankle axis to the knee
