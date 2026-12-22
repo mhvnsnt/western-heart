@@ -7,8 +7,10 @@
   "characters": 15,
   "graph_moves": 33071,
   "distinct_anim_refs": 20750,
-  "graph_clips_baked_in_wh": 0,
-  "t7_moves_wired": 0
+  "graph_clips_baked_in_wh": 9272,
+  "t7_moves_wired": 0,
+  "reachable_unique_clips": 9274,
+  "baked_characters": 15
  },
  "common_mask_arc": {
   "bytes": 5049396,
@@ -92,11 +94,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-claudio-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 564,
+   "reachable_unique_clips": 564,
+   "baked_base_dir": "game/assets/anim/t7/ita/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "devil-jin": {
    "t7_code": "dvj",
@@ -170,11 +177,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-devil-jin-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 638,
+   "reachable_unique_clips": 638,
+   "baked_base_dir": "game/assets/anim/t7/dvj/",
+   "throw_pairs": 9,
+   "throw_contacts_with_frames": 9
   },
   "eliza": {
    "t7_code": "elz",
@@ -248,11 +260,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-eliza-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 543,
+   "reachable_unique_clips": 543,
+   "baked_base_dir": "game/assets/anim/t7/elz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "fahkumram": {
    "t7_code": "nsc",
@@ -326,11 +343,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-fahkumram-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 623,
+   "reachable_unique_clips": 623,
+   "baked_base_dir": "game/assets/anim/t7/nsc/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
   },
   "feng": {
    "t7_code": "fen",
@@ -404,11 +426,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-feng-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - do not invent; feng/birodo and marduk/jotei appear as fighter_field in the GRE converter metadata and as no-file pattern claims in INDEX, pattern still owner-owed",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 629,
+   "reachable_unique_clips": 629,
+   "baked_base_dir": "game/assets/anim/t7/fen/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
   },
   "geese": {
    "t7_code": "mry",
@@ -482,11 +509,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-geese-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 527,
+   "reachable_unique_clips": 527,
+   "baked_base_dir": "game/assets/anim/t7/mry/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "gigas": {
    "t7_code": "crz",
@@ -560,11 +592,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-gigas-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 565,
+   "reachable_unique_clips": 565,
+   "baked_base_dir": "game/assets/anim/t7/crz/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
   },
   "kazumi": {
    "t7_code": "kzm",
@@ -638,11 +675,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-kazumi-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 584,
+   "reachable_unique_clips": 585,
+   "baked_base_dir": "game/assets/anim/t7/kzm/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "kazuya": {
    "t7_code": "kaz",
@@ -716,11 +758,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-kazuya-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 626,
+   "reachable_unique_clips": 626,
+   "baked_base_dir": "game/assets/anim/t7/kaz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "kunimitsu": {
    "t7_code": "knm",
@@ -794,11 +841,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-kunimitsu-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 730,
+   "reachable_unique_clips": 731,
+   "baked_base_dir": "game/assets/anim/t7/knm/",
+   "throw_pairs": 8,
+   "throw_contacts_with_frames": 7
   },
   "leo": {
    "t7_code": "leo",
@@ -872,11 +924,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-leo-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 634,
+   "reachable_unique_clips": 634,
+   "baked_base_dir": "game/assets/anim/t7/leo/",
+   "throw_pairs": 5,
+   "throw_contacts_with_frames": 5
   },
   "leroy": {
    "t7_code": "nsb",
@@ -950,11 +1007,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-leroy-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 694,
+   "reachable_unique_clips": 694,
+   "baked_base_dir": "game/assets/anim/t7/nsb/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "lidia": {
    "t7_code": "nsd",
@@ -1028,11 +1090,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-lidia-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 671,
+   "reachable_unique_clips": 671,
+   "baked_base_dir": "game/assets/anim/t7/nsd/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   },
   "marduk": {
    "t7_code": "mar",
@@ -1106,11 +1173,16 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-marduk-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - do not invent; feng/birodo and marduk/jotei appear as fighter_field in the GRE converter metadata and as no-file pattern claims in INDEX, pattern still owner-owed",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 671,
+   "reachable_unique_clips": 671,
+   "baked_base_dir": "game/assets/anim/t7/mar/",
+   "throw_pairs": 15,
+   "throw_contacts_with_frames": 15
   },
   "noctis": {
    "t7_code": "mrz",
@@ -1184,11 +1256,48 @@
    },
    "overlay_file": "game/assets/movesets/t7/t7-noctis-lp-rp-lk-rk.json",
    "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
-   "graph_clips_baked_in_western_heart": false,
+   "graph_clips_baked_in_western_heart": true,
    "t7_moves_wired": false,
    "wh_fighter_assignment": null,
    "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
-   "next_step": "Bake own graph/clips with tools/anim/t7_roster_batch.sh (codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz; add codes to tools/anim/t7_codes.json with wh=[] until owner assigns), 60Hz gate + named-move reel eye-check, then owner assignment before any T7_MOVES wiring. No cousin-base substitution."
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 573,
+   "reachable_unique_clips": 573,
+   "baked_base_dir": "game/assets/anim/t7/mrz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
   }
+ },
+ "bake_2026_12_22": {
+  "owner_yes": "Dec 22 10:23 CST plain yes process/run checkout despite execution-risk flag (issue #1971)",
+  "method": "tools/anim/tkmovesets2/native/build.sh + tools/anim/t7_roster_batch.sh --codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz (wh=[] in t7_codes.json, no WH assignment invented) + t7_throw_contacts.py per character; decoded source private GRE mothead sha256 manifest below; raw bytes stay private",
+  "baked_characters": "15/15",
+  "graph_moves": 33071,
+  "reachable_unique_clips": 9274,
+  "baked_clips": 9272,
+  "quarantined_clips": [
+   {
+    "code": "kzm",
+    "clip": "rotsm_534",
+    "anim": "vlc_start_ka_01_a(DVD)",
+    "fk_selfcheck_max_m": 1.4e-05
+   },
+   {
+    "code": "knm",
+    "clip": "motbin_429",
+    "moves": [
+     "kt_s04"
+    ],
+    "fk_selfcheck_max_m": 1.4e-05
+   }
+  ],
+  "throw_pairs": 106,
+  "throw_contacts_with_frames": 105,
+  "throw_release_pairs": 1,
+  "throw_clips": 465,
+  "gate": "tools/anim/t7_unwired15_bake_gate.py 60Hz PASS 15/15 (fps/frames/21 bones/unit quats 0 non-unit/0 flips/0 NaN, knee/ankle FK ranges, facing at active, contacts subset of pairs); proof/tekken7-unwired15-bake-dec22/gate.json + 15 named-move reels (8 named moves + throw pairs each, 180 segments) + contact sheets eye-checked",
+  "wiring": "graph bases wired as standalone t7-<code> bases (graph.json/graph.commands.json/stance.json/skeleton.json/graph-clips/throws+contacts). WH fighter assignment still OWNER-OWED for all 15; feng/birodo + marduk/jotei file-stated claimed-base patterns only, pattern decision owner-owed, no T7_MOVES WH wiring invented. Wired distinct WH fighters stays 36/50; graph bases 35/35 -> 50/50 distinct T7 source characters baked+gated (51 codes incl. lee-graph variant dir; denominator = 50 overlay fighters).",
+  "tekken8": "frame data 43/43 chars 6,676 moves held; meshes 0, clips 0, arenas 0, readable install 0 (Xbox Standard owned, pass not owned) - unchanged, see T8-PULL-REGISTRY.json",
+  "madelyn": "owner Dec22 10:24 CST test-rig clarification recorded in docs/TEKKEN7-UNWIRED15-BAKE-2026-12-22.md; removed from moveset denominators/assignment blockers, kept as test reference, no deletion"
  }
 }

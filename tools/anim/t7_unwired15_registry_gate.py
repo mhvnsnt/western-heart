@@ -39,7 +39,8 @@ def main():
         c = chars.get(slug, {})
         if c.get("t7_code") != code: fails.append(f"{slug} code {c.get('t7_code')} != {code}")
         if c.get("wh_fighter_assignment") is not None: fails.append(f"{slug} assignment invented")
-        if c.get("t7_moves_wired"): fails.append(f"{slug} wired claim without bake")
+        if c.get("t7_moves_wired"): fails.append(f"{slug} WH wired claim without owner assignment")
+        if not c.get("graph_clips_baked_in_western_heart") or not c.get("baked_clips"): fails.append(f"{slug} not baked (Dec22 bake 15/15)")
         for f, info in (c.get("files_sha256_manifest") or {}).items():
             h = info.get("sha256", "")
             if len(h) != 64 or not info.get("bytes"): fails.append(f"{slug} {f} manifest bad")
@@ -56,7 +57,7 @@ def main():
     dirty = {"fps":30.0,"frames":2,"rot_xyzw":{"Hips":[[0,0,0,1],[0,0,0,-1]]}}
     if gate_clip_60hz(clean): fails.append("60hz self-test clean failed")
     if not gate_clip_60hz(dirty): fails.append("60hz self-test dirty passed")
-    print("FAIL", fails) if fails else print(f"PASS unwired15 registry 15/15 graph_moves={tot} t8 frame-data 43 chars, 60hz gate self-test ok")
+    print("FAIL", fails) if fails else print(f"PASS unwired15 registry 15/15 baked graph_moves={tot} baked_clips={reg['totals']['graph_clips_baked_in_wh']} t8 frame-data 43 chars, 60hz gate self-test ok")
     return 1 if fails else 0
 if __name__ == "__main__":
     raise SystemExit(main())

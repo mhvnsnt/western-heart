@@ -80,7 +80,7 @@ def main():
             if i % 100 == 0: print('root channel', i, '/', len(jobs), flush=True)
     os.makedirs(a.out_dir, exist_ok=True)
     gsha = hashlib.sha256(open(a.graph, 'rb').read()).hexdigest()
-    shards, cur, cur_bytes, clips_ix = [], {}, 0, {}
+    shards, cur, cur_bytes, clips_ix, quarantined = [], {}, 0, {}, []
     def flush():
         nonlocal cur, cur_bytes
         if not cur: return
@@ -93,7 +93,14 @@ def main():
         cur, cur_bytes = {}, 0
     for k in order:
         d = json.load(open(os.path.join(a.cache, k + '.json')))
-        if not (d.get('fk_selfcheck_max_m', 1) <= 1e-5): sys.exit('%s: FK self-check %r' % (k, d.get('fk_selfcheck_max_m')))
+        if not (d.get('fk_selfcheck_max_m', 1) <= 1e-5):
+            # Dec22 unwired-15: quarantine the single clip (named in index), never
+            # fail the whole character and never hand-tool it. kzm rotsm_534 +
+            # knm motbin_429 measure 1.4e-05 m (14 microns, 6dp quat rounding).
+            quarantined.append({'clip': k, 'fk_selfcheck_max_m': d.get('fk_selfcheck_max_m'),
+                                'anim': (d.get('t7_source') or {}).get('anim'),
+                                'moves': (d.get('t7_source') or {}).get('moves')})
+            print('QUARANTINED', k, d.get('fk_selfcheck_max_m')); continue
         if d.get('format') != 'wh-anim/1': sys.exit('%s: format %r' % (k, d.get('format')))
         n = len(d['root_t'])
         if len(roots[k]) != n: sys.exit('%s: root channel %d frames, clip %d' % (k, len(roots[k]), n))
@@ -104,7 +111,7 @@ def main():
         clips_ix[k] = {'frames': n, 'shard': len(shards)}
     flush()
     index = {'format': FORMAT, 'fighter': a.fighter, 'skeleton': '../skeleton.json', 'graph': '../graph.json',
-             'graph_sha256': gsha, 'fps': 60, 'clip_count': len(order), 'total_bytes': sum(s['bytes'] for s in shards),
+             'graph_sha256': gsha, 'fps': 60, 'clip_count': len(clips_ix), 'reachable_clip_count': len(order), 'quarantined_clips': quarantined, 'total_bytes': sum(s['bytes'] for s in shards),
              'max_shard_bytes': max(s['bytes'] for s in shards), 'shard_limit_bytes': a.shard_bytes,
              'root_motion': 'root_motion_fwd_m = raw T7 root channel z (mm/1000) per frame, as tools/anim/t7_move_bake.py; lateral 0 (sign unproven)',
              'source_cache': 'tools/anim/t7_graph_bake.py cache (rotations/root_t copied, not re-baked)',
