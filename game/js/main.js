@@ -86,6 +86,10 @@ function show(name) {
   // Worker 29: null-safe — screen-stage-intro has no element on main yet.
   Object.values(screens).forEach(s => { if (s) s.classList.remove('active'); });
   if (screens[name]) screens[name].classList.add('active');
+  // Menu pad (menu-flow-t7 padSync) hides in-fight via body.in-fight;
+  // nothing set it, so the pad covered the fight corners (measured
+  // in the 2026-12-21 smooth-match capture frames).
+  document.body.classList.toggle('in-fight', name === 'hud');
   // Tekken 99s select timer: runs only on the select screen, and only once the
   // ~30MB assets are loaded — slow phones don't lose selection time to loading.
   if (name === 'select') {
