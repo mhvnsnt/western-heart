@@ -107,7 +107,11 @@ export function initMenuFlowT7() {
   };
   title.addEventListener('click', start);
   document.addEventListener('keydown', start);
-  if (!new URLSearchParams(location.search).has('skipTitle')) showOnly('screen-title');
+  // Autostart entries (?quick= / ?demo=) go straight into a fight:
+  // the title must not cover it (menu-touch-e2e rematch timeout —
+  // result screen under PRESS START, CI 2026-12-22).
+  const _params = new URLSearchParams(location.search);
+  if (!_params.has('skipTitle') && !_params.has('quick') && !_params.has('demo')) showOnly('screen-title');
   else padSync();
 
   /* Customization hub (Tekken: character + player customization). */

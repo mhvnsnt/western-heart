@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { getStage, buildStage, disposeStage } from './stages.js';
-import { fightCameraY, fightCameraDolly, fightCameraCenterX } from './fight-camera-math.js';
+import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance } from './fight-camera-math.js';
 // Per-stage color grade (worker 27 lighting rig): tone-mapping exposure +
 // bloom strength from the stage's lighting.grade block. Serves the bible's
 // "luminous darkness" — each land gets its own grade.
@@ -117,6 +117,13 @@ export class Arena {
 
   shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag); this._shakeT = Math.max(this._shakeT, dur); }
 
+  /* Current fighter bound (stage wallDistance, extended past a broken
+     wall by stagebreaks). The fight camera clamps against THIS, not
+     only the authored wall — otherwise after a wall break the camera
+     stays behind the breach and debris covers the fighters
+     (2026-12-22 smooth-match defect; fightCameraWallDistance). */
+  setArenaLimit(v) { this._arenaLimit = Number.isFinite(v) && v > 0 ? v : null; }
+
   /* Free-camera gate (game/js/free-camera.js): while the user drives
      the camera, the authored fight camera must not overwrite it. */
   setFreeCamera(active) { this.freeCameraActive = !!active; }
@@ -167,7 +174,9 @@ export class Arena {
     // Stage wall distance (fighters clamp at ±wallDistance; Tekken
     // standard 8.4 for a 16.8-wide arena). Hoisted here so the shaken
     // camera below can be re-clamped against the same wall (Bug 5).
-    const wallD = (this._stage && this._stage.def && this._stage.def.dims && this._stage.def.dims.wallDistance) || 8.4;
+    const wallD = fightCameraWallDistance(
+      (this._stage && this._stage.def && this._stage.def.dims && this._stage.def.dims.wallDistance) || 8.4,
+      this._arenaLimit);
     if (!this._camRig) this._camRig = { centerX: 0, span: 5.0 };
     if (fighterA && fighterB) {
       const p1x = fighterA.root.position.x, p2x = fighterB.root.position.x;
