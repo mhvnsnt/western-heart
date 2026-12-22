@@ -138,3 +138,27 @@ export function debrisFadeOpacity(life, fadeSecs = 1.2) {
   const f = Number.isFinite(fadeSecs) && fadeSecs > 0 ? fadeSecs : 1.2;
   return Math.max(0, Math.min(1, l / f));
 }
+
+/**
+ * Camera-lane occlusion fade (same defect, industry FG pattern):
+ * break debris between the camera and the fighters must not cover
+ * them. Returns the opacity cap for a debris piece at `dist` metres
+ * from the camera->fight-centre segment: inside the lane it fades
+ * to a ghost, outside it keeps its life fade.
+ */
+export function occlusionOpacityCap(dist, laneRadius = 1.4) {
+  const d = Number.isFinite(dist) ? dist : Infinity;
+  const r = Number.isFinite(laneRadius) && laneRadius > 0 ? laneRadius : 1.4;
+  if (d >= r) return 1;
+  return 0.12 + 0.88 * (d / r) * (d / r);
+}
+
+/** Distance from point P to segment A->B (plain numbers, no THREE). */
+export function pointSegmentDistance(px, py, pz, ax, ay, az, bx, by, bz) {
+  const abx = bx - ax, aby = by - ay, abz = bz - az;
+  const len2 = abx * abx + aby * aby + abz * abz;
+  let t = len2 > 0 ? ((px - ax) * abx + (py - ay) * aby + (pz - az) * abz) / len2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const dx = px - (ax + abx * t), dy = py - (ay + aby * t), dz = pz - (az + abz * t);
+  return Math.hypot(dx, dy, dz);
+}

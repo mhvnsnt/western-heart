@@ -19,6 +19,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   fightCameraCenterX, fightCameraWallDistance, debrisFadeOpacity,
+  occlusionOpacityCap, pointSegmentDistance,
 } from '../game/js/fight-camera-math.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(root, p), 'utf8');
@@ -51,6 +52,16 @@ ok(breaks.includes('def._glowT = 1.4') && breaks.includes('def._glow.visible = f
   'breach glow fades out and hides (not permanent)');
 ok(!breaks.includes('life / 0.6') && !breaks.includes('minLife / 0.6'),
   'old 0.6 s fade gone');
+// Camera-lane occlusion cap + smaller shards (re-capture frames
+// f00975/f01005: wall-sized slabs covered Tobi after the break).
+ok(occlusionOpacityCap(0) < 0.15, 'debris on camera lane fades to ghost');
+ok(occlusionOpacityCap(1.4) === 1 && occlusionOpacityCap(3) === 1,
+  'debris outside lane keeps life fade');
+ok(pointSegmentDistance(0, 1, 0, 0, 0, 7, 0, 0, 0) === 1,
+  'point-segment distance exact');
+ok(breaks.includes('occlusionOpacityCap') && breaks.includes('laneCap'),
+  'stagebreaks applies camera-lane cap to debris + shards');
+ok(breaks.includes('cells: 64'), 'wall shards smaller (64 cells, was 26 slabs)');
 
 // Wiring: break extension reaches fighter clamp + game + camera.
 const game = src('game/js/game.js');
