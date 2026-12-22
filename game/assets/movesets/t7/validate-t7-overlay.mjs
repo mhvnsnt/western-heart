@@ -61,7 +61,7 @@ for (const [slug, meta] of Object.entries(fighters)) {
     if (m.anim_ref !== "UNMAPPED") failures.push(`${slug} ${m.notation_lp}: anim_ref is not UNMAPPED (${m.anim_ref}) — no T7 clip bytes exist, so any other value would be a guess`);
     if (!m.hitbox || m.hitbox.boxes !== "UNMAPPED") failures.push(`${slug} ${m.notation_lp}: hitbox.boxes must be UNMAPPED (no coordinates in source)`);
     const wantMod = !["fahkumram", "ganryu", "geese", "kunimitsu", "leroy", "lidia", "negan", "noctis", "zafina"].includes(slug);
-    if (wantMod && !String(m.damage_source).includes("MOD")) failures.push(`${slug} ${m.notation_lp}: base fighter damage_source must be MOD`);
+    if (wantMod && !String(m.damage_source).includes("MOD") && !String(m.damage_source).includes("t7chicken")) failures.push(`${slug} ${m.notation_lp}: base fighter damage_source must be MOD or t7chicken held (Pantera fills)`);
     if (!wantMod && !String(m.damage_source).includes("NOT MOD")) failures.push(`${slug} ${m.notation_lp}: DLC damage_source must say NOT MOD`);
     // String checks.
     const lp = m.notation_lp || "";
