@@ -703,7 +703,7 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
    the Editor on Windows. Names are PROPOSED labels (the PPK ids) — Jay
    names these arenas; the measured source place per arena is in
    UR-STAGE-MISSION-DECODE.md, NOT in the game strings (UR stage names stay
-   in the teardown). Textures are not wired yet (vertex colors only). */
+   in the teardown). Textures wired 2026-12-21: original PPK atlas + per-draw face groups (docs/ARENA-ROSTER-FINISH-20261221.md). */
 const URBAN_REIGN = [
   // ppk, PROPOSED label, verts, tris, panoTint, measured mean vertex color
   ['stage003', 'UR Arena 003', 57621, 36953, '#ffffff', '#cbcac9'],
@@ -720,7 +720,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     tier: 'URBAN REIGN',
     universe: 'Urban Reign (legacy)',
     element: 'Retro',
-    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk. PROPOSED name — Jay names this arena. Vertex colors only; stage textures not yet decoded (decoder not held — see lane-2 handoff).`,
+    description: `Real Urban Reign arena — decoded stage geometry (${verts} verts, ${tris} tris) from ${ppk}.ppk with its original PPK texture atlas and per-draw face groups. PROPOSED name — Jay names this arena.`,
     dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
     spawns: { p1: -3.5, p2: 3.5 },
     lighting: {
@@ -735,6 +735,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     swatch: [meanHex, '#ffe0c0'],
     builder: 'urstage',
     obj: `assets/stages/ur/${ppk}.obj`,
+    map: `assets/stages/ur/${ppk}_atlas.png`,
     panoTint: tint,
     hidePlatform: true, // the decoded stage carries its own floor at y=0
   });
@@ -1458,8 +1459,13 @@ async function buildT3Retro(g, def, api) {
         const tex = await new THREE.TextureLoader().loadAsync(def.map);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
-        mat = new THREE.MeshBasicMaterial({
+        // Original PPK textures (atlas + per-draw face groups in the OBJ,
+        // 2026-12-21 finish wave) over the decoded vertex-color bake.
+        // alphaTest cuts the PS2 alpha pages (fences/signs) instead of
+        // drawing them as opaque quads.
+        mat = new THREE.MeshStandardMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
+          roughness: 0.95, metalness: 0, alphaTest: 0.35,
           side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {
@@ -1552,12 +1558,16 @@ async function buildNoMercy(g, def, api) {
       try {
         const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb);
         const arena = gltf.scene;
+        // No Mercy darkness fix (2026-12-21): N64 vertex colors ARE the
+        // final lighting bake. The lit Standard material re-lit that
+        // bake under the dark arena rig and double-darkened it
+        // (measured proof luminance 16 -> 69). Unlit basic presents the
+        // authored colors exactly, like the ROM and the OBJ path below.
+        const nmMat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
         arena.traverse((o) => {
           if (o.isMesh) {
-            o.castShadow = true; o.receiveShadow = true;
-            // GLBs ship vertex colors; make sure the material honors them.
-            if (o.material && o.geometry.getAttribute('color'))
-              o.material.vertexColors = true;
+            o.castShadow = false; o.receiveShadow = false;
+            if (o.geometry.getAttribute('color')) o.material = nmMat;
           }
         });
         g.add(arena);
@@ -1689,8 +1699,13 @@ async function buildURStage(g, def, api) {
         const tex = await new THREE.TextureLoader().loadAsync(def.map);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
-        mat = new THREE.MeshBasicMaterial({
+        // Original PPK textures (atlas + per-draw face groups in the OBJ,
+        // 2026-12-21 finish wave) over the decoded vertex-color bake.
+        // alphaTest cuts the PS2 alpha pages (fences/signs) instead of
+        // drawing them as opaque quads.
+        mat = new THREE.MeshStandardMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
+          roughness: 0.95, metalness: 0, alphaTest: 0.35,
           side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {

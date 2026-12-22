@@ -114,6 +114,10 @@ const MOVESET_MAP = {
   // Brutal Fist pull-in (2026-11-08): T3 source bank per character; UR clip binding is the follow-up.
   'bf-aaron-ruben': 'king',
   'bf-bannon': 'king',
+  // Bannon (main roster, same body as bf-bannon): king bank stance/walk.
+  // Was unmapped, so bankIdFor returned null and he had no stance at all
+  // (2026-12-21 arena/roster finish wave; Jeffry base has no decoded bank).
+  bannon: 'king',
   'bf-brutus': 'king',
   'bf-cipher': 'xiaoyu',
   'bf-cody': 'jin',
@@ -364,18 +368,7 @@ export function layerOwnSlots(charId, clips, model, THREE_, instanceKey = null) 
   return clips;
 }
 
-/* REMATCH LOAD (2026-12-21 lane B): memoized — a rematch used to
-   re-fetch + re-parse all 7 T3 moveset JSONs before anything else
-   could start. Same data, loaded once per page; a failed load
-   clears the memo so the next fight retries. */
-let _realMovesetsP = null;
-export function loadRealMovesets() {
-  if (!_realMovesetsP) {
-    _realMovesetsP = _loadRealMovesets().then((ok) => { if (!ok) _realMovesetsP = null; });
-  }
-  return _realMovesetsP;
-}
-async function _loadRealMovesets() {
+export async function loadRealMovesets() {
   try {
     const names = ['king', 'demonio', 'bryan', 'heihachi', 'xiaoyu', 'yoshimitsu', 'gunjack'];
     // FIX (anim audit 2026-10-19): there is no assets/demonio_moves.json —
@@ -397,10 +390,8 @@ async function _loadRealMovesets() {
       window.WH_MOVESETS[fid] = byName[msName];
     }
     console.log('[WH] Real T3 movesets loaded for 36 fighters (7 T3 sources)');
-    return true;
   } catch (e) {
     console.warn('[WH] Could not load real movesets, using fallback:', e);
-    return false;
   }
 }
 
