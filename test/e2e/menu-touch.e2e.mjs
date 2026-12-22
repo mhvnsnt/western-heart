@@ -182,6 +182,15 @@ try {
   }
   await rp.close();
 } catch (e) { fails.push('rematch: ' + e.message.split('\n')[0]); }
+// Smooth match proof capture (owner item 2): stepped 30fps frames +
+// meta.json into SHOTS/smooth, uploaded with the shots artifact.
+// Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
+if (process.env.WH_SMOOTH_CAPTURE !== '0') {
+  try {
+    const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
+    await runSmoothCapture(b, BASE, SHOTS);
+  } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
+}
 await b.close();
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('PASS');

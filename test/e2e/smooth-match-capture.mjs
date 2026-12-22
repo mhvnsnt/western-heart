@@ -1,0 +1,120 @@
+// Smooth match proof capture (owner item 2, 2026-12-21).
+// Deterministic stepped capture: virtual clock (tools/proof-harness/
+// vtime.js) advances the game exactly 33.333ms per captured frame, so
+// the assembled 30fps CFR video plays at real game speed with constant
+// frame rate regardless of headless render cost. This is the fix for
+// the rejected proof (real-time headless screencast baked in lag,
+// slow motion and audio cuts). Capture-only patches, named in the
+// proof doc: direct renderer (no bloom composer), shadows off,
+// pixelRatio 0.5 (HUD DOM stays full-res), seeded Math.random.
+// Game code untouched. Announcer plays are logged with virtual
+// timestamps (window.__voiceLog) for exact offline audio mix of the
+// chain-default clips; music bed + loudnorm happen at assembly.
+// Pairing: Pantera (king bank, owner-approved throws, 48k tris) vs
+// Tobi (hwoarang bank, 22 real T3 actions). Yukihyo/Phantom defaults
+// are ~1.96M tris and cannot render stepped frames in reasonable
+// time on software GL — measured 2026-12-21, see proof doc.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52 } = {}) {
+  const outDir = path.join(shotsDir, 'smooth');
+  fs.mkdirSync(outDir, { recursive: true });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await ctx.newPage();
+  const consoleLog = [];
+  page.on('console', (m) => { const t = m.text(); if (/Fighter|voice|stage loaded|bank/i.test(t)) consoleLog.push(t.slice(0, 220)); });
+  page.on('pageerror', (e) => consoleLog.push('PAGEERROR ' + String(e).slice(0, 220)));
+  const vtime = fs.readFileSync(path.join(ROOT, 'tools/proof-harness/vtime.js'), 'utf8');
+  const seed = `(()=>{let s=20261221;Math.random=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};})();`;
+  await page.addInitScript(seed + vtime);
+  const state = () => page.evaluate(() => {
+    const g = window.__game;
+    return { vnow: window.__vnow(), rs: g && g.roundState, round: g && g.round, wins: g && g.wins,
+      timer: g && Math.round(g.timer), p1hp: g && g.p1 && Math.round(g.p1.hp), p2hp: g && g.p2 && Math.round(g.p2.hp),
+      p1x: g && g.p1 && g.p1.root && +g.p1.root.position.x.toFixed(2), p2x: g && g.p2 && g.p2.root && +g.p2.root.position.x.toFixed(2),
+      p1st: g && g.p1 && g.p1.state, p2st: g && g.p2 && g.p2.state,
+      p1atk: g && g.p1 && g.p1.attackName, p2atk: g && g.p2 && g.p2.attackName,
+      p1id: g && g.p1 && g.p1.char && g.p1.char.id, p2id: g && g.p2 && g.p2.char && g.p2.char.id,
+      voice: (window.__voiceLog || []).length };
+  }).catch((e) => ({ err: String(e).slice(0, 160) }));
+  const patch = () => page.evaluate(() => {
+    const a = window.__game.arena;
+    a.renderer.shadowMap.enabled = false;
+    a.scene.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
+    a.renderer.setPixelRatio(0.5); a.renderer.setSize(1280, 720, false);
+    a.render = () => a.renderer.render(a.scene, a.camera);
+    return 'patched';
+  }).catch((e) => 'patch err ' + String(e).slice(0, 160));
+
+  await page.goto(base + '/game/index.html?demo=1');
+  for (let i = 0; i < 180; i++) {
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => window.__step(50)).catch(() => {});
+    if (await page.evaluate(() => !!window.__game).catch(() => false)) break;
+  }
+  console.log('smooth: menu ready', JSON.stringify(await state()));
+  console.log('smooth:', await patch());
+  const meta = { fps: 30, pairing: 'pantera vs tobi', stage: 'shrine', segments: [], events: [] };
+  let frame = 0;
+  const shot = async () => {
+    const buf = await page.screenshot({ type: 'jpeg', quality: 82 });
+    fs.writeFileSync(path.join(outDir, `f${String(frame).padStart(5, '0')}.jpg`), buf);
+    frame++;
+  };
+  await page.evaluate(() => window.__startFight('pantera', 'tobi', { stage: 'shrine' }));
+  meta.vsVnowStart = await page.evaluate(() => window.__vnow());
+  const vsStart = frame;
+  for (let i = 0; i < 45; i++) { await page.evaluate(() => window.__step(33.333)); await shot(); }
+  meta.segments.push({ label: 'VS screen - Pantera vs Tobi, Shrine of the Blade (loading trimmed after this segment)', startFrame: vsStart, endFrame: frame - 1 });
+  console.log('smooth: VS segment done', JSON.stringify(await state()));
+  const loadT0 = Date.now();
+  let s;
+  for (let i = 0; i < 360; i++) {
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => window.__step(16)).catch(() => {});
+    s = await state();
+    if (i % 15 === 0) console.log('smooth: load wait', i, JSON.stringify(s));
+    if (s.rs === 'intro' || s.rs === 'fight') break;
+  }
+  console.log('smooth: fight scene in', Math.round((Date.now() - loadT0) / 1000), 's real', JSON.stringify(s));
+  console.log('smooth:', await patch());
+  meta.tris = await page.evaluate(() => {
+    const g = window.__game;
+    const tris = (o) => { let t = 0; o.traverse((m) => { if (m.isMesh && m.geometry) { const gg = m.geometry; t += (gg.index ? gg.index.count : gg.attributes.position.count) / 3; } }); return Math.round(t); };
+    return { p1: tris(g.p1.root), p2: tris(g.p2.root), scene: tris(g.arena.scene) };
+  }).catch(() => null);
+  console.log('smooth: tris', JSON.stringify(meta.tris));
+  meta.fightVnowStart = await page.evaluate(() => window.__vnow());
+  const fightStart = frame;
+  let lastHp = null, contactSeconds = 0, koFrame = null;
+  const maxFrames = Math.round(fightSecs * 30);
+  const t0 = Date.now();
+  for (let i = 0; i < maxFrames; i++) {
+    await page.evaluate(() => window.__step(33.333));
+    await shot();
+    if (i % 30 === 29) {
+      const st = await state();
+      const hp = (st.p1hp ?? 0) + (st.p2hp ?? 0);
+      if (lastHp !== null && hp < lastHp) { contactSeconds++; meta.events.push({ frame, ...st }); }
+      lastHp = hp;
+      console.log('smooth: fight frame', frame, JSON.stringify(st), 'ms/frame', Math.round((Date.now() - t0) / (i + 1)));
+      if (st.rs === 'over' && koFrame === null) { koFrame = frame; meta.events.push({ frame, ko: true, ...st }); }
+      if (koFrame !== null && frame - koFrame > 240) break;
+    }
+  }
+  meta.segments.push({ label: 'Round intro + fight (AI vs AI demo, real-time 30fps stepped)', startFrame: fightStart, endFrame: frame - 1 });
+  meta.totalFrames = frame;
+  meta.contactSeconds = contactSeconds;
+  meta.koFrame = koFrame;
+  meta.voiceLog = await page.evaluate(() => window.__voiceLog);
+  meta.finalState = await state();
+  meta.consoleTail = consoleLog.slice(-40);
+  fs.writeFileSync(path.join(outDir, 'meta.json'), JSON.stringify(meta, null, 1));
+  console.log('smooth: DONE', JSON.stringify({ frames: frame, contactSeconds, koFrame, final: meta.finalState, voice: meta.voiceLog }));
+  await ctx.close();
+  return meta;
+}
