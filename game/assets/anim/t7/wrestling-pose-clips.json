@@ -1,0 +1,424 @@
+{
+ "format": "wh-wrestling-pose-clips/1",
+ "date": "2026-12-21",
+ "lane": "F",
+ "law": "Tekken base reskinned; pin/submission/count-out are match-type only, never default; additive; held decoded clips only, no hand-tooled poses",
+ "finding": "No dedicated cover/lock pose clips exist as separate files in held material. The poses DO exist inside held paired clips: submission lock = the 57 submission-type chain pairs (attacker lock pose + receiver locked pose, contact-gated); pin cover = down-throw attacker clips over a down receiver (receiver down pose = held receiver clip tail). This map names the exact held clips so the wrestling finish layer poses from real paired animation instead of a frozen procedural pose.",
+ "submission_lock_pairs": {
+  "count": 57,
+  "bank": "game/assets/anim/t7/king/throws/",
+  "pairs": [
+   {
+    "pair": "rotsm_606|rotsm_607",
+    "motion_name": "tigerEX_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0729
+   },
+   {
+    "pair": "rotsm_608|rotsm_609",
+    "motion_name": "tiger2_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0621
+   },
+   {
+    "pair": "rotsm_610|rotsm_611",
+    "motion_name": "boston_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0779
+   },
+   {
+    "pair": "rotsm_624|rotsm_625",
+    "motion_name": "Kg_leg4_n",
+    "type": "submission-type (figure-four leg lock, by clip name Kg_leg4)",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0422
+   },
+   {
+    "pair": "rotsm_743|rotsm_744",
+    "motion_name": "Kg_Wbd2_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0467
+   },
+   {
+    "pair": "rotsm_745|rotsm_746",
+    "motion_name": "Kg_Wgm3_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.058
+   },
+   {
+    "pair": "rotsm_747|rotsm_748",
+    "motion_name": "Kg_Wpb4_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0436
+   },
+   {
+    "pair": "rotsm_749|rotsm_750",
+    "motion_name": "Kg_Wgs5A_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0711
+   },
+   {
+    "pair": "rotsm_751|rotsm_752",
+    "motion_name": "Kg_Wgs5B_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.062
+   },
+   {
+    "pair": "rotsm_753|rotsm_754",
+    "motion_name": "Kg_Wbus5_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0453
+   },
+   {
+    "pair": "rotsm_765|rotsm_766",
+    "motion_name": "Kg_com02_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0678
+   },
+   {
+    "pair": "rotsm_767|rotsm_768",
+    "motion_name": "Kg_com03_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.092
+   },
+   {
+    "pair": "rotsm_769|rotsm_770",
+    "motion_name": "Kg_com05_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0941
+   },
+   {
+    "pair": "rotsm_771|rotsm_772",
+    "motion_name": "Kg_com04_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.1062
+   },
+   {
+    "pair": "rotsm_773|rotsm_774",
+    "motion_name": "Kg_com06_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0472
+   },
+   {
+    "pair": "rotsm_775|rotsm_776",
+    "motion_name": "Kg_com07_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0488
+   },
+   {
+    "pair": "rotsm_777|rotsm_778",
+    "motion_name": "Kg_com08_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0191
+   },
+   {
+    "pair": "rotsm_789|rotsm_790",
+    "motion_name": "Kgnewco_2_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0597
+   },
+   {
+    "pair": "rotsm_791|rotsm_792",
+    "motion_name": "Kgnewcok2Bn",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0145
+   },
+   {
+    "pair": "rotsm_793|rotsm_794",
+    "motion_name": "Kgnewcok3_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0399
+   },
+   {
+    "pair": "rotsm_795|rotsm_796",
+    "motion_name": "Kgnewcok3Bn",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0153
+   },
+   {
+    "pair": "rotsm_797|rotsm_798",
+    "motion_name": "Kgnewcok4_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0967
+   },
+   {
+    "pair": "rotsm_799|rotsm_800",
+    "motion_name": "Kgnewcok5_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0779
+   },
+   {
+    "pair": "rotsm_801|rotsm_802",
+    "motion_name": "Kgnewcok4Bn",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 10,
+    "min_hand_gap_m": 0.0913
+   },
+   {
+    "pair": "rotsm_803|rotsm_804",
+    "motion_name": "Kgnewcok5Bn",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.2327
+   },
+   {
+    "pair": "rotsm_805|rotsm_806",
+    "motion_name": "Kgnewco_6_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0451
+   },
+   {
+    "pair": "rotsm_807|rotsm_808",
+    "motion_name": "Kgnewcok6Bn",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0373
+   },
+   {
+    "pair": "rotsm_833|rotsm_834",
+    "motion_name": "Kg_MEX2_1_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.047
+   },
+   {
+    "pair": "rotsm_835|rotsm_836",
+    "motion_name": "Kg_MEX232_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0418
+   },
+   {
+    "pair": "rotsm_837|rotsm_838",
+    "motion_name": "Kg_MEX233_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.043
+   },
+   {
+    "pair": "rotsm_839|rotsm_840",
+    "motion_name": "Kg_MEX234_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0338
+   },
+   {
+    "pair": "rotsm_841|rotsm_842",
+    "motion_name": "Kg_MEX235_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0823
+   },
+   {
+    "pair": "rotsm_843|rotsm_844",
+    "motion_name": "Kg_MEX236_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": null,
+    "min_hand_gap_m": 0.5094
+   },
+   {
+    "pair": "rotsm_845|rotsm_846",
+    "motion_name": "Kg_MEX331_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0523
+   },
+   {
+    "pair": "rotsm_847|rotsm_848",
+    "motion_name": "Kg_MEX332_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.046
+   },
+   {
+    "pair": "rotsm_849|rotsm_850",
+    "motion_name": "Kg_MEX333_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0643
+   },
+   {
+    "pair": "rotsm_851|rotsm_852",
+    "motion_name": "Kg_MEX334_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0672
+   },
+   {
+    "pair": "rotsm_902|rotsm_903",
+    "motion_name": "Kg_TTT2_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0484
+   },
+   {
+    "pair": "rotsm_904|rotsm_905",
+    "motion_name": "Kg_TTT3a_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0533
+   },
+   {
+    "pair": "rotsm_908|rotsm_909",
+    "motion_name": "Kg_TTT4a_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0792
+   },
+   {
+    "pair": "rotsm_912|rotsm_913",
+    "motion_name": "Kg_TTT4c_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0355
+   },
+   {
+    "pair": "rotsm_914|rotsm_915",
+    "motion_name": "Kg_TTT5a_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0765
+   },
+   {
+    "pair": "rotsm_916|rotsm_917",
+    "motion_name": "Kg_TTT5b_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0797
+   },
+   {
+    "pair": "rotsm_918|rotsm_919",
+    "motion_name": "Kg_TTT6a_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0395
+   },
+   {
+    "pair": "rotsm_922|rotsm_923",
+    "motion_name": "Kg_TTT6c_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0469
+   },
+   {
+    "pair": "rotsm_924|rotsm_925",
+    "motion_name": "Kg_TTT7a_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0175
+   },
+   {
+    "pair": "rotsm_943|rotsm_944",
+    "motion_name": "Kg_StSH2_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0479
+   },
+   {
+    "pair": "rotsm_945|rotsm_946",
+    "motion_name": "Kg_StSH3_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0296
+   },
+   {
+    "pair": "rotsm_947|rotsm_948",
+    "motion_name": "Kg_StSH4_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0424
+   },
+   {
+    "pair": "rotsm_949|rotsm_950",
+    "motion_name": "Kg_StSH5_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0534
+   },
+   {
+    "pair": "rotsm_959|rotsm_960",
+    "motion_name": "Kg_TTTMHD_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0463
+   },
+   {
+    "pair": "rotsm_961|rotsm_962",
+    "motion_name": "Kg_MHDtoDOC_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0369
+   },
+   {
+    "pair": "rotsm_963|rotsm_964",
+    "motion_name": "Kg_DOCtoBUS_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.015
+   },
+   {
+    "pair": "rotsm_965|rotsm_966",
+    "motion_name": "Kg_DOCtoGSW_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 5,
+    "min_hand_gap_m": 0.0362
+   },
+   {
+    "pair": "rotsm_967|rotsm_968",
+    "motion_name": "Kg_TTTPWB_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0776
+   },
+   {
+    "pair": "rotsm_969|rotsm_970",
+    "motion_name": "Kg_PWBtoBUS_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0139
+   },
+   {
+    "pair": "rotsm_971|rotsm_972",
+    "motion_name": "Kg_PWBtoGSW_n",
+    "type": "submission-type chain grapple",
+    "first_contact_frame": 0,
+    "min_hand_gap_m": 0.0346
+   }
+  ]
+ },
+ "pin_cover": {
+  "attacker_pose_source": "held down-throw attacker clips (King bank inputs d/b+2+3, d/b,n,f+2+4, n,d/f,n,d/f+1+3, n,d/f,n,d/f+2+4 in game/assets/anim/t7/king/throws/pairs.json) \u2014 crouched-over-down-opponent cover posture from real paired animation",
+  "receiver_pose_source": "held receiver (_y) clip of the same down-throw pair, held at its down tail frame during the pin count; kick-out = receiver clip escape/getup segment",
+  "hook": "WrestlingMatch pin state (game/js/wrestling-systems.js) + game.js _tickWrestling anchor: play cover pair at grapple entry, hold tail frame while count runs, release on kickOut/ropeBreak events. Exact clip choice per fighter = that fighter's down-throw pair in its bank pairs.json; fighters without a down-throw pair fall back to the King-bank pair retargeted (existing retarget bridge), never a procedural pose."
+ },
+ "count_out_pose": {
+  "source": "no pose clip needed: count-out is a position system (outside ring line); fighter uses normal locomotion/down clips, referee count is HUD + announcer slot to-record-count-out"
+ },
+ "release_segment": {
+  "pair": "rotsm_843|rotsm_844",
+  "classification": "post-release flight, gate tools/anim/t7_throw_release_gate.py PASS; contacts 85/86 + release-verified 1/86 = 86/86 gated"
+ }
+}
