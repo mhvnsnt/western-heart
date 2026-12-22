@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="submenus.css" />
   <link rel="stylesheet" href="t7-skin.css" />
   <link rel="stylesheet" href="menu-t7.css" />
+  <link rel="stylesheet" href="menu-flow-t7.css" />
   <link rel="stylesheet" href="ui-gaps.css" />
   <!-- Worker 35: colorblind-safe HUD palettes (worker-35 identity lane) -->
   <link rel="stylesheet" href="css/colorblind.css" />
@@ -115,7 +116,7 @@
       <button class="mm-item" data-mm="training"><i>06</i><span>TRAINING<small>Lab · Gungaku fight lab</small></span></button>
       <button class="mm-item" data-action="mode-create"><i>07</i><span>CREATION SUITE<small>Create Fighter</small></span></button>
       <button class="mm-item" data-mm="collection"><i>08</i><span>COLLECTION<small>Gallery · Jukebox · Replays</small></span></button>
-      <button class="mm-item" data-mm-forge="daily"><i>09</i><span>DAILY CHALLENGES<small class="soon">IN THE FORGE</small></span></button>
+      <button class="mm-item" data-action="online-challenges"><i>09</i><span>DAILY CHALLENGES<small>Today’s trials</small></span></button>
       <button class="mm-item" data-mm="options"><i>10</i><span>OPTIONS<small>Settings · Records · How to play</small></span></button>
     </nav>
 
@@ -642,6 +643,7 @@
   <script src="js/wh-boot.js"></script>
   <script type="module" src="js/online.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/menu-flow-t7.js"></script>
   <!-- FIGHT-LOOP REPAIR (worker 54, 2026-10-22): integration.js was merged
        but never loaded — its header says it loads here after main.js. It
        lazily wires the vendored systems (three-mesh-bvh hit-verify,

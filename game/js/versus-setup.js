@@ -10,6 +10,7 @@
    character select (P1, P2) → stage select or random stage → fight.
    ============================================================ */
 import { getRules, setRules, ROUND_COUNTS, ROUND_TIMES, fmtRoundTime } from './rules.js';
+import { MATCH_TYPES } from './menu-flow-data.js';
 import { audio } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -79,6 +80,17 @@ function buildRows() {
   // (modes.js: the arena screen shows unless stageMode is 'random', when
   // a random arena is picked and the screen is skipped). The sub-label
   // now says what each choice does, so the tap visibly answers.
+  wrap.appendChild(segRow(
+    'MATCH TYPE', 'TEKKEN is default KO/rounds/health; pin/submission are match types',
+    MATCH_TYPES.map((m) => [m.id, m.name]),
+    r.matchType || 'tekken', (v) => setRules({ matchType: v }),
+    (v) => (MATCH_TYPES.find((m) => m.id === v) || {}).desc || '',
+  ));
+  wrap.appendChild(segRow(
+    'COUNT-OUT', 'Wrestling types: seconds outside the ring',
+    [[0, 'OFF'], [10, '10'], [20, '20']],
+    r.countOut ?? 10, (v) => setRules({ countOut: v }),
+  ));
   const stageSub = (v) => v === 'random'
     ? 'A random arena is picked for you'
     : 'Pick your arena on the next screen, after choosing fighters';

@@ -61,7 +61,8 @@ const SUBMENUS = {
   online: { title: 'ONLINE', cards: [
     { t: 'RANKED BATTLE', d: 'Offline ranked vs the CPU. Wins and losses move your per-character rank — promotion series are best-of-N.', badge: 'live', action: 'mode-rankbattle' },
     { t: 'RANK HALL', d: 'The full 53-tier ladder, offline and online tracks, leaderboards. Your climb, carved in the shrine stones.', badge: 'live', action: 'show-ranks' },
-    { t: 'TOURNAMENT', d: 'Single-elimination brackets, local and online. Eight souls enter.', badge: 'soon', forge: 'tournament' },
+    { t: 'TOURNAMENT', d: 'Quick, search or create a bracket. Eight souls enter.', badge: 'live', action: 'mode-online-tournament' },
+    { t: 'PLAYER MATCH', d: 'Quick match, search or create a session.', badge: 'live', action: 'mode-online-player' },
   ]},
   arcade: { title: 'ARCADE', cards: [
     { t: 'ARCADE LADDER', d: 'Six fights. One life. Diablo waits near the top… almost.', badge: 'live', action: 'mode-arcade' },
@@ -77,11 +78,14 @@ const SUBMENUS = {
   training: { title: 'TRAINING', cards: [
     { t: 'TRAINING', d: 'Pick your fighter. The dummy will not fight back. Drill strings, punishment, Soul Surge.', badge: 'live', action: 'mode-training' },
     { t: 'GUNGAKU FIGHT LAB', d: '軍楽 — the programmable training dummy. Record sequences, set reactions, compose your war music.', badge: 'live', action: 'mode-fightlab' },
+    { t: 'PRACTICE SETTINGS', d: 'Dummy, move list and punishment training.', badge: 'live', action: 'mode-practice-settings' },
   ]},
   collection: { title: 'COLLECTION', cards: [
     { t: 'GALLERY', d: 'Unlocked endings, concept art, arena drafts. The archive of the shrine.', badge: 'live', action: 'mode-gallery' },
     { t: 'JUKEBOX', d: 'Every stage theme, every character motif. The shrine\'s setlist.', badge: 'live', action: 'mode-jukebox' },
     { t: 'REPLAYS', d: 'Save your fights. Study the tape. Steal your own habits back.', badge: 'live', action: 'mode-replays' },
+    { t: 'MY REPLAYS & TIPS', d: 'Your tape, your punishment tips, your records.', badge: 'live', action: 'mode-replays-tips' },
+    { t: 'CUSTOMIZATION', d: 'Character outfits, player card, creation suite.', badge: 'live', action: 'mode-customization' },
 
   ]},
   options: { title: 'OPTIONS', cards: [
