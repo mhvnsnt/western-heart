@@ -54,7 +54,7 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
     return 'patched';
   }).catch((e) => 'patch err ' + String(e).slice(0, 160));
 
-  await page.goto(base + '/game/index.html?demo=1');
+  await page.goto(base + '/game/index.html?demo=1&skipTitle=1');
   for (let i = 0; i < 180; i++) {
     await page.waitForTimeout(1000);
     await page.evaluate(() => window.__step(50)).catch(() => {});

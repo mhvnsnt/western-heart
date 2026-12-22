@@ -21,7 +21,7 @@ const RECORDED = ['stage-select', 'match-point']; // owner 14:18 CST batch
 for (const t of SLOTS) {
   ok(Array.isArray(man.pools[t]), `manifest documents empty pool ${t}`);
   ok((pools[t] || []).length === 0, `pool ${t} has no fake clips`);
-  ok(man.toRecord.some(s => s.trigger === t && s.status === 'not-yet-recorded' && !s.file),
+  ok(man.toRecord.some(s => s.trigger === t && !s.file && (s.status === 'not-yet-recorded' || s.status === 'recorded-owner-confirmed-clip-not-located')),
     `to-record slot exists for ${t}`);
 }
 
