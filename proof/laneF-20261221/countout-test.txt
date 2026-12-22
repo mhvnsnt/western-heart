@@ -1,0 +1,13 @@
+  ok: no count while both inside the ring line
+  ok: count ticks 1..10 in order: 1,2,3,4,5,6,7,8,9,10
+  ok: outside fighter loses by count-out, inside wins
+  ok: count-out event carries announcer trigger + to-record slot
+  ok: announcer map slot is the held to-record-count-out
+  ok: count reaches 5 while outside
+  ok: re-entry resets the count
+  ok: fresh count does not carry the old 5 (not over at 9 more seconds)
+  ok: count-out lands after a full fresh 10
+  ok: both outside at 10 = double count-out, no winner
+  ok: double count-out event fired
+  ok: identical dt sequences give identical event sequences
+PASS wrestling count-out
