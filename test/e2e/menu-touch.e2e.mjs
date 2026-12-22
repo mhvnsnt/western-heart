@@ -34,7 +34,18 @@ async function page(breakModule) {
   // M1 core roster hides CI's checked-out light fighters; ?roster=all keeps
   // the same cards this test has always tapped (core-set.js).
   await p.goto(BASE + '/game/index.html?roster=all');
-  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
+  try {
+    await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
+  } catch (e) {
+    const diag = await p.evaluate(() => ({
+      ready: document.readyState,
+      menu: (() => { const e = document.getElementById('screen-menu'); return e ? getComputedStyle(e).display + '/' + e.className : 'missing'; })(),
+      overlays: [...document.querySelectorAll('body > div')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.id || e.className).slice(0, 12),
+    })).catch(() => null);
+    console.log('BOOT FAIL diag:', JSON.stringify(diag));
+    await p.screenshot({ path: `${SHOTS}/00-boot-fail.png` }).catch(() => {});
+    throw e;
+  }
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   // Diagnostic: record every delegated data-action click so a dead tap can be
   // distinguished from a tap whose handler never ran.

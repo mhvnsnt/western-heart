@@ -19,6 +19,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+// Verbatim copy of tools/proof-harness/vtime.js for CI sparse checkouts.
+const VTIME_FALLBACK = "// Virtual time for deterministic stepped capture (proof harness).\n// performance.now/Date.now/setTimeout/setInterval/rAF all run on a\n// virtual clock advanced only by window.__step(ms). Network/fetch and\n// module loading stay real; promises resolve between steps.\n(() => {\n  let now = 0; const timers = new Map(); let tid = 0; const rafs = new Map(); let rid = 0;\n  const realSetTimeout = window.setTimeout.bind(window);\n  window.__vnow = () => now;\n  performance.now = () => now;\n  Date.now = () => 1797880000000 + now;\n  window.setTimeout = (fn, ms = 0, ...a) => { const id = ++tid; timers.set(id, { fn, at: now + Math.max(0, ms), a, iv: 0 }); return id; };\n  window.setInterval = (fn, ms = 0, ...a) => { const id = ++tid; timers.set(id, { fn, at: now + Math.max(1, ms), a, iv: Math.max(1, ms) }); return id; };\n  window.clearTimeout = window.clearInterval = (id) => timers.delete(id);\n  window.requestAnimationFrame = (fn) => { const id = ++rid; rafs.set(id, fn); return id; };\n  window.cancelAnimationFrame = (id) => rafs.delete(id);\n  window.__voiceLog = [];\n  const _info = console.info.bind(console);\n  console.info = (...a) => { const t = a.join(` `); if (t.includes(`[WH voice]`)) window.__voiceLog.push({ t: now, msg: t }); _info(...a); };\n  window.__step = (ms) => {\n    const target = now + ms;\n    let guard = 0;\n    while (guard++ < 10000) {\n      let nextAt = Infinity, nextId = null;\n      for (const [id, t] of timers) if (t.at < nextAt) { nextAt = t.at; nextId = id; }\n      if (nextId === null || nextAt > target) break;\n      now = Math.max(now, nextAt);\n      const t = timers.get(nextId);\n      if (t.iv) t.at = now + t.iv; else timers.delete(nextId);\n      try { t.fn(...t.a); } catch (e) { console.error(`vtimer`, e); }\n    }\n    now = target;\n    const cbs = [...rafs.values()]; rafs.clear();\n    for (const fn of cbs) { try { fn(now); } catch (e) { console.error(`vraf`, e); } }\n    return now;\n  };\n  window.__realSleep = (ms) => new Promise(r => realSetTimeout(r, ms));\n})();\n";
 
 export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52 } = {}) {
   const outDir = path.join(shotsDir, 'smooth');
@@ -28,7 +30,9 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
   const consoleLog = [];
   page.on('console', (m) => { const t = m.text(); if (/Fighter|voice|stage loaded|bank/i.test(t)) consoleLog.push(t.slice(0, 220)); });
   page.on('pageerror', (e) => consoleLog.push('PAGEERROR ' + String(e).slice(0, 220)));
-  const vtime = fs.readFileSync(path.join(ROOT, 'tools/proof-harness/vtime.js'), 'utf8');
+  let vtime;
+  try { vtime = fs.readFileSync(path.join(ROOT, 'tools/proof-harness/vtime.js'), 'utf8'); }
+  catch { vtime = VTIME_FALLBACK; } // CI sparse checkout has no tools/
   const seed = `(()=>{let s=20261221;Math.random=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};})();`;
   await page.addInitScript(seed + vtime);
   const state = () => page.evaluate(() => {
