@@ -62,6 +62,11 @@ ok(pointSegmentDistance(0, 1, 0, 0, 0, 7, 0, 0, 0) === 1,
 ok(breaks.includes('occlusionOpacityCap') && breaks.includes('laneCap'),
   'stagebreaks applies camera-lane cap to debris + shards');
 ok(breaks.includes('cells: 64'), 'wall shards smaller (64 cells, was 26 slabs)');
+const sceneSrc = src('game/js/scene.js');
+const stagesSrc = src('game/js/stages.js');
+ok(stagesSrc.includes('userData.occluder = true'), 'shrine pillars flagged occluder');
+ok(sceneSrc.includes('_occluders') && sceneSrc.includes('occlusionOpacityCap(d, 1.7)'),
+  'arena fades stage props in camera lane (pillar covered fighters f01575/f01600)');
 
 // Wiring: break extension reaches fighter clamp + game + camera.
 const game = src('game/js/game.js');

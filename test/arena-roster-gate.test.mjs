@@ -51,17 +51,16 @@ test('arena: remaining 5 stages real-asset wired (49/49)', () => {
   // halloween-beach CC0 prop GLBs, sunra Mars sky GLB named on the def.
   for (const id of ['shrine', 'tong-nou', 'cape-jones-arena', 'cape-jones-halloween-beach', 'sunra'])
     assert.ok(stages.includes(`id: '${id}'`), id);
-  assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/shrine\/pano\.png'/);
-  assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/tong-nou\/pano\.png'/);
-  assert.match(stages, /panoRadius: 85/, 'tong-nou pano shell behind the head, never occluding');
+  assert.match(stages, /builder: 'shrine'/);
+  assert.match(stages, /builder: 'tongnou'/);
+  assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/octagonal-shrine\/pano-wh\.png'/, 'canon pano-wh shell wired');
   assert.match(stages, /glb: 'assets\/stages\/cape-house\/living-room\.glb'/);
   assert.match(stages, /glb: 'assets\/stages\/sunra\/mars-sky\.glb'/);
   for (const f of ['lifeguard-tower.glb', 'stocked-surfboard-rack.glb', 'beach-umbrella.glb', 'sand-castle.glb', 'longboard-surfboard.glb'])
     assert.ok(stages.includes(`'${f}'`), f);
   // Sparse CI checkout excludes game/assets; file proof runs on full tree.
   const files = [
-    'game/assets/stages/eastern-mind/shrine/pano.png',
-    'game/assets/stages/eastern-mind/tong-nou/pano.png',
+    'game/assets/stages/eastern-mind/octagonal-shrine/pano-wh.png',
     'game/assets/stages/cape-house/living-room.glb',
     'game/assets/stages/sunra/mars-sky.glb',
     'game/assets/stages/cape-beach/lifeguard-tower.glb',
