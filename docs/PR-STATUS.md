@@ -4,7 +4,7 @@
 
 **43 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 21 · ⏳ running: 0 · ⚔️ conflicted: 22** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 43 are drafts)
 
-_Generated 2026-12-22 02:30 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-22 02:31 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,9 +16,9 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1966](https://github.com/mhvnsnt/western-heart/pull/1966) Lane I: arenas finished, UR 6/6 | ready | mhvnsnt / `laneI-arenas-20261221` | `a73deaf` | `main` | ⏳ | ⏳ | ✅ | ⏳ | 3✅ 1❌ 7⏳ | mergeable (blocked) | 2026-12-22 02:16 UTC |
-| 🔴 failing | [#1964](https://github.com/mhvnsnt/western-heart/pull/1964) Tekken 7 roster wave 7 final: Hwoarang Jack-7 Jin Julia gated 35/35 + unwired15 per-move j | ready | mhvnsnt / `lane/tekken7-roster-wave7-dec21` | `c49d127` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 3✅ 2❌ 8⏳ | mergeable (blocked) | 2026-12-22 02:26 UTC |
-| 🔴 failing | [#1961](https://github.com/mhvnsnt/western-heart/pull/1961) Wrestling completion: poses, menu entry, count-out (item 4 8/8) | ready | mhvnsnt / `wrestling-completion-v2-20261221` | `9cc4a89` | `main` | ✅ | ✅ | ⏳ | ⏳ | 4✅ 1❌ 6⏳ | mergeable (blocked) | 2026-12-22 02:16 UTC |
+| 🔴 failing | [#1966](https://github.com/mhvnsnt/western-heart/pull/1966) Lane I: arenas finished, UR 6/6 | ready | mhvnsnt / `laneI-arenas-20261221` | `a73deaf` | `main` | ⏳ | ⏳ | ✅ | ✅ | 3✅ 1❌ 7⏳ | mergeable (blocked) | 2026-12-22 02:16 UTC |
+| 🔴 failing | [#1964](https://github.com/mhvnsnt/western-heart/pull/1964) Tekken 7 roster wave 7 final: Hwoarang Jack-7 Jin Julia gated 35/35 + unwired15 per-move j | ready | mhvnsnt / `lane/tekken7-roster-wave7-dec21` | `c49d127` | `main` | ✅ | ✅ | ⏳ | ⏳ | 3✅ 2❌ 8⏳ | mergeable (blocked) | 2026-12-22 02:26 UTC |
+| 🔴 failing | [#1961](https://github.com/mhvnsnt/western-heart/pull/1961) Wrestling completion: poses, menu entry, count-out (item 4 8/8) | ready | mhvnsnt / `wrestling-completion-v2-20261221` | `9cc4a89` | `main` | ✅ | ✅ | ✅ | ⊘ | 5✅ 1❌ 5⏳ | mergeable (unstable) | 2026-12-22 02:16 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1898](https://github.com/mhvnsnt/western-heart/pull/1898) Land T5DROnline-Source | ready | mhvnsnt / `muse/land-t5dr-online-source` | `df410a7` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:14 UTC |
 | 🔴 failing | [#1897](https://github.com/mhvnsnt/western-heart/pull/1897) Land TTT2-PC port tools/ + re/ | ready | mhvnsnt / `muse/land-ttt2-pc` | `7de0399` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-12-06 03:02 UTC |
