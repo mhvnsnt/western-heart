@@ -82,7 +82,7 @@ async function hitCheck(p, tag) {
 // Smooth match proof capture (owner item 2): stepped 30fps frames +
 // meta.json into SHOTS/smooth, uploaded with the shots artifact.
 // Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
-if (process.env.WH_SMOOTH_CAPTURE !== '0') {
+if (process.env.WH_SMOOTH_CAPTURE === '1') {
   try {
     const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
     await runSmoothCapture(b, BASE, SHOTS);
