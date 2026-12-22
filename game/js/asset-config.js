@@ -193,32 +193,58 @@ export const OVER_CAP_REMOTE_FIRST = new Set([
   'roster/silvertongue/attires/attire1/model-rigged.glb',
 ]);
 
+/* Exact repo-hosted copies (lane 4, 2026-12-22): the B2 bucket copy of
+ * byou attire1 is missing (Worker 404) and demonio attire1 is stale
+ * (bucket 28,793,068 B vs repo 28,717,952 B), and no B2 credential route
+ * exists in Actions secrets or connectors to re-upload. Both exact repo
+ * files ARE already served, byte-exact with CORS *, by the other deploy
+ * host: byou (25,878,588 B, under the Cloudflare 25 MiB cap) by the
+ * pages.dev full build, demonio (over that cap, bundled in the shell)
+ * by the GitHub Pages shell. Try the exact copy first; the bucket and
+ * every existing fallback stay behind it, so a future bucket re-upload
+ * of exact bytes makes this map removable, never load-bearing. */
+export const EXACT_REPO_HOSTED = new Map([
+  ['roster/byou/attires/attire1/model.glb',
+    'https://western-heart.pages.dev/roster/byou/attires/attire1/model.glb'],
+  ['roster/demonio/attires/attire1/model.glb',
+    'https://mhvnsnt.github.io/western-heart/roster/demonio/attires/attire1/model.glb'],
+]);
+
+function exactHostedFirst(repoPath, candidates) {
+  const exact = EXACT_REPO_HOSTED.get(repoPath);
+  if (!exact) return candidates;
+  // Same host already serves the exact local copy first; do not duplicate.
+  const host = (typeof location !== 'undefined' && location && location.hostname) || '';
+  if (host && new URL(exact).hostname === host) return candidates;
+  return [exact, ...candidates.filter((c) => c !== exact)];
+}
+
 export function resolveAssetCandidates(url) {
   if (!isModelUrl(url)) return [url];
   const repoPath = repoPathForModelUrl(url);
   if (isFullSiteHost() && isRemoteReady() && OVER_CAP_REMOTE_FIRST.has(repoPath)) {
-    return [`${ASSET_CONFIG.remoteBase}/${repoPath}`, url,
-      `${ASSET_CONFIG.jsdelivrBase}/${repoPath}`];
+    return exactHostedFirst(repoPath, [`${ASSET_CONFIG.remoteBase}/${repoPath}`, url,
+      `${ASSET_CONFIG.jsdelivrBase}/${repoPath}`]);
   }
   // Bundled models still load local-first, but a build that trimmed one
   // out (itch caps, a sparse dev checkout) falls through to the remote
   // base instead of failing outright (select attire fix, 2026-11-01:
   // Pantera attire 1 'leomon' 404'd locally with no other candidate).
   if (SHELL_BUNDLED_MODELS.includes(repoPath)) {
-    return isRemoteReady() ? [url, `${ASSET_CONFIG.remoteBase}/${repoPath}`] : [url];
+    return exactHostedFirst(repoPath, isRemoteReady() ? [url, `${ASSET_CONFIG.remoteBase}/${repoPath}`] : [url]);
   }
   // Cloudflare Pages full build: the page's own copy first (see isFullSiteHost).
   if (isFullSiteHost()) {
     const full = [url];
     if (isRemoteReady()) full.push(`${ASSET_CONFIG.remoteBase}/${repoPath}`);
     full.push(`${ASSET_CONFIG.jsdelivrBase}/${repoPath}`);
-    return full;
+    return exactHostedFirst(repoPath, full);
   }
   const out = [];
   if (isRemoteReady()) out.push(`${ASSET_CONFIG.remoteBase}/${repoPath}`);
   out.push(url);
   out.push(`${ASSET_CONFIG.jsdelivrBase}/${repoPath}`);
-  return out;
+  return exactHostedFirst(repoPath, out);
 }
 
 /* 2026-11-06 (owner: "a free fix for my cap on my storage for game assets"): the full build on Cloudflare Pages

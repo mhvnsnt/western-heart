@@ -105,3 +105,28 @@ clean front/side) but dynamic FAIL L ankle twisted 53°. Madelyn
 base unnamed by canon; Zen bank intentionally unmapped until
 Dural/VF5 motion lands — no substitution either way. Selectable
 stays 84/84 = 100%, separate denominator.
+
+## Item 7 update — 2026-12-22 lane 4 (owner yes 10:23 CST land by PR)
+
+Byou/demonio bucket workaround landed: `EXACT_REPO_HOSTED` in
+`game/js/asset-config.js` tries exact repo bytes first (byou
+25,878,588 B sha256 dc5147e9ef5d25e8d890e85ea0efc5c730da3cc20b56dc1a907ea7296b1435a6
+via pages.dev; demonio 28,717,952 B sha256
+b1696d29454a720d2767e5f4fce6fae73798a49f54e8f32d38a74aeb143b3f33 via GH
+Pages shell), bucket/local/jsDelivr fallbacks kept, tests 4/4
+(`test/asset-config-exact-hosted.test.mjs`). Bucket state unchanged:
+byou Worker 404 (missing), demonio bucket stale 28,793,068 B
+(+75,116). Exact bucket uploads still owed — no credential-free B2
+route exists (no B2 connector, Cloudflare connector not connected,
+no B2 key in Actions secrets); upload both attire1 model.glb files
+above into `western-heart-assets`, verify Worker 200 at exact sizes,
+then remove the map. Detail: `docs/BUCKET-BYOU-DEMONIO-20261222.md`.
+Selectable 84/84 and clean 16/84 = 19.0% unchanged; no % moved.
+60 Hz in-game byou/demonio eye-check attempted under owner yes (3 headless runs, title reached, fight state not reached); no frames claimed, capture owed.
+
+Madeline/Madelyn (owner Dec 22 10:24 CST, verbatim): likely test rig
+not roster fighter. Reclassification verification pending lane 1
+evidence; do not keep 'Madelyn base owner must name' blocker if
+lane 1 evidence removes it. Documented verbatim, no deletion —
+older item-7 text above is history, not a current owner blocker
+assertion pending that evidence.
