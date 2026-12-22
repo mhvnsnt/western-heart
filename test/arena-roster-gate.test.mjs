@@ -4,7 +4,7 @@
    Denominators printed; percentages move only on this proof. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FULL_ROSTER } from '../game/js/roster-full.js';
 import { attiresFor, selectableAttires } from '../game/js/attires.js';
@@ -25,10 +25,29 @@ test('arena: crowd wired from held real material on ring arenas', () => {
   assert.match(stages, /assets\/stages\/nomercy\/crowd\//);
 });
 
-test('arena: Urban Reign 6 stages, atlas slot + lit shell', () => {
-  for (const ppk of ['stage003','stage004','stage028','stage029','stage030','stage031'])
+test('arena: Urban Reign 6 stages, original PPK texture atlas 6/6 + face groups', () => {
+  for (const ppk of ['stage003','stage004','stage028','stage029','stage030','stage031']) {
     assert.ok(stages.includes(`'${ppk}'`), ppk);
-  assert.match(stages, /MeshStandardMaterial\(\{\s+vertexColors/, 'UR shell is lit, not a flat void');
+    // Sparse CI checkout excludes game/assets; file proof runs on full tree.
+    if (!existsSync(fileURLToPath(new URL(`game/assets/stages/ur/${ppk}.obj`, root)))) continue;
+    const obj = src(`game/assets/stages/ur/${ppk}.obj`);
+    assert.match(obj, /textured atlas export/, `${ppk} OBJ is the textured export`);
+    assert.match(obj, /\ng draw\d+_tex\d+/, `${ppk} OBJ carries per-draw face groups`);
+    assert.ok(src(`game/assets/stages/ur/${ppk}_atlas.png`).length > 100000, `${ppk} atlas present`);
+  }
+  assert.match(stages, /map: `assets\/stages\/ur\/\$\{ppk\}_atlas\.png`/, 'UR defs wire the atlas');
+  assert.match(stages, /alphaTest: 0\.35/, 'UR alpha pages cut, not opaque quads');
+});
+
+test('arena: No Mercy GLB darkness fix (unlit vertex-color bake)', () => {
+  assert.match(stages, /MeshBasicMaterial\(\{ vertexColors: true, fog: true \}\)/,
+    'NM arena presents authored N64 vertex colors unlit');
+});
+
+test('arena: remaining 5 non-real-asset stages named exactly', () => {
+  // 49 unique = 44 real-asset + these 5 (docs/ARENA-ROSTER-FINISH-20261221.md)
+  for (const id of ['shrine', 'tong-nou', 'cape-jones-arena', 'cape-jones-halloween-beach', 'sunra'])
+    assert.ok(stages.includes(`id: '${id}'`), id);
 });
 
 test('roster: selectable denominator + rigged/animated proof per entry', () => {
@@ -51,10 +70,21 @@ test('roster: selectable denominator + rigged/animated proof per entry', () => {
     `rigged+stance-proven ${proven}/${selectable}, named-unproven: ${named.join(',')}`);
   assert.equal(FULL_ROSTER.length, 84);
   assert.equal(selectable, 84);
-  assert.ok(proven >= 81, `rigged+stance proven regressed: ${proven}/84`);
+  assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/84`); // bf-maime bones 58 measured 2026-12-21
 });
 
 test('roster: unrigged models refused at instance creation', () => {
   assert.match(assets, /RIG GATE FAILED createInstance/);
   assert.match(src('game/js/attires.js'), /UNRIGGED\/i\.test\(a\.label/);
+});
+
+test('roster: bannon bank + madelyn exact state', () => {
+  const fighter = src('game/js/fighter.js');
+  assert.match(fighter, /bannon: 'king'/, 'bannon binds king bank (same body/bank as bf-bannon)');
+  const man = JSON.parse(src('game/assets/portraits/portraits-manifest.json')).fighters;
+  assert.equal(man['bf-maime'].bones, 58);
+  assert.equal(man.bannon.bones, 58);
+  assert.equal(man.bannon.bank, 'king');
+  assert.equal(man.madelyn.bones, 170);
+  assert.equal(man.madelyn.stance, false, 'madelyn stance unproven until owner names her base');
 });
