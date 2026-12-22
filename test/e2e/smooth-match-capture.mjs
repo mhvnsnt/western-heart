@@ -103,6 +103,31 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
   const maxFrames = Math.round(fightSecs * 30);
   const t0 = Date.now();
   for (let i = 0; i < maxFrames; i++) {
+    // Wall-break segment (2026-12-22 lane 2): the AI demo may KO
+    // before ever reaching a wall (measured: KO frame 615, no break),
+    // so at ~30 s of fight, if no wall has broken, place both
+    // fighters at the +x wall and trigger the REAL break system
+    // (stageBreaks.checkHit heavy hit -> shards/debris/bounds extend).
+    // Labeled as placed in meta + proof doc; the fight then continues
+    // past the breach under AI control for the rest of the cut, which
+    // is what proves debris no longer covers the fighters.
+    if (i >= 900 && i % 30 === 0 && !meta.wallBreakTrigger) {
+      const trig = await page.evaluate(() => {
+        const g = window.__game;
+        if (!g || g.roundState !== 'fight' || !g.stageBreaks) return null;
+        if (g.stageBreaks.broken.size) return { already: [...g.stageBreaks.broken] };
+        g.p1.root.position.set(6.9, g.p1.root.position.y, 0);
+        g.p2.root.position.set(8.3, g.p2.root.position.y, 0);
+        g.p2.hp = Math.max(g.p2.hp, 60);
+        g.stageBreaks.checkHit(g.p1, g.p2, { knock: 8, launch: false }, 'hit');
+        return { broken: [...g.stageBreaks.broken], arenaLimit: g._arenaLimit };
+      }).catch((e) => ({ err: String(e).slice(0, 160) }));
+      if (trig && (trig.broken?.length || trig.already?.length)) {
+        meta.wallBreakTrigger = { frame, placed: !trig.already, ...trig };
+        meta.segments.push({ label: 'Wall-break segment: fighters placed at wall, real break system triggered, fight continues past breach', startFrame: frame, endFrame: null });
+        console.log('smooth: wall break trigger', JSON.stringify(meta.wallBreakTrigger));
+      }
+    }
     await page.evaluate(() => window.__step(33.333));
     await shot();
     if (i % 30 === 29) {
@@ -112,9 +137,12 @@ export async function runSmoothCapture(browser, base, shotsDir, { fightSecs = 52
       lastHp = hp;
       console.log('smooth: fight frame', frame, JSON.stringify(st), 'ms/frame', Math.round((Date.now() - t0) / (i + 1)));
       if (st.rs === 'over' && koFrame === null) { koFrame = frame; meta.events.push({ frame, ko: true, ...st }); }
-      if (koFrame !== null && frame - koFrame > 240) break;
+      // No KO early-stop: a round-1 KO used to end the capture at
+      // 885 frames before any wall break; the match (and proof)
+      // continues into the next round for the full cut.
     }
   }
+  for (const s of meta.segments) if (s.endFrame === null) s.endFrame = frame - 1;
   meta.segments.push({ label: 'Round intro + fight (AI vs AI demo, real-time 30fps stepped)', startFrame: fightStart, endFrame: frame - 1 });
   meta.totalFrames = frame;
   meta.contactSeconds = contactSeconds;
