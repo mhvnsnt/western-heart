@@ -38,6 +38,32 @@ no sign-in homework.
 > lighting/post, sound design, UI juice registry named from files proof
 > match.
 
+
+**Coordination (owner 2026-12-22 18:40 CST: work alongside, no duplicate/
+conflict):** parallel lanes landed while this lane ran — Tekken reskin/arena/
+systems registry PR #1983 (`docs/TEKKEN-RESKIN-ARENA-SYSTEMS-2026-12-22.md`,
+54 reskin candidates, unnamed + full-audit systems), all-games sweep PR #1984
+(`docs/ALL-GAMES-SWEEP-2026-12-22.md`, 25-row per-game held/wired/gap), and
+OpenKumite core wire PR #1985 (`game/js/kumite-core.js` + test 9/9,
+`docs/OPENKUMITE-WIRE-2026-12-22.md`, `docs/SYSTEMS-AUDIT-2026-12-22.md`).
+Those are canonical for Tekken/all-games/OpenKumite systems, reskin
+candidates, and the 18:09 full systems audit. This lane does not re-audit
+them; its unique slice is the FightingEngine/RETKON/EF-12/Ikemen GO public
+inventory, Dec 25 watch/pull + import-pilot prep, and FightingEngine-model
+reskin candidates. Section 5 below is a file-level cross-check that agrees
+with #1983/#1984/#1985, kept so the owner 18:04/18:09 orders are answered
+in this doc too — where any row differs, #1983/#1984/#1985 win.
+
+> Owner Dec22 18:09 expanded hit sparks auras lighting/effects
+> quality/engine mechanics camera logic AI logic animations Tekken7/8
+> missing. Full systems audit registry every system source vs WH
+> held/wired/missing pull/wire top-level proof.
+>
+> Owner Dec22 18:40 get everything wired all games into WH, see what told
+> all other agents, work alongside no duplicate/conflict, post lane status
+> complete alongside. Note landed PR1983 Tekken registry, PR1984 all-games,
+> PR1985 OpenKumite core. Coordinate, don't duplicate.
+
 ## Exact held vs not-out (2026-12-22)
 
 **Held now (this lane, public text/metadata only):** this registry + doc;

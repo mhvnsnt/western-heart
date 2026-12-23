@@ -176,12 +176,23 @@ buttons under touch pad) and CI green: flow menu -> select ->
 stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 6/6 wired, 6/6 proven (100%), same denominator.
 
-## MUGEN 3D pull update — 2026-12-22 (owner 18:01/18:02/18:04 CST)
+## OpenKumite wire-in — 2026-12-22 (owner 18:01/18:02/18:04 CST)
+
+Owner verbatim: "go get all OpenKumite/MUGEN3D/Tekken7/8/everything mentioned, pull in wire up"; models only as reskinned WH alternate attire with registry fit evidence, no random dumping; "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name". OpenKumite v0.11.0 MIT pulled/audited (sim/hitbox/rollback/converter/cross-fight); wired additive `game/js/kumite-core.js` 6/14 systems here (deterministic 60Hz tick, checksum/snapshot, input replay, rollback, hitbox volumes, Heat, hitstop, KO slow-mo) + 8/14 event-only to existing WH presentation; game.js integration 0/1 next gate. Doc `docs/OPENKUMITE-WIRE-2026-12-22.md`, registry `docs/openkumite-wire-registry-2026-12-22.json`, proof `proof/openkumite-wire-dec22/`. No percentage moves: announcer 100% chain DEFAULT, arena 49/49, roster 84/84 selectable, dynamic-clean 19/83, Pantera throws untouched.
+
+## MUGEN 3D pull update — 2026-12-22 (owner 18:01/18:02/18:04/18:09/18:40 CST)
 
 Owner orders verbatim in `docs/MUGEN3D-PULL-REGISTRY-2026-12-22.md` with
 machine registry `docs/mugen3d-registry-2026-12-22.json`, building on PR
-#1974 engines evaluation. **No board percentage moves**; approved material
-untouched (Pantera throws/rig floor, announcer chain DEFAULT, arena set).
+#1974 engines evaluation. **Coordination (owner 18:40, no duplicate/
+conflict):** Tekken reskin/arena/systems registry landed PR #1983
+(`docs/TEKKEN-RESKIN-ARENA-SYSTEMS-2026-12-22.md`), all-games sweep PR #1984
+(`docs/ALL-GAMES-SWEEP-2026-12-22.md`), OpenKumite core wire PR #1985
+(`game/js/kumite-core.js`, `docs/SYSTEMS-AUDIT-2026-12-22.md`) — those are
+canonical for Tekken/all-games/OpenKumite systems; this lane's unique slice
+is the FightingEngine/RETKON/EF-12/Ikemen public inventory + Dec 25 plan,
+and its unnamed-systems table is a file-level cross-check only.
+**No board percentage moves**; approved material untouched.
 
 - **FightingEngine: NOT OUT.** Free release announced 2026-12-25 (official
   video description; site says only "released for free soon"). Public
@@ -196,16 +207,16 @@ untouched (Pantera throws/rig floor, announcer chain DEFAULT, arena set).
 - **Other 3D MUGEN audited legitimate:** RETKON not out (alpha soon, watch
   only, IP dumps struck); EF-12 out since 2013, commercial use permitted
   no revenue share, free-demo method pull gated, no purchase; Ikemen GO
-  MIT out (2D + 3D glTF stages, systems reference); OpenKumite per #1974;
-  Rondos browser fan game coverage only. Nothing downloaded this lane.
+  MIT out (2D + 3D glTF stages, systems reference); OpenKumite per
+  #1974/#1985; Rondos browser fan game coverage only. Nothing downloaded.
 - **Reskin rule (owner 18:02):** models only reskinned into WH characters
-  as alternate attire with identity/moveset/rig fit evidence; candidate
-  table in doc (Jin→Rin/Demonio, King→Pantera/Yukihyō, Shenlong/Yugo/Link/
-  DIO studies, RETKON none), candidate-only, IP/license gate first.
-- **Unnamed systems (owner 18:04) named from WH files:** Heat=Soul Urge
+  as alternate attire with identity/moveset/rig fit evidence; FightingEngine
+  candidate table in doc (Jin→Rin/Demonio, King→Pantera/Yukihyō,
+  Shenlong/Yugo/Link/DIO studies, RETKON none), candidate-only, IP/license
+  gate first. Tekken/all-games candidates canonical in #1983/#1984.
+- **Unnamed systems cross-check (owner 18:04/18:09):** Heat=Soul Urge
   `soulurge.js`, Rage `rage.js`, hit sparks `hitfx.js`, hitstop live table
   + `hitstop-tekken-draft.js` DRAFT NOT WIRED owner decision owed, camera
   `fight-camera-math.js`/`camdirector.js`, particles `gpu-particles.js`,
-  lighting `lighting-rig.js`, sound `audio.js`/`proc-audio.js`, UI
-  `ui-screen.js` etc. Gaps: slow-mo + KO visual chain (wire first), post
-  chain (arena eye gate), air-blend diff vs published formula.
+  lighting `lighting-rig.js`, sound `audio.js`/`proc-audio.js`. Gaps:
+  slow-mo + KO visual chain, post chain, air-blend formula diff.
