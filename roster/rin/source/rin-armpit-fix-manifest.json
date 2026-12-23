@@ -1,0 +1,84 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v13 armpit/shoulder volume fix",
+ "joints": 73,
+ "audit": {
+  "frame0": {
+   "v12": {
+    "p50": 0.099345004215392,
+    "p95": 2.1623316995120323,
+    "p99": 4.209114341901405,
+    "edges_gt_50pct": 62124,
+    "axilla_mean_abs_z_posed": 0.09157448997938375,
+    "axilla_y_std_posed": 0.03406892975485602
+   },
+   "v13": {
+    "p50": 0.04164751333088812,
+    "p95": 1.3340901619228764,
+    "p99": 3.1783356287296076,
+    "edges_gt_50pct": 33495,
+    "axilla_mean_abs_z_posed": 0.09097347995382851,
+    "axilla_y_std_posed": 0.03653282528502366
+   }
+  },
+  "frame32": {
+   "v12": {
+    "p50": 0.10270663435687377,
+    "p95": 2.176334777673876,
+    "p99": 4.253987023417941,
+    "edges_gt_50pct": 62481,
+    "axilla_mean_abs_z_posed": 0.09119101351036392,
+    "axilla_y_std_posed": 0.035494019863513436
+   },
+   "v13": {
+    "p50": 0.04330522786496305,
+    "p95": 1.356925443540133,
+    "p99": 3.2303126173163568,
+    "edges_gt_50pct": 33919,
+    "axilla_mean_abs_z_posed": 0.09050477200420437,
+    "axilla_y_std_posed": 0.03764094793945196
+   }
+  },
+  "frame64": {
+   "v12": {
+    "p50": 0.0993565885395245,
+    "p95": 2.1623508261514934,
+    "p99": 4.210559459644569,
+    "edges_gt_50pct": 62110,
+    "axilla_mean_abs_z_posed": 0.09156497254622539,
+    "axilla_y_std_posed": 0.034066474731231366
+   },
+   "v13": {
+    "p50": 0.04163175887649706,
+    "p95": 1.3341556779650654,
+    "p99": 3.1753053080090172,
+    "edges_gt_50pct": 33481,
+    "axilla_mean_abs_z_posed": 0.09097283330281782,
+    "axilla_y_std_posed": 0.036533280224462956
+   }
+  }
+ },
+ "stats": {
+  "L": {
+   "region_rows": 234959,
+   "axilla_rows": 71304,
+   "axilla_upperArm_mass_v12": 6207,
+   "axilla_upperArm_mass_v13": 313
+  },
+  "R": {
+   "region_rows": 239581,
+   "axilla_rows": 72509,
+   "axilla_upperArm_mass_v12": 6271,
+   "axilla_upperArm_mass_v13": 314
+  }
+ },
+ "outsideShoulderIdentical": true,
+ "glb": {
+  "bytes": 104610504,
+  "sha256": "6ab8d9cbde42ba3a18823b31d361cf80cb03fd53e451bb9c4bed3642def9fdc5",
+  "parts": 13
+ },
+ "preservation": "v12 weights byte-identical outside shoulder region; original Tripo topology/texture preserved",
+ "signature": "\u2014 Muse Cape"
+}
