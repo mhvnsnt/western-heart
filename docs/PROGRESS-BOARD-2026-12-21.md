@@ -196,3 +196,6 @@ open PR #1992 carries integration 1/1 shadow + consumers 4/4 (merge = next
 main-truth change), then lighting/sound/UI/aura consumers, replay-shot
 director, WebRTC; converter/cross-fight deliberately not wired.
 **No board percentage moves on prep.**
+
+## Tobi torn/floating hierarchy bake — 2026-12-23 (owner 14:25 CST, item 7)
+Tobi skeleton was a Blender constraint rig: Spine/Spine2 beside Hips, belt 100% orphan Spine2, suit neutral_bone, tail root — torso/belt/suit/tail did not follow Hips.position (waist tear, floating pieces; crush gate sampled ok). Roster audit 83: 62 local models 0% non-Hips-descendant weight, same family Tobi/Chatur/Ryusan, 20 remote unmeasured named. Hierarchy bake bind-exact shipped Tobi+Chatur (non-following ->0%, gate Tobi ok, Chatur crush->R ankle 56deg only); Ryusan bake regressed gate shape, not shipped. Pantera/Purple Rain/Negativo untouched. **No percentage moves: clean stays 19/83 = 22.9%** until full 60 Hz re-gate + owner in-game eye. Doc `docs/TOBI-HIERARCHY-TORN-FLOATING-2026-12-23.md`, proof `proof/tobi-hierarchy-20261223/`.
