@@ -115,3 +115,13 @@ light slot must not fire jump-punch).
 - Dio shape: sword prop rigid to Hips still spans walk width
   1.17 (1.47x rest). Measured, not waived; sword attach/refit is
   the remaining Dio item, crush is the improved part.
+
+## Full-roster top2prune gate result (Dec 23, resumed after restart)
+
+83/83 measured, 15 clean — BELOW PR #2012 baseline 16/83.
+top2prune is therefore NOT adopted as default; it stays an A/B
+mode only. Dio/Charger improvement is real (above) but a universal
+default must not net-regress the roster. Universal clean-100 path
+remains per-character source-base waves (own bank/skeleton/weights
+like Burger/Bob), not one global weight rule. Clean % unchanged:
+19/83 main, 16/83 PR #2012 stricter gate.
