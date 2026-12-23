@@ -333,7 +333,7 @@ export function bankIdFor(charId, movesetId) {
     koreshi: null,      // Kakashi: Naruto Storm motion owed (1080 rows)
     cainelias: null,    // Undertaker: WWE 2K / No Mercy decode owed (46)
     bannon: null,       // Jeffry: VF motion unconverted, UR char042 owed (27)
-    vainabel: null,     // Bass: DOA6 606 clips numbered, stance/retarget owed (63)
+    vainabel: null,     // Bass: DOA6 606 clips held; doa6_bass candidate bank 13/20 baked (explicit-null8), eye proof owed before binding (63 rows)
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
@@ -395,6 +395,10 @@ export const OWN_SLOT_CANDIDATES = {
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
+  // Explicit-null8 (2026-12-23): Vain Abel/Bass own DOA6 candidate bank,
+  // NOT ACTIVE until in-engine eye proof (measured slot picks, delta
+  // retarget). FIGHTER_BANK vainabel stays explicit null meanwhile.
+  vainabel: 'doa6_bass',
 };
 // 2026-11-10 (owner: "negativo should have only had t7 data from negan"): the T7-stance fighters' base characters' own
 // REAL Tekken 7 generic states (t3anims.js T3_BANKS t7_*: walks, dashes, crouch, jumps, sidesteps, guard, damage, KO,

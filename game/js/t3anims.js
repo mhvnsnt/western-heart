@@ -205,6 +205,12 @@ export const T3_BANKS = {
   // embedded/procedural, never another character's clips).
   baek_doo_san: 'assets/anim/t3/baek_doo_san/',
   wang:         'assets/anim/t3/wang/',
+  // Explicit-null8 (2026-12-23): Vain Abel = Bass Armstrong. Own DOA6
+  // bank baked from held 606 clips, 13/20 measured candidate slots
+  // (tools/anim/doa6_bass_bank_bake.py). CANDIDATE only: registered so
+  // poselab/eye proof can load it; fighter.js keeps vainabel explicit
+  // null until the clips pass by eye in-engine. No generic fallback.
+  doa6_bass:    'assets/anim/t3/doa6_bass/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -239,7 +245,7 @@ export const SOURCE_TO_BANK = {
   dural: 'dural',
   // Lane B (2026-12-23): own-base source names for the proxy lane.
   baek: 'baek_doo_san', wang: 'wang', christie: 'christie',
-  zafina: 'zafina', lili: 'emilie', emilie: 'emilie',
+  zafina: 'zafina', lili: 'emilie', emilie: 'emilie', bass: 'doa6_bass',
 };
 
 /**
