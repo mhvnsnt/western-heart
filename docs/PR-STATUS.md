@@ -4,7 +4,7 @@
 
 **34 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 10 · ⏳ running: 0 · ⚔️ conflicted: 24** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 34 are drafts)
 
-_Generated 2026-12-23 00:30 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-23 00:32 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,9 +16,9 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1987](https://github.com/mhvnsnt/western-heart/pull/1987) Fighter showcase + missing audit (84 fighters) | ready | mhvnsnt / `fighter-showcase-audit-20261222` | `f6d7919` | `main` | ✅ | ✅ | ✅ | ❌ | 4✅ 5⏳ | mergeable (blocked) | 2026-12-23 00:27 UTC |
-| 🔴 failing | [#1983](https://github.com/mhvnsnt/western-heart/pull/1983) Tekken reskin/arena/systems registry + unnamed systems audit (Dec22 owner 18:02/18:04) | ready | mhvnsnt / `lane-tekken-reskin-registry-20261222` | `7bc8415` | `main` | ✅ | ✅ | ✅ | ⊘ | 5✅ 1❌ 4⏳ | mergeable (unstable) | 2026-12-23 00:26 UTC |
-| 🔴 failing | [#1982](https://github.com/mhvnsnt/western-heart/pull/1982) Roster cleanliness + arena gate (159 fieldable attires, dynamic unmeasured) | ready | mhvnsnt / `roster-arena-gate-20261222` | `1005ff0` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 2❌ | mergeable (blocked) | 2026-12-22 23:56 UTC |
+| 🔴 failing | [#1987](https://github.com/mhvnsnt/western-heart/pull/1987) Fighter showcase + missing audit (84 fighters) | ready | mhvnsnt / `fighter-showcase-audit-20261222` | `f6d7919` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 1❌ 3⏳ | mergeable (blocked) | 2026-12-23 00:27 UTC |
+| 🔴 failing | [#1983](https://github.com/mhvnsnt/western-heart/pull/1983) Tekken reskin/arena/systems registry + unnamed systems audit (Dec22 owner 18:02/18:04) | ready | mhvnsnt / `lane-tekken-reskin-registry-20261222` | `7bc8415` | `main` | ✅ | ✅ | ✅ | ⊘ | 6✅ 1❌ 3⏳ | mergeable (unstable) | 2026-12-23 00:26 UTC |
+| 🔴 failing | [#1982](https://github.com/mhvnsnt/western-heart/pull/1982) Roster cleanliness + arena gate (159 fieldable attires, dynamic unmeasured) | ready | mhvnsnt / `roster-arena-gate-20261222` | `1005ff0` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 2❌ | mergeable (blocked) | 2026-12-23 00:32 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
 | 🔴 failing | [#1837](https://github.com/mhvnsnt/western-heart/pull/1837) Proof: owner asked to see Cornerstone / Scimitar / Chordz models as images | ready | mhvnsnt / `show-three-models-20261122` | `46b1279` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ | mergeable (blocked) | 2026-11-22 17:56 UTC |
 | 🔴 failing | [#1714](https://github.com/mhvnsnt/western-heart/pull/1714) Hair fit v6: straight REFIT6B crown coverage; afro gate closure (no ship) | ready | mhvnsnt / `claude/hair-fit-v6-20261110` | `c6d4234` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ | mergeable (blocked) | 2026-11-10 07:16 UTC |
