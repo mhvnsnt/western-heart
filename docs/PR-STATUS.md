@@ -4,7 +4,7 @@
 
 **43 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 16 · ⏳ running: 1 · ⚔️ conflicted: 26** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 43 are drafts)
 
-_Generated 2026-12-23 03:11 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-23 03:14 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,10 +16,10 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1997](https://github.com/mhvnsnt/western-heart/pull/1997) Fix negativo arm test bank (unblocks unit tests) | ready | mhvnsnt / `fix/negativo-arm-test-20261222` | `590da7b` | `main` | ✅ | ✅ | ✅ | ✅ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-23 03:11 UTC |
-| 🔴 failing | [#2001](https://github.com/mhvnsnt/western-heart/pull/2001) Monk (Zui friend) search Dec 22: not named/held/wired/selectable, board 0/1 | ready | mhvnsnt / `lane/monk-zui-friend-search-20261222` | `51aeb63` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 1❌ 4⏳ | mergeable (blocked) | 2026-12-23 03:08 UTC |
+| ⏳ running | [#2001](https://github.com/mhvnsnt/western-heart/pull/2001) Monk (Zui friend) search Dec 22: not named/held/wired/selectable, board 0/1 | ready | mhvnsnt / `lane/monk-zui-friend-search-20261222` | `dc45818` | `main` | ⏳ | ✅ | ✅ | ⏳ | 2✅ 7⏳ | mergeable (blocked) | 2026-12-23 03:14 UTC |
 | 🔴 failing | [#1999](https://github.com/mhvnsnt/western-heart/pull/1999) Rin Truth-silhouette model + Yoshimitsu base (not Jin) | ready | mhvnsnt / `rin-truth-model-20261222` | `673ea4a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 1❌ 1⏳ | mergeable (blocked) | 2026-12-23 02:38 UTC |
 | 🔴 failing | [#1998](https://github.com/mhvnsnt/western-heart/pull/1998) Fix43 broken select cards/rigs: facing corrections + 43-fighter diagnosis | ready | mhvnsnt / `fix43-cards-20261222` | `34ec95c` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 1❌ 1⏳ | mergeable (blocked) | 2026-12-23 02:38 UTC |
+| 🔴 failing | [#1997](https://github.com/mhvnsnt/western-heart/pull/1997) Fix negativo arm test bank (unblocks unit tests) | ready | mhvnsnt / `fix/negativo-arm-test-20261222` | `590da7b` | `main` | ✅ | ✅ | ✅ | ✅ | 5✅ 1❌ 4⏳ | mergeable (unstable) | 2026-12-23 03:11 UTC |
 | 🔴 failing | [#1995](https://github.com/mhvnsnt/western-heart/pull/1995) Stance showcase: 83 portrait cards + fight-stance skeletons (29 own-bank, 52 CMU fallback) | ready | mhvnsnt / `stance-showcase-20261222` | `ab5f176` | `main` | ✅ | ✅ | ✅ | ✅ | 7✅ 1❌ 2⏳ | mergeable (unstable) | 2026-12-23 02:47 UTC |
 | 🔴 failing | [#1994](https://github.com/mhvnsnt/western-heart/pull/1994) Best-fit base assignments 15/15 + secondary donors 32/32 (assigned, 0 wired) | ready | mhvnsnt / `bestfit-assign-20261222` | `275e86a` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 2❌ | mergeable (unstable) | 2026-12-23 02:35 UTC |
 | 🔴 failing | [#1990](https://github.com/mhvnsnt/western-heart/pull/1990) DRAFT SUGGESTIONS only: 13 originals (not in game), winged purple-mask = Mercialaga | ready | mhvnsnt / `base-assign-lane-c-part2-20261222` | `c1a4890` | `main` | ✅ | ✅ | ✅ | ⊘ | 8✅ 2❌ | mergeable (unstable) | 2026-12-23 02:31 UTC |
