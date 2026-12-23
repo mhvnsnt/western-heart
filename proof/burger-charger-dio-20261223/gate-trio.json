@@ -1,0 +1,527 @@
+[
+ {
+  "id": "burger",
+  "sampledTris": 5006,
+  "clips": {
+   "stance": {
+    "frames": 90,
+    "crushBadFrac": 0.010854005512581132,
+    "holeFrac": 0.0000312737345306706,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.9563467680853407,
+    "widthHeightExcess": 0.828938378642457,
+    "heightRatio": 0.8878857621205853,
+    "headAboveHips": 0.27184245561834874,
+    "legFails": [],
+    "fails": []
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.012856761803147506,
+    "holeFrac": 0.00007036590269400885,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 1.167180689030728,
+    "widthHeightExcess": 1.0116841508075025,
+    "heightRatio": 0.8129953311497643,
+    "headAboveHips": 0.2206153051225297,
+    "legFails": [],
+    "fails": []
+   },
+   "light": {
+    "frames": 41,
+    "crushBadFrac": 0.014818585769213254,
+    "holeFrac": 0.00007355320839095001,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 1.795328961271799,
+    "widthHeightExcess": 1.5561479663553262,
+    "heightRatio": 0.7317518390596565,
+    "headAboveHips": 0.20742755694394707,
+    "legFails": [],
+    "fails": []
+   }
+  },
+  "textureFails": [],
+  "fails": [],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "mesh0",
+     "armX": 0.4800000000000001,
+     "armZ": 5.757176567060705e-17,
+     "spanX": 1.7919921875,
+     "spanZ": 0.63134765625,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [],
+   "skin_reweight": [
+    {
+     "mesh": "mesh0",
+     "verts": 1003047,
+     "defective": false,
+     "singleFrac": 0.01224465380589203,
+     "used": 22,
+     "missing": 0,
+     "asym": 1.6271748135874067
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "mesh0",
+     "verts": 1003047,
+     "prunedMassFrac": 0.02380121924771926
+    }
+   ]
+  }
+ },
+ {
+  "id": "charger",
+  "sampledTris": 5002,
+  "clips": {
+   "stance": {
+    "frames": 60,
+    "crushBadFrac": 0.01920243469667363,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.6157654578980469,
+    "widthHeightExcess": 0.542467287131364,
+    "heightRatio": 0.9288236641014556,
+    "headAboveHips": 0.2742718863560142,
+    "legFails": [],
+    "fails": []
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.02763964692406172,
+    "holeFrac": 0.00008317737575379496,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.8579886198044392,
+    "widthHeightExcess": 0.7558572066768308,
+    "heightRatio": 0.8866242421259154,
+    "headAboveHips": 0.2557203516834498,
+    "legFails": [],
+    "fails": [
+     "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind"
+    ]
+   },
+   "light": {
+    "frames": 52,
+    "crushBadFrac": 0.021326056195674147,
+    "holeFrac": 0.00005598477214197738,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.8829708068318874,
+    "widthHeightExcess": 0.7778656175897275,
+    "heightRatio": 0.7482940998531462,
+    "headAboveHips": 0.14045672817793778,
+    "legFails": [],
+    "fails": [
+     "crush/stretch 2.1% sampled edges outside 0.35-2.6x bind"
+    ]
+   }
+  },
+  "textureFails": [],
+  "fails": [
+   "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind",
+   "crush/stretch 2.1% sampled edges outside 0.35-2.6x bind"
+  ],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "mesh0",
+     "armX": 0.4800000000000001,
+     "armZ": 4.85722573273506e-17,
+     "spanX": 1.98828125,
+     "spanZ": 0.81640625,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [],
+   "skin_reweight": [
+    {
+     "mesh": "mesh0",
+     "verts": 1011689,
+     "defective": false,
+     "singleFrac": 0.03459953147703348,
+     "used": 22,
+     "missing": 0,
+     "asym": 1.0751988430947217
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "mesh0",
+     "verts": 1011689,
+     "prunedMassFrac": 0.009050372942581127
+    }
+   ]
+  }
+ },
+ {
+  "id": "dio",
+  "sampledTris": 5005,
+  "clips": {
+   "stance": {
+    "frames": 90,
+    "crushBadFrac": 0.041502201502201505,
+    "holeFrac": 0.00005995203836930456,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0.000666000666000666,
+    "widthHeight": 0.9834006952715467,
+    "widthHeightExcess": 1.2279491871631538,
+    "heightRatio": 0.9426494623521383,
+    "headAboveHips": 0.20631189458287744,
+    "legFails": [],
+    "fails": [
+     "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind"
+    ]
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.03380952380952381,
+    "holeFrac": 0.000019984012789768187,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0.000666000666000666,
+    "widthHeight": 1.1734376601015408,
+    "widthHeightExcess": 1.4652438500772444,
+    "heightRatio": 0.9470883876628345,
+    "headAboveHips": 0.20156275483032518,
+    "legFails": [],
+    "fails": [
+     "crush/stretch 3.4% sampled edges outside 0.35-2.6x bind",
+     "shape: posed width/height 1.17 is 1.47x rest span/height (shattered, not a standing fighter)"
+    ]
+   },
+   "light": {
+    "frames": 34,
+    "crushBadFrac": 0.04218722454016572,
+    "holeFrac": 0.000029388254102600273,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0.00030361795067677423,
+    "widthHeight": 1.1342571243946482,
+    "widthHeightExcess": 1.416320041902988,
+    "heightRatio": 0.8547261455521434,
+    "headAboveHips": 0.1364944936208084,
+    "legFails": [],
+    "fails": [
+     "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind"
+    ]
+   }
+  },
+  "textureFails": [],
+  "fails": [
+   "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind",
+   "crush/stretch 3.4% sampled edges outside 0.35-2.6x bind",
+   "shape: posed width/height 1.17 is 1.47x rest span/height (shattered, not a standing fighter)",
+   "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind"
+  ],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "mesh_0",
+     "armX": 0.26716499589191733,
+     "armZ": 0.2324970293108081,
+     "spanX": 13159,
+     "spanZ": 9509,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [
+    {
+     "mesh": "mesh_0",
+     "chain": "Shoulder",
+     "asym": 1.041017038598086,
+     "lScore": 2,
+     "rScore": 6,
+     "mirrored": "Left->Right"
+    },
+    {
+     "mesh": "mesh_0",
+     "chain": "Spine",
+     "zigzag": true
+    }
+   ],
+   "skin_reweight": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1154899,
+     "defective": true,
+     "singleFrac": 0.14561841610803342,
+     "used": 51,
+     "missing": 0,
+     "asym": 12.485161290322582
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1154899,
+     "prunedMassFrac": 0.0035282023397934623
+    }
+   ]
+  }
+ },
+ {
+  "id": "pantera",
+  "sampledTris": 5334,
+  "clips": {
+   "stance": {
+    "frames": 60,
+    "crushBadFrac": 0.0032839645044369452,
+    "holeFrac": 0.000018747656542932134,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.6974470538280305,
+    "widthHeightExcess": 0.6768526830765438,
+    "heightRatio": 0.8854976080936633,
+    "headAboveHips": 0.30837483440760327,
+    "legFails": [],
+    "fails": []
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.005746156730408699,
+    "holeFrac": 0.0000281214848143982,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.842990048300419,
+    "widthHeightExcess": 0.8180980518410101,
+    "heightRatio": 0.8585362415804159,
+    "headAboveHips": 0.261352508556291,
+    "legFails": [],
+    "fails": []
+   },
+   "light": {
+    "frames": 38,
+    "crushBadFrac": 0.004941816483465883,
+    "holeFrac": 0.00001480078148126221,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.9818009334000126,
+    "widthHeightExcess": 0.9528100984461365,
+    "heightRatio": 0.8972802387915144,
+    "headAboveHips": 0.26049191158282975,
+    "legFails": [],
+    "fails": []
+   }
+  },
+  "textureFails": [],
+  "fails": [],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "body",
+     "armX": 0.40700000000000003,
+     "armZ": 0,
+     "spanX": 1.9062262773513794,
+     "spanZ": 0.7302882075309753,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [],
+   "skin_reweight": [
+    {
+     "mesh": "body",
+     "verts": 34211,
+     "defective": false,
+     "singleFrac": 0.43351553593873315,
+     "used": 21,
+     "missing": 0,
+     "asym": 2.6107249255213505
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "body",
+     "verts": 34211,
+     "prunedMassFrac": 0.00022087077241527564
+    }
+   ]
+  }
+ },
+ {
+  "id": "purplerain",
+  "sampledTris": 5010,
+  "clips": {
+   "stance": {
+    "frames": 53,
+    "crushBadFrac": 0.008285316160132564,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.5720803236378661,
+    "widthHeightExcess": 0.5716246353456002,
+    "heightRatio": 0.9630735205256452,
+    "headAboveHips": 0.3541507066097879,
+    "legFails": [],
+    "fails": []
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.007667997338656021,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.9720238711982478,
+    "widthHeightExcess": 0.9712496094737904,
+    "heightRatio": 0.8294424217598203,
+    "headAboveHips": 0.29348004670722877,
+    "legFails": [],
+    "fails": []
+   },
+   "light": {
+    "frames": 41,
+    "crushBadFrac": 0.0075799620271651815,
+    "holeFrac": 0.0000195239094676318,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 1.0649008397991973,
+    "widthHeightExcess": 1.0640525972971044,
+    "heightRatio": 0.8535739648143938,
+    "headAboveHips": 0.2856685307398168,
+    "legFails": [],
+    "fails": []
+   }
+  },
+  "textureFails": [],
+  "fails": [],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "mesh_0",
+     "armX": 0.44739783149427204,
+     "armZ": 0,
+     "spanX": 16383,
+     "spanZ": 3306,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [],
+   "skin_reweight": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1337695,
+     "defective": false,
+     "singleFrac": 0.06334473602373035,
+     "used": 53,
+     "missing": 0,
+     "asym": 1.0651475314052001
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1337695,
+     "prunedMassFrac": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "negativo",
+  "sampledTris": 5002,
+  "clips": {
+   "stance": {
+    "frames": 90,
+    "crushBadFrac": 0.001978467872110415,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.4391397330325933,
+    "widthHeightExcess": 0.5458794415949815,
+    "heightRatio": 0.9612922473976303,
+    "headAboveHips": 0.26504712762362487,
+    "legFails": [],
+    "fails": []
+   },
+   "walkFwd": {
+    "frames": 20,
+    "crushBadFrac": 0.001442756230840997,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.5544574197225162,
+    "widthHeightExcess": 0.689226876776047,
+    "heightRatio": 0.9187857073303929,
+    "headAboveHips": 0.26574212897656696,
+    "legFails": [],
+    "fails": []
+   },
+   "light": {
+    "frames": 48,
+    "crushBadFrac": 0.002450408725398729,
+    "holeFrac": 0,
+    "handcuffFrames": 0,
+    "facingVelocityDot": null,
+    "shardEdgeFrac": 0,
+    "widthHeight": 0.7668397609682952,
+    "widthHeightExcess": 0.9532320330466044,
+    "heightRatio": 0.9150622253644406,
+    "headAboveHips": 0.23602031475431556,
+    "legFails": [],
+    "fails": []
+   }
+  },
+  "textureFails": [],
+  "fails": [],
+  "missingClips": [],
+  "rigFixStats": {
+   "rig_frame": [
+    {
+     "mesh": "mesh_0",
+     "armX": 0.4375056719998997,
+     "armZ": 0.0028382871579588492,
+     "spanX": 13155,
+     "spanZ": 5738,
+     "mismatch": false
+    }
+   ],
+   "skeleton_repair": [],
+   "skin_reweight": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1220082,
+     "defective": false,
+     "singleFrac": 0.5179429680482064,
+     "used": 42,
+     "missing": 0,
+     "asym": 1.054808338937458
+    }
+   ],
+   "skin": [
+    {
+     "mesh": "mesh_0",
+     "verts": 1220082,
+     "prunedMassFrac": 0
+    }
+   ]
+  }
+ }
+]
