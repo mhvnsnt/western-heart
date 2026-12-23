@@ -31,6 +31,7 @@ window.capture = async (id, opts = {}) => {
   if (!ok) return { id, model, error: 'model failed to load' };
   if (pane.mixer) for (let i = 0; i < 12; i++) pane.mixer.update(1 / 30);
   if (pane.aim) pane.aim.apply(0.4);
+  const handUntwistDeg = pane.applyHandUntwist ? pane.applyHandUntwist() : 0;
   // opts.rest: the bind pose instead of the stance (facing audit: a front that moves between rest and stance is the
   // stance retarget turning the body, not the model's facing record)
   if (opts.rest) {
@@ -78,7 +79,7 @@ window.capture = async (id, opts = {}) => {
   const png = pane.canvas.toDataURL('image/png');
   return {
     id, model, bones, stance: pane.hasStance, stanceSource: pane.stanceSource || null, framed,
-    bank: bankIdFor(c.id, getMovesetInfo(c.id) ? c.id : (c.moveset || c.id)) || null,
+    bank: bankIdFor(c.id, getMovesetInfo(c.id) ? c.id : (c.moveset || c.id)) || null, handUntwistDeg,
     armDeg: { L: armDropDeg(inst, 'Left'), R: armDropDeg(inst, 'Right') }, png,
   };
 };
