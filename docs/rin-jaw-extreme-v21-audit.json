@@ -1,0 +1,147 @@
+{
+ "jaw_pivot": [
+  -0.01,
+  0.3275,
+  0.0
+ ],
+ "free_verts": 184531,
+ "tuned": {
+  "weight_blend_alpha": 0.3,
+  "morph_smooth_lambda": 40.0,
+  "morph_scale_in_clip": 0.6
+ },
+ "weight_grad_skin_face_edges": {
+  "before": {
+   "p99": 0.0196,
+   "max": 0.1569,
+   "edges_grad_gt_0.25": 0
+  },
+  "after": {
+   "p99": 0.0165,
+   "max": 0.1235,
+   "edges_grad_gt_0.25": 0
+  }
+ },
+ "strain_skin_face": {
+  "20": {
+   "before_old_weights_no_morph": {
+    "p50": 0.0,
+    "p95": 0.1307,
+    "p99": 0.3428,
+    "edges_gt_50pct": 2936,
+    "edges_gt_100pct_tear": 41,
+    "skin_face_edges": 791538
+   },
+   "after_harmonic_plus_morph": {
+    "p50": 0.0,
+    "p95": 0.1004,
+    "p99": 0.2809,
+    "edges_gt_50pct": 2009,
+    "edges_gt_100pct_tear": 29,
+    "skin_face_edges": 791538
+   }
+  },
+  "35": {
+   "before_old_weights_no_morph": {
+    "p50": 0.0,
+    "p95": 0.1805,
+    "p99": 0.4536,
+    "edges_gt_50pct": 5866,
+    "edges_gt_100pct_tear": 335,
+    "skin_face_edges": 791538
+   },
+   "after_harmonic_plus_morph": {
+    "p50": 0.0,
+    "p95": 0.1483,
+    "p99": 0.3802,
+    "edges_gt_50pct": 3551,
+    "edges_gt_100pct_tear": 112,
+    "skin_face_edges": 791538
+   }
+  },
+  "48": {
+   "before_old_weights_no_morph": {
+    "p50": 0.0,
+    "p95": 0.2468,
+    "p99": 0.6438,
+    "edges_gt_50pct": 14907,
+    "edges_gt_100pct_tear": 1666,
+    "skin_face_edges": 791538
+   },
+   "after_harmonic_plus_morph": {
+    "p50": 0.0,
+    "p95": 0.1893,
+    "p99": 0.4768,
+    "edges_gt_50pct": 6874,
+    "edges_gt_100pct_tear": 753,
+    "skin_face_edges": 791538
+   }
+  },
+  "52": {
+   "before_old_weights_no_morph": {
+    "p50": 0.0,
+    "p95": 0.277,
+    "p99": 0.7324,
+    "edges_gt_50pct": 18974,
+    "edges_gt_100pct_tear": 2686,
+    "skin_face_edges": 791538
+   },
+   "after_harmonic_plus_morph": {
+    "p50": 0.0,
+    "p95": 0.2024,
+    "p99": 0.519,
+    "edges_gt_50pct": 8747,
+    "edges_gt_100pct_tear": 1099,
+    "skin_face_edges": 791538
+   }
+  }
+ },
+ "lower_teeth_centroid_rest": [
+  0.069,
+  0.3014,
+  0.0019
+ ],
+ "lower_teeth_centroid_52deg": [
+  0.026,
+  0.2578,
+  0.0019
+ ],
+ "morph_max_disp": 0.004955193329541337,
+ "morph_verts_gt_1mm": 1787,
+ "teeth_morph_disp_max": 0.0,
+ "ear_morph_disp_max": 0.0,
+ "glb": "rin-jaw-extreme-v21.glb",
+ "bytes": 210619760,
+ "sha256": "1ac404657d90169c7680965fa90d14a7fc8e225ce8a7f4a00cb12b5c322d641b",
+ "parts": 25,
+ "joints": 73,
+ "anims": [
+  "mouth_open",
+  "talk",
+  "creepy_tongue",
+  "goo_ooze",
+  "grin_taunt",
+  "creepy_smile",
+  "tongue_wag",
+  "fight_stance",
+  "crouch",
+  "kunimitsu_stance",
+  "finger_curl",
+  "facs_mouth_open",
+  "facs_talk",
+  "facs_creepy_grin",
+  "creepy_extreme_jaw_open"
+ ],
+ "targetNames": [
+  "facs_AU25_lips_part",
+  "facs_AU26_jaw_drop",
+  "facs_AU27_mouth_stretch",
+  "facs_AU12_corner_pull",
+  "facs_AU20_lip_stretcher",
+  "facs_AU10_upper_lip_raise",
+  "facs_AU16_lower_lip_depress",
+  "facs_AU17_chin_raiser",
+  "creepy_grin_stretch",
+  "extreme_jaw_open_corrective"
+ ]
+}
