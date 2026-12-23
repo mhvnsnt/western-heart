@@ -1,0 +1,102 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v12 arm fix",
+ "joints": 73,
+ "audit": {
+  "frame0": {
+   "v11": {
+    "p50": 0.3282512448339232,
+    "p95": 2.9683153714663795,
+    "p99": 5.238998823479952,
+    "edges_gt_50pct": 86452,
+    "sampled_faces": 200000
+   },
+   "v12": {
+    "p50": 0.04649026684522506,
+    "p95": 1.2582195570497658,
+    "p99": 2.365858913463485,
+    "edges_gt_50pct": 30399,
+    "sampled_faces": 200000
+   }
+  },
+  "frame32": {
+   "v11": {
+    "p50": 0.33407166674791117,
+    "p95": 2.9754422001408507,
+    "p99": 5.328127817851935,
+    "edges_gt_50pct": 86578,
+    "sampled_faces": 200000
+   },
+   "v12": {
+    "p50": 0.04556608050450772,
+    "p95": 1.2973881232774744,
+    "p99": 2.4349061725400976,
+    "edges_gt_50pct": 30969,
+    "sampled_faces": 200000
+   }
+  },
+  "frame64": {
+   "v11": {
+    "p50": 0.3282685070843593,
+    "p95": 2.9671845900218212,
+    "p99": 5.238314004527832,
+    "edges_gt_50pct": 86444,
+    "sampled_faces": 200000
+   },
+   "v12": {
+    "p50": 0.04651289430078642,
+    "p95": 1.2593665439426962,
+    "p99": 2.3694558735511806,
+    "edges_gt_50pct": 30419,
+    "sampled_faces": 200000
+   }
+  }
+ },
+ "twistDrive": {
+  "upperArmTwist_L": {
+   "old_mean_deg": 41.6,
+   "new_mean_deg": 0.0,
+   "child": "forearm_L"
+  },
+  "forearmTwist_L": {
+   "old_mean_deg": 64.9,
+   "new_mean_deg": 3.3,
+   "child": "hand_L"
+  },
+  "upperArmTwist_R": {
+   "old_mean_deg": 37.9,
+   "new_mean_deg": 0.0,
+   "child": "forearm_R"
+  },
+  "forearmTwist_R": {
+   "old_mean_deg": 42.5,
+   "new_mean_deg": 26.9,
+   "child": "hand_R"
+  }
+ },
+ "armRows": 670691,
+ "outsideArmIdentical": true,
+ "fingerWeightMass": 9566,
+ "armWeightMass": {
+  "shoulder_L": 56780,
+  "upperArm_L": 83910,
+  "forearm_L": 77085,
+  "hand_L": 40533,
+  "shoulder_R": 58218,
+  "upperArm_R": 85838,
+  "forearm_R": 78965,
+  "hand_R": 40239,
+  "upperArmTwist_L": 12776,
+  "forearmTwist_L": 20673,
+  "upperArmTwist_R": 13266,
+  "forearmTwist_R": 20667
+ },
+ "glb": {
+  "bytes": 84417244,
+  "sha256": "5962325593ad4ecd065a84fc093b6dd1d336e6995b9b389273124ba6f152f441",
+  "parts": 11
+ },
+ "preservation": "v11 legs/torso/head/mouth weights byte-identical outside arm region; original Tripo topology/texture preserved",
+ "signature": "\u2014 Muse Cape"
+}
