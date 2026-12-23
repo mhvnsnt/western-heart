@@ -102,7 +102,7 @@ const MOVESET_MAP = {
   // BONUS ROSTER
   zui: 'demonio', kinpo: 'demonio', waterfall: 'demonio', kingtyrant: 'xiaoyu', burger: 'bryan',
   awapop: 'demonio', scimitar: 'demonio', purplerain: 'demonio', nightwolf: 'xiaoyu',
-  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu' /* legacy aggregate only; Star's own file + FIGHTER_BANK eddy win */,
+  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'christie' /* owner 2026-12-23: Star fully Christie data */,
   torch: 'demonio', bruno: 'bryan', negativo: 'bryan', thor: 'bryan',
   yukihyo: 'king', slice: 'bryan', docfrank: 'gunjack',
   // Reskin wave (2026-10-19): first custom attires as selectable fighters.
@@ -252,7 +252,7 @@ export function bankIdFor(charId, movesetId) {
     awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 'eddy',
     // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
     // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
-    star: 'eddy',
+    star: 'christie', // owner 2026-12-23 fully Christie bank (TTT2 own, baked neutral/medium/grab); King Tyrant sole Eddy
     tou: 'paul', gyou: 'paul', zen: null, rave: 'lei',
     yukihyo: 'armorking', nightwolf: 'julia',
     // 2026-10-23 (Claude session): the last decoded T3 banks (tools/anim/t3_bake_bank.py). These movesets
@@ -279,7 +279,7 @@ export function bankIdFor(charId, movesetId) {
     //   gashadokuro -> kuma (CANON: his base is the Kuma bank)
     //   aotsuki     -> kuma (CANON: Panda shares Kuma's T3 bank)
     //   silvertongue -> xiaoyu (her kit's T3 bank, per lili.json t3_source)
-    gashadokuro: 'kuma', aotsuki: 'kuma', silvertongue: 'xiaoyu',
+    gashadokuro: 't7_kuma', aotsuki: 't7_panda', silvertongue: 'xiaoyu', // canon: Kuma->Gashadokuro, Panda->Aotsuki, direct own banks 20/20 (grab baked 2026-12-23), no shared kuma
     // 2026-10-24 (stance fix lane; owner: "too many are sharing them"):
     // these three fighters' Tekken bases have decoded T3 banks on disk,
     // but they were falling back to a shared moveset bank (docfrank) or
