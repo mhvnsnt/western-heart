@@ -1,0 +1,386 @@
+{
+ "format": "wh-tekken-reskin-arena-systems-registry/1",
+ "date": "2026-12-22",
+ "base_main": "0c200a335982d3d7aaba86570bbf07f8a309f2da",
+ "owner_verbatim_dec22_1802": "pull movesets/animations/arena-building methods/systems/characters stuff; actual models only if reskinning into WH characters — model fitting identity/moveset/rig of WH character can come reskinned alternate attire. Registry model->WH character/attire candidates fit evidence, no random dumping. Document verbatim.",
+ "counts": {
+  "t7_graph_bases_gated": "50/50",
+  "t7_wired_wh_distinct": "36/50",
+  "t7_unwired15_baked_moves": 33071,
+  "t7_unwired15_clips": "9272/9274",
+  "t8_frame_data": "43/43 chars 6676 moves",
+  "t8_meshes_clips_arenas_held": 0,
+  "roster_clean": "19/83=22.9%",
+  "crush_fighters": 39,
+  "missing_clip_fighters": "12/83"
+ },
+ "reskin_candidates": [
+  {
+   "source_model": "King (T7/T8)",
+   "wh_character_or_attire": "pantera",
+   "fit_evidence": "roster base King moveset king; Pantera approved standard",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Armor King (T7/T8)",
+   "wh_character_or_attire": "yukihyo",
+   "fit_evidence": "base Armor King",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Jin (T7/T8)",
+   "wh_character_or_attire": "demonio/rin",
+   "fit_evidence": "base Jin Kazama both",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Devil Jin (T7 baked dvj / T8)",
+   "wh_character_or_attire": "demonio alternate attire candidate",
+   "fit_evidence": "identity fit Demon Soul/Jin base; owner assignment owed, not wired",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Kazuya (T7 kaz / T8)",
+   "wh_character_or_attire": "diablo alternate candidate",
+   "fit_evidence": "Diablo base Heihachi Mishima-family; fit is family/devil identity only, owner decides",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Heihachi (T7/T8 DLC)",
+   "wh_character_or_attire": "diablo",
+   "fit_evidence": "base Heihachi",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Jun Kazama (T8)",
+   "wh_character_or_attire": "megami",
+   "fit_evidence": "base Jun Kazama file-stated",
+   "status": "CANDIDATE-T8-ONLY"
+  },
+  {
+   "source_model": "Asuka (T7/T8)",
+   "wh_character_or_attire": "kinpo",
+   "fit_evidence": "base Asuka; missing stance/walk/light named",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Lili (T7/T8)",
+   "wh_character_or_attire": "silvertongue",
+   "fit_evidence": "base Lili",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Xiaoyu (T7/T8)",
+   "wh_character_or_attire": "sakura/star",
+   "fit_evidence": "base Xiaoyu/Christie moves Xiaoyu",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Nina (T7/T8)",
+   "wh_character_or_attire": "awapop",
+   "fit_evidence": "base Nina",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Anna (T7/T8 DLC)",
+   "wh_character_or_attire": "torch",
+   "fit_evidence": "base Anna",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Julia (T7) / Michelle-style",
+   "wh_character_or_attire": "nightwolf",
+   "fit_evidence": "base Julia",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Zafina (T7/T8)",
+   "wh_character_or_attire": "mariposa-monarch",
+   "fit_evidence": "base Zafina",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Alisa (T7/T8)",
+   "wh_character_or_attire": "cyborgx (Cape Jones)",
+   "fit_evidence": "base Alisa; missing clips named",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Josie (T7)",
+   "wh_character_or_attire": "waterfall",
+   "fit_evidence": "base Josie; missing clips",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Katarina (T7)",
+   "wh_character_or_attire": "michiko",
+   "fit_evidence": "base Katarina; missing clips",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Lucky Chloe (T7)",
+   "wh_character_or_attire": "ryusan",
+   "fit_evidence": "base Lucky Chloe",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Master Raven (T7) / Raven (T8)",
+   "wh_character_or_attire": "pond",
+   "fit_evidence": "base Raven",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Kunimitsu (T7 knm baked / T8?)",
+   "wh_character_or_attire": "koreshi candidate",
+   "fit_evidence": "Shadow Ninja identity fit only; owner assignment owed",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Yoshimitsu (T7/T8)",
+   "wh_character_or_attire": "phantom",
+   "fit_evidence": "base Yoshimitsu",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Hwoarang (T7/T8)",
+   "wh_character_or_attire": "tobi",
+   "fit_evidence": "base Hwoarang",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Steve (T7/T8)",
+   "wh_character_or_attire": "zui",
+   "fit_evidence": "base Steve Fox",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Paul (T7/T8)",
+   "wh_character_or_attire": "tou/gyou",
+   "fit_evidence": "base Paul Phoenix both",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Law (T7/T8)",
+   "wh_character_or_attire": "buffalo-bill",
+   "fit_evidence": "base Marshall Law",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Lei (T7)",
+   "wh_character_or_attire": "rave",
+   "fit_evidence": "base Lei Wulong",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Leroy (T7 nsb baked / T8)",
+   "wh_character_or_attire": "baek-master-white(KEVIN) candidate only",
+   "fit_evidence": "Master Soul identity; Kevin base Kevin file-stated, do NOT assign without owner",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Lidia (T7 nsd baked / T8 DLC)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Lidia in roster; assignment owed",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Claudio (T7 ita / T8)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Claudio",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Eliza (T7 elz)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Eliza",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Fahkumram (T7 nsc / T8 DLC)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Fahkumram",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Feng (T7 fen / T8)",
+   "wh_character_or_attire": "birodo pattern only",
+   "fit_evidence": "fighter_field=birodo file-stated, PATTERN UNCLEAR",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Geese (T7 mry)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Geese",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Gigas (T7 crz)",
+   "wh_character_or_attire": "kronos/brutus candidate only",
+   "fit_evidence": "Titan/Juggernaut size identity only",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Kazumi (T7 kzm)",
+   "wh_character_or_attire": "megami alternate candidate only",
+   "fit_evidence": "Kazama-family; megami base Jun, owner decides",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Leo (T7 leo / T8)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Leo",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Marduk (T7 mar / T8 DLC Armor King era)",
+   "wh_character_or_attire": "jotei pattern only",
+   "fit_evidence": "fighter_field=jotei PATTERN UNCLEAR",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Noctis (T7 mrz)",
+   "wh_character_or_attire": "candidate unassigned",
+   "fit_evidence": "no WH base=Noctis",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Eddy (T7/T8 DLC)",
+   "wh_character_or_attire": "kai/kingtyrant/star",
+   "fit_evidence": "base Eddy/Christie capoeira",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Bryan (T7/T8)",
+   "wh_character_or_attire": "retsu/skull",
+   "fit_evidence": "base Bryan Fury",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Dragunov (T7/T8)",
+   "wh_character_or_attire": "slice",
+   "fit_evidence": "base Dragunov; missing clips",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Shaheen (T7/T8)",
+   "wh_character_or_attire": "scimitar",
+   "fit_evidence": "base Shaheen; missing clips",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Lee (T7/T8)",
+   "wh_character_or_attire": "purplerain",
+   "fit_evidence": "base Lee",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Lars (T7/T8)",
+   "wh_character_or_attire": "chordz",
+   "fit_evidence": "base Lars",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Miguel (T7)",
+   "wh_character_or_attire": "bruno",
+   "fit_evidence": "base Miguel",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Negan (T7)",
+   "wh_character_or_attire": "negativo",
+   "fit_evidence": "base Negan",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Ganryu (T7)",
+   "wh_character_or_attire": "thor",
+   "fit_evidence": "base Ganryu",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Bob (T7)",
+   "wh_character_or_attire": "burger",
+   "fit_evidence": "base Bob; light missing",
+   "status": "WIRED-BANK-OWED"
+  },
+  {
+   "source_model": "Akuma (T7)",
+   "wh_character_or_attire": "dio",
+   "fit_evidence": "base Akuma",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Jack-7/8 (T7/T8)",
+   "wh_character_or_attire": "samura1",
+   "fit_evidence": "base Jack-7",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Kuma/Panda (T7/T8)",
+   "wh_character_or_attire": "gashadokuro/aotsuki",
+   "fit_evidence": "base Kuma/Panda",
+   "status": "WIRED"
+  },
+  {
+   "source_model": "Roger Jr (T8 DLC)",
+   "wh_character_or_attire": "menajerii",
+   "fit_evidence": "base Roger Jr file-stated",
+   "status": "CANDIDATE-T8-ONLY"
+  },
+  {
+   "source_model": "Victor/Reina/Azucena (T8 new)",
+   "wh_character_or_attire": "unassigned",
+   "fit_evidence": "no WH base file-stated; moveset/system pull only until owner assigns reskin",
+   "status": "OWNER-OWED"
+  },
+  {
+   "source_model": "Miary Zo (T8 DLC)",
+   "wh_character_or_attire": "unassigned",
+   "fit_evidence": "frame data held 122 moves; no WH base",
+   "status": "OWNER-OWED"
+  }
+ ],
+ "pull_scope": {
+  "always": [
+   "movesets/graph",
+   "animations/clips",
+   "arena-building methods",
+   "systems (Heat/engager/wall/floor break, stage hazards)",
+   "character stuff (frame data, customization slot structure IP/BCI/CI/BI)"
+  ],
+  "models_only_if": "reskin candidate above with identity+moveset+rig fit, as WH alternate attire; no random model dumping",
+  "arena_methods": [
+   "stage geometry/collision dimensions vanilla-exact, walls/floors/barriers separate actors",
+   "lighting/atmosphere variants as layers over exact collision",
+   "destructible wall/floor break zones + debris occlusion (lane2 fix pattern)",
+   "crowd/ring/arena parts from held 2K/T7 assets first, T8 stage assets only from readable owned install",
+   "FModel JSON export for MI/skeleton paths; UModel glTF all-weights (4-weight psk limit causes neck seams)"
+  ],
+  "systems": [
+   "Heat engager/burst/dash frame data from held 43/43",
+   "tkdata.bin moveset/character-list/customization structure via TKMovesets2/TKDataLoader",
+   "Item Prefab slot system IP->BCI/CI/BI for attire slots"
+  ]
+ },
+ "missing_generic_banks_named": [
+  "kinpo",
+  "waterfall",
+  "scimitar",
+  "cyborgx",
+  "michiko",
+  "bruno",
+  "slice",
+  "vainabel",
+  "zen",
+  "burger(light)",
+  "megami(walkFwd)",
+  "menajerii(light)"
+ ],
+ "crush_next": "39 crush/stretch fighters: skin-weight/accessory-bone cleanup to Pantera standard, 60Hz gate + eye-check frames per fighter; not executed this lane (fresh clone execution-risk flag, owner plain yes to run checkout scripts needed; bake lane precedent issue #1971)",
+ "gaps_exact": [
+  "readable owned T8 install 0 (Xbox encrypted; registry stale Standard/pass-later vs later Season2 Ultimate purchase needs main-chat confirmation in repo)",
+  "T8 meshes/clips/arenas 0 held",
+  "15 WH assignments owner-owed named in candidates",
+  "2 quarantined clips kzm rotsm_534, knm motbin_429"
+ ]
+}
