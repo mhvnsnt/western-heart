@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BESTFIT_ORIGINALS } from '../game/js/roster-bestfit-originals.js';
+import { BESTFIT_ORIGINALS } from '../docs/suggestions/roster-bestfit-originals.js';
 const reg = JSON.parse(readFileSync(new URL('../game/data/bestfit-assign-20261222.json', import.meta.url)));
 test('bestfit primary 15/15 assigned 0/15 wired', () => {
   assert.equal(reg.primary.length, 15);

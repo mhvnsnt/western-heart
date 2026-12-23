@@ -1,10 +1,10 @@
-// WESTERN HEART — best-fit originals (owner 2026-12-22). Additive module:
+// WESTERN HEART — DRAFT SUGGESTIONS only (owner verdict 2026-12-22): NOT in game,
 // NOT imported by roster-full.js and NOT selectable until model replacement
 // + rig/dynamic gate + moves wiring per fighter. Rigs/anim banks kept,
 // models replaced with WH-original silhouettes. Registry:
 // game/data/bestfit-assign-20261222.json
 export const BESTFIT_ORIGINALS = [
-  { id: 'vespera', name: 'VESPERA', moveset: 'vespera', model: 'vespera-a1', modelStatus: 'REPLACE-owed', bankCode: 'elz', frameDataHeld: true, selectable: false },
+  { id: 'mercialaga', name: 'MERCIALAGA', moveset: 'mercialaga', model: 'mercialaga-a1', modelStatus: 'REPLACE-owed', bankCode: 'elz', frameDataHeld: true, selectable: false },
   { id: 'tawan', name: 'TAWAN', moveset: 'tawan', model: 'tawan-a1', modelStatus: 'REPLACE-owed', bankCode: 'nsc', frameDataHeld: false, selectable: false },
   { id: 'tieshan', name: 'TIESHAN', moveset: 'tieshan', model: 'tieshan-a1', modelStatus: 'REPLACE-owed', bankCode: 'fen', frameDataHeld: true, selectable: false },
   { id: 'august-vane', name: 'AUGUST VANE', moveset: 'august-vane', model: 'august-vane-a1', modelStatus: 'REPLACE-owed', bankCode: 'mry', frameDataHeld: true, selectable: false },
@@ -20,3 +20,6 @@ export const BESTFIT_ORIGINALS = [
 ];
 
 // — Muse Cape (bestfit-assign lane)
+
+// Correction 2026-12-22 unblock lane: moved out of game/js (draft-only, imported by nothing); winged purple-mask renamed Mercialaga by owner.
+// — Muse Cape (WH unblock lane)
