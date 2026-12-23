@@ -130,7 +130,7 @@ void main(){ float c=texture2D(tDepth,vUv).r; float sum=c,wsum=1.;
   gl_FragColor=vec4(vec3(sum/wsum),1.); }`;
 
 // Retsu/Rin emitters with Tekken-style escalation + strand/pool/decal wiring.
-export function makeFighterLiquid(fighter){
+export function makeFighterLiquid(fighter, floorY=0){
   const sim=new LiquidSimHQ('blackOoze',8192);
   const pool=new Pool(); const decals=new DecalAtlas();
   const strands={}; let escalation=0;
@@ -148,7 +148,7 @@ export function makeFighterLiquid(fighter){
         if(drop>0){sim.emit(p[0],p[1],p[2],0,-0.2,0);
           pool.add(p[0],p[2],drop);
           decals.streak(0.5+(p[0]*2),0.3,0.08+escalation*0.15);}}
-      for(let k=0;k<4;k++)sim.step(1/240,0);
+      for(let k=0;k<4;k++)sim.step(1/240,floorY);
       pool.step();
       return {escalation,particles:sim.n,poolVolume:pool.volume(),
         poolRadius:pool.radius(),decalCoverage:decals.coverage(),
