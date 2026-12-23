@@ -1,0 +1,136 @@
+{
+ "format": "wh-base-assign-lane-a/v1",
+ "date": "2026-12-22",
+ "lane": "base-assign lane A",
+ "signature": "— Muse Cape (base-assign lane A)",
+ "repo": "mhvnsnt/western-heart",
+ "main_basis": "9f0bc232995dda6b2a23eac00437dd61dc907f94",
+ "denominators": {
+  "t7_codes_total": 51,
+  "t7_codes_wired_before": 36,
+  "t7_codes_wired_after_this_lane": 36,
+  "unwired_baked_before": 15,
+  "assigned_by_this_lane": 2,
+  "unwired_unassigned_after": 13,
+  "note": "Assignment != wiring. Wired count moves only when a gated T7_MOVES pack lands per fighter/form. Do not report 38/51."
+ },
+ "assignments": [
+  {
+   "code": "dvj",
+   "source_base": "devil-jin (internal provenance label only, never shipped name)",
+   "wh_fighter": "demonio",
+   "assignment_kind": "devil transformation form of existing roster fighter (not a new roster slot)",
+   "roster_delta": "none: roster stays 84 selectable / 83 dynamic denominator; demonio gains a form, rin unchanged",
+   "held": {
+    "graph_moves": 2222,
+    "baked_clips": "638/638",
+    "overlay_moves_index": 141,
+    "throw_pairs": "9 (9 contact)",
+    "join": "UNWIRED15-JOIN exact-notation rows exist for dvj (frame data held, unlike nsb)",
+    "base_form": "jin graph: demonio pack 76 moves / 53 clips gated (jin/moves.demonio.pack.json)"
+   },
+   "transformation_chain": [
+    {
+     "state": "demonio.base",
+     "bank": "jin",
+     "pack": "jin/moves.demonio.pack.json",
+     "model": "demonio-a1"
+    },
+    {
+     "state": "demonio.devil",
+     "bank": "dvj",
+     "pack": "TO BUILD: dvj/moves.demonio-devil.pack.json via UNWIRED15-JOIN exact notation, gated like wave packs",
+     "model": "MISSING: devil-form attire/model variant of demonio-a1 (wings/horns identity is WH art, not source model)"
+    },
+    {
+     "transition": "base->devil",
+     "trigger": "OWNER_DECISION: propose rage/soul threshold + input, once per round, no revert until round end (design proposal only, not canon)",
+     "blockers": [
+      "trigger/cost/revert rules unapproved",
+      "no devil-form model/attire held",
+      "pack not built/gated",
+      "throw contacts for devil form unmeasured on WH rig"
+     ]
+    },
+    {
+     "transition": "devil->base",
+     "trigger": "round end / KO / match reset only (proposal)"
+    }
+   ],
+   "wiring_state": "ASSIGNED + chain specified; runtime T7_MOVES wiring NOT done (t7_codes dvj wh=[] unchanged until pack gates, to avoid base-form bank clobber)"
+  },
+  {
+   "code": "nsb",
+   "source_base": "leroy (internal provenance label only, never shipped name)",
+   "wh_fighter": "bf-master-sensei",
+   "assignment_kind": "blend into existing stub fighter (not a new roster slot, not a pure-base replacement)",
+   "roster_delta": "none: roster stays 84/83",
+   "held": {
+    "graph_moves": 2230,
+    "baked_clips": "694/694",
+    "overlay_moves_index": 124,
+    "throw_pairs": "6 (6 contact)",
+    "frame_data_held": false,
+    "join_rows": 0,
+    "stub_moves": 11,
+    "stub_tekken_base_label": "heihachi (library donor label only; hei graph is wired to diablo, sensei does not take it)",
+    "stub_donor": "ur-char016 proxy, anim_set_lock pmot016.ppk"
+   },
+   "blend_design": {
+    "identity_core_keep": [
+     "1 jab",
+     "2 elbow",
+     "4 spinning kick",
+     "d+3 low kick",
+     "b+1+2 Mars Counter",
+     "f+1+2 clinch",
+     "1+3 suplex",
+     "f+2 Iron Palm",
+     "f+4 Cobra Clutch",
+     "1,2,3,4 combo",
+     "d/b+1+2 Five Point Palm finisher"
+    ],
+    "nsb_slots_to_fill_after_frame_data": [
+     "chain-punch string family",
+     "Hermit-stance entry + stance moves (WH-renamed)",
+     "parry/counter family (pairs with Mars Counter identity)",
+     "low sweep / snap-kick-to-stance strings",
+     "rage art/drive slots"
+    ],
+    "rules": [
+     "11 stub moves are never overwritten by nsb inputs on collision; nsb fills empty inputs/strings/stance only",
+     "all nsb move names WH-renamed before ship; source names provenance-only",
+     "no nsb clip binds until knee-back rig defect fixed and re-gated"
+    ]
+   },
+   "rig_gate": {
+    "defect": "knee-back: L knee bends backward 69deg, R 52-67deg, R toes backward dot -0.96..-0.99 (showcase missing audit)",
+    "state": "FAIL - blocks sensei showcase/fighting proof and nsb clip binding"
+   },
+   "frame_data_sourcing": {
+    "held": false,
+    "route": "source T7 Ver.5.00 frame data into held t7chicken-style file, then regenerate UNWIRED15-JOIN for nsb (currently 0/0/0), then exact-notation pack build",
+    "candidate_sources": [
+     "https://wavu.wiki/t/Leroy_movelist_(Tekken_7)",
+     "https://geppopotamus.info/game/tekken7fr/leroy/data_en.htm"
+    ],
+    "note": "Sources identified only; nothing scraped into repo this lane. Verify version/notation against graph before join. Also verify nsb rotsm.arc byte-identical throw-mask provenance (registry note)."
+   },
+   "wiring_state": "ASSIGNED + blend specified; T7_MOVES wiring BLOCKED on frame data (source first) + knee rig fix"
+  }
+ ],
+ "coordination": {
+  "showcase_batch1": "read-only reference (bf-master-sensei portrait/model), not overwritten",
+  "stub_lane": "read-only reference (11-move stub), not overwritten",
+  "pr1982": "untouched",
+  "open_prs_seen": [
+   1986,
+   1987
+  ]
+ },
+ "gate": {
+  "assignment_registry": "PASS (2/2 assigned, denominators honest)",
+  "runtime_wiring": "FAIL/BLOCKED (0/2 packs built)",
+  "showcase_fighting_proof": "FAIL (0/2; sheet/video are data cards, not fighting proof)"
+ }
+}
