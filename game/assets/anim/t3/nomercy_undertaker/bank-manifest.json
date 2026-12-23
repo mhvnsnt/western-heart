@@ -1,0 +1,120 @@
+{
+ "format": "wh-nomercy-bank/1",
+ "bank": "nomercy_undertaker",
+ "live_bound": true,
+ "slots": {
+  "light": {
+   "clip": "nm_no_mercy_undertaker_punch",
+   "file": "t3_light.json",
+   "frames": 17,
+   "fk_mean_err_m": 0.0813,
+   "sha256": "9286b68a1b418f60a4a73895e78dac583897570706f8f0116969d48bc76447aa"
+  },
+  "grab": {
+   "clip": "nm_no_mercy_tombstone_piledriver",
+   "file": "t3_grab.json",
+   "frames": 90,
+   "fk_mean_err_m": 0.0712,
+   "sha256": "ea201698d8887cc47f6712c2e5c1b480b4e71c44fd1c1856c4b1457149d5d675"
+  },
+  "heavy": {
+   "clip": "nm_no_mercy_chokeslam_01",
+   "file": "t3_heavy.json",
+   "frames": 40,
+   "fk_mean_err_m": 0.0797,
+   "sha256": "c721b47008fa03be21fb3058467661e31024302dc5fa5952e308945782d20bd9"
+  },
+  "medium": {
+   "clip": "nm_no_mercy_last_ride",
+   "file": "t3_medium.json",
+   "frames": 111,
+   "fk_mean_err_m": 0.0661,
+   "sha256": "dda9fc919aad3e9c5814c4dc95d1862254163f7a15c6236e89624c7823e6a1b1"
+  },
+  "intro": {
+   "clip": "nm_no_mercy_undertaker_01",
+   "file": "t3_stance.json",
+   "frames": 121,
+   "fk_mean_err_m": 0.0676,
+   "sha256": "cfe896d31c46a5f767f5bd034a2727bac6b93b466f50150a897932d1da4ea829"
+  },
+  "win": {
+   "clip": "nm_no_mercy_undertaker_02",
+   "file": "t3_win_rp.json",
+   "frames": 65,
+   "fk_mean_err_m": 0.064,
+   "sha256": "eec6f2301892263508c8f9e4401ebb51964100109dbc060e65ea4c013e70b46d"
+  }
+ },
+ "pairs": {
+  "nm_no_mercy_tombstone_piledriver": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_tombstone_piledriver__P1.json",
+    "frames": 90,
+    "fk_mean_err_m": 0.0712
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_tombstone_piledriver__P2.json",
+    "frames": 90,
+    "fk_mean_err_m": 0.1658
+   }
+  },
+  "nm_no_mercy_last_ride": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_last_ride__P1.json",
+    "frames": 111,
+    "fk_mean_err_m": 0.0661
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_last_ride__P2.json",
+    "frames": 112,
+    "fk_mean_err_m": 0.1117
+   }
+  },
+  "nm_no_mercy_chokeslam_01": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_chokeslam_01__P1.json",
+    "frames": 40,
+    "fk_mean_err_m": 0.0797
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_chokeslam_01__P2.json",
+    "frames": 38,
+    "fk_mean_err_m": 0.1026
+   }
+  },
+  "nm_chokeslam_from_hell_01": {
+   "P1": {
+    "file": "pairs/nm_chokeslam_from_hell_01__P1.json",
+    "frames": 69,
+    "fk_mean_err_m": 0.101
+   },
+   "P2": {
+    "file": "pairs/nm_chokeslam_from_hell_01__P2.json",
+    "frames": 69,
+    "fk_mean_err_m": 0.1014
+   }
+  },
+  "nm_no_mercy_two_handed_chokeslam": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_two_handed_chokeslam__P1.json",
+    "frames": 86,
+    "fk_mean_err_m": 0.0691
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_two_handed_chokeslam__P2.json",
+    "frames": 79,
+    "fk_mean_err_m": 0.0985
+   }
+  },
+  "nm_swinging_chokeslam": {
+   "P1": {
+    "file": "pairs/nm_swinging_chokeslam__P1.json",
+    "frames": 15,
+    "fk_mean_err_m": 0.0657
+   },
+   "P2": null
+  }
+ },
+ "missing_slots_note": "stance/walks/block/hit/ko etc not in named No Mercy set; embedded fallback, never generic"
+}

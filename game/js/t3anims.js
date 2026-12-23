@@ -211,6 +211,9 @@ export const T3_BANKS = {
   // poselab/eye proof can load it; fighter.js keeps vainabel explicit
   // null until the clips pass by eye in-engine. No generic fallback.
   doa6_bass:    'assets/anim/t3/doa6_bass/',
+  // Null8-wire: No Mercy own banks (AKI pose->wh-anim, tools/anim/nomercy_bank_bake.py).
+  nomercy_undertaker: 'assets/anim/t3/nomercy_undertaker/',
+  nomercy_rock: 'assets/anim/t3/nomercy_rock/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -245,7 +248,7 @@ export const SOURCE_TO_BANK = {
   dural: 'dural',
   // Lane B (2026-12-23): own-base source names for the proxy lane.
   baek: 'baek_doo_san', wang: 'wang', christie: 'christie',
-  zafina: 'zafina', lili: 'emilie', emilie: 'emilie', bass: 'doa6_bass',
+  zafina: 'zafina', lili: 'emilie', emilie: 'emilie', bass: 'doa6_bass', undertaker: 'nomercy_undertaker', rock: 'nomercy_rock',
 };
 
 /**

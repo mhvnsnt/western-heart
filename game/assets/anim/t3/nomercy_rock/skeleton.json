@@ -1,0 +1,207 @@
+{
+ "format": "wh-anim-skel/1",
+ "tool": "tools/anim/nomercy_bank_bake.py",
+ "note": "Neutral rest dirs (authored approximation, disclosed); clip quats are shortest-arc segment rotations from AKI pose joints. Faces +Z, left = +X.",
+ "root": "Root",
+ "root_rest_y": 1.03,
+ "joints": [
+  {
+   "name": "Root",
+   "parent": null,
+   "rest": [
+    0,
+    1.03,
+    0
+   ]
+  },
+  {
+   "name": "Hips",
+   "parent": "Root",
+   "rest": [
+    0,
+    1.06,
+    0
+   ]
+  },
+  {
+   "name": "Spine",
+   "parent": "Hips",
+   "rest": [
+    0,
+    1.18,
+    0.01
+   ]
+  },
+  {
+   "name": "Chest",
+   "parent": "Spine",
+   "rest": [
+    0,
+    1.32,
+    0.03
+   ]
+  },
+  {
+   "name": "Neck",
+   "parent": "Chest",
+   "rest": [
+    0,
+    1.54,
+    0.04
+   ]
+  },
+  {
+   "name": "Head",
+   "parent": "Neck",
+   "rest": [
+    0,
+    1.68,
+    0.05
+   ]
+  },
+  {
+   "name": "LeftShoulder",
+   "parent": "Chest",
+   "rest": [
+    0.08,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "LeftArm",
+   "parent": "LeftShoulder",
+   "rest": [
+    0.29,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "LeftForeArm",
+   "parent": "LeftArm",
+   "rest": [
+    0.52,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "LeftHand",
+   "parent": "LeftForeArm",
+   "rest": [
+    0.8,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "RightShoulder",
+   "parent": "Chest",
+   "rest": [
+    -0.08,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "RightArm",
+   "parent": "RightShoulder",
+   "rest": [
+    -0.29,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "RightForeArm",
+   "parent": "RightArm",
+   "rest": [
+    -0.52,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "RightHand",
+   "parent": "RightForeArm",
+   "rest": [
+    -0.8,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "LeftUpLeg",
+   "parent": "Hips",
+   "rest": [
+    0.11,
+    1.03,
+    0
+   ]
+  },
+  {
+   "name": "LeftLeg",
+   "parent": "LeftUpLeg",
+   "rest": [
+    0.11,
+    0.56,
+    0.01
+   ]
+  },
+  {
+   "name": "LeftFoot",
+   "parent": "LeftLeg",
+   "rest": [
+    0.11,
+    0.01,
+    0.01
+   ]
+  },
+  {
+   "name": "LeftToeBase",
+   "parent": "LeftFoot",
+   "rest": [
+    0.11,
+    0.01,
+    0.3
+   ]
+  },
+  {
+   "name": "RightUpLeg",
+   "parent": "Hips",
+   "rest": [
+    -0.11,
+    1.03,
+    0
+   ]
+  },
+  {
+   "name": "RightLeg",
+   "parent": "RightUpLeg",
+   "rest": [
+    -0.11,
+    0.56,
+    0.01
+   ]
+  },
+  {
+   "name": "RightFoot",
+   "parent": "RightLeg",
+   "rest": [
+    -0.11,
+    0.01,
+    0.01
+   ]
+  },
+  {
+   "name": "RightToeBase",
+   "parent": "RightFoot",
+   "rest": [
+    -0.11,
+    0.01,
+    0.3
+   ]
+  }
+ ]
+}

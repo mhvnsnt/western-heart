@@ -329,11 +329,11 @@ export function bankIdFor(charId, movesetId) {
     charger: null,      // Blanka: SF6/SFV motion owed (203 rows held)
     kronos: null,       // Zangief+Golem: SF6 + UR Golem bank owed (900 rows)
     deathfang: null,    // Iori: KOF XV motion owed (98 rows, 196 held file)
-    'ryuji-rock': null, // Yamazaki+Rock: KOF XV + WWE motion owed (129)
+    'ryuji-rock': 'nomercy_rock', // Rock No Mercy own bank live (null8-wire); Yamazaki KOF XV motion still owed (12/129 rows)
     koreshi: null,      // Kakashi: Naruto Storm motion owed (1080 rows)
-    cainelias: null,    // Undertaker: WWE 2K / No Mercy decode owed (46)
+    cainelias: 'nomercy_undertaker', // Undertaker No Mercy own bank live (null8-wire, 8/46 rows); WWE 2K motion still owed
     bannon: null,       // Jeffry: VF motion unconverted, UR char042 owed (27)
-    vainabel: null,     // Bass: DOA6 606 clips held; doa6_bass candidate bank 13/20 baked (explicit-null8), eye proof owed before binding (63 rows)
+    vainabel: 'doa6_bass', // Bass DOA6 own bank LIVE 16/20 slots (null8-wire FK eye proof; missing slots embedded, never generic)
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
@@ -395,10 +395,6 @@ export const OWN_SLOT_CANDIDATES = {
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
-  // Explicit-null8 (2026-12-23): Vain Abel/Bass own DOA6 candidate bank,
-  // NOT ACTIVE until in-engine eye proof (measured slot picks, delta
-  // retarget). FIGHTER_BANK vainabel stays explicit null meanwhile.
-  vainabel: 'doa6_bass',
 };
 // 2026-11-10 (owner: "negativo should have only had t7 data from negan"): the T7-stance fighters' base characters' own
 // REAL Tekken 7 generic states (t3anims.js T3_BANKS t7_*: walks, dashes, crouch, jumps, sidesteps, guard, damage, KO,
@@ -418,6 +414,9 @@ export const OWN_SLOT_BANKS = {
   star: 'christie',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).
   thor: 't7_ganryu',
+  // Null8-wire (2026-12-23): Bass DOA6 own bank activated after FK eye
+  // proof (docs/proof/null8-wire-20261223.png), 16/20 slots.
+  vainabel: 'doa6_bass',
 };
 export function ownSlotBankFor(charId, { candidates = false } = {}) {
   const b = (candidates ? OWN_SLOT_CANDIDATES : OWN_SLOT_BANKS)[charId];

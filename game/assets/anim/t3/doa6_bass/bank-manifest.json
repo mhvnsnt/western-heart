@@ -1,13 +1,10 @@
 {
  "format": "wh-doa6-bass-bank/1",
- "slots_wired_candidate": "13/20",
+ "slots_wired_candidate": "16/20",
  "slots_missing": [
   "block",
-  "crouch",
   "intro",
   "jumpBack",
-  "jumpFwd",
-  "launch",
   "runA",
   "runB",
   "runStart",
@@ -15,7 +12,9 @@
   "sidestepB",
   "win"
  ],
- "slot_denominator_note": "13/20 lane-B convention; 13/25 T3_CLIP_DEFS actions",
+ "live_bound": true,
+ "activation": "null8-wire 2026-12-23: FK eye proof docs/proof/null8-wire-20261223.png; missing slots fall to embedded, never generic",
+ "slot_denominator_note": "16/20 lane-B convention; 16/25 T3_CLIP_DEFS actions",
  "clips_held": 606,
  "picks": {
   "stance": {
@@ -23,91 +22,112 @@
    "basis": "98f loop seam 0.9994, root travel 0",
    "frames": 98,
    "file": "t3_neutral.json",
-   "sha256": "071935b005cb8a00ef5eab2e6871e183ace1a17ea1ee898e14b10fc35af6c255"
+   "sha256": "fbcee3dac57c7c23434655818a66d224a8b6a18cfa3d41a611bffeb075297bb1"
   },
   "crouchHold": {
    "clip": "BAS/Normal/BAS00001_BAS",
    "basis": "77f loop seam 0.9995, root z -0.31 below stance",
    "frames": 77,
    "file": "t3_crouch_hold.json",
-   "sha256": "d9ddf0ec975b2d2607ed49ce12f24413c543366aa313c21ccbcedd1e74fb14bf"
+   "sha256": "c53181a2c6b678a0b433df55110e78d949907e71fba40311212d898fb06b540a"
   },
   "walkFwd": {
    "clip": "BAS/Normal/BAS00181_BAS",
    "basis": "64f seam 0.9885, root dy +1.85 fwd",
    "frames": 64,
    "file": "t3_walk_fwd.json",
-   "sha256": "12ede69d086054d6e0fa1423983654c09dae0ea17593ed0f9e4513f635bd2d43"
+   "sha256": "ba8141bc199026ad10f3ebc8c73d77dd9f2be13ad20ae8624d88495741ad6777"
   },
   "walkBack": {
    "clip": "BAS/Normal/BAS00447_CMN",
    "basis": "74f seam 0.9865, root dy -1.47 back (DOA common)",
    "frames": 74,
    "file": "t3_walk_back.json",
-   "sha256": "2541578500aed04e6ee5ab91538b8f7269769b551823a0031a65d547891409e2"
+   "sha256": "f3c3fe7d1f21cb22aab3b8a9201aeef8900441b34da10f38eabdcd939063c700"
   },
   "dash": {
    "clip": "BAS/Normal/BAS05000_BAS",
    "basis": "62f root dy +1.77 fwd burst",
    "frames": 62,
    "file": "t3_dash_fwd.json",
-   "sha256": "cf3555039b5e6046eaaffde38d591ee71a43c8c9aca54647d1d442a7509103c7"
+   "sha256": "4fec08294d545a3142551b547592c37c2fc0e79f762b163bc21fe5645983cdc4"
   },
   "backdash": {
    "clip": "BAS/Normal/BAS00098_BAS",
    "basis": "68f root dy -1.73 back burst",
    "frames": 68,
    "file": "t3_backdash.json",
-   "sha256": "13a881fbd5bc1ecd65dbbb1ddbc6caeb4b3efe000ad959270eb010cc714fe169"
+   "sha256": "72a831adfdf05cf88940827809771defef9a05298436669f7b256b04a67a9af8"
   },
   "light": {
    "clip": "BAS/Normal/BAS00363_BAS",
    "basis": "38f arm travel 313deg, seam 0.9804",
    "frames": 38,
    "file": "t3_light.json",
-   "sha256": "8842566ab8cb62ee5afecfdc41e9d841cf0cf31a370814a36443f3b788ee83f7"
+   "sha256": "f8e587eff07f92dfc3df967a1c1eb33476bac284afe58f0a5d06a11b5f899689"
   },
   "medium": {
    "clip": "BAS/Normal/BAS00167_BAS",
    "basis": "42f arm travel 227deg, seam 0.9836",
    "frames": 42,
    "file": "t3_medium.json",
-   "sha256": "5a1efa6bfd65ce7e4ebbf45a0a4509b2a17797e00793ab53ef94d3c874df3dd4"
+   "sha256": "d6d0bddba35465bbc0a0b372896f0fdd9a5875ff45229c1a8593a7b5a5fc4350"
   },
   "heavy": {
    "clip": "BAS/Normal/BAS00220_BAS",
    "basis": "51f leg travel 499deg > arm 413 (kick-class)",
    "frames": 51,
    "file": "t3_heavy.json",
-   "sha256": "ff9aca3dcbef155bb887342fbb8e0213e63b6d7493ddff4b7fc2d3c825277047"
+   "sha256": "3bd1eb50a1b4d34efb03b9dc413f2f37ad0899999dacd8dd714d01cb7d588b28"
   },
   "grab": {
    "clip": "BAS/Normal/BAS00486_BAS",
    "basis": "92f arm travel 527deg, dy +0.53 (grapple-length)",
    "frames": 92,
    "file": "t3_grab.json",
-   "sha256": "68f5ab997d9aa34a8a510d7e3712e29d87769b763d7df07a8da2678f8c208e09"
+   "sha256": "58d71e08baffd17439bf92bd79ab9335c9c10c3706c6d719bd93e704a45b42e6"
   },
   "hit": {
    "clip": "BAS/Normal/BAS00613_CMN",
    "basis": "44f root dy -1.32 knockback (DOA common reaction)",
    "frames": 44,
    "file": "t3_hit.json",
-   "sha256": "3e648b324685e3845932eb64337d9b887adfad29951f17fb681964298f2ff59a"
+   "sha256": "5c3631886672903ce3beb981a38d5bcb207ecf3f6ee8bdcf8094343dbc5df828"
   },
   "ko": {
    "clip": "BAS/Normal/BAS00605_CMN",
    "basis": "79f ends root z -0.91 down (DOA common)",
    "frames": 79,
    "file": "t3_ko.json",
-   "sha256": "5c1311a7fb68dbb7fb8826bff278437bb224c784a00c6c57d3f265c4994f6ee9"
+   "sha256": "91fa9e18e7bc3423d3fde7fab6b90ee6be508cf8ba84089b1cb227a2f6ad1079"
   },
   "jumpUp": {
    "clip": "BAS/Normal/BAS00643_CMN",
    "basis": "68f root z max +0.46 airborne (DOA common)",
    "frames": 68,
    "file": "t3_jump_up.json",
-   "sha256": "939e1e513a000a9f03cb27c6f9ae6a995020d3132bad8bf28255e29cc0c0a0bc"
+   "sha256": "95753d2dc767135fceacc3e63aea4e7c98311d2203323f30f82d2d8054841071"
+  },
+  "jumpFwd": {
+   "clip": "BAS/Normal/BAS00175_BAS",
+   "basis": "67f seam 0.985, root dy +1.68 fwd, z max +0.246 airborne",
+   "frames": 67,
+   "file": "t3_jump_fwd.json",
+   "sha256": "a8393112a721dbb18f53d0d97a2344691165bb2046b4f385a58dee297cd768b2"
+  },
+  "crouch": {
+   "clip": "BAS/Normal/BAS00156_BAS",
+   "basis": "46f root dy 0, z ends -0.251 (stand->crouch transition)",
+   "frames": 46,
+   "file": "t3_crouch.json",
+   "sha256": "131a529efbf09569647f64fbb4bcf2d7e825eb66842fd5cafdba94ac2502ef90"
+  },
+  "launch": {
+   "clip": "BAS/Normal/BAS00541_CMN",
+   "basis": "83f z max +0.449 airborne, ends z -0.869 down (DOA common launched)",
+   "frames": 83,
+   "file": "t3_hit_launch.json",
+   "sha256": "19ae638b515020bb5b1d85d7ddfa13d529f57bd3ac6d7f11622a429958e13b31"
   }
  }
 }
