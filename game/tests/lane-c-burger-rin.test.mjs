@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const J = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const kits = [
-  ['burger', '../assets/anim/t7/bob-graph/moves.pack.json', 485, 140, 112],
-  ['burger-speed-demon', '../assets/anim/t7/bob-graph/moves.burger-speed-demon.pack.json', 484, 133, 109],
-  ['burger-the-mouth', '../assets/anim/t7/bob-graph/moves.burger-the-mouth.pack.json', 485, 134, 110],
-  ['burger-demon', '../assets/anim/t7/bob-graph/moves.burger-demon.pack.json', 495, 132, 108],
+  ['burger', '../assets/anim/t7/bob-graph/moves.pack.json', 486, 140, 112],
+  ['burger-speed-demon', '../assets/anim/t7/bob-graph/moves.burger-speed-demon.pack.json', 488, 133, 109],
+  ['burger-the-mouth', '../assets/anim/t7/bob-graph/moves.burger-the-mouth.pack.json', 491, 134, 110],
+  ['burger-demon', '../assets/anim/t7/bob-graph/moves.burger-demon.pack.json', 506, 132, 108],
   ['rin', '../assets/anim/t7/knm/moves.pack.json', 248, 93, 62],
 ];
 for (const [fid, packPath, rows, wired, clips] of kits) {

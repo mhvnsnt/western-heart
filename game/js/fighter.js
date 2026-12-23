@@ -49,8 +49,8 @@ import { selectThrow, resolveThrowClips, throwBreaks, throwDamageTimeSec, throwP
   escapePairFor, anchorAt, sharedFramePos, throwQuadrant, attemptRowForInput, hexSlot, bankDirOf } from './t3-throw.js';
 import { getT7ThrowTable, preloadT7Throws, t7ThrowEntry, resolveT7Throw, t7ThrowSituation, t7ThrowBreaks,
   t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, t7EscapeFrame, getT7ThrowClipRecord, T7_THROW_FPS,
-  t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M,
-  t7ChainLinks, t7ChainPressMatch, t7ChainEndLink } from './t7-throw-clips.js';
+  t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M, t7ThrowDir,
+  t7ChainLinks, t7ChainPressMatch, t7ChainEndLink, getT7ThrowContacts } from './t7-throw-clips.js';
 import { solveT7FullBody, t7PairWorldJoints, t7FbikError, T7_FBIK_JOINTS, t7BodyWorldJoints, t7PoseSnapshot, t7PoseBlend, t7FootContact } from './t7-fbik.js';
 import { TekkenBuffer, getFighterMoveset, getMovesetInfo, resolveMove, resolveMoveKey, pressableNotations, hasStrPrefix, variantBase, throwStageTag, throwStageKeys, systemRows, systemTagOf, gameAssetBase } from './movesets.js';
 import { TransformCinematic } from './transform-cinematic.js';
@@ -727,7 +727,7 @@ export const T7_EXACT_DAMAGE = new Set(['pantera',
   'yukihyo', 'demonio']);
 /* T7 THROW PAIRS (2026-12-04): fighters whose throw inputs play their T7 base's real throw pairs (t7-throw-clips.js).
    Pantera <- King T7 (owner: every input triggers exactly King T7's move and animation, opponent reaction included). */
-export const T7_THROW_FIGHTERS = new Set(['pantera']);
+export const T7_THROW_FIGHTERS = new Set(['pantera', 'burger']); // burger = all forms (char.id), Bob pairs 2026-12-23
 // STEP7 (2026-12-09): fighters whose single-fighter T7 clips (strikes, strings, stances, locomotion, show clips) take
 // the full-body pose match + foot contacts every frame (fighter.js _applyT7BodyFbik). The solver itself is generic.
 export const T7_BODY_FBIK_FIGHTERS = new Set(['pantera']);
@@ -1349,7 +1349,7 @@ export class Fighter {
     // ensureDwMoves above. Until the table + clips + king skeleton arrive, a throw keeps its previous path.
     if (T7_THROW_FIGHTERS.has(this.char.id) && T7_GRAPHS[this.char.id]) {
       try { const p = ensureT7ThrowSkeleton(this.char.id); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
-      try { const p = preloadT7Throws(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+      try { const p = preloadT7Throws(null, this.char.id); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
     }
     this.t3actions = createT3Actions(this.mixer, clips, THREE);
     // T7 show clips (t3anims.js T7_SHOW_CLIPS): round intros / win poses as INTRO_OUTRO actions, never FIGHT ones.
@@ -1726,7 +1726,7 @@ export class Fighter {
     {
       const te = this._t7ThrowEntryFor(attackName, null, move);
       if (te && move && move === this.attack) {
-        const name = 't7throw:' + te.attempt.key;
+        const name = this._t7ThrowActionName(te.attempt.key);
         if (this.t3actions[name] || this._t7ThrowAction(te.attempt.key, this)) {
           const ST = Number.isFinite(move.startup) ? move.startup : 0, AT = Number.isFinite(move.active) ? move.active : 0;
           const RT = Number.isFinite(move.recovery) ? move.recovery : 0;
@@ -2369,7 +2369,7 @@ export class Fighter {
     // runtime moves carry the press as tekkenInput (no .input); the row's own situation list is authoritative
     const sits = move.t7_throw.situations;
     if (Array.isArray(sits)) return sits.includes('air_front_faceup');
-    return !!resolveT7Throw(move.input || move.tekkenInput || '', 'air_front_faceup', {});
+    return !!resolveT7Throw(move.input || move.tekkenInput || '', 'air_front_faceup', {}, getT7ThrowTable(this.char.id));
   }
   tryJump() { if (this.canAct() && this.onGround) { this._bt = false; this.vy = this.stats.jump; this.onGround = false; this._enter('jump'); } } // a jump turns you around (Tekken)
   tryBlock(on) {
@@ -2496,9 +2496,10 @@ export class Fighter {
         const air = !this.onGround && this._t7AirThrowable(move || attacker.attack);
         let situation = air ? 'air_front_faceup' : t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
         // crouching receiver in front: the T7 'front_crouch' pair when the throw has one (Knuckle Bomb, RSSB crouch starters)
+        const atkTable = getT7ThrowTable(attacker.char.id);
         if (!air && situation === 'front' && this._postureBits() === 1 &&
-          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt })) situation = 'front_crouch';
-        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt });
+          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt }, atkTable)) situation = 'front_crouch';
+        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt }, atkTable);
         const pair = t7 && attacker._t7ThrowPair(t7, this, move);
         if (pair && air) pair.t7AirSit = true;
         if (pair) { attacker._startT7ThrowPair(pair, this); return; }
@@ -2633,7 +2634,7 @@ export class Fighter {
     if (!T7_THROW_FIGHTERS.has(this.char && this.char.id) || !move || !move.t7_throw || !move.isGrab) return null;
     input = move.input || input;
     if (!input) return null;
-    const t = getT7ThrowTable();
+    const t = getT7ThrowTable(this.char.id);
     if (!t) return null;
     const opp = opponent || this._opp || null;
     return t7ThrowEntry(t, input, { selfBackturned: this._selfBT(), opponentBackturned: !!(opp && opp._bt) });
@@ -2653,14 +2654,17 @@ export class Fighter {
   }
   /* Retarget one T7 throw clip (King skeleton, this fighter's T7 base) onto fighter `f` as 't7throw:<key>'.
      Returns the action name or null (record / skeleton not loaded yet, or no rig). Never throws. */
+  /* Action name per attacker base: clip keys collide across bases (common_709 King vs Bob), and one
+     fighter can be thrown by both, so non-Pantera actions are namespaced; Pantera keeps 't7throw:<key>'. */
+  _t7ThrowActionName(key) { return this.char.id === 'pantera' ? 't7throw:' + key : `t7throw:${this.char.id}:${key}`; }
   _t7ThrowAction(key, f) {
-    const name = 't7throw:' + key;
+    const name = this._t7ThrowActionName(key);
     if (f.t3actions && f.t3actions[name]) return name;
-    const rec = getT7ThrowClipRecord(key);
+    const rec = getT7ThrowClipRecord(key, t7ThrowDir(this.char.id));
     if (!rec || !f._t3 || !f._t3.model || !f.t3actions) return null;
     try {
       const rc = t7ThrowClipRetargetSync(this.char.id, key, rec, f._t3.model, THREE);
-      if (rc && rc[name]) Object.assign(f.t3actions, createT3Actions(f.mixer, rc, THREE));
+      if (rc && rc['t7throw:' + key]) { if (name !== 't7throw:' + key) { rc[name] = rc['t7throw:' + key]; delete rc['t7throw:' + key]; } Object.assign(f.t3actions, createT3Actions(f.mixer, rc, THREE)); }
     } catch (e) { return null; }
     return f.t3actions[name] ? name : null;
   }
@@ -2675,7 +2679,7 @@ export class Fighter {
     const sit = t7.sit;
     const throwerAction = this._t7ThrowAction(sit.motion.key, this);
     const victimAction = this._t7ThrowAction(sit.receiver.key, victim);
-    const mRec = getT7ThrowClipRecord(sit.motion.key), rRec = getT7ThrowClipRecord(sit.receiver.key);
+    const mRec = getT7ThrowClipRecord(sit.motion.key, t7ThrowDir(this.char.id)), rRec = getT7ThrowClipRecord(sit.receiver.key, t7ThrowDir(this.char.id));
     if (!throwerAction || !victimAction || !mRec || !rRec) return null;
     return { t7, t7Recs: { thrower: mRec, victim: rRec }, throw: null, clips: null,
       breaks: t7ThrowBreaks(sit), damageTimeSec: null, t7Events: t7ThrowDamageEvents(sit), t7EventIdx: 0,
@@ -2698,7 +2702,7 @@ export class Fighter {
     const bt = (x) => x.split('+'), sub = tail && bt(tail.input).every((b) => bt(name).includes(b)) && bt(tail.input).length < bt(name).length;
     if (sub && f - tail.f <= 4) ps.pop();
     ps.push({ input: name, f });
-    const link = t7ChainPressMatch(t7ChainLinks(pair.t7MotionId), ps);
+    const link = t7ChainPressMatch(t7ChainLinks(pair.t7MotionId, getT7ThrowTable(pair.thrower && pair.thrower.char.id)), ps);
     if (link) pair.t7Link = link;
     return true;
   }
@@ -2713,7 +2717,7 @@ export class Fighter {
     let link = pair.t7Link, at = link ? link.cancel_frame / T7_THROW_FPS : null;
     if (!link) {
       if (t < pair.durationSec) return false;
-      link = t7ChainEndLink(t7ChainLinks(pair.t7MotionId)); at = pair.durationSec;
+      link = t7ChainEndLink(t7ChainLinks(pair.t7MotionId, getT7ThrowTable(pair.thrower && pair.thrower.char.id))); at = pair.durationSec;
       if (!link) return false;
     } else if (t < at) return false;
     if (vic.dead || atk.dead) return false;
@@ -2770,7 +2774,7 @@ export class Fighter {
     // Retarget through the ATTACKER: the clips are on its T7 base skeleton (King), keyed by its char id — the
     // receiver (e.g. Demonio) has no T7 graph of its own, same as the main pair's receiver clip.
     const mine = attacker._t7ThrowAction(e.escaper.key, this), theirs = attacker._t7ThrowAction(e.thrower.key, attacker);
-    const mRec = getT7ThrowClipRecord(e.escaper.key), tRec = getT7ThrowClipRecord(e.thrower.key);
+    const mRec = getT7ThrowClipRecord(e.escaper.key, t7ThrowDir(attacker.char.id)), tRec = getT7ThrowClipRecord(e.thrower.key, t7ThrowDir(attacker.char.id));
     if (!mine || !theirs || !mRec || !tRec) return false;
     const old = this._throwPair;
     const pair = { t7: old.t7, t7Recs: { thrower: mRec, victim: tRec }, throw: null, clips: null, breaks: [],
@@ -6073,7 +6077,7 @@ export class Fighter {
     const pf = pair.t7Frame;
     let log = null;
     for (const hand of ['LeftHand', 'RightHand']) {
-      const c = t7ThrowContact(mKey, rKey, hand, f);
+      const c = t7ThrowContact(mKey, rKey, hand, f, getT7ThrowContacts((pair.thrower && pair.thrower.char.id) || this.char.id));
       if (!c || c.w <= 0) continue;
       const jb = vic.bones[c.joint] || (c.joint === 'Chest' ? vic.bones.Spine2 || vic.bones.Spine1 : null);
       const hb = this.bones[hand];
@@ -6128,7 +6132,7 @@ export class Fighter {
     if (!mKey || !rKey || !vic || !vic.bones) return null;
     let log = null;
     for (const hand of ['LeftHand', 'RightHand']) {
-      const c = t7ThrowContact(mKey, rKey, hand, f);
+      const c = t7ThrowContact(mKey, rKey, hand, f, getT7ThrowContacts(this.char.id));
       if (!c || c.w <= 0) continue;
       const jb = vic.bones[c.joint] || (c.joint === 'Chest' ? vic.bones.Spine2 || vic.bones.Spine1 : null);
       const hb = this.bones[hand];
