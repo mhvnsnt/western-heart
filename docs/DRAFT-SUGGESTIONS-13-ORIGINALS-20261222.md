@@ -7,8 +7,8 @@ NOT in the game, NOT on the roster, NOT selectable, and must not be wired**
 character. The owner does not like the art for 12 of them.
 
 **One exception:** the winged, purple, masked design formerly named
-"VESPERA" — owner likes that art/design. Keep the design, **rename it**
-(Vesper/Vespera is an AI-default name; retired). Rename proposals below;
+"MERCIALAGA" — owner likes that art/design. Keep the design, **rename it**
+(Vesper/Mercialaga is an AI-default name; retired). Rename proposals below;
 owner picks. Even renamed, it stays a draft suggestion until owner says
 put it in the game.
 
@@ -21,7 +21,7 @@ Master Sensei stand (PR #1989, separate from these suggestions).
 
 ## The 13 draft suggestions
 Lane B (7, was staged, never pushed as game code):
-VESPERA (art kept, rename owed) · TAWAN · TIESHAN · AUGUST VANE · GORAN ·
+MERCIALAGA (art kept, rename owed) · TAWAN · TIESHAN · AUGUST VANE · GORAN ·
 MADAME TORA · CELESTIN — full draft text:
 `docs/suggestions/lane-b-originals-part1.md`, concept art:
 `docs/suggestions/art/`.
@@ -37,7 +37,7 @@ Honest denominators: draft suggestions 13/13 · in game 0/13 ·
 roster-wired 0/13 · selectable 0/13 · models 0/13 · moves wired 0/13 ·
 owner-approved art 1/13 (winged purple mask, rename owed).
 
-## Rename proposals — winged purple mask (was VESPERA)
+## Rename proposals — winged purple mask (was MERCIALAGA)
 WH-grit, no AI-default cluster (no Vesper/Nyx/Lyra/Aria/Raven/Echo):
 1. **MAMA COFFIN** — lucha ruda matriarch of the coffin-drop; ring-name
    first, canon second. Fits wrestling + death-debt canon.
@@ -58,3 +58,7 @@ rushdown draft, coffin-drop finish. Art:
 formerly vespera-concept).
 
 — Muse Cape (draft-suggestions lane)
+
+Owner named winged purple-mask design **Mercialaga** (2026-12-22). Draft suggestion only, not in game.
+
+— Muse Cape (WH unblock lane)
