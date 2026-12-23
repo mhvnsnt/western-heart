@@ -168,6 +168,8 @@ export const T3_BANKS = {
   t7_negan:      'assets/anim/t3/t7_negan/',
   // 2026-11-10: Thor's canon base Ganryu (code gan, tools/anim/t7_generic_slots/gan.json), same bake path.
   t7_ganryu:     'assets/anim/t3/t7_ganryu/',
+  // 2026-12-23: Kai = Noctis (owner locked); own T7 generic bank 20/20 from mrz graph-clips.
+  t7_noctis:     'assets/anim/t3/t7_noctis/',
   // 2026-11-10: Gyou's base Paul Phoenix (code pau, tools/anim/t7_generic_slots/pau.json), same bake path.
   t7_paul:       'assets/anim/t3/t7_paul/',
   // TTT2-sourced banks (2026-11-04): REAL Tekken Tag Tournament 2 motion decoded with the shipped
@@ -229,6 +231,7 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  noctis: 't7_noctis', mrz: 't7_noctis', // Kai (owner 2026-12-23)
 };
 
 /**
@@ -749,6 +752,8 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-23: Kai stands in Noctis' own T7 stance (mrz/stance.json), not Eddy.
+  kai: { bank: 't7_noctis', dir: 'assets/anim/t7/mrz/' },
 };
 /* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
    play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
@@ -759,8 +764,8 @@ export const T7_REST_POSES = {
   rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
-  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
-  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  kai: { bank: 't7_noctis', dir: 'assets/anim/t7/mrz/' }, // owner 2026-12-23 Kai=Noctis; Eddy duplicate removed
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' }, // Eddy sole
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
   kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
   waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
@@ -868,7 +873,7 @@ export const T7_MOVES = {
   rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.rin.pack.json' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
-  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
+  kai: { bank: 't7_noctis', dir: 'assets/anim/t7/mrz/', pack: 'moves.kai.pack.json' }, // Noctis pack 55 wired
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)

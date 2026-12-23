@@ -94,7 +94,7 @@ let MOVES = {
    extracted map to the closest archetype. */
 const MOVESET_MAP = {
   // THE NINE SOULS
-  rin: 'demonio', byou: 'demonio', tou: 'heihachi', sha: 'xiaoyu', kai: 'demonio',
+  rin: 'demonio', byou: 'demonio', tou: 'heihachi', sha: 'xiaoyu', kai: 'kai', // owner 2026-12-23: Kai = Noctis, own moveset/bank, never Eddy/Jin
   jin_soul: 'yoshimitsu', retsu: 'bryan', zen: 'heihachi', gyou: 'paul', // zen 'heihachi' here is INTERIM frame-data provenance ONLY (his 639 interim rows) — his BANK is UNMAPPED (see FIGHTER_BANK), NOT Heihachi as a base.
   // MAIN ROSTER
   pantera: 'king', demonio: 'demonio', phantom: 'yoshimitsu', diablo: 'heihachi',
@@ -214,7 +214,7 @@ export function bankIdFor(charId, movesetId) {
   //   awapop     -> nina     (CANON: Awa Pop base = Nina Williams)
   //   torch      -> anna     (CANON: Torch base = Anna Williams)
   //   kingtyrant -> eddy     (CANON: King Tyrant base = Eddy Gordo)
-  //   kai        -> eddy     (nine-souls appendix: KAI's vessel base = Eddy)
+  //   kai        -> t7_noctis (owner locked 2026-12-23: Kai gets Noctis; Eddy is King Tyrant sole, Christie is Star sole)
   //   tou        -> paul     (nine-souls appendix: TOU's vessel base = Paul)
   //   byou       -> lei      (nine-souls appendix: BYOU's vessel base = Lei)
   //   gyou       -> paul     (owner 2026-11-10: "Gyou was probably Paul Phoenix and fire attacks"; 2026-10-23: "he can
@@ -249,7 +249,7 @@ export function bankIdFor(charId, movesetId) {
     // zen: null = UNMAPPED (owner decision 2026-10-24). A null value is intentional:
     // hasOwnProperty('zen') is true, so bankIdFor returns null before any Heihachi/Julia
     // fallback can bind. Do NOT restore 'julia' or 'heihachi' here without a new owner decision.
-    awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 'eddy',
+    awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 't7_noctis',
     // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
     // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
     star: 'eddy',
@@ -360,6 +360,8 @@ export const OWN_SLOT_BANKS = {
   negativo: 't7_negan',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).
   thor: 't7_ganryu',
+  // 2026-12-23: Kai on Noctis' own T7 generic bank (20/20 slots baked from mrz graph-clips).
+  kai: 't7_noctis',
 };
 export function ownSlotBankFor(charId, { candidates = false } = {}) {
   const b = (candidates ? OWN_SLOT_CANDIDATES : OWN_SLOT_BANKS)[charId];
