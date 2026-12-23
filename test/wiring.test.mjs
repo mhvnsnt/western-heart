@@ -36,6 +36,8 @@ t('fp priority 0% chain never follows up', () => { const p = { priority: [{ trig
   assert.equal(P.resolvePriority(p, '1', 0, () => 0), null); assert.equal(P.resolvePriority(p, '2', 0, () => 0), null); });
 t('fp priority first wrestling batch wired', () => { for (const id of ['bannon', 'bf-el-toro-de-oro', 'bf-pablo', 'bf-finxsse', 'vainabel'])
   assert.ok(P.resolvePersonality(id).priority.length > 0, id); assert.deepEqual(P.resolvePersonality('x').priority, []); });
+t('fp priority lane B stub roster wired', () => { const ids = ["bf-aaron-ruben", "bf-brutus", "bf-cipher", "bf-cody", "bf-echo", "bf-edwin-kennedy", "bf-hall-nighter", "bf-hollow", "bf-jager", "bf-kobra", "bf-maime", "bf-master-sensei", "bf-onyx", "bf-stan-combs", "bf-static", "bf-stick-up", "bf-tarzanian-devil", "bf-titan", "bf-triple-xxx", "bf-tyneshia", "bf-viper", "bf-wreck-patterson", "cainelias"];
+  for (const id of ids) assert.equal(P.resolvePersonality(id).priority.length, 2, id); });
 
 const pub = await C.loadPrivateParts(async () => ({ parts: [{ slot: 'head', glb: 'a.glb', canon: true }] }));
 assert.deepEqual(pub, []); n++;
