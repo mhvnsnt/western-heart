@@ -1,0 +1,41 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v11 deform fix",
+ "joints": 73,
+ "twistJoints": [
+  "upperArmTwist_L",
+  "forearmTwist_L",
+  "thighTwist_L",
+  "upperArmTwist_R",
+  "forearmTwist_R",
+  "thighTwist_R"
+ ],
+ "audit": {
+  "before": {
+   "p50": 0.06312203407287598,
+   "p95": 2.347111201286315,
+   "p99": 4.407412781715395,
+   "max": 166.4429168701172,
+   "edges_gt_50pct": 79072,
+   "sampled": 300000,
+   "min_y": -0.4843326508998871
+  },
+  "after": {
+   "p50": 0.031612128019332886,
+   "p95": 0.531806236505508,
+   "p99": 1.7848306369781517,
+   "max": 161.96670532226562,
+   "edges_gt_50pct": 16010,
+   "sampled": 300000,
+   "min_y": -0.4841392934322357
+  }
+ },
+ "glb": {
+  "bytes": 64215652,
+  "sha256": "b23cfe94b42079edd846fadc54e2078f16f7711f85540e9addeb99d24916206c",
+  "parts": 8
+ },
+ "preservation": "original Tripo topology/texture/mouth/head-jaw weights preserved; body weights rebuilt segment-correct",
+ "signature": "\u2014 Muse Cape"
+}
