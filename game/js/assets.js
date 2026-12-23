@@ -23,6 +23,13 @@ import { applyClothingToInstance } from './clothing-layers.js';
 import { ATTIRE_CUSTOMIZATIONS } from './attire-customizations.js';
 // Material gate (every model, every load): game/js/material-runtime.js.
 import { resolveModelMaterials, assertModelUsable } from './material-runtime.js';
+// Generic skin-weight cleanup (2026-12-22 rig/texture fix wave):
+// distant/accessory-bone influences pruned to the Pantera standard
+// at instance creation; see skin-cleanup.js for the measured basis.
+import { cleanSkinWeights } from './skin-cleanup.js';
+import { fixRigFrames } from './rig-frame-fix.js';
+import { reweightDefectiveSkin } from './skin-reweight.js';
+import { repairSkeleton } from './skeleton-repair.js';
 // Lane 5: persistent Cache API for model bytes (see asset-cache.js).
 // A cache hit skips the network entirely; a miss stores the bytes
 // after a successful download. Never changes parse/ingest behavior.
@@ -444,7 +451,7 @@ export const MODEL_URLS = {
   // as her fallback attire.
   'michiko-attire1': '../roster/michiko/attires/attire1/model-rigged.glb',
   'michiko-attire2': '../roster/michiko/attires/attire2/model-rigged.glb',
-  dio: 'assets/models/dio.glb',
+  dio: '../roster/dio/attires/attire1/source/dio-a1-akuma-source-packed.glb', // 2026-12-23 source Akuma (T7 mrx canon), texture-repack+meshopt of assets/models/dio.glb 45.2MB -> 15.2MB CDN-fit; rig/weights source-exact, original kept
   bruno: 'assets/models/bruno.glb',
   // T3 cast with no WH roster body (moveset sweep 2026-10-29): their T3 teardown rigs,
   // re-exported as skinned GLBs in lab/ (private: not in the --shell-only Pages set).
@@ -553,8 +560,18 @@ export const MODEL_URLS = {
   // the outfit was textureless described the stripped conversion, not
   // the source blend). model-rigged-nooutfit.glb stays on disk untouched
   // as the named no-outfit option from 2026-11-03.
-  megami: '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
-  'megami-attire1': '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
+  // MEGAMI UPDATED MODEL (owner 2026-12-23 14:21 CST: most recent Megami —
+  // afro, tattoos, different face, taller; stop using the old model).
+  // megami-final-combine-v2 (built 2026-11-20, verified 2026-11-23,
+  // staged 2026-11-26 on release megami-model-pieces-20261126, whole-GLB
+  // sha256 f464e6d7b7298f5603a79b78ae3ccd7b42647c8412dc570efc2be24ca9a6ba9d):
+  // V25 graft head/face + v25 neck + v5 body, afro v4 refit-final default
+  // hair, lashes v8, 14 tattoos, 470-joint Parvati rig + 21-joint afro
+  // skin. Served file is the gltfpack -cc -kn -km CDN pack of that exact
+  // GLB (35 MB, morphs preserved); the old model-rigged-cdn.glb stays in
+  // the repo untouched but is no longer served for Megami.
+  megami: '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
+  'megami-attire1': '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
   // MENAJERII (2026-10-23, SmutBase 6 pipeline fighters 5-6): SmutBase Vixen
   // commission intake (Injustice 2-based). In-repo build = meshopt-compressed
   // (41.7 MB, validated); intake original (629.7 MB) archived on release
@@ -1789,6 +1806,28 @@ class AssetManager {
     const model = new THREE.Group();
     model.name = `wh-instance:${fighterId}`;
     model.add(inner);
+    // Skin-weight cleanup before bones/mixer are read from the
+    // instance (geometry-level, once per model; every attire of
+    // every fighter goes through this same path).
+    // Mesh/skeleton frame alignment before cleanup/retarget read
+    // the instance (burger/charger perpendicular-frame defect,
+    // rig-frame-fix.js).
+    try { fixRigFrames(model); } catch (e) {
+      console.warn('[WH] rig frame fix failed:', fighterId, (e && e.message) || e);
+    }
+    // Mirror-broken skeleton landmarks (skeleton-repair.js) moved
+    // into the body before weights/retarget read the rest pose.
+    try { repairSkeleton(model); } catch (e) {
+      console.warn('[WH] skeleton repair failed:', fighterId, (e && e.message) || e);
+    }
+    // Defective auto-rig weights (missing limb bones / one-sided
+    // dominance, skin-reweight.js) rebuilt from core segments.
+    try { reweightDefectiveSkin(model); } catch (e) {
+      console.warn('[WH] skin reweight failed:', fighterId, (e && e.message) || e);
+    }
+    try { cleanSkinWeights(model); } catch (e) {
+      console.warn('[WH] skin cleanup failed:', fighterId, (e && e.message) || e);
+    }
 
     const suit = new THREE.Color(suitColor);
     const trim = new THREE.Color(trimColor);

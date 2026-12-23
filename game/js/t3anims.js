@@ -952,6 +952,115 @@ export function ensureT7Moves(fid, THREE) {
   })();
   return _t7movesLoading[fid];
 }
+/* T7 ALTERNATE / TEMPLATE BANKS (2026-12-23, owner yes Dec 23 13:04 CST).
+   The last 15 baked T7 bases wired: each base's own stance, damaging
+   stance-press moves + string walk (exact motbin damage/active frames,
+   tools/anim/t7_alt_bank_build.py) and throw table, referenced from its
+   own graph-clips shards (only shards holding wired clips are fetched).
+   Alternate banks never overwrite the host's canon base (demonio Jin,
+   diablo Heihachi, megami Jun stay default); standalone template banks
+   (t7-<code>) are selectable custom/template kits until the owner names
+   a permanent WH host — no fake canon identity. Host locks: fen ->
+   okashii-gyoza (PR #2005/#2009), crz -> retsu (PR #2031), knm -> rin
+   (PR #2026/#2035) supersede the Dec 23 registry candidates. */
+export const T7_ALT_BANKS = {
+  ita: { host: 't7-ita', kind: 'standalone-template', dir: 'assets/anim/t7/ita/' },
+  dvj: { host: 'demonio', kind: 'alternate', dir: 'assets/anim/t7/dvj/' },
+  elz: { host: 't7-elz', kind: 'standalone-template', dir: 'assets/anim/t7/elz/' },
+  nsc: { host: 't7-nsc', kind: 'standalone-template', dir: 'assets/anim/t7/nsc/' },
+  fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
+  mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
+  crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
+  kzm: { host: 'megami', kind: 'alternate', dir: 'assets/anim/t7/kzm/' },
+  kaz: { host: 'diablo', kind: 'alternate', dir: 'assets/anim/t7/kaz/' },
+  knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
+  leo: { host: 't7-leo', kind: 'standalone-template', dir: 'assets/anim/t7/leo/' },
+  nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },
+  nsd: { host: 't7-nsd', kind: 'standalone-template', dir: 'assets/anim/t7/nsd/' },
+  mar: { host: 'jotei', kind: 'template-host-claim', dir: 'assets/anim/t7/mar/' },
+  mrz: { host: 't7-mrz', kind: 'standalone-template', dir: 'assets/anim/t7/mrz/' },
+};
+export function t7AltBanksForHost(host) {
+  return Object.entries(T7_ALT_BANKS).filter(([, d]) => d.host === host).map(([code]) => code);
+}
+const _t7alt = {}, _t7altLoading = {};
+export function ensureT7AltBank(code, THREE, { fetchJson = fetchT7Json } = {}) {
+  const def = T7_ALT_BANKS[code];
+  if (!def) return Promise.resolve(null);
+  if (_t7alt[code]) return Promise.resolve(_t7alt[code]);
+  if (_t7altLoading[code]) return _t7altLoading[code];
+  _t7altLoading[code] = (async () => {
+    try {
+      const wire = await fetchJson(def.dir + 'alt-bank.json');
+      if (!wire || wire.format !== 'wh-t7-alt-bank/1') throw new Error(`wire format ${wire && wire.format}`);
+      const skelId = 't7:' + def.dir;
+      if (!_t3skelCache[skelId]) _t3skelCache[skelId] = await fetchJson(def.dir + (wire.skeleton || 'skeleton.json'));
+      const stanceData = await fetchJson(def.dir + (wire.stance || 'stance.json'));
+      const stance = jsonToClip(`t7alt_${code}_stance`, stanceData, THREE);
+      if (stance) { stance.userData.loop = true; stance.userData.t7 = stanceData.t7_source || true; }
+      const clips = {}, moves = {}, byInput = {};
+      for (const [key, m] of Object.entries(wire.moves || {})) {
+        moves[key] = { clip: m.clip, shard: m.shard, input: m.input, active: m.active_frames,
+                       motbin: m.motbin_move, damage: m.damage };
+        const ni = t7NormInput(m.input) || t7NormString(m.input);
+        if (ni && !byInput[ni]) byInput[ni] = key;
+      }
+      _t7alt[code] = { code, host: def.host, kind: def.kind, dir: def.dir, skelId,
+                       wire, stance, clips, moves, byInput, throws: wire.throws || null };
+      console.log(`[WH-T7ALT] ${code} -> ${def.host}: ${Object.keys(moves).length} moves (clips lazy per shard)`);
+      return _t7alt[code];
+    } catch (e) {
+      console.warn(`[WH-T7ALT] ${code}: alt bank unavailable:`, e.message || e);
+      return null;
+    }
+  })();
+  return _t7altLoading[code];
+}
+
+/** Fetch + build one alt-bank move clip (only its graph-clips shard loads). */
+export async function ensureT7AltClip(code, moveKey, THREE, { fetchJson = fetchT7Json } = {}) {
+  const b = await ensureT7AltBank(code, THREE, { fetchJson });
+  if (!b) return null;
+  const key = b.moves[moveKey] ? moveKey
+    : b.byInput[t7NormInput(moveKey) || t7NormString(moveKey) || ''] || null;
+  const m = key ? b.moves[key] : null;
+  if (!m) return null;
+  if (!b.clips[m.clip]) {
+    const sh = await fetchJson(`${b.dir}graph-clips/clips.${String(m.shard).padStart(2, '0')}.json`);
+    const data = sh && sh.clips && sh.clips[m.clip];
+    if (!data || (data.anim_set && data.anim_set !== 'FIGHT')) return null;
+    const clip = jsonToClip(`t7alt_${code}_${m.clip}`, data, THREE);
+    if (!clip) return null;
+    clip.userData.loop = false;
+    clip.userData.t7 = data.t7_source || true;
+    clip.userData.rootMotionT = Array.isArray(data.root_motion_fwd_m)
+      ? data.root_motion_fwd_m.map((f) => [0, 0, f]) : null;
+    b.clips[m.clip] = clip;
+  }
+  return { key, move: m, clip: b.clips[m.clip] };
+}
+export function getT7AltBank(code) { return _t7alt[code] || null; }
+/** Retarget the alt bank's own stance onto `model` (captures the rest pose
+    its move clips retarget with, same skeleton id). */
+export function t7AltStanceRetarget(code, model, THREE, instanceKey = null) {
+  const b = _t7alt[code];
+  if (!b || !b.stance || !model) return null;
+  const name = 't7alt:' + code + ':stance';
+  return retargetT3Clips({ [name]: b.stance }, b.skelId, model, THREE, instanceKey, [name]);
+}
+/** Retarget one alt-bank move (by pack key or exact input) onto `model`. */
+export function t7AltMoveRetarget(code, moveKey, model, THREE, instanceKey = null) {
+  const b = _t7alt[code];
+  if (!b || !model) return null;
+  const key = b.moves[moveKey] ? moveKey
+    : b.byInput[t7NormInput(moveKey) || t7NormString(moveKey) || ''] || null;
+  const m = key ? b.moves[key] : null;
+  if (!m || !b.clips[m.clip]) return null;
+  const name = 't7alt:' + code + ':' + key;
+  const out = retargetT3Clips({ [name]: b.clips[m.clip] }, b.skelId, model, THREE, instanceKey, [name]);
+  return out ? { name, clip: out[name], move: m, key } : null;
+}
+
 /* T7 FULL GRAPH CLIP BANK (2026-11-10, owner t388u: import EVERY move from the complete source, not per-move picks).
    A fighter's imported motbin graph (graph.json, tools/anim/t7_graph_import.py) plus EVERY clip that graph reaches
    (graph-clips/, tools/anim/t7_graph_pack.py: deterministic shards of <= 6 MB, index.json with frames + sha256 per
