@@ -1,3 +1,5 @@
+PARTIAL — assignments recorded, 0 wired; wiring and frame-data gaps named below.
+
 # Western Heart — Best-fit assignment reasoning, 2026-12-22
 
 Owner ask: rig/set named bases to characters without movesets, best fit by
