@@ -1,0 +1,50 @@
+{
+ "fighter": "rin",
+ "sourceGlb": "rin-tripo-fullres-rigged-v8.glb",
+ "sourceVerts": 2523898,
+ "frame": "game bind pose: x=span y=up z=front, metres",
+ "origin": [
+  -1.01647,
+  -1.0534,
+  -0.28866
+ ],
+ "voxel": 0.0125,
+ "dims": [
+  164,
+  170,
+  48
+ ],
+ "band": 0.06,
+ "layout": "dist int8 (value/127*band metres, +outside) then joint uint8; x-major index=(x*ny+y)*nz+z",
+ "joints": [
+  "hips",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "jaw",
+  "shoulder_L",
+  "upperArm_L",
+  "forearm_L",
+  "hand_L",
+  "shoulder_R",
+  "upperArm_R",
+  "forearm_R",
+  "hand_R",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toe_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toe_R",
+  "headTop",
+  "tongue",
+  "mouthCorner_L",
+  "mouthCorner_R",
+  "tongueTip"
+ ],
+ "insideVoxels": 55822,
+ "nearSkinVoxels": 24376
+}
