@@ -23,6 +23,10 @@ import { applyClothingToInstance } from './clothing-layers.js';
 import { ATTIRE_CUSTOMIZATIONS } from './attire-customizations.js';
 // Material gate (every model, every load): game/js/material-runtime.js.
 import { resolveModelMaterials, assertModelUsable } from './material-runtime.js';
+// Generic skin-weight cleanup (2026-12-22 rig/texture fix wave):
+// distant/accessory-bone influences pruned to the Pantera standard
+// at instance creation; see skin-cleanup.js for the measured basis.
+import { cleanSkinWeights } from './skin-cleanup.js';
 // Lane 5: persistent Cache API for model bytes (see asset-cache.js).
 // A cache hit skips the network entirely; a miss stores the bytes
 // after a successful download. Never changes parse/ingest behavior.
@@ -1786,6 +1790,12 @@ class AssetManager {
     const model = new THREE.Group();
     model.name = `wh-instance:${fighterId}`;
     model.add(inner);
+    // Skin-weight cleanup before bones/mixer are read from the
+    // instance (geometry-level, once per model; every attire of
+    // every fighter goes through this same path).
+    try { cleanSkinWeights(model); } catch (e) {
+      console.warn('[WH] skin cleanup failed:', fighterId, (e && e.message) || e);
+    }
 
     const suit = new THREE.Color(suitColor);
     const trim = new THREE.Color(trimColor);

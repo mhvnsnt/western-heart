@@ -17,6 +17,7 @@
 | 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate **measured 84/84, clean 16/84 = 19.0%**, missing clips 14/83 moveset fighters (madelyn = morph/bone/joint/key test rig per owner Dec 22 10:24 CST + repo evidence, removed from moveset denominators/blockers, kept test reference, selectable 84/84 unchanged); bannon stance captured (dynamic FAIL ankle twist 53°), missing stance/walkFwd/light | `tools/anim/roster_dynamic_gate.mjs --all`; `proof/arena5-roster-gate-20261221/roster-dynamic-gate.{json,log}` per-model pass/fail; `proof/arena5-roster-gate-20261221/bannon-stance/` | Fix named dynamic defects (crush/stretch, ankle/shin twist, knee/toes backward, handcuff) + 14 missing-clip banks (zen Dural/VF5 bank not in public repo, no substitution; madelyn test rig not a moveset blocker); byou bucket upload (Worker 404) + demonio bucket re-upload (stale +75,116 B) |
 | 6 | Menus/modes | **6/6 wired, 6/6 proven (100%)** | PR #1939 `761fdb9`; lane B `proof/match9-menus6-20261221.mp4` (ladder CONTINUE? visible countdown to GAME OVER); stage-select + match-point recorded (14:18 CST) | Remaining announcer slots silent to-record, wired no TTS (final-round, game-over, champion, character-select, versus + menu/mode names); pickup test proves recorded clip plays, no code change |
 | 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate 60 Hz **measured 83/83 fighters, clean 19/83 = 22.9%** (was 16/84 = 19.0% at 10 Hz; madelyn = morph/bone/joint/key test rig per owner Dec 22, removed from moveset/dynamic denominators, kept test reference, selectable unchanged); missing clips 12/83 (zen/kinpo/waterfall/scimitar/cyborgx/michiko/bruno/slice/vainabel stance+walk+light, burger light, megami walkFwd, menajerii light); families crush/stretch 39 fighters, L ankle 34, R ankle 29, toes-back 11 reports, knee-back 3, handcuff 1; purplerain+negativo now clean via own T7 bank bind, burger stance/walk bound | `tools/anim/roster_dynamic_gate.mjs --all` (60 Hz); `proof/roster-rig-20261222/` panel + gate json/log + pantera/bannon mp4, eye-checked | Crush skin-weight cleanup to Pantera standard (39); source-exact ankle axis transport (residual 50-57 deg jin/eddy/hwoarang); bake/bind own generic banks for kinpo/waterfall/scimitar/cyborgx/michiko/bruno/slice (own T7 graph dirs held), vainabel bank, zen Dural private only; byou bucket upload (Worker 404) + demonio bucket re-upload |
+| 7 | Roster/models clean | **84/84 selectable = 100%**; dynamic gate 60 Hz **measured 83/83 fighters, clean 23/83 = 27.7%** (was 19/83 = 22.9%, now WITH texture family counting against clean); crush 39->34 fighters, knee-back 3->0, handcuff 1->0 (Charger clean), Burger crush fixed missing light only, Purple Rain + Negativo textures fixed clean; remaining ankle L34/R28, toes-back 10 reports, missing clips 12, texture 1 (star wrong slot), Burger attires 2-7 unrigged 0 skins named | `tools/anim/roster_dynamic_gate.mjs --all` (60 Hz); `proof/rig-texture-fixwave-20261222/` gate log/json + arena mp4/contact sheet eye-checked | Dio/Cainelias-class joint-blend crush; residual ankle axis transport; missing-clip banks; Burger attires 2-7 weight-transfer rigging; star texture slot. PR [skip netlify], merge Dec 23 batch per Netlify guard (owner 21:17 CST) |
 
 ## Item notes (exact state, nothing rounded up)
 
@@ -179,3 +180,20 @@ stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 ## OpenKumite wire-in — 2026-12-22 (owner 18:01/18:02/18:04 CST)
 
 Owner verbatim: "go get all OpenKumite/MUGEN3D/Tekken7/8/everything mentioned, pull in wire up"; models only as reskinned WH alternate attire with registry fit evidence, no random dumping; "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name". OpenKumite v0.11.0 MIT pulled/audited (sim/hitbox/rollback/converter/cross-fight); wired additive `game/js/kumite-core.js` 6/14 systems here (deterministic 60Hz tick, checksum/snapshot, input replay, rollback, hitbox volumes, Heat, hitstop, KO slow-mo) + 8/14 event-only to existing WH presentation; game.js integration 0/1 next gate. Doc `docs/OPENKUMITE-WIRE-2026-12-22.md`, registry `docs/openkumite-wire-registry-2026-12-22.json`, proof `proof/openkumite-wire-dec22/`. No percentage moves: announcer 100% chain DEFAULT, arena 49/49, roster 84/84 selectable, dynamic-clean 19/83, Pantera throws untouched.
+
+## FightingEngine Dec 25 prep + OpenKumite remaining — 2026-12-22 evening
+
+Prep pack `docs/FIGHTINGENGINE-DEC25-PREP-2026-12-22.md` + registry
+`docs/fightingengine-dec25-registry-2026-12-22.json` (basis main `7045bd25`).
+FightingEngine re-checked ~20:33 CST: **still not out**, free release
+announced 2026-12-25, no download/license/source/import format public;
+demo-vs-full-engine wording discrepancy named for release-day resolution.
+License-first pull plan, Pantera-only pilot gates (rig/stance/walk/one paired
+throw vs contacts reel/moveset stub/announcer stub/one arena stage), and
+roster/moves/announcer/arena import plan are locked in the pack; WH build
+untouched, approved material untouched. OpenKumite remaining audit: on main
+kumite-core wired-here 6/14 + event-only 8/14, game.js integration 0/1;
+open PR #1992 carries integration 1/1 shadow + consumers 4/4 (merge = next
+main-truth change), then lighting/sound/UI/aura consumers, replay-shot
+director, WebRTC; converter/cross-fight deliberately not wired.
+**No board percentage moves on prep.**

@@ -144,3 +144,43 @@ test('ankle roll: A(Foot) rolls to the knee hinge axis by default, remap opt-in'
   assert.match(src, /ankleHinge === true/,
     'ankle hinge remap stays opt-in (regressed kai/star paired with the roll)');
 });
+
+test('rig/texture fix wave: skin cleanup, texture transform, leg helpers', async () => {
+  // Generic skin-weight cleanup wired into createInstance (game +
+  // gate share the path), Pantera far-influence standard.
+  const assets = readFileSync(join(ROOT, 'game/js/assets.js'), 'utf8');
+  assert.match(assets, /cleanSkinWeights\(model\)/, 'cleanup runs at instance creation');
+  const { cleanSkinWeights, skinCleanupMode } = await import(join(ROOT, 'game/js/skin-cleanup.js'));
+  assert.equal(typeof cleanSkinWeights, 'function');
+  assert.equal(skinCleanupMode(), 'prune');
+  // KHR_texture_transform carried from GLB to the proof rasterizer
+  // (purplerain/negativo quantized-UV exports rendered corner-only).
+  const tex = readFileSync(join(ROOT, 'tools/anim/tex_decode.mjs'), 'utf8');
+  assert.match(tex, /KHR_texture_transform/, 'tex_decode carries the transform');
+  assert.match(tex, /image\/webp|webp/, 'tex_decode handles bf-* WebP textures');
+  const clay = readFileSync(join(ROOT, 'tools/anim/clay_render.mjs'), 'utf8');
+  assert.match(clay, /mi\.transform/, 'rasterizer applies the transform');
+  // Texture family in the dynamic gate (clean must include textures).
+  const gate = readFileSync(join(ROOT, 'tools/anim/roster_dynamic_gate.mjs'), 'utf8');
+  assert.match(gate, /textureFails/, 'gate has a texture family');
+  assert.match(gate, /out\.textureFails/, 'texture fails count against clean');
+  // DAZ reverse-IK foot helpers are not the deform foot.
+  const model = new THREE.Group();
+  const mk = (name, parent, y) => {
+    const b = new THREE.Bone(); b.name = name; b.position.y = y;
+    (parent || model).add(b); return b;
+  };
+  const hips = mk('Hips', null, 1);
+  for (const s of ['Left', 'Right']) {
+    const up = mk(`${s}UpLeg`, hips, 0);
+    const leg = mk(`${s}Leg`, up, -0.45);
+    mk('footrev' + s[0], leg, -0.4); // helper, listed before real foot
+    const foot = mk(`${s}Foot`, leg, -0.45);
+    mk(`${s}ToeBase`, foot, -0.05);
+  }
+  model.updateMatrixWorld(true);
+  const L = LG.findLegs(model);
+  assert.equal(L.legs.R.foot.name, 'RightFoot');
+  assert.equal(L.legs.L.foot.name, 'LeftFoot');
+  assert.equal(L.legs.R.toe.name, 'RightToeBase');
+});
