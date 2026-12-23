@@ -763,6 +763,110 @@
    "ur_duration_s": 1.0,
    "name_proof": "root-stream identity vs motdatP21.bin record 37, maxDev 0.0071 mm",
    "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "qcb+1+2": {
+   "name": "VIPER moco_bllmawak (UR cross-bank general_normal)",
+   "input": "qcb+1+2",
+   "donor": "ur-char021",
+   "donor_move": "moco_bllmawak",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m238",
+   "input_slots": [
+    "qcb+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m238, maxDev 0.0135 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "hcf+1+2": {
+   "name": "VIPER moco_blmidk (UR cross-bank general_normal)",
+   "input": "hcf+1+2",
+   "donor": "ur-char021",
+   "donor_move": "moco_blmidk",
+   "donor_framed": false,
+   "startup": 0.204,
+   "active": 0.082,
+   "recovery": 0.531,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m239",
+   "input_slots": [
+    "hcf+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 49,
+   "ur_duration_s": 0.817,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m239, maxDev 0.0157 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "ws1+2": {
+   "name": "VIPER moco_brlmawak (UR cross-bank general_normal)",
+   "input": "ws1+2",
+   "donor": "ur-char021",
+   "donor_move": "moco_brlmawak",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m241",
+   "input_slots": [
+    "ws1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m241, maxDev 0.0105 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "BT 1+2": {
+   "name": "VIPER moco_brmidk (UR cross-bank general_normal)",
+   "input": "BT 1+2",
+   "donor": "ur-char021",
+   "donor_move": "moco_brmidk",
+   "donor_framed": false,
+   "startup": 0.204,
+   "active": 0.082,
+   "recovery": 0.531,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m242",
+   "input_slots": [
+    "BT 1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 49,
+   "ur_duration_s": 0.817,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m242, maxDev 0.0113 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
   }
  },
  "strings": [
@@ -796,6 +900,24 @@
    "ur_m001",
    "ur_m002",
    "ur_m003"
-  ]
+  ],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   },
+   {
+    "slot": "stance",
+    "name": "cbmt_kamae",
+    "anim_ref": "ur:general_normal:ur_m192",
+    "frames": 56,
+    "proof": "cross-bank root-stream identity maxDev 0.0027 mm (gate <=0.10), motion in general_normal pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 7,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }

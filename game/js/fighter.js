@@ -41,7 +41,8 @@ import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOUR
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
   applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
   T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton,
-  ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync } from './t3anims.js';
+  ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync,
+  parseUrAnimRef, UR_GENERAL_BANKS } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
 import { buttonsMask as t7ButtonsMask } from './t7graph.js';
 import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor } from './step-plan-bank.js';
@@ -304,14 +305,10 @@ export function bankIdFor(charId, movesetId) {
     burger: 't7_bob',
     // No own bank held yet: explicit null, never Jin (Mokujin/Wang banks owed).
     byou: null, 'dxmmii-patchwork': null, dxmmii: null,
-    // Lane A: ALL 25 bf-* retire T3 proxy; own UR donor bank, pack bake owed, explicit null never generic. — Muse Cape
-    'bf-aaron-ruben': null, 'bf-brutus': null, 'bf-cipher': null, 'bf-cody': null,
-    'bf-echo': null, 'bf-edwin-kennedy': null, 'bf-el-toro-de-oro': null,
-    'bf-finxsse': null, 'bf-hall-nighter': null, 'bf-hollow': null, 'bf-jager': null,
-    'bf-kobra': null, 'bf-maime': null, 'bf-master-sensei': null, 'bf-onyx': null,
-    'bf-pablo': null, 'bf-stan-combs': null, 'bf-static': null, 'bf-stick-up': null,
-    'bf-tarzanian-devil': null, 'bf-titan': null, 'bf-triple-xxx': null,
-    'bf-tyneshia': null, 'bf-viper': null, 'bf-wreck-patterson': null,
+    // Lane A + UR loader (2026-12-23): ALL 25 bf-* retire T3 proxy and bind
+    // their OWN Urban Reign donor bank (pmotNNN pack baked to canonical
+    // wh-anim, assets/anim/ur-charNNN/), never generic. — Muse Cape
+    'bf-aaron-ruben': 'ur-char002', 'bf-brutus': 'ur-char032', 'bf-cipher': 'ur-char045', 'bf-cody': 'ur-char022', 'bf-echo': 'ur-char046', 'bf-edwin-kennedy': 'ur-char061', 'bf-el-toro-de-oro': 'ur-char030', 'bf-finxsse': 'ur-char060', 'bf-hall-nighter': 'ur-char058', 'bf-hollow': 'ur-char063', 'bf-jager': 'ur-char044', 'bf-kobra': 'ur-char043', 'bf-maime': 'ur-char020', 'bf-master-sensei': 'ur-char016', 'bf-onyx': 'ur-char056', 'bf-pablo': 'ur-char003', 'bf-stan-combs': 'ur-char055', 'bf-static': 'ur-char054', 'bf-stick-up': 'ur-char059', 'bf-tarzanian-devil': 'ur-char041', 'bf-titan': 'ur-char001', 'bf-triple-xxx': 'ur-char062', 'bf-tyneshia': 'ur-char057', 'bf-viper': 'ur-char021', 'bf-wreck-patterson': 'ur-char031',
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
@@ -519,6 +516,7 @@ export function getRealMove(charId, moveType, opts) {
           t3Condition: mv.t3_condition ?? null,
           t3row: mv.t3_row, t3source: mv.t3_source || (mv.t3_row != null ? ms.t3_source : null), moveName: mv.name,
           animBank: anim ? anim.bank : null, animRow: anim ? anim.row : null,
+          anim_ref: mv.anim_ref || null, donor: mv.donor || null, donor_move: mv.donor_move || null,
           // decoded T3 attack word (high 0x412 / mid 0x217 / low 0x10F / s.mid 0x31F / unblockable 0x607)
           // T7 '[mid throw]' tackles are blockable mids that are NOT grabs: the
           // decoded throw word (0x800, no posture bits) would make them whiff
@@ -1345,6 +1343,14 @@ export class Fighter {
       try { ensureT7Graph(this.char.id, THREE).then((b) => { if (b) this.t7gAttach(b); }).catch(() => {}); } catch (e) { /* optional */ }
     }
     try { const p = ensureDwMoves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    // UR general pools (2026-12-23): bf moves with ur:general_* refs play the
+    // cross-bank-proven shared-pool clip; preload those banks beside the
+    // fighter's own donor bank. — Muse Cape
+    if (String(bank).startsWith('ur-char')) {
+      for (const gb of UR_GENERAL_BANKS) {
+        try { const p = loadT3Clips(THREE, gb); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+      }
+    }
     // Real T7 hit reactions (t3anims.js ensureT7HitReactions): the index loads once in the background; until then a
     // T7 move's hit keeps its current reaction.
     try { const p = ensureT7HitReactions(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
@@ -1739,6 +1745,42 @@ export class Fighter {
           const t1 = Math.min(Math.max(t0, te.attempt.last_active / T7_THROW_FPS), D);
           return { name, kind: 't7throw', why: `real T7 throw ${te.attempt.name} (${te.attempt.key})`, limb: 'armR',
             level: 't', grab: true, timing: ST + AT + RT > 0.05 ? { S: ST, A: AT, R: RT, t0, t1, D, src: 't7-throw' } : null, rejected: [] };
+        }
+      }
+    }
+    // URBAN REIGN MOVE (2026-12-23): a bf move's anim_ref names its own UR
+    // donor clip (ur:ur-charNNN:ur_mNNN, bound bank row) or a cross-bank-
+    // proven general-pool clip (ur:general_*:ur_mNNN, shared pool bank).
+    // Own-donor isolation: a ref naming a different donor than the bound
+    // bank is a data error -- log and fall through, never play another
+    // fighter's donor clip. Timing is proportional (UR has no decoded hit
+    // window; move S/A/R are the BF catalog frames). — Muse Cape
+    {
+      const ur = parseUrAnimRef((move && move.anim_ref) || (raw && raw.anim_ref));
+      if (ur && !(this._urskip && this._urskip.has(ur.bank + ':' + ur.row))) {
+        const limbU = Fighter.attackLimb(move, attackName);
+        const levelU = Fighter.attackLevel(move, raw);
+        const grabU = !!(move && move.isGrab) || /^(grab|1\+3|2\+4)$/.test(String(attackName || '')) || levelU === 't';
+        const srcClipsU = ur.bank === bank ? clips : getT3Clips(ur.bank);
+        const srcU = srcClipsU ? srcClipsU['row:' + ur.row] : null;
+        if (ur.own && ur.bank !== bank) {
+          if (!this._warming) console.log(`[WH-UR] ${this.char.id}: anim_ref donor ${ur.bank} != bound bank ${bank} -- not played`);
+        } else if (srcU) {
+          const SU = move && Number.isFinite(move.startup) ? move.startup : 0;
+          const AU = move && Number.isFinite(move.active) ? move.active : 0;
+          const RU = move && Number.isFinite(move.recovery) ? move.recovery : 0;
+          let timingU = null;
+          if (SU + AU + RU > 0.05) {
+            const D = srcU.duration;
+            timingU = { S: SU, A: AU, R: RU, t0: D * SU / (SU + AU + RU),
+                        t1: D * (SU + AU) / (SU + AU + RU), D, src: 'proportional-ur' };
+          }
+          return { name: ur.bank === bank ? 'row:' + ur.row : 'row:' + ur.bank + ':' + ur.row,
+                   kind: 'ur', why: `Urban Reign ${ur.bank} ${ur.clip}${ur.own ? ' (own donor)' : ' (general pool, cross-bank proven)'}`,
+                   limb: limbU, level: levelU, grab: grabU, timing: timingU, rejected: [],
+                   stepBank: ur.bank === bank ? null : ur.bank, stepRow: ur.row };
+        } else if (!srcClipsU && ur.bank !== bank) {
+          try { const p = loadT3Clips(THREE, ur.bank); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
         }
       }
     }

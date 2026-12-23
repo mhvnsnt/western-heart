@@ -325,6 +325,58 @@
    ],
    "move_class": "signature",
    "set": "FIGHT"
+  },
+  "f+1+3": {
+   "name": "STATIC moco_golemnage1_f (UR cross-bank general_normal)",
+   "input": "f+1+3",
+   "donor": "ur-char054",
+   "donor_move": "moco_golemnage1_f",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 24,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 11,
+   "anim_ref": "ur:general_normal:ur_m252",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "move_class": "throw",
+   "set": "FIGHT",
+   "ur_class": "grapple",
+   "ur_frames": 129,
+   "ur_duration_s": 2.15,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m252, maxDev 0.0105 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "df+1+3": {
+   "name": "STATIC moco_golemnage1_y (UR cross-bank general_normal)",
+   "input": "df+1+3",
+   "donor": "ur-char054",
+   "donor_move": "moco_golemnage1_y",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 24,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 11,
+   "anim_ref": "ur:general_normal:ur_m253",
+   "input_slots": [
+    "df+1+3"
+   ],
+   "move_class": "throw",
+   "set": "FIGHT",
+   "ur_class": "grapple",
+   "ur_frames": 129,
+   "ur_duration_s": 2.15,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m253, maxDev 0.0183 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
   }
  },
  "strings": [
@@ -354,6 +406,17 @@
   "bank": "pmot054.ppk",
   "pack_path": "game/assets/anim/ur-char054/",
   "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
-  "down_reaction_clips": []
+  "down_reaction_clips": [],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 29,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }

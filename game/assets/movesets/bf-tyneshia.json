@@ -555,6 +555,84 @@
    "ur_duration_s": 1.333,
    "name_proof": "root-stream identity vs motdatP57.bin record 27, maxDev 0.0343 mm",
    "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "qcf+3": {
+   "name": "TYNESHIA cbco_chuka_keriage2 (UR cross-bank general_normal)",
+   "input": "qcf+3",
+   "donor": "ur-char057",
+   "donor_move": "cbco_chuka_keriage2",
+   "donor_framed": false,
+   "startup": 0.242,
+   "active": 0.097,
+   "recovery": 0.628,
+   "damage": 16,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m038",
+   "input_slots": [
+    "qcf+3"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "kick",
+   "ur_frames": 58,
+   "ur_duration_s": 0.967,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m038, maxDev 0.0157 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "qcb+3": {
+   "name": "TYNESHIA cbco_senpukyaku (UR cross-bank general_normal)",
+   "input": "qcb+3",
+   "donor": "ur-char057",
+   "donor_move": "cbco_senpukyaku",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 16,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m108",
+   "input_slots": [
+    "qcb+3"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "kick",
+   "ur_frames": 86,
+   "ur_duration_s": 1.433,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m108, maxDev 0.0398 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "df+1+2": {
+   "name": "TYNESHIA moco_brhmawak1 (UR cross-bank general_normal)",
+   "input": "df+1+2",
+   "donor": "ur-char057",
+   "donor_move": "moco_brhmawak1",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m240",
+   "input_slots": [
+    "df+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m240, maxDev 0.0042 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
   }
  },
  "strings": [
@@ -584,6 +662,17 @@
   "bank": "pmot057.ppk",
   "pack_path": "game/assets/anim/ur-char057/",
   "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
-  "down_reaction_clips": []
+  "down_reaction_clips": [],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 14,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }
