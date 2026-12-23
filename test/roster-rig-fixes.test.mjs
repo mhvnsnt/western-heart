@@ -51,10 +51,10 @@ test('own-bank bind: burger/purplerain/negativo bind their own T7 bank, zen unma
   const M = await import(join(ROOT, 'game/js/movesets.js'));
   await M.loadFighterMovesets();
   await M.ensureMovesets(['burger', 'purplerain', 'negativo', 'zen', 'pantera']);
-  // Burger's own bank t7_bob has no light/medium/heavy, so the
-  // shared bryan bank binds first and t7_bob layers over it
-  // slot-by-slot (2026-12-23); stance/moves still name t7_bob.
-  assert.equal(F.bankIdFor('burger', 'burger'), 'bryan');
+  // Burger's own bank t7_bob now carries exact Bob standing
+  // light/medium/heavy (Ft_lp00/Ft_lk00/Ft_rk00, 2026-12-23), so
+  // he binds t7_bob directly; no shared bryan underlay.
+  assert.equal(F.bankIdFor('burger', 'burger'), 't7_bob');
   assert.equal(F.bankIdFor('purplerain', 'purplerain'), 't7_lee');
   assert.equal(F.bankIdFor('negativo', 'negativo'), 't7_negan');
   assert.equal(F.bankIdFor('zen', 'zen'), null, 'zen stays unmapped (no proxy substitution)');

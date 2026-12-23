@@ -319,17 +319,14 @@ export function bankIdFor(charId, movesetId) {
   // gate. Their own base's T7 states ARE their bank: bind it
   // directly. No proxy substitution; fighters without an own-slot
   // bank still return null (zen stays unmapped above).
-  // Shared bank first when one is named (2026-12-23 rig fix-all):
-  // the own-slot bank layers OVER it slot by slot, so slots the own
-  // bank lacks (burger/t7_bob has no light/medium/heavy) stay on the
-  // shared bank instead of missing. Own bank binds directly only
-  // when no shared bank is named (purplerain/negativo keep theirs
-  // via layerOwnSlots over the shared underlay either way).
-  const INCOMPLETE_OWN_BANK = { burger: true }; // t7_bob: no light/medium/heavy
-  const sharedFirst = INCOMPLETE_OWN_BANK[charId]
-    ? (MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null) : null;
-  if (sharedFirst && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, sharedFirst))
-    return SOURCE_TO_BANK[sharedFirst];
+  // 2026-12-23 (owner yes, Burger exact standing light): t7_bob now
+  // carries light/medium/heavy = Bob's exact standing 1/3/4
+  // (Ft_lp00/Ft_lk00/Ft_rk00 from his own bob-graph pack,
+  // tools/anim/burger_bob_generic_slots.py), the same complete
+  // profile as t7_lee/t7_negan. The Dec 23 rig-fix-all shared-bryan
+  // underlay (generic jump-punch light, and T7_MOVES/T7_STANCES bank
+  // mismatch so his Bob pack could not play) is retired: Burger
+  // binds t7_bob directly like purplerain/negativo bind theirs.
   const own = ownSlotBankFor(charId);
   if (own) return own;
   // Shared-bank fallback (2026-12-22 missing-clips family): kinpo/
