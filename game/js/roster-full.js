@@ -115,6 +115,13 @@ export const FULL_ROSTER = [
   // ——— BONUS ROSTER ———
   { id: 'zui', name: 'ZUI', title: 'Drunken Master', base: 'Steve Fox', moveset: 'demonio', model: 'zui-attire1', tintStrength: 0.6,
     colors: { suit: 0x2a4a2a, trim: 0x6acc3a }, style: 'Boxing/Drunken', archetype: 'Tricky' },
+  // OKASHII GYOZA (owner 2026-12-22/23): Zui's old monk friend (NOT a drunken
+  // master), third-eye monk. Base/moves: Feng Wei (T7 fen stance+moves, T8
+  // frame in moveset). Model: owner Tripo source rigged 2026-12-23 roster lane.
+  { id: 'okashii-gyoza', name: 'OKASHII GYOZA', title: 'The Third-Eye Monk', base: 'Feng Wei', moveset: 'okashii-gyoza', model: 'okashii-gyoza', tintStrength: 0.25,
+    colors: { suit: 0xcc7722, trim: 0x7a2a1a }, style: 'God Fist / Kenpo', archetype: 'All-Rounder',
+    stats: { speed: 4.6, jump: 6.5, power: 1.15, defense: 1.1 },
+    ai: { aggression: 0.55, grabBias: 0.35, reaction: 0.6 } },
   { id: 'kinpo', name: 'KINPO', title: 'Splinter of SHA', base: 'Asuka', moveset: 'demonio', model: 'kinpo', tintStrength: 0.6,
     colors: { suit: 0xd44d8a, trim: 0xffd700 }, style: 'Traditional Martial Arts', archetype: 'Counter' },
   { id: 'waterfall', name: 'WATERFALL', title: "Grief of Nine", base: 'Josie', moveset: 'demonio', model: 'waterfall', tintStrength: 0.6,
