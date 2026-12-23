@@ -159,3 +159,6 @@ Marq's words (12:22 PM CST, Dec 14), verbatim:
 **2K26 raw files:** the Bannon `2k26-raw/` folder stays public and in use until Marq switches it back to private. This replaces the "keep private" line in the 12:20 PM note for that folder.
 
 **Bannon is full:** GitHub turns away every push to mhvnsnt/Bannon ("Repository is above its size quota"). Claude is working on moving the work onto the slim playable repo (mhvnsnt/Bannon-play) so BANNON keeps building.
+
+## 2026-12-23 — owner proofs index (nothing hostage)
+All shown Western Heart proofs are findable from `proof/owner-proofs-dec23/README.md`: 38 Dec 22-23 proofs landed byte-exact with sha256 + status labels (PR #2069), plus the path map for 35 earlier proofs already on main under proof/. Candidates there are NOT owner-approved unless the README says so; Charger/Dio/Burger remain owner-judged broken/not clean, clean stays 19/83 on main. Staging audit (46 wh-*/western-heart-* dirs, active lanes do-not-sweep) is in the same README. Netlify: one production deploy/day batch; Dec 23 batch already used.
