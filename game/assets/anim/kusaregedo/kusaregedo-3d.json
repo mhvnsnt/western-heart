@@ -1,0 +1,99 @@
+{
+ "model": "kusaregedo-3d.glb",
+ "kind": "sprite-relief bridge (swap-ready)",
+ "verts": 7600,
+ "tris": 14064,
+ "bones": [
+  "hips",
+  "spine",
+  "chest",
+  "head",
+  "jaw",
+  "tongue",
+  "armR_upper",
+  "armR_fore",
+  "bone_blade",
+  "armL_upper",
+  "armL_fore",
+  "legR",
+  "legL"
+ ],
+ "clips": {
+  "stance": {
+   "action": 5,
+   "duration_s": 0.35,
+   "hit_start_s": null
+  },
+  "walk": {
+   "action": 12,
+   "duration_s": 1.283,
+   "hit_start_s": null
+  },
+  "ground_slap": {
+   "action": 200,
+   "duration_s": 0.617,
+   "hit_start_s": 0.183
+  },
+  "bone_slash": {
+   "action": 240,
+   "duration_s": 1.333,
+   "hit_start_s": 0.383
+  },
+  "tongue_lash": {
+   "action": 460,
+   "duration_s": 0.533,
+   "hit_start_s": 0.133
+  },
+  "heretic_brand": {
+   "action": 1100,
+   "duration_s": 1.1,
+   "hit_start_s": 0.0
+  },
+  "vomit": {
+   "action": 1200,
+   "duration_s": 0.667,
+   "hit_start_s": null
+  },
+  "flying_head": {
+   "action": 3100,
+   "duration_s": 2.667,
+   "hit_start_s": null
+  },
+  "throw": {
+   "action": 800,
+   "duration_s": 0.883,
+   "hit_start_s": 0.033
+  },
+  "crouch": {
+   "action": 5,
+   "duration_s": 0.35,
+   "hit_start_s": null
+  }
+ },
+ "action_to_clip": {
+  "5": "stance",
+  "12": "walk",
+  "200": "ground_slap",
+  "240": "bone_slash",
+  "460": "tongue_lash",
+  "800": "throw",
+  "1100": "heretic_brand",
+  "1200": "vomit",
+  "3100": "flying_head"
+ },
+ "forms": {
+  "burger-speed-demon": {
+   "scale": 0.82,
+   "tempo": 1.25
+  },
+  "burger-the-mouth": {
+   "scale": 1.0,
+   "tempo": 0.91
+  },
+  "burger-demon": {
+   "scale": 1.22,
+   "tempo": 1.0
+  }
+ },
+ "final_route": "owner T-pose -> Tripo/Hunyuan -> UniRig -> same bones/clips"
+}
