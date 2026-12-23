@@ -74,6 +74,7 @@ import { FE_AIR_BLEND_WEIGHT, beginAirCatch, sampleAirBlend } from './air-reacti
 import { soulStates } from './full-movelist.js';
 import { t3ConditionHolds } from './t3-conditions.js';
 import { btGuardFor } from './bt-guard.js';
+import { classifyKnockdown, groundStateOrder, getupLean, getupClip, walkSelect, GETUP_SEC } from './knockdown-select.js'; // owner 2026-12-22 18:46 knockdown/getup/movement audit
 
 // ---- Frame data: REAL Tekken 3 data (teardown/tekken3/movesets/moveset_king.json, moveset_jin.json)
 // NOTE (owner canon 2026-10-19): Tekken's Jin = DEMONIO in Western Heart. The 'jin' moveset family is now 'demonio'.
@@ -4042,8 +4043,10 @@ export class Fighter {
       this.vx = dir * move.knock;
     }
     if (this.hp <= 0) { this._knockout(dir); return 'ko'; }
-    if (move.isGrab || move.knock >= 6 || move.launch || (counter && move.knockdown)) {
-      this.vy = move.isGrab ? 5.2 : 4.6; this.onGround = false; this.stun = 0.55;
+    const _kd = classifyKnockdown(move, { counter, airborne: _wasAirborne, bt: this._bt });
+    this._kdKind = _kd.kind; this._kdClip = _kd.clip;
+    if (_kd.state === 'knockdown') {
+      this.vy = _kd.vy; this.onGround = false; this.stun = _kd.stun;
       // FE public air catch-height blend (PIPELINE-LAW / air-reaction-blend.js)
       this._airBlend = beginAirCatch(this.root.position.y, FE_AIR_BLEND_WEIGHT);
       this._airVisualBoost = 0;
@@ -4059,8 +4062,8 @@ export class Fighter {
       }
       this._queuedNext = null; this._queuedAfter = null; this._stepChain = null; this._stringGraceUntil = 0; // getting hit kills your string
       // Hit in the back (BT) the victim falls forward past its feet: it lands head towards the attacker.
-      this._kdHeadTowards = !!this._bt;
-      this._kdFaceDown = !!this._bt;   // falls forward: face down (FDFA ground state)
+      this._kdHeadTowards = _kd.headTowards;
+      this._kdFaceDown = _kd.faceDown;   // falls forward: face down (FDFA ground state)
       this._enter('knockdown');
     } else {
       const t8adv = move.t8 ? (counter && move.t8.ch != null ? move.t8.ch : move.t8.hit) : null;
@@ -4917,16 +4920,14 @@ export class Fighter {
       case 'jump': if (this.onGround) this._enter('idle'); break;
       case 'hitstun': if (this.stun <= 0) this._enter('idle'); break;
       case 'knockdown': if (this.onGround && this.stun <= 0) {
-        this._enter('idle');
+        this._enter('getup'); // rise window, no lying->standing snap (2026-12-22 audit)
         /* Tekken ground state (sweep 2026-10-29): leaving a knockdown the fighter is still on
            its back for a short window; moves listed 'while on back[, feet towards opponent]'
            (FUFT.) are pressed from it, like any stance prefix. Only when the moveset has them. */
         /* Ground state by how the fighter fell (stance audit 2026-11-02: 141 FDFA rows across 39 fighters were
            unreachable): head towards the attacker + face down = FDFA (hit in the back, screw), head towards = FUHT /
            FUFA, otherwise face up feet towards = FUFT; the first state this moveset has moves for. */
-        const order = this._kdHeadTowards
-          ? (this._kdFaceDown ? ['FDFA', 'FUHT', 'FUFA', 'FUFT'] : ['FUHT', 'FUFA', 'FDFA', 'FUFT'])
-          : (this._kdFaceDown ? ['FDFT', 'FUFT'] : ['FUFT', 'FDFT']);
+        const order = groundStateOrder({ headTowards: this._kdHeadTowards, faceDown: this._kdFaceDown });
         const gs = order.find((g) => this._hasGroundMoves(g));
         if (gs) { this.stance = gs; this.stanceT = 0.6; }
         this._kdHeadTowards = false; this._kdFaceDown = false;
@@ -4935,6 +4936,7 @@ export class Fighter {
       // wall for its stun window; expiry returns to neutral and
       // clears the splat hit count (the 3-hit drop is in
       // receiveHit, not here — expiry is not a hit).
+      case 'getup': if (this.stateT >= GETUP_SEC) this._enter('idle'); break;
       case 'wallsplat': if (this.stun <= 0) { this._wallSplatHits = 0; this._enter('idle'); } break;
       case 'dodge': if (this.stateT > 0.34) { this.vx = 0; this._enter('idle'); } break;
       case 'tekdash': {
@@ -5071,7 +5073,9 @@ export class Fighter {
       }
       case 'idle': case 'walk':
         // BRAWLER: walk on 2D ground speed, not the 1v1 x-axis.
-        this.state = ((this.brawler ? Math.hypot(this.vx, this.vz) : Math.abs(this.vx)) > 0.4 && this.onGround) ? 'walk' : 'idle';
+        // Hysteresis (2026-12-22 audit): no idle/walk flicker at 0.4.
+        this.state = walkSelect({ vx: this.vx, vz: this.vz, facing: this.facing,
+          brawler: this.brawler, onGround: this.onGround, wasWalk: this.state === 'walk' }).state;
         break;
     }
   }
@@ -5413,7 +5417,8 @@ export class Fighter {
       case 'wrestlingLock': t3Wanted = this.t3actions.grab ? 'grab' : 'stance'; break;
       case 'victory': t3Wanted = 'win'; break;
       case 'hitstun': t3Wanted = 'hit'; break;
-      case 'knockdown': t3Wanted = 'launch'; break;
+      case 'knockdown': t3Wanted = this._kdClip || 'launch'; break;
+      case 'getup': t3Wanted = getupClip(this.t3actions); break;
       case 'ko': t3Wanted = 'ko'; break;
       case 'attack': case 'vskill': case 'vreversal': t3Wanted = attackClipFor(); break;
       case 'tekgraph': t3Wanted = this._t7gActionName(); break;
@@ -5564,7 +5569,14 @@ export class Fighter {
         // here (the grapple lane owns throw victim playback).
         const rn = this._throwAttacker ? null : this._reactionActionName();
         if (rn) this._playT3Once(rn, 'react:' + this._reactionSel.slot);
-        else if (!this._reactionSel || !this._reactionSel._chainDone) this._playT3Once('launch', 'kd:' + Math.floor(this.stateT * 10));
+        else if (!this._reactionSel || !this._reactionSel._chainDone)
+          this._playT3Once(this._kdClip || 'launch', 'kd:' + Math.floor(this.stateT * 10));
+        break;
+      }
+      case 'getup': {
+        this._leanT.x = getupLean(this.stateT);
+        if (!this._playT3Once(getupClip(this.t3actions), 'getup:' + Math.floor(this.stateT * 10)))
+          this._stopT3();
         break;
       }
       case 'ko': {

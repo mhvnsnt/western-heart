@@ -1,0 +1,9879 @@
+{
+ "shadow": {
+  "mode": "shadow",
+  "names": [
+   "pantera",
+   "tobi"
+  ],
+  "ticks": 420,
+  "finalChecksum": 3912351465,
+  "winner": 0,
+  "roundOver": true,
+  "eventCounts": {
+   "hit": 4,
+   "hit-spark": 4,
+   "camera-shake": 4,
+   "particles": 5,
+   "sound": 5,
+   "ui-juice": 4,
+   "block": 1,
+   "heat": 1,
+   "lighting-flash": 2,
+   "rage": 1,
+   "ko": 1,
+   "slow-mo": 1,
+   "camera-fov-punch": 1,
+   "announcer": 1
+  },
+  "consumerCounts": {
+   "recorded:recorded": 4,
+   "hitfx:recorded": 6,
+   "camera:recorded": 5,
+   "gpu-particles:recorded": 4,
+   "audio:recorded": 5,
+   "ui:recorded": 4,
+   "hitfx+gpu-particles:fired": 2,
+   "gpu-particles:fired": 1,
+   "hitfx-flash:recorded": 2,
+   "slow-mo:recorded": 1,
+   "announcer:recorded": 1
+  },
+  "divergence": {
+   "ticks": 420,
+   "simHits": 4,
+   "liveHpDropTicks": 7,
+   "maxHpGapPct": 18.400000000000002
+  },
+  "verify": {
+   "ok": true,
+   "ticks": 420
+  }
+ },
+ "fx": {
+  "mode": "fx",
+  "names": [
+   "pantera",
+   "tobi"
+  ],
+  "ticks": 420,
+  "finalChecksum": 3912351465,
+  "winner": 0,
+  "roundOver": true,
+  "eventCounts": {
+   "hit": 4,
+   "hit-spark": 4,
+   "camera-shake": 4,
+   "particles": 5,
+   "sound": 5,
+   "ui-juice": 4,
+   "block": 1,
+   "heat": 1,
+   "lighting-flash": 2,
+   "rage": 1,
+   "ko": 1,
+   "slow-mo": 1,
+   "camera-fov-punch": 1,
+   "announcer": 1
+  },
+  "consumerCounts": {
+   "recorded:recorded": 4,
+   "hitfx:fired": 6,
+   "camera:fired": 5,
+   "gpu-particles:fired": 5,
+   "audio:recorded": 5,
+   "ui:recorded": 4,
+   "hitfx+gpu-particles:fired": 2,
+   "hitfx-flash:fired": 2,
+   "slow-mo:fired": 1,
+   "announcer:fired": 1
+  },
+  "divergence": {
+   "ticks": 420,
+   "simHits": 4,
+   "liveHpDropTicks": 7,
+   "maxHpGapPct": 18.400000000000002
+  },
+  "verify": {
+   "ok": true,
+   "ticks": 420
+  }
+ },
+ "fxCalls": [
+  [
+   "hitfx",
+   "hit"
+  ],
+  [
+   "camera",
+   "shake"
+  ],
+  [
+   "hitfx",
+   "block"
+  ],
+  [
+   "hitfx",
+   "hit"
+  ],
+  [
+   "camera",
+   "shake"
+  ],
+  [
+   "hitfx",
+   "surge"
+  ],
+  [
+   "hitfx",
+   "hit"
+  ],
+  [
+   "camera",
+   "shake"
+  ],
+  [
+   "hitfx",
+   "flash"
+  ],
+  [
+   "hitfx",
+   "heavy"
+  ],
+  [
+   "camera",
+   "shake"
+  ],
+  [
+   "hitfx",
+   "flash"
+  ],
+  [
+   "hitfx",
+   "surge"
+  ],
+  [
+   "hitfx",
+   "ko"
+  ],
+  [
+   "slow-mo",
+   90,
+   0.25
+  ],
+  [
+   "camera",
+   "fovPunch"
+  ],
+  [
+   "announcer",
+   "ko",
+   {
+    "priority": 100
+   }
+  ]
+ ],
+ "ticks": [
+  {
+   "tick": 0,
+   "checksum": 81484367,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 1,
+   "checksum": 239800606,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.475,
+    1.475
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 2,
+   "checksum": 2523789793,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.45,
+    1.45
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 3,
+   "checksum": 219727504,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.425,
+    1.425
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 4,
+   "checksum": 1623929403,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.4,
+    1.4
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 5,
+   "checksum": 2047132826,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.375,
+    1.375
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 6,
+   "checksum": 1087052701,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.35,
+    1.35
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 7,
+   "checksum": 1867341228,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.325,
+    1.325
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 8,
+   "checksum": 471430615,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.3,
+    1.3
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 9,
+   "checksum": 1495536950,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.275,
+    1.275
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 10,
+   "checksum": 2404625305,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.25,
+    1.25
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 11,
+   "checksum": 1667395192,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.225,
+    1.225
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 12,
+   "checksum": 1508097091,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.2,
+    1.2
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 13,
+   "checksum": 4124775858,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.175,
+    1.175
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 14,
+   "checksum": 920437493,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.15,
+    1.15
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 15,
+   "checksum": 966128820,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.125,
+    1.125
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 16,
+   "checksum": 1933482175,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.1,
+    1.1
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 17,
+   "checksum": 1020620558,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.075,
+    1.075
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 18,
+   "checksum": 1078473297,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.05,
+    1.05
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 19,
+   "checksum": 1384331936,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1.025,
+    1.025
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 20,
+   "checksum": 1338086507,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -1,
+    1
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 21,
+   "checksum": 3446193994,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.975,
+    0.975
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 22,
+   "checksum": 256859149,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.95,
+    0.95
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 23,
+   "checksum": 1698026364,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.9249999999999999,
+    0.9249999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 24,
+   "checksum": 3876765127,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.8999999999999999,
+    0.8999999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 25,
+   "checksum": 1718968294,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.875,
+    0.875
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 26,
+   "checksum": 2366207241,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.85,
+    0.85
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 27,
+   "checksum": 4206486472,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.825,
+    0.825
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 28,
+   "checksum": 266991155,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.7999999999999999,
+    0.7999999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 29,
+   "checksum": 3513062434,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.7749999999999999,
+    0.7749999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 30,
+   "checksum": 3806124197,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.75,
+    0.75
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 31,
+   "checksum": 2736360836,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.725,
+    0.725
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 32,
+   "checksum": 2436405807,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.7,
+    0.7
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 33,
+   "checksum": 767956414,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.6749999999999999,
+    0.6749999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 34,
+   "checksum": 4281986689,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.6499999999999999,
+    0.6499999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 35,
+   "checksum": 127087024,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.625,
+    0.625
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 36,
+   "checksum": 464281115,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.6,
+    0.6
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 37,
+   "checksum": 3919100026,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.575,
+    0.575
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 38,
+   "checksum": 3373229053,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5499999999999999,
+    0.5499999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 39,
+   "checksum": 15852236,
+   "pads": [
+    2,
+    1
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5249999999999999,
+    0.5249999999999999
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 40,
+   "checksum": 651162487,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 41,
+   "checksum": 3339176898,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 42,
+   "checksum": 3916503065,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 43,
+   "checksum": 2867589492,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 44,
+   "checksum": 2249192899,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 45,
+   "checksum": 1062238270,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 46,
+   "checksum": 1313869525,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 47,
+   "checksum": 3864904656,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 48,
+   "checksum": 4107863535,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 49,
+   "checksum": 2392664730,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 50,
+   "checksum": 115634949,
+   "pads": [
+    16,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 51,
+   "checksum": 1452943139,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 52,
+   "checksum": 1006453325,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 53,
+   "checksum": 457849087,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 54,
+   "checksum": 1799377077,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 55,
+   "checksum": 4055975979,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 56,
+   "checksum": 3509812029,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 57,
+   "checksum": 1756985055,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 58,
+   "checksum": 3806042709,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 59,
+   "checksum": 1173340243,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 60,
+   "checksum": 4088705645,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 61,
+   "checksum": 3898116230,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [
+    "hit",
+    "hit-spark",
+    "camera-shake",
+    "particles",
+    "sound",
+    "ui-juice"
+   ],
+   "hp": [
+    1000,
+    1000
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 62,
+   "checksum": 2460424147,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 63,
+   "checksum": 2983173859,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 64,
+   "checksum": 39057887,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 65,
+   "checksum": 3852494167,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 66,
+   "checksum": 3530117403,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 67,
+   "checksum": 3227231355,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 68,
+   "checksum": 4038397422,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 69,
+   "checksum": 308955399,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 70,
+   "checksum": 2672805594,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 71,
+   "checksum": 2709138689,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 72,
+   "checksum": 3989431285,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 73,
+   "checksum": 3004233465,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 74,
+   "checksum": 4131168051,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 75,
+   "checksum": 3171246296,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 76,
+   "checksum": 2895806317,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 77,
+   "checksum": 1191924615,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 78,
+   "checksum": 1265657952,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 79,
+   "checksum": 89987405,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 80,
+   "checksum": 3449518894,
+   "pads": [
+    0,
+    16
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 81,
+   "checksum": 1446300286,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 82,
+   "checksum": 1402070277,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 83,
+   "checksum": 634929640,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 84,
+   "checksum": 1901104959,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 85,
+   "checksum": 145919202,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 86,
+   "checksum": 3106485881,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 87,
+   "checksum": 4211195532,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 88,
+   "checksum": 2064430803,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 89,
+   "checksum": 3724091094,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 90,
+   "checksum": 2106437757,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 91,
+   "checksum": 529380480,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    1000,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 92,
+   "checksum": 809179823,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 93,
+   "checksum": 491058434,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 94,
+   "checksum": 1305861705,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 95,
+   "checksum": 1095435356,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 96,
+   "checksum": 3531765539,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 97,
+   "checksum": 2609946166,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 98,
+   "checksum": 281662333,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 99,
+   "checksum": 1669355696,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 100,
+   "checksum": 3528916695,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 101,
+   "checksum": 3025523402,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 102,
+   "checksum": 2431323025,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 103,
+   "checksum": 3419940420,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 104,
+   "checksum": 3338632107,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 105,
+   "checksum": 3022067742,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 106,
+   "checksum": 868646853,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 107,
+   "checksum": 2187406168,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 108,
+   "checksum": 3831224831,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 109,
+   "checksum": 4038462034,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 110,
+   "checksum": 3100695629,
+   "pads": [
+    16,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 111,
+   "checksum": 3454584387,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 112,
+   "checksum": 3266266517,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 113,
+   "checksum": 3507964743,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 114,
+   "checksum": 2248254549,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 115,
+   "checksum": 2037671619,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 116,
+   "checksum": 459516077,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 117,
+   "checksum": 3462487743,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 118,
+   "checksum": 4089884813,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 119,
+   "checksum": 1763841075,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 120,
+   "checksum": 1470688901,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 121,
+   "checksum": 1822874152,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [
+    "block"
+   ],
+   "hp": [
+    880,
+    820
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 122,
+   "checksum": 3916098410,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 123,
+   "checksum": 1213161162,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 124,
+   "checksum": 145806458,
+   "pads": [
+    0,
+    256
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 125,
+   "checksum": 2898332098,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 126,
+   "checksum": 2954024651,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 127,
+   "checksum": 4160735806,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 128,
+   "checksum": 2940610197,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 129,
+   "checksum": 2343263627,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 130,
+   "checksum": 2393525004,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 131,
+   "checksum": 1490153558,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 132,
+   "checksum": 4070981695,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 133,
+   "checksum": 2234609390,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 134,
+   "checksum": 870866940,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 135,
+   "checksum": 2755360698,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 136,
+   "checksum": 2508210004,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 137,
+   "checksum": 301623214,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 138,
+   "checksum": 667224956,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 139,
+   "checksum": 2772352628,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 140,
+   "checksum": 319321699,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 141,
+   "checksum": 1347721198,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 142,
+   "checksum": 9957429,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 143,
+   "checksum": 1321257024,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 144,
+   "checksum": 538775039,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 145,
+   "checksum": 289122730,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 146,
+   "checksum": 3257494689,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 147,
+   "checksum": 2856332716,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 148,
+   "checksum": 29123835,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 149,
+   "checksum": 3109583590,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 150,
+   "checksum": 2082111469,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 151,
+   "checksum": 1113997944,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 152,
+   "checksum": 3388609175,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 153,
+   "checksum": 1072637698,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 154,
+   "checksum": 1269971225,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 155,
+   "checksum": 1008542212,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 156,
+   "checksum": 644230771,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 157,
+   "checksum": 1356677438,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 158,
+   "checksum": 2535695813,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 159,
+   "checksum": 3070140112,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 160,
+   "checksum": 2544803727,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 161,
+   "checksum": 1160699898,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 162,
+   "checksum": 3532252337,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 163,
+   "checksum": 3727909884,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 164,
+   "checksum": 1476508683,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 165,
+   "checksum": 2350720630,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 166,
+   "checksum": 2953688637,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 167,
+   "checksum": 1985575112,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 168,
+   "checksum": 189607463,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 169,
+   "checksum": 1944214866,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 170,
+   "checksum": 4196863901,
+   "pads": [
+    16,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 171,
+   "checksum": 1732995755,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 172,
+   "checksum": 143200309,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 173,
+   "checksum": 1386973591,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 174,
+   "checksum": 1229579693,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 175,
+   "checksum": 1978893363,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 176,
+   "checksum": 1587135813,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 177,
+   "checksum": 3543657207,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 178,
+   "checksum": 2857294653,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 179,
+   "checksum": 3000747947,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 180,
+   "checksum": 3102054949,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 181,
+   "checksum": 532163790,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [
+    "hit",
+    "hit-spark",
+    "camera-shake",
+    "particles",
+    "sound",
+    "ui-juice"
+   ],
+   "hp": [
+    880,
+    640
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 182,
+   "checksum": 130085563,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 183,
+   "checksum": 3184322123,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 184,
+   "checksum": 4117913159,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 185,
+   "checksum": 1009830335,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 186,
+   "checksum": 84377475,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 187,
+   "checksum": 528993891,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 188,
+   "checksum": 529555542,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 189,
+   "checksum": 3551142367,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 190,
+   "checksum": 2338290306,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 191,
+   "checksum": 1079333705,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 192,
+   "checksum": 4283900253,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 193,
+   "checksum": 3794123617,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 194,
+   "checksum": 3337573739,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 195,
+   "checksum": 2986809728,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 196,
+   "checksum": 404864981,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 197,
+   "checksum": 1839563407,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 198,
+   "checksum": 463729000,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 199,
+   "checksum": 130764501,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 200,
+   "checksum": 2312325814,
+   "pads": [
+    512,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 201,
+   "checksum": 2625539894,
+   "pads": [
+    512,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": false,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 202,
+   "checksum": 2843960778,
+   "pads": [
+    512,
+    0
+   ],
+   "events": [
+    "heat",
+    "particles",
+    "sound"
+   ],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 128
+  },
+  {
+   "tick": 203,
+   "checksum": 2415616103,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 128
+  },
+  {
+   "tick": 204,
+   "checksum": 752517508,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 205,
+   "checksum": 2581319593,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 206,
+   "checksum": 198025662,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 207,
+   "checksum": 3524241891,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 208,
+   "checksum": 1342727800,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 209,
+   "checksum": 2643846965,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 115
+  },
+  {
+   "tick": 210,
+   "checksum": 177603714,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 211,
+   "checksum": 736453519,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 212,
+   "checksum": 2541567372,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 213,
+   "checksum": 197737985,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 214,
+   "checksum": 2081986710,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 215,
+   "checksum": 2171107051,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 102
+  },
+  {
+   "tick": 216,
+   "checksum": 849012128,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 217,
+   "checksum": 2085889741,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 218,
+   "checksum": 1864008346,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 219,
+   "checksum": 4204978103,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 220,
+   "checksum": 3782114004,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 221,
+   "checksum": 3239871641,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 222,
+   "checksum": 3962199406,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 223,
+   "checksum": 1178531219,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 224,
+   "checksum": 296180904,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 225,
+   "checksum": 4278054597,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 63
+  },
+  {
+   "tick": 226,
+   "checksum": 785072018,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 63
+  },
+  {
+   "tick": 227,
+   "checksum": 2812358943,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 63
+  },
+  {
+   "tick": 228,
+   "checksum": 512483612,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 63
+  },
+  {
+   "tick": 229,
+   "checksum": 2866394353,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 230,
+   "checksum": 2496483578,
+   "pads": [
+    16,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 231,
+   "checksum": 1247311020,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 232,
+   "checksum": 2687984178,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 233,
+   "checksum": 3074841656,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 234,
+   "checksum": 453626818,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 235,
+   "checksum": 766371084,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 236,
+   "checksum": 2683536522,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 237,
+   "checksum": 4047751840,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 238,
+   "checksum": 3775213258,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 239,
+   "checksum": 3131312428,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 240,
+   "checksum": 2097167266,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 241,
+   "checksum": 256204234,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [
+    "hit",
+    "hit-spark",
+    "camera-shake",
+    "particles",
+    "sound",
+    "ui-juice",
+    "lighting-flash"
+   ],
+   "hp": [
+    880,
+    460
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 242,
+   "checksum": 3688492852,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 89
+  },
+  {
+   "tick": 243,
+   "checksum": 1047795220,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 244,
+   "checksum": 3673188312,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 245,
+   "checksum": 374742048,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 246,
+   "checksum": 2039138660,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 247,
+   "checksum": 86021172,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 248,
+   "checksum": 226103693,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 249,
+   "checksum": 2355222532,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 76
+  },
+  {
+   "tick": 250,
+   "checksum": 366975829,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 251,
+   "checksum": 2771835970,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 252,
+   "checksum": 405668862,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 253,
+   "checksum": 2290563862,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 254,
+   "checksum": 1788100120,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 255,
+   "checksum": 2020993911,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 256,
+   "checksum": 1281714838,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 257,
+   "checksum": 3442681060,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 258,
+   "checksum": 2511432963,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 259,
+   "checksum": 3747738670,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 260,
+   "checksum": 3984460189,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 261,
+   "checksum": 3868891381,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 262,
+   "checksum": 235518658,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 263,
+   "checksum": 2576216063,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 64
+  },
+  {
+   "tick": 264,
+   "checksum": 3587185588,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 265,
+   "checksum": 3793425369,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 266,
+   "checksum": 683980142,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 267,
+   "checksum": 1436025763,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 268,
+   "checksum": 2334129856,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 269,
+   "checksum": 1038621901,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 51
+  },
+  {
+   "tick": 270,
+   "checksum": 1665028346,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 271,
+   "checksum": 4125160167,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 272,
+   "checksum": 4225626780,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 273,
+   "checksum": 1115701137,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 274,
+   "checksum": 2237452326,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 275,
+   "checksum": 1350082059,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 38
+  },
+  {
+   "tick": 276,
+   "checksum": 3571961416,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 277,
+   "checksum": 818438949,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 278,
+   "checksum": 1933149874,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 279,
+   "checksum": 548232751,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 280,
+   "checksum": 1390744356,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 281,
+   "checksum": 1913611049,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 25
+  },
+  {
+   "tick": 282,
+   "checksum": 3719145662,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 283,
+   "checksum": 1851036467,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 284,
+   "checksum": 391992400,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 285,
+   "checksum": 3376769149,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 286,
+   "checksum": 3441294442,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 287,
+   "checksum": 793759063,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 288,
+   "checksum": 1528366028,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 12
+  },
+  {
+   "tick": 289,
+   "checksum": 2451316385,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 290,
+   "checksum": 1437505814,
+   "pads": [
+    32,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 291,
+   "checksum": 25607216,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 292,
+   "checksum": 1436937166,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 293,
+   "checksum": 3997109348,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 294,
+   "checksum": 327488438,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 295,
+   "checksum": 3536226584,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 296,
+   "checksum": 3323418990,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 297,
+   "checksum": 2343865060,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 298,
+   "checksum": 1103440406,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 299,
+   "checksum": 1421591168,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 300,
+   "checksum": 3505346350,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 301,
+   "checksum": 3146846804,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 302,
+   "checksum": 493168214,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 303,
+   "checksum": 3085177816,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 304,
+   "checksum": 584613742,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 305,
+   "checksum": 555366388,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 306,
+   "checksum": 341076822,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 307,
+   "checksum": 3158271184,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 308,
+   "checksum": 1722813262,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 309,
+   "checksum": 407591396,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 310,
+   "checksum": 72678294,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    false
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 311,
+   "checksum": 1671312018,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [
+    "hit",
+    "hit-spark",
+    "camera-shake",
+    "particles",
+    "sound",
+    "ui-juice",
+    "lighting-flash",
+    "rage"
+   ],
+   "hp": [
+    880,
+    280
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 312,
+   "checksum": 4251966067,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 313,
+   "checksum": 2187572251,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 314,
+   "checksum": 449949771,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 315,
+   "checksum": 2678433579,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 316,
+   "checksum": 2396282651,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 317,
+   "checksum": 3770541091,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 318,
+   "checksum": 3708152862,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 319,
+   "checksum": 579000231,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 320,
+   "checksum": 1486507874,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 321,
+   "checksum": 3314936449,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 322,
+   "checksum": 621368869,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 323,
+   "checksum": 3230492737,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 324,
+   "checksum": 1830220963,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 325,
+   "checksum": 161503608,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 326,
+   "checksum": 2491992117,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 327,
+   "checksum": 2889250887,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 328,
+   "checksum": 3389962400,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 329,
+   "checksum": 4183150637,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 330,
+   "checksum": 518412918,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 331,
+   "checksum": 3126063956,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 332,
+   "checksum": 684844378,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 333,
+   "checksum": 1320191164,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 104
+  },
+  {
+   "tick": 334,
+   "checksum": 3388875766,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 335,
+   "checksum": 3632838652,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 336,
+   "checksum": 3289663954,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 337,
+   "checksum": 516575732,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 338,
+   "checksum": 1875446214,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 339,
+   "checksum": 1748053492,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 83
+  },
+  {
+   "tick": 340,
+   "checksum": 2499322698,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 341,
+   "checksum": 2810984220,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 342,
+   "checksum": 1702617830,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 343,
+   "checksum": 3816108556,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 344,
+   "checksum": 3218790482,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 345,
+   "checksum": 1572592996,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 62
+  },
+  {
+   "tick": 346,
+   "checksum": 3495356470,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 347,
+   "checksum": 3333300436,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 348,
+   "checksum": 3728843034,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 349,
+   "checksum": 3375468636,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 350,
+   "checksum": 1302012533,
+   "pads": [
+    64,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 351,
+   "checksum": 1706469356,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 41
+  },
+  {
+   "tick": 352,
+   "checksum": 120488727,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 353,
+   "checksum": 2215482902,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 354,
+   "checksum": 3412955521,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 355,
+   "checksum": 4015337360,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 356,
+   "checksum": 1643175523,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 357,
+   "checksum": 1580515818,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 358,
+   "checksum": 2129290125,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 20
+  },
+  {
+   "tick": 359,
+   "checksum": 2081960340,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 360,
+   "checksum": 3578154399,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 361,
+   "checksum": 1468501998,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    120
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 362,
+   "checksum": 1496772484,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [
+    "ko",
+    "slow-mo",
+    "camera-fov-punch",
+    "announcer"
+   ],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 363,
+   "checksum": 184207873,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 364,
+   "checksum": 2518686582,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 365,
+   "checksum": 2829153315,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 366,
+   "checksum": 624116240,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 367,
+   "checksum": 2822841725,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 368,
+   "checksum": 3176992914,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 369,
+   "checksum": 2402783775,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 370,
+   "checksum": 2537974876,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 371,
+   "checksum": 746613593,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 372,
+   "checksum": 3842382478,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 373,
+   "checksum": 3149353339,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 374,
+   "checksum": 740371176,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 375,
+   "checksum": 4166665877,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 376,
+   "checksum": 365344362,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 377,
+   "checksum": 3647946359,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 378,
+   "checksum": 2219157620,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 379,
+   "checksum": 3710268913,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 380,
+   "checksum": 2834963494,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 381,
+   "checksum": 3581709523,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 382,
+   "checksum": 169231488,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 383,
+   "checksum": 357761645,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 384,
+   "checksum": 429280002,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 385,
+   "checksum": 3490838863,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 386,
+   "checksum": 875445132,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 387,
+   "checksum": 2536706761,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 388,
+   "checksum": 3701315198,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 389,
+   "checksum": 1486823595,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 390,
+   "checksum": 3809088024,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 391,
+   "checksum": 1180911045,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 392,
+   "checksum": 1865156570,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 393,
+   "checksum": 833065959,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 394,
+   "checksum": 3354654884,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 395,
+   "checksum": 3854685729,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 396,
+   "checksum": 1842739734,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 397,
+   "checksum": 1507422659,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 398,
+   "checksum": 2801669040,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 399,
+   "checksum": 3065218845,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 400,
+   "checksum": 980790706,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 401,
+   "checksum": 2593703487,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 402,
+   "checksum": 3090358268,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 403,
+   "checksum": 3814391161,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 404,
+   "checksum": 2155598382,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 405,
+   "checksum": 421665051,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 406,
+   "checksum": 3369913352,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 407,
+   "checksum": 2434073269,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 408,
+   "checksum": 2994886538,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 409,
+   "checksum": 1283677847,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 410,
+   "checksum": 2127444500,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 411,
+   "checksum": 2602101137,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 412,
+   "checksum": 302671814,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 413,
+   "checksum": 4262322035,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 414,
+   "checksum": 407593376,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 415,
+   "checksum": 2606318861,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 416,
+   "checksum": 3969716770,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 417,
+   "checksum": 1053635567,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 418,
+   "checksum": 3990868908,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  },
+  {
+   "tick": 419,
+   "checksum": 3912351465,
+   "pads": [
+    0,
+    0
+   ],
+   "events": [],
+   "hp": [
+    880,
+    0
+   ],
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "heatOn": true,
+   "rage": [
+    false,
+    true
+   ],
+   "particlesLive": 0
+  }
+ ]
+}

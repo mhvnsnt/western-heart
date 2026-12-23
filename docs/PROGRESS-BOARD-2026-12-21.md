@@ -179,3 +179,21 @@ stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 ## OpenKumite wire-in — 2026-12-22 (owner 18:01/18:02/18:04 CST)
 
 Owner verbatim: "go get all OpenKumite/MUGEN3D/Tekken7/8/everything mentioned, pull in wire up"; models only as reskinned WH alternate attire with registry fit evidence, no random dumping; "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name". OpenKumite v0.11.0 MIT pulled/audited (sim/hitbox/rollback/converter/cross-fight); wired additive `game/js/kumite-core.js` 6/14 systems here (deterministic 60Hz tick, checksum/snapshot, input replay, rollback, hitbox volumes, Heat, hitstop, KO slow-mo) + 8/14 event-only to existing WH presentation; game.js integration 0/1 next gate. Doc `docs/OPENKUMITE-WIRE-2026-12-22.md`, registry `docs/openkumite-wire-registry-2026-12-22.json`, proof `proof/openkumite-wire-dec22/`. No percentage moves: announcer 100% chain DEFAULT, arena 49/49, roster 84/84 selectable, dynamic-clean 19/83, Pantera throws untouched.
+
+## OpenKumite game.js integration — 2026-12-22 (owner 18:40 CST)
+
+Integration gate 0/1 -> 1/1: `game/js/kumite-bridge.js` drives
+kumite-core 60 Hz side-by-side with the live 120 Hz loop (Pantera vs
+Tobi scripted round 420 ticks, checksum verify 420/420, heat/rage/
+sparks/KO slow-mo events, consumers hitfx/camera/gpu-particles/
+announcer wired; default shadow records duplicative consumers so
+Pantera + announcer chain DEFAULT untouched, `?kumite=fx` live-fires
+all). Doc `docs/OPENKUMITE-INTEGRATE-2026-12-22.md`, proof
+`proof/kumite-integrate-dec22/`. **No percentage moves** (all seven,
+exact denominators): 1 Announcer 100% chain DEFAULT; 2 Playable match
+0% owner-judged (stages 9/9 stage-proven; owner eye verdict on fx round
+owed); 3 Tekken 7 moves graph bases 50/50 baked, wired WH distinct
+36/50, Pantera throws 267/267 untouched; 4 Wrestling 8/8 = 100%;
+5 Arena 49/49 real-asset; 6 Menus/modes 6/6 wired, 6/6 proven;
+7 Roster 84/84 selectable, dynamic-clean 19/83 = 22.9%, missing clips
+12/83, crush 39 (not run this lane, checkout not runnable here).
