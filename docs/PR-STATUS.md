@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#2005](https://github.com/mhvnsnt/western-heart/pull/2005) Okashii Gyoza locks Feng Wei ALL + T8 sweep locks | ready | mhvnsnt / `lane/gyoza-feng-t8-locks-20261222` | `c0c4dcb` | `main` | ⏳ | ⏳ | ⏳ | ❌ | 3✅ 7⏳ | mergeable (blocked) | 2026-12-23 05:57 UTC |
+| 🔴 failing | [#2005](https://github.com/mhvnsnt/western-heart/pull/2005) Okashii Gyoza locks Feng Wei ALL + T8 sweep locks | ready | mhvnsnt / `lane/gyoza-feng-t8-locks-20261222` | `c0c4dcb` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-23 05:58 UTC |
 | 🔴 failing | [#2004](https://github.com/mhvnsnt/western-heart/pull/2004) Tripo check: tiger=Yukihyo a3 in game, third-eye monk not yet | ready | mhvnsnt / `tripo-monk-yukihyo-20261222` | `7c038d2` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 1❌ 1⏳ | mergeable (blocked) | 2026-12-23 05:46 UTC |
 | 🔴 failing | [#2001](https://github.com/mhvnsnt/western-heart/pull/2001) Monk (Zui friend) search Dec 22: not named/held/wired/selectable, board 0/1 | ready | mhvnsnt / `lane/monk-zui-friend-search-20261222` | `1a53a0c` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 2❌ | mergeable (blocked) | 2026-12-23 03:15 UTC |
 | 🔴 failing | [#1999](https://github.com/mhvnsnt/western-heart/pull/1999) Rin Truth-silhouette model + Yoshimitsu base (not Jin) | ready | mhvnsnt / `rin-truth-model-20261222` | `f2030f2` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 2❌ | mergeable (blocked) | 2026-12-23 03:36 UTC |
