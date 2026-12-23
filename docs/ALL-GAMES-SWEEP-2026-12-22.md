@@ -156,3 +156,41 @@ Dec 22; fight-proven % still owner-judged).
   meshes/clips/arenas via main-supplied route, Pantera-gated;
   (6) 2K paired banks + ring/crowd kit from held banks, then bf01 route;
   (7) announcer to-record batch (MK/KI/CvS2 remainder) on owner voice.
+
+## Full systems audit expansion — owner Dec 22 18:09
+
+Verbatim as handed to this lane: "expanded hit sparks auras lighting/effects
+quality/engine mechanics camera logic AI logic animations Tekken7/8 missing.
+Full systems audit registry every system source vs WH held/wired/missing
+pull/wire top-level proof."
+
+Quality bar named plainly: top-level = the Tekken 7/8 presentation stack
+reproduced at WH scale (source-exact rules, canvas/procedural textures where
+retail textures are not held), gated on screen in the smooth match proof —
+never a claim from wiring counts alone. Effects quality gaps below are
+presentation gaps, not missing systems, unless marked MISSING.
+
+| System | Source (game/pattern) | WH held/wired (file proof) | Missing / quality gap | Pull/wire next |
+|---|---|---|---|---|
+| Hit sparks | T3–T8 star-burst, color by hit type | `hitfx.js` gold-white/red-orange counter/pale-blue block + debris + ring + flash | Canvas sprites, not retail T8 spark textures; per-move spark size table not source-exact | Held T7/T8 effect data if decoded; else tune tiers vs proof frames |
+| Auras (Heat/Rage/Soul) | T8 Heat aura, T7 Rage aura | `gpu-particles.js` Soul aura by Nine-Soul color, `fx/soulurge-fx.js` | Aura mesh shell/rim shader not T8-grade; rage aura presentation proof owed | Rim/fresnel shell on fighter mesh + particles, gated in match |
+| Lighting | T7 light/lightstatic, T8 baked+dynamic, SFV Enlighten probes | `lighting-rig.js` hemi/sky/fog ambient + key/rim/fill + per-fighter soul light | No baked lightmaps/GI, no volumetric; stage mood is ambient stand-in | Per-stage baked-look LUT/sky grades from held stage textures |
+| Post effects | UE4/5 bloom, tonemap, DOF, motion blur | scene.js EffectComposer, UnrealBloom, OutputPass | No DOF/motion-blur/chromatic KO punch-in claimed | KO/rage-art post punch-in tied to xray/slow-mo |
+| Engine mechanics: frame data | T7 mothead, T8 frame data 43/43 | `combat-core.js` frame-unit contact, MIN_ACTIVE 3f, T3 hit words; `frame-tables.js`, `t7-frame-data-loader.js` | T8 active windows wiki-grade (first frame only) | Held GRE mothead windows first |
+| Engine: hit/hurt boxes | Tekken bone-sphere + spacing model | `hitbox.js` pure geometry, swept limb tests; `hitdetect.js`, `collision.js` | Contact proof per roster still gated by clean 16/84 | Re-gate 84 at 60Hz, Pantera standard |
+| Engine: sim loop | 60fps fixed sim | `frame-step.js` FIXED_DT 1/120 capped drain, hitstop dt=0 freeze | Phone 30fps contact handled in combat-core; rollback netplay not claimed | `online.js`/`replay*.js` proof separate lane |
+| Engine: input | Tekken 4-limb, tap/hold jump/crouch 200ms, chords, sidestep | `input.js` touch+keyboard unified, surge/vskill actions | Input buffer window table not T8-source-exact | Buffer from held frame data |
+| Engine: physics | Gang Beasts/Human Fall Flat partial ragdoll feel; M-Endorphin layer | `physics.js` cannon-es props/debris visuals-only; `ragdoll.js` Rapier KO/launch/splat only, never always-on | Self-collision zero-penetration gate owed roster-wide | Collision gate on deformed mesh per frame |
+| Engine: cloth/hair | DOA/SF secondary motion design | `cloth-hair.js` XPBD solver over `fx/cloth.js`, hair-spring/strands, springbones, cape-cloth | Per-garment material params not source-exact | Fit-first, solver on fitted material only |
+| Camera logic | Tekken CameraRig, T8 stage camera | `fight-camera-math.js` level-follow + FOV-widen, `scene.js`, `camdirector.js` cutscenes, wall-break occlusion PR #1975/#1977 | Intro/outro/win camera choreography per stage not T8-grade | Stage-intros + transform-cinematic proof |
+| AI logic | FightingICE reaction rule, Tekken CPU, VF/T6 ghost, Fire Pro logic | `ai.js` utility/MCTS personalities, `ai/` reaction-delay 15f→8f, frame-data punish math, cpu-logic-tables, cpu-personality, grapple-chains, reversal-logic, mcts-select; `ai-behavior.js` behavior tree + style pool; `ghost-ai.js` Soul Echoes histograms | Fire Pro CPU-logic parameters not yet wired in; ghost canon mapping proposed, owner approval owed; difficulty ladder proof owed | Fire Pro batch → ai/ params; ghost approval; sim-match training pool proof |
+| Animations T7 missing | T7 graph 35 bases + 15 held decoded | 22,863 clips gated 35/35; unwired-15 source in GRE sha256-manifested, 0/15 baked | 15 hosts unassigned (owner), Julia throws empty, Armor King/Kuma throws not held, 9 reconciliation files | Owner assigns hosts → bake via t7_roster_batch, 60Hz gate |
+| Animations T8 missing | T8 moves/Heat moves/arenas | Frame data 43/43, Soul Urge rules, anim/t8 3 entries | Meshes/clips/arenas 0 held; Heat Smash/Dash per-fighter clips synthesized from own data, not T8 clips | Community decoded or readable install via main, Pantera-gated |
+| Sound mechanics | Wwise/MetaSounds, CvS2 announcer | `proc-audio.js` params, `wh-audio.js` event engine, announcer 104 clips chain default | wh-audio not called by game loop yet (file-stated); KI ladder lines to-record | Hook postEvent in fight loop + owner voice batch |
+| UI mechanics | T8 select, T7 menus | `ui-skin.js`, `menu-flow-t7.js`, menus 6/6 proven | Combo-ladder counter, rage-full callouts, name-call announcer slots | UI juice + to-record lines together |
+
+MISSING outright (no WH file claims it): T8 retail meshes/clips/arenas,
+Bloody Roar anything, MK/KI models/clips, UFC/GTA files, DOA/VF/SF extracted
+standalone fight clips, baked GI/lightmaps, rollback netplay proof. Every
+other named system exists in `game/js/` on main; its gap is quality/proof,
+named above, and percentages move only on the re-gate/match proof.
