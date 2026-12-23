@@ -1,0 +1,966 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "ownerLock": "2026-12-23 Rin gets Kunimitsu and everything that comes with her",
+ "skeleton": {
+  "knmBones": 21,
+  "map": {
+   "Hips": "hips",
+   "Spine": "spine",
+   "Chest": "chest",
+   "Neck": "neck",
+   "Head": "head",
+   "LeftShoulder": "shoulder_L",
+   "LeftArm": "upperArm_L",
+   "LeftForeArm": "forearm_L",
+   "LeftHand": "hand_L",
+   "LeftUpLeg": "thigh_L",
+   "LeftLeg": "shin_L",
+   "LeftFoot": "foot_L",
+   "LeftToeBase": "toe_L",
+   "RightShoulder": "shoulder_R",
+   "RightArm": "upperArm_R",
+   "RightForeArm": "forearm_R",
+   "RightHand": "hand_R",
+   "RightUpLeg": "thigh_R",
+   "RightLeg": "shin_R",
+   "RightFoot": "foot_R",
+   "RightToeBase": "toe_R"
+  },
+  "totalJoints": 67,
+  "jointNames": [
+   "hips",
+   "spine",
+   "chest",
+   "neck",
+   "head",
+   "jaw",
+   "shoulder_L",
+   "upperArm_L",
+   "forearm_L",
+   "hand_L",
+   "shoulder_R",
+   "upperArm_R",
+   "forearm_R",
+   "hand_R",
+   "thigh_L",
+   "shin_L",
+   "foot_L",
+   "toe_L",
+   "thigh_R",
+   "shin_R",
+   "foot_R",
+   "toe_R",
+   "headTop",
+   "tongue",
+   "mouthCorner_L",
+   "mouthCorner_R",
+   "tongueTip",
+   "thumb1_L",
+   "thumb2_L",
+   "thumb3_L",
+   "index1_L",
+   "index2_L",
+   "index3_L",
+   "middle1_L",
+   "middle2_L",
+   "middle3_L",
+   "ring1_L",
+   "ring2_L",
+   "ring3_L",
+   "pinky1_L",
+   "pinky2_L",
+   "pinky3_L",
+   "weapon_L",
+   "weaponTip_L",
+   "heel_L",
+   "toeTip_L",
+   "thumb1_R",
+   "thumb2_R",
+   "thumb3_R",
+   "index1_R",
+   "index2_R",
+   "index3_R",
+   "middle1_R",
+   "middle2_R",
+   "middle3_R",
+   "ring1_R",
+   "ring2_R",
+   "ring3_R",
+   "pinky1_R",
+   "pinky2_R",
+   "pinky3_R",
+   "weapon_R",
+   "weaponTip_R",
+   "heel_R",
+   "toeTip_R",
+   "spine2",
+   "chest2"
+  ],
+  "addedJoints": [
+   "thumb1_L",
+   "thumb2_L",
+   "thumb3_L",
+   "index1_L",
+   "index2_L",
+   "index3_L",
+   "middle1_L",
+   "middle2_L",
+   "middle3_L",
+   "ring1_L",
+   "ring2_L",
+   "ring3_L",
+   "pinky1_L",
+   "pinky2_L",
+   "pinky3_L",
+   "weapon_L",
+   "weaponTip_L",
+   "heel_L",
+   "toeTip_L",
+   "thumb1_R",
+   "thumb2_R",
+   "thumb3_R",
+   "index1_R",
+   "index2_R",
+   "index3_R",
+   "middle1_R",
+   "middle2_R",
+   "middle3_R",
+   "ring1_R",
+   "ring2_R",
+   "ring3_R",
+   "pinky1_R",
+   "pinky2_R",
+   "pinky3_R",
+   "weapon_R",
+   "weaponTip_R",
+   "heel_R",
+   "toeTip_R",
+   "spine2",
+   "chest2"
+  ],
+  "floor65": true,
+  "fingerWeightNote": "added finger/weapon/helper joints in skin with IBM; skin weights for fingers ride hand until weight bake (zero-weight new joints, honest)"
+ },
+ "collision": {
+  "boneCapsules": 67,
+  "colliders": [
+   {
+    "joint": "hips",
+    "type": "capsule",
+    "radius": 0.085,
+    "length": 0.085,
+    "worldRest": [
+     0.0,
+     -0.025,
+     0.0
+    ]
+   },
+   {
+    "joint": "spine",
+    "type": "capsule",
+    "radius": 0.085,
+    "length": 0.09,
+    "worldRest": [
+     0.0,
+     0.06,
+     0.0
+    ]
+   },
+   {
+    "joint": "chest",
+    "type": "capsule",
+    "radius": 0.085,
+    "length": 0.1166,
+    "worldRest": [
+     0.0,
+     0.15,
+     0.0
+    ]
+   },
+   {
+    "joint": "neck",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.24,
+     0.0
+    ]
+   },
+   {
+    "joint": "head",
+    "type": "capsule",
+    "radius": 0.095,
+    "length": 0.18,
+    "worldRest": [
+     0.0,
+     0.29,
+     0.0
+    ]
+   },
+   {
+    "joint": "jaw",
+    "type": "capsule",
+    "radius": 0.0147,
+    "length": 0.046,
+    "worldRest": [
+     -0.01,
+     0.3275,
+     0.0
+    ]
+   },
+   {
+    "joint": "shoulder_L",
+    "type": "capsule",
+    "radius": 0.0128,
+    "length": 0.04,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.1
+    ]
+   },
+   {
+    "joint": "upperArm_L",
+    "type": "capsule",
+    "radius": 0.0448,
+    "length": 0.14,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.14
+    ]
+   },
+   {
+    "joint": "forearm_L",
+    "type": "capsule",
+    "radius": 0.0448,
+    "length": 0.14,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.28
+    ]
+   },
+   {
+    "joint": "hand_L",
+    "type": "capsule",
+    "radius": 0.0136,
+    "length": 0.0426,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.42
+    ]
+   },
+   {
+    "joint": "shoulder_R",
+    "type": "capsule",
+    "radius": 0.0128,
+    "length": 0.04,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.1
+    ]
+   },
+   {
+    "joint": "upperArm_R",
+    "type": "capsule",
+    "radius": 0.0448,
+    "length": 0.14,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.14
+    ]
+   },
+   {
+    "joint": "forearm_R",
+    "type": "capsule",
+    "radius": 0.0448,
+    "length": 0.14,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.28
+    ]
+   },
+   {
+    "joint": "hand_R",
+    "type": "capsule",
+    "radius": 0.0136,
+    "length": 0.0426,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.42
+    ]
+   },
+   {
+    "joint": "thigh_L",
+    "type": "capsule",
+    "radius": 0.0672,
+    "length": 0.21,
+    "worldRest": [
+     0.0,
+     -0.04,
+     0.045
+    ]
+   },
+   {
+    "joint": "shin_L",
+    "type": "capsule",
+    "radius": 0.0672,
+    "length": 0.21,
+    "worldRest": [
+     0.0,
+     -0.25,
+     0.045
+    ]
+   },
+   {
+    "joint": "foot_L",
+    "type": "capsule",
+    "radius": 0.0179,
+    "length": 0.0559,
+    "worldRest": [
+     0.0,
+     -0.46,
+     0.045
+    ]
+   },
+   {
+    "joint": "toe_L",
+    "type": "capsule",
+    "radius": 0.0144,
+    "length": 0.045,
+    "worldRest": [
+     0.05,
+     -0.485,
+     0.045
+    ]
+   },
+   {
+    "joint": "thigh_R",
+    "type": "capsule",
+    "radius": 0.0672,
+    "length": 0.21,
+    "worldRest": [
+     0.0,
+     -0.04,
+     -0.045
+    ]
+   },
+   {
+    "joint": "shin_R",
+    "type": "capsule",
+    "radius": 0.0672,
+    "length": 0.21,
+    "worldRest": [
+     0.0,
+     -0.25,
+     -0.045
+    ]
+   },
+   {
+    "joint": "foot_R",
+    "type": "capsule",
+    "radius": 0.0179,
+    "length": 0.0559,
+    "worldRest": [
+     0.0,
+     -0.46,
+     -0.045
+    ]
+   },
+   {
+    "joint": "toe_R",
+    "type": "capsule",
+    "radius": 0.0144,
+    "length": 0.045,
+    "worldRest": [
+     0.05,
+     -0.485,
+     -0.045
+    ]
+   },
+   {
+    "joint": "headTop",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.47,
+     0.0
+    ]
+   },
+   {
+    "joint": "tongue",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.0301,
+    "worldRest": [
+     0.0225,
+     0.295,
+     0.0
+    ]
+   },
+   {
+    "joint": "mouthCorner_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0275,
+     0.32,
+     0.0625
+    ]
+   },
+   {
+    "joint": "mouthCorner_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0275,
+     0.32,
+     -0.0625
+    ]
+   },
+   {
+    "joint": "tongueTip",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0525,
+     0.2925,
+     0.0
+    ]
+   },
+   {
+    "joint": "thumb1_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.024,
+     0.206,
+     0.455
+    ]
+   },
+   {
+    "joint": "thumb2_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.024,
+     0.206,
+     0.483
+    ]
+   },
+   {
+    "joint": "thumb3_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.024,
+     0.206,
+     0.511
+    ]
+   },
+   {
+    "joint": "index1_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.012,
+     0.21,
+     0.455
+    ]
+   },
+   {
+    "joint": "index2_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.012,
+     0.21,
+     0.483
+    ]
+   },
+   {
+    "joint": "index3_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.012,
+     0.21,
+     0.511
+    ]
+   },
+   {
+    "joint": "middle1_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.455
+    ]
+   },
+   {
+    "joint": "middle2_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.483
+    ]
+   },
+   {
+    "joint": "middle3_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.21,
+     0.511
+    ]
+   },
+   {
+    "joint": "ring1_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.012,
+     0.21,
+     0.455
+    ]
+   },
+   {
+    "joint": "ring2_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.012,
+     0.21,
+     0.483
+    ]
+   },
+   {
+    "joint": "ring3_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.012,
+     0.21,
+     0.511
+    ]
+   },
+   {
+    "joint": "pinky1_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.024,
+     0.21,
+     0.455
+    ]
+   },
+   {
+    "joint": "pinky2_L",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.024,
+     0.21,
+     0.483
+    ]
+   },
+   {
+    "joint": "pinky3_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.024,
+     0.21,
+     0.511
+    ]
+   },
+   {
+    "joint": "weapon_L",
+    "type": "capsule",
+    "radius": 0.0512,
+    "length": 0.16,
+    "worldRest": [
+     0.02,
+     0.21,
+     0.45
+    ]
+   },
+   {
+    "joint": "weaponTip_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.18,
+     0.21,
+     0.45
+    ]
+   },
+   {
+    "joint": "heel_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.035,
+     -0.48,
+     0.045
+    ]
+   },
+   {
+    "joint": "toeTip_L",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.095,
+     -0.485,
+     0.045
+    ]
+   },
+   {
+    "joint": "thumb1_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.024,
+     0.206,
+     -0.455
+    ]
+   },
+   {
+    "joint": "thumb2_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.024,
+     0.206,
+     -0.483
+    ]
+   },
+   {
+    "joint": "thumb3_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.024,
+     0.206,
+     -0.511
+    ]
+   },
+   {
+    "joint": "index1_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.012,
+     0.21,
+     -0.455
+    ]
+   },
+   {
+    "joint": "index2_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     -0.012,
+     0.21,
+     -0.483
+    ]
+   },
+   {
+    "joint": "index3_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.012,
+     0.21,
+     -0.511
+    ]
+   },
+   {
+    "joint": "middle1_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.455
+    ]
+   },
+   {
+    "joint": "middle2_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.483
+    ]
+   },
+   {
+    "joint": "middle3_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.21,
+     -0.511
+    ]
+   },
+   {
+    "joint": "ring1_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.012,
+     0.21,
+     -0.455
+    ]
+   },
+   {
+    "joint": "ring2_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.012,
+     0.21,
+     -0.483
+    ]
+   },
+   {
+    "joint": "ring3_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.012,
+     0.21,
+     -0.511
+    ]
+   },
+   {
+    "joint": "pinky1_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.024,
+     0.21,
+     -0.455
+    ]
+   },
+   {
+    "joint": "pinky2_R",
+    "type": "capsule",
+    "radius": 0.012,
+    "length": 0.028,
+    "worldRest": [
+     0.024,
+     0.21,
+     -0.483
+    ]
+   },
+   {
+    "joint": "pinky3_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.024,
+     0.21,
+     -0.511
+    ]
+   },
+   {
+    "joint": "weapon_R",
+    "type": "capsule",
+    "radius": 0.0512,
+    "length": 0.16,
+    "worldRest": [
+     0.02,
+     0.21,
+     -0.45
+    ]
+   },
+   {
+    "joint": "weaponTip_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.18,
+     0.21,
+     -0.45
+    ]
+   },
+   {
+    "joint": "heel_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     -0.035,
+     -0.48,
+     -0.045
+    ]
+   },
+   {
+    "joint": "toeTip_R",
+    "type": "capsule",
+    "radius": 0.016,
+    "length": 0.05,
+    "worldRest": [
+     0.095,
+     -0.485,
+     -0.045
+    ]
+   },
+   {
+    "joint": "spine2",
+    "type": "capsule",
+    "radius": 0.085,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.105,
+     0.0
+    ]
+   },
+   {
+    "joint": "chest2",
+    "type": "capsule",
+    "radius": 0.085,
+    "length": 0.05,
+    "worldRest": [
+     0.0,
+     0.195,
+     0.0
+    ]
+   }
+  ],
+  "selfCollisionPairs": 2145,
+  "selfCollision": "all non-adjacent pairs in runtime rin-kunimitsu.js",
+  "skinCollision": "SDF over full Tripo topology (ooze lane bake-skin-sdf) + capsule set; runtime capsule-vs-capsule/ground/opponent",
+  "hitHurt": "capsules double as hurtboxes; weapon capsules hitboxes during kunimitsu moves"
+ },
+ "dataPieces": [
+  {
+   "piece": "T7 graph",
+   "path": "game/assets/anim/t7/knm/graph.json",
+   "moves": 2309
+  },
+  {
+   "piece": "T7 graph clips baked",
+   "path": "game/assets/anim/t7/knm/graph-clips/",
+   "clips": 730,
+   "reachableUnique": 731
+  },
+  {
+   "piece": "T7 stance",
+   "path": "game/assets/anim/t7/knm/stance.json",
+   "attached": "kunimitsu_stance clip in GLB"
+  },
+  {
+   "piece": "T7 skeleton",
+   "path": "game/assets/anim/t7/knm/skeleton.json",
+   "bones": 21
+  },
+  {
+   "piece": "T7 throws/chains/contacts",
+   "path": "game/assets/anim/t7/knm/throws/",
+   "files": 33
+  },
+  {
+   "piece": "T7 moveset overlay",
+   "path": "game/assets/movesets/t7-kunimitsu.json",
+   "rows": 185
+  },
+  {
+   "piece": "TTT2 moveset",
+   "path": "game/assets/ttt2/movesets/knm.json"
+  },
+  {
+   "piece": "T3 kunimitsu",
+   "path": "game/assets/anim/t3/kunimitsu/",
+   "files": 8
+  },
+  {
+   "piece": "T8 frame data",
+   "path": "docs/t7t8-reference/frame-data-t8-full/kunimitsu.json",
+   "moves": 167
+  },
+  {
+   "piece": "graph commands/props/reactions/coverage",
+   "path": "game/assets/anim/t7/knm/graph.*.json"
+  },
+  {
+   "piece": "effects",
+   "path": "runtime game/js/rin-kunimitsu.js kunai/aura/ooze hooks + liquid library",
+   "note": "no separate KNM fx files held; effects via aura shell locked + ooze"
+  }
+ ],
+ "clipsInGlb": [
+  "mouth_open",
+  "talk",
+  "creepy_tongue",
+  "goo_ooze",
+  "grin_taunt",
+  "creepy_smile",
+  "tongue_wag",
+  "fight_stance",
+  "crouch",
+  "kunimitsu_stance"
+ ],
+ "preservation": "v8 Tripo topology/texture/mouth sealed cavity unchanged; only joints/colliders/stance clip/extras added",
+ "signature": "\u2014 Muse Cape",
+ "glb": {
+  "bytes": 43955556,
+  "sha256": "11ac5fbab27ef648b86f97a8841d2a1a966464841a5664c406a41cb27d15cd33",
+  "parts": 6
+ }
+}
