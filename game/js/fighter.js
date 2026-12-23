@@ -319,7 +319,32 @@ export function bankIdFor(charId, movesetId) {
   // gate. Their own base's T7 states ARE their bank: bind it
   // directly. No proxy substitution; fighters without an own-slot
   // bank still return null (zen stays unmapped above).
-  return ownSlotBankFor(charId);
+  // Shared bank first when one is named (2026-12-23 rig fix-all):
+  // the own-slot bank layers OVER it slot by slot, so slots the own
+  // bank lacks (burger/t7_bob has no light/medium/heavy) stay on the
+  // shared bank instead of missing. Own bank binds directly only
+  // when no shared bank is named (purplerain/negativo keep theirs
+  // via layerOwnSlots over the shared underlay either way).
+  const INCOMPLETE_OWN_BANK = { burger: true }; // t7_bob: no light/medium/heavy
+  const sharedFirst = INCOMPLETE_OWN_BANK[charId]
+    ? (MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null) : null;
+  if (sharedFirst && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, sharedFirst))
+    return SOURCE_TO_BANK[sharedFirst];
+  const own = ownSlotBankFor(charId);
+  if (own) return own;
+  // Shared-bank fallback (2026-12-22 missing-clips family): kinpo/
+  // waterfall/scimitar/michiko (demonio), cyborgx (gunjack) and
+  // bruno/slice (bryan) name an unmapped T7 base as t3_source, so
+  // they resolved null and stance/walk/light — and their own T7
+  // move packs, keyed to the shared bank in T7_MOVES/T7_REST_POSES
+  // (kinpo jin, cyborgx gunjack, bruno/slice bryan) — could never
+  // load. Bind the moveset's shared bank their T7 wiring already
+  // names; their own-base T7 moves ride on top, per-move row clips
+  // still only play when the row source maps to the bound bank.
+  // Fighters with no shared bank named (vainabel) stay null.
+  const shared = MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null;
+  return shared && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, shared)
+    ? SOURCE_TO_BANK[shared] : null;
 }
 
 /* OWN-SLOT BANKS (2026-11-07; owner: "ur using incorrect banks for some characters ... some should have fully one

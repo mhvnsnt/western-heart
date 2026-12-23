@@ -23,6 +23,14 @@ import { applyClothingToInstance } from './clothing-layers.js';
 import { ATTIRE_CUSTOMIZATIONS } from './attire-customizations.js';
 // Material gate (every model, every load): game/js/material-runtime.js.
 import { resolveModelMaterials, assertModelUsable } from './material-runtime.js';
+// Generic skin-weight cleanup (2026-12-22 rig/texture fix wave):
+// distant/accessory-bone influences pruned to the Pantera standard
+// at instance creation; see skin-cleanup.js for the measured basis.
+import { cleanSkinWeights } from './skin-cleanup.js';
+import { fixRigFrames } from './rig-frame-fix.js';
+import { reweightDefectiveSkin } from './skin-reweight.js';
+import { repairSkeleton } from './skeleton-repair.js';
+import { BURGER_ATTIRE_KEYS, rigBurgerAttire } from './burger-attire-rig.js';
 // Lane 5: persistent Cache API for model bytes (see asset-cache.js).
 // A cache hit skips the network entirely; a miss stores the bytes
 // after a successful download. Never changes parse/ingest behavior.
@@ -1432,6 +1440,12 @@ class AssetManager {
     // LOADSPEED: user intent preempts the background warm lane — a card
     // tap aborts idle base prefetches so the tapped model gets the pipe.
     if (lane !== 'idle') this._abortIdle();
+    // Burger attires 2-7 are unrigged statues; their rig is
+    // transferred from attire 1 at instance creation
+    // (burger-attire-rig.js), so the donor loads with them.
+    if (ids.some((id) => BURGER_ATTIRE_KEYS.has(id)) && !ids.includes('burger')) {
+      ids = [...ids, 'burger'];
+    }
     const unique = [...new Set(ids)];
     const jobs = [];
     for (const id of unique) {
@@ -1786,6 +1800,38 @@ class AssetManager {
     const model = new THREE.Group();
     model.name = `wh-instance:${fighterId}`;
     model.add(inner);
+    // Skin-weight cleanup before bones/mixer are read from the
+    // instance (geometry-level, once per model; every attire of
+    // every fighter goes through this same path).
+    // Mesh/skeleton frame alignment before cleanup/retarget read
+    // the instance (burger/charger perpendicular-frame defect,
+    // rig-frame-fix.js).
+    if (BURGER_ATTIRE_KEYS.has(fighterId)) {
+      try {
+        const donor = this.gltfs.burger;
+        if (!donor || !rigBurgerAttire(inner, donor.scene)) {
+          console.warn('[WH] burger attire rig transfer unavailable:', fighterId);
+        }
+      } catch (e) {
+        console.warn('[WH] burger attire rig transfer failed:', fighterId, (e && e.message) || e);
+      }
+    }
+    try { fixRigFrames(model); } catch (e) {
+      console.warn('[WH] rig frame fix failed:', fighterId, (e && e.message) || e);
+    }
+    // Mirror-broken skeleton landmarks (skeleton-repair.js) moved
+    // into the body before weights/retarget read the rest pose.
+    try { repairSkeleton(model); } catch (e) {
+      console.warn('[WH] skeleton repair failed:', fighterId, (e && e.message) || e);
+    }
+    // Defective auto-rig weights (missing limb bones / one-sided
+    // dominance, skin-reweight.js) rebuilt from core segments.
+    try { reweightDefectiveSkin(model); } catch (e) {
+      console.warn('[WH] skin reweight failed:', fighterId, (e && e.message) || e);
+    }
+    try { cleanSkinWeights(model); } catch (e) {
+      console.warn('[WH] skin cleanup failed:', fighterId, (e && e.message) || e);
+    }
 
     const suit = new THREE.Color(suitColor);
     const trim = new THREE.Color(trimColor);
