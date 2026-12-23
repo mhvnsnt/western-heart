@@ -1,3 +1,5 @@
+PARTIAL — T8 wiring pack landed; roster/T7_MOVES entry and model/rig integration still owed (see below).
+
 # T8 wiring + Okashii Gyoza Feng pack — 2026-12-23
 
 Locks (PR #2005): Okashii Gyoza = Feng Wei ALL; King T8 → Pantera; Armor King T8 → Yukihyo; Bob T8 → Burger + Yokai Kusaregedo forms SPEED DEMON / THE MOUTH / DEMON.
