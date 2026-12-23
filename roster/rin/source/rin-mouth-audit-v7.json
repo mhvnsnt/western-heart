@@ -1,0 +1,99 @@
+{
+ "version": "v7",
+ "cutFaces": 10293,
+ "v6CutFaces": 43006,
+ "trisKept": 4969003,
+ "originalTris": 4979296,
+ "teethKept": "all gum/separator/teeth faces kept; only narrow measured mouth line cut",
+ "joints": [
+  "hips",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "jaw",
+  "shoulder_L",
+  "upperArm_L",
+  "forearm_L",
+  "hand_L",
+  "shoulder_R",
+  "upperArm_R",
+  "forearm_R",
+  "hand_R",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toe_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toe_R",
+  "headTop",
+  "tongue",
+  "mouthCorner_L",
+  "mouthCorner_R",
+  "tongueTip"
+ ],
+ "meshes": [
+  "body_tripo_original_topology_existing_teeth_gums",
+  "gnm_mouth_sock_black",
+  "gnm_tongue_black_gray_shiny",
+  "uvula_black",
+  "goo_black_ooze"
+ ],
+ "animations": [
+  "mouth_open",
+  "talk",
+  "creepy_tongue",
+  "goo_ooze",
+  "grin_taunt",
+  "creepy_smile",
+  "tongue_wag",
+  "fight_stance",
+  "crouch"
+ ],
+ "materials": [
+  {
+   "name": "gnm_mouth_sock_black_mat",
+   "base": [
+    0.01,
+    0.01,
+    0.015,
+    1
+   ],
+   "rough": 0.55
+  },
+  {
+   "name": "gnm_tongue_black_gray_shiny_mat",
+   "base": [
+    0.07,
+    0.07,
+    0.08,
+    1
+   ],
+   "rough": 0.08
+  },
+  {
+   "name": "uvula_black_mat",
+   "base": [
+    0.03,
+    0.03,
+    0.035,
+    1
+   ],
+   "rough": 0.25
+  },
+  {
+   "name": "goo_black_ooze_mat",
+   "base": [
+    0.008,
+    0.008,
+    0.011,
+    1
+   ],
+   "rough": 0.07
+  }
+ ],
+ "sha256": "249be42ea2a3917b3e55bedeecc183739cfa0b18fabb9af62d5d04d9579fca44",
+ "bytes": 43787056
+}
