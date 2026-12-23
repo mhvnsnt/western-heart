@@ -720,7 +720,7 @@ export const T7_STANCES = {
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
-  retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
+  retsu: { bank: 'crz', dir: 'assets/anim/t7/crz/' }, // owner lock 2026-12-23 Retsu=Gigas Skull=Bryan sole
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob/' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
@@ -841,7 +841,7 @@ export const T7_MOVES = {
   // own pack (`pack`); every pack loads page first, then jsDelivr (fetchT7Json).
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/', pack: 'moves.skull.pack.json' },
-  retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/', pack: 'moves.retsu.pack.json' },
+  retsu: { bank: 'crz', dir: 'assets/anim/t7/crz/' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/', pack: 'moves.sakura.pack.json' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/', pack: 'moves.sha.pack.json' },
   phantom: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
