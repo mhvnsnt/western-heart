@@ -1,0 +1,33 @@
+{
+ "fighter": "rin",
+ "sourceGlb": "rin-tripo-fullres-rigged-v10.glb",
+ "frame": "game bind pose: x=span y=up z=front, metres",
+ "origin": [
+  -0.22,
+  0.46,
+  -0.18
+ ],
+ "voxel": 0.004,
+ "dims": [
+  111,
+  81,
+  111
+ ],
+ "band": 0.03,
+ "layout": "dist int8 (value/127*band, +outside/free) then material uint8; x-major index=(x*ny+y)*nz+z",
+ "materials": {
+  "0": "teeth",
+  "1": "tongue",
+  "2": "cavity",
+  "3": "lip"
+ },
+ "surfaceVerts": {
+  "lips/skin(body ROI)": 308048,
+  "gnm_mouth_sock_black_full_rear": 5481,
+  "oral_cavity_sealed_bag_computed": 124701,
+  "uvula_black": 1890,
+  "gnm_tongue_black_gray_shiny": 25191,
+  "teeth(body grin band)": 126926
+ },
+ "insideVoxels": 1
+}
