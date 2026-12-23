@@ -22,6 +22,16 @@ const CHAIN_PATTERNS = [
   /belly/i, /stomach_jiggle/i,
   /thigh_jiggle/i, /ponytail/i, /hair_jiggle/i,
   /jiggle/i,
+  /* Owner 2026-12-23 collision/self-collision everything: hair and cloth
+     chains were only discovered when named *_jiggle/ponytail, so plain
+     hair_*, cape_*, skirt_* etc. chains never got body colliders and
+     clipped through the body. Every secondary-motion chain family a
+     Tekken-class rig carries is discovered here; bodyColliders() below
+     is attached to hair/cloth families in autoDiscover. */
+  /(^|[_.\-])hair([_.\-]|\d|$)/i, /braid/i, /dread/i, /twintail/i, /ahoge/i,
+  /cape/i, /cloak/i, /skirt/i, /robe/i, /coat_?tail/i, /strap/i,
+  /tassel/i, /sleeve/i, /scarf/i, /ribbon/i, /tail([_.\-]|\d|$)/i,
+  /cloth/i, /skirt/i, /apron/i, /sash/i, /loincloth/i,
 ];
 
 export class SpringChain {
@@ -195,25 +205,49 @@ const _bone = (root, n) => {
 };
 
 /** Body colliders from the fighter's own skeleton, sized by its height (Hips -> Head x 2.9): head sphere, neck,
-    chest, shoulder and upper-arm capsules, and thigh capsules (`leg`, used by cloth only). */
+    chest, pelvis, shoulder/upper-arm/forearm capsules, and thigh/shin capsules (`leg`, used by cloth only).
+    Owner 2026-12-23: full-body capsule set for every character, not head/torso only — hair/clothes must not
+    clip themselves or any body part. Bone-name aliases cover Mixamo (mixamorig:), GameRig/DEF- and
+    UE-style (upperarm_l) rigs so the set builds on every roster rig that carries those joints. */
 export function bodyColliders(root) {
-  const B = (n) => _bone(root, n);
-  const hips = B('Hips'), head = B('Head');
+  const B = (...names) => { for (const n of names) { const hit = _bone(root, n); if (hit) return hit; } return null; };
+  const hips = B('Hips', 'Pelvis', 'pelvis', 'DEF-hips', 'hips'), head = B('Head', 'head', 'DEF-head');
   if (!hips || !head) return [];
   const a = new THREE.Vector3(), b = new THREE.Vector3();
   hips.getWorldPosition(a); head.getWorldPosition(b);
   const H = a.distanceTo(b) * 2.9; // hips -> head joint is ~1/3 of standing height
   const out = [];
   const add = (bone, radius, extra = {}) => { if (bone) out.push(Object.assign({ bone, radius }, extra)); };
-  add(head, 0.065 * H, { up: 0.055 * H });
-  add(B('Neck'), 0.035 * H, { tailBone: head });
-  add(B('Spine1') || B('Spine'), 0.09 * H, { tailBone: B('Spine2') || B('Neck') });
+  add(head, 0.065 * H, { up: 0.055 * H, part: 'head' });
+  add(B('Neck', 'neck'), 0.035 * H, { tailBone: head, part: 'neck' });
+  add(B('Spine1', 'Chest', 'chest', 'Spine'), 0.09 * H, { tailBone: B('Spine2', 'Neck', 'neck'), part: 'chest' });
+  add(B('Spine', 'spine'), 0.075 * H, { tailBone: B('Spine1', 'Chest', 'chest'), part: 'abdomen' });
+  add(hips, 0.085 * H, { tailBone: B('Spine', 'spine'), part: 'pelvis' });
   for (const s of ['Left', 'Right']) {
-    add(B(s + 'Shoulder'), 0.04 * H, { tailBone: B(s + 'Arm') });
-    add(B(s + 'Arm'), 0.032 * H, { tailBone: B(s + 'ForeArm') });
-    add(B(s + 'UpLeg'), 0.055 * H, { tailBone: B(s + 'Leg'), leg: true });
+    const l = s === 'Left' ? 'l' : 'r';
+    add(B(s + 'Shoulder', 'clavicle_' + l, s + 'Clavicle'), 0.04 * H, { tailBone: B(s + 'Arm', 'upperarm_' + l, s + 'UpperArm'), part: 'shoulder' });
+    add(B(s + 'Arm', 'upperarm_' + l, s + 'UpperArm'), 0.032 * H, { tailBone: B(s + 'ForeArm', 'lowerarm_' + l, s + 'LowerArm'), part: 'upperArm' });
+    add(B(s + 'ForeArm', 'lowerarm_' + l, s + 'LowerArm'), 0.026 * H, { tailBone: B(s + 'Hand', 'hand_' + l), part: 'forearm' });
+    add(B(s + 'UpLeg', 'thigh_' + l, s + 'UpperLeg'), 0.055 * H, { tailBone: B(s + 'Leg', 'calf_' + l, s + 'LowerLeg'), leg: true, part: 'thigh' });
+    add(B(s + 'Leg', 'calf_' + l, s + 'LowerLeg'), 0.038 * H, { tailBone: B(s + 'Foot', 'foot_' + l), leg: true, part: 'shin' });
   }
   return out;
+}
+
+/** Worst penetration (m) of points against world capsule shapes [{a,b,r}]:
+    >0 means a point is inside a capsule by that much. Audit/gate helper. */
+export function capsulePenetration(points, shapes) {
+  let worst = 0, contacts = 0;
+  for (const p of points) {
+    for (const c of shapes) {
+      const ab = c.b.clone().sub(c.a), L = ab.lengthSq();
+      const u = L > 1e-12 ? Math.min(1, Math.max(0, p.clone().sub(c.a).dot(ab) / L)) : 0;
+      const q = c.a.clone().addScaledVector(ab, u);
+      const pen = c.r - p.distanceTo(q);
+      if (pen > 0) { contacts++; if (pen > worst) worst = pen; }
+    }
+  }
+  return { worst, contacts };
 }
 
 export class WHSpringBones {

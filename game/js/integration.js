@@ -100,6 +100,14 @@ async function boot() {
     return h;
   });
 
+  // 2b. OpenKumite shadow sim (owner 2026-12-23 in-game proof): deterministic
+  // 60 Hz core stepped side-by-side from live fighter state; never writes combat.
+  await tryInit('kumite', './kumite-live.js', async (m) => {
+    const k = new m.KumiteLive(game);
+    window.__kumite = k;
+    return k;
+  });
+
   // 3. Runtime jiggle (spring bones).
   const springs = await tryInit('springbones', './springbones.js', async (m) => {
     return new m.WHSpringBones();
@@ -306,6 +314,7 @@ async function boot() {
         }
       }
       if (S.springbones) S.springbones.update(dt, now / 1000);
+      if (S.kumite) S.kumite.update(now);
       if (S.labels) S.labels.update(dt, camera);
       if (S.camdirector) S.camdirector.update(dt);
       if (S.lipsync) S.lipsync.update();
