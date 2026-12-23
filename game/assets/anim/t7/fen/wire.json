@@ -1,0 +1,23 @@
+{
+ "format": "wh-t7-wire/1",
+ "code": "fen",
+ "dir": "fen",
+ "fighters": {
+  "okashii-gyoza": {
+   "pack": "moves.pack.json",
+   "moveset": "game/assets/movesets/okashii-gyoza.json",
+   "throws": "throws/pairs.json",
+   "chains": "throws/chains.json",
+   "contacts": "throws/contacts.json",
+   "exact_damage": false,
+   "damage_note": "graph damage is pre-scale vs overlay (e.g. jab 7 vs 9); active-frame match is the verifier",
+   "moves_wired": 106,
+   "overlay_rows": 166,
+   "clips": 81,
+   "graph_moves": 2293,
+   "graph_clips_baked": 629,
+   "selectable": false,
+   "selectable_blocker": "model/portrait/rig 0 - owner lock #2005; pack+registry wired, roster entry owed with model"
+  }
+ }
+}

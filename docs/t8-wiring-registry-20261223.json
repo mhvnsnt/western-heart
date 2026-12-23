@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-23",
+ "supersedes": "docs/t8-locks-registry-20261222.json (PR #2005)",
+ "locks": [
+  {
+   "wh": "okashii-gyoza",
+   "t7": "fen Feng Wei ALL",
+   "t8": "Feng Wei ALL",
+   "t7_graph_moves": 2293,
+   "t7_clips": "629/629",
+   "overlay": 166,
+   "join_resolved": "106/166",
+   "unique_clips": 81,
+   "t8_frame": 149,
+   "t8_clips": 0,
+   "model": 0,
+   "selectable": false,
+   "wired": [
+    "game/assets/anim/t7/fen/moves.pack.json",
+    "game/assets/anim/t7/fen/wire.json",
+    "game/assets/movesets/okashii-gyoza.json"
+   ]
+  },
+  {
+   "wh": "pantera",
+   "t8_base": "King",
+   "t8_frame": 215,
+   "t8_clips": 0,
+   "state": "T7 kin pack wired (T7_MOVES pantera); T8 King frame folded in moveset (canon_note); T8 clip layer owed readable install"
+  },
+  {
+   "wh": "yukihyo",
+   "t8_base": "Armor King",
+   "t8_frame": 173,
+   "t8_clips": 0,
+   "state": "T7 aki pack wired (T7_MOVES yukihyo, 68 moves/47 clips); T8 Armor King frame held here, NOT yet folded into yukihyo.json (its forward_merge is T7) - fold owed, named not claimed"
+  },
+  {
+   "wh": "burger",
+   "t8_base": "Bob",
+   "t8_frame": 161,
+   "t8_clips": 0,
+   "extra": "Yokai Kusaregedo full kit per form",
+   "forms": {
+    "burger": {
+     "file": "game/assets/movesets/burger.json",
+     "display": "BURGER",
+     "tekken_base": "Bob",
+     "samsho_source": null,
+     "moves": 481,
+     "strings": 107
+    },
+    "burger-speed-demon": {
+     "file": "game/assets/movesets/burger-speed-demon.json",
+     "display": "BURGER (Speed Demon)",
+     "tekken_base": "Bob",
+     "samsho_source": "kusaregedo",
+     "moves": 454,
+     "strings": 99
+    },
+    "burger-the-mouth": {
+     "file": "game/assets/movesets/burger-the-mouth.json",
+     "display": "BURGER (The Mouth)",
+     "tekken_base": "Bob",
+     "samsho_source": "kusaregedo",
+     "moves": 454,
+     "strings": 98
+    },
+    "burger-demon": {
+     "file": "game/assets/movesets/burger-demon.json",
+     "display": "BURGER (Demon Mode)",
+     "tekken_base": "Bob",
+     "samsho_source": "kusaregedo",
+     "moves": 466,
+     "strings": 100
+    }
+   },
+   "form_chain": "BURGER -> SPEED DEMON -> THE MOUTH -> DEMON (roster-full.js forms, verified)",
+   "state": "T7 bob-graph pack wired; T8 Bob frame folded in base burger.json; demon forms samsho_source=kusaregedo verified in files"
+  }
+ ],
+ "t8_sweep": {
+  "frame": {
+   "feng": 149,
+   "king": 215,
+   "armor_king": 173,
+   "bob": 161
+  },
+  "meshes_clips_held": 0
+ },
+ "signature": "\u2014 Muse Cape"
+}
