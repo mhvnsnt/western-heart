@@ -28,11 +28,11 @@ export function situationOf(s) {
 }
 export function tierOf(foeDamage01) { return foeDamage01 >= .66 ? 'high' : foeDamage01 >= .33 ? 'mid' : 'low'; }
 
-/* Fire Pro F3 Priority Attacks (teardown-fire-pro WIRING-PLAN, PR-READY item;
+/* FP F3 Priority Attacks (teardown-fire-pro WIRING-PLAN, PR-READY item;
    clean-room design study, no source code/data copied). A chain queues a
    follow-up move input when its trigger move lands, rolled per foe-damage
    phase (Sml/Med/Lrg = TIERS low/mid/high). Percentages are WH production
-   tuning, NOT extracted Fire Pro values (internal formulas BLOCKED-ON-FILES
+   tuning, NOT extracted FP values (internal formulas BLOCKED-ON-FILES
    in teardown-fire-pro). Trigger/follow-up ids are real inputs from each
    fighter's wired moveset file; first wrestling batch only. */
 export const PRIORITY_ATTACKS = {
