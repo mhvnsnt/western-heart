@@ -196,3 +196,6 @@ open PR #1992 carries integration 1/1 shadow + consumers 4/4 (merge = next
 main-truth change), then lighting/sound/UI/aura consumers, replay-shot
 director, WebRTC; converter/cross-fight deliberately not wired.
 **No board percentage moves on prep.**
+
+## Dec 23, 2026 — Tekken 50/50 wire (owner yes 13:04 CST)
+Item 3 moves: wired distinct WH fighters **36/50 -> 50/50** (15 bases wired as alternate/template banks, 1,378 moves, 889 clips referenced, 0 skipped; devil-jin alternate on demonio whose Jin base already counted). Hosts: demonio, okashii-gyoza (fen), retsu (crz), megami (kzm), diablo (kaz), rin (knm), jotei template (mar), standalone templates t7-ita/elz/nsc/mry/leo/nsb/nsd/mrz (permanent host owner choice). Charger SF6 Blanka spec landed (5LP ATK_5LP exact, SF6 clips held 0). Tekken 8 everything pack landed (t8-systems core + registry 43 chars/22 stages/49 systems; T8 meshes/clips/arenas/audio held 0). Pantera/Purple Rain/Negativo untouched. Clean stays 19/83 on main. Doc: `docs/TEKKEN50-WIRE-2026-12-23.md`.

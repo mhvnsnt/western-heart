@@ -1,0 +1,898 @@
+{
+ "format": "wh-t7-alt-bank/1",
+ "code": "mry",
+ "dir": "mry",
+ "host": "t7-mry",
+ "kind": "standalone-template",
+ "evidence": "registry Dec23: no WH base; permanent host owner choice",
+ "stance": "stance.json",
+ "skeleton": "skeleton.json",
+ "graph_moves": 2081,
+ "graph_clips": 527,
+ "throws": {
+  "pairs": "throws/pairs.json",
+  "contacts": "throws/contacts.json",
+  "chains": "throws/chains.json",
+  "files": 32
+ },
+ "moves_wired": 62,
+ "clips_referenced": 36,
+ "shards_needed": [
+  0,
+  1,
+  3,
+  4
+ ],
+ "selection": "stance press evaluable damaging SIMPLE first-per-input + string walk depth<=5 (t7_fighter_wire.py selection); damage/active exact motbin",
+ "skipped": {},
+ "moves": {
+  "d+1+3~t7.mry": {
+   "clip": "rotsm_333",
+   "shard": 1,
+   "frames": 55,
+   "input": "d+1+3",
+   "motbin_move": "ThrmvDWN_00",
+   "damage": 16384,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 279"
+  },
+  "d+2+4~t7.mry": {
+   "clip": "rotsm_333",
+   "shard": 1,
+   "frames": 55,
+   "input": "d+2+4",
+   "motbin_move": "ThrmvDWN_00",
+   "damage": 16384,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 280"
+  },
+  "f+1+3~t7.mry": {
+   "clip": "common_710",
+   "shard": 1,
+   "frames": 56,
+   "input": "f+1+3",
+   "motbin_move": "ThrmvLB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 305"
+  },
+  "f+2+4~t7.mry": {
+   "clip": "common_20",
+   "shard": 1,
+   "frames": 55,
+   "input": "f+2+4",
+   "motbin_move": "ThrmvRB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 306"
+  },
+  "1+3~t7.mry": {
+   "clip": "common_709",
+   "shard": 1,
+   "frames": 40,
+   "input": "1+3",
+   "motbin_move": "ThrmvLB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 309"
+  },
+  "2+4~t7.mry": {
+   "clip": "rotsm_332",
+   "shard": 1,
+   "frames": 40,
+   "input": "2+4",
+   "motbin_move": "ThrmvRB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 310"
+  },
+  "d/f+1+2~t7.mry": {
+   "clip": "rotsm_312",
+   "shard": 1,
+   "frames": 45,
+   "input": "d/f+1+2",
+   "motbin_move": "My_t_slpF",
+   "damage": 10,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 370"
+  },
+  "d/f+3+4~t7.mry": {
+   "clip": "rotsm_317",
+   "shard": 1,
+   "frames": 60,
+   "input": "d/f+3+4",
+   "motbin_move": "My_t_slkF",
+   "damage": 11,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 371"
+  },
+  "d/b+1+2~t7.mry": {
+   "clip": "rotsm_293",
+   "shard": 1,
+   "frames": 35,
+   "input": "d/b+1+2",
+   "motbin_move": "My_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 374"
+  },
+  "d/b+3+4~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d/b+3+4",
+   "motbin_move": "My_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 375"
+  },
+  "d+1+2~t7.mry": {
+   "clip": "rotsm_307",
+   "shard": 1,
+   "frames": 70,
+   "input": "d+1+2",
+   "motbin_move": "My_t_sWP00",
+   "damage": 15,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "neutral stance cancel row 376"
+  },
+  "d+3+4~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d+3+4",
+   "motbin_move": "My_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 377"
+  },
+  "d/f+1~t7.mry": {
+   "clip": "rotsm_312",
+   "shard": 1,
+   "frames": 45,
+   "input": "d/f+1",
+   "motbin_move": "My_t_slpF",
+   "damage": 10,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 378"
+  },
+  "d/f+2~t7.mry": {
+   "clip": "rotsm_316",
+   "shard": 1,
+   "frames": 58,
+   "input": "d/f+2",
+   "motbin_move": "My_t_srpF",
+   "damage": 17,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 379"
+  },
+  "d/f+3~t7.mry": {
+   "clip": "rotsm_317",
+   "shard": 1,
+   "frames": 60,
+   "input": "d/f+3",
+   "motbin_move": "My_t_slkF",
+   "damage": 11,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 380"
+  },
+  "d/f+4~t7.mry": {
+   "clip": "rotsm_319",
+   "shard": 1,
+   "frames": 57,
+   "input": "d/f+4",
+   "motbin_move": "My_t_srkF",
+   "damage": 15,
+   "active_frames": [
+    14,
+    14
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 381"
+  },
+  "d/b+1~t7.mry": {
+   "clip": "rotsm_293",
+   "shard": 1,
+   "frames": 35,
+   "input": "d/b+1",
+   "motbin_move": "My_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 382"
+  },
+  "d/b+2~t7.mry": {
+   "clip": "rotsm_296",
+   "shard": 1,
+   "frames": 46,
+   "input": "d/b+2",
+   "motbin_move": "My_t_srp00",
+   "damage": 13,
+   "active_frames": [
+    14,
+    14
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 383"
+  },
+  "d/b+3~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d/b+3",
+   "motbin_move": "My_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 384"
+  },
+  "d/b+4~t7.mry": {
+   "clip": "rotsm_302",
+   "shard": 1,
+   "frames": 60,
+   "input": "d/b+4",
+   "motbin_move": "My_t_srk00",
+   "damage": 15,
+   "active_frames": [
+    17,
+    18
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 385"
+  },
+  "d+1~t7.mry": {
+   "clip": "rotsm_293",
+   "shard": 1,
+   "frames": 35,
+   "input": "d+1",
+   "motbin_move": "My_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 386"
+  },
+  "d+2~t7.mry": {
+   "clip": "rotsm_296",
+   "shard": 1,
+   "frames": 46,
+   "input": "d+2",
+   "motbin_move": "My_t_srp00",
+   "damage": 13,
+   "active_frames": [
+    14,
+    14
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 388"
+  },
+  "d+3~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d+3",
+   "motbin_move": "My_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 389"
+  },
+  "d+4~t7.mry": {
+   "clip": "rotsm_302",
+   "shard": 1,
+   "frames": 60,
+   "input": "d+4",
+   "motbin_move": "My_t_srk00",
+   "damage": 15,
+   "active_frames": [
+    17,
+    18
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 390"
+  },
+  "f+1+2~t7.mry": {
+   "clip": "rotsm_280",
+   "shard": 0,
+   "frames": 64,
+   "input": "f+1+2",
+   "motbin_move": "My_WPF",
+   "damage": 15,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "neutral stance cancel row 391"
+  },
+  "f+3+4~t7.mry": {
+   "clip": "rotsm_281",
+   "shard": 0,
+   "frames": 55,
+   "input": "f+3+4",
+   "motbin_move": "My_lk00F",
+   "damage": 15,
+   "active_frames": [
+    23,
+    25
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 394"
+  },
+  "b+1+2~t7.mry": {
+   "clip": "rotsm_287",
+   "shard": 1,
+   "frames": 40,
+   "input": "b+1+2",
+   "motbin_move": "Thrmv_B2_00",
+   "damage": 16384,
+   "active_frames": [
+    11,
+    12
+   ],
+   "first_active": 11,
+   "source": "neutral stance cancel row 395"
+  },
+  "b+3+4~t7.mry": {
+   "clip": "rotsm_272",
+   "shard": 1,
+   "frames": 56,
+   "input": "b+3+4",
+   "motbin_move": "My_lk00",
+   "damage": 10,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 396"
+  },
+  "1+2~t7.mry": {
+   "clip": "rotsm_271",
+   "shard": 1,
+   "frames": 55,
+   "input": "1+2",
+   "motbin_move": "My_Gosyouha",
+   "damage": 20,
+   "active_frames": [
+    14,
+    14
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 397"
+  },
+  "3+4~t7.mry": {
+   "clip": "rotsm_272",
+   "shard": 1,
+   "frames": 56,
+   "input": "3+4",
+   "motbin_move": "My_lk00",
+   "damage": 10,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 398"
+  },
+  "f+1~t7.mry": {
+   "clip": "rotsm_489",
+   "shard": 1,
+   "frames": 64,
+   "input": "f+1",
+   "motbin_move": "My_HItataki",
+   "damage": 12,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "neutral stance cancel row 399"
+  },
+  "f+2~t7.mry": {
+   "clip": "motbin_101",
+   "shard": 0,
+   "frames": 59,
+   "input": "f+2",
+   "motbin_move": "My_rp00F",
+   "damage": 5,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 400"
+  },
+  "f+3~t7.mry": {
+   "clip": "rotsm_281",
+   "shard": 0,
+   "frames": 55,
+   "input": "f+3",
+   "motbin_move": "My_lk00F",
+   "damage": 15,
+   "active_frames": [
+    23,
+    25
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 401"
+  },
+  "f+4~t7.mry": {
+   "clip": "rotsm_282",
+   "shard": 1,
+   "frames": 62,
+   "input": "f+4",
+   "motbin_move": "My_rk00F",
+   "damage": 21,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "neutral stance cancel row 402"
+  },
+  "b+1~t7.mry": {
+   "clip": "rotsm_283",
+   "shard": 1,
+   "frames": 52,
+   "input": "b+1",
+   "motbin_move": "My_lp00B",
+   "damage": 8,
+   "active_frames": [
+    12,
+    13
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 403"
+  },
+  "b+2~t7.mry": {
+   "clip": "motbin_104",
+   "shard": 1,
+   "frames": 66,
+   "input": "b+2",
+   "motbin_move": "My_rp00B",
+   "damage": 23,
+   "active_frames": [
+    24,
+    24
+   ],
+   "first_active": 24,
+   "source": "neutral stance cancel row 404"
+  },
+  "b+3~t7.mry": {
+   "clip": "rotsm_288",
+   "shard": 1,
+   "frames": 46,
+   "input": "b+3",
+   "motbin_move": "My_lk00B",
+   "damage": 11,
+   "active_frames": [
+    14,
+    15
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 405"
+  },
+  "b+4~t7.mry": {
+   "clip": "rotsm_291",
+   "shard": 0,
+   "frames": 56,
+   "input": "b+4",
+   "motbin_move": "My_rk00B",
+   "damage": 10,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "neutral stance cancel row 406"
+  },
+  "1~t7.mry": {
+   "clip": "rotsm_260",
+   "shard": 1,
+   "frames": 35,
+   "input": "1",
+   "motbin_move": "My_lp00",
+   "damage": 7,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 407"
+  },
+  "2~t7.mry": {
+   "clip": "rotsm_268",
+   "shard": 0,
+   "frames": 53,
+   "input": "2",
+   "motbin_move": "My_rp00",
+   "damage": 13,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 408"
+  },
+  "3~t7.mry": {
+   "clip": "rotsm_272",
+   "shard": 1,
+   "frames": 56,
+   "input": "3",
+   "motbin_move": "My_lk00",
+   "damage": 10,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 409"
+  },
+  "4~t7.mry": {
+   "clip": "rotsm_274",
+   "shard": 1,
+   "frames": 55,
+   "input": "4",
+   "motbin_move": "My_rk00",
+   "damage": 17,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 410"
+  },
+  "d/f+1+2,1~t7.mry": {
+   "clip": "rotsm_312",
+   "shard": 1,
+   "frames": 45,
+   "input": "d/f+1+2,1",
+   "motbin_move": "My_t_slpFy",
+   "damage": 10,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "string walk, cancel row 0 of My_t_slpF"
+  },
+  "d/f+1+2,4~t7.mry": {
+   "clip": "rotsm_315",
+   "shard": 3,
+   "frames": 66,
+   "input": "d/f+1+2,4",
+   "motbin_move": "My_t_slprk",
+   "damage": 21,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of My_t_slpF"
+  },
+  "d/f+3+4,4~t7.mry": {
+   "clip": "rotsm_318",
+   "shard": 3,
+   "frames": 64,
+   "input": "d/f+3+4,4",
+   "motbin_move": "My_t_slkF2",
+   "damage": 14,
+   "active_frames": [
+    21,
+    21
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 0 of My_t_slkF"
+  },
+  "d/b+3+4,1~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d/b+3+4,1",
+   "motbin_move": "My_t_slk00y",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "string walk, cancel row 2 of My_t_slk00"
+  },
+  "d+3+4,1~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d+3+4,1",
+   "motbin_move": "My_t_slk00y",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "string walk, cancel row 2 of My_t_slk00"
+  },
+  "d/f+1,1~t7.mry": {
+   "clip": "rotsm_312",
+   "shard": 1,
+   "frames": 45,
+   "input": "d/f+1,1",
+   "motbin_move": "My_t_slpFy",
+   "damage": 10,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "string walk, cancel row 0 of My_t_slpF"
+  },
+  "d/f+1,4~t7.mry": {
+   "clip": "rotsm_315",
+   "shard": 3,
+   "frames": 66,
+   "input": "d/f+1,4",
+   "motbin_move": "My_t_slprk",
+   "damage": 21,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of My_t_slpF"
+  },
+  "d/f+3,4~t7.mry": {
+   "clip": "rotsm_318",
+   "shard": 3,
+   "frames": 64,
+   "input": "d/f+3,4",
+   "motbin_move": "My_t_slkF2",
+   "damage": 14,
+   "active_frames": [
+    21,
+    21
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 0 of My_t_slkF"
+  },
+  "d/b+3,1~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d/b+3,1",
+   "motbin_move": "My_t_slk00y",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "string walk, cancel row 2 of My_t_slk00"
+  },
+  "d+3,1~t7.mry": {
+   "clip": "rotsm_299",
+   "shard": 1,
+   "frames": 48,
+   "input": "d+3,1",
+   "motbin_move": "My_t_slk00y",
+   "damage": 12,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "string walk, cancel row 2 of My_t_slk00"
+  },
+  "b+3+4,3~t7.mry": {
+   "clip": "rotsm_273",
+   "shard": 3,
+   "frames": 58,
+   "input": "b+3+4,3",
+   "motbin_move": "My_lk02",
+   "damage": 10,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "string walk, cancel row 0 of My_lk00"
+  },
+  "3+4,3~t7.mry": {
+   "clip": "rotsm_273",
+   "shard": 3,
+   "frames": 58,
+   "input": "3+4,3",
+   "motbin_move": "My_lk02",
+   "damage": 10,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "string walk, cancel row 0 of My_lk00"
+  },
+  "b+1,2~t7.mry": {
+   "clip": "rotsm_284",
+   "shard": 3,
+   "frames": 60,
+   "input": "b+1,2",
+   "motbin_move": "My_4lprp",
+   "damage": 23,
+   "active_frames": [
+    22,
+    22
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 3 of My_lp00B"
+  },
+  "b+1,3~t7.mry": {
+   "clip": "motbin_103",
+   "shard": 3,
+   "frames": 59,
+   "input": "b+1,3",
+   "motbin_move": "My_4lplk",
+   "damage": 15,
+   "active_frames": [
+    27,
+    29
+   ],
+   "first_active": 27,
+   "source": "string walk, cancel row 4 of My_lp00B"
+  },
+  "b+4,4~t7.mry": {
+   "clip": "rotsm_292",
+   "shard": 3,
+   "frames": 60,
+   "input": "b+4,4",
+   "motbin_move": "My_rk02B",
+   "damage": 17,
+   "active_frames": [
+    22,
+    23
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 4 of My_rk00B"
+  },
+  "3,3~t7.mry": {
+   "clip": "rotsm_273",
+   "shard": 3,
+   "frames": 58,
+   "input": "3,3",
+   "motbin_move": "My_lk02",
+   "damage": 10,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "string walk, cancel row 0 of My_lk00"
+  },
+  "d/f+3+4,4,2~t7.mry": {
+   "clip": "motbin_105",
+   "shard": 4,
+   "frames": 66,
+   "input": "d/f+3+4,4,2",
+   "motbin_move": "My_t_slkF2_RP",
+   "damage": 25,
+   "active_frames": [
+    24,
+    24
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 1 of My_t_slkF2"
+  },
+  "d/f+3+4,4,3~t7.mry": {
+   "clip": "rotsm_281",
+   "shard": 0,
+   "frames": 55,
+   "input": "d/f+3+4,4,3",
+   "motbin_move": "My_lk00F",
+   "damage": 15,
+   "active_frames": [
+    23,
+    25
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 2 of My_t_slkF2"
+  },
+  "d/f+3,4,2~t7.mry": {
+   "clip": "motbin_105",
+   "shard": 4,
+   "frames": 66,
+   "input": "d/f+3,4,2",
+   "motbin_move": "My_t_slkF2_RP",
+   "damage": 25,
+   "active_frames": [
+    24,
+    24
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 1 of My_t_slkF2"
+  },
+  "d/f+3,4,3~t7.mry": {
+   "clip": "rotsm_281",
+   "shard": 0,
+   "frames": 55,
+   "input": "d/f+3,4,3",
+   "motbin_move": "My_lk00F",
+   "damage": 15,
+   "active_frames": [
+    23,
+    25
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 2 of My_t_slkF2"
+  }
+ }
+}
