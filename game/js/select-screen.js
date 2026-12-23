@@ -290,7 +290,7 @@ export class PreviewPane {
                   ang = sh.getWorldQuaternion(new THREE.Quaternion()).angleTo(bindQ[s + 'Shoulder']);
                 }
                 const cap = intr ? intr[s === 'Left' ? 'L' : 'R'] : null;
-                if (cap != null && cap > 0.6) { fit = false; why = `${s} shoulder swung ${cap.toFixed(2)} rad in the source clip itself`; break; }
+                if (cap != null && cap > 1.2) { fit = false; why = `${s} shoulder swung ${cap.toFixed(2)} rad in the source clip itself`; break; } // 2026-12-23 owner card fix: 0.6 cap rejected Heihachi bank itself (0.913) so Diablo/Dio always CMU-crushed; jun/roger 2.2-3.1 still rejected. — Muse Cape
                 if (cap != null && ang > cap + 0.75) { fit = false; why = `${s} shoulder swung ${ang.toFixed(2)} rad from bind (torso-relative) vs ${cap.toFixed(2)} rad intrinsic`; break; }
                 if (cap == null && ang > 0.6) { fit = false; why = `${s} shoulder swung ${ang.toFixed(2)} rad from bind (torso-relative)`; break; }
               }
