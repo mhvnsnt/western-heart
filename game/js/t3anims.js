@@ -876,7 +876,9 @@ export const T7_MOVES = {
   // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
   dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
   // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
-  // rin: Kunimitsu pack owed (owner lock 2026-12-23) — Jin pack removed, never Jin. — Muse Cape
+  // rin: Kunimitsu pack (owner lock 2026-12-23; lane C: rin.json rebuilt from t7-kunimitsu source,
+  // knm/moves.pack.json wired --graph --contexts; never Jin). — Muse Cape
+  rin: { bank: 't7_kunimitsu', dir: 'assets/anim/t7/knm/' },
   zui: { bank: 't7_steve', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
@@ -885,6 +887,11 @@ export const T7_MOVES = {
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
+  // Burger transform forms: own Bob packs per form moveset (lane C 2026-12-23), keyed by moveset id;
+  // fighter.js looks up _movesetId first, char.id fallback. Kusaregedo rows stay ref-only (no held clips).
+  'burger-speed-demon': { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/', pack: 'moves.burger-speed-demon.pack.json' },
+  'burger-the-mouth': { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/', pack: 'moves.burger-the-mouth.pack.json' },
+  'burger-demon': { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/', pack: 'moves.burger-demon.pack.json' },
   kinpo: { bank: 't7_asuka', dir: 'assets/anim/t7/ask/' },
   waterfall: { bank: 't7_josie', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },

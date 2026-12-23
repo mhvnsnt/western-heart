@@ -238,7 +238,7 @@ def main():
     code, ent = (a.code, codes[a.code]) if a.code else code_for(a.fighter, codes)
     dname = 'king' if code == 'kin' else ent.get('dir', code)
     t7dir = os.path.join(a.t7root, dname)
-    shared = len([w for w in ent.get('wh', []) if re.fullmatch(r'[a-z0-9-]+', w)]) > 1
+    shared = len([w for w in ent.get('wh', []) if re.fullmatch(r'[a-z0-9-]+', w)]) > 1 or a.fighter not in ent.get('wh', [])
     pack_name = f'moves.{a.fighter}.pack.json' if shared else 'moves.pack.json'
     msp = os.path.join(a.movesets, f'{a.fighter}.json')
     moveset = json.load(open(msp))
@@ -259,7 +259,7 @@ def main():
         res_p = os.path.join(td, 'resolve.json')
         src = os.path.join(t7dir, 'graph.json') if a.graph else a.mothead
         subprocess.run([sys.executable, os.path.join(REPO, 'tools/anim/t7_move_resolve.py'), src, code, tmp_ms, res_p,
-                        '--strings', '--motions'], check=True, stdout=subprocess.DEVNULL)
+                        '--strings', '--motions', '--contexts'], check=True, stdout=subprocess.DEVNULL)
         res = json.load(open(res_p))
     clips, idx = load_clips(t7dir)
     moves, pclips, skipped = {}, {}, {}
@@ -294,7 +294,7 @@ def main():
     pack = {'format': 'wh-t7-moves/1', 'fps': FPS, 'fighter': a.fighter, 'character': f"{ent['name']} (Tekken 7)", 'anim_set': 'FIGHT',
             'skeleton': 'skeleton.json',
             'source': {'motbin': f'teardown/tekken7-steam/tkdata/mothead/json/{code}mot.json (private GRE repo)',
-                       'resolver': 'tools/anim/t7_move_resolve.py --strings --motions',
+                       'resolver': 'tools/anim/t7_move_resolve.py --strings --motions --contexts',
                        'clips': f'{dname}/graph-clips (roster batch: TKMovesets2 native pose, tools/anim/t7_roster_batch.sh)',
                        'graph_sha256': idx.get('graph_sha256'), 'wire': 'tools/moveset-merge/t7_fighter_wire.py'},
             'skipped': skipped, 'moves': moves, 'clips': pclips}
