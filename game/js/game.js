@@ -64,6 +64,15 @@ import { attachCharacterRig } from './lighting-rig.js';
 import { getRules } from './rules.js';
 // NINE SOULS REDESIGN (worker 83): soul-spirit toggle data.
 import { soulById } from './soul-spirit.js';
+/* OpenKumite integration gate (2026-12-22, owner 18:40): kumite-core
+   60 Hz deterministic sim side-by-side with this 120 Hz loop via
+   kumite-bridge.js. Default shadow (checksums/divergence recorded,
+   Heat/Rage aura presentation live, duplicative hit/camera/announcer
+   consumers recorded not re-fired); ?kumite=fx live-fires every
+   consumer incl. KO slow-mo; ?kumite=off disables. Pantera approved
+   paths + announcer chain DEFAULT untouched in shadow. */
+import { KumiteBridge } from './kumite-bridge.js';
+import { ParticleSystem } from './gpu-particles.js';
 
 const ROUND_TIME = 60;
 const ROUNDS_TO_WIN = 2;   // best of 3
@@ -155,6 +164,38 @@ export class Game {
     // Tekken hit-effect stack (hitfx.js): spark + debris + ring + flash,
     // dt-driven so hitstop freezes the whole stack like Tekken.
     this.hitfx = new HitFX(this.arena.scene);
+    /* Kumite bridge + gpu-particles consumer (points over the
+       ParticleSystem buffers, attached to the arena scene). */
+    this._kumiteMode = new URLSearchParams(location.search).get('kumite') || 'shadow';
+    this.kumite = null; this._kumiteParity = 0; this._kumiteFovT = 0;
+    this._kumiteParticles = null; this._kumitePoints = null;
+    if (this._kumiteMode !== 'off') {
+      try {
+        this._kumiteParticles = new ParticleSystem(1024);
+        this._kumitePoints = this._kumiteParticles.buildPoints(THREE);
+        this._kumitePoints.frustumCulled = false;
+        this.arena.scene.add(this._kumitePoints);
+        this.kumite = new KumiteBridge({
+          mode: this._kumiteMode === 'fx' ? 'fx' : 'shadow',
+          consumers: {
+            hitfx: this.hitfx,
+            particles: this._kumiteParticles,
+            announcer,
+            camera: {
+              shake: (mag, dur) => this.arena.shake(mag * this.feel.shake, dur),
+              fovPunch: (amount, frames) => {
+                const cam = this.arena.camera;
+                if (this._kumiteFovBase == null) this._kumiteFovBase = cam.fov;
+                cam.fov = this._kumiteFovBase + amount; cam.updateProjectionMatrix();
+                this._kumiteFovT = (frames || 30) / 60;
+              },
+            },
+            onSlowMo: () => {}, // frame dt scaling reads bridge.slowmo in _loop
+          },
+        });
+        if (typeof window !== 'undefined') window.__whKumite = this.kumite;
+      } catch (e) { console.error('[WH] kumite bridge init failed', e); this.kumite = null; }
+    }
     this._p1BlockWas = false; // V-System: block double-tap (V-Shift) edge tracking
     this._p1BlockUpT = null;
 
@@ -485,6 +526,9 @@ export class Game {
     // ANNOUNCER (owner pack 2026-12-21, CvS2 Mark of the Millennium model):
     // round 1 opens with a pre-fight saying, then the round call; a deciding
     // round where BOTH fighters are on match point is Sudden Death.
+    if (this.kumite) this.kumite.resetRound({
+      p1Name: this.p1.char && this.p1.char.id, p2Name: this.p2.char && this.p2.char.id,
+      arenaHalfWidthMm: Math.round((this._arenaLimit || 6) * 1000) });
     announcer.load();
     const _deciding = this.wins.p1 >= _rtw - 1 && this.wins.p2 >= _rtw - 1 && this.round > 1;
     if (this.round === 1) {
@@ -558,6 +602,16 @@ export class Game {
     const realDt = frameDt; // X-ray beat runs on real seconds, not slow-mo scale
     this._last = now;
     if (this.rage) frameDt = this.rage.slowMoScale(frameDt);
+    /* Kumite KO slow-mo (fx mode only; shadow records it). */
+    if (this.kumite && this.kumite.mode === 'fx' && this.kumite.slowmo.framesLeft > 0)
+      frameDt *= this.kumite.slowmo.scale;
+    if (this._kumiteFovT > 0) {
+      this._kumiteFovT -= realDt;
+      if (this._kumiteFovT <= 0 && this._kumiteFovBase != null) {
+        this.arena.camera.fov = this._kumiteFovBase;
+        this.arena.camera.updateProjectionMatrix(); this._kumiteFovBase = null;
+      }
+    }
 
     if (this.running && !this.paused) {
       if (this._hitStop > 0) {
@@ -592,6 +646,15 @@ export class Game {
     // Tekken hitstop freezes EVERYTHING (hitfx 2026-10-22): the effect stack
     // gets dt=0 while the sim is frozen, so the spark holds then bursts.
     this.hitfx.update(this._hitStop > 0 ? 0 : frameDt);
+    if (this._kumiteParticles) {
+      this._kumiteParticles.update(this._hitStop > 0 ? 0 : frameDt);
+      const ps = this._kumiteParticles;
+      for (let i = 0; i < ps.max; i++) if (ps.life[i] <= 0) ps.sizes[i] = 0;
+      const g = this._kumitePoints.geometry;
+      g.attributes.position.needsUpdate = true;
+      g.attributes.color.needsUpdate = true;
+      g.attributes.size.needsUpdate = true;
+    }
     this.arena.update(frameDt, this.p1, this.p2,
       // fight camera follows the fighting level: floor/balcony breaks
       // drop stageBreaks.groundY below 0 (owner 2026-10-25).
@@ -809,6 +872,18 @@ export class Game {
       if (this.timer !== Infinity && this.timer <= 10 && !this._announcerTimeLow) { this._announcerTimeLow = true; announcer.trigger('time-low'); }
       else if (!_lowHp && this._musicLowHp) { this._musicLowHp = false; music.setIntensity(this._musicFinal ? 0.85 : 0.7); }
       if (this.soulurge) { this.soulurge.update(this.p1, dt); this.soulurge.update(this.p2, dt); }
+      /* Kumite side-by-side: 60 Hz tick on every second 120 Hz step. */
+      if (this.kumite && (this._kumiteParity ^= 1)) {
+        try {
+          const snap = (f) => f && { x: f.root.position.x, y: f.root.position.y,
+            z: f.root.position.z, hp: f.hp, maxHp: f.maxHp, state: f.state,
+            attackName: f.attackName, vx: f.vx || 0, urgeOn: !!f._urgeOn,
+            blocking: typeof f.isBlocking === 'function' ? f.isBlocking() : !!f.blocking };
+          this.kumite.tick([snap(this.p1), snap(this.p2)]);
+        } catch (e) {
+          if (!this._kumiteErrLogged) { this._kumiteErrLogged = true; console.error('[WH] kumite tick failed', e); }
+        }
+      }
 
       // FIGHTER DEPTH (worker 34): per-frame systems — kindle timers,
       // tag relay, stage intro camera.
