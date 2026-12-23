@@ -94,7 +94,7 @@ let MOVES = {
    extracted map to the closest archetype. */
 const MOVESET_MAP = {
   // THE NINE SOULS
-  rin: 'demonio', byou: 'demonio', tou: 'heihachi', sha: 'xiaoyu', kai: 'demonio',
+  rin: 'demonio', byou: 'demonio', tou: 'tou' /* owner 2026-12-23 Tou=Geese own moveset, never Paul/Heihachi */, sha: 'xiaoyu', kai: 'demonio',
   jin_soul: 'yoshimitsu', retsu: 'bryan', zen: 'heihachi', gyou: 'paul', // zen 'heihachi' here is INTERIM frame-data provenance ONLY (his 639 interim rows) — his BANK is UNMAPPED (see FIGHTER_BANK), NOT Heihachi as a base.
   // MAIN ROSTER
   pantera: 'king', demonio: 'demonio', phantom: 'yoshimitsu', diablo: 'heihachi',
@@ -215,7 +215,7 @@ export function bankIdFor(charId, movesetId) {
   //   torch      -> anna     (CANON: Torch base = Anna Williams)
   //   kingtyrant -> eddy     (CANON: King Tyrant base = Eddy Gordo)
   //   kai        -> eddy     (nine-souls appendix: KAI's vessel base = Eddy)
-  //   tou        -> paul     (nine-souls appendix: TOU's vessel base = Paul)
+  //   tou        -> t7_geese (owner locked 2026-12-23: Tou gets Geese; Gyou Paul sole)
   //   byou       -> lei      (nine-souls appendix: BYOU's vessel base = Lei)
   //   gyou       -> paul     (owner 2026-11-10: "Gyou was probably Paul Phoenix and fire attacks"; 2026-10-23: "he can
   //                 have Paul Phoenix moves mixed with like flame attacks". Hwoarang is Tobi's base: "Someone else has
@@ -253,7 +253,7 @@ export function bankIdFor(charId, movesetId) {
     // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
     // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
     star: 'eddy',
-    tou: 'paul', gyou: 'paul', zen: null, rave: 'lei',
+    tou: 't7_geese', gyou: 'paul', zen: null, rave: 'lei',
     yukihyo: 'armorking', nightwolf: 'julia',
     // 2026-10-23 (Claude session): the last decoded T3 banks (tools/anim/t3_bake_bank.py). These movesets
     // name their source as a teardown path or not at all, so bind each to its base's own bank here.
@@ -345,7 +345,7 @@ export const OWN_SLOT_CANDIDATES = {
   bruno: 'miguel', thor: 't7_ganryu', slice: 'dragunov',
   'mariposa-monarch': 'zafina', silvertongue: 'emilie',
   pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
-  sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
+  sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tou: 't7_geese', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
 };
@@ -355,7 +355,7 @@ export const OWN_SLOT_CANDIDATES = {
 // (docs/proof/2026-11-10/t7-generic-banks/).
 export const OWN_SLOT_BANKS = {
   pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
-  sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
+  sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tou: 't7_geese', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).

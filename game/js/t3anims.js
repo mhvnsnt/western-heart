@@ -170,6 +170,7 @@ export const T3_BANKS = {
   t7_ganryu:     'assets/anim/t3/t7_ganryu/',
   // 2026-11-10: Gyou's base Paul Phoenix (code pau, tools/anim/t7_generic_slots/pau.json), same bake path.
   t7_paul:       'assets/anim/t3/t7_paul/',
+  t7_geese:      'assets/anim/t3/t7_geese/', // 2026-12-23 Tou=Geese own bank 20/20 mry
   // TTT2-sourced banks (2026-11-04): REAL Tekken Tag Tournament 2 motion decoded with the shipped
   // 0x64/0xC8 MOTA decoders and baked via the calibrated sampler convention (tools/anim/ttt2_bank_bake.py)
   // — each bank is the character's OWN TTT2 state moves per the join tables
@@ -218,7 +219,7 @@ export const SOURCE_TO_BANK = {
   king: 'king', demonio: 'jin', jin: 'jin', bryan: 'bryan',
   xiaoyu: 'xiaoyu', yoshimitsu: 'yoshimitsu', gunjack: 'gunjack',
   deviljin: 'jin',
-  paul: 'paul', lei: 'lei', nina: 'nina', hwoarang: 'hwoarang',
+  paul: 'paul', geese: 't7_geese', mry: 't7_geese', lei: 'lei', // Tou owner 2026-12-23 nina: 'nina', hwoarang: 'hwoarang',
   eddy: 'eddy', julia: 'julia', anna: 'anna',
   bosconovitch: 'bosconovitch', heihachi: 'heihachi',
   armorking: 'armorking', 'armor-king': 'armorking',
@@ -728,6 +729,7 @@ export const T7_STANCES = {
   // 2026-11-10 (owner: "Gyou isn't supposed to have hwoarang guard"): Gyou stands in Paul Phoenix's own T7 kamae
   // (common.arc clip 185, 0x64 via the game's own sampler); Hwoarang's is Tobi's.
   gyou: { bank: 'paul', dir: 'assets/anim/t7/paul/' },
+  tou: { bank: 't7_geese', dir: 'assets/anim/t7/mry/' }, // Geese stance, not Paul
   tobi: { bank: 'hwoarang', dir: 'assets/anim/t7/hwoarang/' },
   gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
   aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
@@ -758,7 +760,7 @@ export const T7_STANCES = {
 export const T7_REST_POSES = {
   rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
-  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
+  tou: { bank: 't7_geese', dir: 'assets/anim/t7/mry/' }, // owner 2026-12-23 Tou=Geese, Gyou Paul sole
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
@@ -867,7 +869,7 @@ export const T7_MOVES = {
   // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
   rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.rin.pack.json' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
-  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
+  tou: { bank: 't7_geese', dir: 'assets/anim/t7/mry/', pack: 'moves.tou.pack.json' }, // Geese pack 31 wired
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
