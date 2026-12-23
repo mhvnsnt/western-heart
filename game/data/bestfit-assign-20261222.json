@@ -1,0 +1,367 @@
+{
+ "lane": "bestfit-assign-20261222",
+ "signature": "\u2014 Muse Cape",
+ "denominators": {
+  "primary_assigned": "15/15",
+  "primary_wired": "0/15",
+  "wired_codes": "36/51",
+  "new_originals_selectable": "0/13",
+  "secondary_donor_recommended": "32/32",
+  "secondary_wired": "0/32",
+  "frame_data_held": "11/15"
+ },
+ "primary": [
+  {
+   "bank": "dvj",
+   "fighter_id": "demonio-devil",
+   "name": "DEMONIO (devil transformation form)",
+   "kind": "existing-form",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "existing",
+   "gate_clean": false
+  },
+  {
+   "bank": "nsb",
+   "fighter_id": "bf-master-sensei",
+   "name": "MASTER SENSEI",
+   "kind": "existing",
+   "frame_data_held": false,
+   "status": "assigned-not-wired",
+   "model_status": "existing",
+   "gate_clean": false
+  },
+  {
+   "bank": "elz",
+   "fighter_id": "vespera",
+   "name": "VESPERA",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "nsc",
+   "fighter_id": "tawan",
+   "name": "TAWAN",
+   "kind": "new-original",
+   "frame_data_held": false,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "fen",
+   "fighter_id": "tieshan",
+   "name": "TIESHAN",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "mry",
+   "fighter_id": "august-vane",
+   "name": "AUGUST VANE",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "crz",
+   "fighter_id": "goran",
+   "name": "GORAN",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "kzm",
+   "fighter_id": "madame-tora",
+   "name": "MADAME TORA",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "ita",
+   "fighter_id": "celestin",
+   "name": "CELESTIN",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "knm",
+   "fighter_id": "mothveil",
+   "name": "MOTH VEIL",
+   "kind": "new-original",
+   "frame_data_held": false,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "leo",
+   "fighter_id": "solenne-bram",
+   "name": "SOLENNE BRAM",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "mar",
+   "fighter_id": "bronco-hale",
+   "name": "BRONCO HALE",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "kaz",
+   "fighter_id": "kade-vorne",
+   "name": "KADE VORNE",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "mrz",
+   "fighter_id": "elio-fenn",
+   "name": "ELIO FENN",
+   "kind": "new-original",
+   "frame_data_held": true,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  },
+  {
+   "bank": "nsd",
+   "fighter_id": "zofia-renn",
+   "name": "ZOFIA RENN",
+   "kind": "new-original",
+   "frame_data_held": false,
+   "status": "assigned-not-wired",
+   "model_status": "REPLACE-owed",
+   "gate_clean": false
+  }
+ ],
+ "secondary_shared_donor": [
+  {
+   "fighter_id": "byou",
+   "donor_bank": "fen",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "docfrank",
+   "donor_bank": "crz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "baek-master-white",
+   "donor_bank": "nsd",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "dxmmii-patchwork",
+   "donor_bank": "knm",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "dorowani",
+   "donor_bank": "elz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "chatur",
+   "donor_bank": "dvj",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "megami",
+   "donor_bank": "kzm",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "menajerii",
+   "donor_bank": "mar",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-aaron-ruben",
+   "donor_bank": "mar",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-brutus",
+   "donor_bank": "crz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-cipher",
+   "donor_bank": "knm",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-cody",
+   "donor_bank": "kaz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-echo",
+   "donor_bank": "elz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-edwin-kennedy",
+   "donor_bank": "mry",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-el-toro-de-oro",
+   "donor_bank": "mar",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-finxsse",
+   "donor_bank": "leo",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-hall-nighter",
+   "donor_bank": "nsc",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-hollow",
+   "donor_bank": "knm",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-jager",
+   "donor_bank": "kaz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-kobra",
+   "donor_bank": "nsc",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-maime",
+   "donor_bank": "leo",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-onyx",
+   "donor_bank": "crz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-pablo",
+   "donor_bank": "mar",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-stan-combs",
+   "donor_bank": "mry",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-static",
+   "donor_bank": "kaz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-stick-up",
+   "donor_bank": "ita",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-tarzanian-devil",
+   "donor_bank": "elz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-titan",
+   "donor_bank": "fen",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-triple-xxx",
+   "donor_bank": "mrz",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-tyneshia",
+   "donor_bank": "nsd",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-viper",
+   "donor_bank": "knm",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  },
+  {
+   "fighter_id": "bf-wreck-patterson",
+   "donor_bank": "mar",
+   "status": "recommended-not-wired",
+   "rule": "shared stance/walk/light/throw family only; own-source bank outranks donor; renamed WH names; per-fighter rig gate before bind"
+  }
+ ],
+ "blockers": [
+  "frame data missing nsc/knm/nsb/nsd",
+  "quarantined kzm rotsm_534 + knm motbin_429",
+  "bronco-hale vs jotei pattern claim owner retire/confirm",
+  "tieshan vs birodo pattern claim owner retire/confirm",
+  "demonio devil trigger/cost + model owner-owed",
+  "13 original models REPLACE-owed, roster promotion 84->97 owner call"
+ ]
+}
