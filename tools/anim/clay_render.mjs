@@ -57,13 +57,6 @@ export async function buildFighter(id, { modelKey = null } = {}) {
   loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await quiet(() => loader.parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), ''))();
   A.assets.gltfs[key] = gltf;
-  // Burger attires 2-7 rig from the attire-1 donor at instance
-  // creation (game/js/burger-attire-rig.js); load it alongside.
-  if (/^burger-(attire[2-7]|speed-demon|the-mouth)$/.test(key) && !A.assets.gltfs.burger) {
-    const dbuf = readFileSync(resolve(ROOT, 'game', A.MODEL_URLS.burger));
-    A.assets.gltfs.burger = await quiet(() => loader.parseAsync(
-      dbuf.buffer.slice(dbuf.byteOffset, dbuf.byteOffset + dbuf.byteLength), ''))();
-  }
   // TEXTURES (owner 2026-12-14: "why is she made of gray with no texture?"): tag every material with its glTF index
   // (Material.clone keeps userData, so createInstance's clones keep it), decode the base-colour textures from the GLB,
   // and take a donor model's maps where material-status.js says the game does (material-runtime.js resolve step).

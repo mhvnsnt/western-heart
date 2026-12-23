@@ -37,10 +37,13 @@ wave + Dec 23 fixes. It supersedes #2003 and contains #2010.
   underlay (own t7_bob has no light/medium/heavy). Remaining missing:
   megami walkFwd, menajerii light, vainabel + zen all three (zen
   unmapped by owner decision; vainabel has no shared bank named).
-- Burger attires 2-7 were unrigged statues (0 skins) wired as
-  playable slots. Runtime weight transfer from the attire-1 donor
-  (same body/A-pose, joint order + inverse binds identical, source
-  GLBs untouched, no >20 MiB rigged copies).
+- Burger attires 2-7 are unrigged statues (0 skins) wired as
+  playable slots. Runtime nearest-vertex weight transfer from the
+  attire-1 donor was built and eye-checked: legs coherent, torso/
+  arms slabby (attire proportions differ from donor; mean NN
+  0.053-0.067 m). It was removed rather than shipped shattered;
+  attires 2-7 still fail loud at the rig gate and need the offline
+  axis refit route (#2010 method) — named remaining work, not fixed.
 
 ## 60 Hz gate, 83 fighters (stance/walkFwd/light)
 
