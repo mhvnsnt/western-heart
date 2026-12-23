@@ -1,0 +1,38 @@
+{
+ "v4": {
+  "faces_gumband": 146852,
+  "strain_gumband_p99": 7.47996,
+  "edges_gumband_over_5pct": 24538,
+  "edges_gumband_total": 440556,
+  "faces_mouth": 306787,
+  "faces_teeth": 193373,
+  "strain_mouth_p50": 0.00103,
+  "strain_mouth_p99": 4.5957,
+  "strain_mouth_max": 29.2859,
+  "strain_teeth_p99": 6.42457,
+  "strain_teeth_max": 29.2859,
+  "edges_teeth_over_5pct": 32810,
+  "edges_teeth_total": 580119,
+  "mixed_weight_verts_teeth": 61089,
+  "teeth_verts": 121562
+ },
+ "v5": {
+  "faces_gumband": 143499,
+  "strain_gumband_p99": 5e-05,
+  "edges_gumband_over_5pct": 13,
+  "edges_gumband_total": 430497,
+  "faces_mouth": 302399,
+  "faces_teeth": 189942,
+  "strain_mouth_p50": 0.0,
+  "strain_mouth_p99": 0.1895,
+  "strain_mouth_max": 48.8914,
+  "strain_teeth_p99": 0.00342,
+  "strain_teeth_max": 4.2988,
+  "edges_teeth_over_5pct": 1992,
+  "edges_teeth_total": 569826,
+  "mixed_weight_verts_teeth": 2767,
+  "teeth_verts": 121562
+ },
+ "jaw_deg": 22,
+ "method": "edge strain mouth/teeth faces, jaw rotation about each build hinge"
+}
