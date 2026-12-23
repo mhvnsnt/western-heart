@@ -212,6 +212,30 @@ export const T3_BANKS = {
    throw tables ship beside it (reactions.bank.json) and are merged into
    WH_T3_REACTIONS.banks.dural when the bank loads. Public builds: absent. */
 if (globalThis.__WH_PRIVATE_ASSETS) T3_BANKS.dural = 'assets/private/anim/vf5/dural/';
+/* URBAN REIGN donor banks (2026-12-23): each bf-* fighter binds its OWN
+   Urban Reign donor bank (pmotNNN), baked to canonical wh-anim by
+   tools/anim/ur_pack_bake.py into assets/anim/ur-charNNN/ (skeleton +
+   rows.pack + action slots). The three general pools hold only the
+   cross-bank-proven clips the bf movesets reference (ur:general_* refs),
+   labelled shared pool, never own-bank. — Muse Cape */
+for (const d of ['001','002','003','016','020','021','022','030','031','032','041','043','044',
+                 '045','046','054','055','056','057','058','059','060','061','062','063']) {
+  T3_BANKS['ur-char' + d] = 'assets/anim/ur-char' + d + '/';
+}
+T3_BANKS['ur-general-normal'] = 'assets/anim/ur-general-normal/';
+T3_BANKS['ur-general-weapon'] = 'assets/anim/ur-general-weapon/';
+T3_BANKS['ur-general-30frame'] = 'assets/anim/ur-general-30frame/';
+export const UR_GENERAL_BANKS = ['ur-general-normal', 'ur-general-weapon', 'ur-general-30frame'];
+/* Parse an Urban Reign anim_ref: ur:<donor|general_pool>:ur_mNNN.
+   Returns { bank, clip, row } where bank is the T3_BANKS key holding the
+   clip ('ur-charNNN' own donor, or 'ur-general-*' shared pool), or null. */
+export function parseUrAnimRef(ref) {
+  const m = /^ur:(ur-char\d+|general_normal|general_weapon|general_30frame):ur_m(\d+)$/.exec(String(ref || ''));
+  if (!m) return null;
+  const bank = m[1].startsWith('general_') ? 'ur-' + m[1].replace('_', '-') : m[1];
+  return { bank, clip: 'ur_m' + m[2], row: parseInt(m[2], 10), own: !m[1].startsWith('general_') };
+}
+
 
 
 // Moveset source name -> bank key. 'demonio' is the game's rename of Jin

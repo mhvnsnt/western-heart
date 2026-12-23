@@ -356,6 +356,17 @@
   "bank": "pmot046.ppk",
   "pack_path": "game/assets/anim/ur-char046/",
   "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
-  "down_reaction_clips": []
+  "down_reaction_clips": [],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 10,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }

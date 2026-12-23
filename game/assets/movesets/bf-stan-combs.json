@@ -429,6 +429,84 @@
    "ur_duration_s": 4.5,
    "name_proof": "root-stream identity vs motdatP55.bin record 33, maxDev 0.0235 mm",
    "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "f+1": {
+   "name": "STAN COMBS cbcb_nc01_lp (UR cross-bank general_normal)",
+   "input": "f+1",
+   "donor": "ur-char055",
+   "donor_move": "cbcb_nc01_lp",
+   "donor_framed": false,
+   "startup": 0.175,
+   "active": 0.07,
+   "recovery": 0.455,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m003",
+   "input_slots": [
+    "f+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 42,
+   "ur_duration_s": 0.7,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m003, maxDev 0.0098 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "d+1+2": {
+   "name": "STAN COMBS moco_blhmawak (UR cross-bank general_normal)",
+   "input": "d+1+2",
+   "donor": "ur-char055",
+   "donor_move": "moco_blhmawak",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m237",
+   "input_slots": [
+    "d+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m237, maxDev 0.0058 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "u/f+1+2": {
+   "name": "STAN COMBS moco_brhmawak1 (UR cross-bank general_normal)",
+   "input": "u/f+1+2",
+   "donor": "ur-char055",
+   "donor_move": "moco_brhmawak1",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m240",
+   "input_slots": [
+    "u/f+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m240, maxDev 0.0042 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
   }
  },
  "strings": [
@@ -456,6 +534,17 @@
   "bank": "pmot055.ppk",
   "pack_path": "game/assets/anim/ur-char055/",
   "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
-  "down_reaction_clips": []
+  "down_reaction_clips": [],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 24,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }

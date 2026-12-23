@@ -637,6 +637,110 @@
    "ur_duration_s": 0.983,
    "name_proof": "root-stream identity vs motdatP31.bin record 33, maxDev 0.0195 mm",
    "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "f+1": {
+   "name": "WRECK PATTERSON cbco_tnuralp (UR cross-bank general_normal)",
+   "input": "f+1",
+   "donor": "ur-char031",
+   "donor_move": "cbco_tnuralp",
+   "donor_framed": false,
+   "startup": 0.167,
+   "active": 0.067,
+   "recovery": 0.433,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m123",
+   "input_slots": [
+    "f+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 40,
+   "ur_duration_s": 0.667,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m123, maxDev 0.0118 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "df+1": {
+   "name": "WRECK PATTERSON cbco_tnurarp (UR cross-bank general_normal)",
+   "input": "df+1",
+   "donor": "ur-char031",
+   "donor_move": "cbco_tnurarp",
+   "donor_framed": false,
+   "startup": 0.208,
+   "active": 0.083,
+   "recovery": 0.542,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m125",
+   "input_slots": [
+    "df+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 50,
+   "ur_duration_s": 0.833,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m125, maxDev 0.0097 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "f,f+1+2": {
+   "name": "WRECK PATTERSON moco_bllmawak (UR cross-bank general_normal)",
+   "input": "f,f+1+2",
+   "donor": "ur-char031",
+   "donor_move": "moco_bllmawak",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m238",
+   "input_slots": [
+    "f,f+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m238, maxDev 0.0135 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
+  },
+  "qcf+1+2": {
+   "name": "WRECK PATTERSON moco_brlmawak (UR cross-bank general_normal)",
+   "input": "qcf+1+2",
+   "donor": "ur-char031",
+   "donor_move": "moco_brlmawak",
+   "donor_framed": false,
+   "startup": 0.233,
+   "active": 0.093,
+   "recovery": 0.607,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:general_normal:ur_m241",
+   "input_slots": [
+    "qcf+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 56,
+   "ur_duration_s": 0.933,
+   "name_proof": "cross-bank root-stream identity vs general_normal ur_m241, maxDev 0.0105 mm (gate <=0.10); own-bank unproven — motion stored in shared UR general pool, NOT own pmot bank",
+   "wiring": "ur-461 lane 2026-12-23 cross-bank-proven general-pool mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data; playable when engine ur: tier lands (general packs already in game/assets/anim/)"
   }
  },
  "strings": [
@@ -669,6 +773,17 @@
   "down_reaction_clips": [
    "ur_m003",
    "ur_m004"
-  ]
+  ],
+  "state_slots_proven_crossbank": [
+   {
+    "slot": "weapon-stance/breath",
+    "name": "cbco_wp2h_kokyu01",
+    "anim_ref": "ur:general_weapon:ur_m033",
+    "frames": 80,
+    "proof": "cross-bank root-stream identity maxDev 0.0014 mm (gate <=0.10), motion in general_weapon pack held in game/assets/anim/"
+   }
+  ],
+  "unproven_clips_classified": 18,
+  "classification_manifest": "docs/anim/UR-461-CLASSIFICATION-20261223.json"
  }
 }

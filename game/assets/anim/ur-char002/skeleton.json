@@ -1,0 +1,210 @@
+{
+ "format": "wh-anim-skel/1",
+ "fps": 60,
+ "bank": "pmot002.ppk",
+ "donor": "ur-char002",
+ "root": "Root",
+ "root_rest_y": 1.061,
+ "tool": "tools/anim/ur_pack_bake.py (Urban Reign pmot bank -> canonical wh-anim)",
+ "note": "Canonical rest template; joint rest rotations identity; faces +Z, character left = +X. Motion = donor euler deltas expressed in canonical frame.",
+ "joints": [
+  {
+   "name": "Root",
+   "rest": [
+    0,
+    1.061,
+    0.011
+   ]
+  },
+  {
+   "name": "Hips",
+   "rest": [
+    0,
+    1.061,
+    0.011
+   ],
+   "parent": "Root"
+  },
+  {
+   "name": "Spine",
+   "rest": [
+    0,
+    1.156,
+    -0.002
+   ],
+   "parent": "Hips"
+  },
+  {
+   "name": "Chest",
+   "rest": [
+    0,
+    1.393,
+    -0.037
+   ],
+   "parent": "Spine"
+  },
+  {
+   "name": "Neck",
+   "rest": [
+    0,
+    1.536,
+    -0.058
+   ],
+   "parent": "Chest"
+  },
+  {
+   "name": "Head",
+   "rest": [
+    0,
+    1.569,
+    -0.055
+   ],
+   "parent": "Neck"
+  },
+  {
+   "name": "LeftShoulder",
+   "rest": [
+    0.068,
+    1.479,
+    -0.058
+   ],
+   "parent": "Chest"
+  },
+  {
+   "name": "LeftArm",
+   "rest": [
+    0.209,
+    1.479,
+    -0.057
+   ],
+   "parent": "LeftShoulder"
+  },
+  {
+   "name": "LeftForeArm",
+   "rest": [
+    0.44,
+    1.479,
+    -0.057
+   ],
+   "parent": "LeftArm"
+  },
+  {
+   "name": "LeftHand",
+   "rest": [
+    0.681,
+    1.479,
+    -0.057
+   ],
+   "parent": "LeftForeArm"
+  },
+  {
+   "name": "RightShoulder",
+   "rest": [
+    -0.068,
+    1.479,
+    -0.058
+   ],
+   "parent": "Chest"
+  },
+  {
+   "name": "RightArm",
+   "rest": [
+    -0.209,
+    1.479,
+    -0.059
+   ],
+   "parent": "RightShoulder"
+  },
+  {
+   "name": "RightForeArm",
+   "rest": [
+    -0.44,
+    1.479,
+    -0.059
+   ],
+   "parent": "RightArm"
+  },
+  {
+   "name": "RightHand",
+   "rest": [
+    -0.682,
+    1.479,
+    -0.059
+   ],
+   "parent": "RightForeArm"
+  },
+  {
+   "name": "LeftUpLeg",
+   "rest": [
+    0.098,
+    1.009,
+    0.001
+   ],
+   "parent": "Hips"
+  },
+  {
+   "name": "LeftLeg",
+   "rest": [
+    0.099,
+    0.575,
+    0.015
+   ],
+   "parent": "LeftUpLeg"
+  },
+  {
+   "name": "LeftFoot",
+   "rest": [
+    0.098,
+    0.132,
+    -0.028
+   ],
+   "parent": "LeftLeg"
+  },
+  {
+   "name": "LeftToeBase",
+   "rest": [
+    0.124,
+    0.014,
+    0.131
+   ],
+   "parent": "LeftFoot"
+  },
+  {
+   "name": "RightUpLeg",
+   "rest": [
+    -0.098,
+    1.009,
+    -0.001
+   ],
+   "parent": "Hips"
+  },
+  {
+   "name": "RightLeg",
+   "rest": [
+    -0.099,
+    0.576,
+    0.02
+   ],
+   "parent": "RightUpLeg"
+  },
+  {
+   "name": "RightFoot",
+   "rest": [
+    -0.098,
+    0.132,
+    -0.028
+   ],
+   "parent": "RightLeg"
+  },
+  {
+   "name": "RightToeBase",
+   "rest": [
+    -0.124,
+    0.014,
+    0.132
+   ],
+   "parent": "RightFoot"
+  }
+ ],
+ "foot_tip": {}
+}
