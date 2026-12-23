@@ -1,0 +1,51 @@
+{
+ "glb": "rin-tripo-fullres-rigged-v11.glb",
+ "bytes": 74804992,
+ "sha256": "2bc4fda68098f046503eea9d9e10a3bfd51b8128943bf3d55f10ca5fdf7abe45",
+ "base": "v10 (PR #2080); v10 lining = whole-head-shell copy scale0.995 jaw-weighted -> black phasing through back/under jaw on open",
+ "fix": "contained open-front oral bag, head-bound only, sized from measured head cross-sections; cavity-material faces + GNM sock/tongue/uvula preserved",
+ "bag": {
+  "center": [
+   0.365,
+   0.312,
+   0
+  ],
+  "radii": [
+   -0.035,
+   0.31,
+   0.065
+  ],
+  "verts": 82015,
+  "faces": 152600,
+  "bounds_min": [
+   -0.046,
+   0.28400000000000003,
+   -0.0653834119439125
+  ],
+  "bounds_max": [
+   0.08980759978294373,
+   0.3654833137989044,
+   0.06534545868635178
+  ]
+ },
+ "final_verify_white_leak": {
+  "rays": 4166105,
+  "occluded": 3970941,
+  "black": 181687,
+  "tongue": 2660,
+  "white_leak": 8372,
+  "hole": 8,
+  "other": 2437
+ },
+ "exterior_black_pixels": {
+  "back_jaw16": 57,
+  "back_jaw24": 72,
+  "back_low_l_jaw16": 45,
+  "back_low_l_jaw24": 349,
+  "back_high_jaw16": 0,
+  "back_high_jaw24": 17,
+  "side_jaw16": 3800,
+  "side_jaw24": 4459
+ },
+ "proof": "proof/mouth-v11/rin-mouth-v11-proof.png"
+}
