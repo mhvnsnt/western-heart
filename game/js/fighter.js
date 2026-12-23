@@ -63,6 +63,7 @@ import { applyMorphTargets } from './morph-apply.js';
 import { HandPoseBlender } from './handPoses.js';
 import { canonRootScale } from './canon-sizing.js';
 import { t8Frame, stunFromAdvantage } from './frame-tables.js';
+import { KusaregedoSprite } from './kusaregedo-sprite.js'; // Burger Yokai: real Kusaregedo sprite anims — Muse Cape
 import { hitWordFor, attackPhase, moveReach, PressBuffer,
   isPowerCrushMove, powerCrushAbsorbs, extenderKind, SCREW_SLUMP_STUN,
   TORNADO_BOUND_STUN, EXTENDER_LAND_STUN_FLOOR, WALL_SPLAT_MAX_HITS,
@@ -4502,6 +4503,12 @@ export class Fighter {
   update(dt, opponent) {
     this._opp = opponent;
     this.stateT += dt;
+    // Burger Yokai forms: overlay the real Kusaregedo sprite animation for
+    // sprite_anim moves (SSV frames warped onto SSVI timing). — Muse Cape
+    if (this.attack && this.attack.sprite_anim) {
+      if (!this._kusaregedo) { this._kusaregedo = new KusaregedoSprite(THREE); this.root.add(this._kusaregedo.mesh); }
+      this._kusaregedo.update(this.attack, this.stateT, this.facing || 1);
+    } else if (this._kusaregedo) this._kusaregedo.mesh.visible = false;
     this._clock = (this._clock || 0) + dt;
     // Drive the transformation cinematic timeline.
     if (this._cinematic && !this._cinematic.done) {

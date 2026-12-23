@@ -8,9 +8,9 @@ import fs from 'node:fs';
 const J = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const kits = [
   ['burger', 486, 0, 0],
-  ['burger-speed-demon', 488, 15, 3],
-  ['burger-the-mouth', 491, 17, 5],
-  ['burger-demon', 506, 34, 10],
+  ['burger-speed-demon', 493, 20, 3],
+  ['burger-the-mouth', 494, 20, 5],
+  ['burger-demon', 514, 42, 10],
 ];
 for (const [fid, rows, yokai, specials] of kits) {
   test(`${fid}: rows/yokai/specials/throws`, () => {
