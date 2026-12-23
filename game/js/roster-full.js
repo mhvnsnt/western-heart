@@ -10,8 +10,11 @@
 
 export const FULL_ROSTER = [
   // ——— THE NINE SOULS ———
-  { id: 'rin', name: 'RIN', title: 'The Protagonist Soul', base: 'Jin Kazama', moveset: 'demonio', model: 'demonio-a1', tintStrength: 0.6,
-    colors: { suit: 0x1a3a6b, trim: 0x9fd8ff }, style: 'Karate', archetype: 'Balanced' },
+  { id: 'rin', name: 'RIN', title: 'The Toll Is Due', base: 'Yoshimitsu', moveset: 'rin', model: 'rin-body', tintStrength: 0,
+    colors: { suit: 0xffffff, trim: 0x050505 }, style: 'Gate Toll / Equivalent Exchange', archetype: 'Trickster' },
+  // RIN (2026-12-22): owner Truth-silhouette model, NOT Jin (Jin belongs to Demonio).
+  // Best-fit base Yoshimitsu (yos): seated meditation stance, teleport, soul-drain toll,
+  // unorthodox trickster. Pack build from yos bank owed; see docs/RIN-TRUTH-MODEL-20261222.md.
   // BYOU (2026-12-14): his own body is the owner's Tripo lizard spirit ('lizard warrior 3d model', Tripo b4aeb404),
   // rigged 2026-11-29 and shipped only as release byou-model-20261129 (MANIFEST.md there); wired here. Moveset base
   // Wang Jinrei (owner 2026-11-06) is his own byou.json, not Demonio's. Byou is the SOUL; Zui is his vessel.
@@ -472,9 +475,17 @@ export const FULL_ROSTER = [
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Wreck Patterson — BF role "Wrecking Machine / Demolition Expert", T3 bank king, UR donor ur-char031. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-wreck-patterson', name: 'WRECK PATTERSON', title: 'Wrecking Machine / Demolition Expert', base: 'Wrecking Machine / Demolition', moveset: 'bf-wreck-patterson', model: 'bf-wreck-patterson', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Wrecking Machine / Demolition Expert', archetype: 'Power' },
-  // MADELYN (2026-11-09, owner order): wired bare — name + model only.
-  // Her canon is the owner's to write later; nothing invented here.
-  { id: 'madelyn', name: 'MADELYN', model: 'madelyn' },
+  // MADELYN (2026-11-09 wired bare; reclassified 2026-12-22, owner:
+  // "Madeline/Madelyn probably not on roster/fighter list/moveset;
+  // likely test character rig for morphs/bones/joints/keys").
+  // Evidence: sole entry with no base/moveset/title/colors/style/
+  // archetype, no moveset file or index entry, 170-joint deform-only
+  // rig with 153 morph targets (92 body + 61 face, assets.js) vs
+  // ~49-79 bones for fighters, absent from ROSTER.md/CANON.md.
+  // Kept as the morph/bone/joint/key test-rig reference, material
+  // intact; excluded from moveset/dynamic-clean denominators;
+  // selectable 84/84 unchanged (board item 7, owner Dec 22).
+  { id: 'madelyn', name: 'MADELYN', model: 'madelyn', testRig: true },
 ];
 
 /* Unknown / missing id -> a MODEL PENDING soul (no body, kept out of fights),

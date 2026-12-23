@@ -308,8 +308,18 @@ export function bankIdFor(charId, movesetId) {
     src = (info && info.anim_bank) || (info && info.t3_source) || null;
   } catch (e) { /* per-fighter movesets not loaded yet */ }
   if (!src) src = MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null;
-  if (!src) return null;
-  return Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, src) ? SOURCE_TO_BANK[src] : null;
+  const bank = src && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, src) ? SOURCE_TO_BANK[src] : null;
+  if (bank) return bank;
+  // OWN-BANK BIND (2026-12-22 roster rig lane): a fighter whose base
+  // has no decoded T3/TTT2 bank (burger/bob, purplerain/lee,
+  // negativo/negan) resolved null here, so _bindT3 returned early
+  // and their OWN Tekken 7 generic bank (OWN_SLOT_BANKS t7_bob /
+  // t7_lee / t7_negan, judged by eye 2026-11-10) could never layer
+  // over anything — stance/walk/light all missing in the roster
+  // gate. Their own base's T7 states ARE their bank: bind it
+  // directly. No proxy substitution; fighters without an own-slot
+  // bank still return null (zen stays unmapped above).
+  return ownSlotBankFor(charId);
 }
 
 /* OWN-SLOT BANKS (2026-11-07; owner: "ur using incorrect banks for some characters ... some should have fully one

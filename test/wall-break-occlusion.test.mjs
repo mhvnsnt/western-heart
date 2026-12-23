@@ -19,6 +19,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   fightCameraCenterX, fightCameraWallDistance, debrisFadeOpacity,
+  occlusionOpacityCap, pointSegmentDistance,
 } from '../game/js/fight-camera-math.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(root, p), 'utf8');
@@ -46,11 +47,26 @@ ok(debrisFadeOpacity(1.4, 1.4) === 1 && debrisFadeOpacity(0.7, 1.4) === 0.5,
   'glow fade window 1.4 s');
 const breaks = src('game/js/stagebreaks.js');
 ok(breaks.includes('debrisFadeOpacity(d.life)'), 'debris uses the fade');
-ok(breaks.includes('debrisFadeOpacity(minLife)'), 'shards use the fade');
+ok(breaks.includes('debrisFadeOpacity(minLife, 1.8)'), 'shards use the fade');
 ok(breaks.includes('def._glowT = 1.4') && breaks.includes('def._glow.visible = false'),
   'breach glow fades out and hides (not permanent)');
 ok(!breaks.includes('life / 0.6') && !breaks.includes('minLife / 0.6'),
   'old 0.6 s fade gone');
+// Camera-lane occlusion cap + smaller shards (re-capture frames
+// f00975/f01005: wall-sized slabs covered Tobi after the break).
+ok(occlusionOpacityCap(0) < 0.15, 'debris on camera lane fades to ghost');
+ok(occlusionOpacityCap(1.4) === 1 && occlusionOpacityCap(3) === 1,
+  'debris outside lane keeps life fade');
+ok(pointSegmentDistance(0, 1, 0, 0, 0, 7, 0, 0, 0) === 1,
+  'point-segment distance exact');
+ok(breaks.includes('occlusionOpacityCap') && breaks.includes('laneCap'),
+  'stagebreaks applies camera-lane cap to debris + shards');
+ok(breaks.includes('cells: 64'), 'wall shards smaller (64 cells, was 26 slabs)');
+const sceneSrc = src('game/js/scene.js');
+const stagesSrc = src('game/js/stages.js');
+ok(stagesSrc.includes('userData.occluder = true'), 'shrine pillars flagged occluder');
+ok(sceneSrc.includes('_occluders') && sceneSrc.includes('occlusionOpacityCap(d, 1.7)'),
+  'arena fades stage props in camera lane (pillar covered fighters f01575/f01600)');
 
 // Wiring: break extension reaches fighter clamp + game + camera.
 const game = src('game/js/game.js');

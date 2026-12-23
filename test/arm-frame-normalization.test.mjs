@@ -323,10 +323,12 @@ function buildRolledRig() {
 }
 
 test('negativo (T7 Negan stance) on a rolled-rest rig: no arm roll fires, every arm joint transfers exactly', async () => {
-  const clips = await T.loadT3Clips(THREE, 'bryan'); // his bound bank; loads the T7 stances bound to it
+  // 2026-12-22 own-bank bind: negativo's bank is t7_negan (was bryan proxy);
+  // applyT7Stance no-ops on bank mismatch, so the test must use his real bank.
+  const clips = await T.loadT3Clips(THREE, 't7_negan'); // his bound bank; loads the T7 stances bound to it
   const model = buildRolledRig();
-  let rc = T.retargetT3Clips(clips, 'bryan', model, THREE, 'negativo');
-  rc = T.applyT7Stance('negativo', 'bryan', rc, model, THREE, 'negativo');
+  let rc = T.retargetT3Clips(clips, 't7_negan', model, THREE, 'negativo');
+  rc = T.applyT7Stance('negativo', 't7_negan', rc, model, THREE, 'negativo');
   assert.ok(rc && rc.stance, 'T7 stance applied');
   const skel = JSON.parse(fs.readFileSync(join(ROOT, 'game/assets/anim/t7/negan/skeleton.json'), 'utf8'));
   const data = JSON.parse(fs.readFileSync(join(ROOT, 'game/assets/anim/t7/negan/stance.json'), 'utf8'));

@@ -17,7 +17,7 @@ const src = (f) => readFileSync(join(ROOT, f), 'utf8');
 const firstInt = (s) => { const m = String(s ?? '').match(/-?\d+/); return m ? +m[0] : null; };
 const EXE_SHA = '7f2b68727023ce9f4554b47f5442dad9dfb38c8a9b778f2aa758469e2c2d60ed';
 const FIGHTERS = [
-  { fighter: 'purplerain', base: 'lee', bank: 'jin', moveset: 'purplerain', stance: 'Le_sKAM00_' },
+  { fighter: 'purplerain', base: 'lee', bank: 't7_lee', moveset: 'purplerain', stance: 'Le_sKAM00_' },
   { fighter: 'chordz', base: 'lars', bank: 'jin', moveset: 'chordz', stance: 'La_sKAM00_' },
   { fighter: 'diablo', base: 'heihachi', bank: 'heihachi', moveset: 'diablo', stance: 'He_sKAM00_' },
   { fighter: 'skull', base: 'bryan', bank: 'bryan', moveset: 'skull', stance: 'Bx_sKAM00_', pack: 'moves.skull.pack.json' },
