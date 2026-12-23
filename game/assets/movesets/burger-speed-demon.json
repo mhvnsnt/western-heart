@@ -23,10 +23,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/2a",
       "input_slots": [
-        "1"
+        "1",
+        "1+4"
       ],
       "move_class": "strike",
-      "note": "Quick palm. Tick-throw setup into command grab."
+      "note": "Quick palm. Tick-throw setup into command grab.",
+      "wh_slot": "1+4"
     },
     "quick-flick": {
       "name": "Quick Flick",
@@ -43,10 +45,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/n5a",
       "input_slots": [
-        "d"
+        "d",
+        "d+1+4"
       ],
       "move_class": "strike",
-      "note": "Quick flick. Buffers command grab."
+      "note": "Quick flick. Buffers command grab.",
+      "wh_slot": "d+1+4"
     },
     "fat-poke": {
       "name": "Fat Poke",
@@ -63,10 +67,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5b",
       "input_slots": [
-        "2"
+        "2",
+        "f+2+3"
       ],
       "move_class": "strike",
-      "note": "Fat poke, very far reach for its speed."
+      "note": "Fat poke, very far reach for its speed.",
+      "wh_slot": "f+2+3"
     },
     "ground-slap": {
       "name": "Ground Slap",
@@ -83,10 +89,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5a",
       "input_slots": [
-        "d"
+        "d",
+        "d+2+3"
       ],
       "move_class": "strike",
-      "note": "Big slap to ground. Strong counter-poke."
+      "note": "Big slap to ground. Strong counter-poke.",
+      "wh_slot": "d+2+3"
     },
     "backflip": {
       "name": "Backflip",
@@ -123,10 +131,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/3d",
       "input_slots": [
-        "d/b"
+        "d/b",
+        "d/b+1+4"
       ],
       "move_class": "strike",
-      "note": "Long low-hitting tongue sweep. Unsafe on block."
+      "note": "Long low-hitting tongue sweep. Unsafe on block.",
+      "wh_slot": "d/b+1+4"
     },
     "overhead-leap": {
       "name": "Overhead Leap",
@@ -143,10 +153,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/4d",
       "input_slots": [
-        "f"
+        "f",
+        "b+2+3"
       ],
       "move_class": "strike",
-      "note": "Leaping overhead over lows. Whiff-cancels into grab fakeout."
+      "note": "Leaping overhead over lows. Whiff-cancels into grab fakeout.",
+      "wh_slot": "b+2+3"
     },
     "elbow-drop": {
       "name": "Elbow Drop",
@@ -163,10 +175,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/njb",
       "input_slots": [
-        "u/f"
+        "u/f",
+        "u/f+2+3"
       ],
       "move_class": "strike",
-      "note": "Air elbow drop. Long downward hitbox. Knockdown."
+      "note": "Air elbow drop. Long downward hitbox. Knockdown.",
+      "wh_slot": "u/f+2+3"
     },
     "demon-dash": {
       "name": "Demon Dash",
@@ -223,10 +237,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5d-(sped-up)",
       "input_slots": [
-        "4"
+        "4",
+        "f+1+4"
       ],
       "move_class": "strike",
-      "note": "Sluggish Boot at Speed Demon tempo. Still heavy."
+      "note": "Sluggish Boot at Speed Demon tempo. Still heavy.",
+      "wh_slot": "f+1+4"
     },
     "feral-rend": {
       "name": "Feral Rend",
@@ -243,10 +259,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/feral-hunger:-feral-rend",
       "input_slots": [
-        "3"
+        "3",
+        "1+4,4"
       ],
       "move_class": "string",
-      "note": "Wild clawing string."
+      "note": "Wild clawing string.",
+      "wh_slot": "1+4,4"
     },
     "1": {
       "name": "Jab",
@@ -540,7 +558,22 @@
       "note": "&lt;div class=&quot;plainlist&quot;&gt;; &lt;div; style=&quot;display: block; border-width: 0 0 0 0.5em; padding-left: 0.2em; border-style: solid;&quot;; class=&quot;movedata-icon border-blue homing&quot;; &gt;Homing&lt;",
       "throw": true,
       "isGrab": true,
-      "unblockable": true
+      "unblockable": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvLB2_00",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "Ft_Lnage00_n",
+        "front_receiver": "Ft_Lnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "1,4": {
       "name": "Course Sarat",
@@ -718,7 +751,22 @@
       "note": "&lt;div class=&quot;plainlist&quot;&gt;; &lt;div; style=&quot;display: block; border-width: 0 0 0 0.5em; padding-left: 0.2em; border-style: solid;&quot;; class=&quot;movedata-icon border-yellow floor-break&quot;; &gt;Flo",
       "throw": true,
       "isGrab": true,
-      "unblockable": true
+      "unblockable": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvRB2_00",
+        "attempt_key": "rotsm_518",
+        "requires": [],
+        "front_motion": "Ft_Rnage00_n",
+        "front_receiver": "Ft_Rnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "3": {
       "name": "BURGER (Speed Demon) 3",
@@ -15462,7 +15510,7 @@
       "input_slots": [
         "f+1+3"
       ],
-      "move_class": "strike",
+      "move_class": "throw",
       "t7_source": "t7chicken (dayhaysoos/t7chickenplus-graphql — TekkenBot-extracted T7 frame data)",
       "t7_move_id": "bob_269",
       "t7_command": "Approach enemy... f+1+3",
@@ -15475,7 +15523,23 @@
       "merge_source": "t7:bob_269",
       "recovery_estimated": "T7 data has no recovery column and T8 has no same-notation move: 30f",
       "knockdown": true,
-      "input_note": "Approach enemy..."
+      "input_note": "Approach enemy...",
+      "isGrab": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvLB2_00F",
+        "attempt_key": "common_710",
+        "requires": [],
+        "front_motion": "Ft_Lnage00_n",
+        "front_receiver": "Ft_Lnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "f+2+4": {
       "name": "Cooler Shaker",
@@ -15498,7 +15562,7 @@
       "input_slots": [
         "f+2+4"
       ],
-      "move_class": "strike",
+      "move_class": "throw",
       "t7_source": "t7chicken (dayhaysoos/t7chickenplus-graphql — TekkenBot-extracted T7 frame data)",
       "t7_move_id": "bob_270",
       "t7_command": "Approach enemy... f+2+4",
@@ -15511,7 +15575,23 @@
       "merge_source": "t7:bob_270",
       "recovery_estimated": "T7 data has no recovery column and T8 has no same-notation move: 30f",
       "knockdown": true,
-      "input_note": "Approach enemy..."
+      "input_note": "Approach enemy...",
+      "isGrab": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvRB2_00F",
+        "attempt_key": "common_20",
+        "requires": [],
+        "front_motion": "Ft_Rnage00_n",
+        "front_receiver": "Ft_Rnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "f,F+1+2": {
       "name": "Flying Cask",
@@ -16589,6 +16669,108 @@
       "soulGain": 12,
       "move_class": "strike",
       "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+    },
+    "dinner-s-coming-up~yokai": {
+      "name": "Dinner's Coming (Up)",
+      "input": "qcf+1+2",
+      "samsho_move": "Flying Head Butt (up)",
+      "samsho_input": "236AB",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 22,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/flying-head-butt-up",
+      "input_slots": [
+        "qcf+1+2"
+      ],
+      "move_class": "special",
+      "note": "Rips head off, flies FULLSCREEN diagonally up (anti-air), boomerangs back.",
+      "wh_name": "Dinner's Coming",
+      "projectile": true,
+      "angle": "up"
+    },
+    "dinner-s-coming-down~yokai": {
+      "name": "Dinner's Coming (Down)",
+      "input": "qcb+1+2",
+      "samsho_move": "Flying Head Butt (down)",
+      "samsho_input": "236AD",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 22,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/flying-head-butt-down",
+      "input_slots": [
+        "qcb+1+2"
+      ],
+      "move_class": "special",
+      "note": "Rips head off, flies FULLSCREEN diagonally down (ground control), boomerangs back.",
+      "wh_name": "Dinner's Coming",
+      "projectile": true,
+      "angle": "down"
+    },
+    "quick-snatch~yokai": {
+      "name": "Quick Snatch",
+      "input": "hcb+1+2",
+      "samsho_move": "Heretic Brand (speed)",
+      "samsho_input": "6428C",
+      "startup": 0.04,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 20,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/heretic-brand-speed",
+      "input_slots": [
+        "hcb+1+2"
+      ],
+      "move_class": "throw",
+      "note": "Faster weaker Heretic Brand. Speed Demon trades damage for speed. WH slot hcb+1+2 (was f+1+2, Bob row keeps it).",
+      "wh_name": "Quick Snatch",
+      "isGrab": true
+    },
+    "n,f,n,f+1+2~t7.throw": {
+      "name": "BOB T7 Ft_Cnage01_n (Thrmv_B1_01)",
+      "input": "n,f,n,f+1+2",
+      "startup": 0.2,
+      "active": 0.016666666666666666,
+      "recovery": 0.3,
+      "damage": 30.0,
+      "limb": "armR",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "t7:bob:throw/Thrmv_B1_01",
+      "input_slots": [
+        "n,f,n,f+1+2"
+      ],
+      "move_class": "throw",
+      "isGrab": true,
+      "note": "Bob T7 throw pair (bob-graph/throws/pairs.json).",
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "Thrmv_B1_01",
+        "attempt_key": "rotsm_519",
+        "requires": [],
+        "front_motion": "Ft_Cnage01_n",
+        "front_receiver": "Ft_Cnage01_y",
+        "front_damage": 30.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     }
   },
   "strings": [
@@ -17450,13 +17632,13 @@
       "wh_name": "Dinner's Coming"
     },
     {
-      "input": "f+1+2",
+      "input": "hcb+1+2",
       "name": "Quick Snatch",
       "samsho_move": "Heretic Brand (speed)",
       "samsho_input": "6428C",
       "damage": 20,
       "move_class": "throw",
-      "note": "Faster weaker Heretic Brand. Speed Demon trades damage for speed.",
+      "note": "Faster weaker Heretic Brand. Speed Demon trades damage for speed. WH slot hcb+1+2 (was f+1+2, Bob row keeps it).",
       "startup": 0.04,
       "wh_name": "Quick Snatch"
     },
@@ -17903,7 +18085,20 @@
     "f+1,2,1+2": "f+1,2,1+2~t7.bob",
     "f+1,3,3": "f+1,3,3~t7.bob",
     "b+2,b+1,1": "b+2,b+1,1~t7.bob",
-    "b+2,b+1,1,2": "b+2,b+1,1,2~t7.bob"
+    "b+2,b+1,1,2": "b+2,b+1,1,2~t7.bob",
+    "qcf+1+2": "dinner-s-coming-up~yokai",
+    "qcb+1+2": "dinner-s-coming-down~yokai",
+    "hcb+1+2": "quick-snatch~yokai",
+    "1+4": "quick-palm",
+    "d+1+4": "quick-flick",
+    "f+2+3": "fat-poke",
+    "d+2+3": "ground-slap",
+    "d/b+1+4": "tongue-sweep",
+    "b+2+3": "overhead-leap",
+    "u/f+2+3": "elbow-drop",
+    "f+1+4": "speed-boot",
+    "1+4,4": "feral-rend",
+    "n,f,n,f+1+2": "n,f,n,f+1+2~t7.throw"
   },
   "merge_sources": {
     "date": "2026-10-21",

@@ -23,10 +23,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5a",
       "input_slots": [
-        "d"
+        "d",
+        "d+2+3"
       ],
       "move_class": "strike",
-      "note": "Big slap to ground. Strong counter-poke."
+      "note": "Big slap to ground. Strong counter-poke.",
+      "wh_slot": "d+2+3"
     },
     "fat-poke": {
       "name": "Fat Poke",
@@ -43,10 +45,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5b",
       "input_slots": [
-        "2"
+        "2",
+        "f+2+3"
       ],
       "move_class": "strike",
-      "note": "Fat poke, very far reach for its speed."
+      "note": "Fat poke, very far reach for its speed.",
+      "wh_slot": "f+2+3"
     },
     "triple-ground-stab": {
       "name": "Triple Ground Stab",
@@ -83,10 +87,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/2a",
       "input_slots": [
-        "1"
+        "1",
+        "1+4"
       ],
       "move_class": "strike",
-      "note": "Quick palm. Tick-throw setup into command grab."
+      "note": "Quick palm. Tick-throw setup into command grab.",
+      "wh_slot": "1+4"
     },
     "quick-flick": {
       "name": "Quick Flick",
@@ -103,10 +109,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/n5a",
       "input_slots": [
-        "d"
+        "d",
+        "d+1+4"
       ],
       "move_class": "strike",
-      "note": "Quick flick. Buffers command grab."
+      "note": "Quick flick. Buffers command grab.",
+      "wh_slot": "d+1+4"
     },
     "low-sweep": {
       "name": "Low Sweep",
@@ -123,10 +131,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/2b",
       "input_slots": [
-        "d"
+        "d",
+        "f+1+4"
       ],
       "move_class": "strike",
-      "note": "Low-hitting sweep with good range."
+      "note": "Low-hitting sweep with good range.",
+      "wh_slot": "f+1+4"
     },
     "bone-uppercut": {
       "name": "Bone Uppercut",
@@ -143,10 +153,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/2c",
       "input_slots": [
-        "d/f"
+        "d/f",
+        "d/f+2+3"
       ],
       "move_class": "strike",
-      "note": "Swings arm-bone diagonally upward. Hitbox follows the arc. Anti-air."
+      "note": "Swings arm-bone diagonally upward. Hitbox follows the arc. Anti-air.",
+      "wh_slot": "d/f+2+3"
     },
     "huge-headbutt": {
       "name": "Huge Headbutt",
@@ -163,10 +175,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/n5c",
       "input_slots": [
-        "f"
+        "f",
+        "f+1+2+3"
       ],
       "move_class": "strike",
-      "note": "Huge headbutt. Great punish tool."
+      "note": "Huge headbutt. Great punish tool.",
+      "wh_slot": "f+1+2+3"
     },
     "spine-attack": {
       "name": "Spine Attack",
@@ -183,10 +197,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/n2c",
       "input_slots": [
-        "d"
+        "d",
+        "d+1+2+3"
       ],
       "move_class": "strike",
-      "note": "Attacks with his own spine. Faster AA that hits crouchers."
+      "note": "Attacks with his own spine. Faster AA that hits crouchers.",
+      "wh_slot": "d+1+2+3"
     },
     "sluggish-boot": {
       "name": "Sluggish Boot",
@@ -203,10 +219,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/5d",
       "input_slots": [
-        "4"
+        "4",
+        "b+1+4"
       ],
       "move_class": "strike",
-      "note": "Slow heavy kick. Heavy poke."
+      "note": "Slow heavy kick. Heavy poke.",
+      "wh_slot": "b+1+4"
     },
     "backflip": {
       "name": "Backflip",
@@ -243,10 +261,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/2d",
       "input_slots": [
-        "d/f"
+        "d/f",
+        "d/f+1+4"
       ],
       "move_class": "strike",
-      "note": "Upward lick. Niche anti-air."
+      "note": "Upward lick. Niche anti-air.",
+      "wh_slot": "d/f+1+4"
     },
     "tongue-sweep": {
       "name": "Tongue Sweep",
@@ -263,10 +283,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/3d",
       "input_slots": [
-        "d/b"
+        "d/b",
+        "d/b+1+4"
       ],
       "move_class": "strike",
-      "note": "Long low-hitting tongue sweep. Unsafe on block."
+      "note": "Long low-hitting tongue sweep. Unsafe on block.",
+      "wh_slot": "d/b+1+4"
     },
     "overhead-leap": {
       "name": "Overhead Leap",
@@ -283,10 +305,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/4d",
       "input_slots": [
-        "f"
+        "f",
+        "b+2+3"
       ],
       "move_class": "strike",
-      "note": "Leaping overhead over lows. Whiff-cancels into grab fakeout."
+      "note": "Leaping overhead over lows. Whiff-cancels into grab fakeout.",
+      "wh_slot": "b+2+3"
     },
     "elbow-drop": {
       "name": "Elbow Drop",
@@ -303,10 +327,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/njb",
       "input_slots": [
-        "u/f"
+        "u/f",
+        "u/f+2+3"
       ],
       "move_class": "strike",
-      "note": "Air elbow drop. Long downward hitbox. Knockdown."
+      "note": "Air elbow drop. Long downward hitbox. Knockdown.",
+      "wh_slot": "u/f+2+3"
     },
     "butt-drop": {
       "name": "Butt Drop",
@@ -323,10 +349,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/jd",
       "input_slots": [
-        "u"
+        "u",
+        "u+1+3+4"
       ],
       "move_class": "strike",
-      "note": "Crossup butt drop. Knockdown."
+      "note": "Crossup butt drop. Knockdown.",
+      "wh_slot": "u+1+3+4"
     },
     "demon-dash": {
       "name": "Demon Dash",
@@ -403,10 +431,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/the-mouth:-head-slam",
       "input_slots": [
-        "u/f"
+        "u/f",
+        "u/f+1+2+3"
       ],
       "move_class": "strike",
-      "note": "From The Mouth form. Overhead slam with the overgrown head."
+      "note": "From The Mouth form. Overhead slam with the overgrown head.",
+      "wh_slot": "u/f+1+2+3"
     },
     "hungry-eyes": {
       "name": "Hungry Eyes",
@@ -423,11 +453,13 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/getting-hungry:-hypnotic-stare",
       "input_slots": [
-        "b"
+        "b",
+        "b+1+2+3"
       ],
       "move_class": "special",
       "note": "From Getting Hungry form. Big-eyes stare, brief stun on counter hit.",
-      "stun": true
+      "stun": true,
+      "wh_slot": "b+1+2+3"
     },
     "feral-rend": {
       "name": "Feral Rend",
@@ -444,10 +476,12 @@
       "soulGain": 8,
       "anim_ref": "samsho:kusaregedo/feral-hunger:-feral-rend",
       "input_slots": [
-        "3"
+        "3",
+        "1+4,4"
       ],
       "move_class": "string",
-      "note": "From Feral Demonic Hunger form. Wild clawing string."
+      "note": "From Feral Demonic Hunger form. Wild clawing string.",
+      "wh_slot": "1+4,4"
     },
     "infinite-hunger": {
       "name": "INFINITE HUNGER",
@@ -786,7 +820,22 @@
       "note": "&lt;div class=&quot;plainlist&quot;&gt;; &lt;div; style=&quot;display: block; border-width: 0 0 0 0.5em; padding-left: 0.2em; border-style: solid;&quot;; class=&quot;movedata-icon border-blue homing&quot;; &gt;Homing&lt;",
       "throw": true,
       "isGrab": true,
-      "unblockable": true
+      "unblockable": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvLB2_00",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "Ft_Lnage00_n",
+        "front_receiver": "Ft_Lnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "1,4": {
       "name": "Course Sarat",
@@ -964,7 +1013,22 @@
       "note": "&lt;div class=&quot;plainlist&quot;&gt;; &lt;div; style=&quot;display: block; border-width: 0 0 0 0.5em; padding-left: 0.2em; border-style: solid;&quot;; class=&quot;movedata-icon border-yellow floor-break&quot;; &gt;Flo",
       "throw": true,
       "isGrab": true,
-      "unblockable": true
+      "unblockable": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvRB2_00",
+        "attempt_key": "rotsm_518",
+        "requires": [],
+        "front_motion": "Ft_Rnage00_n",
+        "front_receiver": "Ft_Rnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "3": {
       "name": "BURGER (Demon Mode) 3",
@@ -15708,7 +15772,7 @@
       "input_slots": [
         "f+1+3"
       ],
-      "move_class": "strike",
+      "move_class": "throw",
       "t7_source": "t7chicken (dayhaysoos/t7chickenplus-graphql — TekkenBot-extracted T7 frame data)",
       "t7_move_id": "bob_269",
       "t7_command": "Approach enemy... f+1+3",
@@ -15721,7 +15785,23 @@
       "merge_source": "t7:bob_269",
       "recovery_estimated": "T7 data has no recovery column and T8 has no same-notation move: 30f",
       "knockdown": true,
-      "input_note": "Approach enemy..."
+      "input_note": "Approach enemy...",
+      "isGrab": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvLB2_00F",
+        "attempt_key": "common_710",
+        "requires": [],
+        "front_motion": "Ft_Lnage00_n",
+        "front_receiver": "Ft_Lnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "f+2+4": {
       "name": "Cooler Shaker",
@@ -15744,7 +15824,7 @@
       "input_slots": [
         "f+2+4"
       ],
-      "move_class": "strike",
+      "move_class": "throw",
       "t7_source": "t7chicken (dayhaysoos/t7chickenplus-graphql — TekkenBot-extracted T7 frame data)",
       "t7_move_id": "bob_270",
       "t7_command": "Approach enemy... f+2+4",
@@ -15757,7 +15837,23 @@
       "merge_source": "t7:bob_270",
       "recovery_estimated": "T7 data has no recovery column and T8 has no same-notation move: 30f",
       "knockdown": true,
-      "input_note": "Approach enemy..."
+      "input_note": "Approach enemy...",
+      "isGrab": true,
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "ThrmvRB2_00F",
+        "attempt_key": "common_20",
+        "requires": [],
+        "front_motion": "Ft_Rnage00_n",
+        "front_receiver": "Ft_Rnage00_y",
+        "front_damage": 35.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     },
     "f,F+1+2": {
       "name": "Flying Cask",
@@ -16813,6 +16909,266 @@
       "soulGain": 12,
       "move_class": "strike",
       "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+    },
+    "mud-slap~yokai": {
+      "name": "Mud Slap",
+      "input": "hcb+2",
+      "samsho_move": "Doro Nage",
+      "samsho_input": "Doro Nage",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 9,
+      "limb": "body",
+      "heavy": false,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/doro-nage",
+      "input_slots": [
+        "hcb+2"
+      ],
+      "move_class": "special",
+      "note": "Tosses a ball of dirt at the opponent while laughing (Doro Nage).",
+      "wh_name": "Mud Slap",
+      "projectile": true
+    },
+    "belly-scuttle~yokai": {
+      "name": "Belly Scuttle",
+      "input": "hcf+3",
+      "samsho_move": "Flesh Raiser",
+      "samsho_input": "Nikumochiage",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 12,
+      "limb": "body",
+      "heavy": false,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/flesh-raiser",
+      "input_slots": [
+        "hcf+3"
+      ],
+      "move_class": "special",
+      "note": "Scuttles forward lifting his stomach (Nikumochiage). Advancing body check.",
+      "wh_name": "Belly Scuttle"
+    },
+    "infinite-feast~yokai": {
+      "name": "Infinite Feast",
+      "input": "f,f+1+2",
+      "samsho_move": "Heretic Brand",
+      "samsho_input": "6428C",
+      "startup": 0.05,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 30,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/heretic-brand",
+      "input_slots": [
+        "f,f+1+2"
+      ],
+      "move_class": "throw",
+      "note": "Long-range command grab (frame 3). Fixed damage. Bite HEALS Burger 5 HP (hunger theme).",
+      "wh_name": "Infinite Feast",
+      "heal": 5,
+      "isGrab": true
+    },
+    "starvation-s-end~yokai": {
+      "name": "Starvation's End",
+      "input": "b,b+1+2",
+      "samsho_move": "Heretic Hunt",
+      "samsho_input": "698741258AB",
+      "startup": 0.017,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 40,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/heretic-hunt",
+      "input_slots": [
+        "b,b+1+2"
+      ],
+      "move_class": "throw",
+      "note": "Super command grab (frame 1, inescapable after flash). Ends with DISARM. Rage move.",
+      "wh_name": "Starvation's End",
+      "disarm": true,
+      "rage": true,
+      "isGrab": true
+    },
+    "second-helping~yokai": {
+      "name": "Second Helping",
+      "input": "d,d/f+1+2",
+      "samsho_move": "Heretic Dinner",
+      "samsho_input": "236BC",
+      "startup": 0.05,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 18,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/heretic-dinner",
+      "input_slots": [
+        "d,d/f+1+2"
+      ],
+      "move_class": "throw",
+      "note": "Command grab, less damage, big frame advantage, guarantees pursuit/ground combo.",
+      "wh_name": "Second Helping",
+      "guarantees": "pursuit",
+      "isGrab": true
+    },
+    "dinner-s-coming-up~yokai": {
+      "name": "Dinner's Coming (Up)",
+      "input": "qcf+1+2",
+      "samsho_move": "Flying Head Butt (up)",
+      "samsho_input": "236AB",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 22,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/flying-head-butt-up",
+      "input_slots": [
+        "qcf+1+2"
+      ],
+      "move_class": "special",
+      "note": "Rips head off, flies FULLSCREEN diagonally up (anti-air), boomerangs back.",
+      "wh_name": "Dinner's Coming",
+      "projectile": true,
+      "angle": "up"
+    },
+    "dinner-s-coming-down~yokai": {
+      "name": "Dinner's Coming (Down)",
+      "input": "qcb+1+2",
+      "samsho_move": "Flying Head Butt (down)",
+      "samsho_input": "236AD",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 22,
+      "limb": "body",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/flying-head-butt-down",
+      "input_slots": [
+        "qcb+1+2"
+      ],
+      "move_class": "special",
+      "note": "Rips head off, flies FULLSCREEN diagonally down (ground control), boomerangs back.",
+      "wh_name": "Dinner's Coming",
+      "projectile": true,
+      "angle": "down"
+    },
+    "hungry-hands~yokai": {
+      "name": "Hungry Hands",
+      "input": "d,d+3+4",
+      "samsho_move": "Evil Spirit Summons",
+      "samsho_input": "236S",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 8,
+      "limb": "body",
+      "heavy": false,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/evil-spirit-summons",
+      "input_slots": [
+        "d,d+3+4"
+      ],
+      "move_class": "special",
+      "note": "Demonic hands erupt at opponent's position, grab feet, lock down. Burger's drag them toward his mouth (grab setup). Disables tech roll.",
+      "wh_name": "Hungry Hands",
+      "trap": true
+    },
+    "never-enough~yokai": {
+      "name": "Never Enough",
+      "input": "b,b+3+4",
+      "samsho_move": "Gastrorrhea",
+      "samsho_input": "214S",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 6,
+      "limb": "body",
+      "heavy": false,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/gastrorrhea",
+      "input_slots": [
+        "b,b+3+4"
+      ],
+      "move_class": "special",
+      "note": "Vomits PARALYZING puddle. Persistent wall: can't walk/run through. Core zone control.",
+      "wh_name": "Never Enough",
+      "zone": true,
+      "paralyze": true
+    },
+    "toy-transformation~yokai": {
+      "name": "Toy Transformation",
+      "input": "qcf,qcf+1+2+3+4",
+      "samsho_move": "Toy Transformation",
+      "samsho_input": "6464642E",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.35,
+      "damage": 0,
+      "limb": "body",
+      "heavy": false,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "samsho:kusaregedo/toy-transformation",
+      "input_slots": [
+        "qcf,qcf+1+2+3+4"
+      ],
+      "move_class": "special",
+      "note": "Kusaregedo's in-game transformation move. Bridge for Burger's form-shifting identity. WH slot qcf,qcf+1+2+3+4 (was 1+2+3+4, Bob row keeps it).",
+      "wh_name": "Toy Transformation",
+      "transform_bridge": true
+    },
+    "n,f,n,f+1+2~t7.throw": {
+      "name": "BOB T7 Ft_Cnage01_n (Thrmv_B1_01)",
+      "input": "n,f,n,f+1+2",
+      "startup": 0.2,
+      "active": 0.016666666666666666,
+      "recovery": 0.3,
+      "damage": 30.0,
+      "limb": "armR",
+      "heavy": true,
+      "knock": 5.0,
+      "soulGain": 8,
+      "anim_ref": "t7:bob:throw/Thrmv_B1_01",
+      "input_slots": [
+        "n,f,n,f+1+2"
+      ],
+      "move_class": "throw",
+      "isGrab": true,
+      "note": "Bob T7 throw pair (bob-graph/throws/pairs.json).",
+      "t7_throw": {
+        "table": "game/assets/anim/t7/bob-graph/throws/pairs.json",
+        "attempt": "Thrmv_B1_01",
+        "attempt_key": "rotsm_519",
+        "requires": [],
+        "front_motion": "Ft_Cnage01_n",
+        "front_receiver": "Ft_Cnage01_y",
+        "front_damage": 30.0,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     }
   },
   "strings": [
@@ -17656,6 +18012,27 @@
   ],
   "specials": [
     {
+      "input": "hcb+2",
+      "name": "Mud Slap",
+      "samsho_move": "Doro Nage",
+      "samsho_input": "Doro Nage",
+      "damage": 9,
+      "move_class": "special",
+      "note": "Tosses a ball of dirt at the opponent while laughing (Doro Nage).",
+      "projectile": true,
+      "wh_name": "Mud Slap"
+    },
+    {
+      "input": "hcf+3",
+      "name": "Belly Scuttle",
+      "samsho_move": "Flesh Raiser",
+      "samsho_input": "Nikumochiage",
+      "damage": 12,
+      "move_class": "special",
+      "note": "Scuttles forward lifting his stomach (Nikumochiage). Advancing body check.",
+      "wh_name": "Belly Scuttle"
+    },
+    {
       "input": "f,f+1+2",
       "name": "Infinite Feast",
       "samsho_move": "Heretic Brand",
@@ -17740,13 +18117,13 @@
       "wh_name": "Never Enough"
     },
     {
-      "input": "1+2+3+4",
+      "input": "qcf,qcf+1+2+3+4",
       "name": "Toy Transformation",
       "samsho_move": "Toy Transformation",
       "samsho_input": "6464642E",
       "damage": 0,
       "move_class": "special",
-      "note": "Kusaregedo's in-game transformation move. Bridge for Burger's form-shifting identity.",
+      "note": "Kusaregedo's in-game transformation move. Bridge for Burger's form-shifting identity. WH slot qcf,qcf+1+2+3+4 (was 1+2+3+4, Bob row keeps it).",
       "transform_bridge": true,
       "wh_name": "Toy Transformation"
     },
@@ -18196,7 +18573,35 @@
     "f+1,2,1+2": "f+1,2,1+2~t7.bob",
     "f+1,3,3": "f+1,3,3~t7.bob",
     "b+2,b+1,1": "b+2,b+1,1~t7.bob",
-    "b+2,b+1,1,2": "b+2,b+1,1,2~t7.bob"
+    "b+2,b+1,1,2": "b+2,b+1,1,2~t7.bob",
+    "hcb+2": "mud-slap~yokai",
+    "hcf+3": "belly-scuttle~yokai",
+    "f,f+1+2": "infinite-feast~yokai",
+    "b,b+1+2": "starvation-s-end~yokai",
+    "d,d/f+1+2": "second-helping~yokai",
+    "qcf+1+2": "dinner-s-coming-up~yokai",
+    "qcb+1+2": "dinner-s-coming-down~yokai",
+    "d,d+3+4": "hungry-hands~yokai",
+    "b,b+3+4": "never-enough~yokai",
+    "qcf,qcf+1+2+3+4": "toy-transformation~yokai",
+    "d+2+3": "ground-slap",
+    "f+2+3": "fat-poke",
+    "1+4": "quick-palm",
+    "d+1+4": "quick-flick",
+    "f+1+4": "low-sweep",
+    "d/f+2+3": "bone-uppercut",
+    "f+1+2+3": "huge-headbutt",
+    "d+1+2+3": "spine-attack",
+    "b+1+4": "sluggish-boot",
+    "d/f+1+4": "tongue-lick",
+    "d/b+1+4": "tongue-sweep",
+    "b+2+3": "overhead-leap",
+    "u/f+2+3": "elbow-drop",
+    "u+1+3+4": "butt-drop",
+    "u/f+1+2+3": "head-slam",
+    "b+1+2+3": "hungry-eyes",
+    "1+4,4": "feral-rend",
+    "n,f,n,f+1+2": "n,f,n,f+1+2~t7.throw"
   },
   "merge_sources": {
     "date": "2026-10-21",

@@ -981,6 +981,8 @@ export const T7_GRAPHS = {
   // charId: the T7 chara_id of the moveset owner, which requirement 217 reads at [player+0xD8] (exe). King = 2 in the
   // community chara-ID table (TekkenMovesetExtractor additionalReqDetails.py); Pantera runs King's own moveset.
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/', charId: 2 },
+  // Burger (all forms) <- Bob: bob-graph bank + throws (2026-12-23); charId unknown, requirement 217 reads null.
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/', charId: null },
 };
 const _t7graphs = {}; const _t7graphLoading = {};
 export function ensureT7Graph(fid, THREE, { fetchJson = fetchT7Json } = {}) {
