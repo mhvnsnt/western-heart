@@ -1,3 +1,7 @@
+# DRAFT SUGGESTIONS ONLY — NOT IN GAME (owner verdict 2026-12-22)
+> Repo suggestions only. Not roster/selectable; do not wire without explicit owner verdict. Art not liked by owner. Bases go to existing no-moveset characters best-fit by canon/bio instead. See docs/DRAFT-SUGGESTIONS-13-ORIGINALS-20261222.md.
+> — Muse Cape (draft-suggestions lane)
+
 # Western Heart — Base-assign lane C part 2: 6 NEW originals (2026-12-22)
 
 Owner direction: create NEW WH-universe characters on the baked-but-unassigned
@@ -25,7 +29,7 @@ board 84 roster / 15 baked unassigned / wired 36/50).
 | ZOFIA RENN (`zofia-renn`) | The Standing Law Soul | t7/nsd | Standing-Law Karate (stance karate) | **NO** | 2272 / 671/671 | 157 | 6 pairs (6 contact) |
 
 ## Wiring (safe, additive)
-- `game/js/roster-lane-c-originals.js` — `LANE_C_ORIGINALS` registry (model:null, selectable:false).
+- `docs/suggestions/lane-c-originals-registry.js` — DRAFT `LANE_C_ORIGINALS` registry (moved out of game/js/, imported by nothing) (model:null, selectable:false).
 - `test/base-assign-lane-c.test.mjs` — gate: 6 unique, banks exact, none selectable, knm/nsd frame-data flags.
 - Promotion path per fighter: build replacement model on bank skeleton → dynamic/rig gate →
   T7_MOVES join wiring under WH move names → stance/reel/fight showcase in-engine → owner verdict →

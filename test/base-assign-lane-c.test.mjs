@@ -1,6 +1,7 @@
+// DRAFT SUGGESTIONS gate: suggestions stay non-selectable, out of game.
 // Base-assign lane C part 2 gate. Run: node --test test/base-assign-lane-c.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { LANE_C_ORIGINALS, laneCSelectable } from '../game/js/roster-lane-c-originals.js';
+import { LANE_C_ORIGINALS, laneCSelectable } from '../docs/suggestions/lane-c-originals-registry.js';
 test('lane C: exactly 6 new originals, unique ids/banks', () => {
   assert.equal(LANE_C_ORIGINALS.length, 6);
   assert.equal(new Set(LANE_C_ORIGINALS.map(f=>f.id)).size, 6);

@@ -1,3 +1,6 @@
+/* DRAFT SUGGESTIONS ONLY — NOT IN GAME, NOT IMPORTED BY GAME CODE.
+   Moved out of game/js/ per owner verdict 2026-12-22. Do not wire.
+   — Muse Cape (draft-suggestions lane) */
 /* WESTERN HEART — Base-assign lane C part 2: NEW originals on baked t7 rig banks.
    Additive registry only. NOT in FULL_ROSTER, selectable:false until (a) replacement
    model built+rig-gated, (b) T7_MOVES wired per join rows, (c) owner verdict.
