@@ -9676,8 +9676,8 @@
    "label": "Ryuji Yamazaki+Rock",
    "source_game": "KOF XV + WWE",
    "rows_total": 129,
-   "rows_clip_mapped": 8,
-   "rows_unmapped": 121,
+   "rows_clip_mapped": 12,
+   "rows_unmapped": 117,
    "move_class": {
     "strike": 50,
     "throw": 20,
@@ -9819,7 +9819,7 @@
       "p2_fid": "37FB",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "d,d/b,d,d/b+1+2",
@@ -9841,15 +9841,21 @@
       "p2_fid": "3FDF",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "u/f+2",
      "name": "PEOPLE'S ELBOW",
      "move_class": "special",
      "anim_ref": "wh:ryuji-rock:sig:peoples-elbow",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_no_mercy_people_s_elbow",
+      "name": "nm_no_mercy_people_s_elbow",
+      "p1_fid": "40B3",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_no_mercy_people_s_elbow__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     },
     {
      "input": "f,f+2",
@@ -9887,7 +9893,7 @@
       "p2_fid": "37FB",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "f,f+1",
@@ -10629,7 +10635,7 @@
       "p2_fid": "37FB",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "peoples_elbow",
@@ -10643,7 +10649,7 @@
       "p2_fid": null,
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "peoples_elbow_air",
@@ -10705,7 +10711,7 @@
       "p2_fid": "37FB",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "peoples_elbow_nm",
@@ -10719,7 +10725,7 @@
       "p2_fid": null,
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "peoples_elbow_running_nm",
@@ -10734,8 +10740,14 @@
      "name": "ROCK TAUNT (NO MERCY)",
      "move_class": "special",
      "anim_ref": "mk:MK-4353",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_rock_01",
+      "name": "nm_rock_01",
+      "p1_fid": "4423",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_rock_01__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     },
     {
      "input": "rock_spinebuster_nm",
@@ -10749,25 +10761,42 @@
       "p2_fid": null,
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "rock_stomp_nm",
      "name": "ROCK STOMP (NO MERCY)",
      "move_class": "strike",
      "anim_ref": "mk:MK-3120",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_rock_stomp",
+      "name": "nm_rock_stomp",
+      "p1_fid": "3F81",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_rock_stomp__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     },
     {
      "input": "rock_spinning_ddt_nm",
      "name": "ROCK SPINNING DDT (NO MERCY)",
      "move_class": "throw",
      "anim_ref": "mk:MK-3659",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_rock_spinning_ddt",
+      "name": "nm_rock_spinning_ddt",
+      "p1_fid": "416D",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_rock_spinning_ddt__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     }
-   ]
+   ],
+   "bank": {
+    "id": "nomercy_rock",
+    "slots": "5 (light/medium/heavy/grab/intro)",
+    "live_bound": true
+   }
   },
   {
    "id": "koreshi",
@@ -19436,8 +19465,8 @@
    "label": "Cain Elias/Undertaker",
    "source_game": "WWE",
    "rows_total": 46,
-   "rows_clip_mapped": 6,
-   "rows_unmapped": 40,
+   "rows_clip_mapped": 8,
+   "rows_unmapped": 38,
    "move_class": {
     "strike": 19,
     "signature": 5,
@@ -19490,7 +19519,7 @@
       "p2_fid": "3819",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "f,f+1+2",
@@ -19504,7 +19533,7 @@
       "p2_fid": "36FC",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "b+1+2",
@@ -19518,7 +19547,7 @@
       "p2_fid": "3618",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "d+1+2",
@@ -19804,7 +19833,7 @@
       "p2_fid": "34EC",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "f+2+4",
@@ -19818,7 +19847,7 @@
       "p2_fid": "37A6",
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "1+3",
@@ -19832,25 +19861,42 @@
       "p2_fid": null,
       "held": "teardown/aki-n64/maps/nomercy-map.json + banks/nomercy/manifest.json + clips/nomercy/ converted clips"
      },
-     "status": "named No Mercy clip held, pair-loader wiring owed"
+     "status": "named No Mercy clip converted to own bank + pairs/ (null8-wire); live P2 pair playback owed"
     },
     {
      "input": "1+2+3+4_u1",
      "name": "Undertaker 01",
      "move_class": "throw",
      "anim_ref": "teardown/wwf-no-mercy/animations/clips/anim_43D4.npy",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_no_mercy_undertaker_01",
+      "name": "nm_no_mercy_undertaker_01",
+      "p1_fid": "43D4",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_no_mercy_undertaker_01__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     },
     {
      "input": "1+2+3+4_u2",
      "name": "Undertaker 02",
      "move_class": "throw",
      "anim_ref": "teardown/wwf-no-mercy/animations/clips/anim_4405.npy",
-     "clip": null,
-     "status": "no source clip held"
+     "clip": {
+      "map_key": "nm_no_mercy_undertaker_02",
+      "name": "nm_no_mercy_undertaker_02",
+      "p1_fid": "4405",
+      "p2_fid": null,
+      "held": "teardown/aki-n64/clips/nomercy/nm_no_mercy_undertaker_02__P1.json"
+     },
+     "status": "named No Mercy clip held, converted to own bank (null8-wire)"
     }
-   ]
+   ],
+   "bank": {
+    "id": "nomercy_undertaker",
+    "slots": "6 (light/medium/heavy/grab/intro/win)",
+    "live_bound": true
+   }
   },
   {
    "id": "bannon",
@@ -21063,11 +21109,22 @@
    ],
    "bank": {
     "id": "doa6_bass",
-    "slots_candidate": "13/20",
+    "slots_candidate": "16/20",
     "clips_held": 606,
-    "live_bound": false,
-    "reason": "candidate until in-engine eye proof"
+    "live_bound": true,
+    "reason": "FK eye proof null8-wire; missing block/intro/jumpBack/run*/sidestep*/win embedded"
    }
   }
- ]
+ ],
+ "wire_update": {
+  "date": "2026-12-23",
+  "lane": "null8-wire",
+  "rows_mapped_now": "77/2546",
+  "live_banks": [
+   "doa6_bass 16/20",
+   "nomercy_undertaker 6 slots",
+   "nomercy_rock 5 slots"
+  ],
+  "proof": "docs/proof/null8-wire-20261223.png"
+ }
 }

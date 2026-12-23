@@ -7,8 +7,7 @@ number->DOA-move mapping exists. Slot picks below are MEASURED
 kinematic candidates (loop seam, root travel, limb angular travel),
 never claimed as named DOA moves. Conversion: per-bone local delta
 from stance frame 0 (BAS00000), GTA->WH bone names, root axes
-(x lateral, y fwd, z up) -> WH (x left, y up, z fwd). Candidate bank:
-not live-bound until in-engine eye proof (OWN_SLOT_CANDIDATES pattern).
+(x lateral, y fwd, z up) -> WH (x left, y up, z fwd). Live-bound null8-wire 2026-12-23 after FK eye proof (16/20 slots).
 Rights: retail game motion, internal reference only; do not ship/sell.
 -- Muse Cape (explicit-null8 lane)
 """
@@ -30,11 +29,14 @@ PICKS = {  # slot: (clip, measured basis)
  'hit':       ('BAS/Normal/BAS00613_CMN', '44f root dy -1.32 knockback (DOA common reaction)'),
  'ko':        ('BAS/Normal/BAS00605_CMN', '79f ends root z -0.91 down (DOA common)'),
  'jumpUp':    ('BAS/Normal/BAS00643_CMN', '68f root z max +0.46 airborne (DOA common)'),
+ 'jumpFwd':   ('BAS/Normal/BAS00175_BAS', '67f seam 0.985, root dy +1.68 fwd, z max +0.246 airborne'),
+ 'crouch':    ('BAS/Normal/BAS00156_BAS', '46f root dy 0, z ends -0.251 (stand->crouch transition)'),
+ 'launch':    ('BAS/Normal/BAS00541_CMN', '83f z max +0.449 airborne, ends z -0.869 down (DOA common launched)'),
 }
 FILE = {'stance':'t3_neutral','crouchHold':'t3_crouch_hold','walkFwd':'t3_walk_fwd',
  'walkBack':'t3_walk_back','dash':'t3_dash_fwd','backdash':'t3_backdash','light':'t3_light',
  'medium':'t3_medium','heavy':'t3_heavy','grab':'t3_grab','hit':'t3_hit','ko':'t3_ko',
- 'jumpUp':'t3_jump_up'}
+ 'jumpUp':'t3_jump_up','jumpFwd':'t3_jump_fwd','crouch':'t3_crouch','launch':'t3_hit_launch'}
 BONE = {'Normal':'Root','Pelvis':'Hips','Spine 1':'Spine','Spine 2':'Chest','Neck':'Neck',
  'Head':'Head','Bip01 L Clavicle':'LeftShoulder','L UpperArm':'LeftArm','L ForeArm':'LeftForeArm',
  'L Hand':'LeftHand','Bip01 R Clavicle':'RightShoulder','R UpperArm':'RightArm',
@@ -82,7 +84,7 @@ def main():
      'clip':key,'measured_basis':basis,
      'conversion':'per-bone local delta from BAS00000 stance frame 0; GTA->WH bone names; root axes remapped',
      'rights':'retail game motion, internal reference only; not for redistribution/sale',
-     'status':'CANDIDATE measured slot pick, not a named DOA move; in-engine eye proof owed'}}
+     'status':'measured slot pick, not a named DOA move; live-bound null8-wire after FK eye proof'}}
   p = os.path.join(OUT, FILE[slot]+'.json')
   json.dump(out, open(p,'w'), separators=(',',':'))
   manifest[slot] = {'clip':key,'basis':basis,'frames':len(root_t),'file':FILE[slot]+'.json',
@@ -93,8 +95,8 @@ def main():
   'joints':[{'name':n,'parent':p,'rest':r} for n,p,r in JOINTS]}
  json.dump(skel, open(os.path.join(OUT,'skeleton.json'),'w'), indent=1)
  json.dump({'format':'wh-doa6-bass-bank/1','slots_wired_candidate':f"{len(PICKS)}/20",
-   'slots_missing':['block','crouch','intro','jumpBack','jumpFwd','launch','runA','runB','runStart','sidestepA','sidestepB','win'],
-   'slot_denominator_note':'13/20 lane-B convention; 13/25 T3_CLIP_DEFS actions',
+   'slots_missing':['block','intro','jumpBack','runA','runB','runStart','sidestepA','sidestepB','win'],'live_bound':True,'activation':'null8-wire 2026-12-23: FK eye proof docs/proof/null8-wire-20261223.png; missing slots fall to embedded, never generic',
+   'slot_denominator_note':'16/20 lane-B convention; 16/25 T3_CLIP_DEFS actions',
    'clips_held':len(clips),'picks':manifest}, open(os.path.join(OUT,'bank-manifest.json'),'w'), indent=1)
  print('baked',len(PICKS),'slots ->',OUT)
 

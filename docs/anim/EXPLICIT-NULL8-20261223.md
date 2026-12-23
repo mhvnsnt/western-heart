@@ -90,3 +90,43 @@ was introduced for anyone).
 Merge green-only, after #2039.
 
 — Muse Cape (explicit-null8 lane)
+
+## Null8-wire update (2026-12-23, stacked on #2047)
+
+**77/2546 rows mapped (was 71). Live-bound banks: 3 (was 0).**
+Proof: `docs/proof/null8-wire-20261223.png` (FK skeleton eye proof,
+not in-engine). No generic fallback, nothing invented.
+
+- **Vain Abel/Bass LIVE 16/20 slots** (57/63 rows slot-class): added
+  jumpFwd `BAS00175` (67f, dy +1.68, zmax +0.246, seam 0.985), crouch
+  `BAS00156` (46f, zend -0.251), launch `BAS00541_CMN` (83f, zmax
+  +0.449, zend -0.869). `FIGHTER_BANK.vainabel='doa6_bass'` +
+  `OWN_SLOT_BANKS`. Missing block/intro/jumpBack/run*/sidestep*/win:
+  no honest kinematic ID in 606 clips (lateral root only appears in
+  falls; no short guard-return; no fast loop; long clips ambiguous
+  show-vs-throw) — embedded fallback, never generic.
+- **Cain/Undertaker LIVE 8/46** (was 6): Undertaker 01 `43D4` +
+  02 `4405` rows mapped. Bank `nomercy_undertaker` 6 slots
+  (light=Undertaker Punch, medium=Last Ride, heavy=Chokeslam 01,
+  grab=Tombstone, intro/win=Undertaker 01/02 SHOW) converted by
+  `tools/anim/nomercy_bank_bake.py` (AKI pose joints -> shortest-arc
+  segment quats, FK mean err 0.064-0.081 m). 6 pair clips P1+P2 in
+  `pairs/` (Swinging Chokeslam P2 not held); live P2 pair playback owed.
+- **Ryuji/Rock LIVE 12/129** (was 8): People's Elbow u/f+2 duplicate,
+  Rock Taunt `4423`, Rock Stomp `3F81`, Rock Spinning DDT `416D`
+  mapped. Bank `nomercy_rock` 5 slots (light=Rock Punch,
+  medium=People's Elbow, heavy=Rock Spinebuster, grab=Rock Bottom,
+  intro=Rock 01 SHOW), FK err 0.071-0.144 m; pairs in `pairs/`.
+  Yamazaki KOF XV motion still owed.
+- **Charger/Blanka 0/203, Kronos/Zangief 0/900, Deathfang/Iori 0/98,
+  Koreshi/Kakashi 0/1080, Bannon/Jeffry 0/27 — unchanged, re-searched
+  2026-12-23**: free community material is models/poses only (SF6
+  Blanka/Zangief FBX rigs no motion; KOF XIV Iori XPS pose; VF5FS
+  Jeffry model; Storm decrypted-file dumps are third-party game data,
+  not pulled). Exact blockers: owner SF6 install motlist decode
+  (maxhorng/sf6-mod-viewer reads owner paks), owner KOF XV paks via
+  FModel, owner Storm CPKs xfbin `2kks`, owner VF5 R.E.V.O./US PAR
+  (Jeffry) or owner base call on UR char042 donor. No clip invented
+  or proxied for any of the five; explicit null retained.
+
+— Muse Cape (null8-wire lane)

@@ -1,0 +1,101 @@
+{
+ "format": "wh-nomercy-bank/1",
+ "bank": "nomercy_rock",
+ "live_bound": true,
+ "slots": {
+  "light": {
+   "clip": "nm_rock_punch",
+   "file": "t3_light.json",
+   "frames": 17,
+   "fk_mean_err_m": 0.0766,
+   "sha256": "50d9e3a1604e4f6660f3a3c55612aef9f58aa43fe5eec5035436529318a666eb"
+  },
+  "grab": {
+   "clip": "nm_no_mercy_rock_bottom",
+   "file": "t3_grab.json",
+   "frames": 70,
+   "fk_mean_err_m": 0.1031,
+   "sha256": "225f7aa3e569c128bdac4ecb828b42a999c601dd89e25b760452476e7cecc85f"
+  },
+  "heavy": {
+   "clip": "nm_rock_spinebuster",
+   "file": "t3_heavy.json",
+   "frames": 13,
+   "fk_mean_err_m": 0.0709,
+   "sha256": "701d79dc33c87ad0549032f09e6fe5c497bed4ebf05b1359049fee7c79e71a39"
+  },
+  "medium": {
+   "clip": "nm_no_mercy_people_s_elbow",
+   "file": "t3_medium.json",
+   "frames": 39,
+   "fk_mean_err_m": 0.1441,
+   "sha256": "271af549b9fe75cf29cf9b8f0f3371f8d85541c01a91e9097c14406372b07c16"
+  },
+  "intro": {
+   "clip": "nm_rock_01",
+   "file": "t3_stance.json",
+   "frames": 17,
+   "fk_mean_err_m": 0.0878,
+   "sha256": "f316228bb001719e1e542ed34a13aeaefa9e48eeff652aeeded03ee0d6004da6"
+  }
+ },
+ "pairs": {
+  "nm_no_mercy_rock_bottom": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_rock_bottom__P1.json",
+    "frames": 70,
+    "fk_mean_err_m": 0.1031
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_rock_bottom__P2.json",
+    "frames": 68,
+    "fk_mean_err_m": 0.1059
+   }
+  },
+  "nm_no_mercy_sharpshooter": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_sharpshooter__P1.json",
+    "frames": 58,
+    "fk_mean_err_m": 0.0886
+   },
+   "P2": {
+    "file": "pairs/nm_no_mercy_sharpshooter__P2.json",
+    "frames": 58,
+    "fk_mean_err_m": 0.1168
+   }
+  },
+  "nm_no_mercy_people_s_elbow": {
+   "P1": {
+    "file": "pairs/nm_no_mercy_people_s_elbow__P1.json",
+    "frames": 39,
+    "fk_mean_err_m": 0.1441
+   },
+   "P2": null
+  },
+  "nm_rock_spinebuster": {
+   "P1": {
+    "file": "pairs/nm_rock_spinebuster__P1.json",
+    "frames": 13,
+    "fk_mean_err_m": 0.0709
+   },
+   "P2": null
+  },
+  "nm_rock_stomp": {
+   "P1": {
+    "file": "pairs/nm_rock_stomp__P1.json",
+    "frames": 20,
+    "fk_mean_err_m": 0.0784
+   },
+   "P2": null
+  },
+  "nm_rock_spinning_ddt": {
+   "P1": {
+    "file": "pairs/nm_rock_spinning_ddt__P1.json",
+    "frames": 28,
+    "fk_mean_err_m": 0.1146
+   },
+   "P2": null
+  }
+ },
+ "missing_slots_note": "stance/walks/block/hit/ko etc not in named No Mercy set; embedded fallback, never generic"
+}
