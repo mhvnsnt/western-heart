@@ -375,10 +375,13 @@ export const ATTIRE_VARIANTS = {
     { model: 'bruno-attire1', label: 'ATTIRE 2 · TRIPO (UNRIGGED)' },
     { model: 'bruno', label: 'ATTIRE 3 · CLASSIC', src: 'source port (miguel)' },
   ],
-  // OWNER-MODEL-FIRST (t213u): owner Tripo Jade God leads; the Akuma-source dio.glb ladders back.
+  // SOURCE-MODEL-FIRST (owner 2026-12-23 14:22 CST: Dio extremely broken,
+  // pull the model/rig from the 3D game he comes from). Dio canon base is
+  // Street Fighter's Akuma as he appears in Tekken 7 (mrx, CANON.md:834).
+  // The source Akuma model+rig+weights now lead; Jade God ladders back, kept.
   'dio': [
-    { model: 'dio-attire1', label: 'ATTIRE 1 · JADE GOD (TRIPO)' },
-    { model: 'dio', label: 'ATTIRE 2 · CLASSIC', src: 'source port (akuma)' },
+    { model: 'dio', label: 'ATTIRE 1 · SOURCE AKUMA (T7 MRX)', src: 'source port (akuma)' },
+    { model: 'dio-attire1', label: 'ATTIRE 2 · JADE GOD (TRIPO)' },
   ],
   /* OWNER-MODEL-FIRST (owner t213u, 2026-10-23): NEGATIVO's own tribal
      Tripo models lead (roster/negativo/attires/attire{1,2}/source/manifest.json,
