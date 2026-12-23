@@ -99,9 +99,9 @@ export function cleanSkinWeights(model) {
         .multiply(mesh.bindMatrix);
       boneMats.set(tmpM.elements, i * 16);
     }
-    const sharpen = mode === 'sharpen' || mode === 'both' || mode === 'top2prune';
+    const sharpen = mode === 'sharpen' || mode === 'both' || mode === 'top2prune' || mode === 'top2sharpen';
     const prune = mode === 'prune' || mode === 'both' || mode === 'top2prune' || mode === 'smoothprune';
-    const top2 = mode === 'top2' || mode === 'top2prune' || mode === 'top1';
+    const top2 = mode === 'top2' || mode === 'top2prune' || mode === 'top1' || mode === 'top2sharpen';
     const topN = mode === 'top1' ? 1 : 2;
     const exp = (typeof process !== 'undefined' && process.env && +process.env.WH_SKIN_EXP) || 2;
     // Deferred apply: only meshes whose far-influence mass is
@@ -167,6 +167,10 @@ export function cleanSkinWeights(model) {
         const keep = [w0, w1, w2, w3].map((w) => { const k = w >= cut && kept < topN && w > 0; if (k) kept++; return k ? w : 0; });
         [w0, w1, w2, w3] = keep; changed = true;
       }
+      // top2sharpen (2026-12-23 A/B, Dio/Charger): keep top-2
+      // influences then sharpen them; top1 passed the edge gate
+      // but tore thin streaks in arena eye-check, plain sharpen
+      // regressed Burger. Default mode unchanged until gate+eye.
       if (sharpen && mode !== 'top2prune') { w0 **= exp; w1 **= exp; w2 **= exp; w3 **= exp; changed = true; }
       if (!changed) continue;
       const sum = w0 + w1 + w2 + w3;
