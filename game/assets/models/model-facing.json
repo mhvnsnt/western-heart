@@ -19,7 +19,7 @@
   "pantera": "+Z",
   "steve-fox": "+Z",
   "demonio": "+Z",
-  "diablo": "+Z",
+  "diablo": "-Z",
   "awa-pop": "+Z",
   "nightwolf": "+Z",
   "king-tyrant": "+Z",
@@ -69,9 +69,9 @@
   "vega": "+Z",
   "iori": "+Z",
   "deathfang": "+Z",
-  "dio-attire1": "+Z",
+  "dio-attire1": "-Z",
   "slice-attire1": "+X",
-  "waterfall": "+X",
+  "waterfall": "-Z",
   "koreshi": "-Z",
   "dorowani": "+Z",
   "demonio-a1": "+Z",
@@ -133,7 +133,14 @@
   "bf-jager": "+X",
   "bf-maime": "+X",
   "bf-tarzanian-devil": "+X",
-  "byou": "+X"
+  "byou": "+X",
+  "burger": "-Z",
+  "charger": "-Z",
+  "cain-elias": "+Z",
+  "michiko-attire1": "+Z",
+  "doc-frank-big": "+Z",
+  "mariposa-butterfly-default": "+Z",
+  "slice": "+Z"
  },
  "note_rigged": "Tripo statics rigged by tools/auto_rig/backends/gamerig_backend.py (--facing +X: every Tripo pull faces +X, read from rest renders docs/proof/claude-2026-10-20/rigging/statics_sheet_*.png) come out facing +Z.",
  "corrections": {
@@ -170,6 +177,7 @@
   "bf-wreck-patterson": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
   "bf-jager": "2026-11-11: unlisted -> +X. After tools/models/realign_mesh_to_skeleton.mjs --center-y (their meshes sat 0.949 m above the shared Brutal Fist skeleton), rest renders show the face at yaw 90 and the back at yaw 270, as for the other Brutal Fist models. Proof: docs/proof/2026-11-11/bf-facing/jager_tarzanian_realigned_rest_yaw90_yaw270.png.",
   "bf-tarzanian-devil": "2026-11-11: unlisted -> +X. After tools/models/realign_mesh_to_skeleton.mjs --center-y (their meshes sat 0.949 m above the shared Brutal Fist skeleton), rest renders show the face at yaw 90 and the back at yaw 270, as for the other Brutal Fist models. Proof: docs/proof/2026-11-11/bf-facing/jager_tarzanian_realigned_rest_yaw90_yaw270.png.",
-  "byou": "2026-12-14: new key, +X. Byou's own Tripo lizard body (release byou-model-20261129) faces +X per its rig MANIFEST ('Facing: +X'); confirmed by tools/anim/clay_render.mjs, whose front camera (+Z) showed his side and whose +X camera showed his face before this entry. Proof: docs/proof/2026-12-14/byou-wired/."
+  "byou": "2026-12-14: new key, +X. Byou's own Tripo lizard body (release byou-model-20261129) faces +X per its rig MANIFEST ('Facing: +X'); confirmed by tools/anim/clay_render.mjs, whose front camera (+Z) showed his side and whose +X camera showed his face before this entry. Proof: docs/proof/2026-12-14/byou-wired/.",
+  "fix43-refit-20261223": "Diablo/Koreshi/Burger/Waterfall/Charger meshes rotated Ry+90 into their -Z template skeleton space + segment-distance skin transfer + arm-pivot landmark refit (proof/fix43-refit/); mesh now faces -Z with skeleton, records set -Z (instance 180 turn presents +Z). Deathfang mesh Ry180 to +Z skeleton, record +Z kept. Missing records added per fix43 diagnosis. \u2014 Muse Cape"
  }
 }
