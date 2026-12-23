@@ -7,8 +7,8 @@
  "tekken_base": "jin",
  "donor": "ur-char022",
  "donor_moveset": "ur-char022.json",
- "proxy": true,
- "proxy_note": "Brutal Fist character pulled from Jay's own brutalfistgrokversiontenpointfive. Inputs in Tekken 7 notation; animations + full move-list data from Urban Reign / Urban Reign Redux donor ur-char022. BF frame data (frames @60fps) converted to WH seconds; BF damage not portable (BF HP 10000 vs WH 100) so WH damage is donor-sourced.",
+ "proxy": false,
+ "proxy_note": "Lane A 2026-12-23: attacks/grapples wired to OWN Urban Reign donor ur-char022 (pmot022.ppk) proven motions; T3 proxy jin retired. Stance/loco/block/hit slots: no proven UR name held — unproven candidates in docs/anim/UR-OWN-BANK-MANIFEST-20261223.json, gated on pack bake + render verify, never generic.",
  "variant": 1,
  "moves": {
   "1": {
@@ -329,6 +329,214 @@
    ],
    "move_class": "signature",
    "set": "FIGHT"
+  },
+  "f+1": {
+   "name": "CODY habx_dslhook (UR own ur-char022)",
+   "input": "f+1",
+   "donor": "ur-char022",
+   "donor_move": "habx_dslhook",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m008",
+   "input_slots": [
+    "f+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 72,
+   "ur_duration_s": 1.2,
+   "name_proof": "root-stream identity vs motdatP22.bin record 8, maxDev 0.0212 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "1+2": {
+   "name": "CODY itco_tp_sobfam_b (UR own ur-char022)",
+   "input": "1+2",
+   "donor": "ur-char022",
+   "donor_move": "itco_tp_sobfam_b",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 20,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m012",
+   "input_slots": [
+    "1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "special",
+   "ur_frames": 147,
+   "ur_duration_s": 2.45,
+   "name_proof": "root-stream identity vs motdatP22.bin record 13, maxDev 0.0246 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "df+1+2": {
+   "name": "CODY mobx_p5dan_f (UR own ur-char022)",
+   "input": "df+1+2",
+   "donor": "ur-char022",
+   "donor_move": "mobx_p5dan_f",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m017",
+   "input_slots": [
+    "df+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 151,
+   "ur_duration_s": 2.517,
+   "name_proof": "root-stream identity vs motdatP22.bin record 18, maxDev 0.0243 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "db+1+2": {
+   "name": "CODY moco_dvbboxp (UR own ur-char022)",
+   "input": "db+1+2",
+   "donor": "ur-char022",
+   "donor_move": "moco_dvbboxp",
+   "donor_framed": false,
+   "startup": 0.3,
+   "active": 0.12,
+   "recovery": 0.78,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m018",
+   "input_slots": [
+    "db+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 72,
+   "ur_duration_s": 1.2,
+   "name_proof": "root-stream identity vs motdatP22.bin record 24, maxDev 0.0327 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "d+1+2": {
+   "name": "CODY moco_dvboxp (UR own ur-char022)",
+   "input": "d+1+2",
+   "donor": "ur-char022",
+   "donor_move": "moco_dvboxp",
+   "donor_framed": false,
+   "startup": 0.296,
+   "active": 0.118,
+   "recovery": 0.769,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m021",
+   "input_slots": [
+    "d+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 71,
+   "ur_duration_s": 1.183,
+   "name_proof": "root-stream identity vs motdatP22.bin record 26, maxDev 0.0315 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "u/f+1+2": {
+   "name": "CODY moco_lreversp (UR own ur-char022)",
+   "input": "u/f+1+2",
+   "donor": "ur-char022",
+   "donor_move": "moco_lreversp",
+   "donor_framed": false,
+   "startup": 0.246,
+   "active": 0.098,
+   "recovery": 0.639,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m025",
+   "input_slots": [
+    "u/f+1+2"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike-unclassified-token",
+   "ur_frames": 59,
+   "ur_duration_s": 0.983,
+   "name_proof": "root-stream identity vs motdatP22.bin record 28, maxDev 0.0195 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "df+1": {
+   "name": "CODY moco_rbdhook (UR own ur-char022)",
+   "input": "df+1",
+   "donor": "ur-char022",
+   "donor_move": "moco_rbdhook",
+   "donor_framed": false,
+   "startup": 0.242,
+   "active": 0.097,
+   "recovery": 0.629,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m027",
+   "input_slots": [
+    "df+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 58,
+   "ur_duration_s": 0.967,
+   "name_proof": "root-stream identity vs motdatP22.bin record 29, maxDev 0.012 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
+  },
+  "d+1": {
+   "name": "CODY moco_stomachblow (UR own ur-char022)",
+   "input": "d+1",
+   "donor": "ur-char022",
+   "donor_move": "moco_stomachblow",
+   "donor_framed": false,
+   "startup": 0.237,
+   "active": 0.095,
+   "recovery": 0.617,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char022:ur_m030",
+   "input_slots": [
+    "d+1"
+   ],
+   "move_class": "strike",
+   "set": "FIGHT",
+   "ur_class": "strike",
+   "ur_frames": 57,
+   "ur_duration_s": 0.95,
+   "name_proof": "root-stream identity vs motdatP22.bin record 31, maxDev 0.0136 mm",
+   "wiring": "lane-a 2026-12-23 proven-name mapping; timing derived from clip duration, damage class tier — owner-tunable, not donor frame data"
   }
  },
  "strings": [
@@ -349,5 +557,17 @@
  "anim_set_lock": {
   "bank": "pmot022.ppk",
   "donor": "ur-char022"
+ },
+ "proxy_retired": "jin",
+ "anim_bank": "ur-char022",
+ "own_bank": {
+  "donor": "ur-char022",
+  "bank": "pmot022.ppk",
+  "pack_path": "game/assets/anim/ur-char022/",
+  "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
+  "down_reaction_clips": [
+   "ur_m004",
+   "ur_m005"
+  ]
  }
 }

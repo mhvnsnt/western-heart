@@ -7,8 +7,8 @@
  "tekken_base": "heihachi",
  "donor": "ur-char061",
  "donor_moveset": "ur-char061.json",
- "proxy": true,
- "proxy_note": "Brutal Fist character pulled from Jay's own brutalfistgrokversiontenpointfive. Inputs in Tekken 7 notation; animations + full move-list data from Urban Reign / Urban Reign Redux donor ur-char061. BF frame data (frames @60fps) converted to WH seconds; BF damage not portable (BF HP 10000 vs WH 100) so WH damage is donor-sourced.",
+ "proxy": false,
+ "proxy_note": "Lane A 2026-12-23: attacks/grapples wired to OWN Urban Reign donor ur-char061 (pmot061.ppk) proven motions; T3 proxy heihachi retired. Stance/loco/block/hit slots: no proven UR name held — unproven candidates in docs/anim/UR-OWN-BANK-MANIFEST-20261223.json, gated on pack bake + render verify, never generic.",
  "variant": 1,
  "moves": {
   "1": {
@@ -345,5 +345,14 @@
  "anim_set_lock": {
   "bank": "pmot061.ppk",
   "donor": "ur-char061"
+ },
+ "proxy_retired": "heihachi",
+ "anim_bank": "ur-char061",
+ "own_bank": {
+  "donor": "ur-char061",
+  "bank": "pmot061.ppk",
+  "pack_path": "game/assets/anim/ur-char061/",
+  "pack_status": "OWED bake from pmot bank (Batch1 link 4); until pack lands bound bank is null, never proxy",
+  "down_reaction_clips": []
  }
 }
