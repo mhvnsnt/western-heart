@@ -553,8 +553,18 @@ export const MODEL_URLS = {
   // the outfit was textureless described the stripped conversion, not
   // the source blend). model-rigged-nooutfit.glb stays on disk untouched
   // as the named no-outfit option from 2026-11-03.
-  megami: '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
-  'megami-attire1': '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
+  // MEGAMI UPDATED MODEL (owner 2026-12-23 14:21 CST: most recent Megami —
+  // afro, tattoos, different face, taller; stop using the old model).
+  // megami-final-combine-v2 (built 2026-11-20, verified 2026-11-23,
+  // staged 2026-11-26 on release megami-model-pieces-20261126, whole-GLB
+  // sha256 f464e6d7b7298f5603a79b78ae3ccd7b42647c8412dc570efc2be24ca9a6ba9d):
+  // V25 graft head/face + v25 neck + v5 body, afro v4 refit-final default
+  // hair, lashes v8, 14 tattoos, 470-joint Parvati rig + 21-joint afro
+  // skin. Served file is the gltfpack -cc -kn -km CDN pack of that exact
+  // GLB (35 MB, morphs preserved); the old model-rigged-cdn.glb stays in
+  // the repo untouched but is no longer served for Megami.
+  megami: '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
+  'megami-attire1': '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
   // MENAJERII (2026-10-23, SmutBase 6 pipeline fighters 5-6): SmutBase Vixen
   // commission intake (Injustice 2-based). In-repo build = meshopt-compressed
   // (41.7 MB, validated); intake original (629.7 MB) archived on release
