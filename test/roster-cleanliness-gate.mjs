@@ -35,7 +35,7 @@ export function summarize(results) {
 }
 
 if (process.argv.includes('--static')) {
-  const denom = JSON.parse(readFileSync(new URL('../denominators.json', import.meta.url), 'utf8'));
+  const denom = JSON.parse(readFileSync(new URL('../docs/roster-arena-denominators.json', import.meta.url), 'utf8'));
   if (denom.roster.fieldable_attire_denominator !== 159) process.exit(1);
   // Assertion self-test: a gate that cannot fail is not a gate.
   const clean = { skin:true, joints:65, clipAdvancing:true, boneDetMin:0.95, boneDetMax:1.05,

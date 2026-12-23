@@ -23,7 +23,7 @@ export function assertStage(s) {
 }
 
 if (process.argv.includes('--static')) {
-  const denom = JSON.parse(readFileSync(new URL('../denominators.json', import.meta.url), 'utf8'));
+  const denom = JSON.parse(readFileSync(new URL('../docs/roster-arena-denominators.json', import.meta.url), 'utf8'));
   console.log('arena denominator', denom.arena);
   if (denom.arena.crowd_ring_arenas !== CROWD_ARENAS.length) process.exit(1);
   const okStage = { id:'nm-raw', realAsset:true, network404s:[], crowdPresent:true, crowdAnimated:true, loadMs:800 };
