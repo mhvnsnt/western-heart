@@ -191,6 +191,7 @@ export const OVER_CAP_REMOTE_FIRST = new Set([
   'roster/chordz/attires/attire1/model-rigged.glb',
   'roster/panda/attires/attire1/source/aotsuki-a1-rigged.glb',
   'roster/silvertongue/attires/attire1/model-rigged.glb',
+  'roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb', // Megami final-combine-v2 pack, 35 MB (2026-12-23)
 ]);
 
 export function resolveAssetCandidates(url) {
