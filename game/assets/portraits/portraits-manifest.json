@@ -15,16 +15,13 @@
   },
   "rin": {
    "id": "rin",
-   "model": "demonio-a1",
-   "bones": 73,
-   "stance": true,
-   "stanceSource": "tekken-bank",
+   "model": "rin-body",
+   "bones": 20,
+   "stance": false,
+   "stanceSource": null,
    "framed": true,
-   "bank": "jin",
-   "armDeg": {
-    "L": 46,
-    "R": 44
-   }
+   "bank": "yos",
+   "note": "2026-12-23: #1999 replaced rin.png with Rin's own Truth body card; manifest still claimed demonio-a1/jin. Stance capture owed (v3 rebuild), listed in POSE-BLOCKERS. \u2014 Muse Cape"
   },
   "byou": {
    "id": "byou",
@@ -1083,8 +1080,8 @@
    "id": "madelyn",
    "model": "madelyn",
    "bones": 170,
-   "stance": true,
-   "stanceSource": "cmu-14_01",
+   "stance": false,
+   "stanceSource": null,
    "framed": true,
    "bank": null,
    "armDeg": {
@@ -1099,7 +1096,7 @@
    "stance": true,
    "stanceSource": "cmu-14_01",
    "framed": true,
-   "bank": null,
+   "bank": "king",
    "armDeg": {
     "L": 23,
     "R": 12
