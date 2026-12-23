@@ -302,9 +302,16 @@ export function bankIdFor(charId, movesetId) {
     'mariposa-monarch': 't7_zafina', mariposa: 't7_zafina', silvertongue: 't7_lili',
     samura1: 't7_jack7', rin: 't7_kunimitsu', chordz: 't7_lars', thor: 't7_ganryu',
     burger: 't7_bob',
-    // No own bank held yet: explicit null, never Jin (UR/Mokujin/Wang banks owed).
+    // No own bank held yet: explicit null, never Jin (Mokujin/Wang banks owed).
     byou: null, 'dxmmii-patchwork': null, dxmmii: null,
-    'bf-cody': null, 'bf-maime': null, 'bf-stan-combs': null, 'bf-tyneshia': null,
+    // Lane A: ALL 25 bf-* retire T3 proxy; own UR donor bank, pack bake owed, explicit null never generic. — Muse Cape
+    'bf-aaron-ruben': null, 'bf-brutus': null, 'bf-cipher': null, 'bf-cody': null,
+    'bf-echo': null, 'bf-edwin-kennedy': null, 'bf-el-toro-de-oro': null,
+    'bf-finxsse': null, 'bf-hall-nighter': null, 'bf-hollow': null, 'bf-jager': null,
+    'bf-kobra': null, 'bf-maime': null, 'bf-master-sensei': null, 'bf-onyx': null,
+    'bf-pablo': null, 'bf-stan-combs': null, 'bf-static': null, 'bf-stick-up': null,
+    'bf-tarzanian-devil': null, 'bf-titan': null, 'bf-triple-xxx': null,
+    'bf-tyneshia': null, 'bf-viper': null, 'bf-wreck-patterson': null,
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
