@@ -1,3 +1,5 @@
+PARTIAL — assignments recorded, 0 wired; wiring and frame-data gaps named below.
+
 # Western Heart — best-fit showcase (15 assignments)
 
 Media only, built from existing images. No repo writes in this lane.
