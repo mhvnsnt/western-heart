@@ -1,3 +1,5 @@
+PARTIAL — GLB in repo 0/1 (CDN/LFS route owed), Gigas retarget on new body 0/1, in-engine card/fight capture 0/1; base/ooze/rig landed as below.
+
 # Retsu — owner Tripo model pulled + rigged (2026-12-23)
 
 Source: owner share https://msapi.tripo3d.ai/s/c9H8jQj → project
@@ -57,3 +59,7 @@ Gigas retarget on new body 0/1, in-engine card/fight capture 0/1,
 owner transformation triggers owed.
 
 — Muse Cape
+
+## Proof files (verification record)
+- `docs/proof/retsu-base-ooze-proof.png` — base + black-liquid ooze proof panel.
+- `docs/proof/retsu-chest-ooze-zoom.png` — chest-mouth ooze zoom.

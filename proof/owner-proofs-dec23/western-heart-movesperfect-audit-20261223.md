@@ -1,3 +1,5 @@
+PARTIAL — good-trio moves audit with named still-owed items below; Charger/Dio/Burger owner-judged broken, not clean.
+
 # Moves-perfect audit — 2026-12-23
 
 Owner 2026-12-22 23:41/23:42 CST: run repo code; Pantera / Purple Rain /

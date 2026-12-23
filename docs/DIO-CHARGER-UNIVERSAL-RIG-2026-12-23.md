@@ -1,3 +1,5 @@
+PARTIAL — measurement results named below are not all the shipped default; Dio/Charger crush remains, SF6 Blanka clips held 0.
+
 # Dio / Charger continue + universal source-exact rig law (2026-12-23)
 
 ## Owner words verbatim
