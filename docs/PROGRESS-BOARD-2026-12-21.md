@@ -175,3 +175,37 @@ Item 6: menu-touch-e2e flow/rematch timeouts fixed at root
 buttons under touch pad) and CI green: flow menu -> select ->
 stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 6/6 wired, 6/6 proven (100%), same denominator.
+
+## MUGEN 3D pull update — 2026-12-22 (owner 18:01/18:02/18:04 CST)
+
+Owner orders verbatim in `docs/MUGEN3D-PULL-REGISTRY-2026-12-22.md` with
+machine registry `docs/mugen3d-registry-2026-12-22.json`, building on PR
+#1974 engines evaluation. **No board percentage moves**; approved material
+untouched (Pantera throws/rig floor, announcer chain DEFAULT, arena set).
+
+- **FightingEngine: NOT OUT.** Free release announced 2026-12-25 (official
+  video description; site says only "released for free soon"). Public
+  inventory pulled: site text, 2 official videos (tag battle Jin/Link/
+  Shenlong/Yugo; ZA WARUDO DIO), creator devlog systems (hitbox/pushbox,
+  frame advantage/directional evasion, reaction branches, air-combo
+  catch-height formula 75.8% fade, occlusion fading, weapon system,
+  camera-first arena dressing), forum/press metadata. No download/license/
+  source/import format public; discord invite not publicly retrievable
+  2026-12-22, not guessed. Dec 25 watch/pull/license/Pantera-pilot plan +
+  format assumptions A1–A6 named as assumptions in the doc.
+- **Other 3D MUGEN audited legitimate:** RETKON not out (alpha soon, watch
+  only, IP dumps struck); EF-12 out since 2013, commercial use permitted
+  no revenue share, free-demo method pull gated, no purchase; Ikemen GO
+  MIT out (2D + 3D glTF stages, systems reference); OpenKumite per #1974;
+  Rondos browser fan game coverage only. Nothing downloaded this lane.
+- **Reskin rule (owner 18:02):** models only reskinned into WH characters
+  as alternate attire with identity/moveset/rig fit evidence; candidate
+  table in doc (Jin→Rin/Demonio, King→Pantera/Yukihyō, Shenlong/Yugo/Link/
+  DIO studies, RETKON none), candidate-only, IP/license gate first.
+- **Unnamed systems (owner 18:04) named from WH files:** Heat=Soul Urge
+  `soulurge.js`, Rage `rage.js`, hit sparks `hitfx.js`, hitstop live table
+  + `hitstop-tekken-draft.js` DRAFT NOT WIRED owner decision owed, camera
+  `fight-camera-math.js`/`camdirector.js`, particles `gpu-particles.js`,
+  lighting `lighting-rig.js`, sound `audio.js`/`proc-audio.js`, UI
+  `ui-screen.js` etc. Gaps: slow-mo + KO visual chain (wire first), post
+  chain (arena eye gate), air-blend diff vs published formula.
