@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f4f4f6}#c{display:block}#lab{position:fixed;left:18px;top:14px;font:600 28px system-ui;color:#111;background:rgba(255,255,255,.82);padding:8px 14px;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head>
+<body><div id="lab"></div><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+import {MeshoptDecoder} from './meshopt_decoder.module.js';
+import {RoomEnvironment} from './RoomEnvironment.js';
+const q=new URLSearchParams(location.search);
+document.getElementById('lab').textContent=q.get('label')||'';
+const W=1200,H=1200;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H); renderer.setPixelRatio(1);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf4f4f6);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.9;
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(2,3,1.5); scene.add(key);
+const fill=new THREE.DirectionalLight(0xdfe8ff,0.5); fill.position.set(2,0.5,-2); scene.add(fill);
+const zoom=parseFloat(q.get('zoom')||'1'), cy=parseFloat(q.get('cy')||'0');
+const cam=new THREE.PerspectiveCamera(28,1,0.01,100);
+cam.position.set(2.35/zoom,cy+0.02,0); cam.lookAt(0,cy,0);
+const loader=new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf=await loader.loadAsync(q.get('file'));
+scene.add(gltf.scene);
+if(q.get('anim')){
+  const clip=gltf.animations.find(a=>a.name===q.get('anim'));
+  if(clip){const mx=new THREE.AnimationMixer(gltf.scene);const act=mx.clipAction(clip);act.play();mx.update(parseFloat(q.get('t')||'0.5'));}
+}
+// Tekken-style aura: NOT a coating. Fresnel rim shell expanded along normals
+// (flame noise scrolling upward, alpha only at silhouette edge) + rising
+// ember/smoke particles around the body. Body stays clean/visible.
+if(q.get('aura')){
+  let body=null; gltf.scene.traverse(o=>{if(o.isMesh&&!body)body=o;});
+  const auraMat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,side:THREE.FrontSide,blending:THREE.NormalBlending,
+    uniforms:{uTime:{value:parseFloat(q.get('t')||'0.5')}},
+    vertexShader:`varying vec3 vN;varying vec3 vW;varying float vY;
+      void main(){vec3 p=position+normal*0.012;vY=position.y;
+      vec4 w=modelMatrix*vec4(p,1.0);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);
+      gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`varying vec3 vN;varying vec3 vW;varying float vY;uniform float uTime;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+      void main(){vec3 V=normalize(cameraPosition-vW);
+        float fres=pow(1.0-abs(dot(normalize(vN),V)),2.6);
+        float flame=noise(vec2(atan(vW.z,vW.x)*6.0,vY*22.0-uTime*2.6));
+        flame*=0.55+0.45*noise(vec2(vW.z*40.0,vY*30.0-uTime*3.8));
+        float a=fres*smoothstep(0.25,0.85,flame)*0.85;
+        vec3 col=mix(vec3(0.015,0.0,0.03),vec3(0.30,0.05,0.55),fres*flame);
+        gl_FragColor=vec4(col,a);}`});
+  const shell=new THREE.Mesh(body.geometry,auraMat);
+  shell.skeleton=body.skeleton; shell.bindMatrix=body.bindMatrix;
+  // skinned shell shares skeleton via SkinnedMesh clone
+  const sk=new THREE.SkinnedMesh(body.geometry,auraMat);
+  if(body.skeleton){sk.add(body.skeleton.bones[0]);sk.bind(body.skeleton);}
+  sk.renderOrder=10; scene.add(sk);
+  // rising particles (smoke embers) around silhouette
+  const N=900,pos=new Float32Array(N*3),seed=new Float32Array(N);
+  let s=7; const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  for(let i=0;i<N;i++){const a=rnd()*Math.PI*2,r=0.10+rnd()*0.38;
+    pos[i*3]=Math.cos(a)*r*0.45;pos[i*3+1]=-0.5+rnd()*1.15;pos[i*3+2]=Math.sin(a)*r;seed[i]=rnd();}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pg.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+  const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+    uniforms:{uTime:{value:parseFloat(q.get('t')||'0.5')}},
+    vertexShader:`attribute float aSeed;uniform float uTime;varying float vA;
+      void main(){vec3 p=position;float cyc=fract(aSeed+uTime*0.14*(0.6+aSeed));
+      p.y=-0.5+cyc*1.25;p.x+=sin(uTime*2.0+aSeed*40.0)*0.02;p.z+=cos(uTime*1.7+aSeed*31.0)*0.02;
+      vA=(1.0-cyc)*smoothstep(0.0,0.15,cyc);
+      vec4 mv=modelViewMatrix*vec4(p,1.0);gl_PointSize=(3.0+aSeed*9.0)*(1.2/-mv.z);
+      gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`varying float vA;void main(){vec2 d=gl_PointCoord-0.5;
+      float a=smoothstep(0.5,0.05,length(d))*vA*0.55;
+      gl_FragColor=vec4(vec3(0.05,0.01,0.10),a);}`});
+  const pts=new THREE.Points(pg,pm);pts.renderOrder=11;scene.add(pts);
+}
+renderer.render(scene,cam);
+document.title='DONE';
+</script></body></html>
