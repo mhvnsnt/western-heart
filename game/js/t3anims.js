@@ -197,6 +197,14 @@ export const T3_BANKS = {
   bob_satsuma: 'assets/anim/t3/bob_satsuma/',
   zafina:     'assets/anim/t3/zafina/',
   emilie:     'assets/anim/t3/emilie/',
+  // Lane B all-anim-fix (2026-12-23): Baek + Wang TTT2 banks were on disk
+  // (Fill 3, docs/tech/ttt2-mota/join/FILL3-BANKS.md) but never registered,
+  // so Kevin (Baek) played Hwoarang and Byou (Wang) played Jin generic.
+  // Registering them lets fighter.js bind each fighter's OWN base bank
+  // (baek_doo_san 13/20 slots, wang 7/20; missing slots stay unbound --
+  // embedded/procedural, never another character's clips).
+  baek_doo_san: 'assets/anim/t3/baek_doo_san/',
+  wang:         'assets/anim/t3/wang/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -229,6 +237,9 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  // Lane B (2026-12-23): own-base source names for the proxy lane.
+  baek: 'baek_doo_san', wang: 'wang', christie: 'christie',
+  zafina: 'zafina', lili: 'emilie', emilie: 'emilie',
 };
 
 /**
