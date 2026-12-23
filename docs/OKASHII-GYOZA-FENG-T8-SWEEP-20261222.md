@@ -1,3 +1,5 @@
+PARTIAL — locks/registry/proof only; T8 extracted meshes/clips and Gyoza model not landed (gaps named below).
+
 # Okashii Gyoza = Feng Wei (all) + Tekken 8 sweep locks — 2026-12-22
 
 Owner locks (2026-12-22):
