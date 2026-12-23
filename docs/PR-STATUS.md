@@ -4,7 +4,7 @@
 
 **54 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 21 · ⏳ running: 1 · ⚔️ conflicted: 30** (also 🟠 blocked: 2 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 8 of 54 are drafts)
 
-_Generated 2026-12-23 16:44 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-23 16:45 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,11 +16,11 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2021](https://github.com/mhvnsnt/western-heart/pull/2021) Fix game-unit-tests sparse-checkout crashes (bestfit + leg_gate) [skip netlify] | ready | mhvnsnt / `fix/game-unit-sparse-guards-20261223` | `a746119` | `main` | ✅ | ⏳ | ⏳ | ⏳ | 6⏳ | mergeable (blocked) | 2026-12-23 16:44 UTC |
+| ⏳ running | [#2021](https://github.com/mhvnsnt/western-heart/pull/2021) Fix game-unit-tests sparse-checkout crashes (bestfit + leg_gate) [skip netlify] | ready | mhvnsnt / `fix/game-unit-sparse-guards-20261223` | `a746119` | `main` | ✅ | ✅ | ✅ | ⊘ | 5✅ 5⏳ | mergeable (unstable) | 2026-12-23 16:44 UTC |
 | 🟠 blocked | [#2017](https://github.com/mhvnsnt/western-heart/pull/2017) Data sweep synthesis + Skyrim/Nioh/Yakuza lane | ready | mhvnsnt / `data-sweep-synthesis-20261223` | `2efc19b` | `main` | ✅ | ⊘ | ✅ | ⊘ | 3✅ | mergeable (blocked) | 2026-12-23 16:09 UTC |
 | 🟠 blocked | [#2016](https://github.com/mhvnsnt/western-heart/pull/2016) Data sweep lane B: Urban Reign + Fire Pro/DOA4/Def Jam/No Mercy/WMXIX, F3 wired to bf stub | ready | mhvnsnt / `lane/data-sweep-b-urban-others-20261223` | `57a5225` | `main` | ✅ | ✅ | ⊘ | ⊘ | 2✅ | mergeable (blocked) | 2026-12-23 16:09 UTC |
 | 🔴 failing | [#2023](https://github.com/mhvnsnt/western-heart/pull/2023) Rin v3 rebuild: fully rigged jaw/cavity/separate teeth, FK crouch | ready | mhvnsnt / `rin-v3-rebuild-20261223` | `45206be` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 1❌ 4⏳ | mergeable (blocked) | 2026-12-23 16:15 UTC |
-| 🔴 failing | [#2022](https://github.com/mhvnsnt/western-heart/pull/2022) Def Jam converter+wire + Urban Reign 669 unmapped map (208 wired/461 blocked) [skip netlif | ready | mhvnsnt / `lane/defjam-ur-wire-20261223` | `39b574e` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 1❌ 3⏳ | mergeable (blocked) | 2026-12-23 16:13 UTC |
+| 🔴 failing | [#2022](https://github.com/mhvnsnt/western-heart/pull/2022) Def Jam converter+wire + Urban Reign 669 unmapped map (208 wired/461 blocked) [skip netlif | ready | mhvnsnt / `lane/defjam-ur-wire-20261223` | `39b574e` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-23 16:13 UTC |
 | 🔴 failing | [#2020](https://github.com/mhvnsnt/western-heart/pull/2020) Source-universe wire rest-of-list P0-P2: 28/43 system-wired, held/blocked exact [skip netl | ready | mhvnsnt / `lane/source-universe-wire-20261223` | `32fae8e` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 2❌ 1⏳ | mergeable (blocked) | 2026-12-23 16:11 UTC |
 | 🔴 failing | [#2019](https://github.com/mhvnsnt/western-heart/pull/2019) Wire-all: T8/Nioh/DOA source registry + duplicate split packs 481 rows [skip netlify] | ready | mhvnsnt / `wire-all-20261223` | `23155fe` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 2❌ 2⏳ | mergeable (blocked) | 2026-12-23 16:10 UTC |
 | 🔴 failing | [#2018](https://github.com/mhvnsnt/western-heart/pull/2018) Source universe: all games/sources worth pulling/wiring, P0-P2 priority [skip netlify] | ready | mhvnsnt / `source-universe-20261223` | `8270adb` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 1❌ 1⏳ | mergeable (blocked) | 2026-12-23 16:07 UTC |
