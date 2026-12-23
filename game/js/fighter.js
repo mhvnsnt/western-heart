@@ -292,6 +292,13 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-23 Scimitar/Shaheen: t3_source 'shaheen' has no SOURCE_TO_BANK entry
+    // and no own-slot bank, so bankIdFor returned null and _bindT3 returned early —
+    // his held Shaheen (arb) stance + 58-move/39-clip pack (T7_REST_POSES/T7_MOVES,
+    // bank 'jin', dir assets/anim/t7/arb/) could never load. Bind the jin skeleton
+    // bank those maps declare so the arb layer loads; generic slots stay jin-bank
+    // until a t7_shaheen generic bank is baked. — Muse Cape
+    scimitar: 'jin',
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
