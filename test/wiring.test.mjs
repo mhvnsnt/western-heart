@@ -29,6 +29,16 @@ t('two-hand grip lasts longer', () => { const a = new G.GrabHold(), b = new G.Gr
 t('throw impulse + leg leverage', () => { const g = new G.GrabHold(); g.grab('L', 1, 'legL'); const r = g.release({ x: 1, y: 0, z: 0 }, 10); assert.equal(r[0].impulse.x, 12.5); assert.ok(!g.holding()); });
 t('applyRelease hits bodies', () => { let hit = 0; assert.equal(G.applyRelease([{ target: 1, limb: 'torso', impulse: {} }], () => ({ applyImpulse: () => hit++ })), 1); assert.equal(hit, 1); });
 t('no invalid limb', () => assert.equal(new G.GrabHold().grab('L', 1, 'tail'), false));
+
+t('fp priority 100% chain always follows up', () => { const p = { priority: [{ trigger: '1', followUp: '1,2', pct: { low: 100, mid: 100, high: 100 } }] };
+  assert.equal(P.resolvePriority(p, '1', 0, () => .999), '1,2'); assert.equal(P.resolvePriority(p, '1', .9, () => .999), '1,2'); });
+t('fp priority 0% chain never follows up', () => { const p = { priority: [{ trigger: '1', followUp: '1,2', pct: { low: 0, mid: 0, high: 0 } }] };
+  assert.equal(P.resolvePriority(p, '1', 0, () => 0), null); assert.equal(P.resolvePriority(p, '2', 0, () => 0), null); });
+t('fp priority first wrestling batch wired', () => { for (const id of ['bannon', 'bf-el-toro-de-oro', 'bf-pablo', 'bf-finxsse', 'vainabel'])
+  assert.ok(P.resolvePersonality(id).priority.length > 0, id); assert.deepEqual(P.resolvePersonality('x').priority, []); });
+t('fp priority lane B stub roster wired', () => { const ids = ["bf-aaron-ruben", "bf-brutus", "bf-cipher", "bf-cody", "bf-echo", "bf-edwin-kennedy", "bf-hall-nighter", "bf-hollow", "bf-jager", "bf-kobra", "bf-maime", "bf-master-sensei", "bf-onyx", "bf-stan-combs", "bf-static", "bf-stick-up", "bf-tarzanian-devil", "bf-titan", "bf-triple-xxx", "bf-tyneshia", "bf-viper", "bf-wreck-patterson", "cainelias"];
+  for (const id of ids) assert.equal(P.resolvePersonality(id).priority.length, 2, id); });
+
 const pub = await C.loadPrivateParts(async () => ({ parts: [{ slot: 'head', glb: 'a.glb', canon: true }] }));
 assert.deepEqual(pub, []); n++;
 globalThis.__WH_PRIVATE_ASSETS = true;

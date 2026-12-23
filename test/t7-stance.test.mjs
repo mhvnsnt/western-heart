@@ -59,11 +59,11 @@ const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akum
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
-  burger: ['bryan', 'bob'], sakura: ['xiaoyu', 'xiaoyu'], sha: ['xiaoyu', 'xiaoyu'], phantom: ['yoshimitsu', 'yoshimitsu'],
+  burger: ['t7_bob', 'bob'], sakura: ['xiaoyu', 'xiaoyu'], sha: ['xiaoyu', 'xiaoyu'], phantom: ['yoshimitsu', 'yoshimitsu'],
   gyou: ['paul', 'paul'], tobi: ['hwoarang', 'hwoarang'], gashadokuro: ['kuma', 'kuma'], aotsuki: ['kuma', 'panda'],
   nightwolf: ['julia', 'julia'],
-  // proxy-bank fighters (moveset t3_source jin / jin / bryan) on their own bases' stances
-  purplerain: ['jin', 'lee'], chordz: ['jin', 'lars'], negativo: ['bryan', 'negan'],
+  // own-bank fighters (2026-12-22 own-bank bind: burger t7_bob, purplerain t7_lee, negativo t7_negan; chordz still jin proxy) on their own bases' stances
+  purplerain: ['t7_lee', 'lee'], chordz: ['jin', 'lars'], negativo: ['t7_negan', 'negan'],
   // 2026-11-03: Pond and Ryusan on their OWN T7-sourced banks (no proxy, no other character's clips)
   pond: ['raven', 'raven'], ryusan: ['luckychloe', 'luckychloe'],
   // 2026-11-10: Thor (canon: "Built on Ganryu's sumo frame") on his bound Bryan bank, in Ganryu's own stance
