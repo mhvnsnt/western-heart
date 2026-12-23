@@ -4,7 +4,7 @@
 
 **38 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 15 · ⏳ running: 0 · ⚔️ conflicted: 23** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 38 are drafts)
 
-_Generated 2026-12-23 00:59 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-23 01:00 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 failing | [#1993](https://github.com/mhvnsnt/western-heart/pull/1993) Roster clean proof pack 2026-12-22: 19/83 = 22.9% shown (video + contact sheets + knockdow | ready | mhvnsnt / `lane/roster-clean-proof-20261222` | `a9dc1ea` | `main` | ✅ | ⏳ | ✅ | ❌ | 4✅ 6⏳ | mergeable (blocked) | 2026-12-23 00:58 UTC |
+| 🔴 failing | [#1993](https://github.com/mhvnsnt/western-heart/pull/1993) Roster clean proof pack 2026-12-22: 19/83 = 22.9% shown (video + contact sheets + knockdow | ready | mhvnsnt / `lane/roster-clean-proof-20261222` | `a9dc1ea` | `main` | ✅ | ✅ | ✅ | ❌ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-23 01:00 UTC |
 | 🔴 failing | [#1992](https://github.com/mhvnsnt/western-heart/pull/1992) Kumite game.js integration + knockdown/getup/movement audit Dec22 | ready | mhvnsnt / `wh-kumite-integrate-knockdown-dec22` | `4dd8757` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 1❌ 3⏳ | mergeable (blocked) | 2026-12-23 00:51 UTC |
 | 🔴 failing | [#1991](https://github.com/mhvnsnt/western-heart/pull/1991) Western Heart MUGEN 3D pull Dec22 (supersedes #1986): FightingEngine/RETKON/EF-12/Ikemen + | ready | mhvnsnt / `lane/mugen3d-pull-20261222b` | `ae3a1e1` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-23 00:51 UTC |
 | 🔴 failing | [#1990](https://github.com/mhvnsnt/western-heart/pull/1990) Base-assign lane C part2: 6 NEW WH originals (knm/leo/mar/kaz/mrz/nsd) | ready | mhvnsnt / `base-assign-lane-c-part2-20261222` | `ad324ed` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-23 00:35 UTC |
