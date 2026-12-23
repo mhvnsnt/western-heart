@@ -1,0 +1,5 @@
+# Broken select cards/rigs — 43 fighters diagnosis + facing fix (2026-12-22)
+Groups A-E before/after contact sheets in proof/fix43-cards/. AFTER = corrected yaw/reframe/rest render/fix-spec projection, NOT in-engine bank-stance recapture. Recapture owed after rig refits + gate pass. Repo clone flagged execution-risk; no repo code executed.
+Applied now: model-facing.json corrections diablo/koreshi/burger +X, dio-attire1 -Z, slice +Z, add cain-elias/michiko-attire1/doc-frank-big/mariposa-butterfly-default +Z.
+Not applied (needs re-rig/skin transfer first): Charger +X mesh/-Z skeleton, Deathfang -Z mesh/+Z skeleton (head twisted, fight rig same), Diablo/Koreshi/Burger/Waterfall 90deg mesh-rig split, bf template unfitted (sheet7+batch1), Maime identity pivots, Jager skeleton 0.93m below mesh, Phantom breast/.001 weights, Retsu shoulder/hand, Demonio spine S-curve T7 exempt, Megami current model card + jun scale, Dorowani gon proportions, Mariposa descriptive bone names unframed, fit-gate intrinsic cap heihachi/yoshimitsu >0.6 rejects bank stance any rig, log why/facingYaw/swapLR.
+— Muse Cape (fix43 lane)

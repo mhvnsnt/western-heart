@@ -169,6 +169,24 @@ for (const [key, url] of OWNER_OUTFIT_RULE_EXEMPT) {
   if (outfitLeft) continue;
   r.ok = true; r.ownerOutfitRule = true; ownerOutfitRule.push(key);
 }
+// AUTHORED SILHOUETTE EXEMPTION (2026-12-23): Rin is the Truth silhouette
+// (FMA) — a featureless white body by canon, material
+// "rin_white_silhouette" with authored factor [1,1,1,1] and no texture by
+// design. The audit reads factor-white as untextured-default. An
+// untextured-only failure on exactly this key at exactly this URL is
+// therefore expected, not broken. Missing/placeholder never exempted.
+// Owner rejected v2 quality; v3 rebuild will re-audit at its URL.
+const AUTHORED_SILHOUETTE_EXEMPT = new Map([
+  ['rin-body', 'assets/models/rin-body-v2.glb'],
+]);
+for (const [key, url] of AUTHORED_SILHOUETTE_EXEMPT) {
+  const r = results[key];
+  if (!r || r.ok || r.error) continue;
+  if (r.url !== url) continue;
+  if (r.counts.missing === 0 && r.counts.placeholder === 0 && r.counts.untextured > 0) {
+    r.ok = true; r.authoredSilhouette = true;
+  }
+}
 const failing = Object.keys(results).filter(k => !results[k].ok).sort();
 const statusPath = path.join(root, 'game/js/material-status.js');
 const readStatus = () => { const t = fs.readFileSync(statusPath, 'utf8'); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };

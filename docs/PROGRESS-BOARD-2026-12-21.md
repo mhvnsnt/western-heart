@@ -175,3 +175,24 @@ Item 6: menu-touch-e2e flow/rematch timeouts fixed at root
 buttons under touch pad) and CI green: flow menu -> select ->
 stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 6/6 wired, 6/6 proven (100%), same denominator.
+
+## OpenKumite wire-in — 2026-12-22 (owner 18:01/18:02/18:04 CST)
+
+Owner verbatim: "go get all OpenKumite/MUGEN3D/Tekken7/8/everything mentioned, pull in wire up"; models only as reskinned WH alternate attire with registry fit evidence, no random dumping; "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name". OpenKumite v0.11.0 MIT pulled/audited (sim/hitbox/rollback/converter/cross-fight); wired additive `game/js/kumite-core.js` 6/14 systems here (deterministic 60Hz tick, checksum/snapshot, input replay, rollback, hitbox volumes, Heat, hitstop, KO slow-mo) + 8/14 event-only to existing WH presentation; game.js integration 0/1 next gate. Doc `docs/OPENKUMITE-WIRE-2026-12-22.md`, registry `docs/openkumite-wire-registry-2026-12-22.json`, proof `proof/openkumite-wire-dec22/`. No percentage moves: announcer 100% chain DEFAULT, arena 49/49, roster 84/84 selectable, dynamic-clean 19/83, Pantera throws untouched.
+
+## FightingEngine Dec 25 prep + OpenKumite remaining — 2026-12-22 evening
+
+Prep pack `docs/FIGHTINGENGINE-DEC25-PREP-2026-12-22.md` + registry
+`docs/fightingengine-dec25-registry-2026-12-22.json` (basis main `7045bd25`).
+FightingEngine re-checked ~20:33 CST: **still not out**, free release
+announced 2026-12-25, no download/license/source/import format public;
+demo-vs-full-engine wording discrepancy named for release-day resolution.
+License-first pull plan, Pantera-only pilot gates (rig/stance/walk/one paired
+throw vs contacts reel/moveset stub/announcer stub/one arena stage), and
+roster/moves/announcer/arena import plan are locked in the pack; WH build
+untouched, approved material untouched. OpenKumite remaining audit: on main
+kumite-core wired-here 6/14 + event-only 8/14, game.js integration 0/1;
+open PR #1992 carries integration 1/1 shadow + consumers 4/4 (merge = next
+main-truth change), then lighting/sound/UI/aura consumers, replay-shot
+director, WebRTC; converter/cross-fight deliberately not wired.
+**No board percentage moves on prep.**
