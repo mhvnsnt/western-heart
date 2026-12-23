@@ -28,7 +28,7 @@ export const FULL_ROSTER = [
   // sha.json is KEPT until the single-fighter load is verified.
   { id: 'kai', name: 'KAI', title: 'The Sea Soul', base: 'Eddy Gordo', moveset: 'demonio', model: 'kai-body', tintStrength: 0.25,
     colors: { suit: 0x1a4a6b, trim: 0x3a8acc }, style: 'Capoeira', archetype: 'Rushdown' },
-  { id: 'retsu', name: 'RETSU', title: 'The Violent Soul', base: 'Bryan Fury', moveset: 'bryan', model: 'retsu-body', tintStrength: 0.25,
+  { id: 'retsu', name: 'RETSU', title: 'The Violent Soul', base: 'Gigas', moveset: 'gigas', model: 'retsu-body', tintStrength: 0.25,
     colors: { suit: 0x3a1a1a, trim: 0xcc2222 }, style: 'Kickboxing', archetype: 'Rushdown' },
   // ZEN base corrected 2026-11-20 (owner decision 2026-10-24,
   // docs/decisions/2026-10-24-zen-base-decision.md): Eleven/Twelve ->
