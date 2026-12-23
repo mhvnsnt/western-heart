@@ -229,7 +229,7 @@ export const SOURCE_TO_BANK = {
   eddy: 'eddy', julia: 'julia', anna: 'anna',
   bosconovitch: 'bosconovitch', heihachi: 'heihachi',
   armorking: 'armorking', 'armor-king': 'armorking',
-  ogre: 'ogre', kuma: 'kuma', panda: 'kuma', gon: 'gon', law: 'law', forestlaw: 'forestlaw',
+  ogre: 'ogre', kuma: 't7_kuma', panda: 't7_panda', christie: 'christie', // canon Kuma->Gashadokuro Panda->Aotsuki Christie->Star direct, no shared kuma/eddy gon: 'gon', law: 'law', forestlaw: 'forestlaw',
   raven: 'raven', luckychloe: 'luckychloe', akuma: 'akuma',
   roger: 'roger', jun: 'jun',
   // VF5 Dural (Zen's 3D base, owner 2026-10-24/28): zen.json moves name t3_source 'dural'. The bank
@@ -740,8 +740,8 @@ export const T7_STANCES = {
   // (common.arc clip 185, 0x64 via the game's own sampler); Hwoarang's is Tobi's.
   gyou: { bank: 'paul', dir: 'assets/anim/t7/paul/' },
   tobi: { bank: 'hwoarang', dir: 'assets/anim/t7/hwoarang/' },
-  gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
-  aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
+  gashadokuro: { bank: 't7_kuma', dir: 'assets/anim/t7/kum/' },
+  aotsuki: { bank: 't7_panda', dir: 'assets/anim/t7/pan/' },
   nightwolf: { bank: 'julia', dir: 'assets/anim/t7/julia/' },
   purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
   chordz: { bank: 't7_lars', dir: 'assets/anim/t7/lars/' },
@@ -783,7 +783,6 @@ export const T7_REST_POSES = {
   // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
   // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
   // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
-  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   michiko: { bank: 't7_katarina', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
   bruno: { bank: 't7_miguel', dir: 'assets/anim/t7/mig/' },
@@ -866,8 +865,8 @@ export const T7_MOVES = {
   // follow-up motbin move).
   thor: { bank: 't7_ganryu', dir: 'assets/anim/t7/ganryu/' },
   tobi: { bank: 'hwoarang', dir: 'assets/anim/t7/hwoarang/', pack: 'moves.tobi.pack.json' },
-  gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
-  aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
+  gashadokuro: { bank: 't7_kuma', dir: 'assets/anim/t7/kum/' },
+  aotsuki: { bank: 't7_panda', dir: 'assets/anim/t7/pan/' },
   nightwolf: { bank: 'julia', dir: 'assets/anim/t7/julia/' },
   // 2026-11-03 (SmutBase T7 bank production): Pond's and Ryusan's real T7 per-move clips, resolved by
   // tools/anim/t7_move_resolve.py (cancel graph + exact frame data) and baked by tools/anim/t7_move_bake.py.
@@ -882,7 +881,7 @@ export const T7_MOVES = {
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
   samura1: { bank: 't7_jack7', dir: 'assets/anim/t7/jac/' },
-  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
+  // star: NO T7 pack — owner 2026-12-23 fully Christie data (TTT2 christie bank + 374 own rows); Eddy pack retired for Star, King Tyrant sole Eddy
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
   kinpo: { bank: 't7_asuka', dir: 'assets/anim/t7/ask/' },
