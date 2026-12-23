@@ -382,5 +382,80 @@
   "T8 meshes/clips/arenas 0 held",
   "15 WH assignments owner-owed named in candidates",
   "2 quarantined clips kzm rotsm_534, knm motbin_429"
+ ],
+ "owner_verbatim_dec22_1804": "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name. Audit/pull/wire unnamed systems heat/rage, camera, hit sparks, slow-mo, KO effects, particles, lighting/post, sound design, UI juice registry named from files proof match.",
+ "unnamed_systems_audit": [
+  {
+   "system": "Heat system (T8)",
+   "tekken_reference": "heat gauge, Heat Engager, Heat Burst, Heat Dash, Heat Smash, chip/grey health in Heat",
+   "held_evidence_named_from_files": "frame data 43/43 held incl heat moves; no heat runtime proven in board/comms",
+   "wire_next": "wire gauge+engager triggers from frame-data flags; blue flame aura particles + sound sting; proof match segment"
+  },
+  {
+   "system": "Rage (T7/T8)",
+   "tekken_reference": "rage art/drive at low HP, red aura, damage boost",
+   "held_evidence_named_from_files": "no rage runtime named in board/comms",
+   "wire_next": "low-HP threshold, red aura/post tint, rage-art cinematic camera; named-move proof"
+  },
+  {
+   "system": "Camera effects",
+   "tekken_reference": "fight camera tracking, wall-break follow, KO zoom/slow orbit, throw close-ups, FOV punch on engager/rage",
+   "held_evidence_named_from_files": "camdirector.js + fight-camera-math.js held; wall-break occlusion fixed lane2; smooth proof eye-checked",
+   "wire_next": "add KO/engager/rage camera presets gated vs Pantera proof; no orbiting/handcuff defects"
+  },
+  {
+   "system": "Hit sparks / impact VFX",
+   "tekken_reference": "contact sparks, counter-hit flash, block sparks, throw impact dust",
+   "held_evidence_named_from_files": "throw contacts measured 86/86 Pantera + waves; spark runtime not named",
+   "wire_next": "spawn at measured contact frames/points from contacts.json; counter/block variants"
+  },
+  {
+   "system": "Slow-mo / hitstop",
+   "tekken_reference": "KO slow-mo, counter-hit freeze frames, throw impact hitstop",
+   "held_evidence_named_from_files": "not named in board/comms",
+   "wire_next": "timescale ramps on KO/counter only, 60Hz sim tick preserved; proof reel"
+  },
+  {
+   "system": "KO effects",
+   "tekken_reference": "K.O. banner, slow-mo final blow, announcer KO call, screen flash/desaturate",
+   "held_evidence_named_from_files": "announcer KO lines recorded 115 clips; menus/match flow proven 9/9 stages",
+   "wire_next": "wire banner+flash+announcer chain default; rematch flow exists"
+  },
+  {
+   "system": "Particles",
+   "tekken_reference": "dust on knockdown/wall splat, debris shards, aura flames, stage ambient",
+   "held_evidence_named_from_files": "destruction.js/stagebreaks.js 64-cell shards fade-from-break lane2",
+   "wire_next": "dust/aura particle pools, perf gate"
+  },
+  {
+   "system": "Lighting / post",
+   "tekken_reference": "stage lighting, rim light, bloom, vignette, color grade, heat/rage screen tint",
+   "held_evidence_named_from_files": "arena 49/49 real-asset, UR textures 6/6, NM darkness fixed; post stack not named",
+   "wire_next": "post chain with settings toggle; eye-check vs before plate, flatter=regression"
+  },
+  {
+   "system": "Sound design",
+   "tekken_reference": "hit/block/throw SFX layers, whoosh, wall break, crowd, announcer chain default",
+   "held_evidence_named_from_files": "announcer 115 clips chain DEFAULT; match audio -14.7 LUFS proof",
+   "wire_next": "per-move SFX from contact frames; crowd swell on KO/rage"
+  },
+  {
+   "system": "UI juice",
+   "tekken_reference": "health bar chip damage/grey health, heat gauge UI, round pips, damage numbers off, menu transitions",
+   "held_evidence_named_from_files": "menus 6/6 proven, HUD names/bars stay",
+   "wire_next": "chip/grey-health bar, heat gauge, round/KO banners; menu-touch e2e green"
+  },
+  {
+   "system": "Stage hazards/breaks",
+   "tekken_reference": "wall break, floor break, balcony, stage transition",
+   "held_evidence_named_from_files": "wall-break fixed+proven past breach lane2",
+   "wire_next": "floor/balcony breaks from T7/T8 stage method registry"
+  },
+  {
+   "system": "Character select / versus juice",
+   "tekken_reference": "portrait zoom, versus splash, intro/outro animations",
+   "held_evidence_named_from_files": "84/84 selectable, portraits landed; intros not proven",
+   "wire_next": "intro/outro clips from baked graph stance/win poses"
+  }
  ]
 }

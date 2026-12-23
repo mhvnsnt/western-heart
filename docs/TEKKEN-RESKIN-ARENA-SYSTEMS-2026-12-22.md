@@ -87,3 +87,24 @@ Machine-readable: `game/assets/anim/t8/RESKIN-ARENA-SYSTEMS-REGISTRY.json` (54 r
 3. Crush weight-cleanup 39 fighters to Pantera standard, 60Hz gate + eye-check — same execution yes.
 4. Readable owned T8 install for meshes/clips/arenas; repo registry still says Standard/pass-later — main chat to confirm later pass purchase into repo before planning DLC extraction.
 5. Owner eye verdict on unwired-15 reels.
+
+## Unnamed systems audit (owner Dec 22 18:04 CST verbatim)
+
+"also heat effects, camera effects, all different type stuff pull Tekken etc he can't name."
+
+Code search via GitHub API returned incomplete/empty for these terms, so status below is named only from board/AGENT_COMMS file evidence — not claimed wired where no proof exists. Runtime wiring + proof-match segments need owner plain yes to run checkout scripts (clone execution-risk flag).
+
+| system | Tekken reference | held evidence (named files) | wire next |
+|---|---|---|---|
+| Heat system (T8) | heat gauge, Heat Engager, Heat Burst, Heat Dash, Heat Smash, chip/grey health in Heat | frame data 43/43 held incl heat moves; no heat runtime proven in board/comms | wire gauge+engager triggers from frame-data flags; blue flame aura particles + sound sting; proof match segment |
+| Rage (T7/T8) | rage art/drive at low HP, red aura, damage boost | no rage runtime named in board/comms | low-HP threshold, red aura/post tint, rage-art cinematic camera; named-move proof |
+| Camera effects | fight camera tracking, wall-break follow, KO zoom/slow orbit, throw close-ups, FOV punch on engager/rage | camdirector.js + fight-camera-math.js held; wall-break occlusion fixed lane2; smooth proof eye-checked | add KO/engager/rage camera presets gated vs Pantera proof; no orbiting/handcuff defects |
+| Hit sparks / impact VFX | contact sparks, counter-hit flash, block sparks, throw impact dust | throw contacts measured 86/86 Pantera + waves; spark runtime not named | spawn at measured contact frames/points from contacts.json; counter/block variants |
+| Slow-mo / hitstop | KO slow-mo, counter-hit freeze frames, throw impact hitstop | not named in board/comms | timescale ramps on KO/counter only, 60Hz sim tick preserved; proof reel |
+| KO effects | K.O. banner, slow-mo final blow, announcer KO call, screen flash/desaturate | announcer KO lines recorded 115 clips; menus/match flow proven 9/9 stages | wire banner+flash+announcer chain default; rematch flow exists |
+| Particles | dust on knockdown/wall splat, debris shards, aura flames, stage ambient | destruction.js/stagebreaks.js 64-cell shards fade-from-break lane2 | dust/aura particle pools, perf gate |
+| Lighting / post | stage lighting, rim light, bloom, vignette, color grade, heat/rage screen tint | arena 49/49 real-asset, UR textures 6/6, NM darkness fixed; post stack not named | post chain with settings toggle; eye-check vs before plate, flatter=regression |
+| Sound design | hit/block/throw SFX layers, whoosh, wall break, crowd, announcer chain default | announcer 115 clips chain DEFAULT; match audio -14.7 LUFS proof | per-move SFX from contact frames; crowd swell on KO/rage |
+| UI juice | health bar chip damage/grey health, heat gauge UI, round pips, damage numbers off, menu transitions | menus 6/6 proven, HUD names/bars stay | chip/grey-health bar, heat gauge, round/KO banners; menu-touch e2e green |
+| Stage hazards/breaks | wall break, floor break, balcony, stage transition | wall-break fixed+proven past breach lane2 | floor/balcony breaks from T7/T8 stage method registry |
+| Character select / versus juice | portrait zoom, versus splash, intro/outro animations | 84/84 selectable, portraits landed; intros not proven | intro/outro clips from baked graph stance/win poses |
