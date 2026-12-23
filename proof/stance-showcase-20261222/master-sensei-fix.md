@@ -1,3 +1,5 @@
+PARTIAL — fix spec only, in-engine capture still owed.
+
 # Master Sensei (bf-master-sensei) — broken rig + portrait: diagnosis & fix spec
 
 **Status: SPEC ONLY. No fix applied in this lane.** No repo code was run

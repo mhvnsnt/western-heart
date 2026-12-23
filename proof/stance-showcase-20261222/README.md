@@ -28,3 +28,26 @@ in fight stance (select/fight), Madelyn excluded (test rig, not a fighter).
 `portraits-audit.md`, `stance-manifest.json`, `make_stance_sheets.py`, videos above.
 
 — Muse Cape (stance-showcase lane)
+
+## Verification record
+
+- contact-sheet-01.png
+- contact-sheet-02.png
+- contact-sheet-03.png
+- contact-sheet-04.png
+- contact-sheet-05.png
+- contact-sheet-06.png
+- contact-sheet-07.png
+- stance-contact-01.png
+- stance-contact-02.png
+- stance-contact-03.png
+- stance-contact-04.png
+- stance-contact-05.png
+- stance-contact-06.png
+- stance-contact-07.png
+- portrait-cards.mp4
+- stance-showcase.mp4
+- master-sensei-diagnosis.png
+- stance-manifest.json
+
+— Muse Cape (WH unblock lane)
