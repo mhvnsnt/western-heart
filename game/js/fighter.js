@@ -272,6 +272,8 @@ export function bankIdFor(charId, movesetId) {
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
     // retires the 'kuma' stand-in above; megami was previously unbanked (no entry at all).
     megami: 'jun',
+    // 2026-12-23 roster lane: Okashii Gyoza = Feng Wei (owner canon), TTT2 feng bank + T7 fen stance/moves.
+    'okashii-gyoza': 't7_fen',
     // 2026-10-23 (landing wave 3): the bear-bank successors + Silvertongue.
     // Their index entries name the bank (anim_bank/t3_source), but the
     // portrait-capture page resolves banks without the moveset index
