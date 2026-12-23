@@ -1,0 +1,64 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v15 armpit/arm pivot+weight fix (v13 reverted, v14 hand preserved)",
+ "joints": 73,
+ "audit": {
+  "frame0": {
+   "v15": {
+    "strain_p50": 0.0272,
+    "strain_p95": 0.7957,
+    "edges_gt50": 20313,
+    "armpit_silhouette_maxZ_p995": {
+     "0.02": 0.0639,
+     "0.06": 0.2717,
+     "0.1": 0.2731,
+     "0.14": 0.2388
+    },
+    "band_mean_abs_z": 0.12
+   }
+  },
+  "frame32": {
+   "v15": {
+    "strain_p50": 0.0244,
+    "strain_p95": 0.8371,
+    "edges_gt50": 21681,
+    "armpit_silhouette_maxZ_p995": {
+     "0.02": 0.0688,
+     "0.06": 0.2799,
+     "0.1": 0.2773,
+     "0.14": 0.2408
+    },
+    "band_mean_abs_z": 0.1194
+   }
+  },
+  "frame64": {
+   "v15": {
+    "strain_p50": 0.0272,
+    "strain_p95": 0.7959,
+    "edges_gt50": 20328,
+    "armpit_silhouette_maxZ_p995": {
+     "0.02": 0.0639,
+     "0.06": 0.2717,
+     "0.1": 0.2731,
+     "0.14": 0.2389
+    },
+    "band_mean_abs_z": 0.12
+   }
+  }
+ },
+ "pivotX": {
+  "shoulder": -0.04,
+  "upperArm": -0.052,
+  "upperArmTwist": -0.056,
+  "forearm": -0.06,
+  "forearmTwist": -0.06
+ },
+ "glb": {
+  "bytes": 145016076,
+  "sha256": "3f59793c0799c3d76f2762f53cde2e8d20cd6791674248a5b0f7aa39ff8dd268",
+  "parts": 18
+ },
+ "preservation": "weights outside shoulder/arm region identical to v14; original Tripo topology/texture preserved",
+ "signature": "\u2014 Muse Cape"
+}
