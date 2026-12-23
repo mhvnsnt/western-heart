@@ -1,0 +1,1543 @@
+{
+ "format": "wh-t7-alt-bank/1",
+ "code": "fen",
+ "dir": "fen",
+ "host": "okashii-gyoza",
+ "kind": "primary",
+ "evidence": "owner lock PR #2005/#2009 Okashii Gyoza = Feng all; supersedes birodo file claim",
+ "stance": "stance.json",
+ "skeleton": "skeleton.json",
+ "graph_moves": 2293,
+ "graph_clips": 629,
+ "throws": {
+  "pairs": "throws/pairs.json",
+  "contacts": "throws/contacts.json",
+  "chains": "throws/chains.json",
+  "files": 36
+ },
+ "moves_wired": 108,
+ "clips_referenced": 77,
+ "shards_needed": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "selection": "stance press evaluable damaging SIMPLE first-per-input + string walk depth<=5 (t7_fighter_wire.py selection); damage/active exact motbin",
+ "skipped": {},
+ "moves": {
+  "f+1+3~t7.fen": {
+   "clip": "common_710",
+   "shard": 1,
+   "frames": 56,
+   "input": "f+1+3",
+   "motbin_move": "ThrmvLB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 254"
+  },
+  "f+2+4~t7.fen": {
+   "clip": "common_20",
+   "shard": 1,
+   "frames": 55,
+   "input": "f+2+4",
+   "motbin_move": "ThrmvRB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 255"
+  },
+  "1+3~t7.fen": {
+   "clip": "common_709",
+   "shard": 1,
+   "frames": 40,
+   "input": "1+3",
+   "motbin_move": "ThrmvLB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 258"
+  },
+  "2+4~t7.fen": {
+   "clip": "rotsm_530",
+   "shard": 1,
+   "frames": 40,
+   "input": "2+4",
+   "motbin_move": "ThrmvRB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 259"
+  },
+  "d/f+1+2~t7.fen": {
+   "clip": "rotsm_531",
+   "shard": 1,
+   "frames": 40,
+   "input": "d/f+1+2",
+   "motbin_move": "Thrmv_B1_R0",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 319"
+  },
+  "1+4~t7.fen": {
+   "clip": "rotsm_325",
+   "shard": 1,
+   "frames": 70,
+   "input": "1+4",
+   "motbin_move": "Ta_RKsLP",
+   "damage": 10,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 322"
+  },
+  "u/f+1+2~t7.fen": {
+   "clip": "rotsm_256",
+   "shard": 1,
+   "frames": 52,
+   "input": "u/f+1+2",
+   "motbin_move": "Ta_jplp00F",
+   "damage": 12,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 376"
+  },
+  "u/f+3+4~t7.fen": {
+   "clip": "rotsm_213",
+   "shard": 1,
+   "frames": 97,
+   "input": "u/f+3+4",
+   "motbin_move": "Ta_step_RK00",
+   "damage": 10,
+   "active_frames": [
+    24,
+    26
+   ],
+   "first_active": 24,
+   "source": "neutral stance cancel row 377"
+  },
+  "u/b+1+2~t7.fen": {
+   "clip": "rotsm_259",
+   "shard": 1,
+   "frames": 122,
+   "input": "u/b+1+2",
+   "motbin_move": "Ta_a_tetsuzan",
+   "damage": 70,
+   "active_frames": [
+    79,
+    82
+   ],
+   "first_active": 79,
+   "source": "neutral stance cancel row 378"
+  },
+  "u/b+3+4~t7.fen": {
+   "clip": "motbin_104",
+   "shard": 1,
+   "frames": 65,
+   "input": "u/b+3+4",
+   "motbin_move": "Ta_jplk00B",
+   "damage": 22,
+   "active_frames": [
+    21,
+    23
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 379"
+  },
+  "u+1+2~t7.fen": {
+   "clip": "rotsm_256",
+   "shard": 1,
+   "frames": 52,
+   "input": "u+1+2",
+   "motbin_move": "Ta_jplp00",
+   "damage": 12,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 380"
+  },
+  "u+3+4~t7.fen": {
+   "clip": "motbin_102",
+   "shard": 1,
+   "frames": 65,
+   "input": "u+3+4",
+   "motbin_move": "Ta_jplk00",
+   "damage": 22,
+   "active_frames": [
+    21,
+    23
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 381"
+  },
+  "u/f+1~t7.fen": {
+   "clip": "rotsm_256",
+   "shard": 1,
+   "frames": 52,
+   "input": "u/f+1",
+   "motbin_move": "Ta_jplp00F",
+   "damage": 12,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 388"
+  },
+  "u/f+2~t7.fen": {
+   "clip": "rotsm_275",
+   "shard": 1,
+   "frames": 63,
+   "input": "u/f+2",
+   "motbin_move": "Ta_jprp03F",
+   "damage": 18,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 389"
+  },
+  "u/f+3~t7.fen": {
+   "clip": "motbin_103",
+   "shard": 1,
+   "frames": 65,
+   "input": "u/f+3",
+   "motbin_move": "Ta_jplk00F",
+   "damage": 22,
+   "active_frames": [
+    21,
+    23
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 390"
+  },
+  "u/f+4~t7.fen": {
+   "clip": "motbin_107",
+   "shard": 1,
+   "frames": 53,
+   "input": "u/f+4",
+   "motbin_move": "Ta_jprk00F",
+   "damage": 15,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 391"
+  },
+  "u/b+1~t7.fen": {
+   "clip": "rotsm_256",
+   "shard": 1,
+   "frames": 52,
+   "input": "u/b+1",
+   "motbin_move": "Ta_jplp00B",
+   "damage": 12,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 398"
+  },
+  "u/b+2~t7.fen": {
+   "clip": "rotsm_348",
+   "shard": 1,
+   "frames": 77,
+   "input": "u/b+2",
+   "motbin_move": "Ta_tuki",
+   "damage": 13,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 399"
+  },
+  "u/b+3~t7.fen": {
+   "clip": "motbin_104",
+   "shard": 1,
+   "frames": 65,
+   "input": "u/b+3",
+   "motbin_move": "Ta_jplk00B",
+   "damage": 22,
+   "active_frames": [
+    21,
+    23
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 401"
+  },
+  "u/b+4~t7.fen": {
+   "clip": "motbin_109",
+   "shard": 1,
+   "frames": 53,
+   "input": "u/b+4",
+   "motbin_move": "Ta_jprk00B",
+   "damage": 11,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 402"
+  },
+  "u+1~t7.fen": {
+   "clip": "rotsm_256",
+   "shard": 1,
+   "frames": 52,
+   "input": "u+1",
+   "motbin_move": "Ta_jplp00",
+   "damage": 12,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 408"
+  },
+  "u+2~t7.fen": {
+   "clip": "rotsm_273",
+   "shard": 1,
+   "frames": 80,
+   "input": "u+2",
+   "motbin_move": "Ta_jprp03",
+   "damage": 30,
+   "active_frames": [
+    38,
+    40
+   ],
+   "first_active": 38,
+   "source": "neutral stance cancel row 412"
+  },
+  "u+3~t7.fen": {
+   "clip": "motbin_102",
+   "shard": 1,
+   "frames": 65,
+   "input": "u+3",
+   "motbin_move": "Ta_jplk00",
+   "damage": 22,
+   "active_frames": [
+    21,
+    23
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 413"
+  },
+  "u+4~t7.fen": {
+   "clip": "motbin_105",
+   "shard": 1,
+   "frames": 53,
+   "input": "u+4",
+   "motbin_move": "Ta_jprk00",
+   "damage": 15,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 414"
+  },
+  "d/f+3+4~t7.fen": {
+   "clip": "rotsm_491",
+   "shard": 1,
+   "frames": 60,
+   "input": "d/f+3+4",
+   "motbin_move": "Ta_CircleKick",
+   "damage": 23,
+   "active_frames": [
+    23,
+    27
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 416"
+  },
+  "d/b+1+2~t7.fen": {
+   "clip": "rotsm_332",
+   "shard": 1,
+   "frames": 49,
+   "input": "d/b+1+2",
+   "motbin_move": "Ta_housui",
+   "damage": 15,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 417"
+  },
+  "d/b+3+4~t7.fen": {
+   "clip": "rotsm_480",
+   "shard": 1,
+   "frames": 60,
+   "input": "d/b+3+4",
+   "motbin_move": "Co_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 418"
+  },
+  "d+1+2~t7.fen": {
+   "clip": "rotsm_473",
+   "shard": 1,
+   "frames": 39,
+   "input": "d+1+2",
+   "motbin_move": "Co_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 419"
+  },
+  "d+3+4~t7.fen": {
+   "clip": "common_93",
+   "shard": 1,
+   "frames": 46,
+   "input": "d+3+4",
+   "motbin_move": "Co_t_srk00",
+   "damage": 7,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 421"
+  },
+  "d/f+1~t7.fen": {
+   "clip": "rotsm_486",
+   "shard": 1,
+   "frames": 46,
+   "input": "d/f+1",
+   "motbin_move": "Ta_t_slpF",
+   "damage": 12,
+   "active_frames": [
+    14,
+    14
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 422"
+  },
+  "d/f+2~t7.fen": {
+   "clip": "rotsm_487",
+   "shard": 1,
+   "frames": 58,
+   "input": "d/f+2",
+   "motbin_move": "Ta_shokinda",
+   "damage": 15,
+   "active_frames": [
+    20,
+    20
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 423"
+  },
+  "d/f+3~t7.fen": {
+   "clip": "rotsm_489",
+   "shard": 1,
+   "frames": 58,
+   "input": "d/f+3",
+   "motbin_move": "Ta_sokuteki",
+   "damage": 21,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 424"
+  },
+  "d/f+4~t7.fen": {
+   "clip": "rotsm_490",
+   "shard": 1,
+   "frames": 50,
+   "input": "d/f+4",
+   "motbin_move": "Ta_t_srkF",
+   "damage": 14,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 425"
+  },
+  "d/b+1~t7.fen": {
+   "clip": "rotsm_327",
+   "shard": 1,
+   "frames": 48,
+   "input": "d/b+1",
+   "motbin_move": "Ta_t_slp00B",
+   "damage": 12,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 426"
+  },
+  "d/b+2~t7.fen": {
+   "clip": "rotsm_350",
+   "shard": 1,
+   "frames": 68,
+   "input": "d/b+2",
+   "motbin_move": "Ta_senkai",
+   "damage": 10,
+   "active_frames": [
+    20,
+    21
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 427"
+  },
+  "d/b+3~t7.fen": {
+   "clip": "rotsm_492",
+   "shard": 1,
+   "frames": 65,
+   "input": "d/b+3",
+   "motbin_move": "Ta_tessa",
+   "damage": 14,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 428"
+  },
+  "d/b+4~t7.fen": {
+   "clip": "motbin_114",
+   "shard": 1,
+   "frames": 67,
+   "input": "d/b+4",
+   "motbin_move": "Ta_t_srk00B",
+   "damage": 20,
+   "active_frames": [
+    30,
+    32
+   ],
+   "first_active": 30,
+   "source": "neutral stance cancel row 429"
+  },
+  "d+1~t7.fen": {
+   "clip": "rotsm_473",
+   "shard": 1,
+   "frames": 39,
+   "input": "d+1",
+   "motbin_move": "Co_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 430"
+  },
+  "d+2~t7.fen": {
+   "clip": "rotsm_479",
+   "shard": 1,
+   "frames": 55,
+   "input": "d+2",
+   "motbin_move": "Ta_hebi",
+   "damage": 17,
+   "active_frames": [
+    20,
+    21
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 432"
+  },
+  "d+3~t7.fen": {
+   "clip": "rotsm_480",
+   "shard": 1,
+   "frames": 60,
+   "input": "d+3",
+   "motbin_move": "Co_t_slk00",
+   "damage": 12,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 433"
+  },
+  "d+4~t7.fen": {
+   "clip": "rotsm_481",
+   "shard": 1,
+   "frames": 48,
+   "input": "d+4",
+   "motbin_move": "Ta_rakuyou",
+   "damage": 7,
+   "active_frames": [
+    14,
+    15
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 434"
+  },
+  "f+1+2~t7.fen": {
+   "clip": "rotsm_520",
+   "shard": 0,
+   "frames": 68,
+   "input": "f+1+2",
+   "motbin_move": "Ta_6lrp",
+   "damage": 28,
+   "active_frames": [
+    19,
+    20
+   ],
+   "first_active": 19,
+   "source": "neutral stance cancel row 435"
+  },
+  "b+1+2~t7.fen": {
+   "clip": "rotsm_522",
+   "shard": 1,
+   "frames": 68,
+   "input": "b+1+2",
+   "motbin_move": "Ta_tetuzan2",
+   "damage": 33,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 439"
+  },
+  "1+2~t7.fen": {
+   "clip": "rotsm_334",
+   "shard": 1,
+   "frames": 67,
+   "input": "1+2",
+   "motbin_move": "Ta_kaityuu",
+   "damage": 24,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 441"
+  },
+  "3+4~t7.fen": {
+   "clip": "rotsm_362",
+   "shard": 1,
+   "frames": 57,
+   "input": "3+4",
+   "motbin_move": "Ta_lk00",
+   "damage": 15,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 442"
+  },
+  "f+1~t7.fen": {
+   "clip": "rotsm_451",
+   "shard": 0,
+   "frames": 39,
+   "input": "f+1",
+   "motbin_move": "Ta_lp00F",
+   "damage": 7,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 443"
+  },
+  "f+2~t7.fen": {
+   "clip": "rotsm_452",
+   "shard": 0,
+   "frames": 50,
+   "input": "f+2",
+   "motbin_move": "Ta_rp00F",
+   "damage": 12,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 444"
+  },
+  "f+3~t7.fen": {
+   "clip": "rotsm_457",
+   "shard": 0,
+   "frames": 60,
+   "input": "f+3",
+   "motbin_move": "Ta_tukilk",
+   "damage": 10,
+   "active_frames": [
+    21,
+    21
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 445"
+  },
+  "f+4~t7.fen": {
+   "clip": "rotsm_460",
+   "shard": 1,
+   "frames": 55,
+   "input": "f+4",
+   "motbin_move": "Ta_rk00F",
+   "damage": 17,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 446"
+  },
+  "b+1~t7.fen": {
+   "clip": "rotsm_465",
+   "shard": 1,
+   "frames": 52,
+   "input": "b+1",
+   "motbin_move": "Ta_hakkei",
+   "damage": 17,
+   "active_frames": [
+    10,
+    11
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 447"
+  },
+  "b+2~t7.fen": {
+   "clip": "rotsm_466",
+   "shard": 1,
+   "frames": 67,
+   "input": "b+2",
+   "motbin_move": "Ta_combo1",
+   "damage": 15,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 448"
+  },
+  "b+3~t7.fen": {
+   "clip": "rotsm_470",
+   "shard": 1,
+   "frames": 57,
+   "input": "b+3",
+   "motbin_move": "Ta_lk00B",
+   "damage": 12,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 449"
+  },
+  "b+4~t7.fen": {
+   "clip": "rotsm_528",
+   "shard": 1,
+   "frames": 48,
+   "input": "b+4",
+   "motbin_move": "Ta_hikyaku",
+   "damage": 14,
+   "active_frames": [
+    12,
+    13
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 450"
+  },
+  "1~t7.fen": {
+   "clip": "rotsm_451",
+   "shard": 0,
+   "frames": 39,
+   "input": "1",
+   "motbin_move": "Ta_lp00F",
+   "damage": 7,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 451"
+  },
+  "2~t7.fen": {
+   "clip": "rotsm_340",
+   "shard": 1,
+   "frames": 40,
+   "input": "2",
+   "motbin_move": "Ta_rp00",
+   "damage": 8,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 452"
+  },
+  "3~t7.fen": {
+   "clip": "rotsm_362",
+   "shard": 1,
+   "frames": 57,
+   "input": "3",
+   "motbin_move": "Ta_lk00",
+   "damage": 15,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 453"
+  },
+  "4~t7.fen": {
+   "clip": "rotsm_370",
+   "shard": 1,
+   "frames": 52,
+   "input": "4",
+   "motbin_move": "Ta_rk00",
+   "damage": 17,
+   "active_frames": [
+    11,
+    11
+   ],
+   "first_active": 11,
+   "source": "neutral stance cancel row 454"
+  },
+  "u/f+3+4,3~t7.fen": {
+   "clip": "rotsm_213",
+   "shard": 1,
+   "frames": 97,
+   "input": "u/f+3+4,3",
+   "motbin_move": "Ta_step_RK00Y",
+   "damage": 10,
+   "active_frames": [
+    24,
+    26
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 0 of Ta_step_RK00"
+  },
+  "d/b+1+2,2~t7.fen": {
+   "clip": "rotsm_333",
+   "shard": 3,
+   "frames": 64,
+   "input": "d/b+1+2,2",
+   "motbin_move": "Ta_hebi2",
+   "damage": 15,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Ta_housui"
+  },
+  "d/f+1,d/f+2~t7.fen": {
+   "clip": "rotsm_531",
+   "shard": 1,
+   "frames": 40,
+   "input": "d/f+1,d/f+2",
+   "motbin_move": "Thrmv_B1_R0",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "string walk, cancel row 1 of Ta_t_slpF"
+  },
+  "d/f+2,d/f+1~t7.fen": {
+   "clip": "rotsm_531",
+   "shard": 1,
+   "frames": 40,
+   "input": "d/f+2,d/f+1",
+   "motbin_move": "Thrmv_B1_R0",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "string walk, cancel row 0 of Ta_shokinda"
+  },
+  "d/f+2,2~t7.fen": {
+   "clip": "rotsm_488",
+   "shard": 3,
+   "frames": 49,
+   "input": "d/f+2,2",
+   "motbin_move": "Ta_sunkei1",
+   "damage": 21,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "string walk, cancel row 1 of Ta_shokinda"
+  },
+  "d/f+4,2~t7.fen": {
+   "clip": "motbin_117",
+   "shard": 3,
+   "frames": 62,
+   "input": "d/f+4,2",
+   "motbin_move": "Ta_3rkrp",
+   "damage": 15,
+   "active_frames": [
+    20,
+    21
+   ],
+   "first_active": 20,
+   "source": "string walk, cancel row 0 of Ta_t_srkF"
+  },
+  "d/f+4,3~t7.fen": {
+   "clip": "motbin_116",
+   "shard": 3,
+   "frames": 63,
+   "input": "d/f+4,3",
+   "motbin_move": "Ta_3rklk",
+   "damage": 20,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of Ta_t_srkF"
+  },
+  "d/b+1,d/b+2~t7.fen": {
+   "clip": "rotsm_332",
+   "shard": 1,
+   "frames": 49,
+   "input": "d/b+1,d/b+2",
+   "motbin_move": "Ta_housui",
+   "damage": 15,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 5 of Ta_t_slp00B"
+  },
+  "d/b+1,2~t7.fen": {
+   "clip": "rotsm_329",
+   "shard": 3,
+   "frames": 57,
+   "input": "d/b+1,2",
+   "motbin_move": "Ta_shokinda2",
+   "damage": 18,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 6 of Ta_t_slp00B"
+  },
+  "d/b+1,4~t7.fen": {
+   "clip": "rotsm_328",
+   "shard": 3,
+   "frames": 60,
+   "input": "d/b+1,4",
+   "motbin_move": "Ta_1lprk",
+   "damage": 23,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 7 of Ta_t_slp00B"
+  },
+  "d/b+2,d/b+1~t7.fen": {
+   "clip": "rotsm_332",
+   "shard": 1,
+   "frames": 49,
+   "input": "d/b+2,d/b+1",
+   "motbin_move": "Ta_housui",
+   "damage": 15,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 0 of Ta_senkai"
+  },
+  "d/b+2,2~t7.fen": {
+   "clip": "rotsm_351",
+   "shard": 3,
+   "frames": 76,
+   "input": "d/b+2,2",
+   "motbin_move": "Ta_senkai2",
+   "damage": 10,
+   "active_frames": [
+    28,
+    30
+   ],
+   "first_active": 28,
+   "source": "string walk, cancel row 1 of Ta_senkai"
+  },
+  "d+4,1+2~t7.fen": {
+   "clip": "rotsm_482",
+   "shard": 3,
+   "frames": 68,
+   "input": "d+4,1+2",
+   "motbin_move": "Ta_rakuyou_P",
+   "damage": 22,
+   "active_frames": [
+    26,
+    26
+   ],
+   "first_active": 26,
+   "source": "string walk, cancel row 0 of Ta_rakuyou"
+  },
+  "3+4,3~t7.fen": {
+   "clip": "rotsm_363",
+   "shard": 3,
+   "frames": 52,
+   "input": "3+4,3",
+   "motbin_move": "Ta_lk01",
+   "damage": 18,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of Ta_lk00"
+  },
+  "3+4,4~t7.fen": {
+   "clip": "rotsm_366",
+   "shard": 3,
+   "frames": 75,
+   "input": "3+4,4",
+   "motbin_move": "Ta_senpu",
+   "damage": 27,
+   "active_frames": [
+    34,
+    36
+   ],
+   "first_active": 34,
+   "source": "string walk, cancel row 1 of Ta_lk00"
+  },
+  "f+1,1~t7.fen": {
+   "clip": "rotsm_506",
+   "shard": 3,
+   "frames": 69,
+   "input": "f+1,1",
+   "motbin_move": "Ta_lplp_10",
+   "damage": 21,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Ta_lp00F"
+  },
+  "f+1,2~t7.fen": {
+   "clip": "rotsm_321",
+   "shard": 3,
+   "frames": 40,
+   "input": "f+1,2",
+   "motbin_move": "Ta_lprp",
+   "damage": 9,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "string walk, cancel row 1 of Ta_lp00F"
+  },
+  "f+1,3~t7.fen": {
+   "clip": "rotsm_324",
+   "shard": 3,
+   "frames": 58,
+   "input": "f+1,3",
+   "motbin_move": "Ta_lplk",
+   "damage": 17,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "string walk, cancel row 2 of Ta_lp00F"
+  },
+  "f+2,1~t7.fen": {
+   "clip": "rotsm_452",
+   "shard": 0,
+   "frames": 50,
+   "input": "f+2,1",
+   "motbin_move": "Ta_rp00FH",
+   "damage": 12,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "string walk, cancel row 1 of Ta_rp00F"
+  },
+  "f+3,4~t7.fen": {
+   "clip": "rotsm_458",
+   "shard": 2,
+   "frames": 65,
+   "input": "f+3,4",
+   "motbin_move": "Ta_tukilk2",
+   "damage": 20,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 4 of Ta_tukilk"
+  },
+  "f+4,3~t7.fen": {
+   "clip": "rotsm_461",
+   "shard": 3,
+   "frames": 56,
+   "input": "f+4,3",
+   "motbin_move": "Ta_rk00F_2",
+   "damage": 30,
+   "active_frames": [
+    22,
+    24
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 3 of Ta_rk00F"
+  },
+  "f+4,4~t7.fen": {
+   "clip": "rotsm_462",
+   "shard": 3,
+   "frames": 67,
+   "input": "f+4,4",
+   "motbin_move": "Ta_zensoutai2",
+   "damage": 15,
+   "active_frames": [
+    32,
+    33
+   ],
+   "first_active": 32,
+   "source": "string walk, cancel row 4 of Ta_rk00F"
+  },
+  "b+1,b+2~t7.fen": {
+   "clip": "rotsm_522",
+   "shard": 1,
+   "frames": 68,
+   "input": "b+1,b+2",
+   "motbin_move": "Ta_tetuzan2",
+   "damage": 33,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "string walk, cancel row 1 of Ta_hakkei"
+  },
+  "b+2,b+1~t7.fen": {
+   "clip": "rotsm_522",
+   "shard": 1,
+   "frames": 68,
+   "input": "b+2,b+1",
+   "motbin_move": "Ta_tetuzan2",
+   "damage": 33,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "string walk, cancel row 2 of Ta_combo1"
+  },
+  "b+2,3~t7.fen": {
+   "clip": "rotsm_467",
+   "shard": 3,
+   "frames": 58,
+   "input": "b+2,3",
+   "motbin_move": "Ta_combo2",
+   "damage": 10,
+   "active_frames": [
+    22,
+    24
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 3 of Ta_combo1"
+  },
+  "b+3,3~t7.fen": {
+   "clip": "rotsm_471",
+   "shard": 3,
+   "frames": 57,
+   "input": "b+3,3",
+   "motbin_move": "Ta_lk01B",
+   "damage": 15,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 1 of Ta_lk00B"
+  },
+  "1,1~t7.fen": {
+   "clip": "rotsm_506",
+   "shard": 3,
+   "frames": 69,
+   "input": "1,1",
+   "motbin_move": "Ta_lplp_10",
+   "damage": 21,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Ta_lp00F"
+  },
+  "1,2~t7.fen": {
+   "clip": "rotsm_321",
+   "shard": 3,
+   "frames": 40,
+   "input": "1,2",
+   "motbin_move": "Ta_lprp",
+   "damage": 9,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "string walk, cancel row 1 of Ta_lp00F"
+  },
+  "1,3~t7.fen": {
+   "clip": "rotsm_324",
+   "shard": 3,
+   "frames": 58,
+   "input": "1,3",
+   "motbin_move": "Ta_lplk",
+   "damage": 17,
+   "active_frames": [
+    16,
+    17
+   ],
+   "first_active": 16,
+   "source": "string walk, cancel row 2 of Ta_lp00F"
+  },
+  "2,1~t7.fen": {
+   "clip": "rotsm_341",
+   "shard": 3,
+   "frames": 57,
+   "input": "2,1",
+   "motbin_move": "Ta_t_srpF",
+   "damage": 10,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 0 of Ta_rp00"
+  },
+  "2,4~t7.fen": {
+   "clip": "rotsm_343",
+   "shard": 3,
+   "frames": 52,
+   "input": "2,4",
+   "motbin_move": "Ta_rprk",
+   "damage": 10,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 1 of Ta_rp00"
+  },
+  "3,3~t7.fen": {
+   "clip": "rotsm_363",
+   "shard": 3,
+   "frames": 52,
+   "input": "3,3",
+   "motbin_move": "Ta_lk01",
+   "damage": 18,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of Ta_lk00"
+  },
+  "3,4~t7.fen": {
+   "clip": "rotsm_366",
+   "shard": 3,
+   "frames": 75,
+   "input": "3,4",
+   "motbin_move": "Ta_senpu",
+   "damage": 27,
+   "active_frames": [
+    34,
+    36
+   ],
+   "first_active": 34,
+   "source": "string walk, cancel row 1 of Ta_lk00"
+  },
+  "4,1~t7.fen": {
+   "clip": "rotsm_325",
+   "shard": 1,
+   "frames": 70,
+   "input": "4,1",
+   "motbin_move": "Ta_RKsLP",
+   "damage": 10,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 2 of Ta_rk00"
+  },
+  "4,3~t7.fen": {
+   "clip": "rotsm_371",
+   "shard": 3,
+   "frames": 65,
+   "input": "4,3",
+   "motbin_move": "Ta_hasai",
+   "damage": 25,
+   "active_frames": [
+    27,
+    36
+   ],
+   "first_active": 27,
+   "source": "string walk, cancel row 3 of Ta_rk00"
+  },
+  "d/f+4,2,1+2~t7.fen": {
+   "clip": "motbin_118",
+   "shard": 4,
+   "frames": 77,
+   "input": "d/f+4,2,1+2",
+   "motbin_move": "Ta_3rkrplrp",
+   "damage": 23,
+   "active_frames": [
+    34,
+    35
+   ],
+   "first_active": 34,
+   "source": "string walk, cancel row 0 of Ta_3rkrp"
+  },
+  "d/b+1,d/b+2,2~t7.fen": {
+   "clip": "rotsm_333",
+   "shard": 3,
+   "frames": 64,
+   "input": "d/b+1,d/b+2,2",
+   "motbin_move": "Ta_hebi2",
+   "damage": 15,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Ta_housui"
+  },
+  "d/b+2,d/b+1,2~t7.fen": {
+   "clip": "rotsm_333",
+   "shard": 3,
+   "frames": 64,
+   "input": "d/b+2,d/b+1,2",
+   "motbin_move": "Ta_hebi2",
+   "damage": 15,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Ta_housui"
+  },
+  "d/b+2,2,2~t7.fen": {
+   "clip": "rotsm_353",
+   "shard": 4,
+   "frames": 61,
+   "input": "d/b+2,2,2",
+   "motbin_move": "Ta_senkai3",
+   "damage": 25,
+   "active_frames": [
+    28,
+    29
+   ],
+   "first_active": 28,
+   "source": "string walk, cancel row 1 of Ta_senkai2"
+  },
+  "3+4,3,4~t7.fen": {
+   "clip": "rotsm_364",
+   "shard": 4,
+   "frames": 70,
+   "input": "3+4,3,4",
+   "motbin_move": "Ta_lk02",
+   "damage": 23,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Ta_lk01"
+  },
+  "3+4,4,3~t7.fen": {
+   "clip": "rotsm_368",
+   "shard": 4,
+   "frames": 58,
+   "input": "3+4,4,3",
+   "motbin_move": "Ta_kousoutai2",
+   "damage": 21,
+   "active_frames": [
+    18,
+    20
+   ],
+   "first_active": 18,
+   "source": "string walk, cancel row 1 of Ta_senpu"
+  },
+  "f+1,1,2~t7.fen": {
+   "clip": "rotsm_506",
+   "shard": 3,
+   "frames": 69,
+   "input": "f+1,1,2",
+   "motbin_move": "Ta_lplp_10_R",
+   "damage": 21,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 1 of Ta_lplp_10"
+  },
+  "f+1,2,2~t7.fen": {
+   "clip": "rotsm_322",
+   "shard": 4,
+   "frames": 56,
+   "input": "f+1,2,2",
+   "motbin_move": "Ta_lprprp",
+   "damage": 10,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of Ta_lprp"
+  },
+  "b+2,3,4~t7.fen": {
+   "clip": "rotsm_468",
+   "shard": 4,
+   "frames": 71,
+   "input": "b+2,3,4",
+   "motbin_move": "Ta_combo3",
+   "damage": 13,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 2 of Ta_combo2"
+  },
+  "1,1,2~t7.fen": {
+   "clip": "rotsm_506",
+   "shard": 3,
+   "frames": 69,
+   "input": "1,1,2",
+   "motbin_move": "Ta_lplp_10_R",
+   "damage": 21,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 1 of Ta_lplp_10"
+  },
+  "1,2,2~t7.fen": {
+   "clip": "rotsm_322",
+   "shard": 4,
+   "frames": 56,
+   "input": "1,2,2",
+   "motbin_move": "Ta_lprprp",
+   "damage": 10,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of Ta_lprp"
+  },
+  "2,1,1~t7.fen": {
+   "clip": "rotsm_342",
+   "shard": 4,
+   "frames": 65,
+   "input": "2,1,1",
+   "motbin_move": "Ta_t_srpFup",
+   "damage": 20,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 0 of Ta_t_srpF"
+  },
+  "2,4,1~t7.fen": {
+   "clip": "rotsm_344",
+   "shard": 4,
+   "frames": 72,
+   "input": "2,4,1",
+   "motbin_move": "Ta_syourinCom",
+   "damage": 20,
+   "active_frames": [
+    24,
+    24
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 0 of Ta_rprk"
+  },
+  "3,3,4~t7.fen": {
+   "clip": "rotsm_364",
+   "shard": 4,
+   "frames": 70,
+   "input": "3,3,4",
+   "motbin_move": "Ta_lk02",
+   "damage": 23,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Ta_lk01"
+  },
+  "3,4,3~t7.fen": {
+   "clip": "rotsm_368",
+   "shard": 4,
+   "frames": 58,
+   "input": "3,4,3",
+   "motbin_move": "Ta_kousoutai2",
+   "damage": 21,
+   "active_frames": [
+    18,
+    20
+   ],
+   "first_active": 18,
+   "source": "string walk, cancel row 1 of Ta_senpu"
+  },
+  "b+2,3,4,2~t7.fen": {
+   "clip": "rotsm_469",
+   "shard": 4,
+   "frames": 78,
+   "input": "b+2,3,4,2",
+   "motbin_move": "Ta_combo4",
+   "damage": 22,
+   "active_frames": [
+    24,
+    25
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 2 of Ta_combo3"
+  }
+ }
+}
