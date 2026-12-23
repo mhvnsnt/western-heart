@@ -4,7 +4,7 @@
 
 **39 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 12 · ⏳ running: 1 · ⚔️ conflicted: 26** (also 🟠 blocked: 0 · 🔗 stacked: 0 · 📝 draft, green-or-idle: 0; 7 of 39 are drafts)
 
-_Generated 2026-12-23 02:06 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-23 02:07 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -16,7 +16,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#1995](https://github.com/mhvnsnt/western-heart/pull/1995) Stance showcase: 83 portrait cards + fight-stance skeletons (29 own-bank, 52 CMU fallback) | ready | mhvnsnt / `stance-showcase-20261222` | `94e80a9` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 10⏳ | mergeable (blocked) | 2026-12-23 02:06 UTC |
+| ⏳ running | [#1995](https://github.com/mhvnsnt/western-heart/pull/1995) Stance showcase: 83 portrait cards + fight-stance skeletons (29 own-bank, 52 CMU fallback) | ready | mhvnsnt / `stance-showcase-20261222` | `94e80a9` | `main` | ✅ | ✅ | ✅ | ⏳ | 5✅ 5⏳ | mergeable (blocked) | 2026-12-23 02:06 UTC |
 | 🔴 failing | [#1994](https://github.com/mhvnsnt/western-heart/pull/1994) Best-fit base assignments 15/15 + secondary donors 32/32 (assigned, 0 wired) | ready | mhvnsnt / `bestfit-assign-20261222` | `6d07605` | `main` | ✅ | ✅ | ✅ | ⊘ | 6✅ 1❌ 4⏳ | mergeable (blocked) | 2026-12-23 02:00 UTC |
 | 🔴 failing | [#1990](https://github.com/mhvnsnt/western-heart/pull/1990) DRAFT SUGGESTIONS only: 13 originals (not in game), winged purple-mask rename owed | ready | mhvnsnt / `base-assign-lane-c-part2-20261222` | `bec29c5` | `main` | ✅ | ✅ | ✅ | ❌ | 7✅ 1❌ 2⏳ | mergeable (blocked) | 2026-12-23 01:54 UTC |
 | 🔴 failing | [#1988](https://github.com/mhvnsnt/western-heart/pull/1988) WH stub movesets wiring start: El Toro/Pablo VF rows, Vain Abel Bass rows, Fire Pro F3 pri | ready | mhvnsnt / `lane/stub-moveset-wire-20261222` | `2e0224d` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 2❌ | mergeable (blocked) | 2026-12-23 00:34 UTC |
