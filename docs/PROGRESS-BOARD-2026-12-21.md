@@ -175,3 +175,7 @@ Item 6: menu-touch-e2e flow/rematch timeouts fixed at root
 buttons under touch pad) and CI green: flow menu -> select ->
 stage -> fight OK, rematch same pairing OK, PASS. Menus stay
 6/6 wired, 6/6 proven (100%), same denominator.
+
+## OpenKumite wire-in — 2026-12-22 (owner 18:01/18:02/18:04 CST)
+
+Owner verbatim: "go get all OpenKumite/MUGEN3D/Tekken7/8/everything mentioned, pull in wire up"; models only as reskinned WH alternate attire with registry fit evidence, no random dumping; "also heat effects, camera effects, all different type stuff pull Tekken etc he can't name". OpenKumite v0.11.0 MIT pulled/audited (sim/hitbox/rollback/converter/cross-fight); wired additive `game/js/kumite-core.js` 6/14 systems here (deterministic 60Hz tick, checksum/snapshot, input replay, rollback, hitbox volumes, Heat, hitstop, KO slow-mo) + 8/14 event-only to existing WH presentation; game.js integration 0/1 next gate. Doc `docs/OPENKUMITE-WIRE-2026-12-22.md`, registry `docs/openkumite-wire-registry-2026-12-22.json`, proof `proof/openkumite-wire-dec22/`. No percentage moves: announcer 100% chain DEFAULT, arena 49/49, roster 84/84 selectable, dynamic-clean 19/83, Pantera throws untouched.
