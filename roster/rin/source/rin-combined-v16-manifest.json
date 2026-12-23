@@ -1,0 +1,101 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v16 combined (one model)",
+ "combined_from": [
+  "v15 armpit/arm pivot (PR #2084, v13 rejected reverted)",
+  "v14 hand/finger weights",
+  "v12 twist fix",
+  "v11 legs",
+  "contained oral bag/sock (v10 head-shell lining replaced)",
+  "FACS v17 masked morphs (PR #2085)"
+ ],
+ "joints": 73,
+ "anims": [
+  "mouth_open",
+  "talk",
+  "creepy_tongue",
+  "goo_ooze",
+  "grin_taunt",
+  "creepy_smile",
+  "tongue_wag",
+  "fight_stance",
+  "crouch",
+  "kunimitsu_stance",
+  "finger_curl",
+  "facs_mouth_open",
+  "facs_talk",
+  "facs_creepy_grin"
+ ],
+ "meshes": [
+  "body_tripo_original_topology_existing_teeth_gums",
+  "gnm_mouth_sock_black_full_rear",
+  "oral_cavity_bag_contained_v16",
+  "gnm_tongue_black_gray_shiny",
+  "uvula_black",
+  "goo_black_ooze"
+ ],
+ "body_prim_tris": [
+  4965570,
+  3433
+ ],
+ "bag_bounds_min": [
+  -0.033,
+  0.281,
+  -0.05934247453506573
+ ],
+ "bag_bounds_max": [
+  0.048,
+  0.34619845192491033,
+  0.05934247453506573
+ ],
+ "sock_bounds_min": [
+  -0.038747293502092356,
+  0.2871197665214539,
+  -0.03979963869076393
+ ],
+ "sock_bounds_max": [
+  0.020780141465365887,
+  0.3308206642150879,
+  0.03921860918768109
+ ],
+ "magenta_cavity_pixels_jaw_peak": {
+  "front": 38291,
+  "back": 666,
+  "back_low": 0,
+  "side": 624,
+  "side_low": 598,
+  "under_chin": 51528,
+  "front_low": 62119
+ },
+ "exterior_cameras_max_px": 666,
+ "arm_audit_v15_frame0": {
+  "strain_p50": 0.0272,
+  "strain_p95": 0.7957,
+  "edges_gt50": 20313
+ },
+ "hand_audit_v14_stance_f0": {
+  "p50": 0.001,
+  "p95": 0.447,
+  "edges_gt50": 8337
+ },
+ "facs_targets": [
+  "facs_AU25_lips_part",
+  "facs_AU26_jaw_drop",
+  "facs_AU27_mouth_stretch",
+  "facs_AU12_corner_pull",
+  "facs_AU20_lip_stretcher",
+  "facs_AU10_upper_lip_raise",
+  "facs_AU16_lower_lip_depress",
+  "facs_AU17_chin_raiser",
+  "creepy_grin_stretch"
+ ],
+ "glb": {
+  "file": "rin-kunimitsu-combined-v16.glb",
+  "bytes": 160262628,
+  "sha256": "79ba51c1cca31f89f1e5c373b0c45de31a395622bee712b4753012c2b887b40a",
+  "parts": 20
+ },
+ "preservation": "original Tripo topology/texture, no simplify/retopo/flat-shade; aura after-effect only; ooze separate mesh/clip, not baked",
+ "signature": "\u2014 Muse Cape"
+}
