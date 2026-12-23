@@ -348,5 +348,15 @@
  "anim_set_lock": {
   "bank": "pmot046.ppk",
   "donor": "ur-char046"
+ },
+ "ur_map_wiring": {
+  "date": "2026-12-23",
+  "by": "Muse Cape (defjam+ur wire lane)",
+  "method": "additive; existing rows verbatim and win contested inputs; only motdatName-proven clips wired; unproven blocked, never invented",
+  "tool": "tools/ur-map/map_urban_reign.py",
+  "inputs_before": 11,
+  "inputs_after": 11,
+  "wired_now": 0,
+  "blocked_unproven": 10
  }
 }

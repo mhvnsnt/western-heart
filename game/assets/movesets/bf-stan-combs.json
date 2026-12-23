@@ -325,6 +325,134 @@
    ],
    "move_class": "signature",
    "set": "FIGHT"
+  },
+  "u/f+3": {
+   "name": "STAN COMBS moco_dvbsenton_z (UR ur_m034)",
+   "input": "u/f+3",
+   "donor": "ur-char055",
+   "donor_move": "moco_dvbsenton_z",
+   "startup": 0.325,
+   "active": 0.12,
+   "recovery": 0.855,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char055:ur_m034",
+   "input_slots": [
+    "u/f+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m034",
+    "motion": 34,
+    "frames": 78,
+    "nameProof": "root-stream identity vs motdatP55.bin record 30, maxDev 0.0479 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+4": {
+   "name": "STAN COMBS moco_dvsenton (UR ur_m035)",
+   "input": "u/f+4",
+   "donor": "ur-char055",
+   "donor_move": "moco_dvsenton",
+   "startup": 0.325,
+   "active": 0.12,
+   "recovery": 0.855,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char055:ur_m035",
+   "input_slots": [
+    "u/f+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m035",
+    "motion": 35,
+    "frames": 78,
+    "nameProof": "root-stream identity vs motdatP55.bin record 31, maxDev 0.0902 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+3": {
+   "name": "STAN COMBS moco_dvsenton_z (UR ur_m036)",
+   "input": "u+3",
+   "donor": "ur-char055",
+   "donor_move": "moco_dvsenton_z",
+   "startup": 0.325,
+   "active": 0.12,
+   "recovery": 0.855,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char055:ur_m036",
+   "input_slots": [
+    "u+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m036",
+    "motion": 36,
+    "frames": 78,
+    "nameProof": "root-stream identity vs motdatP55.bin record 32, maxDev 0.0479 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "qcf+1": {
+   "name": "STAN COMBS moco_sp_lucacombo_f (UR ur_m037)",
+   "input": "qcf+1",
+   "donor": "ur-char055",
+   "donor_move": "moco_sp_lucacombo_f",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 4.03,
+   "damage": 20,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char055:ur_m037",
+   "input_slots": [
+    "qcf+1"
+   ],
+   "move_class": "special",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "special",
+    "evidence": "sp/signature",
+    "clip": "ur_m037",
+    "motion": 37,
+    "frames": 270,
+    "nameProof": "root-stream identity vs motdatP55.bin record 33, maxDev 0.0235 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
   }
  },
  "strings": [
@@ -344,5 +472,15 @@
  "anim_set_lock": {
   "bank": "pmot055.ppk",
   "donor": "ur-char055"
+ },
+ "ur_map_wiring": {
+  "date": "2026-12-23",
+  "by": "Muse Cape (defjam+ur wire lane)",
+  "method": "additive; existing rows verbatim and win contested inputs; only motdatName-proven clips wired; unproven blocked, never invented",
+  "tool": "tools/ur-map/map_urban_reign.py",
+  "inputs_before": 11,
+  "inputs_after": 15,
+  "wired_now": 4,
+  "blocked_unproven": 24
  }
 }
