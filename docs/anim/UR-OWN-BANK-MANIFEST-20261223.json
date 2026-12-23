@@ -1,0 +1,3866 @@
+{
+ "lane": "A bf-* Urban Reign own banks",
+ "date": "2026-12-23",
+ "base": "PR #2035 head be790f2",
+ "rule": "no generic proxy; proven motdat names only; unproven never guessed",
+ "fighters": {
+  "bf-aaron-ruben": {
+   "display": "AARON RUBEN",
+   "donor": "ur-char002",
+   "bank": "pmot002.ppk",
+   "proxy_retired": "king",
+   "motions": 56,
+   "proven": 27,
+   "already_mapped": 11,
+   "newly_mapped": 13,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m006",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m007",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 29,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m005",
+     "ur_m006",
+     "ur_m007"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3",
+     "db+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m046",
+     "frames": 177
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129,
+     "duration_s": 2.15
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 90,
+     "duration_s": 1.5
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 106,
+     "duration_s": 1.767
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m046",
+     "frames": 177,
+     "duration_s": 2.95
+    },
+    {
+     "clip": "ur_m050",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m051",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m052",
+     "frames": 99,
+     "duration_s": 1.65
+    },
+    {
+     "clip": "ur_m053",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m054",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m055",
+     "frames": 99,
+     "duration_s": 1.65
+    }
+   ],
+   "new_inputs": {
+    "u/f+1+2": "ur:ur-char002:ur_m028",
+    "1+2": "ur:ur-char002:ur_m029",
+    "f+1+3": "ur:ur-char002:ur_m030",
+    "df+1+3": "ur:ur-char002:ur_m031",
+    "3": "ur:ur-char002:ur_m032",
+    "f+3": "ur:ur-char002:ur_m033",
+    "df+3": "ur:ur-char002:ur_m034",
+    "b+3": "ur:ur-char002:ur_m035",
+    "b+1+3": "ur:ur-char002:ur_m036",
+    "db+1+3": "ur:ur-char002:ur_m037",
+    "df+1+2": "ur:ur-char002:ur_m039",
+    "db+1+2": "ur:ur-char002:ur_m040",
+    "d+1+2": "ur:ur-char002:ur_m049"
+   }
+  },
+  "bf-brutus": {
+   "display": "BRUTUS",
+   "donor": "ur-char032",
+   "bank": "pmot032.ppk",
+   "proxy_retired": "king",
+   "motions": 39,
+   "proven": 27,
+   "already_mapped": 11,
+   "newly_mapped": 15,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m017",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 12,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m017"
+    ],
+    "grab": [
+     "f+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m012",
+     "frames": 140
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 133
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 120
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 115
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 70,
+     "duration_s": 1.167
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 46,
+     "duration_s": 0.767
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m004",
+     "frames": 86,
+     "duration_s": 1.433
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 103,
+     "duration_s": 1.717
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 115,
+     "duration_s": 1.917
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 120,
+     "duration_s": 2.0
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 140,
+     "duration_s": 2.333
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 133,
+     "duration_s": 2.217
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 71,
+     "duration_s": 1.183
+    }
+   ],
+   "new_inputs": {
+    "f+1+3": "ur:ur-char032:ur_m007",
+    "3": "ur:ur-char032:ur_m008",
+    "f+3": "ur:ur-char032:ur_m018",
+    "1+2": "ur:ur-char032:ur_m019",
+    "df+3": "ur:ur-char032:ur_m023",
+    "b+3": "ur:ur-char032:ur_m024",
+    "db+3": "ur:ur-char032:ur_m026",
+    "u/f+3": "ur:ur-char032:ur_m027",
+    "df+1+2": "ur:ur-char032:ur_m028",
+    "db+1+2": "ur:ur-char032:ur_m029",
+    "f,f+3": "ur:ur-char032:ur_m033",
+    "qcf+3": "ur:ur-char032:ur_m034",
+    "d+1+2": "ur:ur-char032:ur_m035",
+    "u/f+1+2": "ur:ur-char032:ur_m036",
+    "f,f+1+2": "ur:ur-char032:ur_m037"
+   }
+  },
+  "bf-cipher": {
+   "display": "CIPHER",
+   "donor": "ur-char045",
+   "bank": "pmot045.ppk",
+   "proxy_retired": "xiaoyu",
+   "motions": 21,
+   "proven": 7,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 10,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m018",
+     "frames": 107
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 105
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 89
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 76
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 76
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m007",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 59,
+     "duration_s": 0.983
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 105,
+     "duration_s": 1.75
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 70,
+     "duration_s": 1.167
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 69,
+     "duration_s": 1.15
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 107,
+     "duration_s": 1.783
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 70,
+     "duration_s": 1.167
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-cody": {
+   "display": "CODY",
+   "donor": "ur-char022",
+   "bank": "pmot022.ppk",
+   "proxy_retired": "jin",
+   "motions": 31,
+   "proven": 21,
+   "already_mapped": 11,
+   "newly_mapped": 8,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 10,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m004",
+     "ur_m005"
+    ],
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m023",
+     "frames": 113
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 95
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 93
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 82
+    },
+    {
+     "clip": "ur_m001",
+     "frames": 60
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 82,
+     "duration_s": 1.367
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 47,
+     "duration_s": 0.783
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 44,
+     "duration_s": 0.733
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 95,
+     "duration_s": 1.583
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 93,
+     "duration_s": 1.55
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 113,
+     "duration_s": 1.883
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 44,
+     "duration_s": 0.733
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 47,
+     "duration_s": 0.783
+    }
+   ],
+   "new_inputs": {
+    "f+1": "ur:ur-char022:ur_m008",
+    "1+2": "ur:ur-char022:ur_m012",
+    "df+1+2": "ur:ur-char022:ur_m017",
+    "db+1+2": "ur:ur-char022:ur_m018",
+    "d+1+2": "ur:ur-char022:ur_m021",
+    "u/f+1+2": "ur:ur-char022:ur_m025",
+    "df+1": "ur:ur-char022:ur_m027",
+    "d+1": "ur:ur-char022:ur_m030"
+   }
+  },
+  "bf-echo": {
+   "display": "ECHO",
+   "donor": "ur-char046",
+   "bank": "pmot046.ppk",
+   "proxy_retired": "xiaoyu",
+   "motions": 21,
+   "proven": 8,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 10,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m020",
+     "frames": 115
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 114
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 76
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 76
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 74
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m006",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 59,
+     "duration_s": 0.983
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 114,
+     "duration_s": 1.9
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 74,
+     "duration_s": 1.233
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 115,
+     "duration_s": 1.917
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-edwin-kennedy": {
+   "display": "EDWIN KENNEDY",
+   "donor": "ur-char061",
+   "bank": "pmot061.ppk",
+   "proxy_retired": "heihachi",
+   "motions": 55,
+   "proven": 4,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 44,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m034",
+     "frames": 143
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 134
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 133
+    },
+    {
+     "clip": "ur_m035",
+     "frames": 130
+    },
+    {
+     "clip": "ur_m037",
+     "frames": 130
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m004",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 43,
+     "duration_s": 0.717
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 90,
+     "duration_s": 1.5
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 42,
+     "duration_s": 0.7
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 127,
+     "duration_s": 2.117
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 17,
+     "duration_s": 0.283
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 17,
+     "duration_s": 0.283
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 127,
+     "duration_s": 2.117
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 128,
+     "duration_s": 2.133
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 134,
+     "duration_s": 2.233
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 133,
+     "duration_s": 2.217
+    },
+    {
+     "clip": "ur_m034",
+     "frames": 143,
+     "duration_s": 2.383
+    },
+    {
+     "clip": "ur_m035",
+     "frames": 130,
+     "duration_s": 2.167
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 123,
+     "duration_s": 2.05
+    },
+    {
+     "clip": "ur_m037",
+     "frames": 130,
+     "duration_s": 2.167
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 130,
+     "duration_s": 2.167
+    },
+    {
+     "clip": "ur_m039",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m040",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m041",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m043",
+     "frames": 59,
+     "duration_s": 0.983
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 44,
+     "duration_s": 0.733
+    },
+    {
+     "clip": "ur_m046",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m047",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m048",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m049",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m050",
+     "frames": 120,
+     "duration_s": 2.0
+    },
+    {
+     "clip": "ur_m051",
+     "frames": 120,
+     "duration_s": 2.0
+    },
+    {
+     "clip": "ur_m054",
+     "frames": 120,
+     "duration_s": 2.0
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-el-toro-de-oro": {
+   "display": "EL TORO DE ORO",
+   "donor": "ur-char030",
+   "bank": "pmot030.ppk",
+   "proxy_retired": "king",
+   "motions": 43,
+   "proven": 25,
+   "already_mapped": 11,
+   "newly_mapped": 12,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m003",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 18,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m003",
+     "ur_m004"
+    ],
+    "grab": [
+     "df+1+3",
+     "db+1+3",
+     "d+1+3",
+     "u/f+1+3",
+     "f,f+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m022",
+     "frames": 151
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 74
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 72
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 67
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 65
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m008",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 151,
+     "duration_s": 2.517
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 37,
+     "duration_s": 0.617
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 37,
+     "duration_s": 0.617
+    },
+    {
+     "clip": "ur_m034",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 44,
+     "duration_s": 0.733
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 47,
+     "duration_s": 0.783
+    },
+    {
+     "clip": "ur_m041",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 74,
+     "duration_s": 1.233
+    }
+   ],
+   "new_inputs": {
+    "df+1+3": "ur:ur-char030:ur_m005",
+    "db+1+3": "ur:ur-char030:ur_m006",
+    "d+1+3": "ur:ur-char030:ur_m007",
+    "1+2": "ur:ur-char030:ur_m012",
+    "u/f+1+3": "ur:ur-char030:ur_m025",
+    "f,f+1+3": "ur:ur-char030:ur_m026",
+    "df+3": "ur:ur-char030:ur_m027",
+    "db+3": "ur:ur-char030:ur_m028",
+    "df+1+2": "ur:ur-char030:ur_m032",
+    "db+1+2": "ur:ur-char030:ur_m033",
+    "d+1+2": "ur:ur-char030:ur_m035",
+    "df+1": "ur:ur-char030:ur_m037"
+   }
+  },
+  "bf-finxsse": {
+   "display": "FINXSSE",
+   "donor": "ur-char060",
+   "bank": "pmot060.ppk",
+   "proxy_retired": "xiaoyu",
+   "motions": 34,
+   "proven": 4,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 23,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m031",
+     "frames": 242
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 239
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 232
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 140
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 139
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m004",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 140,
+     "duration_s": 2.333
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 81,
+     "duration_s": 1.35
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 64,
+     "duration_s": 1.067
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 68,
+     "duration_s": 1.133
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 139,
+     "duration_s": 2.317
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 239,
+     "duration_s": 3.983
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 232,
+     "duration_s": 3.867
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 242,
+     "duration_s": 4.033
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 108,
+     "duration_s": 1.8
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 63,
+     "duration_s": 1.05
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-hall-nighter": {
+   "display": "HALL NIGHTER",
+   "donor": "ur-char058",
+   "bank": "pmot058.ppk",
+   "proxy_retired": "king",
+   "motions": 35,
+   "proven": 25,
+   "already_mapped": 11,
+   "newly_mapped": 12,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 10,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m004",
+     "ur_m005"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m012",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 78
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 76
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 70
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 66
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 78,
+     "duration_s": 1.3
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 70,
+     "duration_s": 1.167
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 40,
+     "duration_s": 0.667
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 76,
+     "duration_s": 1.267
+    }
+   ],
+   "new_inputs": {
+    "f+1+3": "ur:ur-char058:ur_m001",
+    "3": "ur:ur-char058:ur_m015",
+    "f+3": "ur:ur-char058:ur_m020",
+    "df+3": "ur:ur-char058:ur_m021",
+    "b+3": "ur:ur-char058:ur_m022",
+    "db+3": "ur:ur-char058:ur_m023",
+    "u/f+3": "ur:ur-char058:ur_m024",
+    "f,f+3": "ur:ur-char058:ur_m026",
+    "qcf+3": "ur:ur-char058:ur_m027",
+    "qcb+3": "ur:ur-char058:ur_m028",
+    "df+1+3": "ur:ur-char058:ur_m030",
+    "b+1+3": "ur:ur-char058:ur_m031"
+   }
+  },
+  "bf-hollow": {
+   "display": "HOLLOW",
+   "donor": "ur-char063",
+   "bank": "pmot063.ppk",
+   "proxy_retired": "yoshimitsu",
+   "motions": 34,
+   "proven": 4,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 23,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m009",
+     "frames": 304
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 283
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 280
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 151
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 135
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m006",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 280,
+     "duration_s": 4.667
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 283,
+     "duration_s": 4.717
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 304,
+     "duration_s": 5.067
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 135,
+     "duration_s": 2.25
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 151,
+     "duration_s": 2.517
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 91,
+     "duration_s": 1.517
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 91,
+     "duration_s": 1.517
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 91,
+     "duration_s": 1.517
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 91,
+     "duration_s": 1.517
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 59,
+     "duration_s": 0.983
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 57,
+     "duration_s": 0.95
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-jager": {
+   "display": "JAGER",
+   "donor": "ur-char044",
+   "bank": "pmot044.ppk",
+   "proxy_retired": "bryan",
+   "motions": 31,
+   "proven": 5,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 20,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m014",
+     "frames": 153
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 153
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 113
+    },
+    {
+     "clip": "ur_m004",
+     "frames": 104
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 95
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 64,
+     "duration_s": 1.067
+    },
+    {
+     "clip": "ur_m001",
+     "frames": 75,
+     "duration_s": 1.25
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m004",
+     "frames": 104,
+     "duration_s": 1.733
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 153,
+     "duration_s": 2.55
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 153,
+     "duration_s": 2.55
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 95,
+     "duration_s": 1.583
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 91,
+     "duration_s": 1.517
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 85,
+     "duration_s": 1.417
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 93,
+     "duration_s": 1.55
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 113,
+     "duration_s": 1.883
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 85,
+     "duration_s": 1.417
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 66,
+     "duration_s": 1.1
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-kobra": {
+   "display": "KOBRA",
+   "donor": "ur-char043",
+   "bank": "pmot043.ppk",
+   "proxy_retired": "bryan",
+   "motions": 35,
+   "proven": 11,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 24,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m026",
+     "frames": 236
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 236
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 125
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 117
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m001",
+     "frames": 51,
+     "duration_s": 0.85
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 47,
+     "duration_s": 0.783
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 115,
+     "duration_s": 1.917
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 42,
+     "duration_s": 0.7
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 68,
+     "duration_s": 1.133
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 117,
+     "duration_s": 1.95
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 78,
+     "duration_s": 1.3
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 82,
+     "duration_s": 1.367
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 236,
+     "duration_s": 3.933
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 236,
+     "duration_s": 3.933
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 74,
+     "duration_s": 1.233
+    },
+    {
+     "clip": "ur_m034",
+     "frames": 59,
+     "duration_s": 0.983
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-maime": {
+   "display": "MAIME",
+   "donor": "ur-char020",
+   "bank": "pmot020.ppk",
+   "proxy_retired": "jin",
+   "motions": 31,
+   "proven": 21,
+   "already_mapped": 11,
+   "newly_mapped": 10,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 10,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [
+     "f+1+3",
+     "df+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m010",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 116
+    },
+    {
+     "clip": "ur_m000",
+     "frames": 85
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 83
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 66
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 85,
+     "duration_s": 1.417
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 116,
+     "duration_s": 1.933
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 59,
+     "duration_s": 0.983
+    }
+   ],
+   "new_inputs": {
+    "3": "ur:ur-char020:ur_m012",
+    "u/f+1+2": "ur:ur-char020:ur_m013",
+    "1+2": "ur:ur-char020:ur_m014",
+    "f+3": "ur:ur-char020:ur_m016",
+    "df+1+2": "ur:ur-char020:ur_m019",
+    "db+1+2": "ur:ur-char020:ur_m020",
+    "df+3": "ur:ur-char020:ur_m024",
+    "f,f+3": "ur:ur-char020:ur_m026",
+    "f+1+3": "ur:ur-char020:ur_m027",
+    "df+1+3": "ur:ur-char020:ur_m028"
+   }
+  },
+  "bf-master-sensei": {
+   "display": "MASTER SENSEI",
+   "donor": "ur-char016",
+   "bank": "pmot016.ppk",
+   "proxy_retired": "heihachi",
+   "motions": 47,
+   "proven": 33,
+   "already_mapped": 11,
+   "newly_mapped": 19,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m002",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m003",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 14,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m002",
+     "ur_m003",
+     "ur_m004"
+    ],
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m015",
+     "frames": 131
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 83
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 75
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 73
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 72
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 50,
+     "duration_s": 0.833
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 75,
+     "duration_s": 1.25
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 68,
+     "duration_s": 1.133
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 131,
+     "duration_s": 2.183
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 70,
+     "duration_s": 1.167
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 59,
+     "duration_s": 0.983
+    }
+   ],
+   "new_inputs": {
+    "u/f+1+2": "ur:ur-char016:ur_m007",
+    "1+2": "ur:ur-char016:ur_m009",
+    "3": "ur:ur-char016:ur_m012",
+    "df+1+2": "ur:ur-char016:ur_m017",
+    "f+3": "ur:ur-char016:ur_m019",
+    "df+3": "ur:ur-char016:ur_m020",
+    "b+3": "ur:ur-char016:ur_m021",
+    "db+3": "ur:ur-char016:ur_m022",
+    "db+1+2": "ur:ur-char016:ur_m023",
+    "u/f+3": "ur:ur-char016:ur_m024",
+    "f,f+3": "ur:ur-char016:ur_m027",
+    "qcf+3": "ur:ur-char016:ur_m028",
+    "qcb+3": "ur:ur-char016:ur_m029",
+    "hcf+3": "ur:ur-char016:ur_m030",
+    "ws3": "ur:ur-char016:ur_m031",
+    "BT 3": "ur:ur-char016:ur_m032",
+    "f+1": "ur:ur-char016:ur_m041",
+    "ss+3": "ur:ur-char016:ur_m043",
+    "d+1+2": "ur:ur-char016:ur_m045"
+   }
+  },
+  "bf-onyx": {
+   "display": "ONYX",
+   "donor": "ur-char056",
+   "bank": "pmot056.ppk",
+   "proxy_retired": "bryan",
+   "motions": 23,
+   "proven": 11,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 12,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m008",
+     "frames": 304
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 283
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 280
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 132
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 89
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 280,
+     "duration_s": 4.667
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 283,
+     "duration_s": 4.717
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 304,
+     "duration_s": 5.067
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 78,
+     "duration_s": 1.3
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 132,
+     "duration_s": 2.2
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 59,
+     "duration_s": 0.983
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 72,
+     "duration_s": 1.2
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-pablo": {
+   "display": "PABLO",
+   "donor": "ur-char003",
+   "bank": "pmot003.ppk",
+   "proxy_retired": "king",
+   "motions": 56,
+   "proven": 27,
+   "already_mapped": 11,
+   "newly_mapped": 12,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_asi_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m006",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m007",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 29,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m004",
+     "ur_m005",
+     "ur_m006",
+     "ur_m007"
+    ],
+    "grab": [
+     "df+1+3",
+     "b+1+3",
+     "db+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m046",
+     "frames": 177
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129,
+     "duration_s": 2.15
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 90,
+     "duration_s": 1.5
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 106,
+     "duration_s": 1.767
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m046",
+     "frames": 177,
+     "duration_s": 2.95
+    },
+    {
+     "clip": "ur_m050",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m051",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m052",
+     "frames": 99,
+     "duration_s": 1.65
+    },
+    {
+     "clip": "ur_m053",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m054",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m055",
+     "frames": 99,
+     "duration_s": 1.65
+    }
+   ],
+   "new_inputs": {
+    "1+2": "ur:ur-char003:ur_m028",
+    "df+1+2": "ur:ur-char003:ur_m029",
+    "df+1+3": "ur:ur-char003:ur_m030",
+    "b+1+3": "ur:ur-char003:ur_m031",
+    "df+3": "ur:ur-char003:ur_m032",
+    "db+3": "ur:ur-char003:ur_m033",
+    "u/f+3": "ur:ur-char003:ur_m034",
+    "qcf+3": "ur:ur-char003:ur_m035",
+    "db+1+3": "ur:ur-char003:ur_m036",
+    "db+1+2": "ur:ur-char003:ur_m039",
+    "d+1+2": "ur:ur-char003:ur_m040",
+    "f,f+1+2": "ur:ur-char003:ur_m049"
+   }
+  },
+  "bf-stan-combs": {
+   "display": "STAN COMBS",
+   "donor": "ur-char055",
+   "bank": "pmot055.ppk",
+   "proxy_retired": "jin",
+   "motions": 39,
+   "proven": 15,
+   "already_mapped": 11,
+   "newly_mapped": 4,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 24,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m038",
+     "frames": 270
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 200
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 140
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 130
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 130
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 48,
+     "duration_s": 0.8
+    },
+    {
+     "clip": "ur_m004",
+     "frames": 42,
+     "duration_s": 0.7
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 50,
+     "duration_s": 0.833
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 200,
+     "duration_s": 3.333
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 64,
+     "duration_s": 1.067
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 48,
+     "duration_s": 0.8
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 140,
+     "duration_s": 2.333
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 123,
+     "duration_s": 2.05
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 130,
+     "duration_s": 2.167
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 130,
+     "duration_s": 2.167
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 48,
+     "duration_s": 0.8
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 270,
+     "duration_s": 4.5
+    }
+   ],
+   "new_inputs": {
+    "1+2": "ur:ur-char055:ur_m034",
+    "df+1+2": "ur:ur-char055:ur_m035",
+    "db+1+2": "ur:ur-char055:ur_m036",
+    "qcf+1+2": "ur:ur-char055:ur_m037"
+   }
+  },
+  "bf-static": {
+   "display": "STATIC",
+   "donor": "ur-char054",
+   "bank": "pmot054.ppk",
+   "proxy_retired": "bryan",
+   "motions": 40,
+   "proven": 8,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 29,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m008",
+     "frames": 249
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 229
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 224
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 212
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 210
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m004",
+     "frames": 75,
+     "duration_s": 1.25
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 68,
+     "duration_s": 1.133
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 224,
+     "duration_s": 3.733
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 229,
+     "duration_s": 3.817
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 249,
+     "duration_s": 4.15
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 131,
+     "duration_s": 2.183
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 152,
+     "duration_s": 2.533
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 141,
+     "duration_s": 2.35
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 210,
+     "duration_s": 3.5
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 200,
+     "duration_s": 3.333
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 129,
+     "duration_s": 2.15
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 212,
+     "duration_s": 3.533
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 84,
+     "duration_s": 1.4
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 135,
+     "duration_s": 2.25
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 62,
+     "duration_s": 1.033
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 97,
+     "duration_s": 1.617
+    },
+    {
+     "clip": "ur_m034",
+     "frames": 135,
+     "duration_s": 2.25
+    },
+    {
+     "clip": "ur_m035",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m039",
+     "frames": 58,
+     "duration_s": 0.967
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-stick-up": {
+   "display": "STICK-UP",
+   "donor": "ur-char059",
+   "bank": "pmot059.ppk",
+   "proxy_retired": "xiaoyu",
+   "motions": 35,
+   "proven": 5,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 24,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m020",
+     "frames": 204
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 204
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 204
+    },
+    {
+     "clip": "ur_m005",
+     "frames": 125
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 124
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m005",
+     "frames": 125,
+     "duration_s": 2.083
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 115,
+     "duration_s": 1.917
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 66,
+     "duration_s": 1.1
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 85,
+     "duration_s": 1.417
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 117,
+     "duration_s": 1.95
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 83,
+     "duration_s": 1.383
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 78,
+     "duration_s": 1.3
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 82,
+     "duration_s": 1.367
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 98,
+     "duration_s": 1.633
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 98,
+     "duration_s": 1.633
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 117,
+     "duration_s": 1.95
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 204,
+     "duration_s": 3.4
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 204,
+     "duration_s": 3.4
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 204,
+     "duration_s": 3.4
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 107,
+     "duration_s": 1.783
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 93,
+     "duration_s": 1.55
+    },
+    {
+     "clip": "ur_m030",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 88,
+     "duration_s": 1.467
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 74,
+     "duration_s": 1.233
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-tarzanian-devil": {
+   "display": "TARZANIAN DEVIL",
+   "donor": "ur-char041",
+   "bank": "pmot041.ppk",
+   "proxy_retired": "yoshimitsu",
+   "motions": 44,
+   "proven": 38,
+   "already_mapped": 11,
+   "newly_mapped": 23,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_asi_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m006",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m007",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 6,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m004",
+     "ur_m005",
+     "ur_m006",
+     "ur_m007"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3",
+     "db+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m038",
+     "frames": 132
+    },
+    {
+     "clip": "ur_m039",
+     "frames": 132
+    },
+    {
+     "clip": "ur_m040",
+     "frames": 127
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 72
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m003",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 40,
+     "duration_s": 0.667
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 132,
+     "duration_s": 2.2
+    },
+    {
+     "clip": "ur_m039",
+     "frames": 132,
+     "duration_s": 2.2
+    },
+    {
+     "clip": "ur_m040",
+     "frames": 127,
+     "duration_s": 2.117
+    }
+   ],
+   "new_inputs": {
+    "3": "ur:ur-char041:ur_m001",
+    "1+2": "ur:ur-char041:ur_m009",
+    "df+1+2": "ur:ur-char041:ur_m010",
+    "f+3": "ur:ur-char041:ur_m016",
+    "df+3": "ur:ur-char041:ur_m017",
+    "b+3": "ur:ur-char041:ur_m022",
+    "db+3": "ur:ur-char041:ur_m023",
+    "u/f+3": "ur:ur-char041:ur_m024",
+    "f,f+3": "ur:ur-char041:ur_m025",
+    "qcf+3": "ur:ur-char041:ur_m026",
+    "qcb+3": "ur:ur-char041:ur_m027",
+    "hcf+3": "ur:ur-char041:ur_m028",
+    "db+1+2": "ur:ur-char041:ur_m029",
+    "d+1+2": "ur:ur-char041:ur_m030",
+    "u/f+1+2": "ur:ur-char041:ur_m031",
+    "f+1+3": "ur:ur-char041:ur_m032",
+    "df+1+3": "ur:ur-char041:ur_m033",
+    "b+1+3": "ur:ur-char041:ur_m034",
+    "db+1+3": "ur:ur-char041:ur_m035",
+    "qcf+1+2": "ur:ur-char041:ur_m036",
+    "qcb+1+2": "ur:ur-char041:ur_m037",
+    "hcf+1+2": "ur:ur-char041:ur_m041",
+    "ws1+2": "ur:ur-char041:ur_m042"
+   }
+  },
+  "bf-titan": {
+   "display": "TITAN",
+   "donor": "ur-char001",
+   "bank": "pmot001.ppk",
+   "proxy_retired": "king",
+   "motions": 56,
+   "proven": 27,
+   "already_mapped": 11,
+   "newly_mapped": 12,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_asi_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m005",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m006",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m007",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 29,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m004",
+     "ur_m005",
+     "ur_m006",
+     "ur_m007"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m046",
+     "frames": 177
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m001",
+     "frames": 80,
+     "duration_s": 1.333
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m009",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 52,
+     "duration_s": 0.867
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 60,
+     "duration_s": 1.0
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 129,
+     "duration_s": 2.15
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 90,
+     "duration_s": 1.5
+    },
+    {
+     "clip": "ur_m025",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m026",
+     "frames": 122,
+     "duration_s": 2.033
+    },
+    {
+     "clip": "ur_m027",
+     "frames": 106,
+     "duration_s": 1.767
+    },
+    {
+     "clip": "ur_m044",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m045",
+     "frames": 160,
+     "duration_s": 2.667
+    },
+    {
+     "clip": "ur_m046",
+     "frames": 177,
+     "duration_s": 2.95
+    },
+    {
+     "clip": "ur_m050",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m051",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m052",
+     "frames": 99,
+     "duration_s": 1.65
+    },
+    {
+     "clip": "ur_m053",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m054",
+     "frames": 38,
+     "duration_s": 0.633
+    },
+    {
+     "clip": "ur_m055",
+     "frames": 99,
+     "duration_s": 1.65
+    }
+   ],
+   "new_inputs": {
+    "u/f+1+2": "ur:ur-char001:ur_m028",
+    "1+2": "ur:ur-char001:ur_m029",
+    "f+1+3": "ur:ur-char001:ur_m030",
+    "df+1+3": "ur:ur-char001:ur_m031",
+    "3": "ur:ur-char001:ur_m032",
+    "f+3": "ur:ur-char001:ur_m033",
+    "df+3": "ur:ur-char001:ur_m034",
+    "b+3": "ur:ur-char001:ur_m035",
+    "b+1+3": "ur:ur-char001:ur_m036",
+    "df+1+2": "ur:ur-char001:ur_m039",
+    "db+1+2": "ur:ur-char001:ur_m040",
+    "d+1+2": "ur:ur-char001:ur_m049"
+   }
+  },
+  "bf-triple-xxx": {
+   "display": "TRIPLE XXX",
+   "donor": "ur-char062",
+   "bank": "pmot062.ppk",
+   "proxy_retired": "yoshimitsu",
+   "motions": 23,
+   "proven": 5,
+   "already_mapped": 11,
+   "newly_mapped": 0,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 12,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m008",
+     "frames": 304
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 283
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 280
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 132
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 89
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m001",
+     "frames": 85,
+     "duration_s": 1.417
+    },
+    {
+     "clip": "ur_m006",
+     "frames": 280,
+     "duration_s": 4.667
+    },
+    {
+     "clip": "ur_m007",
+     "frames": 283,
+     "duration_s": 4.717
+    },
+    {
+     "clip": "ur_m008",
+     "frames": 304,
+     "duration_s": 5.067
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 132,
+     "duration_s": 2.2
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 71,
+     "duration_s": 1.183
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 76,
+     "duration_s": 1.267
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 73,
+     "duration_s": 1.217
+    }
+   ],
+   "new_inputs": {}
+  },
+  "bf-tyneshia": {
+   "display": "TYNESHIA",
+   "donor": "ur-char057",
+   "bank": "pmot057.ppk",
+   "proxy_retired": "jin",
+   "motions": 34,
+   "proven": 20,
+   "already_mapped": 11,
+   "newly_mapped": 9,
+   "down_reaction_slots": [],
+   "unproven_unmapped": 14,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": "UNPROVEN \u2014 no dwngnuke clip in this bank",
+    "grab": [],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m031",
+     "frames": 174
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 103
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 89
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 82
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m000",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m001",
+     "frames": 63,
+     "duration_s": 1.05
+    },
+    {
+     "clip": "ur_m002",
+     "frames": 103,
+     "duration_s": 1.717
+    },
+    {
+     "clip": "ur_m003",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 81,
+     "duration_s": 1.35
+    },
+    {
+     "clip": "ur_m011",
+     "frames": 61,
+     "duration_s": 1.017
+    },
+    {
+     "clip": "ur_m012",
+     "frames": 48,
+     "duration_s": 0.8
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 82,
+     "duration_s": 1.367
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m028",
+     "frames": 89,
+     "duration_s": 1.483
+    },
+    {
+     "clip": "ur_m029",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m031",
+     "frames": 174,
+     "duration_s": 2.9
+    },
+    {
+     "clip": "ur_m033",
+     "frames": 71,
+     "duration_s": 1.183
+    }
+   ],
+   "new_inputs": {
+    "1+2": "ur:ur-char057:ur_m004",
+    "f+1": "ur:ur-char057:ur_m014",
+    "3": "ur:ur-char057:ur_m018",
+    "f+3": "ur:ur-char057:ur_m019",
+    "df+3": "ur:ur-char057:ur_m020",
+    "b+3": "ur:ur-char057:ur_m024",
+    "db+3": "ur:ur-char057:ur_m025",
+    "u/f+3": "ur:ur-char057:ur_m026",
+    "f,f+3": "ur:ur-char057:ur_m027"
+   }
+  },
+  "bf-viper": {
+   "display": "VIPER",
+   "donor": "ur-char021",
+   "bank": "pmot021.ppk",
+   "proxy_retired": "bryan",
+   "motions": 38,
+   "proven": 31,
+   "already_mapped": 11,
+   "newly_mapped": 17,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m001",
+     "motdatName": "cbco_dwngnuke_atama_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m002",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m003",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 7,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m001",
+     "ur_m002",
+     "ur_m003"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m035",
+     "frames": 146
+    },
+    {
+     "clip": "ur_m010",
+     "frames": 124
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 113
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 95
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 93
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m010",
+     "frames": 124,
+     "duration_s": 2.067
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 95,
+     "duration_s": 1.583
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 93,
+     "duration_s": 1.55
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 113,
+     "duration_s": 1.883
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 73,
+     "duration_s": 1.217
+    },
+    {
+     "clip": "ur_m032",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m035",
+     "frames": 146,
+     "duration_s": 2.433
+    }
+   ],
+   "new_inputs": {
+    "1+2": "ur:ur-char021:ur_m004",
+    "df+1+2": "ur:ur-char021:ur_m005",
+    "db+1+2": "ur:ur-char021:ur_m006",
+    "d+1+2": "ur:ur-char021:ur_m009",
+    "b+1": "ur:ur-char021:ur_m011",
+    "qcf+3": "ur:ur-char021:ur_m013",
+    "f+1": "ur:ur-char021:ur_m014",
+    "df+1": "ur:ur-char021:ur_m016",
+    "db+1": "ur:ur-char021:ur_m020",
+    "f,f+1+2": "ur:ur-char021:ur_m023",
+    "f+1+3": "ur:ur-char021:ur_m025",
+    "df+1+3": "ur:ur-char021:ur_m026",
+    "b+1+3": "ur:ur-char021:ur_m029",
+    "u/f+1+2": "ur:ur-char021:ur_m030",
+    "d+1": "ur:ur-char021:ur_m031",
+    "3": "ur:ur-char021:ur_m033",
+    "qcf+1+2": "ur:ur-char021:ur_m034"
+   }
+  },
+  "bf-wreck-patterson": {
+   "display": "WRECK PATTERSON",
+   "donor": "ur-char031",
+   "bank": "pmot031.ppk",
+   "proxy_retired": "king",
+   "motions": 43,
+   "proven": 25,
+   "already_mapped": 11,
+   "newly_mapped": 12,
+   "down_reaction_slots": [
+    {
+     "clip": "ur_m003",
+     "motdatName": "cbco_dwngnuke_left_y",
+     "frames": 20
+    },
+    {
+     "clip": "ur_m004",
+     "motdatName": "cbco_dwngnuke_right_y",
+     "frames": 20
+    }
+   ],
+   "unproven_unmapped": 18,
+   "slots": {
+    "stance": "UNPROVEN \u2014 no proven idle name; candidates below, render-gated",
+    "walkF/walkB/sidestep/crouch/block/hit/launch/getup/intro/win": "UNPROVEN \u2014 same gate",
+    "ko/down": [
+     "ur_m003",
+     "ur_m004"
+    ],
+    "grab": [
+     "f+1+3",
+     "df+1+3",
+     "b+1+3",
+     "db+1+3",
+     "d+1+3"
+    ],
+    "light/medium/heavy": "own mapped strikes in moveset (damage tiers)"
+   },
+   "state_slot_candidates_unproven": [
+    {
+     "clip": "ur_m022",
+     "frames": 151
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 74
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 72
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 67
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 65
+    }
+   ],
+   "unproven_worklist": [
+    {
+     "clip": "ur_m008",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m013",
+     "frames": 56,
+     "duration_s": 0.933
+    },
+    {
+     "clip": "ur_m014",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m015",
+     "frames": 55,
+     "duration_s": 0.917
+    },
+    {
+     "clip": "ur_m016",
+     "frames": 58,
+     "duration_s": 0.967
+    },
+    {
+     "clip": "ur_m017",
+     "frames": 65,
+     "duration_s": 1.083
+    },
+    {
+     "clip": "ur_m018",
+     "frames": 72,
+     "duration_s": 1.2
+    },
+    {
+     "clip": "ur_m019",
+     "frames": 67,
+     "duration_s": 1.117
+    },
+    {
+     "clip": "ur_m020",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m021",
+     "frames": 36,
+     "duration_s": 0.6
+    },
+    {
+     "clip": "ur_m022",
+     "frames": 151,
+     "duration_s": 2.517
+    },
+    {
+     "clip": "ur_m023",
+     "frames": 37,
+     "duration_s": 0.617
+    },
+    {
+     "clip": "ur_m024",
+     "frames": 37,
+     "duration_s": 0.617
+    },
+    {
+     "clip": "ur_m034",
+     "frames": 54,
+     "duration_s": 0.9
+    },
+    {
+     "clip": "ur_m036",
+     "frames": 44,
+     "duration_s": 0.733
+    },
+    {
+     "clip": "ur_m038",
+     "frames": 47,
+     "duration_s": 0.783
+    },
+    {
+     "clip": "ur_m041",
+     "frames": 57,
+     "duration_s": 0.95
+    },
+    {
+     "clip": "ur_m042",
+     "frames": 74,
+     "duration_s": 1.233
+    }
+   ],
+   "new_inputs": {
+    "f+1+3": "ur:ur-char031:ur_m005",
+    "df+1+3": "ur:ur-char031:ur_m006",
+    "b+1+3": "ur:ur-char031:ur_m007",
+    "1+2": "ur:ur-char031:ur_m009",
+    "df+1+2": "ur:ur-char031:ur_m012",
+    "db+1+3": "ur:ur-char031:ur_m025",
+    "d+1+3": "ur:ur-char031:ur_m026",
+    "3": "ur:ur-char031:ur_m027",
+    "f+3": "ur:ur-char031:ur_m028",
+    "db+1+2": "ur:ur-char031:ur_m032",
+    "d+1+2": "ur:ur-char031:ur_m033",
+    "u/f+1+2": "ur:ur-char031:ur_m035"
+   }
+  }
+ },
+ "totals": {
+  "motions": 944,
+  "already_mapped": 275,
+  "unproven_unmapped": 461,
+  "down_reaction_slots": 30,
+  "newly_mapped": 178,
+  "new_strike-unclassified-token": 53,
+  "new_grapple": 33,
+  "new_kick": 69,
+  "new_special": 12,
+  "inputs_after": 496,
+  "inputs_before": 318,
+  "proven": 434,
+  "new_strike": 11
+ },
+ "accounting": "944 = already_mapped + newly_mapped + down_reaction_slots + unproven_unmapped"
+}
