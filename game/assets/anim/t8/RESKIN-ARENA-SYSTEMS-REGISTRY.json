@@ -457,5 +457,68 @@
    "held_evidence_named_from_files": "84/84 selectable, portraits landed; intros not proven",
    "wire_next": "intro/outro clips from baked graph stance/win poses"
   }
+ ],
+ "owner_verbatim_dec22_1809": "expanded hit sparks auras lighting/effects quality/engine mechanics camera logic AI logic animations Tekken7/8 missing. Full systems audit registry every system source vs WH held/wired/missing pull/wire top-level proof.",
+ "full_systems_audit": [
+  {
+   "system": "AI logic",
+   "source_tekken": "CPU opponent: difficulty tiers, reaction/punish logic, ghost/learning AI (T8 Super Ghost), arcade ladder AI",
+   "wh_held_wired": "ladder/menus proven 6/6; AI quality not named in board",
+   "missing_pull_wire": "frame-data-driven punish/whiff logic, difficulty reaction windows, ghost recording of player tendencies; proof matches per tier"
+  },
+  {
+   "system": "Engine mechanics",
+   "source_tekken": "60Hz deterministic sim, input buffer, frame advantage, crush properties (high/low crush), tracking/homing, wall splat/bound/tornado, counter-hit states, throw breaks, sidestep/sidewalk, backdash cancel",
+   "wh_held_wired": "T7 graph 50/50 + frame data T8 43/43 held; contacts measured; deterministic tick contract documented engines lane",
+   "missing_pull_wire": "wire crush/tracking/CH properties from graph+frame data per move; 60Hz gate"
+  },
+  {
+   "system": "Animation systems",
+   "source_tekken": "stance/idle/walk/run, hit reactions, knockdown/getup, throw pairs, intro/outro, win poses, facial/eye, cloth/hair secondary motion",
+   "wh_held_wired": "32,135 baked graph clips; missing banks 12/83; clean 19/83 crush 39",
+   "missing_pull_wire": "bake missing banks, crush weight cleanup, secondary motion; named reels eye-checked"
+  },
+  {
+   "system": "Effects quality tiers",
+   "source_tekken": "hit spark scale by damage/CH, aura quality, particle counts, post quality settings, performance scaling",
+   "wh_held_wired": "not named; arena 49/49",
+   "missing_pull_wire": "quality settings (low/med/high) with perf gate, never below Pantera proof look at high"
+  },
+  {
+   "system": "Lighting/effects",
+   "source_tekken": "stage key/rim lighting, character shading, heat/rage aura light, bloom/vignette/grade",
+   "wh_held_wired": "UR textures 6/6, NM darkness fixed",
+   "missing_pull_wire": "post chain + aura lights, side-by-side vs before"
+  },
+  {
+   "system": "Camera logic",
+   "source_tekken": "tracking, wall proximity, KO/throw/engager presets, FOV, shake on heavy hits",
+   "wh_held_wired": "camdirector+fight-camera-math held, wall-break occlusion fixed",
+   "missing_pull_wire": "presets + shake gated, facing==velocity"
+  },
+  {
+   "system": "Hit sparks/auras",
+   "source_tekken": "contact sparks, block/CH variants, heat blue aura, rage red aura, power crush armor glow",
+   "wh_held_wired": "contacts measured per throw pair",
+   "missing_pull_wire": "spawn at contact frames; aura shaders"
+  },
+  {
+   "system": "Sound/mechanics audio",
+   "source_tekken": "hit layers by strength, block, throw, wall, crowd, announcer",
+   "wh_held_wired": "announcer 115 chain default",
+   "missing_pull_wire": "per-contact SFX"
+  },
+  {
+   "system": "Netcode/replay",
+   "source_tekken": "rollback, input delay, replay recording, ghost data",
+   "wh_held_wired": "OpenKumite contracts documented, not wired",
+   "missing_pull_wire": "deterministic tick+snapshot first, rollback later"
+  },
+  {
+   "system": "Customization system",
+   "source_tekken": "attire slots IP/BCI/CI/BI, color/material variants",
+   "wh_held_wired": "attires.js held, reskin registry this PR",
+   "missing_pull_wire": "slot structure from T8 method, reskin attires only per registry"
+  }
  ]
 }

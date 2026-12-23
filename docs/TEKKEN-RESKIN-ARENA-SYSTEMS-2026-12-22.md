@@ -108,3 +108,20 @@ Code search via GitHub API returned incomplete/empty for these terms, so status 
 | UI juice | health bar chip damage/grey health, heat gauge UI, round pips, damage numbers off, menu transitions | menus 6/6 proven, HUD names/bars stay | chip/grey-health bar, heat gauge, round/KO banners; menu-touch e2e green |
 | Stage hazards/breaks | wall break, floor break, balcony, stage transition | wall-break fixed+proven past breach lane2 | floor/balcony breaks from T7/T8 stage method registry |
 | Character select / versus juice | portrait zoom, versus splash, intro/outro animations | 84/84 selectable, portraits landed; intros not proven | intro/outro clips from baked graph stance/win poses |
+
+## Full systems audit (owner Dec 22 18:09 CST verbatim)
+
+"expanded hit sparks auras lighting/effects quality/engine mechanics camera logic AI logic animations Tekken7/8 missing."
+
+| system | Tekken source | WH held/wired | missing pull/wire |
+|---|---|---|---|
+| AI logic | CPU opponent: difficulty tiers, reaction/punish logic, ghost/learning AI (T8 Super Ghost), arcade ladder AI | ladder/menus proven 6/6; AI quality not named in board | frame-data-driven punish/whiff logic, difficulty reaction windows, ghost recording of player tendencies; proof matches per tier |
+| Engine mechanics | 60Hz deterministic sim, input buffer, frame advantage, crush properties (high/low crush), tracking/homing, wall splat/bound/tornado, counter-hit states, throw breaks, sidestep/sidewalk, backdash cancel | T7 graph 50/50 + frame data T8 43/43 held; contacts measured; deterministic tick contract documented engines lane | wire crush/tracking/CH properties from graph+frame data per move; 60Hz gate |
+| Animation systems | stance/idle/walk/run, hit reactions, knockdown/getup, throw pairs, intro/outro, win poses, facial/eye, cloth/hair secondary motion | 32,135 baked graph clips; missing banks 12/83; clean 19/83 crush 39 | bake missing banks, crush weight cleanup, secondary motion; named reels eye-checked |
+| Effects quality tiers | hit spark scale by damage/CH, aura quality, particle counts, post quality settings, performance scaling | not named; arena 49/49 | quality settings (low/med/high) with perf gate, never below Pantera proof look at high |
+| Lighting/effects | stage key/rim lighting, character shading, heat/rage aura light, bloom/vignette/grade | UR textures 6/6, NM darkness fixed | post chain + aura lights, side-by-side vs before |
+| Camera logic | tracking, wall proximity, KO/throw/engager presets, FOV, shake on heavy hits | camdirector+fight-camera-math held, wall-break occlusion fixed | presets + shake gated, facing==velocity |
+| Hit sparks/auras | contact sparks, block/CH variants, heat blue aura, rage red aura, power crush armor glow | contacts measured per throw pair | spawn at contact frames; aura shaders |
+| Sound/mechanics audio | hit layers by strength, block, throw, wall, crowd, announcer | announcer 115 chain default | per-contact SFX |
+| Netcode/replay | rollback, input delay, replay recording, ghost data | OpenKumite contracts documented, not wired | deterministic tick+snapshot first, rollback later |
+| Customization system | attire slots IP/BCI/CI/BI, color/material variants | attires.js held, reskin registry this PR | slot structure from T8 method, reskin attires only per registry |
