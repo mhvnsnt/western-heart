@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-21",
+  "source": "mhvnsnt/western-heart main cf8a88b2 (board) + game/js/roster-full.js + game/js/attires.js + game/js/stages.js read 2026-12-21",
+  "roster": {
+    "fighters": 84,
+    "selectable": "84/84",
+    "rigged_stance_proven": "81/84 (unproven: bannon, madelyn, bf-maime)",
+    "attire_slots_total": 165,
+    "attire_slots_note": "51 fighters default single attire + 114 variant slots across 33 roster fighters with ATTIRE_VARIANTS; 5 variant keys are model-bases not roster ids (cain-elias,kiko-tanaka,king-tyrant,purple-rain,saku-ra) excluded; duplicate 'negativo' key in attires.js - JS last-wins, counted once, flagged for cleanup",
+    "unrigged_never_fielded": 6,
+    "unrigged_slots": ["zangief-attire1","koreshi-attire1","armor-king-attire1","bruno-attire1","skull-tripo","waterfall-attire1"],
+    "fieldable_attire_denominator": 159,
+    "dynamic_cleanliness": "unmeasured / 159 fieldable attires"
+  },
+  "arena": {
+    "stages_unique": 49,
+    "real_asset": "44/49",
+    "fail_loud": "11/11",
+    "fail_loud_reconciliation": "Board table 11/11 is correct (docs/ARENA-ROSTER-100-20261221.md: 'Fail-loud 11/11 silent warns removed, banner + record stageAssetError'; stages.js has 17 stageAssetError sites, 0 console.warn asserted by test/arena-roster-gate.test.mjs). Board item-5 note saying fail-loud 0% / crowd 0% is STALE pre-lane text - patch in docs/board-reconciliation.patch.md",
+    "ur_geometry": "6/6",
+    "ur_textures": "0/6",
+    "crowd_ring_arenas": 11,
+    "crowd_note": "buildCrowd called iff def.ropes; NM_ARENAS ropes=true: nm-raw,nm-smackdown,nm-royal-rumble,nm-wrestlemania,nm-king-of-the-ring,nm-summerslam,nm-survivor-series,nm-backlash,nm-armageddon,nm-no-mercy,nm-cage = 11. Exempt backstage 6: nm-bar,nm-boiler-room,nm-hallway,nm-locker-room,nm-parking-lot,nm-lobby-glb",
+    "static_gate": "5/5 test/arena-roster-gate.test.mjs"
+  }
+}
