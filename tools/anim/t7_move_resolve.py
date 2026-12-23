@@ -22,6 +22,14 @@ reached move's own expanded cancel list (every candidate is followed: prefix ste
 own), then the final step must reach a move whose damage and first active frame equal the row's own T7 frame data,
 exactly as in v1. Full-string rows ('1, 2' with several hits' data) and motion / stance rows stay unmapped.
 
+Scope v4 (--contexts, 2026-12-23 lane C): stance-context rows FC / WS / BAL / SS, single or bracketed
+string-step, walked from that context's own state move instead of the neutral stance: FC and WS from the
+crouch stance (<code>_cKAM00_; FC presses are its *+X / d/f+X cancels, WS its b|n|f+X cancels — exact frame
+data disambiguates), BAL from the forward-roll stance (<code>_Froll00, Bob's ball stance; angle variants
+LP/LP2 share frame data, so the FIRST cancel row wins, the engine's precedence), SS from the sidestep
+states (<code>_sSTEP*). BT / KAT / SET stay unmapped: their stance state is a requirement flag, not a
+cancel-list state we can walk honestly (mirror/angle candidates share frame data).
+
 Scope v3 (--motions, 2026-11-10): DASH and RUN rows, walked on King's own link tables, nothing timed by us:
   DASH  'f, F+X' / 'f, f, n, X' / '(f, F+X), Y': from the stance, the cancel whose command is 0x8001 (the
         engine's forward double tap; the same 0x8001 the stance uses for its dash_fwd slot, tools/anim/
@@ -283,6 +291,72 @@ def resolve_motions(mb, moveset, rows, stats):
         rows[key] = rec
 
 
+def resolve_contexts(mb, moveset, rows, stats):
+    """FC / WS / BAL / SS rows: same walk + exact frame verification as --strings, but the frontier
+    starts at the context's state move (crouch / forward-roll / sidestep), not the neutral stance."""
+    by_id = {m['id']: m for m in mb.moves}
+    cache = {}
+    def cancels_of(mid):
+        if mid not in cache: cache[mid] = mb.expanded_cancels(by_id[mid])
+        return cache[mid]
+    st = mb.stance()
+    crouch = next((m for m in mb.moves if m['name'] == st['name'].replace('_sKAM00_', '_cKAM00_')), None)
+    frontiers = {
+        'FC': [crouch['id']] if crouch else [],
+        'WS': [crouch['id']] if crouch else [],
+        'BAL': [m['id'] for m in mb.moves if m['name'].endswith('_Froll00')],
+        'SS': [m['id'] for m in mb.moves if '_sSTEP' in m['name']],
+    }
+    stats.update({'context_rows': 0, 'context_mapped': 0, 'context_ambiguous': 0, 'context_no_match': 0})
+    for key, row in moveset['moves'].items():
+        if not isinstance(row, dict) or 't7_damage_raw' not in row or key in rows: continue
+        m = re.match(r'^(FC|WS|BAL|SS) (.+)$', str(row.get('t7_command') or ''))
+        if not m or not frontiers[m.group(1)]: continue
+        rest = m.group(2)
+        ps = parse_string_step(rest)
+        if ps is None:
+            single = parse_single(rest)
+            if single is None: continue
+            ps = ([], single)
+        stats['context_rows'] += 1
+        pre, (d, btn) = ps
+        frontier = list(frontiers[m.group(1)]); chain = [sorted({by_id[i]['name'] for i in frontier})]
+        for pd, pb in pre:
+            nxt = []
+            for mid in frontier:
+                for h in _step_hits(mb, by_id, cancels_of(mid), pd, pb):
+                    if h not in nxt: nxt.append(h)
+            frontier = nxt
+            chain.append(sorted({by_id[x]['name'] for x in nxt}))
+        dmg, su = first_int(row.get('t7_damage_raw')), first_int(row.get('t7_startup_frames'))
+        path_hits, verified = [], []
+        for mid in frontier:
+            for h in _step_hits(mb, by_id, cancels_of(mid), d, btn):
+                path_hits.append(h)
+                mv = by_id[h]; af = mv.get('active_frames') or [None]
+                if dmg is not None and mv.get('damage') == dmg and af[0] == su and h not in verified: verified.append(h)
+        anims = sorted({by_id[h]['anim'] for h in verified})
+        rec = {'input': row.get('input'), 't7_command': row.get('t7_command'), 'damage': dmg, 'startup': su,
+               'kind': 'context', 'context': m.group(1), 'prefix_chain': chain,
+               'path_candidates': len(path_hits),
+               'verified_candidates': [by_id[h]['name'] for h in verified]}
+        # BAL angle variants (LP vs LP2, anim *_35_*) share exact frame data; the engine takes the
+        # first cancel row, so first-verified wins there and only there (documented precedence).
+        if len(anims) > 1 and m.group(1) == 'BAL':
+            anims = [by_id[verified[0]]['anim']]
+            rec['precedence'] = 'first cancel row (BAL angle variants share frame data)'
+        if len(anims) == 1:
+            mv = by_id[verified[0]]
+            rec.update({'status': 'mapped', 'motbin_move': mv['name'], 'motbin_id': mv['id'], 'anim': mv['anim'],
+                        'active_frames': mv.get('active_frames'), **mb.clip(mv)})
+            stats['context_mapped'] += 1
+        elif len(anims) > 1:
+            rec.update({'status': 'ambiguous', 'anims': anims}); stats['context_ambiguous'] += 1
+        else:
+            rec.update({'status': 'no_match'}); stats['context_no_match'] += 1
+        rows[key] = rec
+
+
 def resolve(mb, moveset):
     st = mb.stance()
     cancels = mb.expanded_cancels(st)
@@ -336,6 +410,8 @@ def main():
     if strings: sys.argv.remove('--strings')
     motions = '--motions' in sys.argv
     if motions: sys.argv.remove('--motions')
+    contexts = '--contexts' in sys.argv
+    if contexts: sys.argv.remove('--contexts')
     if sys.argv[1].endswith('graph.json'):
         # 2026-12-14: an imported T7 move graph already in this repo stands in for the private mothead
         # (tools/anim/t7_graph_motbin.py: same cancel lists, frame data and clips, read from graph.json)
@@ -347,6 +423,7 @@ def main():
     out = resolve(mb, ms)
     if strings: resolve_strings(mb, ms, out['rows'], out['stats'])
     if motions: resolve_motions(mb, ms, out['rows'], out['stats'])
+    if contexts: resolve_contexts(mb, ms, out['rows'], out['stats'])
     out['moveset'] = os.path.basename(sys.argv[3])
     if len(sys.argv) > 4:
         json.dump(out, open(sys.argv[4], 'w'), indent=1)

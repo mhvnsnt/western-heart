@@ -94,7 +94,7 @@ let MOVES = {
    extracted map to the closest archetype. */
 const MOVESET_MAP = {
   // THE NINE SOULS
-  rin: 'demonio', byou: 'demonio', tou: 'heihachi', sha: 'xiaoyu', kai: 'demonio',
+  rin: 'kunimitsu', byou: 'demonio', tou: 'heihachi', sha: 'xiaoyu', kai: 'demonio',
   jin_soul: 'yoshimitsu', retsu: 'bryan', zen: 'heihachi', gyou: 'paul', // zen 'heihachi' here is INTERIM frame-data provenance ONLY (his 639 interim rows) — his BANK is UNMAPPED (see FIGHTER_BANK), NOT Heihachi as a base.
   // MAIN ROSTER
   pantera: 'king', demonio: 'demonio', phantom: 'yoshimitsu', diablo: 'heihachi',
@@ -1333,7 +1333,10 @@ export class Fighter {
     applyT7Stance(this.char.id, bank, clips, model, THREE, modelKey); // real T7 stance where baked (t3anims.js T7_STANCES)
     // Real T7 per-move clips (t3anims.js T7_MOVES), loaded per fighter in the background; until they arrive the
     // moves keep their current clips. They retarget lazily with the stance's bind-time rest pose.
-    try { const p = ensureT7Moves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    // Form movesets (Burger Speed Demon / Mouth / Demon) carry their own T7 pack keyed by moveset id
+    // (lane C 2026-12-23); base form _movesetId == char.id. Load both so transform never waits.
+    try { const p = ensureT7Moves(movesetId || this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    if (movesetId && movesetId !== this.char.id) { try { const p = ensureT7Moves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ } }
     if (this.isPlayer && T7_GRAPHS[this.char.id] && t7GraphDevEnabled()) {
       try { ensureT7Graph(this.char.id, THREE).then((b) => { if (b) this.t7gAttach(b); }).catch(() => {}); } catch (e) { /* optional */ }
     }
@@ -1740,7 +1743,8 @@ export class Fighter {
     // and matches. Strikes only (the moves pack holds no throws; a throw keeps the throw path). Timed on the
     // motbin move's own active frames.
     const t7m = move && move.moveKey && !(this._t7skip && this._t7skip.has(move.moveKey))
-      ? t7MoveClip(this.char.id, bank, move.moveKey, this._t3.model, (raw && raw.input) || move.input) : null;
+      ? (t7MoveClip(this._movesetId, bank, move.moveKey, this._t3.model, (raw && raw.input) || move.input)
+        || t7MoveClip(this.char.id, bank, move.moveKey, this._t3.model, (raw && raw.input) || move.input)) : null;
     if (t7m) {
       const limbT = Fighter.attackLimb(move, attackName);
       const levelT = Fighter.attackLevel(move, raw);
