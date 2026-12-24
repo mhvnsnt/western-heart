@@ -32,6 +32,8 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 // Stage GLBs load through the same candidate order as fighters
 // (remote base first, jsDelivr fallback) — see asset-config.js.
 import { loadGlbCandidates, resolveAssetCandidates } from './asset-config.js';
+import { RIN_ARENA_DEFS } from './rin-arenas-data.js';
+import { makeRinBuilders } from './rin-arenas.js';
 
 /* ---------------- minimal OBJ loader ----------------
    Tekken 3 panoramas use v / vt / f (triangles, 1-indexed, faces as
@@ -953,6 +955,8 @@ if (globalThis.__WH_PRIVATE_ASSETS) STAGES.push({
 });
 
 
+STAGES.push(...RIN_ARENA_DEFS); // Rin story arenas 2026-12-23
+
 /* ---- LANE E ARENA COMPLETION TABLE (2026-12-21) ----
    Measured census classification for every public stage, in code so
    select/HUD/gates read the same truth as docs/LANE-E-*.md:
@@ -978,6 +982,10 @@ const STAGE_COMPLETION = {
   'palace-of-dreaming': ['real-pano', false], 'phantom-marketplace': ['real-pano', false],
   'cape-jones-arena': ['real-glB', false], 'cape-jones-halloween-beach': ['real-glB', false],
   'sunra': ['real-glB', false],
+  'rin-liminal-chamber': ['procedural', false], 'rin-atlantis': ['procedural', false],
+  'rin-amazon': ['procedural', false], 'rin-pirate-kraken': ['procedural', false],
+  'rin-jellybean-hell': ['procedural', false], 'rin-inferno': ['procedural', false],
+  'rin-central-mountain': ['procedural', false],
 };
 for (const s of STAGES) {
   if (s.tier === 'TEKKEN RETRO') STAGE_COMPLETION[s.id] = ['real-obj-atlas', false];
@@ -2082,6 +2090,7 @@ const BUILDERS = {
   sunra: buildSunRa, nomercy: buildNoMercy, t7glb: buildT7Glb,
   urstage: buildURStage,
   capehouse: buildCapeHouse, capebeach: buildCapeBeach,
+  ...makeRinBuilders(buildBase), // incl. upgraded treelife
 };
 
 /* Build a stage into a fresh group. Returns { group, update, def, skyTex, fog }.
@@ -2118,7 +2127,7 @@ export function disposeStage(group) {
 }
 
 /* Tier order for the stage-select screen. */
-export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'URBAN REIGN', 'BOSS STAGES'];
+export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'URBAN REIGN', 'RIN STORY', 'BOSS STAGES'];
 
 /* ---------------- SUN RĀ — THE STARING SKY ----------------
    Boss stage. Kevin's home base (he takes Baek's roster slot; can fight
