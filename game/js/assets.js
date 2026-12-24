@@ -563,6 +563,12 @@ export const MODEL_URLS = {
   // skin. Served file is the gltfpack -cc -kn -km CDN pack of that exact
   // GLB (35 MB, morphs preserved); the old model-rigged-cdn.glb stays in
   // the repo untouched but is no longer served for Megami.
+  // RIG FIX 2026-12-23 (Muse Fringe): hierarchy repair bake (shin/forearm
+  // bend+twist deform bones under the shin/forearm core bones, neutral_bone
+  // under Head, bind globals exact, JSON-only) -> served sha256
+  // 225e645be020a96f2bdf2f11bca61eed5b5726f172f73fdb2ef6e120b32388ef.
+  // Jun bank hinge-true re-bake + walkFwd slot: leg gate clean (see
+  // docs/MEGAMI-RIG-FIX-2026-12-23.md).
   megami: '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
   'megami-attire1': '../roster/parvati/attires/attire1/model-final-combine-v2-cdn.glb',
   // MENAJERII (2026-10-23, SmutBase 6 pipeline fighters 5-6): SmutBase Vixen

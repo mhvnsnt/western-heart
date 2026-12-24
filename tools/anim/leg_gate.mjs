@@ -42,8 +42,10 @@ export function findLegs(model) {
     const [ru, rl, rf, rt] = SIDES[s];
     const up = s === 'L' ? (bones.find((b) => /^(mixamorig[:_]?)?LeftUpLeg$/i.test(b.name)) || pick(ru)) : (bones.find((b) => /^(mixamorig[:_]?)?RightUpLeg$/i.test(b.name)) || pick(ru));
     const leg = s === 'L' ? (bones.find((b) => /^(mixamorig[:_]?)?LeftLeg$/i.test(b.name)) || pick(rl, [up])) : (bones.find((b) => /^(mixamorig[:_]?)?RightLeg$/i.test(b.name)) || pick(rl, [up]));
-    const foot = pick(rf, [up, leg]);
-    let toe = pick(rt, [up, leg, foot]);
+    // Exact canonical foot first: Megami's Parvati rig carries foot.rev.L/toe.rev.L helpers that the
+    // Foot_?R / Toe_?R patterns match before RightFoot/RightToeBase, measuring a helper as the ankle.
+    const foot = bones.find((b) => b.name === (s === 'L' ? 'LeftFoot' : 'RightFoot')) || pick(rf, [up, leg]);
+    let toe = bones.find((b) => b.name === (s === 'L' ? 'LeftToeBase' : 'RightToeBase')) || pick(rt, [up, leg, foot]);
     if (!toe && foot) toe = foot.children.find((c) => c.isBone) || null;
     if (up && leg && foot) out[s] = { up, leg, foot, toe };
   }
