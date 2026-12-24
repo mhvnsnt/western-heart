@@ -1,10 +1,10 @@
 {
  "character": "zui",
- "approvedCandidate": false,
- "bake": "manifest+runtime-lock-only (no model bake until owner approves bake candidate)",
- "sourceGlb": "zui.glb",
- "sourceBytes": 31721680,
- "sourceSha256": "471ebf9c98406206d5a6f6ca81310d4f8cefcc55ca2be9ea8084afa9e5281b57",
+ "approvedCandidate": true,
+ "bake": "APPROVED baked GLB split parts + quality-manifest-v3/hash gate; MikkTSpace TANGENT baked into GLB",
+ "sourceGlb": "zui-baked.glb (6 parts, concat byte-identical)",
+ "sourceBytes": 56935920,
+ "sourceSha256": "6925308e8576cfa96d6c0ecb1844d43f07b03813cc9033b3efa1de55ec7ae378",
  "sourceTris": 1992010,
  "textures": {
   "base": 4096,
@@ -59,7 +59,7 @@
   "ownerInstructionRequired": true
  },
  "runtimeEffectsBaked": false,
- "version": 2,
+ "version": 3,
  "supersedes": "v1 bad seam-broken LOD bake claim removed (owner 2026-12-24)",
  "seamLaw": {
   "seamAwareDecimation": true,
@@ -72,5 +72,47 @@
   "proofTris": 519999,
   "simplifyError": 0.0007117658969946206,
   "crossSeamMerges": 0
+ },
+ "approvedBase": true,
+ "ownerVerdict": "perfect 2026-12-24 \u2014 quality/seam/tangent bake approved",
+ "supersededSourceSha256": "471ebf9c98406206d5a6f6ca81310d4f8cefcc55ca2be9ea8084afa9e5281b57",
+ "parts": [
+  {
+   "file": "zui-baked.glb.part00",
+   "bytes": 10000000,
+   "sha256": "fc0d48aa0a8cd8b3575dc39bf70d1b3a574b8526c78eeeae54a76347aef603fc"
+  },
+  {
+   "file": "zui-baked.glb.part01",
+   "bytes": 10000000,
+   "sha256": "44204055d7f92a47fc9e8e1593b368d7899d663791893b3374bd69d6ce094bae"
+  },
+  {
+   "file": "zui-baked.glb.part02",
+   "bytes": 10000000,
+   "sha256": "7f3719c7df91de36476de1f6b7300f8eaefb88f74fb56e931814ab61b7f61202"
+  },
+  {
+   "file": "zui-baked.glb.part03",
+   "bytes": 10000000,
+   "sha256": "2df77decef3f3eb5a934d4aecff0ac2ca1e5fdf8a8f91fafd2ec9d8e6117b870"
+  },
+  {
+   "file": "zui-baked.glb.part04",
+   "bytes": 10000000,
+   "sha256": "8732bcd7621c598526b201b639b4d70edcbbb6ef523c93e9922031a4466d89e1"
+  },
+  {
+   "file": "zui-baked.glb.part05",
+   "bytes": 6935920,
+   "sha256": "d1db37d2fc303fda5e404c8a47e3f96b837fedafb2c7c6153b62e551e58e0872"
+  }
+ ],
+ "tangentBake": {
+  "method": "MikkTSpace UV-gradient",
+  "verts": 1575851,
+  "fallbackVerts": 464,
+  "signPositive": 39365,
+  "signNegative": 1536486
  }
 }

@@ -1,10 +1,10 @@
 {
  "character": "rin",
  "approvedCandidate": true,
- "bake": "quality-manifest-v3+hash-gate into approved model package; approved GLB byte-identical, permanent seam/pipeline lock, never go back to broken pipeline",
- "sourceGlb": "rin-approved-combined.glb",
- "sourceBytes": 218139932,
- "sourceSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "bake": "APPROVED BASE baked GLB split parts + quality-manifest-v5/hash gate; supersedes 7c463ee8 pre-jaw-fix base",
+ "sourceGlb": "rin-approved-baked.glb (30 parts, concat byte-identical)",
+ "sourceBytes": 297668788,
+ "sourceSha256": "eb17f233411b971ca8ff92cc8266bd7884dd58caa839073f79e7d491445de0cc",
  "sourceTris": 4972983,
  "textures": {
   "base": 4096,
@@ -60,7 +60,7 @@
  },
  "runtimeEffectsBaked": false,
  "note": "ooze/aura runtime attachable, never baked. Approved base GLB byte-identical; LOD/manifest package additive.",
- "version": 4,
+ "version": 5,
  "supersedes": "v2/v1 seam-broken LOD bake claims removed (owner 2026-12-24); legacy position-only cluster decimator banned permanently",
  "seamLaw": {
   "seamAwareDecimation": true,
@@ -156,7 +156,7 @@
   "gate": "assertQuality FAILS any deviation when mouthColourLock measurement supplied; candidate GLB materials byte-identical to approved base"
  },
  "jawCrackFixCandidate": {
-  "status": "candidate pending owner verdict; approved base 7c463ee8 unchanged until approved",
+  "status": "APPROVED BASE owner perfect 2026-12-24; baked, in-game wired rin-body parts loader",
   "defect": "black crack/fracture across jaw both sides at mouth opening (owner 2026-12-24)",
   "rootCause": "coincident UV-seam duplicate verts with different jaw weights (spread max 0.9843, 5613 groups/11395 verts) separate under jaw rotation opening black slit both sides; plus prim-boundary dark strip + sharp jaw-weight edge 0.7098 + mouth bag 0.176mm from skin. Diagnostic prim-colour render proved bag visible through slit; full-res render proved not LOD.",
   "tool": "tools/defect/prim-boundary-crack.py (meshoptimizer decode, segmentation region-grow band 2mm, Laplacian smooth-weights jaw<->head 60 iters Dirichlet)",
@@ -169,5 +169,172 @@
   "candidateSha256": "eb17f233411b971ca8ff92cc8266bd7884dd58caa839073f79e7d491445de0cc",
   "approvedBaseSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
   "fix": "weld-weights coincident harmonization (spread 0.9843->0) + Laplacian smooth-weights (edge delta 0.7098->0.0984) + region-grow 3711 faces + mouth-bag inset 81 verts to 5mm clearance; zoom proof crack gone, cheek smooth"
+ },
+ "approvedBase": true,
+ "ownerVerdict": "perfect 2026-12-24 \u2014 jaw candidate is new approved base, bake all in, no regress",
+ "supersededBaseSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "parts": [
+  {
+   "file": "rin-approved-baked.glb.part00",
+   "bytes": 10000000,
+   "sha256": "dbf629a46bb44a0664a60f7a5fe4997aaf5327a49c18029d27d73579af11c608"
+  },
+  {
+   "file": "rin-approved-baked.glb.part01",
+   "bytes": 10000000,
+   "sha256": "8fc78acea5c4567550d5fbe135b3c1a7cbe855baffe1fd2a38137d4d72f667c7"
+  },
+  {
+   "file": "rin-approved-baked.glb.part02",
+   "bytes": 10000000,
+   "sha256": "fd98cb891f8e9be5b97acb60cf934de980caa8d37beb64834867cea04d9dde75"
+  },
+  {
+   "file": "rin-approved-baked.glb.part03",
+   "bytes": 10000000,
+   "sha256": "af5d571452affb70dde9997944087654fe22a048943002cad9fbeb3b6332027b"
+  },
+  {
+   "file": "rin-approved-baked.glb.part04",
+   "bytes": 10000000,
+   "sha256": "4b6d8202e41499b51d6154a2028feac4ddfc1d3a23280de463858a1fd3679496"
+  },
+  {
+   "file": "rin-approved-baked.glb.part05",
+   "bytes": 10000000,
+   "sha256": "83113d06635bebc4890e899fa8898e9d2aa8359b3262239b6a00a5d5e8fbac66"
+  },
+  {
+   "file": "rin-approved-baked.glb.part06",
+   "bytes": 10000000,
+   "sha256": "bce6e842eed1c79aa7b5dc3e8c41b42f53ed21a238d7d996e26bda65ab17b8a2"
+  },
+  {
+   "file": "rin-approved-baked.glb.part07",
+   "bytes": 10000000,
+   "sha256": "d6273baaeb28a66de2095d7059a5d853a03594f0c521114be61f134231590c49"
+  },
+  {
+   "file": "rin-approved-baked.glb.part08",
+   "bytes": 10000000,
+   "sha256": "9220a89c87a3646ce65e1eeb2e3c734e4606ba5b5cf8e0a34da3dcbe1a531433"
+  },
+  {
+   "file": "rin-approved-baked.glb.part09",
+   "bytes": 10000000,
+   "sha256": "1a2b83b555e30c8e0fdeb83e2a8166dd5cc472ffa02213a038b00b03e6568536"
+  },
+  {
+   "file": "rin-approved-baked.glb.part10",
+   "bytes": 10000000,
+   "sha256": "f33d5b9c38b5a0db5c82401afcc682c8944207a7f90c2ce007dad4614895a775"
+  },
+  {
+   "file": "rin-approved-baked.glb.part11",
+   "bytes": 10000000,
+   "sha256": "7e40eef0a55f3aedc8714cf228dcb8d06804fba96bbf660996cb14cb47345e9e"
+  },
+  {
+   "file": "rin-approved-baked.glb.part12",
+   "bytes": 10000000,
+   "sha256": "55420e9bf041d29fd74ce7ac355f0f66491a02d6111e5cf89335aef08c63cc15"
+  },
+  {
+   "file": "rin-approved-baked.glb.part13",
+   "bytes": 10000000,
+   "sha256": "ba9dabc87d6aad5bd164dac6f09388aa36d4db14a772812597d9ad976b08a8d9"
+  },
+  {
+   "file": "rin-approved-baked.glb.part14",
+   "bytes": 10000000,
+   "sha256": "800c981c4cf09c8b5f1ecc8ca51572d84c24e6d9b9f605185401267bae356715"
+  },
+  {
+   "file": "rin-approved-baked.glb.part15",
+   "bytes": 10000000,
+   "sha256": "f2cb0a2e9821b3b9703bcd71621d5ef96fdef1340b2c1baae2192baa211be16f"
+  },
+  {
+   "file": "rin-approved-baked.glb.part16",
+   "bytes": 10000000,
+   "sha256": "5f59c4ddd617ce10188fbb1e2af3d5efd32cf38378b862b57e0c46f718e1d48e"
+  },
+  {
+   "file": "rin-approved-baked.glb.part17",
+   "bytes": 10000000,
+   "sha256": "571a5c28262df8eb05e3bbd9f042ce945eda1e2d0101aa59986be6b80d793e66"
+  },
+  {
+   "file": "rin-approved-baked.glb.part18",
+   "bytes": 10000000,
+   "sha256": "06b3ed3657f4b2d211bd4b5b46102efca1cff05411b743bff43bed492e5f8d64"
+  },
+  {
+   "file": "rin-approved-baked.glb.part19",
+   "bytes": 10000000,
+   "sha256": "464bfc4429ae469f776a5bd504f89ca0ec1d0b5fd0f0950942d775d79eee60fa"
+  },
+  {
+   "file": "rin-approved-baked.glb.part20",
+   "bytes": 10000000,
+   "sha256": "6ff57769e3d8aacafdb4166ab834353386488fc55b0f4e46fb9b8ddf6492ee9e"
+  },
+  {
+   "file": "rin-approved-baked.glb.part21",
+   "bytes": 10000000,
+   "sha256": "a42b85e5a087da4b36cb6feb9334121b326bc90cf2e44dd165c6918559db5acd"
+  },
+  {
+   "file": "rin-approved-baked.glb.part22",
+   "bytes": 10000000,
+   "sha256": "5bda4328ed4e07eab927460b1125401bf9bf75dfc1c1f9ccc9e05a0ef2e63eab"
+  },
+  {
+   "file": "rin-approved-baked.glb.part23",
+   "bytes": 10000000,
+   "sha256": "c22f80ff6011e95f10a00058cb9ad7a5ae39bb3357fbdd26ad38be9467fee66e"
+  },
+  {
+   "file": "rin-approved-baked.glb.part24",
+   "bytes": 10000000,
+   "sha256": "8bd1046655905b6ff8492312360740d0069c926f85f3d4b4464a243e1dcac0c3"
+  },
+  {
+   "file": "rin-approved-baked.glb.part25",
+   "bytes": 10000000,
+   "sha256": "3edbcdf013a8ccb7aad2e68f8b6f71a841b15cf797b24ac11edf1d26ca47cd9f"
+  },
+  {
+   "file": "rin-approved-baked.glb.part26",
+   "bytes": 10000000,
+   "sha256": "06557cd08ff3358870c31d356c585c2b4280a7a7a65202089a3a28ad1699d77b"
+  },
+  {
+   "file": "rin-approved-baked.glb.part27",
+   "bytes": 10000000,
+   "sha256": "ebe9c9c25e0044f92733b75c1b27e864dc230aa054c0c797bb410d5503242cc5"
+  },
+  {
+   "file": "rin-approved-baked.glb.part28",
+   "bytes": 10000000,
+   "sha256": "d1b150bdce60357112dd61236754a858c766ead0e1e82eaf0356b9b939a2f121"
+  },
+  {
+   "file": "rin-approved-baked.glb.part29",
+   "bytes": 7668788,
+   "sha256": "ae7327ff11f818a7f100208d7f55c2858cb90c77a89fcb5a80fd552ccfebffb4"
+  }
+ ],
+ "card": {
+  "default": "game/assets/portraits/rin.png",
+  "defaultSha256": "b0f20e20e2bf30ec6e5a2ff69dd8ed98c791141c4124e71335068768988c0076",
+  "defaultSize": [
+   860,
+   880
+  ],
+  "exactCropByteIdentical": true,
+  "alternate": "game/assets/portraits/rin-alt-old-v2.png",
+  "alternateSha256": "722872825d513a53b858811fab501320232dc6840717cee59ca195dfbf9125e0",
+  "alternateLabel": "old v2 seated card, secondary alternate only"
  }
 }

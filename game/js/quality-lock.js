@@ -57,11 +57,11 @@ export function lodForScreenHeight(px) {
 }
 // Bake registry: approved package bake vs manifest/runtime-only.
 export const BAKE_REGISTRY = {
-  rin: { approvedCandidate: true, bake: 'quality-manifest-v3+hash-gate (permanent seam/pipeline lock; seam-broken LOD bakes superseded/removed, never go back)',
+  rin: { approvedCandidate: true, approvedBase: true, bake: 'APPROVED BASE baked GLB parts + quality-manifest-v5/hash gate (owner perfect 2026-12-24; jaw fix baked, supersedes 7c463ee8)',
          manifest: 'roster/rin/source/rin-quality-manifest.json' },
-  zui: { approvedCandidate: false, bake: 'manifest+runtime-lock-only',
+  zui: { approvedCandidate: true, approvedBase: true, bake: 'APPROVED baked GLB parts + quality-manifest-v3/hash gate (owner perfect 2026-12-24; MikkTSpace tangent baked)',
          manifest: 'roster/zui/source/zui-quality-manifest.json',
-         note: 'no model bake until owner approves Zui as bake candidate' },
+         note: 'tangent-less source 471ebf9c superseded, never go back' },
 };
 // PERMANENT PIPELINE LAW (owner 2026-12-24, all games/projects): texture
 // failure never again. Breaking exporter identified: OUR hand-tooled proof

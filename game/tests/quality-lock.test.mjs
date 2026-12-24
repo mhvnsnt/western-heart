@@ -9,11 +9,11 @@ assert.equal(LOD_CHAIN[0].targetTris, null); // LOD0 source untouched
 assert.equal(lodForScreenHeight(720).lod, 1); // close-up never below LOD1
 assert.equal(lodForScreenHeight(360).lod, 2);
 assert.equal(lodForScreenHeight(100).lod, 3);
-// Rin approved candidate: bake; Zui not approved: manifest/runtime only.
+// Rin+Zui owner perfect 2026-12-24: both approved baked bases.
 assert.equal(BAKE_REGISTRY.rin.approvedCandidate, true);
-assert.match(BAKE_REGISTRY.rin.bake, /quality-manifest-v3/);
-assert.equal(BAKE_REGISTRY.zui.approvedCandidate, false);
-assert.match(BAKE_REGISTRY.zui.bake, /manifest\+runtime-lock-only/);
+assert.match(BAKE_REGISTRY.rin.bake, /quality-manifest-v5/);
+assert.equal(BAKE_REGISTRY.zui.approvedCandidate, true);
+assert.match(BAKE_REGISTRY.zui.bake, /quality-manifest-v3/);
 // Gate passes at floor, fails on the exact degraded proof that dropped.
 const good = { proofTrisPerFighter: 420000, texturePx: 4096, ssaa: 2,
   mipChain: true, normalMap: true, ormMap: true, perPixelInterpolation: true,
@@ -48,4 +48,4 @@ assert.throws(() => assertQuality({ ...good, mouthTongueColour: { tongue: [0.2,0
 assert.equal(assertQuality({ ...good, primBoundaryZoneDarkFraction: 0.01, jawWeightEdgeDeltaMax: 0.0984,
   mouthTongueColour: { tongue: [0.07,0.07,0.08,1], oralCavity: [0.003,0.003,0.005,1] } }), true);
 console.log('quality-lock PASS floor', QUALITY_FLOOR.proofTrisPerFighterMin,
-  'tris/fighter', QUALITY_FLOOR.texturePx + 'px textures, bake rin only');
+  'tris/fighter', QUALITY_FLOOR.texturePx + 'px textures, bake rin+zui approved');

@@ -51,13 +51,20 @@ export function isModelReady(fighterId) {
    until the user customizes cards in the creation suite (Tekken-style card
    customization from teardown parts). */
 export const CARD_CONFIG = {
-  // e.g. 'pantera': { portrait: 'assets/portraits/pantera-alt.png', background: 'ember', frame: 'gold' },
+  // Rin (owner 2026-12-24): first picture zoom-head = DEFAULT card,
+  // exact crop byte-identical (860x880, sha256 b0f20e20...). Old v2
+  // seated card = secondary alternate only, never default again.
+  rin: { portrait: 'assets/portraits/rin.png',
+         alternatePortrait: 'assets/portraits/rin-alt-old-v2.png',
+         alternateLabel: 'old v2 seated card (secondary alternate)' },
 };
 
 export function getCardConfig(fighterId) {
   const over = CARD_CONFIG[fighterId] || {};
   return {
     portrait: over.portrait || `${PORTRAIT_BASE}/${fighterId}.png`,
+    alternatePortrait: over.alternatePortrait || null,
+    alternateLabel: over.alternateLabel || null,
     background: over.background ?? DEFAULT_CARD.background,
     frame: over.frame || DEFAULT_CARD.frame,
     status: modelStatus(fighterId),
