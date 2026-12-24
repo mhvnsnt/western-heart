@@ -982,10 +982,10 @@ const STAGE_COMPLETION = {
   'palace-of-dreaming': ['real-pano', false], 'phantom-marketplace': ['real-pano', false],
   'cape-jones-arena': ['real-glB', false], 'cape-jones-halloween-beach': ['real-glB', false],
   'sunra': ['real-glB', false],
-  'rin-liminal-chamber': ['procedural', false], 'rin-atlantis': ['procedural', false],
-  'rin-amazon': ['procedural', false], 'rin-pirate-kraken': ['procedural', false],
-  'rin-jellybean-hell': ['procedural', false], 'rin-inferno': ['procedural', false],
-  'rin-central-mountain': ['procedural', false],
+  'rin-liminal-chamber': ['real-pbr', false], 'rin-atlantis': ['real-pbr', false],
+  'rin-amazon': ['real-pbr', false], 'rin-pirate-kraken': ['real-pbr', false],
+  'rin-jellybean-hell': ['real-pbr', false], 'rin-inferno': ['real-pbr', false],
+  'rin-central-mountain': ['real-pbr', false],
 };
 for (const s of STAGES) {
   if (s.tier === 'TEKKEN RETRO') STAGE_COMPLETION[s.id] = ['real-obj-atlas', false];
@@ -1088,10 +1088,7 @@ function buildBase(g, def, api) {
 function buildShrine(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
   const lanterns = [];
-  // ember trim ring
-  const trim = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.09, 12, 8),
-    new THREE.MeshBasicMaterial({ color: 0xff7a3c }));
-  trim.rotation.x = Math.PI / 2; trim.rotation.z = Math.PI / 8; trim.position.y = 0.02; trim.userData.nearClip = true; g.add(trim);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   // dark wood temple panels
   const woodTex = makeWoodTexture();
   const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.9, metalness: 0, color: 0x9a7a62 });
@@ -1345,9 +1342,7 @@ function buildParFang(g, def, api) {
     cap.userData.occluder = true;
     cap.position.set(Math.cos(a) * r, 7.2, Math.sin(a) * r); g.add(cap);
   }
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(7.6, 0.07, 8, 64),
-    new THREE.MeshBasicMaterial({ color: 0xc0a060 }));
-  ring.rotation.x = Math.PI / 2; ring.position.y = 0.03; ring.userData.nearClip = true; g.add(ring);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   const N = api.isMobile ? 30 : 60;
   const dust = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 4),
     new THREE.MeshBasicMaterial({ color: 0xa09ab0, transparent: true, opacity: 0.5 }), N);
@@ -1556,10 +1551,7 @@ async function buildT3Retro(g, def, api) {
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
   }
-  // arena edge markers in the stage palette
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
-    new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-  edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   return { updaters, skyTex, fog };
 }
 
@@ -1792,10 +1784,7 @@ async function buildNoMercy(g, def, api) {
         }
       }
       if (def.crowd) buildCrowd(g, def, updaters); // held ROM crowd sprites, ring arenas only (lane E fit table below)
-      // arena edge marker in the stage palette
-      const edge = new THREE.Mesh(new THREE.TorusGeometry(def.dims.wallDistance, 0.07, 10, 48),
-        new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-      edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   } else if (def.obj) {
     /* WWF No Mercy arenas (teardown-integration 2026-10-19): real assembled
        arena geometry from teardown/wwf-no-mercy/arenas/ (AkiModel pieces grouped
@@ -1894,9 +1883,7 @@ async function buildURStage(g, def, api) {
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
   }
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
-    new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-  edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   return { updaters, skyTex, fog };
 }
 
@@ -2052,10 +2039,7 @@ function buildCapeBeach(g, def, api) {
     const e = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 12), eyeMat);
     e.position.set(x, y, z); g.add(e); eyes.push({ m: e, x, y, z, ph: Math.random() * 10 });
   }
-  // Alchemical/occult sigil ring on the sand (Malakor reference).
-  const sigil = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.08, 8, 48),
-    new THREE.MeshBasicMaterial({ color: 0x8a5ac0 }));
-  sigil.rotation.x = Math.PI / 2; sigil.position.set(0, 0.06, 1.5); g.add(sigil);
+  // ground circle removed owner 2026-12-24 (Tekken arenas have none)
   // Bats: spooky-fun, flapping over the beach.
   const batMat = new THREE.MeshBasicMaterial({ color: 0x0d0716, side: THREE.DoubleSide });
   const batN = api.isMobile ? 3 : 6;
