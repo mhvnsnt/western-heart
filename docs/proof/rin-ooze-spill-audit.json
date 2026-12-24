@@ -1,0 +1,155 @@
+{
+ "particles_final": 1739,
+ "ooze_mesh_verts": 6287,
+ "ooze_mesh_faces": 8004,
+ "contacts": {
+  "body": 1191,
+  "face": 855,
+  "chin_neck": 9,
+  "torso": 327,
+  "legs": 0,
+  "floor": 70946,
+  "mouth": 431969,
+  "teeth_slide": 2964,
+  "tongue_stick": 96507,
+  "cavity_stick": 328471,
+  "lip_cling": 4027,
+  "spill_gate_particles": 188,
+  "sealed_underjaw_attempts": 12685,
+  "underjaw_exterior_unspilled": 0,
+  "spill_gate_y_min": 0.565151205427223,
+  "spill_gate_y_max": 0.6060223017653891,
+  "spill_gate_z_min": 0.11800740881437712,
+  "detached_drops": 36,
+  "detached_steps": 22405,
+  "fall_verticality": 0.9527149641873983,
+  "thigh_diagonal_slide_steps": 0
+ },
+ "min_body_sdf_dist_m": -0.05999999865889549,
+ "rin_glb": "rin-approved-combined.glb OWNER-LOCKED sha256 7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b + locked aura after-effect",
+ "voxel_proxy_in_frame": false,
+ "surface_manifold": {
+  "boundary_edges": 218,
+  "nonmanifold_edges": 0,
+  "edges": 12115,
+  "boundary_frac": 0.01799422203879488
+ },
+ "spill_route": "throat->tongue->over lower teeth sill z0.085->lower lip gate z>=0.118->chin/body; under-jaw sealed analytic bag containment (mouth SDF unsigned)",
+ "measured_mouth": {
+  "bag_game_z": [
+   -0.104,
+   0.128
+  ],
+  "bag_game_y": [
+   0.572,
+   0.704
+  ],
+  "tongue_game_z": [
+   0.028,
+   0.097
+  ],
+  "tongue_game_y": [
+   0.566,
+   0.601
+  ],
+  "uvula_game_z": [
+   0.032,
+   0.048
+  ],
+  "uvula_game_y": [
+   0.628,
+   0.648
+  ],
+  "throat_emitter_game": [
+   0.0,
+   0.632,
+   -0.055
+  ],
+  "old_faucet_emitter_z": 0.19
+ },
+ "min_mouth_sdf_dist_m": 0.0,
+ "idle": {
+  "clip": "rin_idle = kunimitsu_stance + creepy_smile layered (owner-confirmed idle: mouth opens/closes, head tilts)",
+  "jaw_angle_deg_range": [
+   0.0,
+   23.601561116474677
+  ],
+  "head_angle_deg_range": [
+   0.0,
+   5.878125026442456
+  ]
+ },
+ "pacing": {
+  "seep_per_sec": 45,
+  "pulse_per_sec": 280,
+  "overflow_burst": 26,
+  "tiers": {
+   "seep": 0.35,
+   "idle": 1.0,
+   "pulse": 2.6,
+   "overflow": 4.0,
+   "activated": 7.0
+  },
+  "rheology": {
+   "density": 1400,
+   "viscosityPaS": 8.0,
+   "surfaceTension": 0.9,
+   "binghamYieldPa": 180,
+   "contactAngleAdv": 55,
+   "contactAngleRec": 18
+  }
+ },
+ "tier_frame_counts": {
+  "seep": 20,
+  "pulse": 20
+ },
+ "jaw_open_norm": [
+  0.0,
+  0.074,
+  0.147,
+  0.221,
+  0.295,
+  0.369,
+  0.442,
+  0.516,
+  0.59,
+  0.664,
+  0.737,
+  0.779,
+  0.803,
+  0.828,
+  0.853,
+  0.877,
+  0.902,
+  0.926,
+  0.951,
+  0.975,
+  1.0,
+  0.994,
+  0.92,
+  0.846,
+  0.773,
+  0.699,
+  0.625,
+  0.551,
+  0.478,
+  0.404,
+  0.33,
+  0.256,
+  0.222,
+  0.19,
+  0.157,
+  0.124,
+  0.091,
+  0.059,
+  0.026,
+  0.0
+ ],
+ "sdf_source": "rebaked from locked rin-approved-combined.glb (mouth 4mm + skin 12.5mm), not v8/v10",
+ "scale_sdf_to_glb": 0.5062846522177419,
+ "mouth_glb": [
+  0.031013960394090215,
+  0.3124688319052418,
+  -0.0020252088583668938
+ ]
+}
