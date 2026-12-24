@@ -85,3 +85,9 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - UNUSED_DO_NOT_USE: PR2139 model/proof, pre-headfix base 1af90e50 as face base, flat vertex-color owner proof. Recorded in LOCK.json + docs/OKASHII-BLINK-TALK-REBUILD-DEC24.md.
 - REBUILD stacked on PR2140 headfix e4f2459f: skin positions + skull/outside-jaw weights identical to headfix (diff 0.0); third eye REAL GNM geometry (EYE_3/SOCKET_3/LID_3) at measured (-0.001,1.640,0.065); lower blink period 2.0s together peaks 0.60/2.60/4.60/6.60, third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; GNM mouth/teeth/tongue donors, 19 morphs, Jaw bone; fixed weights-accessor count bug (3059=161x19).
 - PROOF approved textured rasterizer from shipped GLB: `proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png` + 8s video + gates.json. Model sha ecc0634c. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes REFIT closeup (rebuild eye seating UNUSED_DO_NOT_USE)
+- OWNER rejected PR2139 (low-quality topology, third eye gone, pre-headfix, flat proof). Law 09:26: lock fix + lock changed-from as UNUSED.
+- UNUSED_DO_NOT_USE: PR2139 model/proof, pre-headfix base 1af90e50 as face base, flat vertex-color owner proof. Recorded in LOCK.json + docs/OKASHII-EYES-REFIT-DEC24.md.
+- REBUILD stacked on PR2140 headfix e4f2459f: skin positions + skull/outside-jaw weights identical to headfix (diff 0.0); third eye REAL GNM geometry (EYE_3/SOCKET_3/LID_3) at measured (-0.001,1.640,0.065); lower blink period 2.0s together peaks 0.60/2.60/4.60/6.60, third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; GNM mouth/teeth/tongue donors, 19 morphs, Jaw bone; fixed weights-accessor count bug (3059=161x19).
+- PROOF approved textured rasterizer from shipped GLB: `proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png` + 8s video + gates.json. Model sha fe56c92c. Owner verdict pending. [skip netlify] — Muse Fringe
