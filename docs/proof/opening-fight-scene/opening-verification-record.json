@@ -1,0 +1,26 @@
+{
+ "lane": "opening-fight-scene",
+ "signed": "\u2014 Muse Cape",
+ "render": "solid triangle mesh PBR, no point-splat",
+ "proof": [
+  "opening-establishing.png",
+  "opening-otsP1.png",
+  "opening-otsP2.png",
+  "opening-lowAngle.png",
+  "opening-orbit.png",
+  "opening-fight.png",
+  "opening-fight-scene.mp4"
+ ],
+ "audit": "audit.json",
+ "in_engine": false,
+ "note": "software triangle raster labelled not in-engine; in-engine realtime capture owed",
+ "timing_camera": {
+  "frames": 166,
+  "fps": 12,
+  "duration_s": 13.833333333333334,
+  "resolution": "1280x720",
+  "lock": "TIMING_CAMERA_LOCK, no silent change, owner instruction required",
+  "game_js_beats_total_s": 14.0,
+  "trimmed_proof_was": "18 frames 9fps 2.000s proof-script only, game JS unchanged"
+ }
+}
