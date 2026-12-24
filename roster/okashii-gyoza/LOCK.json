@@ -798,7 +798,10 @@
   "never reintroduce shoulder/chest weight above the jaw (head twist, Dec24)",
   "never build face/blink/talk on pre-headfix base 1af90e50 (UNUSED_DO_NOT_USE Dec24)",
   "third eye is real geometry with own slower delayed blink; never let it disappear (Dec24)",
-  "PR2139 UNUSED_DO_NOT_USE, never merge (owner rejected Dec24)"
+  "PR2139 UNUSED_DO_NOT_USE, never merge (owner rejected Dec24)",
+  "third eye geometry must fill full painted extent top-to-bottom (Dec24)",
+  "lids colored from source texture skin, never flat donor color (Dec24)",
+  "upper lip volume roll locked; never flat jagged aperture lip (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -870,6 +873,11 @@
    "what": "flat vertex-color proof renderer for owner proof",
    "why": "erased painted third eye; approved textured rasterizer only",
    "locked": "2026-12-24"
+  },
+  {
+   "what": "PR #2144 model fe56c92c third-eye globe/lid + flat jagged top lip",
+   "why": "owner Dec24: third eye only top half, painted eye below; lids wrong skin color; top lip flattened jagged",
+   "locked": "2026-12-24 eyes2/lip"
   }
  ],
  "eyes_refit_dec24": {
@@ -883,6 +891,15 @@
    "strip": "proof/okashii-eyes-refit-dec24/frame_strip_timing.png sha256 56d50705824accd601a3054cfa2a89cee7ef7a12d97aa214f69fd8bbbb80543d",
    "video": "proof/okashii-eyes-refit-dec24/okashii_eyes_refit.mp4 sha256 6b1ca26687c5afcc982bba8d56fdc00ae6f9b4d6f2bb1565371ccec0541f747a"
   },
+  "owner_verdict": "pending"
+ },
+ "eyes2_lip_dec24": {
+  "model_sha256": "ada55b960e9134c33711373fdcffed28545949df227ca9fecc7fd46310e00f8e",
+  "model_bytes": 35508724,
+  "third_eye": "full-fill almond y1.6296..1.6504 = painted extent; lid blinked bottom 1.6296; timing 4.0s delay0.45",
+  "face_lids": "seat/blink untouched; per-vertex source-texture skin color",
+  "upper_lip": "GNM_LIP_UPPER volume roll +2.3mm source lip/skin, talk morphs, seals aperture at rest",
+  "proof": "proof/okashii-eyes2-lip-dec24/ closeups+strip+video+gates",
   "owner_verdict": "pending"
  }
 }

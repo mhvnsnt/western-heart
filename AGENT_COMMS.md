@@ -91,3 +91,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - UNUSED_DO_NOT_USE: PR2139 model/proof, pre-headfix base 1af90e50 as face base, flat vertex-color owner proof. Recorded in LOCK.json + docs/OKASHII-EYES-REFIT-DEC24.md.
 - REBUILD stacked on PR2140 headfix e4f2459f: skin positions + skull/outside-jaw weights identical to headfix (diff 0.0); third eye REAL GNM geometry (EYE_3/SOCKET_3/LID_3) at measured (-0.001,1.640,0.065); lower blink period 2.0s together peaks 0.60/2.60/4.60/6.60, third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; GNM mouth/teeth/tongue donors, 19 morphs, Jaw bone; fixed weights-accessor count bug (3059=161x19).
 - PROOF approved textured rasterizer from shipped GLB: `proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png` + 8s video + gates.json. Model sha fe56c92c. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes2 + upper lip (PR2144 eye/lip UNUSED_DO_NOT_USE)
+- OWNER: third eye geometry only top half, painted eye showing below; face eyes fitted perfect, lids clean to source skin; top lip flattened/jagged.
+- FIX: third almond geometry fills painted y1.6296..1.6504 top-to-bottom, lid blink covers to bottom, slower delayed timing kept; face lid seat/blink untouched, per-vertex source-texture skin color, rim smoothed; GNM_LIP_UPPER volume roll source lip/skin talk morphs seals aperture at rest, upper teeth/gums back+up.
+- UNUSED_DO_NOT_USE: PR2144 fe56c92c eye/lip. Model ada55b96. Proof proof/okashii-eyes2-lip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
