@@ -1,0 +1,155 @@
+{
+ "fighter": "rin",
+ "base": "Kunimitsu",
+ "version": "v14 hand/finger weight fix (includes v13 armpit)",
+ "joints": 73,
+ "audit": {
+  "frame0": {
+   "v13": {
+    "p50": 0.06838471451117256,
+    "p95": 3.3068729901528724,
+    "p99": 5.300110799279125,
+    "edges_gt_50pct": 62584,
+    "sampled_faces": 200000
+   },
+   "v14": {
+    "p50": 0.0010170347413657188,
+    "p95": 0.44695397727277797,
+    "p99": 0.9353465157882154,
+    "edges_gt_50pct": 8337,
+    "sampled_faces": 200000
+   }
+  },
+  "frame32": {
+   "v13": {
+    "p50": 0.06817735011027615,
+    "p95": 3.3113309169077554,
+    "p99": 5.321209004001615,
+    "edges_gt_50pct": 62389,
+    "sampled_faces": 200000
+   },
+   "v14": {
+    "p50": 0.0012035521908106417,
+    "p95": 0.44151233543103136,
+    "p99": 0.9409946027963965,
+    "edges_gt_50pct": 8132,
+    "sampled_faces": 200000
+   }
+  },
+  "frame64": {
+   "v13": {
+    "p50": 0.0684300075464811,
+    "p95": 3.3028229219799137,
+    "p99": 5.294879153072873,
+    "edges_gt_50pct": 62606,
+    "sampled_faces": 200000
+   },
+   "v14": {
+    "p50": 0.001010451087927633,
+    "p95": 0.44756715377930945,
+    "p99": 0.9363747956963273,
+    "edges_gt_50pct": 8359,
+    "sampled_faces": 200000
+   }
+  },
+  "finger_curl_40deg": {
+   "v13": {
+    "p50": 0.07495289243463765,
+    "p95": 3.3338402781712033,
+    "p99": 5.4033689880003095,
+    "edges_gt_50pct": 63120,
+    "sampled_faces": 200000
+   },
+   "v14": {
+    "p50": 0.03044874317924201,
+    "p95": 0.5447519589901728,
+    "p99": 0.9497842990268658,
+    "edges_gt_50pct": 11912,
+    "sampled_faces": 200000
+   }
+  }
+ },
+ "massOld": {
+  "hand_L": 40473,
+  "hand_R": 40178,
+  "thumb1_L": 4714,
+  "thumb2_L": 2,
+  "thumb3_L": 0,
+  "index1_L": 6,
+  "index2_L": 0,
+  "index3_L": 0,
+  "middle1_L": 0,
+  "middle2_L": 0,
+  "middle3_L": 0,
+  "ring1_L": 0,
+  "ring2_L": 0,
+  "ring3_L": 0,
+  "pinky1_L": 0,
+  "pinky2_L": 0,
+  "pinky3_L": 0,
+  "thumb1_R": 4833,
+  "thumb2_R": 2,
+  "thumb3_R": 0,
+  "index1_R": 7,
+  "index2_R": 0,
+  "index3_R": 0,
+  "middle1_R": 0,
+  "middle2_R": 0,
+  "middle3_R": 0,
+  "ring1_R": 0,
+  "ring2_R": 0,
+  "ring3_R": 0,
+  "pinky1_R": 0,
+  "pinky2_R": 0,
+  "pinky3_R": 0
+ },
+ "massNew": {
+  "hand_L": 32420,
+  "hand_R": 32344,
+  "thumb1_L": 1925,
+  "thumb2_L": 1140,
+  "thumb3_L": 1104,
+  "index1_L": 1379,
+  "index2_L": 1208,
+  "index3_L": 1054,
+  "middle1_L": 1875,
+  "middle2_L": 2067,
+  "middle3_L": 1202,
+  "ring1_L": 2504,
+  "ring2_L": 2537,
+  "ring3_L": 968,
+  "pinky1_L": 466,
+  "pinky2_L": 589,
+  "pinky3_L": 513,
+  "thumb1_R": 1921,
+  "thumb2_R": 1163,
+  "thumb3_R": 1220,
+  "index1_R": 1391,
+  "index2_R": 1178,
+  "index3_R": 1147,
+  "middle1_R": 1909,
+  "middle2_R": 2116,
+  "middle3_R": 1227,
+  "ring1_R": 2502,
+  "ring2_R": 2406,
+  "ring3_R": 943,
+  "pinky1_R": 302,
+  "pinky2_R": 528,
+  "pinky3_R": 411
+ },
+ "outsideHandIdentical": true,
+ "measuredBands": {
+  "index": -0.043,
+  "middle": -0.058,
+  "ring": -0.076,
+  "pinky": -0.095
+ },
+ "thumbX": -0.025,
+ "glb": {
+  "bytes": 124818816,
+  "sha256": "ad6580f5bbd6e0c93133835ea95a5cebf823e881dc503c0b78cf63459062af8c",
+  "parts": 15
+ },
+ "preservation": "v13 weights byte-identical outside hand region; original Tripo topology/texture preserved",
+ "signature": "\u2014 Muse Cape"
+}
