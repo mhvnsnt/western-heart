@@ -818,7 +818,10 @@
   "teeth front stays behind lip line with clearance, tips below lip line, tongue/sock behind teeth (Dec24)",
   "upper lip 100% Head, Jaw weight only below mouth line smooth falloff (Dec24)",
   "lip-roll outer seam tucked behind skin, never proud double surface (Dec24)",
-  "third eyelid closed = dome shell over whole eyeball, no eyeball clip-out (Dec24)"
+  "third eyelid closed = dome shell over whole eyeball, no eyeball clip-out (Dec24)",
+  "third eyelid closed = eyes7 clean skin crease over eyes8 fitted dome, never exposed light patch (Dec24)",
+  "skin blink_3 full strength, never softened to expose dome (Dec24)",
+  "closed dome normals = true dome normals via NORMAL morph, never rest-band normals (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -925,6 +928,11 @@
    "what": "PR #2152 eyes7 mouth skin weights (upper lip Jaw-weighted) + proud lip-roll seam + flat third-lid crease",
    "why": "owner Dec24 13:34 CST screenshots two top lips teeth clip weights; then third eyelid cleanly over eyeball like bottom no clipping out",
    "locked": "2026-12-24 eyes8 weights/lid dome"
+  },
+  {
+   "what": "PR #2153 eyes8 third-lid closed texture presentation: skin blink_3 softened 35% + rest-band normals on closed dome + old LID_3 UV anchor",
+   "why": "owner Dec24 verdict: eyelid blink/close/color/texturing cleaner before, keep new fitted shape, restore clean blink texture; eyes8 closed dome read light messed-up patch",
+   "locked": "2026-12-24 eyes9 clean blink on fitted dome"
   }
  ],
  "eyes_refit_dec24": {
@@ -999,6 +1007,15 @@
   "unchanged": "bottom eyelids/colors/blink baked perfected untouched; third rest band unchanged",
   "defects": "closed third lid lighter patch extreme closeup; interior jagged extreme; rest teeth sliver; in-engine+owner verdict owed",
   "proof": "proof/okashii-eyes8-dec24/ before-after+closeup+strip",
+  "owner_verdict": "pending"
+ },
+ "eyes9_lidtex_dec24": {
+  "model_sha256": "5acafc1949e1d0abfddda45a8b76b36240818f41672033e6797bb725223446a0",
+  "model_bytes": 38125140,
+  "fix": "third eyelid clean blink restored on eyes8 fitted dome: skin blink_3 restored eyes7 full strength (eyes8 35% exposed light patch), blink_3 NORMAL morph to true closed-dome normals (was rest-band normals mean25.8deg/p90 58deg off), LID_3 UV remapped exact forehead-skin Jacobian anchored clean forehead patch (lid color 191,130,95.6 vs forehead field 189.8,130.8,96.5, normal-map G std 9.3->3.2); side mouth cavity measured real depth lip z70.2/teeth z61.9/sock front z39.3 back z-6.9, no geometry change; mouth video proof",
+  "unchanged": "dome shape/fit positions, mouth weights/roll/teeth/sock, bottom eyelids baked perfected, timing lower2.0s/third4.0s delay0.45s, materials, animation - gates array-identical vs eyes8 except skin blink_3 + lid3 UV + lid3 normal morph",
+  "defects": "closed crease thin lid sliver extreme closeup (eyes7 read); interior jagged extreme; side AA tongue/lower-lip protrusion; rest teeth sliver; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes9-dec24/ before-after+closeup+strip+video+contact",
   "owner_verdict": "pending"
  }
 }
