@@ -815,7 +815,10 @@
   "teeth-lip collision baked rest+talk morphs: lip moved by teeth, teeth never clip through lip (Dec24)",
   "aperture boundary stays on smooth lip lines; talk morphs stretch-limited, jaw opens mouth upper lip translates modestly (Dec24)",
   "lip roll moves with all skin morphs/weights exactly; no slab in front of skin, no atlas-interpolation UV stripe (Dec24)",
-  "teeth front stays behind lip line with clearance, tips below lip line, tongue/sock behind teeth (Dec24)"
+  "teeth front stays behind lip line with clearance, tips below lip line, tongue/sock behind teeth (Dec24)",
+  "upper lip 100% Head, Jaw weight only below mouth line smooth falloff (Dec24)",
+  "lip-roll outer seam tucked behind skin, never proud double surface (Dec24)",
+  "third eyelid closed = dome shell over whole eyeball, no eyeball clip-out (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -917,6 +920,11 @@
    "what": "PR #2151 eyes6 80c57220 mouth slab/teeth seating (eyelids/blink kept baked)",
    "why": "owner Dec24 12:49 CST: teeth still clipping top lip, top lip stretches triangles aperture line, fix industry no shortcuts",
    "locked": "2026-12-24 eyes7 mouth rebuild"
+  },
+  {
+   "what": "PR #2152 eyes7 mouth skin weights (upper lip Jaw-weighted) + proud lip-roll seam + flat third-lid crease",
+   "why": "owner Dec24 13:34 CST screenshots two top lips teeth clip weights; then third eyelid cleanly over eyeball like bottom no clipping out",
+   "locked": "2026-12-24 eyes8 weights/lid dome"
   }
  ],
  "eyes_refit_dec24": {
@@ -982,6 +990,15 @@
   "unchanged": "eyelids/colors/blink BAKED GOOD: EYE/SOCKET/LID L+R+3, skin blink_L/R/3, materials array-identical; timing lower2.0s third4.0s delay0.45",
   "defects": "AA/OH extreme closeup one incisor white blob above aperture residual; lower pink inner strip; interior low-poly jagged extreme closeup; in-engine+owner verdict owed",
   "proof": "proof/okashii-eyes7-mouth-dec24/ before-after+closeup+panel+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes8_mouth_lid_dec24": {
+  "model_sha256": "3e3c037e6ff5a55fc36a5712e1e58e72ddda7956153d199dc3eea7e8b47ceb3b",
+  "model_bytes": 38105684,
+  "fix": "mouth skin weights repainted sensing mouth line: upper lip Jaw max0.97->0.0 100% Head, Jaw below line smoothstep, 558 verts; lip-roll outer rows tucked 2.8mm behind skin (was proud band=two lips); teeth sensed vs skin z(x,y) clamp rule, no recolor; third eyelid blink_3 dome shell over eyeball disc expanded forehead+1mm, skin blink_3 35%, timing unchanged",
+  "unchanged": "bottom eyelids/colors/blink baked perfected untouched; third rest band unchanged",
+  "defects": "closed third lid lighter patch extreme closeup; interior jagged extreme; rest teeth sliver; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes8-dec24/ before-after+closeup+strip",
   "owner_verdict": "pending"
  }
 }
