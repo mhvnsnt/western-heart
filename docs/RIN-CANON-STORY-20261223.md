@@ -144,3 +144,24 @@ face-assembly, same Magatama lands, shared scenes replayed from the other
 soul's camera (Tekken 8 multi-perspective story structure). Completing a
 soul chapter unlocks its memory fragment in Rin's chapter and vice versa;
 all nine fragments = Assembled Soul finale. No soul story is standalone.
+
+## 9. Expanded structure (owner 2026-12-23, supersedes chapter order where conflict)
+**Arenas:** five elemental lands arenas built/upgraded Tekken 8 quality
+however possible (lighting, PBR, crowd/ambient life, stage transitions,
+round evolution); Tree of Life exists — flesh out/upgrade to same bar.
+Central Mountain / Octagonal Shrine arena is part of ALL story modes
+(shared hub/finale arena, every soul story passes through it).
+
+**First half:** nine lives, five Magatamas, Nameplates, Katana of Five
+Forces forged → frees his soul → soul purified, white light fade →
+visions of all nine lives → drops back, surprised: NOT fully purified,
+not Nirvana. Purification was incomplete because vessels became people.
+
+**Second part (stronger than first, earn Nameplate back each):**
+Demonio (vessel) → Zui → Pantera → King Tyrant → Star → Phantom → Skull
+→ Zen → Gyou → Demonio again, stronger → Diablo → Dio. Story/cutscenes/
+arenas between every fight; each win earns that Nameplate back for real.
+Intertwine/realization beats (§8) fire in second part.
+
+**Ending:** top of Central Mountain, king tournament throne, Rin purified
+and relaxed, side face in hand, looking at camera, head tilt, zoom out.
