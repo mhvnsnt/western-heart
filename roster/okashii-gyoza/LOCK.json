@@ -831,7 +831,9 @@
   "lower gums behind lower teeth front, lower teeth ~5mm behind upper (Dec24)",
   "no lower lip-roll strip below painted line; upper inner roll only (Dec24)",
   "inner lower-lip shelf full Jaw weight, never partial-Jaw diagonal flap (Dec24)",
-  "tongue tip behind lower teeth z<=50, never filling aperture shelf (Dec24)"
+  "tongue tip behind lower teeth z<=50, never filling aperture shelf (Dec24)",
+  "bake = locked hash + editable separate parts, never flatten/merge teeth/eyes/lids into skin (Dec24)",
+  "teeth reposition = separate mesh offset + gates + owner eye + new lock, old UNUSED after approval (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -1075,5 +1077,14 @@
   "defects": "rest teeth sliver smaller extreme closeup; interior jagged; in-engine+owner verdict owed before bake",
   "proof": "proof/okashii-eyes12-dec24/ strip mouth/side, no-words video, gates",
   "owner_verdict": "pending, bake paused for this fix"
+ },
+ "bake_perfected_dec24": {
+  "model_sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+  "model_bytes": 38119188,
+  "status": "BAKED_PERFECTED_EDITABLE pending owner eye eyes12/full proof + in-engine",
+  "bake_meaning": "exact hash locked approved default; NOT flattened: 20 separate meshes, 54 joints, 19 morphs, blink_talk editable source; teeth repositionable later separate Head/Jaw meshes, registry roster/okashii-gyoza/BAKE-REGISTRY.json",
+  "perfected": "clean default, headfix, bottom eyes perfected, third eye slower delayed blink, aperture line, mouth cavity, eyes12 third-lip removed, Feng Wei, molecule alternate default OFF",
+  "proof": "proof/okashii-bake-dec24/ full fighting/moving/blinking/talking no-words video, contact, panel, gates 11/11",
+  "defects": "owner eye + in-engine + merge stack owed; rest sliver; finger channels in Feng clips owed"
  }
 }

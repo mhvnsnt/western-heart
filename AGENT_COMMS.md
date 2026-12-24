@@ -146,3 +146,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER circled screenshot before bake: bottom-lip/third-lip pink shelf rest/AA/OH/side, side aperture not full cut, part remove. Bake paused.
 - DIAGNOSIS hide-part: shelf persisted hiding roll/tongue/sock/gums/lower teeth = inner lower-lip skin, front z69.8, jaw mean 0.53-0.66 stretched diagonal flap; lower roll strip 595 tris front z69.6; tongue tip z53.9.
 - FIX: lower roll removed (557 upper kept); shelf tuck dz-3/dy-0.5 + Jaw repaint mean 0.664->0.897 drops with lower lip; tongue dz-4 tip49.9; upper teeth +1mm. Corner tri removal tested/reverted (holes). Eyes/blink/headfix gates identical. Model 8d74225b. Proof proof/okashii-eyes12-dec24/. Owner verdict + in-engine owed before bake. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii BAKED perfected + editable registry, full fighting/blinking/talking proof
+- OWNER eyes11 all good bake in, asked editable later teeth reposition: YES. Circled third-lip fixed eyes12 first, bake locks eyes12 hash 8d74225b.
+- BAKE = locked approved default hash, NOT flattened: 20 separate meshes, 54 joints incl Jaw/fingers, 19 morphs, blink_talk editable; registry roster/okashii-gyoza/BAKE-REGISTRY.json bounds/centers/edit procedure; gates 11/11.
+- PROOF proof/okashii-bake-dec24/ full no-words Feng neutral/walk/dash/sidestep/light/medium/heavy + blink/talk continuous, contact+panel. Owner eye + in-engine + merge stack owed. [skip netlify] — Muse Fringe
