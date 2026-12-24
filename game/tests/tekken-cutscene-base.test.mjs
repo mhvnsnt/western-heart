@@ -1,0 +1,18 @@
+import assert from 'node:assert';
+import {SHOTS,RIN_ZUI_BASE_SCENE,shotAt,beatAt,sceneDuration,HELD} from '../js/tekken-cutscene-base.js';
+// facing each other, never both to screen
+assert.match(RIN_ZUI_BASE_SCENE.facing.p1,/toward p2/); assert.match(RIN_ZUI_BASE_SCENE.facing.p2,/toward p1/);
+// shot grammar coverage
+for(const k of ['establishing','otsP1','cuP2','otsP2','cuP1','lowAngle','orbit','fight']) assert.ok(SHOTS[k],k);
+// camera actually moves within beats (not static screen-facing)
+let moved=0; for(const b of RIN_ZUI_BASE_SCENE.beats){const a=shotAt(b,0),c=shotAt(b,1);
+  if(Math.hypot(...a.pos.map((v,i)=>v-c.pos[i]))>0.3) moved++;}
+assert.ok(moved>=5,'camera moves in >=5 beats, got '+moved);
+// dialogue + QTE + fight handoff
+assert.equal(RIN_ZUI_BASE_SCENE.beats.filter(b=>b.line).length,2);
+assert.ok(RIN_ZUI_BASE_SCENE.beats.some(b=>b.qte));
+assert.equal(RIN_ZUI_BASE_SCENE.beats.at(-1).control,true);
+assert.ok(sceneDuration()>12);
+assert.equal(beatAt(0).beat.id,'establishing');
+assert.equal(HELD.t8CutsceneClipBytes,0); // honest denominator
+console.log('tekken-cutscene-base PASS moved',moved,'dur',sceneDuration());
