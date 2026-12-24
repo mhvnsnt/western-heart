@@ -804,7 +804,9 @@
   "upper lip volume roll locked; never flat jagged aperture lip (Dec24)",
   "lids/lip exact source texture via surface projection + source UVs/maps, never per-vertex color (Dec24)",
   "painted iris/sclera under lid is not skin: relocate to nearest exact source skin texel (Dec24)",
-  "teeth/tongue/cavity seated behind lips, upper skull lower jaw, visible mouth-open (Dec24)"
+  "teeth/tongue/cavity seated behind lips, upper skull lower jaw, visible mouth-open (Dec24)",
+  "bottom two eyes perfect Dec24, never touch in third-eye fixes",
+  "third eye recess few units center-weighted, rim seat exact, clean junction triangles (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -886,6 +888,11 @@
    "what": "PR #2145 eyes2 model ada55b96 per-vertex-color lids/lip + deep interior seat",
    "why": "owner Dec24: lids hand-tooled procedural over old eyelids/skin, wants exact source skin texture; teeth/tongue/cavity must seat/move correctly",
    "locked": "2026-12-24 eyes3 tex lid"
+  },
+  {
+   "what": "PR #2147 eyes3 e0c5f092 third-eye seating",
+   "why": "owner Dec24 11:09 CST: top eye bulging a little, clipping eyelid edge, little mesh triangles where eyelid meets eye; bottom two perfect do not touch",
+   "locked": "2026-12-24 eyes4 recess"
   }
  ],
  "eyes_refit_dec24": {
@@ -918,6 +925,14 @@
   "lip_morphs": "volume-roll (tuck+roll+top compression), stretch p99 AA1.25 OH1.20 OO1.22",
   "unchanged": "lid/lip rest seat, blink morphs, timing lower2.0s third4.0s delay0.45, third fill y1.6296-1.6504, headfix skin pos/weights",
   "proof": "proof/okashii-eyes3-texlid-dec24/ closeups+strip+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes4_recess_dec24": {
+  "model_sha256": "62918427e0535fef88b8a07dbcb027d52045f5f310413a6e2598dc938344d80f",
+  "model_bytes": 35483288,
+  "fix": "third eye only: globe+socket center-weighted recess 1.4mm (rim seat exact), socket rim tuck 0.8mm, eye top rim tuck 0.8mm, lid lower band +0.8mm fwd, closed lid recess 0.8mm, rim-band smoothing, 3 coarse forehead skin verts tucked z-2.0/y+0.3mm behind eye top (triangle peaks gone)",
+  "unchanged": "bottom two eyes perfect untouched, lip/teeth/tongue/cavity, exact source texture lids, timing lower2.0s third4.0s delay0.45, materials/animation identical (gates.json)",
+  "proof": "proof/okashii-eyes4-recess-dec24/ before-after strip+zoom+video+gates",
   "owner_verdict": "pending"
  }
 }

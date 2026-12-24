@@ -1,0 +1,94 @@
+{
+ "model_sha256": "62918427e0535fef88b8a07dbcb027d52045f5f310413a6e2598dc938344d80f",
+ "base_eyes3_sha256": "e0c5f092c929379ff3dd873710ca23b87e92897064965ea2e4c4cc50ae20276d",
+ "unused": "PR #2147 eyes3 e0c5f092 third-eye seating (bulge/clipping triangles) UNUSED_DO_NOT_USE; bottom eyes/lip/teeth of eyes3 kept perfect",
+ "changed": [
+  {
+   "part": "OkashiiGyoza",
+   "attr": "POSITION",
+   "verts_changed": 3,
+   "maxdiff_mm": 2.0000003278255463
+  },
+  {
+   "part": "OkashiiGyoza",
+   "attr": "NORMAL",
+   "verts_changed": 3,
+   "maxdiff_mm": 0.07144510746002197
+  },
+  {
+   "part": "GNM_EYE_3",
+   "attr": "POSITION",
+   "verts_changed": 1594,
+   "maxdiff_mm": 1.400001347064972
+  },
+  {
+   "part": "GNM_EYE_3",
+   "attr": "NORMAL",
+   "verts_changed": 1593,
+   "maxdiff_mm": 0.3523445725440979
+  },
+  {
+   "part": "GNM_SOCKET_3",
+   "attr": "POSITION",
+   "verts_changed": 1595,
+   "maxdiff_mm": 1.400001347064972
+  },
+  {
+   "part": "GNM_SOCKET_3",
+   "attr": "NORMAL",
+   "verts_changed": 1593,
+   "maxdiff_mm": 0.5591660141944885
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "POSITION",
+   "verts_changed": 1212,
+   "maxdiff_mm": 0.9960271418094635
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "NORMAL",
+   "verts_changed": 1568,
+   "maxdiff_mm": 0.46959641575813293
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "morph_blink_3",
+   "maxdiff_mm": 1.0765297338366508
+  }
+ ],
+ "animations_identical": true,
+ "materials_identical": true,
+ "timing": {
+  "lower_period_s": 2.0,
+  "third_period_s": 4.0,
+  "third_delay_s": 0.45,
+  "unchanged": true
+ },
+ "measurements": {
+  "eye3_center_z_mm": [
+   67.59,
+   66.19
+  ],
+  "eye3_recess_center_mm": 1.4,
+  "socket_recess_center_mm": 1.4,
+  "socket_rim_tuck_mm": 0.8,
+  "eye_top_rim_tuck_mm": 0.8,
+  "lid_lower_band_forward_mm": 0.8,
+  "closed_lid_center_recess_mm": 0.8,
+  "skin_junction_verts": [
+   90524,
+   90535,
+   90640
+  ],
+  "skin_junction_move": "z-2.0mm y+0.3mm",
+  "protrusion_before": "globe center +2.5mm median vs nearest forehead skin, max dz +3.77mm; rim sunk -0.82mm median",
+  "defects": [
+   "white oval fully exposed, aperture taller than eyes3 (skin no longer covers top band)",
+   "faint lid texture smudge above eye in extreme closeup",
+   "bottom white edge straight in extreme closeup",
+   "closed lid oval edge still visible",
+   "in-engine check + owner verdict owed"
+  ]
+ }
+}
