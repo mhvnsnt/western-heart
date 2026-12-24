@@ -106,3 +106,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER 11:09 CST: bottom two perfect do not touch; top eye bulging a little, clipping eyelid edge, little triangles eyelid/eye; push back a little and/or clean, few units.
 - FIX: globe+socket recess 1.4mm center-weighted rim exact, socket rim tuck 0.8, eye top tuck 0.8, lid band +0.8 fwd, closed lid recess 0.8, rim smoothing, 3 coarse forehead verts tucked behind eye top (peaks were skin triangles). Gates: only third assembly + 3 skin verts changed; bottom/lip/teeth/timing/texture identical.
 - UNUSED_DO_NOT_USE: PR2147 e0c5f092 third-eye seating. Model 62918427. Proof proof/okashii-eyes4-recess-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes5 original forehead eyelid line + mouth clean (eyes4 lid UNUSED_DO_NOT_USE)
+- OWNER 11:52 CST: eyelid from original forehead line, line must move, no disconnected procedural lid; bottom two bake perfected; mouth lips/teeth clipping clean talk. 11:53 top eye maybe 3 shades darker, fix first show before darker (darkness unchanged).
+- FIX: skin blink_3 line center y1651.0 down 16.5mm fwd 7.5mm feathered; LID_3 20.8->9.37mm crease backing; bottom eyes array-identical gates; teeth/gums/tongue/sock reseated recessed smoothed, lip edges tucked 2.2mm.
+- UNUSED_DO_NOT_USE: PR2148 62918427 procedural lid + mouth seating. Model 88a3682a. Proof proof/okashii-eyes5-origlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
