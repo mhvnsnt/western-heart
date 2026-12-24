@@ -131,3 +131,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER verdict eyes8: blink/close/color/texturing cleaner before, keep new fitted shape; mouth on video; side mouth actual cavity/sock depth.
 - ROOT: eyes8 skin blink_3 35% exposed fitted dome as light patch + rest-band normals on closed dome + normal-map mottling. Variant renders 35/70/100% measured.
 - FIX: skin blink_3 eyes7 full strength over eyes8 dome, NORMAL morph true dome normals, LID_3 UV exact forehead Jacobian/clean anchor. Mouth/bottom/timing/materials gates identical. Side cavity depth measured 30.9mm lip-to-sock. Model 5acafc19. Proof proof/okashii-eyes9-dec24/ incl no-words mouth/blink video. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes10 mouthline: aperture moved down onto computed source mouth line (eyes9 aperture placement UNUSED_DO_NOT_USE)
+- OWNER 14:48 CST: aperture a few units too high, mouth line not across actual mouth line, three lips from extra aperture; compute where mouth line should be, move aperture down right there on rig/texture/model, no scratch redo.
+- MEASURED: painted line from uncut source skin texture raster y1527.09 center; eyes9 aperture center 1528.95 = +1.86mm too high (+2.60 corners), painted dark line at aperture bottom edge.
+- FIX: dy(x) -1.86 center to -2.70 corners on skin boundary band (UV-compensated, paint spatial), lip roll, teeth/gums/tongue/sock/palate/uvula/pharynx; jaw weights repainted sensing painted line, upper lip jaw 0; offset after 0.00mm, cavity 30.94mm, teeth penetration timeline 0.0mm; lids/third/morphs/materials/animation gates identical. Model b3f9028f. Proof proof/okashii-eyes10-dec24/ incl no-words video. Owner verdict pending. [skip netlify] — Muse Fringe
