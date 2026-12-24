@@ -969,7 +969,8 @@ export class Fighter {
       this.char.model,
       this.char.colors.suit, this.char.colors.trim,
       this.char.colorize ? (this.char.tintStrength ?? 0.3) : 0,
-      this.char.eyeGlow // per-attire emissive eyes (owner 2026-10-22; attires.js slot config)
+      this.char.eyeGlow, // per-attire emissive eyes (owner 2026-10-22; attires.js slot config)
+      this.char.moleculeLook === true // molecule attire option, default OFF clean (owner 2026-12-24)
     );
     this.bones = inst.bones;
     this.mixer = inst.mixer;
@@ -1260,7 +1261,8 @@ export class Fighter {
         t.target,
         this.char.colors.suit, this.char.colors.trim,
         this.char.colorize ? (this.char.tintStrength ?? 0.3) : 0, // TINT FIX: real texture colors unless explicitly colorized
-        this.char.eyeGlow // per-attire emissive eyes ride along on transforms (owner 2026-10-22)
+        this.char.eyeGlow, // per-attire emissive eyes ride along on transforms (owner 2026-10-22)
+        this.char.moleculeLook === true // molecule option rides along too, default OFF clean
       );
     } catch (e) {
       console.error(`[WH] transform failed — unknown model ${t.target}:`, e.message || e);
