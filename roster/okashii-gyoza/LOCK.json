@@ -821,7 +821,10 @@
   "third eyelid closed = dome shell over whole eyeball, no eyeball clip-out (Dec24)",
   "third eyelid closed = eyes7 clean skin crease over eyes8 fitted dome, never exposed light patch (Dec24)",
   "skin blink_3 full strength, never softened to expose dome (Dec24)",
-  "closed dome normals = true dome normals via NORMAL morph, never rest-band normals (Dec24)"
+  "closed dome normals = true dome normals via NORMAL morph, never rest-band normals (Dec24)",
+  "mouth aperture center sits ON computed source painted mouth line (y1527.09 center), never above it (Dec24)",
+  "painted mouth line must coincide with aperture, never visible as extra line at aperture edge / three lips (Dec24)",
+  "jaw weights sense painted mouth line: upper lip 100% Head above line (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -933,6 +936,11 @@
    "what": "PR #2153 eyes8 third-lid closed texture presentation: skin blink_3 softened 35% + rest-band normals on closed dome + old LID_3 UV anchor",
    "why": "owner Dec24 verdict: eyelid blink/close/color/texturing cleaner before, keep new fitted shape, restore clean blink texture; eyes8 closed dome read light messed-up patch",
    "locked": "2026-12-24 eyes9 clean blink on fitted dome"
+  },
+  {
+   "what": "PR #2154 eyes9 mouth aperture placement: aperture center +1.86mm above source painted mouth line (corners +2.60mm), painted line at aperture bottom edge",
+   "why": "owner Dec24 14:48 CST: aperture too high, mouth line not across actual mouth line, three lips from extra aperture; compute source mouth line and move aperture down onto it",
+   "locked": "2026-12-24 eyes10 aperture center on computed painted line offset 0.00mm"
   }
  ],
  "eyes_refit_dec24": {
@@ -1016,6 +1024,15 @@
   "unchanged": "dome shape/fit positions, mouth weights/roll/teeth/sock, bottom eyelids baked perfected, timing lower2.0s/third4.0s delay0.45s, materials, animation - gates array-identical vs eyes8 except skin blink_3 + lid3 UV + lid3 normal morph",
   "defects": "closed crease thin lid sliver extreme closeup (eyes7 read); interior jagged extreme; side AA tongue/lower-lip protrusion; rest teeth sliver; in-engine+owner verdict owed",
   "proof": "proof/okashii-eyes9-dec24/ before-after+closeup+strip+video+contact",
+  "owner_verdict": "pending"
+ },
+ "eyes10_mouthline_dec24": {
+  "model_sha256": "b3f9028f47a94f94bb8c5eb1f8f7e891b5a4f5a26a7e0e8eb248214f98013bed",
+  "model_bytes": 38125140,
+  "fix": "mouth aperture moved DOWN onto computed source painted mouth line: painted line measured from uncut source skin texture raster y1527.09 center; eyes9 aperture center 1528.95 = +1.86mm too high center (+2.60 corners), painted dark line at aperture bottom edge = three lips. dy(x)=-1.86 center to -2.70 corners applied skin boundary band (7mm feather, per-island UV compensation paint stays spatial), lip roll+UV, teeth/gums/tongue/sock/palate/uvula/pharynx same dy(x) seating/cavity preserved (depth 30.94mm), jaw weights repainted sensing painted line upper lip 100% Head jaw0; aperture offset after 0.00mm; teeth penetration timeline 0.0mm",
+  "unchanged": "bottom eyes/lids/sockets, third eye/lid dome+UV+normal morph, all morphs, materials, images, animation/blink timing lower2.0s/third4.0s delay0.45s, skin outside mouth - gates array-identical vs eyes9",
+  "defects": "rest teeth sliver + thin lower-roll pink strip extreme closeup; interior jagged; side AA tongue protrusion; jaw_open morph unused weight0 would sense overlap if driven alone; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes10-dec24/ before-after mouth+closeup+strip+video+contact",
   "owner_verdict": "pending"
  }
 }
