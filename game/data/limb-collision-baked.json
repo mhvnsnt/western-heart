@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-24",
   "signed": "Muse Fringe",
   "ownerOrder": "Chatur clipping/twisting fix, fully clean self-collision all models universal, no clip self/floor/opponent; Ryusan approved perfect Dec24 locked",
@@ -23,17 +23,17 @@
   },
   "capsuleSpec": {
     "radiiFracOfHeight": {
-      "pelvis": 0.085,
-      "abdomen": 0.075,
-      "chest": 0.09,
-      "upperChest": 0.085,
+      "pelvis": 0.07,
+      "abdomen": 0.062,
+      "chest": 0.068,
+      "upperChest": 0.062,
       "neck": 0.035,
-      "head": 0.065,
-      "shoulder": 0.04,
-      "upperArm": 0.032,
-      "forearm": 0.026,
-      "thigh": 0.055,
-      "shin": 0.04
+      "head": 0.058,
+      "shoulder": 0.033,
+      "upperArm": 0.027,
+      "forearm": 0.022,
+      "thigh": 0.047,
+      "shin": 0.034
     },
     "torsoStack": [
       "Hips->Spine pelvis",
@@ -79,5 +79,13 @@
     "83-rig attach audit in-engine",
     "penetration column in roster gate",
     "Chatur light ankle residual source fix"
-  ]
+  ],
+  "solverOnDec24": {
+    "deadbandM": 0.03,
+    "floorDeadbandM": 0,
+    "legVsLegAndPelvis": "never pushed (approved stance lock)",
+    "iterations": 32,
+    "note": "Solver-on video proof Dec24: fat v2 radii pushed Ryusan approved stance apart and left Chatur penetration 0.076-0.17m; v3 fitted radii + contact filter + summed pushes.",
+    "heightCapM": 1.82
+  }
 }

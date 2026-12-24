@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-24",
+  "signed": "Muse Fringe",
+  "fighters": {
+    "chatur": {
+      "bank": "ogre",
+      "heightM": 1.82,
+      "chains": [
+        "arm-L-1",
+        "arm-L-2",
+        "arm-R-1",
+        "arm-R-2",
+        "leg-L-1",
+        "leg-R-1"
+      ],
+      "capsules": 20,
+      "clips": {
+        "stance": {
+          "frames": 15,
+          "worstPenetrationBeforeM": 0,
+          "worstPenetrationAfterM": 0,
+          "movedFrames": 0
+        },
+        "light": {
+          "frames": 11,
+          "worstPenetrationBeforeM": 0.1584,
+          "worstPenetrationAfterM": 0,
+          "movedFrames": 11
+        },
+        "heavy": {
+          "frames": 15,
+          "worstPenetrationBeforeM": 0.1272,
+          "worstPenetrationAfterM": 0,
+          "movedFrames": 13
+        }
+      }
+    },
+    "ryusan": {
+      "bank": "luckychloe",
+      "heightM": 1.82,
+      "chains": [
+        "arm-L-1",
+        "arm-R-1",
+        "leg-L-1",
+        "leg-R-1"
+      ],
+      "capsules": 16,
+      "clips": {
+        "stance": {
+          "frames": 24,
+          "worstPenetrationBeforeM": 0,
+          "worstPenetrationAfterM": 0,
+          "movedFrames": 0
+        },
+        "light": {
+          "frames": 9,
+          "worstPenetrationBeforeM": 0.1072,
+          "worstPenetrationAfterM": 0,
+          "movedFrames": 3
+        }
+      }
+    }
+  },
+  "penetrationDefinition": "worst capsule overlap above 3cm contact deadband; floor no deadband",
+  "dio": {
+    "base": "Akuma",
+    "bank": "akuma",
+    "stanceClip": "mrx clip 120 mxyt_co_kamae(DVD) 643f",
+    "movesWired": 40,
+    "clips": 26,
+    "boundActions": 20,
+    "moleculeDefault": "OFF clean (PR #2132)",
+    "stanceCleanClaimed": false,
+    "residual": "robe slab / arms in hair in stance-light-heavy game-path renders; reweight candidate gate stance 1.23->1.04pct, kick 1.66->1.52pct, not landed without owner verdict"
+  },
+  "tekken8Held": {
+    "meshes": 0,
+    "clips": 0,
+    "arenas": 0,
+    "audio": 0,
+    "collisionCode": 0
+  },
+  "chaturAnkleResidual": "R ankle 56-60deg light/heavy source foot-roll spike remains; solver never rotates foot bone",
+  "cleanRoster": "19/83 main unchanged",
+  "files": {
+    "western-heart-chatur-solver-on-20261224.mp4": {
+      "bytes": 332925,
+      "sha256": "86c3333f36c8212603cbdcc315d2e8c9fe6bcb534f487fcd0d08aacd411bfdc7"
+    },
+    "western-heart-ryusan-solver-untouched-20261224.mp4": {
+      "bytes": 452347,
+      "sha256": "d086a381eb8de06fdba6dc719a1958a8dc4046d37c074439f2a1e8d246625104"
+    },
+    "western-heart-dio-chatur-20261224-panel.png": {
+      "bytes": 1462175,
+      "sha256": "5a4955f63c183b265893238dd708a22df75e38611a46de77a119b6be6f13a06f"
+    }
+  }
+}

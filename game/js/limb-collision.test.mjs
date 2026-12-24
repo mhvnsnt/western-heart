@@ -199,6 +199,15 @@ test('Chatur four arms solved against the REAL spec body (abdomen surface exists
 });
 
 test('leg radii are thigh/shin sized, not arm sized', () => {
-  assert.equal(SEGMENT_RADIUS.leg.upper, 0.055);
-  assert.equal(SEGMENT_RADIUS.arm.upper, 0.032);
+  assert.equal(SEGMENT_RADIUS.leg.upper, 0.047); // Dec24 solver-on: tighter fitted radii
+  assert.equal(SEGMENT_RADIUS.arm.upper, 0.027);
+});
+
+test('Dec24: leg-vs-leg / leg-vs-pelvis never pushed (Ryusan approved stance lock)', async () => {
+  const { contactApplies } = await import('./limb-collision.js');
+  const leg = { key: 'leg-L-1', kind: 'leg' };
+  assert.equal(contactApplies(leg, { owner: 'leg-R-1', part: 'thigh' }), false);
+  assert.equal(contactApplies(leg, { owner: 'body', part: 'pelvis' }), false);
+  assert.equal(contactApplies(leg, { owner: 'opponent', part: 'chest' }), true);
+  assert.equal(contactApplies({ key: 'arm-L-2', kind: 'arm' }, { owner: 'body', part: 'abdomen' }), true);
 });

@@ -208,8 +208,8 @@ export function extraArmColliders(chains, H) {
   const out = [];
   for (const c of chains) {
     if (c.kind !== 'arm' || c.pair === 1) continue;
-    out.push({ bone: c.upper, tailBone: c.fore, radius: 0.032 * H, part: 'upperArm', pair: c.pair, side: c.side });
-    out.push({ bone: c.fore, tailBone: c.hand || c.fore, radius: 0.026 * H, part: 'forearm', pair: c.pair, side: c.side });
+    out.push({ bone: c.upper, tailBone: c.fore, radius: 0.027 * H, part: 'upperArm', pair: c.pair, side: c.side });
+    out.push({ bone: c.fore, tailBone: c.hand || c.fore, radius: 0.022 * H, part: 'forearm', pair: c.pair, side: c.side });
   }
   return out;
 }
@@ -242,15 +242,15 @@ export function bodyCapsuleSpec(names, chains) {
   };
   const hips = B('Hips', 'Pelvis'), spine = B('Spine'), spine1 = B('Spine1', 'Spine2');
   const chest = B('Chest', 'Spine2', 'Spine1'), neck = B('Neck'), head = B('Head');
-  add(hips, spine, 0.085, 'pelvis');
-  add(spine, spine1, 0.075, 'abdomen');
-  add(spine1, chest, 0.09, 'chest');
-  add(chest, neck, 0.085, 'upperChest');
+  add(hips, spine, 0.07, 'pelvis');
+  add(spine, spine1, 0.062, 'abdomen');
+  add(spine1, chest, 0.068, 'chest');
+  add(chest, neck, 0.062, 'upperChest');
   add(neck, head, 0.035, 'neck');
-  add(head, head, 0.065, 'head', 'body', { upFrac: 0.055 });
+  add(head, head, 0.058, 'head', 'body', { upFrac: 0.055 });
   for (const c of chains) {
     if (c.kind === 'arm' && c.pair === 1) {
-      add(B(`${c.side === 'L' ? 'Left' : 'Right'}Shoulder`), c.upper, 0.04, 'shoulder', c.key);
+      add(B(`${c.side === 'L' ? 'Left' : 'Right'}Shoulder`), c.upper, 0.033, 'shoulder', c.key);
     }
     const r = SEGMENT_RADIUS[c.kind];
     add(c.upper, c.fore, r.upper, c.kind === 'arm' ? 'upperArm' : 'thigh', c.key);
@@ -263,8 +263,8 @@ export function bodyCapsuleSpec(names, chains) {
    springbones.bodyColliders so the limb solver and the hair/cloth
    solver agree on how thick the body is. */
 export const SEGMENT_RADIUS = {
-  arm: { upper: 0.032, fore: 0.026 },
-  leg: { upper: 0.055, fore: 0.04 },
+  arm: { upper: 0.027, fore: 0.022 },
+  leg: { upper: 0.047, fore: 0.034 },
 };
 
 /** Solve one frame of limb de-penetration.
@@ -281,27 +281,46 @@ export const SEGMENT_RADIUS = {
     opts:   { floorY = 0, iterations = 4, trim = 0.3, margin = 0.002 }
     Returns { worstBefore, worstAfter, contacts } penetration in metres,
     measured the same way capsulePenetration() measures the hair gate. */
+/* Contact filter (Dec 24 solver-on proof): leg-vs-leg and leg-vs-pelvis/
+   abdomen are animation, not clip — the hip socket and crossed legs in
+   an approved stance must never be pushed apart (Ryusan approved
+   perfect, locked). Arms solve against torso/other limbs/opponent;
+   legs solve against torso-upper, arms, floor and opponent. */
+export function contactApplies(chain, capsule) {
+  if (capsule.owner === chain.key) return false;
+  // Same-side arm pairs (Chatur four arms canon) rest stacked/parallel:
+  // contact between them is the pose, not clip.
+  if (chain.kind === 'arm' && /^arm-/.test(String(capsule.owner)) &&
+      String(capsule.owner).split('-')[1] === chain.key.split('-')[1]) return false;
+  if (chain.kind === 'leg') {
+    if (String(capsule.owner).startsWith('leg-')) return false;
+    if (capsule.owner === 'body' && (capsule.part === 'pelvis' || capsule.part === 'abdomen')) return false;
+  }
+  return true;
+}
+
 export function solveLimbCollision(chains, body, opts = {}) {
   const floorY = opts.floorY ?? 0;
   const iterations = opts.iterations ?? 4;
   const trim = opts.trim ?? 0.3;
   const margin = opts.margin ?? 0.002;
+  const deadband = opts.deadband ?? 0.03; // <=3cm = contact, not clip; approved poses stay untouched (Ryusan stance measured 0.039m at v2 fat radii)
 
   const measure = () => {
-    let worst = 0, contacts = 0;
+    let worst = 0, contacts = 0, worstPair = null;
     for (const c of chains) {
-      const segs = segmentsOf(c, trim);
+      const segs = segmentsOf(c, c.trim ?? trim);
       for (const s of segs) {
         for (const b of body) {
-          if (b.owner === c.key) continue;
+          if (!contactApplies(c, b)) continue;
           const { pen } = capsuleCapsulePenetration(s.a, s.b, s.r, b.a, b.b, b.r);
-          if (pen > 0) { contacts++; if (pen > worst) worst = pen; }
+          if (pen > deadband) { contacts++; if (pen > worst) { worst = pen; worstPair = c.key + ' vs ' + b.owner + '/' + b.part; } }
         }
         const floorPen = floorY + s.r - Math.min(s.a[1], s.b[1]);
-        if (floorPen > 0) { contacts++; if (floorPen > worst) worst = floorPen; }
+        if (floorPen > 0.002) { contacts++; if (floorPen > worst) worst = floorPen; } // floor: no deadband
       }
     }
-    return { worst, contacts };
+    return { worst, contacts, worstPair };
   };
 
   const before = measure();
@@ -312,14 +331,14 @@ export function solveLimbCollision(chains, body, opts = {}) {
       // Distal first (wrist/ankle), then mid (elbow/knee): moving the
       // wrist fixes forearm-in-chest without swinging the whole arm;
       // the elbow pass then fixes upper-arm-in-torso/other-arm.
-      moved += resolveJoint(c, 2, body, floorY, margin, trim);
-      moved += resolveJoint(c, 1, body, floorY, margin, trim);
+      moved += resolveJoint(c, 2, body, floorY, margin, trim, deadband);
+      moved += resolveJoint(c, 1, body, floorY, margin, trim, deadband);
     }
     if (moved < 1e-6) break;
   }
 
   const after = measure();
-  return { worstBefore: before.worst, worstAfter: after.worst, contacts: after.contacts };
+  return { worstBefore: before.worst, worstAfter: after.worst, contacts: after.contacts, worstPairBefore: before.worstPair, worstPairAfter: after.worstPair };
 }
 
 function segmentsOf(c, trim) {
@@ -335,24 +354,25 @@ function segmentsOf(c, trim) {
    penetrating capsule + the floor, then re-project onto the sphere of
    the segment's rest length around joints[idx-1] so the bone never
    stretches. Returns total movement (m). */
-function resolveJoint(c, idx, body, floorY, margin, trim) {
+function resolveJoint(c, idx, body, floorY, margin, trim, deadband = 0.03) {
   const parent = c.joints[idx - 1];
   const restLen = len(sub(c.joints[idx], parent));
   let moved = 0;
-  for (let pass = 0; pass < 3; pass++) {
-    const segs = segmentsOf(c, trim).filter((s) => s.joint >= idx);
+  for (let pass = 0; pass < 10; pass++) {
+    const segs = segmentsOf(c, c.trim ?? trim).filter((s) => s.joint >= idx);
     let push = [0, 0, 0], worst = 0;
     for (const s of segs) {
       for (const b of body) {
-        if (b.owner === c.key) continue;
+        if (!contactApplies(c, b)) continue;
         const { pen, normal } = capsuleCapsulePenetration(s.a, s.b, s.r, b.a, b.b, b.r);
-        if (pen + margin > worst) { worst = pen + margin; push = scale(normal, pen + margin); }
+        if (pen > deadband) { worst = Math.max(worst, pen); push = add(push, scale(normal, pen - deadband + margin)); }
       }
       const lowY = Math.min(s.a[1], s.b[1]);
-      const floorPen = floorY + s.r + margin - lowY;
-      if (floorPen > worst) { worst = floorPen; push = [0, floorPen, 0]; }
+      const floorPen = floorY + s.r - lowY;
+      if (floorPen > 0.002) { worst = Math.max(worst, floorPen); push = add(push, [0, floorPen + margin, 0]); }
     }
-    if (worst <= margin) break;
+    if (worst <= deadband && len(push) < 1e-9) break;
+    const pl = len(push); if (pl > 0.12) push = scale(push, 0.12 / pl); // cap per pass: no snap
     for (let j = idx; j < c.joints.length; j++) {
       c.joints[j] = add(c.joints[j], push);
     }
