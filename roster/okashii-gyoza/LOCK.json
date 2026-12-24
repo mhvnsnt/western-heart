@@ -828,7 +828,10 @@
   "mouth sock upper Head / lower Jaw, never 100% Jaw (Dec24)",
   "no aperture-spanning skin tris; aperture cut complete both sides (Dec24)",
   "commissure anchored: lower roll/cheek jaw tapers to corner, corner opening tapers (Dec24)",
-  "lower gums behind lower teeth front, lower teeth ~5mm behind upper (Dec24)"
+  "lower gums behind lower teeth front, lower teeth ~5mm behind upper (Dec24)",
+  "no lower lip-roll strip below painted line; upper inner roll only (Dec24)",
+  "inner lower-lip shelf full Jaw weight, never partial-Jaw diagonal flap (Dec24)",
+  "tongue tip behind lower teeth z<=50, never filling aperture shelf (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -955,6 +958,11 @@
    "what": "eyes10 aperture flap skin tris 165610/165616/165617/165619 (+x side, 21.6mm2) + lower dentition seating (lower teeth z50.7, lower gums z56.0 in front of teeth) + OO morph upper drag dy-2.08/dz-0.67",
    "why": "flap stretched as rigid pink triangle covering side teeth, side opening filled by gum/roll shelf, OO covered teeth",
    "locked": "2026-12-24 eyes11 flap removed spanning 0, dentition reseated, OO pucker forward"
+  },
+  {
+   "what": "eyes11 lower lip-roll strip (595 tris below y1527.09) + inner lower-lip skin shelf partial-Jaw weights (mean 0.53-0.66, front z69.8) + tongue seating tip z53.9",
+   "why": "owner circled Dec24 before bake: bottom lip third-lip pink shelf rest/AA/OH/side, side aperture not full cut, part remove",
+   "locked": "2026-12-24 eyes12 lower roll removed, shelf full-Jaw + tucked, tongue recessed"
   }
  ],
  "eyes_refit_dec24": {
@@ -1058,5 +1066,14 @@
   "proof": "proof/okashii-eyes11-dec24/ before-after mouth+side, closeup+strip, no-words blink+talk video+contact, gates",
   "bake_ready": "almost: owner verdict eyes11, in-engine select/talk/blink/fingers/Feng Wei check, rest sliver + side profile verdict, then lock/merge stacked PRs in order, molecule alternate default OFF",
   "owner_verdict": "pending"
+ },
+ "eyes12_thirdlip_dec24": {
+  "model_sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+  "model_bytes": 38119188,
+  "fix": "owner circled third-lip shelf before bake: lower GNM_LIP_ROLL 595 tris removed (557 upper kept); inner lower-lip skin shelf tuck dz-3/dy-0.5mm 134 verts front z69.4->66.4 + Jaw weight repaint shelf mean 0.664->0.897 (58 verts) drops with lower lip; tongue dz-4 tip49.9 dy-1; upper teeth/gums +1mm bottom1525.1; corner spanning tri removal tested/reverted (lit backfaces/holes)",
+  "unchanged": "bottom/third eyes lids sockets, sock/palate/uvula/pharynx, lower teeth/gums, skin UV/normal, materials, animation blink lower2.0s/third4.0s delay0.45s, images - gates identical vs eyes11",
+  "defects": "rest teeth sliver smaller extreme closeup; interior jagged; in-engine+owner verdict owed before bake",
+  "proof": "proof/okashii-eyes12-dec24/ strip mouth/side, no-words video, gates",
+  "owner_verdict": "pending, bake paused for this fix"
  }
 }
