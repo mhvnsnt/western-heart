@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { QUALITY_FLOOR, LOD_CHAIN, BAKE_REGISTRY, PIPELINE_LAW, assertQuality, lodForScreenHeight }
+import { QUALITY_FLOOR, LOD_CHAIN, BAKE_REGISTRY, PIPELINE_LAW, DEFECT_TOOL_LAW, assertQuality, lodForScreenHeight }
   from '../js/quality-lock.js';
 assert.equal(QUALITY_FLOOR.locked, true);
 assert.equal(QUALITY_FLOOR.ownerInstructionRequired, true);
@@ -38,5 +38,14 @@ assert.throws(() => assertQuality({ ...good, decimator: 'default-tangent' }), /Q
 assert.throws(() => assertQuality({ ...good, lodTool: 'legacy-cluster' }), /QUALITY GATE FAIL/);
 assert.throws(() => assertQuality({ ...good, tangentTool: 'default-x' }), /QUALITY GATE FAIL/);
 assert.equal(assertQuality({ ...good, lodTool: PIPELINE_LAW.lodTool, tangentTool: 'source' }), true);
+// Defect tool law: jaw crack / hand-tooled fix / colour deviation FAIL.
+assert.equal(DEFECT_TOOL_LAW.permanent, true);
+assert.throws(() => assertQuality({ ...good, primBoundaryZoneDarkFraction: 0.6024 }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, jawWeightEdgeDeltaMax: 0.7098 }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, defectFix: 'handtooled-defect-fix' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, coincidentWeightSpreadMax: 0.9843 }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, mouthTongueColour: { tongue: [0.2,0.07,0.08,1] } }), /QUALITY GATE FAIL/);
+assert.equal(assertQuality({ ...good, primBoundaryZoneDarkFraction: 0.01, jawWeightEdgeDeltaMax: 0.0984,
+  mouthTongueColour: { tongue: [0.07,0.07,0.08,1], oralCavity: [0.003,0.003,0.005,1] } }), true);
 console.log('quality-lock PASS floor', QUALITY_FLOOR.proofTrisPerFighterMin,
   'tris/fighter', QUALITY_FLOOR.texturePx + 'px textures, bake rin only');

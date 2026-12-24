@@ -60,7 +60,7 @@
  },
  "runtimeEffectsBaked": false,
  "note": "ooze/aura runtime attachable, never baked. Approved base GLB byte-identical; LOD/manifest package additive.",
- "version": 3,
+ "version": 4,
  "supersedes": "v2/v1 seam-broken LOD bake claims removed (owner 2026-12-24); legacy position-only cluster decimator banned permanently",
  "seamLaw": {
   "seamAwareDecimation": true,
@@ -90,5 +90,84 @@
   ],
   "breakingExporter": "our hand-tooled proof exporter legacy cluster decimator + default tangent; source/Tripo exporter, decrypter, importer measured clean",
   "gate": "assertQuality FAILS banned pipeline (game/js/quality-lock.js PIPELINE_LAW)"
+ },
+ "mouthTongueColourLock": {
+  "locked": true,
+  "ownerInstructionRequired": true,
+  "ownerVerdict": "2026-12-24 almost perfect, lock inside mouth + tongue colour exact",
+  "materials": {
+   "oral_cavity_black_interior_contained_v16": {
+    "baseColorFactor": [
+     0.003,
+     0.003,
+     0.005,
+     1
+    ],
+    "roughnessFactor": 0.3,
+    "metallicFactor": 0.0
+   },
+   "oral_cavity_lining_black_sealed_mat": {
+    "baseColorFactor": [
+     0.003,
+     0.003,
+     0.005,
+     1
+    ],
+    "roughnessFactor": 0.3,
+    "metallicFactor": 0.0
+   },
+   "gnm_mouth_sock_black_full_rear_mat": {
+    "baseColorFactor": [
+     0.004,
+     0.004,
+     0.006,
+     1
+    ],
+    "roughnessFactor": 0.35,
+    "metallicFactor": 0.0
+   },
+   "gnm_tongue_black_gray_shiny_mat": {
+    "baseColorFactor": [
+     0.07,
+     0.07,
+     0.08,
+     1
+    ],
+    "roughnessFactor": 0.08,
+    "metallicFactor": 0.0,
+    "clearcoatFactor": 0.9,
+    "clearcoatRoughnessFactor": 0.025,
+    "ior": 1.45
+   },
+   "uvula_black_mat": {
+    "baseColorFactor": [
+     0.03,
+     0.03,
+     0.035,
+     1
+    ],
+    "roughnessFactor": 0.25,
+    "metallicFactor": 0.0,
+    "clearcoatFactor": 0.9,
+    "clearcoatRoughnessFactor": 0.025,
+    "ior": 1.45
+   }
+  },
+  "gate": "assertQuality FAILS any deviation when mouthColourLock measurement supplied; candidate GLB materials byte-identical to approved base"
+ },
+ "jawCrackFixCandidate": {
+  "status": "candidate pending owner verdict; approved base 7c463ee8 unchanged until approved",
+  "defect": "black crack/fracture across jaw both sides at mouth opening (owner 2026-12-24)",
+  "rootCause": "coincident UV-seam duplicate verts with different jaw weights (spread max 0.9843, 5613 groups/11395 verts) separate under jaw rotation opening black slit both sides; plus prim-boundary dark strip + sharp jaw-weight edge 0.7098 + mouth bag 0.176mm from skin. Diagnostic prim-colour render proved bag visible through slit; full-res render proved not LOD.",
+  "tool": "tools/defect/prim-boundary-crack.py (meshoptimizer decode, segmentation region-grow band 2mm, Laplacian smooth-weights jaw<->head 60 iters Dirichlet)",
+  "facesMovedSkinToCheek": 3711,
+  "jawWeightRegionVerts": 96343,
+  "jawWeightChangedVerts": 59846,
+  "jawGradientMaxBefore": 0.7098,
+  "jawGradientMaxAfter": 0.0984,
+  "reusable": "anytime any character/model: audit mode exits 1 over gate; fix mode writes candidate GLB",
+  "candidateSha256": "eb17f233411b971ca8ff92cc8266bd7884dd58caa839073f79e7d491445de0cc",
+  "approvedBaseSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+  "fix": "weld-weights coincident harmonization (spread 0.9843->0) + Laplacian smooth-weights (edge delta 0.7098->0.0984) + region-grow 3711 faces + mouth-bag inset 81 verts to 5mm clearance; zoom proof crack gone, cheek smooth"
  }
 }

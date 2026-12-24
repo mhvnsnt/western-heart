@@ -83,6 +83,26 @@ export const PIPELINE_LAW = {
            'default-tangent','per-vertex-texture-sampling','flat-shading-proof'],
   breakingExporter: 'hand-tooled proof exporter legacy cluster decimator + default tangent (ours); source/Tripo exporter, decrypter and importer measured clean',
 };
+// DEFECT TOOL LAW (owner 2026-12-24): industry-standard commercial/retail
+// tools only, no hand-tooled/shortcut defect fixes. Reusable defect tool
+// pulled/wired anytime: tools/defect/prim-boundary-crack.py (meshoptimizer
+// decode, segmentation region-grow, Laplacian smooth-weights). Locked +
+// baked into pipeline gate: prim-boundary dark strip / sharp jaw-weight
+// edge / mouth-tongue colour deviation FAIL assertQuality, no regress.
+export const DEFECT_TOOL_LAW = {
+  locked: true, ownerInstructionRequired: true, permanent: true,
+  tool: 'tools/defect/prim-boundary-crack.py',
+  standards: ['meshoptimizer','glTF 2.0','segmentation region-grow','Laplacian smooth-weights'],
+  banned: ['handtooled-defect-fix','paint-over-crack','proof-only-hide'],
+  primBoundaryZoneDarkMax: 0.02,
+  jawWeightEdgeDeltaMax: 0.15,
+  coincidentWeightSpreadMax: 0.02,
+  mouthTongueColourLock: {
+    oralCavity: [0.003,0.003,0.005,1], mouthSock: [0.004,0.004,0.006,1],
+    tongue: [0.07,0.07,0.08,1], tongueRoughness: 0.08, tongueClearcoat: 0.9,
+    uvula: [0.03,0.03,0.035,1],
+  },
+};
 export function assertQuality(m) {
   const fail = (msg) => { throw new Error('QUALITY GATE FAIL: ' + msg); };
   if (!m) fail('no measurement');
@@ -106,5 +126,19 @@ export function assertQuality(m) {
     fail('LOD tool must be ' + PIPELINE_LAW.lodTool + ', got ' + m.lodTool);
   if (m.tangentTool && !['source','mikktspace','source-or-mikktspace'].includes(m.tangentTool))
     fail('tangent tool must be source/MikkTSpace, got ' + m.tangentTool);
+  if ((m.primBoundaryZoneDarkFraction ?? 0) > DEFECT_TOOL_LAW.primBoundaryZoneDarkMax)
+    fail(`prim-boundary dark strip ${m.primBoundaryZoneDarkFraction} > ${DEFECT_TOOL_LAW.primBoundaryZoneDarkMax} (jaw crack defect); run ${DEFECT_TOOL_LAW.tool}`);
+  if ((m.jawWeightEdgeDeltaMax ?? 0) > DEFECT_TOOL_LAW.jawWeightEdgeDeltaMax)
+    fail(`jaw weight edge delta ${m.jawWeightEdgeDeltaMax} > ${DEFECT_TOOL_LAW.jawWeightEdgeDeltaMax} (jaw crease/crack); smooth weights via ${DEFECT_TOOL_LAW.tool}`);
+  if ((m.coincidentWeightSpreadMax ?? 0) > DEFECT_TOOL_LAW.coincidentWeightSpreadMax)
+    fail(`coincident duplicate-vertex weight spread ${m.coincidentWeightSpreadMax} > ${DEFECT_TOOL_LAW.coincidentWeightSpreadMax} (jaw slit/crack under rotation); weld weights via ${DEFECT_TOOL_LAW.tool}`);
+  if (m.defectFix && DEFECT_TOOL_LAW.banned.includes(m.defectFix))
+    fail('banned hand-tooled defect fix: ' + m.defectFix);
+  if (m.mouthTongueColour) {
+    const L = DEFECT_TOOL_LAW.mouthTongueColourLock;
+    for (const k of ['oralCavity','mouthSock','tongue','uvula'])
+      if (m.mouthTongueColour[k] && JSON.stringify(m.mouthTongueColour[k]) !== JSON.stringify(L[k]))
+        fail(`mouth/tongue colour lock deviation ${k}: ${m.mouthTongueColour[k]} != locked ${L[k]}`);
+  }
   return true;
 }
