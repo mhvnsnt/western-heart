@@ -388,7 +388,11 @@ export const MODEL_URLS = {
   // by tools/auto_rig/rig_multipart_from_donor.py (originals kept beside them). Proof: docs/proof/2026-11-27/pantera-attires/.
   'pantera-crimson-rage': '../roster/pantera/attires/crimson-rage/pantera-attire5-crimson-rigged.glb',
   'pantera-p2': '../roster/pantera/attires/p2-wired/pantera-attire4-p2-rigged.glb',
-  'retsu-body': 'assets/models/retsu-body.glb',
+  // 2026-12-23: Retsu's OWN owner Tripo model (PR #2048 base: 59 joints, chest-face/ooze,
+  // spider/tentacles removed — transformation model is owner's separate build), re-pulled +
+  // rig rebuilt byte-checked (tools/retsu-tripo/build_rigged.py; canonical Mixamo joint names
+  // so the Gigas bank binds). Replaces the Bryan-donor retsu-body.glb (kept in repo, unserved).
+  'retsu-body': '../roster/retsu/attires/attire1/model-tripo-rigged.glb',
   'saku-ra_alt1': 'assets/models/saku-ra_alt1.glb',
   'saku-ra-main': 'assets/models/saku-ra-main.glb',
   'sam-ur-a1-body': 'assets/models/sam-ur-a1-body.glb',

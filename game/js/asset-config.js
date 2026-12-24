@@ -191,6 +191,7 @@ export const OVER_CAP_REMOTE_FIRST = new Set([
   'roster/chordz/attires/attire1/model-rigged.glb',
   'roster/panda/attires/attire1/source/aotsuki-a1-rigged.glb',
   'roster/silvertongue/attires/attire1/model-rigged.glb',
+  'roster/retsu/attires/attire1/model-tripo-rigged.glb', // Retsu Tripo rigged, 59,530,240 B (2026-12-23); bucket upload owed
 ]);
 
 export function resolveAssetCandidates(url) {

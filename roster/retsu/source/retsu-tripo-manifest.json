@@ -1,0 +1,23 @@
+{
+ "fighter": "retsu",
+ "model": "roster/retsu/attires/attire1/model-tripo-rigged.glb",
+ "model_bytes": 59530240,
+ "model_sha256": "8d6a9c841510c08c949c7dd8f256ca5a0b0eb10abbf8433eb6baa609cceb9940",
+ "source": "owner Tripo share https://msapi.tripo3d.ai/s/c9H8jQj project 685d977d-d4b6-4016-8943-975e61d14d20 (armored warrior 3d model)",
+ "source_glb_sha256": "00a3d323e3728ef7acdc4a64e70c796b9f1cfae4ffe23796c3e326553b8257a9",
+ "source_glb_bytes": 50671248,
+ "pull": "tools/tripo-pull public API, no sign-in (2026-12-23 re-pull, sha matches PR #2048 scan)",
+ "verts": 2572455,
+ "tris": 4995800,
+ "joints": 59,
+ "joint_names": "canonical Mixamo (Hips/Spine/Chest/Neck/Head/LeftArm/.../LeftToeBase) + chestFace/chestJaw/chestTongue/chestEye_L/chestEye_R/coreOrb + fingers; geometry/weights/textures identical to PR #2048 build (meshopt weight streams byte-identical), only joint names differ so the Gigas bank binds",
+ "pr2048_build_sha256": "927155a3f27e6d3da2194b447249a2d91c13ba57e271eeb7e9942dd5a2cd13b5",
+ "spider_roots": [],
+ "tent_roots": [],
+ "chest_aperture_faces_cut": 6377,
+ "preservation": "NO simplify/flat-shading/texture-clean: original pos/normal/tangent/uv/indices + 3 PBR textures byte-identical; additions rig/weights + chest aperture/tongue/cavity + black-ooze drips + clips",
+ "clips": ["gigas_stance", "chest_mouth_open", "chest_emote_roar", "ooze_escalation", "crouch"],
+ "facing": "+X (game/assets/models/model-facing.json retsu-body)",
+ "bank": "t7_crz Gigas generic bank (game/assets/anim/t3/t7_crz/, 19/19 slots from crz graph-clips)",
+ "owed": ["bucket upload for remote-first load (OVER_CAP_REMOTE_FIRST entry added)", "Gigas per-move pack + moveset row rebase (Bryan rows interim)", "liquid-library.js for game/js/retsu-ooze.js (ooze lane)", "owner transformation model (tentacles/spider, separate)"]
+}
