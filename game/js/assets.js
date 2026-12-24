@@ -34,6 +34,7 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 // line in asset-config.js moves the base — no per-model changes.
 import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
 
+export const PART_COUNTS = { 'rin-body': 26, 'retsu-body': 8, 'kai-body': 8 };
 export const MODEL_URLS = {
   // 2026-11-27: same file as pantera.glb (kept) with weights re-smoothed on the T7 King poses the fight plays
   // (tools/auto_rig/game_pose_seam_smooth.py): no strap shards off the shin / trouser tears in kicks.
@@ -346,7 +347,7 @@ export const MODEL_URLS = {
   // tools/souls/build_soul.py. kai-body-cdn.glb / kai-body.glb (the Eddy shell) stay beside it.
   // 2026-11-10 (later): with Sato's own speckled surfaces (tools/souls/textures.py, from his pixels); kai-soul.glb
   // (flat colours) stays beside it.
-  'kai-body': 'assets/models/kai-soul-tex.glb',
+  'kai-body': '../roster/kai/source/kai-tripo-rigged.glb.part00', // owner Tripo sea-tyrant, split parts loader
   'jin-body': 'assets/models/jin-body.glb',
   // 2026-11-21: the old 'rin-body' key pointed at the Steve Fox model (wrong
   // canon; Steve body belongs to Zui) and was retired. 2026-12-23 (#1999):
@@ -388,7 +389,7 @@ export const MODEL_URLS = {
   // by tools/auto_rig/rig_multipart_from_donor.py (originals kept beside them). Proof: docs/proof/2026-11-27/pantera-attires/.
   'pantera-crimson-rage': '../roster/pantera/attires/crimson-rage/pantera-attire5-crimson-rigged.glb',
   'pantera-p2': '../roster/pantera/attires/p2-wired/pantera-attire4-p2-rigged.glb',
-  'retsu-body': 'assets/models/retsu-body.glb',
+  'retsu-body': '../roster/retsu/source/retsu-tripo-rigged.glb.part00', // owner Tripo, split parts; Bryan donor unserved
   'saku-ra_alt1': 'assets/models/saku-ra_alt1.glb',
   'saku-ra-main': 'assets/models/saku-ra-main.glb',
   'sam-ur-a1-body': 'assets/models/sam-ur-a1-body.glb',
@@ -1502,6 +1503,23 @@ class AssetManager {
       }
     };
     const attemptBody = async (signal, armStall) => {
+      // Split-part GLB hosting (Rin/Retsu/Kai Tripo bodies >25MiB Pages cap):
+      // MODEL_URLS *.part00 + sibling manifest parts count via PART_COUNTS.
+      if (url.endsWith('.part00') && PART_COUNTS[id]) {
+        const n = PART_COUNTS[id]; const chunks = []; let loaded = 0;
+        for (let i = 0; i < n; i++) {
+          const partUrl = url.replace(/\.part00$/, '.part' + String(i).padStart(2, '0'));
+          const res = await fetch(partUrl, { signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading ${id} part ${i}`);
+          const buf = await res.arrayBuffer(); chunks.push(new Uint8Array(buf));
+          loaded += buf.byteLength; armStall();
+          if (onProgress) onProgress((i + 1) / n, loaded, loaded, id);
+        }
+        const merged = new Uint8Array(loaded); let off = 0;
+        for (const c of chunks) { merged.set(c, off); off += c.byteLength; }
+        if (!looksLikeModel(merged.buffer)) throw new Error(id + ' parts did not reassemble to a GLB');
+        return _sharedGLTFLoader().parseAsync(merged.buffer, url);
+      }
       let firstErr = null;
       let lastErr = null;
       for (const cand of candidates) {
