@@ -42,3 +42,11 @@ Append-only. One entry per landing: date, lane, files, proof, state left behind.
 ## Auto-land runner 2026-12-23 ~09:50 CST — Western Heart Netlify batch landed
 Merged into main (required checks clobber/deletion/guard/instruction-gate green, non-draft, mergeable; [skip netlify] on all but final): #1988 stub moveset wiring, #1989 base-assign lane A, #1994 best-fit assignments 15/15, #1995 stance showcase, #1997 negativo arm test bank, #1998 Fix43 cards/rigs, #1999 Rin truth model, #2005 Okashii Gyoza Feng/T8 locks, #2007 unblock game-unit-tests part 1 (final, one production deploy). Main verified 821e984c. Batch state 2026-12-23; no second WH batch today.
 Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-gate FAILURE (PR body missing required owner-instruction/method/proof/self-check sections — lane authors fix bodies, runner does not invent verbatim quotes); #1982 held per its own body (merge only if ALL checks green; game-unit-tests red); #2008 draft DIAG do-not-merge; #2003/#1992/#1991/#1973/#1972 conflicting; #1990 draft-suggestions + instruction-gate cancelled; older tail held (conflicting/draft/proof/deletion/held titles). Note game-unit-tests + verify-deliverables are red on most PRs but are not required checks; #2002 precedent merged same way. Other active repos (cape-jones, Bannon-game, XXXSL/-assets, M-Endorphin, so-real, God Molecule, dream-girl held DO-NOT-MERGE/conflicting, m-spawn): no eligible open PRs this run.
+
+## 2026-12-23 Retsu Tripo wire lane (retry)
+- Owner yes 15:49 CST process/run checkout Tripo-pull/rig/proof wire Retsu. Re-pulled Tripo
+  (sha exact PR #2048), rig rebuilt 59 joints canonical names, GLB landed
+  roster/retsu/attires/attire1/model-tripo-rigged.glb, select wired (facing +X),
+  Gigas bank t7_crz baked 19/19 + bound (Skull sole Bryan), proof panel/video
+  proof/retsu-tripo-20261223/ eye-checked. Owed: bucket upload, Gigas per-move pack +
+  row rebase, liquid-library ooze import, clean re-gate. Doc docs/RETSU-TRIPO-WIRE-20261223.md.

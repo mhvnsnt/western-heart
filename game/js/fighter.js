@@ -267,6 +267,9 @@ export function bankIdFor(charId, movesetId) {
     // 2026-12-14: Dio binds Akuma's own T7 bank (owner 2026-10-22, docs/owner-directives.md: "Dio takes over AKUMA's
     // slot completely ... moves, stance, animations, everything"); was null -> no bank, no stance, no moves.
     dio: 'akuma',
+    // 2026-12-23: Retsu binds Gigas' own T7 generic bank directly (Retsu=Gigas lock;
+    // was Bryan via moveset t3_source — Skull is sole Bryan now).
+    retsu: 't7_crz',
     // 2026-11-04 (TTT2 bank production): Menajerii and Megami bind their OWN TTT2-sourced banks
     // (game/assets/anim/t3/roger/ + jun/, baked from Roger Jr.'s and Jun Kazama's own motbin
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
@@ -344,7 +347,7 @@ export const OWN_SLOT_CANDIDATES = {
   zui: 'steve_fox', kinpo: 'asuka', cyborgx: 'alisa', star: 'christie',
   bruno: 'miguel', thor: 't7_ganryu', slice: 'dragunov',
   'mariposa-monarch': 'zafina', silvertongue: 'emilie',
-  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
+  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_crz', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
@@ -354,7 +357,9 @@ export const OWN_SLOT_CANDIDATES = {
 // and the base's own 1 / 3 / 4), judged by eye in poselab against the Tekken 3 clips they replace
 // (docs/proof/2026-11-10/t7-generic-banks/).
 export const OWN_SLOT_BANKS = {
-  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
+  // 2026-12-23: Retsu = Gigas lock (PR #2031/#2048; Skull is sole Bryan). His own Gigas (crz)
+  // generic bank baked from crz graph-clips (tools/anim/t7_bank_from_graph.py, 19/19 slots).
+  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_crz', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',

@@ -156,6 +156,7 @@ export const T3_BANKS = {
   t7_king:       'assets/anim/t3/t7_king/',
   t7_heihachi:   'assets/anim/t3/t7_heihachi/',
   t7_bryan:      'assets/anim/t3/t7_bryan/',
+  t7_crz:        'assets/anim/t3/t7_crz/', // Gigas generic bank for Retsu (2026-12-23, crz graph-clips)
   t7_bob:        'assets/anim/t3/t7_bob/',
   t7_xiaoyu:     'assets/anim/t3/t7_xiaoyu/',
   t7_yoshimitsu: 'assets/anim/t3/t7_yoshimitsu/',
@@ -720,7 +721,7 @@ export const T7_STANCES = {
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
-  retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
+  retsu: { bank: 't7_crz', dir: 'assets/anim/t7/crz/' }, // 2026-12-23 Gigas kamae (Mt_sKAM00_), Retsu=Gigas lock
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob/' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
@@ -841,7 +842,10 @@ export const T7_MOVES = {
   // own pack (`pack`); every pack loads page first, then jsDelivr (fetchT7Json).
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/', pack: 'moves.skull.pack.json' },
-  retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/', pack: 'moves.retsu.pack.json' },
+  // 2026-12-23: Retsu's Bryan move pack retired with the Bryan donor (Skull sole Bryan).
+  // Gigas per-move pack (crz graph -> moves pack + moveset row rebase) still owed; his
+  // generic Gigas bank (t7_crz) carries stance/walk/dash/crouch/jump/sidestep/block/hit/ko/1/3/4.
+  retsu: { bank: 't7_crz', dir: 'assets/anim/t7/crz/', pack: 'moves.retsu.pack.json' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/', pack: 'moves.sakura.pack.json' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/', pack: 'moves.sha.pack.json' },
   phantom: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
