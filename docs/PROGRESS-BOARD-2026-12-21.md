@@ -196,3 +196,59 @@ open PR #1992 carries integration 1/1 shadow + consumers 4/4 (merge = next
 main-truth change), then lighting/sound/UI/aura consumers, replay-shot
 director, WebRTC; converter/cross-fight deliberately not wired.
 **No board percentage moves on prep.**
+
+## Dec 23 board verification — 2026-12-23 ~01:46 CST (origin/main f0472897)
+
+Verified against origin/main `f04728976a0690abd65a4c2376f586c3f01e67b3`
+(PR #2002 Lane D repaired models merged; 16 weight-repaired GLBs +
+madelyn rig repair on main, no re-gate yet so no clean-count move).
+Exact seven-item board, denominators separate, no blended overall %:
+
+| # | Item | Exact state on main | Still owed |
+|---|---|---|---|
+| 1 | Announcer | 100%; 115 unique clips / 101 unique lines / 132 uploads; vocal chain DEFAULT ON, Settings off = plain original | Owner ear verdict; silent to-record slots (final-round, game-over, champion, character-select, versus, menu/mode names), wired no TTS |
+| 2 | Playable match | Stages 9/9 stage-proven; owner-judged fight-proven 0% (smooth Pantera vs Tobi cut direction thumbs-up Dec 22, knockdowns/movement still glitchy per owner 18:46) | Owner judges current cut + device playtest; knockdown/getup/movement wrong-animation fixes (open PR #1992, dirty) |
+| 3 | Tekken 7 moves/grapples | Graph bases gated 50/50 distinct T7 source characters, 33,071 graph moves, clips 9,272/9,274 reachable (2 quarantined named), throw pairs 106 contacts 105 + 1 release, overlays 50/50, wired distinct WH fighters 36/50; Pantera throws APPROVED PERFECT untouched; Tekken 8 frame data 43/43, meshes/clips 0 | Owner WH assignment for the 15 baked bases, then wiring; readable owned T8 install for meshes/clips |
+| 4 | Wrestling systems | 8/8 = 100% (5 named systems + cover/lock poses + menu entry + count-out); 8/8 wrestling announcer lines recorded | Owner device playtest / in-engine visual verdict |
+| 5 | Arena | 49 unique stages, duplicates 0, real-asset 49/49, fail-loud 11/11, crowd sprites on ring arenas, UR textures 6/6 | In-game capture of the remaining 5; owner eye verdict beach props + living-room set |
+| 6 | Menus/modes | 6/6 wired, 6/6 proven = 100%; menu-touch-e2e CI green Dec 22 | Silent to-record announcer slots above |
+| 7 | Roster/models clean | 84/84 selectable = 100%; dynamic gate 60 Hz measured 83/83 fighters, **clean 19/83 = 22.9% ON MAIN** (madelyn test rig out of moveset/dynamic denominators, selectable unchanged); missing clips 12/83; crush/stretch 39, L ankle 34, R ankle 29, toes-back 11 reports, knee-back 3, handcuff 1 | Crush skin-weight cleanup to Pantera standard; ankle axis transport; missing-clip banks; byou/demonio bucket re-uploads. **23/83 = 27.7% exists ONLY in open PR #2003 (dirty/conflicted, not merged) — not main truth until merged and re-verified** |
+| 8 | Monk (Zui friend) | **0/1**: not named, no model held, not rigged/wired/selectable; only monk in game is Zui himself (search evidence open PR #2001, mergeable but CI-red: game-unit-tests + instruction-gate + verify-deliverables FAILURE) | Owner: name + model(s) + base/moveset owed; name not invented. Then rig/wire/select/moveset to Pantera standard |
+
+Open-PR states verified Dec 23 ~01:46 CST (51 open total):
+#2001 monk search OPEN mergeable/blocked CI-red (above);
+#2003 rig/texture fix wave OPEN dirty/conflicted, clean 23/83 claim
+branch-only, title carries [skip netlify];
+#1991 MUGEN3D registry OPEN dirty/conflicted, CI-red
+(game-unit-tests + instruction-gate FAILURE);
+#1992 Kumite game.js integration + knockdown audit OPEN
+dirty/conflicted, CI-red (game-unit-tests + instruction-gate +
+verify-deliverables FAILURE). None of the four is merged; no board
+percentage moves on any of them.
+
+Netlify batch guard (owner Dec 22 21:17 CST, first batch Dec 23):
+at most ONE Western Heart production deploy/day; batch fires at/after
+20:00 CST or when 5+ eligible PRs queued; [skip netlify] on every
+batch merge except the final one; urgent owner deploy overrides.
+Dec 22 batch already recorded (main merged #2002 that day), so no
+further WH merge/deploy Dec 22. This docs update is opened as a PR
+with [skip netlify] for the Dec 23 batch, not merged outside it.
+300 credits/month, 15/production deploy, reset Dec 23, 2026.
+
+Board defect named, not silently rewritten: the seven-item table at
+the top of this file carries duplicate rows 6/7 (stale 16/84 row
+above the current 19/83 row). Append-only update here to avoid
+conflicting with open board-editing PRs; dedupe at batch merge.
+
+Ranked next:
+1. Dec 23 20:00 CST Netlify batch: merge only gate-green, conflict-free
+   PRs, [skip netlify] except final; rebase/fix #2003 first (23/83
+   proof) then re-verify clean count on main before claiming it.
+2. Unblock game-unit-tests + instruction-gate (red on #2001/#1991/#1992
+   and most recent PRs) — nothing merges clean until that gate is green.
+3. Rebase #1992 Kumite/knockdown onto current main, in-game 3D proof
+   eye-checked (schematic banned as gameplay proof), owner verdict.
+4. Owner monk name/model/base (0/1) + owner ear/device verdicts
+   (items 1/2/4) + WH assignment list for 15 T7 bases (item 3).
+5. FightingEngine Dec 25 license-first pull per prep pack; #1991
+   registry rebase/merge in batch.
