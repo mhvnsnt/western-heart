@@ -801,7 +801,10 @@
   "PR2139 UNUSED_DO_NOT_USE, never merge (owner rejected Dec24)",
   "third eye geometry must fill full painted extent top-to-bottom (Dec24)",
   "lids colored from source texture skin, never flat donor color (Dec24)",
-  "upper lip volume roll locked; never flat jagged aperture lip (Dec24)"
+  "upper lip volume roll locked; never flat jagged aperture lip (Dec24)",
+  "lids/lip exact source texture via surface projection + source UVs/maps, never per-vertex color (Dec24)",
+  "painted iris/sclera under lid is not skin: relocate to nearest exact source skin texel (Dec24)",
+  "teeth/tongue/cavity seated behind lips, upper skull lower jaw, visible mouth-open (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -878,6 +881,11 @@
    "what": "PR #2144 model fe56c92c third-eye globe/lid + flat jagged top lip",
    "why": "owner Dec24: third eye only top half, painted eye below; lids wrong skin color; top lip flattened jagged",
    "locked": "2026-12-24 eyes2/lip"
+  },
+  {
+   "what": "PR #2145 eyes2 model ada55b96 per-vertex-color lids/lip + deep interior seat",
+   "why": "owner Dec24: lids hand-tooled procedural over old eyelids/skin, wants exact source skin texture; teeth/tongue/cavity must seat/move correctly",
+   "locked": "2026-12-24 eyes3 tex lid"
   }
  ],
  "eyes_refit_dec24": {
@@ -900,6 +908,16 @@
   "face_lids": "seat/blink untouched; per-vertex source-texture skin color",
   "upper_lip": "GNM_LIP_UPPER volume roll +2.3mm source lip/skin, talk morphs, seals aperture at rest",
   "proof": "proof/okashii-eyes2-lip-dec24/ closeups+strip+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes3_texlid_dec24": {
+  "model_sha256": "e0c5f092c929379ff3dd873710ca23b87e92897064965ea2e4c4cc50ae20276d",
+  "model_bytes": 35483284,
+  "lids_lip": "exact source texture: closest-point barycentric projection onto original headfix surface, source UVs, same baseColor/normal/ORM maps+material as source skin, no COLOR_0/tint; painted-eye/mouth-paint verts relocated to nearest exact source skin texel same island (third lid 100% literal)",
+  "interior": "teeth/tongue/cavity reseated behind lips; upper teeth/gums/palate Head, lower teeth/gums/tongue/sock Jaw; sock winding fixed",
+  "lip_morphs": "volume-roll (tuck+roll+top compression), stretch p99 AA1.25 OH1.20 OO1.22",
+  "unchanged": "lid/lip rest seat, blink morphs, timing lower2.0s third4.0s delay0.45, third fill y1.6296-1.6504, headfix skin pos/weights",
+  "proof": "proof/okashii-eyes3-texlid-dec24/ closeups+strip+video+gates",
   "owner_verdict": "pending"
  }
 }

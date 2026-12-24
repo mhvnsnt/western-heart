@@ -96,3 +96,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER: third eye geometry only top half, painted eye showing below; face eyes fitted perfect, lids clean to source skin; top lip flattened/jagged.
 - FIX: third almond geometry fills painted y1.6296..1.6504 top-to-bottom, lid blink covers to bottom, slower delayed timing kept; face lid seat/blink untouched, per-vertex source-texture skin color, rim smoothed; GNM_LIP_UPPER volume roll source lip/skin talk morphs seals aperture at rest, upper teeth/gums back+up.
 - UNUSED_DO_NOT_USE: PR2144 fe56c92c eye/lip. Model ada55b96. Proof proof/okashii-eyes2-lip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes3 exact-texture lids/lip + interior seat (PR2145 eyes2 UNUSED_DO_NOT_USE)
+- OWNER: eyelids hand-tooled procedural over old eyelids/skin, exact source skin/texture onto top lids; lip deformation mouth-open industry standard; third lid exact skin; teeth/tongue/cavity seated attached moving talk/jaw.
+- FIX: GNM_LID_L/R/3 + GNM_LIP_UPPER closest-point barycentric projection onto original headfix surface, source UVs, same baseColor/normal/ORM maps+material as source skin, no COLOR_0/tint (painted-eye verts -> nearest exact source skin texel same island, third lid 100% literal); UV seam split, nonmanifold 0; seat/blink/timing/third-fill/headfix unchanged byte-identical. Interior reseated behind lips (upper Head, lower/tongue Jaw), sock winding fixed, lip volume-roll morphs.
+- UNUSED_DO_NOT_USE: PR2145 ada55b96 vertex-color lids/lip. Model e0c5f092. Proof proof/okashii-eyes3-texlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
