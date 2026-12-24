@@ -116,3 +116,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER 12:30 CST: top teeth clipping top lip; bake eyelids/colors/blink rates good; two top lips talking, smooth/clean; collision teeth move lip, no clip.
 - FIX: slab was median +0.98/max +6.41mm in front of skin lip; conformed behind skin as inner roll (median -0.46mm), morphs from skin morphs, baked collision rest+8 talk morphs penetration 0, teeth recessed 1.2mm tips below lip. Eyelids/blink/animation/materials array-identical.
 - UNUSED_DO_NOT_USE: PR2150 88a3682a mouth seating only. Model 80c57220. Proof proof/okashii-eyes6-teethlip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes7 mouth rebuild: teeth clip + aperture triangles (eyes6 mouth UNUSED_DO_NOT_USE)
+- OWNER 12:49 CST: teeth still clipping top lip; top lip stretches triangles aperture line; industry standard no shortcuts.
+- ROOT: centroid-deletion aperture sawtooth (25 boundary verts), amplified transferred morphs stretch AA max1.90, teeth crowns at lip surface specks, prior gate z-footprint only.
+- FIX: lip-loop retopo boundary snapped smooth lines, corrective morphs weld-unified/Laplacian/PBD (AA p99 1.36->1.20), slab replaced GNM_LIP_ROLL exact source texture all-19-morphs, teeth reseated clearance 8.3mm. Eyelids/blink/materials identical. Defect: AA incisor blob residual extreme closeup. Model 458a5479. Proof proof/okashii-eyes7-mouth-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe

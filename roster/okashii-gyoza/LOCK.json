@@ -812,7 +812,10 @@
   "top eye maybe 3 shades darker: show before darker, owner decides (Dec24)",
   "eyelids, eyelid colors and blink rates BAKED GOOD Dec24 12:30 CST, array-identical, never touch",
   "single top lip: lip roll behind skin lip surface, morphs move with skin, never slab in front of skin (Dec24)",
-  "teeth-lip collision baked rest+talk morphs: lip moved by teeth, teeth never clip through lip (Dec24)"
+  "teeth-lip collision baked rest+talk morphs: lip moved by teeth, teeth never clip through lip (Dec24)",
+  "aperture boundary stays on smooth lip lines; talk morphs stretch-limited, jaw opens mouth upper lip translates modestly (Dec24)",
+  "lip roll moves with all skin morphs/weights exactly; no slab in front of skin, no atlas-interpolation UV stripe (Dec24)",
+  "teeth front stays behind lip line with clearance, tips below lip line, tongue/sock behind teeth (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -909,6 +912,11 @@
    "what": "PR #2150 eyes5 88a3682a mouth lip slab/teeth seating (eyelids/blink kept baked)",
    "why": "owner Dec24 12:30 CST: top teeth clipping through top lip, two top lips when talking",
    "locked": "2026-12-24 eyes6 teeth-lip collision"
+  },
+  {
+   "what": "PR #2151 eyes6 80c57220 mouth slab/teeth seating (eyelids/blink kept baked)",
+   "why": "owner Dec24 12:49 CST: teeth still clipping top lip, top lip stretches triangles aperture line, fix industry no shortcuts",
+   "locked": "2026-12-24 eyes7 mouth rebuild"
   }
  ],
  "eyes_refit_dec24": {
@@ -965,6 +973,15 @@
   "fix": "single top lip: GNM_LIP_UPPER slab (was median +0.98/max +6.41mm in front of skin = two top lips) conformed behind skin lip as inner roll, bottom rim teeth_front+1.1mm contact; lip morphs resampled from skin morphs; baked teeth collision rest+all talk morphs (MM 104 verts pushed max1.11mm, penetration 0 all poses); teeth/gums recessed 1.2mm lowered 0.3mm tips show below lip never through",
   "unchanged": "eyelids/colors/blink BAKED GOOD owner Dec24 12:30 CST: EYE/SOCKET/LID L+R+3, skin blink_L/R/3, animation lower2.0s third4.0s delay0.45, materials array-identical gates eyelids_all_identical",
   "proof": "proof/okashii-eyes6-teethlip-dec24/ before-after+panel+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes7_mouth_dec24": {
+  "model_sha256": "458a54798a0c5d8aa2f3c9329175ad4b521409464f0731f79ecb5325a39bacb9",
+  "model_bytes": 38099728,
+  "fix": "lip-loop retopo: aperture boundary snapped to smooth lip lines (25 welded verts, max2.74mm), boundary morphs chain-smoothed; corrective talk morphs weld-unified+Laplacian+PBD stretch-limited (AA p99 1.36->1.20 max1.90->1.32, OH p99 1.61->1.26), AA/OH upper-lip lift capped jaw opens; GNM_LIP_UPPER slab replaced GNM_LIP_ROLL upper+lower lip-loop strip exact source texture face-island UV, all 19 skin morphs+skin weights; teeth arch recentered/flattened front z61.9 clearance8.3mm behind lip line tips1526.2, tongue/sock recessed darkened",
+  "unchanged": "eyelids/colors/blink BAKED GOOD: EYE/SOCKET/LID L+R+3, skin blink_L/R/3, materials array-identical; timing lower2.0s third4.0s delay0.45",
+  "defects": "AA/OH extreme closeup one incisor white blob above aperture residual; lower pink inner strip; interior low-poly jagged extreme closeup; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes7-mouth-dec24/ before-after+closeup+panel+video+gates",
   "owner_verdict": "pending"
  }
 }

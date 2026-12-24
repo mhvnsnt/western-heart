@@ -1,0 +1,166 @@
+{
+ "model_sha256": "458a54798a0c5d8aa2f3c9329175ad4b521409464f0731f79ecb5325a39bacb9",
+ "base_eyes6_sha256": "80c572205f4470b713952ace4e65759d8904e563cd859d24a110c817b414cc8c",
+ "unused": "PR #2151 eyes6 80c57220 mouth slab/teeth seating UNUSED_DO_NOT_USE (eyelids/blink kept baked)",
+ "eyelids_baked_identical": {
+  "GNM_EYE_L_POSITION": true,
+  "GNM_EYE_L_NORMAL": true,
+  "GNM_EYE_L_COLOR_0": true,
+  "GNM_EYE_L_JOINTS_0": true,
+  "GNM_EYE_L_WEIGHTS_0": true,
+  "GNM_EYE_R_POSITION": true,
+  "GNM_EYE_R_NORMAL": true,
+  "GNM_EYE_R_COLOR_0": true,
+  "GNM_EYE_R_JOINTS_0": true,
+  "GNM_EYE_R_WEIGHTS_0": true,
+  "GNM_LID_L_POSITION": true,
+  "GNM_LID_L_NORMAL": true,
+  "GNM_LID_L_TEXCOORD_0": true,
+  "GNM_LID_L_JOINTS_0": true,
+  "GNM_LID_L_WEIGHTS_0": true,
+  "GNM_LID_L_morph_blink_L": true,
+  "GNM_LID_R_POSITION": true,
+  "GNM_LID_R_NORMAL": true,
+  "GNM_LID_R_TEXCOORD_0": true,
+  "GNM_LID_R_JOINTS_0": true,
+  "GNM_LID_R_WEIGHTS_0": true,
+  "GNM_LID_R_morph_blink_R": true,
+  "GNM_SOCKET_L_POSITION": true,
+  "GNM_SOCKET_L_NORMAL": true,
+  "GNM_SOCKET_L_COLOR_0": true,
+  "GNM_SOCKET_L_JOINTS_0": true,
+  "GNM_SOCKET_L_WEIGHTS_0": true,
+  "GNM_SOCKET_R_POSITION": true,
+  "GNM_SOCKET_R_NORMAL": true,
+  "GNM_SOCKET_R_COLOR_0": true,
+  "GNM_SOCKET_R_JOINTS_0": true,
+  "GNM_SOCKET_R_WEIGHTS_0": true,
+  "GNM_EYE_3_POSITION": true,
+  "GNM_EYE_3_NORMAL": true,
+  "GNM_EYE_3_COLOR_0": true,
+  "GNM_EYE_3_JOINTS_0": true,
+  "GNM_EYE_3_WEIGHTS_0": true,
+  "GNM_SOCKET_3_POSITION": true,
+  "GNM_SOCKET_3_NORMAL": true,
+  "GNM_SOCKET_3_COLOR_0": true,
+  "GNM_SOCKET_3_JOINTS_0": true,
+  "GNM_SOCKET_3_WEIGHTS_0": true,
+  "GNM_LID_3_POSITION": true,
+  "GNM_LID_3_NORMAL": true,
+  "GNM_LID_3_TEXCOORD_0": true,
+  "GNM_LID_3_JOINTS_0": true,
+  "GNM_LID_3_WEIGHTS_0": true,
+  "GNM_LID_3_morph_blink_3": true,
+  "skin_morph_blink_L": true,
+  "skin_morph_blink_R": true,
+  "skin_morph_blink_3": true
+ },
+ "eyelids_all_identical": true,
+ "materials_identical": true,
+ "timing": {
+  "lower_period_s": 2.0,
+  "third_period_s": 4.0,
+  "third_delay_s": 0.45,
+  "note": "animation times unchanged; lip roll weights now follow skin weights (19 morphs)"
+ },
+ "aperture_snap": {
+  "boundary_verts_welded": 25,
+  "max_snap_mm": 2.7420125989080146
+ },
+ "morph_stretch": {
+  "AA": {
+   "before_p99": 1.3580135817504828,
+   "after_p99": 1.198893993509756,
+   "before_max": 1.90447135776603,
+   "after_max": 1.3222813305377188,
+   "aperture_sep_posed_mm": 7.600242646514932
+  },
+  "OH": {
+   "before_p99": 1.6126739788669864,
+   "after_p99": 1.2602557905666405,
+   "before_max": 2.07100110634317,
+   "after_max": 1.569316265299952,
+   "aperture_sep_posed_mm": 6.901007199102249
+  },
+  "OO": {
+   "before_p99": 1.2044762520500505,
+   "after_p99": 1.1525872596944235,
+   "before_max": 1.6587719972288704,
+   "after_max": 1.260105651989667,
+   "aperture_sep_posed_mm": 5.369584356464063
+  },
+  "EE": {
+   "before_p99": 1.3157531748731042,
+   "after_p99": 1.2551405521780978,
+   "before_max": 1.5536291557174287,
+   "after_max": 1.2665244158742655,
+   "aperture_sep_posed_mm": 4.3219227633404245
+  },
+  "MM": {
+   "before_p99": 1.1885947169788396,
+   "after_p99": 1.1368432388680192,
+   "before_max": 1.5566912290071362,
+   "after_max": 1.259712728301662,
+   "aperture_sep_posed_mm": 4.1891230400841195
+  },
+  "FV": {
+   "before_p99": 1.0785728783179394,
+   "after_p99": 1.0509932627642928,
+   "before_max": 1.2114540422008186,
+   "after_max": 1.1955732928974592,
+   "aperture_sep_posed_mm": 4.149755781531761
+  },
+  "smile": {
+   "before_p99": 1.3991212087285503,
+   "after_p99": 1.2600000000000033,
+   "before_max": 1.7651078122269586,
+   "after_max": 1.3676622007501853,
+   "aperture_sep_posed_mm": 3.9812964871457357
+  },
+  "mouth_seal": {
+   "before_p99": 1.0895115977270218,
+   "after_p99": 1.0554664953454194,
+   "before_max": 1.2756509278102004,
+   "after_max": 1.1598412588075881,
+   "aperture_sep_posed_mm": 3.9190465714844525
+  },
+  "jaw_open": {
+   "before_p99": 2.744600527359668,
+   "after_p99": 1.6384062266286066,
+   "before_max": 3.43823033278369,
+   "after_max": 2.6463727499169694,
+   "aperture_sep_posed_mm": 11.672668079158122
+  }
+ },
+ "roll": {
+  "verts": 776,
+  "tris": 1152,
+  "upper_line_y_mm": [
+   1529.7767202216066,
+   1530.8999999999999
+  ],
+  "lower_line_y_mm": [
+   1527.0,
+   1529.655024930748
+  ],
+  "teeth_upper_front_z_mm": 61.906483352184296,
+  "teeth_upper_tip_y_mm": 1526.220372991562,
+  "teeth_lower_front_z_mm": 50.65674266219139,
+  "teeth_lower_tip_y_mm": 1522.2231606578825
+ },
+ "teeth_clearance": {
+  "teeth_front_z_mm": 61.90648302435875,
+  "upper_lip_line_z_mm": 70.2,
+  "clearance_mm": 8.293516975641253,
+  "teeth_tip_y_mm": 1526.2203216552734,
+  "upper_lip_line_y_mm": 1530.9,
+  "roll_verts": 776
+ },
+ "defects": [
+  "AA/OH extreme closeup: one front incisor still reads as a white blob above the dark aperture (roll/skin separation residual); rest/MM/OO/FV teeth row clean, no clip through lip surface",
+  "lower inner-lip/gum strip still visible as pink band in extreme closeup; tongue/sock darkened and recessed, not rebuilt",
+  "mouth interior low-poly tongue/lower-teeth points jagged in extreme closeup (pre-existing donor topology)",
+  "closed third crease thin dark slit extreme closeup (eyelids baked per owner, unchanged)",
+  "in-engine check + owner verdict owed"
+ ]
+}
