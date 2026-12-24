@@ -1,0 +1,35 @@
+{
+ "modelSha256": "927155a3f27e6d3da2194b447249a2d91c13ba57e271eeb7e9942dd5a2cd13b5",
+ "scannedVerts": 2572455,
+ "shellPoints": 90000,
+ "preset": "retsuSymbioteRivulets",
+ "bakedIntoModel": false,
+ "ownerFix": "no ooze on eye flames; far fewer beads; more dripping goo as film/rivulets/strands with surface-tension necks, not discrete beads",
+ "eyeFlameVertsMeasured": 23865,
+ "eyeFlameExclusionRadiusM": 0.045,
+ "eyeFlameSpawns": 0,
+ "eyeFlameContacts": 0,
+ "contacts": 6003,
+ "detachedDrops": 209,
+ "spawnTotal": 358,
+ "spawnRegions": {
+  "legs": 144,
+  "waist": 61,
+  "torso": 152,
+  "head": 1
+ },
+ "viscosityPaS": 2.4,
+ "surfaceTension": 0.68,
+ "filmThicknessMm": [
+  0.6,
+  2.2
+ ],
+ "dropRadiusMm": [
+  6,
+  13
+ ],
+ "beadDensityVsV1": "spawn rate ~80% lower (v1 4322 spawns/4043 alive)",
+ "renderMode": "connected rivulet trails + strand necks, no discrete bead highlights",
+ "particlesAliveFinal": 165,
+ "minEyeFlameDistM": 0.026748359601704155
+}
