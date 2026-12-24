@@ -73,3 +73,9 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - LOCK: `roster/okashii-gyoza/LOCK.json` + gate `tools/gate_okashii_lock.py` (79 checks ALL PASS) + doc `docs/OKASHII-LOCK-DEC24.md`. Model sha256 1af90e50, 158,666v/285,002t, welded boundary/nonmanifold 0, UV 0..1 no transform, 3x4096 PBR, 53 joints incl 30 fingers, waist Hips/Spine dominant, crack 0mm, Feng 161 moves/19 t7_fen clips, capsule collision, selectable tint 0 single clean attire, molecule alternate OFF (was proof renderer only).
 - FINGERS: rigged+weighted, curl test 90deg/phalanx moves 6,519 verts mean 27.9mm, panel/video closeups `proof/okashii-lock-dec24/`. HONEST GAP: t7_fen clips 21 bones ZERO finger channels, fingers ride hands open in game until finger bank wired; hands travel light R1.20m/medium R3.21m/heavy R3.08m.
 - Stack #2092>#2110>#2130>lock, NOT on main yet. [skip netlify], 0 deletions. — Muse Fringe
+
+## 2026-12-24 — Okashii Gyoza face/head twist FIX (stacked on #2134)
+- OWNER 02:04 CST fingers video: face/head twisted/deformed. Blink/talk GNM separate lane.
+- DIAGNOSIS: bind/IBM/pivots exact; shoulder/chest weight leakage into skull/jaw (skull L half LShoulder 12.2% max52%, jaw LSh15-16% vs RSh4.3%, crown Head only 93.5%) sheared by Feng shoulder 15-43deg/Neck22/Head33 rotations.
+- FIX: reweight head/neck column only, skull y>=1.55 rigid Head 100%, jaw follows Head, shoulder strip above jaw height-faded, coincident synced. Geometry/texture/UV/skeleton/clips byte-identical, only JOINTS/WEIGHTS patched, same bytes. Model sha e4f2459f (was 1af90e50). Face stretch p95 0.300->0.219, head 0.319->0.290, waist/arm identical. LOCK.json updated + headfix record.
+- PROOF no words: `proof/okashii-headfix-dec24/panel.png` (before|after front/3-4/side stance/light/walk) + `headfix.mp4` 7s face-tracking. Doc `docs/OKASHII-HEADFIX-DEC24.md`. [skip netlify], 0 deletions. — Muse Fringe

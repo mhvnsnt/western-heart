@@ -13,8 +13,8 @@
  "model": {
   "path": "roster/okashii-gyoza/attires/attire1/model-rigged.glb",
   "bytes": 24807100,
-  "sha256": "1af90e50d420068cb1e8790e382affdafa31e26058e12664b2d1591cc589e3ec",
-  "git_blob": "eae62f9014ee0fa397f414d703407ecbcc410627",
+  "sha256": "e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "git_blob": "updated in headfix PR (see commit)",
   "meshes": 1,
   "primitives": 1,
   "verts": 158666,
@@ -285,10 +285,10 @@
    "Spine": 4.746,
    "Spine1": 4.152,
    "Spine2": 4.847,
-   "Chest": 5.441,
-   "Neck": 4.076,
-   "Head": 5.732,
-   "LeftShoulder": 2.907,
+   "Chest": 5.39,
+   "Neck": 3.877,
+   "Head": 6.803,
+   "LeftShoulder": 2.341,
    "LeftArm": 2.33,
    "LeftForeArm": 3.342,
    "LeftHand": 0.902,
@@ -311,7 +311,7 @@
    "LeftHandPinky1": 0.165,
    "LeftHandPinky2": 0.122,
    "LeftHandPinky3": 0.054,
-   "RightShoulder": 2.298,
+   "RightShoulder": 2.043,
    "RightArm": 2.734,
    "RightForeArm": 3.653,
    "RightHand": 0.924,
@@ -340,10 +340,10 @@
    "Spine": 7010,
    "Spine1": 6633,
    "Spine2": 7999,
-   "Chest": 7674,
-   "Neck": 7226,
-   "Head": 9205,
-   "LeftShoulder": 4575,
+   "Chest": 7656,
+   "Neck": 7831,
+   "Head": 9814,
+   "LeftShoulder": 3487,
    "LeftArm": 3665,
    "LeftForeArm": 5432,
    "LeftHand": 1850,
@@ -366,7 +366,7 @@
    "LeftHandPinky1": 259,
    "LeftHandPinky2": 147,
    "LeftHandPinky3": 136,
-   "RightShoulder": 3257,
+   "RightShoulder": 3149,
    "RightArm": 4239,
    "RightForeArm": 5907,
    "RightHand": 1907,
@@ -395,10 +395,10 @@
    "Spine": 22545,
    "Spine1": 18821,
    "Spine2": 21508,
-   "Chest": 30511,
-   "Neck": 15121,
-   "Head": 19738,
-   "LeftShoulder": 16917,
+   "Chest": 28427,
+   "Neck": 14195,
+   "Head": 20176,
+   "LeftShoulder": 12592,
    "LeftArm": 8073,
    "LeftForeArm": 7594,
    "LeftHand": 3380,
@@ -421,7 +421,7 @@
    "LeftHandPinky1": 1177,
    "LeftHandPinky2": 812,
    "LeftHandPinky3": 359,
-   "RightShoulder": 14249,
+   "RightShoulder": 9480,
    "RightArm": 9183,
    "RightForeArm": 8002,
    "RightHand": 3720,
@@ -784,7 +784,9 @@
   "clean_video": "proof/okashii-clean-dec24/proof.mp4 sha256 cf2f49f57568c9fc8878d55d516d4d22e88391389e9e941358cbf4fc07e5ffc2",
   "clean_panel": "proof/okashii-clean-dec24/panel.png sha256 98a0a3899c9047cbad743a3c55db3f11f3f51a424c887de53421f9e4d61bd1cd",
   "fingers_panel": "proof/okashii-lock-dec24/fingers-panel.png sha256 09217cf4fbaf6b80069c21824538297fc52c17206bfe78ef3d087195f731736a",
-  "fingers_video": "proof/okashii-lock-dec24/fingers.mp4 sha256 84c36f21f0b55b0968636980f3bfe90957f2282e4c89f3ac2bf10a9d6010ce28"
+  "fingers_video": "proof/okashii-lock-dec24/fingers.mp4 sha256 84c36f21f0b55b0968636980f3bfe90957f2282e4c89f3ac2bf10a9d6010ce28",
+  "headfix_panel": "proof/okashii-headfix-dec24/panel.png sha256 3d38863373268b2429f164f13112f6d54abb30db944ef82e6d4166b0fcd330c5",
+  "headfix_video": "proof/okashii-headfix-dec24/headfix.mp4 sha256 dbf8374d0b622567999d43b71571f3ae40d8cbd1517fe6d34403522e35b3decb"
  },
  "gate": "tools/gate_okashii_lock.py \u2014 run before/after any model, clip or wiring change; any FAIL = regression, do not ship",
  "do_not_regress": [
@@ -792,6 +794,49 @@
   "never point-splat/flat-centroid proof renders (molecule holes)",
   "never drop finger joints or reweight waist to legs",
   "tintStrength stays 0",
-  "single clean attire stays default"
- ]
+  "single clean attire stays default",
+  "never reintroduce shoulder/chest weight above the jaw (head twist, Dec24)"
+ ],
+ "headfix_dec24": {
+  "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
+  "diagnosis": "Bind pose identity, IBM exact, Neck pivot y1.46 / Head y1.54 sane - NOT joint orientation. Cause: shoulder/chest weight leakage into skull/jaw (skull left half mean LeftShoulder 12.2% max 52%, right half RightShoulder 8.6%, jaw band LSh 15-16% vs RSh 4.3%, face-front Chest 8.2%, crown y>=1.55 Head only 93.5% with 6.5% shoulders). Feng clips rotate shoulders 15-43deg, Neck ~22deg, Head ~33deg, so leaked verts shear the face asymmetrically.",
+  "fix": "Reweight only head/neck column (Head+Neck>=0.10, height-faded strip 1.43-1.49): skull y>=1.55 rigid Head 100%, Head share smoothstep 1.42-1.54 on z-adjusted height (jaw/beard follow Head, back neck follows Neck), Chest faded above neck base, shoulder leakage stripped above jaw, 3 Laplacian smooth iters, coincident verts synced. Geometry/textures/UV/skeleton/clips byte-identical; only JOINTS_0/WEIGHTS_0 accessors patched in place, same 24,807,100 bytes.",
+  "model_sha256_before": "1af90e50d420068cb1e8790e382affdafa31e26058e12664b2d1591cc589e3ec",
+  "model_sha256_after": "e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "leakage_after": {
+   "y>=1.55": {
+    "Head": 1.0,
+    "LeftShoulder": 0.0,
+    "RightShoulder": 0.0
+   },
+   "y>=1.50": {
+    "Head": 0.9057,
+    "LeftShoulder": 0.0093,
+    "RightShoulder": 0.0022
+   }
+  },
+  "stretch_p95_logdev_mean_7clips": {
+   "before": {
+    "head": 0.319,
+    "face": 0.3,
+    "neck_central": 0.35,
+    "trap": 0.408,
+    "waist": 0.596,
+    "armL": 0.417
+   },
+   "after": {
+    "head": 0.29,
+    "face": 0.219,
+    "neck_central": 0.381,
+    "trap": 0.516,
+    "waist": 0.596,
+    "armL": 0.417
+   },
+   "note": "waist/arm identical (unchanged weights); trap/neck boundary stretch up modestly where shoulder blend was removed above jaw - eye-checked clean, no crack/sash pull in panel/video"
+  },
+  "proof": {
+   "panel": "proof/okashii-headfix-dec24/panel.png sha256 3d38863373268b2429f164f13112f6d54abb30db944ef82e6d4166b0fcd330c5",
+   "video": "proof/okashii-headfix-dec24/headfix.mp4 sha256 dbf8374d0b622567999d43b71571f3ae40d8cbd1517fe6d34403522e35b3decb"
+  }
+ }
 }
