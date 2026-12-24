@@ -111,3 +111,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER 11:52 CST: eyelid from original forehead line, line must move, no disconnected procedural lid; bottom two bake perfected; mouth lips/teeth clipping clean talk. 11:53 top eye maybe 3 shades darker, fix first show before darker (darkness unchanged).
 - FIX: skin blink_3 line center y1651.0 down 16.5mm fwd 7.5mm feathered; LID_3 20.8->9.37mm crease backing; bottom eyes array-identical gates; teeth/gums/tongue/sock reseated recessed smoothed, lip edges tucked 2.2mm.
 - UNUSED_DO_NOT_USE: PR2148 62918427 procedural lid + mouth seating. Model 88a3682a. Proof proof/okashii-eyes5-origlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes6 teeth/lip collision + single top lip, eyelids baked (eyes5 mouth UNUSED_DO_NOT_USE)
+- OWNER 12:30 CST: top teeth clipping top lip; bake eyelids/colors/blink rates good; two top lips talking, smooth/clean; collision teeth move lip, no clip.
+- FIX: slab was median +0.98/max +6.41mm in front of skin lip; conformed behind skin as inner roll (median -0.46mm), morphs from skin morphs, baked collision rest+8 talk morphs penetration 0, teeth recessed 1.2mm tips below lip. Eyelids/blink/animation/materials array-identical.
+- UNUSED_DO_NOT_USE: PR2150 88a3682a mouth seating only. Model 80c57220. Proof proof/okashii-eyes6-teethlip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
