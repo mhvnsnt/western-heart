@@ -118,7 +118,7 @@ export const FULL_ROSTER = [
   // OKASHII GYOZA (owner 2026-12-22/23): Zui's old monk friend (NOT a drunken
   // master), third-eye monk. Base/moves: Feng Wei (T7 fen stance+moves, T8
   // frame in moveset). Model: owner Tripo source rigged 2026-12-23 roster lane.
-  { id: 'okashii-gyoza', name: 'OKASHII GYOZA', title: 'The Third-Eye Monk', base: 'Feng Wei', moveset: 'okashii-gyoza', model: 'okashii-gyoza', tintStrength: 0.25,
+  { id: 'okashii-gyoza', name: 'OKASHII GYOZA', title: 'The Third-Eye Monk', base: 'Feng Wei', moveset: 'okashii-gyoza', model: 'okashii-gyoza', tintStrength: 0,
     colors: { suit: 0xcc7722, trim: 0x7a2a1a }, style: 'God Fist / Kenpo', archetype: 'All-Rounder',
     stats: { speed: 4.6, jump: 6.5, power: 1.15, defense: 1.1 },
     ai: { aggression: 0.55, grabBias: 0.35, reaction: 0.6 } },
