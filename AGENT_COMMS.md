@@ -126,3 +126,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER 13:34 CST screenshots: two top lips, teeth clip, skin/bone weights aperture, sense lip not recolor. Then third eyelid cleanly over eyeball like bottom, no clipping out.
 - ROOT: upper lip Jaw-weighted mean0.81/max0.97 dragged down on jaw open; roll seam proud on skin = second lip; third lid flat crease slit.
 - FIX: weights repainted upper lip 100% Head jaw->0, roll tucked behind skin, teeth sensed vs skin surface, third blink dome over eyeball. Bottom lids untouched. Model 3e3c037e. Proof proof/okashii-eyes8-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes9: third-lid clean blink restored on fitted dome + mouth video (eyes8 lid texture UNUSED_DO_NOT_USE)
+- OWNER verdict eyes8: blink/close/color/texturing cleaner before, keep new fitted shape; mouth on video; side mouth actual cavity/sock depth.
+- ROOT: eyes8 skin blink_3 35% exposed fitted dome as light patch + rest-band normals on closed dome + normal-map mottling. Variant renders 35/70/100% measured.
+- FIX: skin blink_3 eyes7 full strength over eyes8 dome, NORMAL morph true dome normals, LID_3 UV exact forehead Jacobian/clean anchor. Mouth/bottom/timing/materials gates identical. Side cavity depth measured 30.9mm lip-to-sock. Model 5acafc19. Proof proof/okashii-eyes9-dec24/ incl no-words mouth/blink video. Owner verdict pending. [skip netlify] — Muse Fringe
