@@ -105,6 +105,16 @@ async function boot() {
     return new m.WHSpringBones();
   });
 
+  // 3b. Universal limb self-collision (owner Dec 23-24: Chatur arms
+  // through herself; no clip self/floor/opponent, all models).
+  // Capsule spec baked in game/data/limb-collision-baked.json,
+  // applied to every spawned fighter; runs before springbones so
+  // hair/cloth collide against corrected arms. Ryusan approved
+  // perfect Dec 24 — clean poses are untouched by construction.
+  const limbCollision = await tryInit('limbcollision', './limb-collision-three.js', async (m) => {
+    return new m.WHLimbCollision();
+  });
+
   // 4. Particle hit FX (three-nebula). Replaces _spawnImpact when present.
   await tryInit('hitfx', './hitfx-nebula.js', async (m) => {
     const fx = new m.WHHitFX();
@@ -300,11 +310,16 @@ async function boot() {
             const n = S.springbones.autoDiscover(f.root);
             if (n) console.info(`[WHIntegration] ${n} spring chain(s) on ${f.char && f.char.id}`);
           }
+          if (S.limbcollision && limbCollision) {
+            const n = S.limbcollision.attach(f.root, f.char && f.char.id);
+            console.info(`[WHIntegration] ${n} limb-collision chain(s) on ${f.char && f.char.id}`);
+          }
           if (S.labels && f.char && FIGHT_LABELS) {
             S.labels.nameplate(f.root, f.char.name || f.char.id || key.toUpperCase());
           }
         }
       }
+      if (S.limbcollision) S.limbcollision.update([game.p1, game.p2]);
       if (S.springbones) S.springbones.update(dt, now / 1000);
       if (S.labels) S.labels.update(dt, camera);
       if (S.camdirector) S.camdirector.update(dt);
