@@ -10,11 +10,11 @@
 
 export const FULL_ROSTER = [
   // ——— THE NINE SOULS ———
-  { id: 'rin', name: 'RIN', title: 'The Toll Is Due', base: 'Yoshimitsu', moveset: 'rin', model: 'rin-body', tintStrength: 0,
+  { id: 'rin', name: 'RIN', title: 'The Toll Is Due', base: 'Kunimitsu', moveset: 'rin', model: 'rin-body', tintStrength: 0,
     colors: { suit: 0xffffff, trim: 0x050505 }, style: 'Gate Toll / Equivalent Exchange', archetype: 'Trickster' },
-  // RIN (2026-12-22): owner Truth-silhouette model, NOT Jin (Jin belongs to Demonio).
-  // Best-fit base Yoshimitsu (yos): seated meditation stance, teleport, soul-drain toll,
-  // unorthodox trickster. Pack build from yos bank owed; see docs/RIN-TRUTH-MODEL-20261222.md.
+  // RIN OWNER-LOCKED 2026-12-23: Kunimitsu base (all animations/effects), NOT Jin
+  // (Demonio sole), NOT Yoshimitsu (Phantom sole). Model = rin-approved-combined
+  // (PR #2099) + locked aura (PR #2100); see game/js/rin-in-game.js. — Muse Cape
   // BYOU (2026-12-14): his own body is the owner's Tripo lizard spirit ('lizard warrior 3d model', Tripo b4aeb404),
   // rigged 2026-11-29 and shipped only as release byou-model-20261129 (MANIFEST.md there); wired here. Moveset base
   // Wang Jinrei (owner 2026-11-06) is his own byou.json, not Demonio's. Byou is the SOUL; Zui is his vessel.
