@@ -1,0 +1,10 @@
+import assert from 'node:assert';
+import {CUTSCENE_SYSTEMS,cutsceneCoverage,visemeTrack,jawAt,CutscenePlayer,RIN_FIGHT1_CUTSCENE} from '../js/tekken-cutscene.js';
+const c=cutsceneCoverage(); assert.equal(c.total,12); assert.equal(c.wired+c.partial+c.missing,12);
+assert.ok(CUTSCENE_SYSTEMS.every(s=>s.note));
+const v=visemeTrack('Drink with me',2); assert.ok(v.length>5); assert.ok(jawAt(v,0)>=0&&jawAt(v,1)<=1);
+const p=new CutscenePlayer(RIN_FIGHT1_CUTSCENE); let s;
+for(let t=0;t<30;t+=0.1) s=p.update(0.1);
+assert.equal(s.phase,'fight'); assert.equal(s.control,true); assert.ok(s.models.p1.includes('rin-approved'));
+const p2=new CutscenePlayer(RIN_FIGHT1_CUTSCENE); p2.skip(); assert.equal(p2.update(0.01).control,true);
+console.log('tekken-cutscene PASS',c);
