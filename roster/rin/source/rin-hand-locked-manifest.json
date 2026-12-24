@@ -1,0 +1,681 @@
+{
+ "fighter": "rin",
+ "candidate": "hand/finger Kunimitsu fix + industry bake, OWNER VERDICT OWED",
+ "approvedBaseSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "glb": {
+  "bytes": 238344480,
+  "sha256": "af2cdee6a7da99c56cd84c1f13c832ddf8f64f7550ab7b0b19e53ea976fd78f8",
+  "parts": 29
+ },
+ "audit": {
+  "stance_frame0": {
+   "before": {
+    "p50": 0.0008,
+    "p95": 1.0447,
+    "p99": 2.8542,
+    "edges_gt_50pct": 17672,
+    "sampled_faces": 200000
+   },
+   "after": {
+    "p50": 0.0003,
+    "p95": 0.4405,
+    "p99": 0.8438,
+    "edges_gt_50pct": 7922,
+    "sampled_faces": 200000
+   }
+  },
+  "stance_frame32": {
+   "before": {
+    "p50": 0.0011,
+    "p95": 1.0462,
+    "p99": 2.8496,
+    "edges_gt_50pct": 17570,
+    "sampled_faces": 200000
+   },
+   "after": {
+    "p50": 0.0006,
+    "p95": 0.4384,
+    "p99": 0.846,
+    "edges_gt_50pct": 7889,
+    "sampled_faces": 200000
+   }
+  },
+  "stance_frame64": {
+   "before": {
+    "p50": 0.0008,
+    "p95": 1.0437,
+    "p99": 2.8507,
+    "edges_gt_50pct": 17691,
+    "sampled_faces": 200000
+   },
+   "after": {
+    "p50": 0.0003,
+    "p95": 0.441,
+    "p99": 0.8446,
+    "edges_gt_50pct": 7944,
+    "sampled_faces": 200000
+   }
+  },
+  "finger_curl_full": {
+   "before": {
+    "p50": 0.0319,
+    "p95": 1.0732,
+    "p99": 2.8648,
+    "edges_gt_50pct": 20874,
+    "sampled_faces": 200000
+   },
+   "after": {
+    "p50": 0.0262,
+    "p95": 0.5414,
+    "p99": 0.9271,
+    "edges_gt_50pct": 11899,
+    "sampled_faces": 200000
+   }
+  }
+ },
+ "massOld": {
+  "hand_L": 32006,
+  "hand_R": 31915,
+  "thumb1_L": 1925,
+  "thumb2_L": 1140,
+  "thumb3_L": 1104,
+  "index1_L": 1379,
+  "index2_L": 1207,
+  "index3_L": 1054,
+  "middle1_L": 1875,
+  "middle2_L": 2068,
+  "middle3_L": 1202,
+  "ring1_L": 2503,
+  "ring2_L": 2537,
+  "ring3_L": 968,
+  "pinky1_L": 466,
+  "pinky2_L": 589,
+  "pinky3_L": 513,
+  "thumb1_R": 1921,
+  "thumb2_R": 1163,
+  "thumb3_R": 1220,
+  "index1_R": 1391,
+  "index2_R": 1178,
+  "index3_R": 1147,
+  "middle1_R": 1909,
+  "middle2_R": 2117,
+  "middle3_R": 1227,
+  "ring1_R": 2502,
+  "ring2_R": 2406,
+  "ring3_R": 944,
+  "pinky1_R": 302,
+  "pinky2_R": 527,
+  "pinky3_R": 411
+ },
+ "massNew": {
+  "hand_L": 31460,
+  "hand_R": 31374,
+  "thumb1_L": 2255,
+  "thumb2_L": 1139,
+  "thumb3_L": 1105,
+  "index1_L": 1552,
+  "index2_L": 1634,
+  "index3_L": 906,
+  "middle1_L": 1670,
+  "middle2_L": 1576,
+  "middle3_L": 1350,
+  "ring1_L": 2052,
+  "ring2_L": 1847,
+  "ring3_L": 1173,
+  "pinky1_L": 779,
+  "pinky2_L": 853,
+  "pinky3_L": 969,
+  "thumb1_R": 2247,
+  "thumb2_R": 1165,
+  "thumb3_R": 1220,
+  "index1_R": 1557,
+  "index2_R": 1598,
+  "index3_R": 1014,
+  "middle1_R": 1713,
+  "middle2_R": 1626,
+  "middle3_R": 1368,
+  "ring1_R": 2064,
+  "ring2_R": 1765,
+  "ring3_R": 1136,
+  "pinky1_R": 591,
+  "pinky2_R": 803,
+  "pinky3_R": 827
+ },
+ "outsideHandIdentical": true,
+ "pivotOld": {
+  "hand_L": [
+   -0.057999999999999996,
+   0.212,
+   0.4149999999999999
+  ],
+  "index1_L": [
+   -0.04299999999999999,
+   0.211,
+   0.44199999999999995
+  ],
+  "index2_L": [
+   -0.04299999999999999,
+   0.211,
+   0.45499999999999996
+  ],
+  "index3_L": [
+   -0.04299999999999999,
+   0.211,
+   0.46299999999999997
+  ],
+  "middle1_L": [
+   -0.057999999999999996,
+   0.211,
+   0.44199999999999995
+  ],
+  "middle2_L": [
+   -0.057999999999999996,
+   0.211,
+   0.45499999999999996
+  ],
+  "middle3_L": [
+   -0.057999999999999996,
+   0.211,
+   0.46599999999999997
+  ],
+  "ring1_L": [
+   -0.07599999999999998,
+   0.211,
+   0.44199999999999995
+  ],
+  "ring2_L": [
+   -0.07599999999999998,
+   0.211,
+   0.45499999999999996
+  ],
+  "ring3_L": [
+   -0.07599999999999998,
+   0.211,
+   0.46599999999999997
+  ],
+  "pinky1_L": [
+   -0.095,
+   0.211,
+   0.43999999999999995
+  ],
+  "pinky2_L": [
+   -0.095,
+   0.211,
+   0.44899999999999995
+  ],
+  "pinky3_L": [
+   -0.095,
+   0.211,
+   0.45699999999999996
+  ],
+  "thumb1_L": [
+   -0.024999999999999994,
+   0.209,
+   0.4179999999999999
+  ],
+  "thumb2_L": [
+   -0.024999999999999994,
+   0.209,
+   0.42399999999999993
+  ],
+  "thumb3_L": [
+   -0.024999999999999994,
+   0.209,
+   0.42799999999999994
+  ],
+  "hand_R": [
+   -0.057999999999999996,
+   0.212,
+   -0.4149999999999999
+  ],
+  "index1_R": [
+   -0.04299999999999999,
+   0.211,
+   -0.44199999999999995
+  ],
+  "index2_R": [
+   -0.04299999999999999,
+   0.211,
+   -0.45499999999999996
+  ],
+  "index3_R": [
+   -0.04299999999999999,
+   0.211,
+   -0.46299999999999997
+  ],
+  "middle1_R": [
+   -0.057999999999999996,
+   0.211,
+   -0.44199999999999995
+  ],
+  "middle2_R": [
+   -0.057999999999999996,
+   0.211,
+   -0.45499999999999996
+  ],
+  "middle3_R": [
+   -0.057999999999999996,
+   0.211,
+   -0.46599999999999997
+  ],
+  "ring1_R": [
+   -0.07599999999999998,
+   0.211,
+   -0.44199999999999995
+  ],
+  "ring2_R": [
+   -0.07599999999999998,
+   0.211,
+   -0.45499999999999996
+  ],
+  "ring3_R": [
+   -0.07599999999999998,
+   0.211,
+   -0.46599999999999997
+  ],
+  "pinky1_R": [
+   -0.095,
+   0.211,
+   -0.43999999999999995
+  ],
+  "pinky2_R": [
+   -0.095,
+   0.211,
+   -0.44899999999999995
+  ],
+  "pinky3_R": [
+   -0.095,
+   0.211,
+   -0.45699999999999996
+  ],
+  "thumb1_R": [
+   -0.024999999999999994,
+   0.209,
+   -0.4179999999999999
+  ],
+  "thumb2_R": [
+   -0.024999999999999994,
+   0.209,
+   -0.42399999999999993
+  ],
+  "thumb3_R": [
+   -0.024999999999999994,
+   0.209,
+   -0.42799999999999994
+  ]
+ },
+ "pivotNew": {
+  "hand_L": [
+   -0.058,
+   0.212,
+   0.415
+  ],
+  "index1_L": [
+   -0.0455,
+   0.211,
+   0.442
+  ],
+  "index2_L": [
+   -0.0455,
+   0.211,
+   0.452
+  ],
+  "index3_L": [
+   -0.0455,
+   0.211,
+   0.4615
+  ],
+  "middle1_L": [
+   -0.0585,
+   0.211,
+   0.442
+  ],
+  "middle2_L": [
+   -0.0585,
+   0.211,
+   0.452
+  ],
+  "middle3_L": [
+   -0.0585,
+   0.211,
+   0.4615
+  ],
+  "ring1_L": [
+   -0.075,
+   0.211,
+   0.442
+  ],
+  "ring2_L": [
+   -0.075,
+   0.211,
+   0.452
+  ],
+  "ring3_L": [
+   -0.075,
+   0.211,
+   0.4615
+  ],
+  "pinky1_L": [
+   -0.088,
+   0.211,
+   0.44
+  ],
+  "pinky2_L": [
+   -0.088,
+   0.211,
+   0.447
+  ],
+  "pinky3_L": [
+   -0.088,
+   0.211,
+   0.454
+  ],
+  "thumb1_L": [
+   -0.022,
+   0.205,
+   0.415
+  ],
+  "thumb2_L": [
+   -0.022,
+   0.205,
+   0.422
+  ],
+  "thumb3_L": [
+   -0.022,
+   0.205,
+   0.426
+  ],
+  "hand_R": [
+   -0.058,
+   0.212,
+   -0.415
+  ],
+  "index1_R": [
+   -0.0455,
+   0.211,
+   -0.442
+  ],
+  "index2_R": [
+   -0.0455,
+   0.211,
+   -0.452
+  ],
+  "index3_R": [
+   -0.0455,
+   0.211,
+   -0.4615
+  ],
+  "middle1_R": [
+   -0.0585,
+   0.211,
+   -0.442
+  ],
+  "middle2_R": [
+   -0.0585,
+   0.211,
+   -0.452
+  ],
+  "middle3_R": [
+   -0.0585,
+   0.211,
+   -0.4615
+  ],
+  "ring1_R": [
+   -0.075,
+   0.211,
+   -0.442
+  ],
+  "ring2_R": [
+   -0.075,
+   0.211,
+   -0.452
+  ],
+  "ring3_R": [
+   -0.075,
+   0.211,
+   -0.4615
+  ],
+  "pinky1_R": [
+   -0.088,
+   0.211,
+   -0.44
+  ],
+  "pinky2_R": [
+   -0.088,
+   0.211,
+   -0.447
+  ],
+  "pinky3_R": [
+   -0.088,
+   0.211,
+   -0.454
+  ],
+  "thumb1_R": [
+   -0.022,
+   0.205,
+   -0.415
+  ],
+  "thumb2_R": [
+   -0.022,
+   0.205,
+   -0.422
+  ],
+  "thumb3_R": [
+   -0.022,
+   0.205,
+   -0.426
+  ]
+ },
+ "industryBake": {
+  "candidate": true,
+  "ownerVerdictOwed": true,
+  "approvedBaseSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+  "skeleton": {
+   "joints": 73,
+   "kunimitsuT7Bones": "21/21",
+   "fingerJointsPerHand": 15,
+   "twistJoints": [
+    "upperArmTwist_L",
+    "forearmTwist_L",
+    "thighTwist_L",
+    "upperArmTwist_R",
+    "forearmTwist_R",
+    "thighTwist_R"
+   ]
+  },
+  "kunimitsu": {
+   "t8FrameRows": "167/167",
+   "t8RigHandBytes": "0/167 gap: no held T8 rig/clip bytes, not faked",
+   "t7Skeleton": "21/21"
+  },
+  "weights": {
+   "outsideHandIdentical": true,
+   "massNew": {
+    "hand_L": 31460,
+    "hand_R": 31374,
+    "thumb1_L": 2255,
+    "thumb2_L": 1139,
+    "thumb3_L": 1105,
+    "index1_L": 1552,
+    "index2_L": 1634,
+    "index3_L": 906,
+    "middle1_L": 1670,
+    "middle2_L": 1576,
+    "middle3_L": 1350,
+    "ring1_L": 2052,
+    "ring2_L": 1847,
+    "ring3_L": 1173,
+    "pinky1_L": 779,
+    "pinky2_L": 853,
+    "pinky3_L": 969,
+    "thumb1_R": 2247,
+    "thumb2_R": 1165,
+    "thumb3_R": 1220,
+    "index1_R": 1557,
+    "index2_R": 1598,
+    "index3_R": 1014,
+    "middle1_R": 1713,
+    "middle2_R": 1626,
+    "middle3_R": 1368,
+    "ring1_R": 2064,
+    "ring2_R": 1765,
+    "ring3_R": 1136,
+    "pinky1_R": 591,
+    "pinky2_R": 803,
+    "pinky3_R": 827
+   },
+   "bands": {
+    "index": -0.0455,
+    "middle": -0.0585,
+    "ring": -0.075,
+    "pinky": -0.088
+   },
+   "thumbX": -0.022
+  },
+  "mouthMorphs": {
+   "morphTargets": [
+    "creepy_grin_stretch",
+    "extreme_jaw_bag_stretch",
+    "extreme_jaw_open_corrective",
+    "extreme_jaw_sock_stretch",
+    "extreme_jaw_tongue_stretch",
+    "facs_AU10_upper_lip_raise",
+    "facs_AU12_corner_pull",
+    "facs_AU16_lower_lip_depress",
+    "facs_AU17_chin_raiser",
+    "facs_AU20_lip_stretcher",
+    "facs_AU25_lips_part",
+    "facs_AU26_jaw_drop",
+    "facs_AU27_mouth_stretch"
+   ],
+   "clips": [
+    "mouth_open",
+    "talk",
+    "creepy_tongue",
+    "grin_taunt",
+    "creepy_smile",
+    "tongue_wag",
+    "fight_stance",
+    "crouch",
+    "kunimitsu_stance",
+    "finger_curl",
+    "facs_mouth_open",
+    "facs_talk",
+    "facs_creepy_grin",
+    "creepy_extreme_jaw_open"
+   ]
+  },
+  "colliders": {
+   "count": 73,
+   "joints": [
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "jaw",
+    "shoulder_L",
+    "upperArm_L",
+    "forearm_L",
+    "hand_L",
+    "shoulder_R",
+    "upperArm_R",
+    "forearm_R",
+    "hand_R",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "thigh_R",
+    "shin_R",
+    "foot_R",
+    "toe_R",
+    "headTop",
+    "tongue",
+    "mouthCorner_L",
+    "mouthCorner_R",
+    "tongueTip",
+    "thumb1_L",
+    "thumb2_L",
+    "thumb3_L",
+    "index1_L",
+    "index2_L",
+    "index3_L",
+    "middle1_L",
+    "middle2_L",
+    "middle3_L",
+    "ring1_L",
+    "ring2_L",
+    "ring3_L",
+    "pinky1_L",
+    "pinky2_L",
+    "pinky3_L",
+    "weapon_L",
+    "weaponTip_L",
+    "heel_L",
+    "toeTip_L",
+    "thumb1_R",
+    "thumb2_R",
+    "thumb3_R",
+    "index1_R",
+    "index2_R",
+    "index3_R",
+    "middle1_R",
+    "middle2_R",
+    "middle3_R",
+    "ring1_R",
+    "ring2_R",
+    "ring3_R",
+    "pinky1_R",
+    "pinky2_R",
+    "pinky3_R",
+    "weapon_R",
+    "weaponTip_R",
+    "heel_R",
+    "toeTip_R",
+    "spine2",
+    "chest2",
+    "upperArmTwist_L",
+    "forearmTwist_L",
+    "thighTwist_L",
+    "upperArmTwist_R",
+    "forearmTwist_R",
+    "thighTwist_R"
+   ],
+   "selfCollisionPairs": "non-adjacent capsule pairs at runtime (rin-in-game), hand/finger capsules updated to measured pivots",
+   "hitHurt": "weapon/hand/foot capsules = hit, body capsules = hurt (extras.collider per node)"
+  },
+  "sockets": [
+   "toe_L",
+   "toe_R",
+   "headTop",
+   "tongue",
+   "tongueTip",
+   "gnm_tongue_black_gray_shiny_node",
+   "weapon_L",
+   "weaponTip_L",
+   "heel_L",
+   "toeTip_L",
+   "weapon_R",
+   "weaponTip_R",
+   "heel_R",
+   "toeTip_R"
+  ],
+  "pbr": {
+   "materials": 8,
+   "textures": 3,
+   "preservedFromApproved": true
+  },
+  "lods": {
+   "lod0": "full approved topology preserved, no simplify",
+   "lod1_2": "runtime meshopt simplify spec in manifest, not baked-degraded"
+  },
+  "retarget": {
+   "source": "Kunimitsu T7 graph/clips + T8 frame rows",
+   "map": "21 T7 bones -> 73 joint expanded rig"
+  },
+  "auraOoze": "runtime after-effect/simulation, NOT baked into model",
+  "signature": "\u2014 Muse Cape"
+ },
+ "signature": "\u2014 Muse Cape"
+}
