@@ -1,0 +1,27 @@
+{
+ "particles_final": 2016,
+ "ooze_mesh_verts": 6566,
+ "ooze_mesh_faces": 7948,
+ "contacts": {
+  "body": 1388,
+  "mouth": 1050,
+  "teeth_slide": 975,
+  "tongue_stick": 0,
+  "cavity_stick": 0,
+  "lip_cling": 75
+ },
+ "min_body_sdf_dist_m": 0.001477626501582563,
+ "rin_glb": "rin-approved-combined.glb OWNER-LOCKED sha256 7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b + locked aura after-effect",
+ "voxel_proxy_in_frame": false,
+ "scale_sdf_to_glb": 0.5062846522177419,
+ "mouth_glb": [
+  0.09683096518239666,
+  0.3251259482106854,
+  -0.0020252088583668938
+ ],
+ "pose": "kunimitsu_stance t=0.6 + creepy_smile layered (approved GLB clips), ooze offset bind->posed mouth via head skin matrix [0.068,-0.130,0.040]",
+ "ooze": "OWNER-APPROVED true 3D black ooze standard/floor: SPH + anisotropic-kernel surface-net mesh, Beer-Lambert thickness, GGX/fresnel; no flat sprites, no voxel proxy in frame",
+ "aura": "locked fresnel rim shell + flame-noise + 900 rising particles after-effect, body clean",
+ "proof": "software render, not in-engine; bind-pose mouth/skin SDF collision, depth-tested vs posed locked mesh; tongue/cavity contacts 0 this run (emit at teeth/lip)",
+ "signed": "\u2014 Muse Cape"
+}
