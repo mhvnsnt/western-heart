@@ -1,0 +1,16 @@
+{
+ "canonical_base": "rin-approved-combined (OWNER-APPROVED 2026-12-23, PR #2099)",
+ "base_glb": "rin-approved-combined.glb",
+ "base_sha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "glb_modified": false,
+ "aura": "LOCKED Tekken-style normal-expanded fresnel rim shell + flame-noise alpha silhouette + 900 rising particles; black core [0.015,0,0.03], violet rim [0.30,0.05,0.55], expand 0.012; after-effect, not baked coating",
+ "files": [
+  "game/js/aura-shell.js",
+  "game/js/rin-aura.js"
+ ],
+ "body_interior_pixels": 155468,
+ "body_interior_max_diff_on_vs_off": 4,
+ "regressions": "none: arms/hands/mouth/gums/goo-deleted untouched, GLB byte-identical",
+ "proof": "docs/proof/rin-aura-approved-proof.png + rin-aura-approved-animated.gif (software render + same-math composite, not in-engine)",
+ "signed": "\u2014 Muse Cape"
+}
