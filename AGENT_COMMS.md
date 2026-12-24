@@ -101,3 +101,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER: eyelids hand-tooled procedural over old eyelids/skin, exact source skin/texture onto top lids; lip deformation mouth-open industry standard; third lid exact skin; teeth/tongue/cavity seated attached moving talk/jaw.
 - FIX: GNM_LID_L/R/3 + GNM_LIP_UPPER closest-point barycentric projection onto original headfix surface, source UVs, same baseColor/normal/ORM maps+material as source skin, no COLOR_0/tint (painted-eye verts -> nearest exact source skin texel same island, third lid 100% literal); UV seam split, nonmanifold 0; seat/blink/timing/third-fill/headfix unchanged byte-identical. Interior reseated behind lips (upper Head, lower/tongue Jaw), sock winding fixed, lip volume-roll morphs.
 - UNUSED_DO_NOT_USE: PR2145 ada55b96 vertex-color lids/lip. Model e0c5f092. Proof proof/okashii-eyes3-texlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes4 third-eye recess + rim clean (PR2147 third-eye seating UNUSED_DO_NOT_USE)
+- OWNER 11:09 CST: bottom two perfect do not touch; top eye bulging a little, clipping eyelid edge, little triangles eyelid/eye; push back a little and/or clean, few units.
+- FIX: globe+socket recess 1.4mm center-weighted rim exact, socket rim tuck 0.8, eye top tuck 0.8, lid band +0.8 fwd, closed lid recess 0.8, rim smoothing, 3 coarse forehead verts tucked behind eye top (peaks were skin triangles). Gates: only third assembly + 3 skin verts changed; bottom/lip/teeth/timing/texture identical.
+- UNUSED_DO_NOT_USE: PR2147 e0c5f092 third-eye seating. Model 62918427. Proof proof/okashii-eyes4-recess-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
