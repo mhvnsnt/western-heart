@@ -22,5 +22,34 @@
   "lock": "TIMING_CAMERA_LOCK, no silent change, owner instruction required",
   "game_js_beats_total_s": 14.0,
   "trimmed_proof_was": "18 frames 9fps 2.000s proof-script only, game JS unchanged"
+ },
+ "rinSeamfix": {
+  "owner": "Rin has that seam going down him still his texture needs to be from source clean then upgraded to Tekken 8 levels; same texture fix Zui on Rin, texture failure never again lock, identify exporter/decrypter/importer breaking tell+fix+lock+bake approved package, never go back broken, gate FAIL broken pipeline; permanent fix bake never breaks, industry standard top commercial/retail tools only not broken hand-tooled AI tools problem all games; replace proof exporter with meshoptimizer/MikkTSpace/glTF standard pipeline gate ban handtooled decimator/tangent defaults",
+  "breakingExporter": "our hand-tooled proof exporter legacy position-only vertex-cluster decimator (Rin legacy mode) + default +X tangent (Zui); source/Tripo exporter, decrypter, importer measured clean",
+  "rin": {
+   "srcTris": 4933239,
+   "proofTris": 649999,
+   "simplifyError": 0.00015537033323198557,
+   "crossSeamMerges": 0,
+   "tangent": "source",
+   "approvedSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+   "approvedGlbByteIdentical": true
+  },
+  "zui": {
+   "srcTris": 1992010,
+   "proofTris": 519999,
+   "simplifyError": 0.0007117658969946206,
+   "crossSeamMerges": 0,
+   "tangent": "mikktspace-computed"
+  },
+  "pipelineLaw": "meshoptimizer simplify_with_attributes LOCK_BORDER + source/MikkTSpace tangents + glTF 2.0 standard; handtooled decimator/position-only merge/default tangent banned, assertQuality FAILS them (PIPELINE_LAW permanent)",
+  "bake": "Rin approved package quality-manifest-v3+hash-gate; Zui manifest/runtime only (not approved bake candidate)",
+  "video": {
+   "frames": 166,
+   "fps": 12,
+   "duration_s": 13.833333,
+   "resolution": "1280x720"
+  },
+  "honest": "software per-pixel PBR raster not in-engine; thin cheek prim-boundary line remains in approved base (white-cheek v19 prim edge), pink UV seam lines gone; in-engine GPU capture + owner eye verdict owed"
  }
 }

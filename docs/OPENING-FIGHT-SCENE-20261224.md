@@ -109,3 +109,27 @@ zoom-zui-head/body + zoom-rin-head in proof. Software raster labelled
 not in-engine; in-engine GPU capture + owner eye verdict owed.
 
 — Muse Cape
+
+## Rin seam permanent pipeline lock (owner 2026-12-24)
+Owner: Rin seam still down him, texture source-clean then Tekken 8 levels;
+same Zui texture fix on Rin; texture failure never again; identify breaking
+exporter/decrypter/importer, fix+lock+bake approved package, never go back;
+industry-standard top commercial/retail tools only, ban hand-tooled decimator/
+tangent defaults, gate FAIL broken pipeline.
+Breaking exporter: OUR hand-tooled proof exporter — Rin legacy position-only
+vertex-cluster decimation merged UV-seam duplicates (first-rep UV, triangles
+interpolated across 4096 atlas to pink gum/teeth texels = pink seam lines);
+Zui default +X tangent. Source/Tripo exporter, decrypter, importer measured
+clean: Rin source TANGENT+TEXCOORD_0 present, approved GLB sha256 7c463ee8…
+byte-identical untouched.
+Fix/lock/bake: Rin+Zui meshoptimizer simplify_with_attributes (UV/normal/
+tangent, LOCK_BORDER, cross-seam merges 0; Rin 4,933,239->649,999 tris
+error 0.000155, Zui 1,992,010->519,999 error 0.000712), source/MikkTSpace
+tangents, glTF 2.0 standard, source-clean 4096 base/normal/ORM trilinear
+mips, per-pixel PBR SSAA2x Tekken-8 key/fill/rim GGX/fresnel/ACES.
+PIPELINE_LAW permanent in game/js/quality-lock.js; assertQuality FAILS
+handtooled decimator/position-only merge/default tangent. Rin approved
+package quality-manifest-v3+hash-gate baked; Zui manifest/runtime only.
+Proof docs/proof/opening-fight-scene/ zoom-rin-head/body + video
+166f/12fps/13.833s. Software raster not in-engine; thin cheek prim-boundary
+line remains in approved base, pink UV seams gone. — Muse Cape

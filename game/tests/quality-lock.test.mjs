@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { QUALITY_FLOOR, LOD_CHAIN, BAKE_REGISTRY, assertQuality, lodForScreenHeight }
+import { QUALITY_FLOOR, LOD_CHAIN, BAKE_REGISTRY, PIPELINE_LAW, assertQuality, lodForScreenHeight }
   from '../js/quality-lock.js';
 assert.equal(QUALITY_FLOOR.locked, true);
 assert.equal(QUALITY_FLOOR.ownerInstructionRequired, true);
@@ -11,7 +11,7 @@ assert.equal(lodForScreenHeight(360).lod, 2);
 assert.equal(lodForScreenHeight(100).lod, 3);
 // Rin approved candidate: bake; Zui not approved: manifest/runtime only.
 assert.equal(BAKE_REGISTRY.rin.approvedCandidate, true);
-assert.match(BAKE_REGISTRY.rin.bake, /quality-manifest-v2/);
+assert.match(BAKE_REGISTRY.rin.bake, /quality-manifest-v3/);
 assert.equal(BAKE_REGISTRY.zui.approvedCandidate, false);
 assert.match(BAKE_REGISTRY.zui.bake, /manifest\+runtime-lock-only/);
 // Gate passes at floor, fails on the exact degraded proof that dropped.
@@ -30,5 +30,13 @@ assert.throws(() => assertQuality({ ...good, crossSeamMerges: 1 }), /QUALITY GAT
 assert.throws(() => assertQuality({ ...good, seamAwareDecimation: false }), /QUALITY GATE FAIL/);
 assert.throws(() => assertQuality({ ...good, tangentSource: 'default' }), /QUALITY GATE FAIL/);
 assert.throws(() => assertQuality({ ...good, trilinearMips: false }), /QUALITY GATE FAIL/);
+// Permanent pipeline law: broken hand-tooled exporter must FAIL, never return.
+assert.equal(PIPELINE_LAW.permanent, true);
+assert.throws(() => assertQuality({ ...good, decimator: 'handtooled-vertex-cluster-decimator' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, decimator: 'position-only-vertex-merge' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, decimator: 'default-tangent' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, lodTool: 'legacy-cluster' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, tangentTool: 'default-x' }), /QUALITY GATE FAIL/);
+assert.equal(assertQuality({ ...good, lodTool: PIPELINE_LAW.lodTool, tangentTool: 'source' }), true);
 console.log('quality-lock PASS floor', QUALITY_FLOOR.proofTrisPerFighterMin,
   'tris/fighter', QUALITY_FLOOR.texturePx + 'px textures, bake rin only');

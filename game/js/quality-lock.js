@@ -57,11 +57,31 @@ export function lodForScreenHeight(px) {
 }
 // Bake registry: approved package bake vs manifest/runtime-only.
 export const BAKE_REGISTRY = {
-  rin: { approvedCandidate: true, bake: 'quality-manifest-v2+hash-gate (seam-aware LOD spec; bad seam-broken LOD bake superseded/removed)',
+  rin: { approvedCandidate: true, bake: 'quality-manifest-v3+hash-gate (permanent seam/pipeline lock; seam-broken LOD bakes superseded/removed, never go back)',
          manifest: 'roster/rin/source/rin-quality-manifest.json' },
   zui: { approvedCandidate: false, bake: 'manifest+runtime-lock-only',
          manifest: 'roster/zui/source/zui-quality-manifest.json',
          note: 'no model bake until owner approves Zui as bake candidate' },
+};
+// PERMANENT PIPELINE LAW (owner 2026-12-24, all games/projects): texture
+// failure never again. Breaking exporter identified: OUR hand-tooled proof
+// exporter (build_*_proof.py legacy vertex-cluster decimator keyed on
+// position only + default +X tangent) — NOT the Tripo/source exporter, NOT
+// a decrypter/importer: source GLBs/textures measured clean (Rin source
+// TANGENT+TEXCOORD_0 present, approved sha256 unchanged; Zui TANGENT absent
+// in source, handled by MikkTSpace). Industry-standard top commercial/retail
+// pipeline only: meshoptimizer simplify_with_attributes (UV/normal/tangent
+// weighted, LOCK_BORDER), MikkTSpace tangents, glTF 2.0 standard material/
+// texture handling, trilinear mips. Hand-tooled decimator, position-only
+// vertex merging and default tangents are BANNED; gate FAILS them.
+export const PIPELINE_LAW = {
+  locked: true, ownerInstructionRequired: true, permanent: true,
+  lodTool: 'meshoptimizer simplify_with_attributes LOCK_BORDER',
+  tangentTool: 'source-or-mikktspace',
+  format: 'glTF 2.0 standard',
+  banned: ['handtooled-vertex-cluster-decimator','position-only-vertex-merge',
+           'default-tangent','per-vertex-texture-sampling','flat-shading-proof'],
+  breakingExporter: 'hand-tooled proof exporter legacy cluster decimator + default tangent (ours); source/Tripo exporter, decrypter and importer measured clean',
 };
 export function assertQuality(m) {
   const fail = (msg) => { throw new Error('QUALITY GATE FAIL: ' + msg); };
@@ -80,5 +100,11 @@ export function assertQuality(m) {
     fail(`cross-seam merges ${m.crossSeamMerges} > 0 (hemisphere-line defect)`);
   if (m.tangentSource === 'default') fail('default tangent banned; source or MikkTSpace-computed required');
   if (m.trilinearMips === false) fail('trilinear mip sampling required');
+  if (m.decimator && PIPELINE_LAW.banned.includes(m.decimator))
+    fail('banned hand-tooled decimator: ' + m.decimator + '; use ' + PIPELINE_LAW.lodTool);
+  if (m.lodTool && m.lodTool !== PIPELINE_LAW.lodTool)
+    fail('LOD tool must be ' + PIPELINE_LAW.lodTool + ', got ' + m.lodTool);
+  if (m.tangentTool && !['source','mikktspace','source-or-mikktspace'].includes(m.tangentTool))
+    fail('tangent tool must be source/MikkTSpace, got ' + m.tangentTool);
   return true;
 }

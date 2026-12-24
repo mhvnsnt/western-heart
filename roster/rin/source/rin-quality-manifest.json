@@ -1,7 +1,7 @@
 {
  "character": "rin",
  "approvedCandidate": true,
- "bake": "quality-manifest-v2+hash-gate into approved model package; approved GLB byte-identical, no seam-broken LOD baked",
+ "bake": "quality-manifest-v3+hash-gate into approved model package; approved GLB byte-identical, permanent seam/pipeline lock, never go back to broken pipeline",
  "sourceGlb": "rin-approved-combined.glb",
  "sourceBytes": 218139932,
  "sourceSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
@@ -60,13 +60,35 @@
  },
  "runtimeEffectsBaked": false,
  "note": "ooze/aura runtime attachable, never baked. Approved base GLB byte-identical; LOD/manifest package additive.",
- "version": 2,
- "supersedes": "v1 bad seam-broken LOD bake claim removed (owner 2026-12-24)",
+ "version": 3,
+ "supersedes": "v2/v1 seam-broken LOD bake claims removed (owner 2026-12-24); legacy position-only cluster decimator banned permanently",
  "seamLaw": {
   "seamAwareDecimation": true,
   "crossSeamMergesMax": 0,
-  "tangentSource": "source (Rin) / MikkTSpace-computed (Zui, GLB has no TANGENT)",
+  "tangentSource": "source (Rin TANGENT present, measured) / MikkTSpace (Zui, GLB has no TANGENT)",
   "trilinearMips": true,
-  "lodMethod": "meshoptimizer simplify_with_attributes UV/normal/tangent LOCK_BORDER"
+  "lodMethod": "meshoptimizer simplify_with_attributes UV/normal/tangent LOCK_BORDER",
+  "rinProofLod": {
+   "srcTris": 4933239,
+   "proofTris": 649999,
+   "simplifyError": 0.00015537033323198557,
+   "crossSeamMerges": 0
+  },
+  "permanent": true,
+  "ownerInstructionRequired": true
+ },
+ "pipelineLaw": {
+  "lodTool": "meshoptimizer simplify_with_attributes LOCK_BORDER",
+  "tangentTool": "source-or-mikktspace",
+  "format": "glTF 2.0 standard",
+  "banned": [
+   "handtooled-vertex-cluster-decimator",
+   "position-only-vertex-merge",
+   "default-tangent",
+   "per-vertex-texture-sampling",
+   "flat-shading-proof"
+  ],
+  "breakingExporter": "our hand-tooled proof exporter legacy cluster decimator + default tangent; source/Tripo exporter, decrypter, importer measured clean",
+  "gate": "assertQuality FAILS banned pipeline (game/js/quality-lock.js PIPELINE_LAW)"
  }
 }
