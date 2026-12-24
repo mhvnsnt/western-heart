@@ -29,6 +29,15 @@ export const QUALITY_FLOOR = {
   ssaaMin: 2,               // supersampling or engine MSAA equivalent
   pointSplat: false,
   cardImage: false,
+  // Seam law (owner 2026-12-24 black hemisphere line / texture squares):
+  // decimation/LOD must be UV-seam-aware (cluster key includes UV cell +
+  // normal octant + tangent sign; cross-seam merges = 0, gate FAILS else),
+  // tangents must be source or MikkTSpace-computed from UV gradients
+  // (never a default +X tangent), mip sampling trilinear.
+  seamAwareDecimation: true,
+  crossSeamMergesMax: 0,
+  tangentSource: 'source-or-mikktspace-computed',
+  trilinearMips: true,
   // In-engine GPU route is the runtime target; software proof is labelled
   // not in-engine and must still meet every floor above.
   runtimeRoute: 'in-engine-gpu',
@@ -48,7 +57,7 @@ export function lodForScreenHeight(px) {
 }
 // Bake registry: approved package bake vs manifest/runtime-only.
 export const BAKE_REGISTRY = {
-  rin: { approvedCandidate: true, bake: 'lod-chain+quality-manifest+hash-gate',
+  rin: { approvedCandidate: true, bake: 'quality-manifest-v2+hash-gate (seam-aware LOD spec; bad seam-broken LOD bake superseded/removed)',
          manifest: 'roster/rin/source/rin-quality-manifest.json' },
   zui: { approvedCandidate: false, bake: 'manifest+runtime-lock-only',
          manifest: 'roster/zui/source/zui-quality-manifest.json',
@@ -66,5 +75,10 @@ export function assertQuality(m) {
     if (!m[k]) fail(k + ' required');
   if (m.pointSplat) fail('point-splat proof banned');
   if (m.cardImage) fail('card-image proof banned');
+  if (m.seamAwareDecimation === false) fail('seam-aware decimation required');
+  if ((m.crossSeamMerges ?? 0) > QUALITY_FLOOR.crossSeamMergesMax)
+    fail(`cross-seam merges ${m.crossSeamMerges} > 0 (hemisphere-line defect)`);
+  if (m.tangentSource === 'default') fail('default tangent banned; source or MikkTSpace-computed required');
+  if (m.trilinearMips === false) fail('trilinear mip sampling required');
   return true;
 }

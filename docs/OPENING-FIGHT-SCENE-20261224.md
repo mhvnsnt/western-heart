@@ -85,3 +85,27 @@ SSAA 2x, Rin 396,061 / Zui 385,516 proof tris, same timing/camera lock
 capture remains owed and is the runtime route in the lock.
 
 — Muse Cape
+
+## Seam fix: Zui only, Rin preserved (owner correction 2026-12-24)
+Owner: Rin full quality no issues in referenced video, Zui only issues;
+interim fix messed Rin up, restore Rin, fix Zui. **Diagnosis (Zui):**
+Zui GLB has no TANGENT attribute and the proof defaulted tangent +X for
+every vertex (normal map lit wrong across a hemisphere), and
+position-only vertex-cluster decimation merged UV-seam duplicates so
+triangles interpolated across the texture atlas (black hemisphere line,
+texture squares). Source GLB/textures clean. **Fix:** MikkTSpace-style
+tangents computed from UV gradients; meshoptimizer
+simplify_with_attributes (UV/normal/tangent weighted, LOCK_BORDER)
+1,992,010 -> 519,999 tris, simplify error 0.000712, indices reference
+original vertices so cross-seam merges 0; trilinear mips; per-pixel PBR
+4096 base/normal/ORM, SSAA 2x, GGX/fresnel/ACES key/fill/rim
+(Tekken 8-level lighting lock in quality-lock.js seam law + gate).
+**Rin:** approved base byte-identical, prior proof pipeline restored
+exactly (396,061 proof tris), untouched. **Bad bake removed:** v1
+quality-manifest LOD bake claim from seam-broken proof superseded by
+v2 manifests, approved-only (Rin package manifest+hash gate; Zui
+manifest/runtime lock only, no model bake). Zoom crops
+zoom-zui-head/body + zoom-rin-head in proof. Software raster labelled
+not in-engine; in-engine GPU capture + owner eye verdict owed.
+
+— Muse Cape

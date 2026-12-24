@@ -22,7 +22,7 @@
  "rin_src_tris": 4972983,
  "rin_proof_tris": 396061,
  "zui_src_tris": 1992010,
- "zui_proof_tris": 385516,
+ "zui_proof_tris": 519999,
  "timing_camera": {
   "owner_question": "why sped 2s vs last 13s, camera angles changed",
   "root_cause": "clean-mesh proof script only: prior clean proof rendered 18 static-cut frames at 9fps (2.000s, 960x540, shots establishing/otsP1/otsP2/fight, no interpolation, lowAngle/orbit/cuP1/cuP2 dropped) instead of restoring the approved beat list when swapping point-splat for solid mesh. Game JS beats/shots were NOT changed (openingFor beats total 14.0s, same 8 shots).",
@@ -130,5 +130,23 @@
   },
   "lock": "No silent timing/camera change. Beat durations, shot endpoints, interpolation, cards/dialogue/QTE/step-in are locked in game JS + test; change only on explicit owner instruction."
  },
- "note": "proof LOD vertex-clustered at/above quality floor for raster only; source GLB topology untouched; software raster labelled not in-engine; in-engine GPU capture owed"
+ "seamfix": {
+  "owner_correction": "Rin full quality no issues in referenced video, Zui only issues; Rin preserved/restored untouched (396061 proof tris, prior pipeline), Zui fixed. Interim seam-aware clustering messed Rin up (coarse cell cracks) and was discarded.",
+  "zui_diagnosis": "Zui GLB has NO TANGENT attribute; proof defaulted tangent=[1,0,0,1] every vertex -> normal map lit wrong hemisphere; plus position-only vertex-cluster decimation merged UV-seam duplicates (218094 cross-seam UV cells at coarse div) -> triangles interpolated across atlas, texture squares/hemisphere line. Source GLB/textures clean.",
+  "zui_fix": "MikkTSpace-style tangents computed from UV gradients; meshoptimizer simplify_with_attributes (UV/normal/tangent weighted, LOCK_BORDER) 1992010->519999 tris simplify_error 0.000712, indices reference original vertices, cross-seam merges 0; trilinear mip sampling lod bias -0.5; per-pixel PBR 4096 base/normal/ORM SSAA2x GGX/fresnel/ACES key/fill/rim.",
+  "rin": "approved base GLB byte-identical sha256 7c463ee8..., prior proof pipeline restored exactly 396061 tris, untouched",
+  "bad_bake": "prior quality manifest LOD bake claim from seam-broken proof superseded/removed; v2 manifest approved-only: Rin package manifest+hash gate, Zui manifest/runtime lock only no model bake",
+  "zui_audit": [
+   {
+    "src_tris": 1992010,
+    "tangent_source": "computed-mikktspace-uv-gradient",
+    "method": "meshoptimizer simplify_with_attributes uv/normal/tangent LOCK_BORDER",
+    "old_position_only_cross_seam_uv_cells": null,
+    "new_seam_aware_cross_seam_uv_cells": 0,
+    "simplify_error": 0.0007117658969946206,
+    "proof_tris": 519999
+   }
+  ]
+ },
+ "note": "proof LOD seam-aware vertex-clustered at/above quality floor for raster only; source GLB topology untouched; software raster labelled not in-engine; in-engine GPU capture owed"
 }

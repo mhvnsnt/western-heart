@@ -11,7 +11,7 @@ assert.equal(lodForScreenHeight(360).lod, 2);
 assert.equal(lodForScreenHeight(100).lod, 3);
 // Rin approved candidate: bake; Zui not approved: manifest/runtime only.
 assert.equal(BAKE_REGISTRY.rin.approvedCandidate, true);
-assert.match(BAKE_REGISTRY.rin.bake, /lod-chain/);
+assert.match(BAKE_REGISTRY.rin.bake, /quality-manifest-v2/);
 assert.equal(BAKE_REGISTRY.zui.approvedCandidate, false);
 assert.match(BAKE_REGISTRY.zui.bake, /manifest\+runtime-lock-only/);
 // Gate passes at floor, fails on the exact degraded proof that dropped.
@@ -23,5 +23,12 @@ assert.throws(() => assertQuality({ ...good, proofTrisPerFighter: 32180 }), /QUA
 assert.throws(() => assertQuality({ ...good, texturePx: 1024 }), /QUALITY GATE FAIL/);
 assert.throws(() => assertQuality({ ...good, normalMap: false }), /QUALITY GATE FAIL/);
 assert.throws(() => assertQuality({ ...good, pointSplat: true }), /QUALITY GATE FAIL/);
+// Seam law: hemisphere-line defect must FAIL the gate.
+assert.equal(QUALITY_FLOOR.seamAwareDecimation, true);
+assert.equal(QUALITY_FLOOR.crossSeamMergesMax, 0);
+assert.throws(() => assertQuality({ ...good, crossSeamMerges: 1 }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, seamAwareDecimation: false }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, tangentSource: 'default' }), /QUALITY GATE FAIL/);
+assert.throws(() => assertQuality({ ...good, trilinearMips: false }), /QUALITY GATE FAIL/);
 console.log('quality-lock PASS floor', QUALITY_FLOOR.proofTrisPerFighterMin,
   'tris/fighter', QUALITY_FLOOR.texturePx + 'px textures, bake rin only');

@@ -58,5 +58,19 @@
   "locked": true,
   "ownerInstructionRequired": true
  },
- "runtimeEffectsBaked": false
+ "runtimeEffectsBaked": false,
+ "version": 2,
+ "supersedes": "v1 bad seam-broken LOD bake claim removed (owner 2026-12-24)",
+ "seamLaw": {
+  "seamAwareDecimation": true,
+  "crossSeamMergesMax": 0,
+  "tangentSource": "source (Rin) / MikkTSpace-computed (Zui, GLB has no TANGENT)",
+  "trilinearMips": true,
+  "lodMethod": "meshoptimizer simplify_with_attributes UV/normal/tangent LOCK_BORDER"
+ },
+ "zuiSeamFix": {
+  "proofTris": 519999,
+  "simplifyError": 0.0007117658969946206,
+  "crossSeamMerges": 0
+ }
 }
