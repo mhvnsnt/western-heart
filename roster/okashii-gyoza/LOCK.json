@@ -795,7 +795,10 @@
   "never drop finger joints or reweight waist to legs",
   "tintStrength stays 0",
   "single clean attire stays default",
-  "never reintroduce shoulder/chest weight above the jaw (head twist, Dec24)"
+  "never reintroduce shoulder/chest weight above the jaw (head twist, Dec24)",
+  "never build face/blink/talk on pre-headfix base 1af90e50 (UNUSED_DO_NOT_USE Dec24)",
+  "third eye is real geometry with own slower delayed blink; never let it disappear (Dec24)",
+  "PR2139 UNUSED_DO_NOT_USE, never merge (owner rejected Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -838,5 +841,35 @@
    "panel": "proof/okashii-headfix-dec24/panel.png sha256 3d38863373268b2429f164f13112f6d54abb30db944ef82e6d4166b0fcd330c5",
    "video": "proof/okashii-headfix-dec24/headfix.mp4 sha256 dbf8374d0b622567999d43b71571f3ae40d8cbd1517fe6d34403522e35b3decb"
   }
- }
+ },
+ "blink_talk_rebuild_dec24": {
+  "base": "PR2140 headfix model sha256 e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "model_sha256": "ecc0634c1dc4f598b9dd673bee5688f38c2dd69ac3745e59246c3b3093d82cc2",
+  "model_bytes": 35079360,
+  "third_eye": "real GNM geometry GNM_EYE_3/SOCKET_3/LID_3 at (-0.001,1.640,0.065), blink_3 morph",
+  "timing": "lower period 2.0s peaks 0.60/2.60/4.60/6.60 together; third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; 8s blink_talk clip",
+  "gates": "skull/outside-jaw weights identical to headfix (diff 0.0), boundary delta +89 aperture edges, nonmanifold 0, weights accessor 3059=161x19",
+  "proof": {
+   "strip": "proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png sha256 9d21045e520177a2900087755d41f5a25960d12c7479fc8a5addf1b9cf21760f",
+   "video": "proof/okashii-blink-talk-rebuild-dec24/okashii_blink_talk_rebuild.mp4 sha256 9b3923e0bfc65b53719eedcd7ec7216249ddef83449f064ecd3a5a7a63f45148"
+  },
+  "owner_verdict": "pending"
+ },
+ "UNUSED_DO_NOT_USE": [
+  {
+   "what": "PR #2139 lane/okashii-face-gnm-20261224 blink/talk model+proof",
+   "why": "owner REJECTED Dec24: low-quality topology, third eye disappeared, pre-headfix base, flat vertex-color proof",
+   "locked": "2026-12-24 by blink/talk rebuild on headfix"
+  },
+  {
+   "what": "pre-headfix base model sha256 1af90e50d420068cb1e8790e382affdafa31e26058e12664b2d1591cc589e3ec as face base",
+   "why": "superseded by approved headfix e4f2459f (PR2140)",
+   "locked": "2026-12-24"
+  },
+  {
+   "what": "flat vertex-color proof renderer for owner proof",
+   "why": "erased painted third eye; approved textured rasterizer only",
+   "locked": "2026-12-24"
+  }
+ ]
 }
