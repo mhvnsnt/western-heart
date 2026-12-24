@@ -67,3 +67,9 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - FIX: solid per-pixel perspective-correct UV rasterizer, bilinear full 4K texture, smooth normals, z-buffer, 2x SSAA, contact shadow, arena backdrop, NO text in video or panel. 1280x720 30fps 251 frames Feng neutral/walk/dash/sidestep/light/medium/heavy/stance. Model bytes unchanged from #2110, 53 joints Feng bank.
 - Doc `docs/OKASHII-CLEAN-RENDER-DEC24.md`, proof `proof/okashii-clean-dec24/` (mp4/panel/audit). In-engine gate still owed (execution-risk checkout, owner fresh yes). Counts unchanged pending owner eye. [skip netlify], 0 deletions.
 - CROSS-MODEL: never point-splat/flat-centroid proof again; solid textured render is the proof standard.
+
+## 2026-12-24 — Okashii Gyoza baked-in lock + fingers/hands proof (stacked on #2130)
+- OWNER: what is baked into the model so no regress; fingers/hands moving rigged source skeleton proof closeups video.
+- LOCK: `roster/okashii-gyoza/LOCK.json` + gate `tools/gate_okashii_lock.py` (79 checks ALL PASS) + doc `docs/OKASHII-LOCK-DEC24.md`. Model sha256 1af90e50, 158,666v/285,002t, welded boundary/nonmanifold 0, UV 0..1 no transform, 3x4096 PBR, 53 joints incl 30 fingers, waist Hips/Spine dominant, crack 0mm, Feng 161 moves/19 t7_fen clips, capsule collision, selectable tint 0 single clean attire, molecule alternate OFF (was proof renderer only).
+- FINGERS: rigged+weighted, curl test 90deg/phalanx moves 6,519 verts mean 27.9mm, panel/video closeups `proof/okashii-lock-dec24/`. HONEST GAP: t7_fen clips 21 bones ZERO finger channels, fingers ride hands open in game until finger bank wired; hands travel light R1.20m/medium R3.21m/heavy R3.08m.
+- Stack #2092>#2110>#2130>lock, NOT on main yet. [skip netlify], 0 deletions. — Muse Fringe
