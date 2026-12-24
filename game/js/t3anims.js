@@ -2591,7 +2591,14 @@ function _targetLinePitch(rig, clip, THREE) {
     for (let i = 0; i < chain.length; i++) {
       const bn = chain[i], vals = tracks[bn.uuid];
       const q = vals ? new THREE.Quaternion(vals[f * 4], vals[f * 4 + 1], vals[f * 4 + 2], vals[f * 4 + 3]) : locQuat[bn.uuid];
-      if (i === 0) { Wq[bn.uuid] = q; Wp[bn.uuid] = rig.rest(bn).pos.clone(); }
+      // Hips track is LOCAL to its parent: on rigs whose hips parent is
+      // rotated in model space (Megami/Parvati: master -90° X above Hips)
+      // treating the local as world mis-measures the pitch by that
+      // rotation and the counter-pitch folded her torso horizontal
+      // (2026-12-24 Megami lane). Compose the parent's model-space rest
+      // rotation first; identity-parent rigs are unchanged.
+      if (i === 0) { const pq = bn.parent ? rig.rest(bn.parent).quat : null;
+        Wq[bn.uuid] = pq ? pq.clone().multiply(q) : q; Wp[bn.uuid] = rig.rest(bn).pos.clone(); }
       else {
         const par = chain[i - 1];
         Wq[bn.uuid] = Wq[par.uuid].clone().multiply(q);
