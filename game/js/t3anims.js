@@ -2244,6 +2244,7 @@ function targetPosed(rig, W, want) {
    ============================================================ */
 export const RETARGET_PROFILES = {
   chatur: {
+    ankleFrameCorr: true, // ogre bank ankle frame constant (2026-12-23 Chatur rebuild lane)
     chestAnchor: 'Chest',
     secondaryChains: [
       { id: 'arms2L', side: 'Left', bones: { Arm: 'DEF-upper_arm.L.002', ForeArm: 'DEF-forearm.L.002', Hand: 'DEF-hand.L.001' } },
@@ -2440,6 +2441,39 @@ const ARM_CORR_SHOULDER_MIN_DEG = 25;
 const ARM_CORR_JOINTS = ['LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand',
   'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'];
 const ARM_CHAIN = ['Shoulder', 'Arm', 'ForeArm', 'Hand']; // top-down per side
+function estimateAnkleCorr(skel, stanceClip, THREE) {
+  const raw = stanceClip && stanceClip.userData && stanceClip.userData.raw;
+  if (!raw || !raw.rot) return undefined;
+  const src = sourceInfo(skel, THREE);
+  if (!src || !src.par) return null;
+  const out = {};
+  for (const side of ['Left', 'Right']) {
+    const G = {}; let sx = 0, sy = 0, sz = 0, sw = 0, samples = 0, ref = null;
+    let n = 0;
+    for (const j of src.order) if (raw.rot[j] && raw.rot[j].length > n) n = raw.rot[j].length;
+    for (let f = 0; f < n; f++) {
+      for (const j of src.order) {
+        const q = G[j] || (G[j] = new THREE.Quaternion());
+        const r = raw.rot[j];
+        if (r && r.length) { const v = r[Math.min(f, r.length - 1)]; q.set(v[0], v[1], v[2], v[3]); } else q.identity();
+        const pp = src.par[j];
+        if (pp && G[pp]) q.premultiply(G[pp]);
+      }
+      if (!G[side + 'Leg'] || !G[side + 'Foot']) continue;
+      const rel = G[side + 'Leg'].clone().invert().multiply(G[side + 'Foot']);
+      if (!ref) ref = rel;
+      const sgn = (rel.x * ref.x + rel.y * ref.y + rel.z * ref.z + rel.w * ref.w) < 0 ? -1 : 1;
+      sx += sgn * rel.x; sy += sgn * rel.y; sz += sgn * rel.z; sw += sgn * rel.w; samples++;
+    }
+    if (samples < 8) return undefined;
+    const len = Math.hypot(sx, sy, sz, sw);
+    if (!(len > 1e-9)) continue;
+    const off = new THREE.Quaternion(sx / len, sy / len, sz / len, sw / len);
+    const deg = 2 * Math.acos(Math.min(1, Math.abs(off.w))) * 180 / Math.PI;
+    if (deg >= 20) out[side] = off;
+  }
+  return Object.keys(out).length ? out : null;
+}
 function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDeg) {
   // Returns undefined when the stance data needed is not in this
   // call (defer), null when the (bank, rig) pair measures clean,
@@ -2868,6 +2902,11 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     }
   }
   const headCorrInv = (skel._headCorr && _layerOn('head')) ? skel._headCorr.clone().invert() : null;
+  let ankleCorr = null;
+  if (profile && profile.ankleFrameCorr && _layerOn('ankle') && t3Clips.stance) {
+    if (skel._ankleCorr === undefined) skel._ankleCorr = estimateAnkleCorr(skel, t3Clips.stance, THREE);
+    ankleCorr = skel._ankleCorr || null;
+  }
   const rig = (cached && cached.rig) || analyzeRig(model, THREE, profile);
   if (!rig) { perModel.set(bankId, null); return null; }
   const src = sourceInfo(skel, THREE);
@@ -3110,6 +3149,18 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
           if (!q || !gl || !gf) continue;
           tmpQ.copy(gl).invert().multiply(gf);              // L
           tmpQ.premultiply(q).multiply(tmpQ2.copy(q).invert()); // Q L Q^-1
+          gf.copy(gl).multiply(tmpQ);
+        }
+      }
+      // ANKLE-FRAME NORMALIZATION (profile opt-in, see
+      // estimateAnkleCorr): remove the bank's measured ankle frame
+      // constant in the shin frame, every clip.
+      if (ankleCorr) {
+        for (const s of ['Left', 'Right']) {
+          const off = ankleCorr[s], gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!off || !gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);
+          tmpQ.premultiply(tmpQ2.copy(off).invert());
           gf.copy(gl).multiply(tmpQ);
         }
       }
