@@ -806,7 +806,10 @@
   "painted iris/sclera under lid is not skin: relocate to nearest exact source skin texel (Dec24)",
   "teeth/tongue/cavity seated behind lips, upper skull lower jaw, visible mouth-open (Dec24)",
   "bottom two eyes perfect Dec24, never touch in third-eye fixes",
-  "third eye recess few units center-weighted, rim seat exact, clean junction triangles (Dec24)"
+  "third eye recess few units center-weighted, rim seat exact, clean junction triangles (Dec24)",
+  "bottom two eyes PERFECTED BAKED Dec24, array-identical, never touch",
+  "third-eye lid is original forehead skin line moving (skin blink_3), procedural lid backing only, never disconnected oval (Dec24)",
+  "top eye maybe 3 shades darker: show before darker, owner decides (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -893,6 +896,11 @@
    "what": "PR #2147 eyes3 e0c5f092 third-eye seating",
    "why": "owner Dec24 11:09 CST: top eye bulging a little, clipping eyelid edge, little mesh triangles where eyelid meets eye; bottom two perfect do not touch",
    "locked": "2026-12-24 eyes4 recess"
+  },
+  {
+   "what": "PR #2148 eyes4 62918427 third-eye procedural lid + mouth seating",
+   "why": "owner Dec24 11:52 CST: procedural eyelid disconnected, original forehead eyelid line not moving; mouth lips/teeth clipping",
+   "locked": "2026-12-24 eyes5 original-lid"
   }
  ],
  "eyes_refit_dec24": {
@@ -933,6 +941,14 @@
   "fix": "third eye only: globe+socket center-weighted recess 1.4mm (rim seat exact), socket rim tuck 0.8mm, eye top rim tuck 0.8mm, lid lower band +0.8mm fwd, closed lid recess 0.8mm, rim-band smoothing, 3 coarse forehead skin verts tucked z-2.0/y+0.3mm behind eye top (triangle peaks gone)",
   "unchanged": "bottom two eyes perfect untouched, lip/teeth/tongue/cavity, exact source texture lids, timing lower2.0s third4.0s delay0.45, materials/animation identical (gates.json)",
   "proof": "proof/okashii-eyes4-recess-dec24/ before-after strip+zoom+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes5_origlid_dec24": {
+  "model_sha256": "88a3682a1d2dff089e22d2bba67b5f2c43c64dab554a31e224df9daa83879ae7",
+  "model_bytes": 37387260,
+  "fix": "original forehead skin blink_3 morph: eyelid line center y1651.0 travels down 16.5mm fwd 7.5mm over globe feathered brow/sides; LID_3 compressed 20.8->9.37mm crease backing only; mouth teeth/gums/tongue/sock reseated recessed smoothed darkened, lip slab edges tucked 2.2mm, no teeth peek/clip rest",
+  "unchanged": "bottom two eyes PERFECTED BAKED array-identical (gates bottom_all_identical), skin rest identical, timing lower2.0s third4.0s delay0.45, materials/animation identical, top-eye darkness unchanged show-before-darker",
+  "proof": "proof/okashii-eyes5-origlid-dec24/ panel+before-after+video+gates",
   "owner_verdict": "pending"
  }
 }
