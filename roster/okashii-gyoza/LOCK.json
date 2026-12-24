@@ -871,5 +871,18 @@
    "why": "erased painted third eye; approved textured rasterizer only",
    "locked": "2026-12-24"
   }
- ]
+ ],
+ "eyes_refit_dec24": {
+  "base": "PR2140 headfix model sha256 e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "model_sha256": "fe56c92cc3d1fc9ec9b11a4c2174ceb9f9096728ebf140860a45fb63bde1ec8d",
+  "model_bytes": 34965944,
+  "third_eye": "real GNM geometry GNM_EYE_3/SOCKET_3/LID_3 at (-0.001,1.640,0.065), blink_3 morph",
+  "timing": "lower period 2.0s peaks 0.60/2.60/4.60/6.60 together; third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; 8s blink_talk clip",
+  "gates": "skull/outside-jaw weights identical to headfix (diff 0.0), boundary delta +89 aperture edges, nonmanifold 0, weights accessor 3059=161x19",
+  "proof": {
+   "strip": "proof/okashii-eyes-refit-dec24/frame_strip_timing.png sha256 56d50705824accd601a3054cfa2a89cee7ef7a12d97aa214f69fd8bbbb80543d",
+   "video": "proof/okashii-eyes-refit-dec24/okashii_eyes_refit.mp4 sha256 6b1ca26687c5afcc982bba8d56fdc00ae6f9b4d6f2bb1565371ccec0541f747a"
+  },
+  "owner_verdict": "pending"
+ }
 }
