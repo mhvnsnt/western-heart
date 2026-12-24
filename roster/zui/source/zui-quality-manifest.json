@@ -1,0 +1,62 @@
+{
+ "character": "zui",
+ "approvedCandidate": false,
+ "bake": "manifest+runtime-lock-only (no model bake until owner approves bake candidate)",
+ "sourceGlb": "zui.glb",
+ "sourceBytes": 31721680,
+ "sourceSha256": "471ebf9c98406206d5a6f6ca81310d4f8cefcc55ca2be9ea8084afa9e5281b57",
+ "sourceTris": 1992010,
+ "textures": {
+  "base": 4096,
+  "normal": 4096,
+  "orm": 4096,
+  "mips": [
+   4096,
+   2048,
+   1024,
+   512,
+   256,
+   128
+  ]
+ },
+ "lodChain": [
+  {
+   "lod": 0,
+   "targetTris": null,
+   "note": "source topology untouched"
+  },
+  {
+   "lod": 1,
+   "targetTris": 420000,
+   "minScreenHeightPx": 540,
+   "note": "close-up/opening/cutscene"
+  },
+  {
+   "lod": 2,
+   "targetTris": 150000,
+   "minScreenHeightPx": 270,
+   "note": "fight framing"
+  },
+  {
+   "lod": 3,
+   "targetTris": 50000,
+   "minScreenHeightPx": 0,
+   "note": "far/background only"
+  }
+ ],
+ "qualityFloor": {
+  "proofTrisPerFighterMin": 350000,
+  "texturePx": 4096,
+  "mipChain": true,
+  "normalMap": true,
+  "ormMap": true,
+  "perPixelInterpolation": true,
+  "ssaaMin": 2,
+  "pointSplat": false,
+  "cardImage": false,
+  "runtimeRoute": "in-engine-gpu",
+  "locked": true,
+  "ownerInstructionRequired": true
+ },
+ "runtimeEffectsBaked": false
+}

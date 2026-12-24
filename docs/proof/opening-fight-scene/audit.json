@@ -1,12 +1,28 @@
 {
- "render": "solid triangle mesh, PBR basecolor + normal diffuse/spec, z-buffer depth",
+ "render": "solid triangle mesh, per-pixel PBR base/normal/ORM 4096+mips, TBN, GGX/fresnel/ACES, SSAA2x, z-buffer",
+ "quality_drop_diagnosis": {
+  "cause": "proof script only: vertex-cluster decimation Rin 4972983->32180 tris (0.65%), Zui 1992010->28272 (1.42%); 4096 textures downscaled to 1024 and sampled per-vertex; flat per-triangle colour/normal; normal+ORM maps ignored; no mip/AA; flat ambient lighting",
+  "source_glb_changed": false,
+  "game_changed": false,
+  "tekken_how": "fixed LOD chain baked per character (LOD0 source, screen-size LOD selection), full-res textures+mips streamed, never decimate below screen coverage; quality budgets gated in build, regression fails build",
+  "lock": "QUALITY_FLOOR gate in proof script + game/js/quality-lock.js runtime lock; below-floor proof/render FAILS, owner instruction required to change floor"
+ },
+ "quality_floor": {
+  "proof_tris_per_fighter_min": 350000,
+  "texture_px": 4096,
+  "ssaa_min": 2,
+  "per_pixel_interpolation": true,
+  "normal_map": true,
+  "orm_map": true,
+  "mip_chain": true
+ },
  "point_splat": false,
  "card_image": false,
  "t_pose": false,
  "rin_src_tris": 4972983,
- "rin_proof_tris": 32180,
+ "rin_proof_tris": 396061,
  "zui_src_tris": 1992010,
- "zui_proof_tris": 28272,
+ "zui_proof_tris": 385516,
  "timing_camera": {
   "owner_question": "why sped 2s vs last 13s, camera angles changed",
   "root_cause": "clean-mesh proof script only: prior clean proof rendered 18 static-cut frames at 9fps (2.000s, 960x540, shots establishing/otsP1/otsP2/fight, no interpolation, lowAngle/orbit/cuP1/cuP2 dropped) instead of restoring the approved beat list when swapping point-splat for solid mesh. Game JS beats/shots were NOT changed (openingFor beats total 14.0s, same 8 shots).",
@@ -114,5 +130,5 @@
   },
   "lock": "No silent timing/camera change. Beat durations, shot endpoints, interpolation, cards/dialogue/QTE/step-in are locked in game JS + test; change only on explicit owner instruction."
  },
- "note": "proof mesh vertex-cluster decimated for raster only; source GLB topology untouched; software raster labelled not in-engine"
+ "note": "proof LOD vertex-clustered at/above quality floor for raster only; source GLB topology untouched; software raster labelled not in-engine; in-engine GPU capture owed"
 }

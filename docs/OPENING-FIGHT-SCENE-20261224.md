@@ -50,3 +50,38 @@ No silent timing/camera change in game or proof; change only on explicit
 owner instruction.
 
 — Muse Cape
+
+## Quality drop diagnosis + quality lock (owner 2026-12-24)
+Owner: why did their quality drop? How does Tekken quality never drop, how
+keep it from happening, restore source quality, never drop, lock, bake?
+**Cause (proof script only):** the clean-mesh proof vertex-cluster decimated
+Rin 4,972,983 -> 32,180 tris (0.65%) and Zui 1,992,010 -> 28,272 (1.42%),
+downscaled 4096 textures to 1024 and sampled them per-vertex, flat
+per-triangle colour/normal, normal+ORM maps ignored, no mip/AA, flat
+ambient. Source GLBs and game code were unchanged — the models never
+dropped, the proof render did.
+**How Tekken never drops:** fixed baked LOD chain per character (LOD0
+source topology, lower LODs baked once with measured error), full-res
+textures + mip chains streamed, LOD selected by screen size so projected
+error stays sub-pixel, and build budgets gated — quality is a pipeline
+floor, not a per-proof choice.
+**Lock implemented:** `game/js/quality-lock.js` QUALITY_FLOOR +
+`assertQuality()` gate (proof >=350k tris/fighter close-up, 4096
+base/normal/ORM, mip chain, per-pixel interpolation, SSAA>=2, no
+point-splat/card) + LOD_CHAIN + bake registry; test
+`game/tests/quality-lock.test.mjs` PASS and fails on the exact degraded
+32,180-tri/1024px proof. Proof script enforces the same floor and exits
+FAIL below it. Floor changes need explicit owner instruction.
+**Bake:** LOD chain + quality manifest/hash gate baked into the approved
+model package only — Rin (approved candidate)
+`roster/rin/source/rin-quality-manifest.json` (source sha256 7c463ee8...,
+approved GLB byte-identical, additive package). Zui is not an approved
+bake candidate: `roster/zui/source/zui-quality-manifest.json`
+manifest/runtime-lock only, no model bake. Runtime ooze/aura never baked.
+**Restored proof:** per-pixel perspective-correct PBR, full 4096
+base/normal/ORM + mips bilinear, TBN normal mapping, GGX/fresnel/ACES,
+SSAA 2x, Rin 396,061 / Zui 385,516 proof tris, same timing/camera lock
+166f/12fps/13.833s. Software raster labelled not in-engine; in-engine GPU
+capture remains owed and is the runtime route in the lock.
+
+— Muse Cape

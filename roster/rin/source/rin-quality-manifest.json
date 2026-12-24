@@ -1,0 +1,63 @@
+{
+ "character": "rin",
+ "approvedCandidate": true,
+ "bake": "lod-chain+quality-manifest+hash-gate into approved model package",
+ "sourceGlb": "rin-approved-combined.glb",
+ "sourceBytes": 218139932,
+ "sourceSha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "sourceTris": 4972983,
+ "textures": {
+  "base": 4096,
+  "normal": 4096,
+  "orm": 4096,
+  "mips": [
+   4096,
+   2048,
+   1024,
+   512,
+   256,
+   128
+  ]
+ },
+ "lodChain": [
+  {
+   "lod": 0,
+   "targetTris": null,
+   "note": "source topology untouched"
+  },
+  {
+   "lod": 1,
+   "targetTris": 420000,
+   "minScreenHeightPx": 540,
+   "note": "close-up/opening/cutscene"
+  },
+  {
+   "lod": 2,
+   "targetTris": 150000,
+   "minScreenHeightPx": 270,
+   "note": "fight framing"
+  },
+  {
+   "lod": 3,
+   "targetTris": 50000,
+   "minScreenHeightPx": 0,
+   "note": "far/background only"
+  }
+ ],
+ "qualityFloor": {
+  "proofTrisPerFighterMin": 350000,
+  "texturePx": 4096,
+  "mipChain": true,
+  "normalMap": true,
+  "ormMap": true,
+  "perPixelInterpolation": true,
+  "ssaaMin": 2,
+  "pointSplat": false,
+  "cardImage": false,
+  "runtimeRoute": "in-engine-gpu",
+  "locked": true,
+  "ownerInstructionRequired": true
+ },
+ "runtimeEffectsBaked": false,
+ "note": "ooze/aura runtime attachable, never baked. Approved base GLB byte-identical; LOD/manifest package additive."
+}

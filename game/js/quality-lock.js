@@ -1,0 +1,70 @@
+/* Western Heart — QUALITY LOCK (owner 2026-12-24).
+   Owner: why did quality drop, how does Tekken quality never drop, how keep
+   it from happening, restore source quality, never drop, lock, bake?
+   Answer: Tekken ships a fixed baked LOD chain per character + full-res
+   textures with mip chains, selects LOD by screen size, and gates budgets
+   in build — quality is a floor enforced by the pipeline, not a per-proof
+   choice. Our drop was proof-script only (decimation/texture/flat shading);
+   source GLBs and game were unchanged.
+   Law: no proof/render/in-engine capture may go below QUALITY_FLOOR.
+   assertQuality() FAILS the build/proof instead of shipping degraded work.
+   Changing the floor needs an explicit owner instruction.
+   Bake rule (owner approved-only): LOD chain + quality manifest/hash gate
+   are baked into the APPROVED model package only (Rin approved candidate).
+   Not-approved models (e.g. Zui) get manifest/runtime lock only — no model
+   bake until owner approves them as bake candidates. Runtime effects
+   (ooze/aura/particles) are never baked.
+   — Muse Cape */
+export const QUALITY_FLOOR = {
+  locked: true,
+  ownerInstructionRequired: true,
+  // Proof/close-up render floor per fighter (source LOD0 stays full topology;
+  // LOD selection by screen size may never go below screen coverage).
+  proofTrisPerFighterMin: 350000,
+  texturePx: 4096,          // base/normal/ORM at source resolution
+  mipChain: true,           // full mip chain, bilinear/trilinear sampling
+  normalMap: true,
+  ormMap: true,             // metallic-roughness (G=rough, B=metal)
+  perPixelInterpolation: true, // no flat per-triangle colour/normal
+  ssaaMin: 2,               // supersampling or engine MSAA equivalent
+  pointSplat: false,
+  cardImage: false,
+  // In-engine GPU route is the runtime target; software proof is labelled
+  // not in-engine and must still meet every floor above.
+  runtimeRoute: 'in-engine-gpu',
+};
+// Baked LOD chain spec (Tekken method): LOD0 = source topology untouched,
+// lower LODs baked once with measured error, selected by screen height.
+// A LOD may only be used when its projected error is sub-pixel at that size.
+export const LOD_CHAIN = [
+  { lod: 0, targetTris: null, note: 'source topology, never decimated in place' },
+  { lod: 1, targetTris: 420000, minScreenHeightPx: 540, note: 'close-up / opening / cutscene' },
+  { lod: 2, targetTris: 150000, minScreenHeightPx: 270, note: 'fight framing' },
+  { lod: 3, targetTris: 50000, minScreenHeightPx: 0, note: 'far / crowd / background only' },
+];
+export function lodForScreenHeight(px) {
+  for (const l of LOD_CHAIN.slice(1)) if (px >= l.minScreenHeightPx) return l;
+  return LOD_CHAIN.at(-1);
+}
+// Bake registry: approved package bake vs manifest/runtime-only.
+export const BAKE_REGISTRY = {
+  rin: { approvedCandidate: true, bake: 'lod-chain+quality-manifest+hash-gate',
+         manifest: 'roster/rin/source/rin-quality-manifest.json' },
+  zui: { approvedCandidate: false, bake: 'manifest+runtime-lock-only',
+         manifest: 'roster/zui/source/zui-quality-manifest.json',
+         note: 'no model bake until owner approves Zui as bake candidate' },
+};
+export function assertQuality(m) {
+  const fail = (msg) => { throw new Error('QUALITY GATE FAIL: ' + msg); };
+  if (!m) fail('no measurement');
+  if (m.proofTrisPerFighter < QUALITY_FLOOR.proofTrisPerFighterMin)
+    fail(`proof tris/fighter ${m.proofTrisPerFighter} < floor ${QUALITY_FLOOR.proofTrisPerFighterMin}`);
+  if (m.texturePx < QUALITY_FLOOR.texturePx)
+    fail(`texture ${m.texturePx}px < floor ${QUALITY_FLOOR.texturePx}px`);
+  if (m.ssaa < QUALITY_FLOOR.ssaaMin) fail(`ssaa ${m.ssaa} < floor ${QUALITY_FLOOR.ssaaMin}`);
+  for (const k of ['mipChain', 'normalMap', 'ormMap', 'perPixelInterpolation'])
+    if (!m[k]) fail(k + ' required');
+  if (m.pointSplat) fail('point-splat proof banned');
+  if (m.cardImage) fail('card-image proof banned');
+  return true;
+}
