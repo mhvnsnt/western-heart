@@ -55,11 +55,16 @@ export function beatAt(t,s=RIN_ZUI_BASE_SCENE){
 // against the POSED parent world rotation, recursively top-down, with root
 // translation applied. Solving against the bind parent compounds error down
 // spine/chest/neck/arm chains (measured in audit.json) and twists the model.
-// Facing: model +Z forward -> yaw +90deg in proof space faces -X toward p1;
-// yaw 180 puts his back to camera. No per-frame renormalize (scale/ground
+// Facing (corrected 2026-12-24, owner eye: Rin correct, Zui facing away):
+// measured posed Zui torso/head forward ~= +Z (shoulder-axis cross up, head
+// local +Z, toe dir). Proof yaw convention yaw(pts,deg)=pts@R.T maps +Z ->
+// (sin deg,0,cos deg), so yaw +90 sent him +X AWAY from p1 (sign error in
+// the prior law/comment); yaw -90 faces -X toward p1. Rin yaw/placement
+// untouched. No per-frame renormalize (scale/ground
 // fixed from first pose). Weights audited clean (sum 1.0, 0 zero verts).
 export const RETARGET_LAW = {
   solveLocalAgainst:'posed-parent-world', recursiveTopDown:true,
   rootTranslation:true, perFrameRenormalize:false,
-  zuiForward:'+Z', zuiYawToFaceP1Deg:90,
+  zuiForward:'+Z', zuiYawToFaceP1Deg:-90, // yaw(deg) maps +Z->(sin,0,cos); -90 => -X toward p1
+  rinChanged:false,
 };
