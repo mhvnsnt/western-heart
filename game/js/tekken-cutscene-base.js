@@ -51,3 +51,15 @@ export function beatAt(t,s=RIN_ZUI_BASE_SCENE){
   let acc=0; for(const b of s.beats){ if(t<acc+b.dur) return {beat:b,f:(t-acc)/b.dur}; acc+=b.dur; }
   const b=s.beats[s.beats.length-1]; return {beat:b,f:1};
 }
+// Zui rig-fix law (2026-12-24): retarget local rotations MUST be solved
+// against the POSED parent world rotation, recursively top-down, with root
+// translation applied. Solving against the bind parent compounds error down
+// spine/chest/neck/arm chains (measured in audit.json) and twists the model.
+// Facing: model +Z forward -> yaw +90deg in proof space faces -X toward p1;
+// yaw 180 puts his back to camera. No per-frame renormalize (scale/ground
+// fixed from first pose). Weights audited clean (sum 1.0, 0 zero verts).
+export const RETARGET_LAW = {
+  solveLocalAgainst:'posed-parent-world', recursiveTopDown:true,
+  rootTranslation:true, perFrameRenormalize:false,
+  zuiForward:'+Z', zuiYawToFaceP1Deg:90,
+};

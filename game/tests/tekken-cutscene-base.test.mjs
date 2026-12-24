@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import {SHOTS,RIN_ZUI_BASE_SCENE,shotAt,beatAt,sceneDuration,HELD} from '../js/tekken-cutscene-base.js';
+import {SHOTS,RIN_ZUI_BASE_SCENE,shotAt,beatAt,sceneDuration,HELD,RETARGET_LAW} from '../js/tekken-cutscene-base.js';
 // facing each other, never both to screen
 assert.match(RIN_ZUI_BASE_SCENE.facing.p1,/toward p2/); assert.match(RIN_ZUI_BASE_SCENE.facing.p2,/toward p1/);
 // shot grammar coverage
@@ -15,4 +15,7 @@ assert.equal(RIN_ZUI_BASE_SCENE.beats.at(-1).control,true);
 assert.ok(sceneDuration()>12);
 assert.equal(beatAt(0).beat.id,'establishing');
 assert.equal(HELD.t8CutsceneClipBytes,0); // honest denominator
+assert.equal(RETARGET_LAW.solveLocalAgainst,'posed-parent-world');
+assert.equal(RETARGET_LAW.zuiYawToFaceP1Deg,90);
+assert.equal(RETARGET_LAW.perFrameRenormalize,false);
 console.log('tekken-cutscene-base PASS moved',moved,'dur',sceneDuration());
