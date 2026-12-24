@@ -1,0 +1,26 @@
+{
+ "method": "direct full-frame splat, no cropped rectangle/composite panel/alpha mask for Zui; one continuous background gradient",
+ "former_square": {
+  "x0": 782,
+  "x1": 1112,
+  "y0": 117,
+  "y1": 619
+ },
+ "edge_audits": [
+  {
+   "former_edge_x": 782,
+   "bg_rows": 431,
+   "max_cross_edge_diff": 0.0,
+   "mean_cross_edge_diff": 0.0,
+   "max_bg_vs_gradient_diff": 0.9986091794158511
+  },
+  {
+   "former_edge_x": 1112,
+   "bg_rows": 431,
+   "max_cross_edge_diff": 0.0,
+   "mean_cross_edge_diff": 0.0,
+   "max_bg_vs_gradient_diff": 0.9986091794158511
+  }
+ ],
+ "render": "software point-splat actual skinned Zui GLB + T7 Steve stance, Rin approved frames; not in-engine"
+}
