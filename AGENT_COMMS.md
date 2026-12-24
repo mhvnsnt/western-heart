@@ -60,3 +60,10 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - FIX: anatomical reweight (belly leg 0%, waist leg 3.4%), skeleton refit to geometry centres, topology repaired 158,666v/285,002t boundary 0 non-manifold 0, UV 0..1. Gate: waist area stance 0.98, crack 0.0mm all clips, arm p95 stance 1.46/elbow130 1.25. Residual heavy waist p95 2.34 sash/back, area preserved.
 - Doc `docs/OKASHII-WAIST-ARM-TOPOLOGY-FIX-DEC23.md`, proof `proof/okashii-waist-arm-fix-dec23/`. In-engine gate owed: fresh checkout execution-risk block, owner fresh yes needed. Counts unchanged pending owner eye. [skip netlify], 0 deletions.
 - CROSS-MODEL: audit roster for leg-weighted waist, off-centre skeleton axis, unsynced seam weights; gate = waist area + crack mm + arm p95.
+
+## 2026-12-24 00:25 CST — Okashii Gyoza clean no-text video (stacked on #2110)
+- OWNER: Gyoza video little holes, looks made of molecules; make clean like source/image (bald bearded heavyset monk, third eye, patterned sash, blue dragon/cloud pants, wraps), resend NO words/text, moving + attacks.
+- ROOT CAUSE EXACT: PR #2110 proof video was point-splat (every 2nd vert, 3x3 dots) + burned-in text; panel flat per-face centroid colour from 1024 downscale = speckle shards. Model itself audited: 158,666v/285,002t welded boundary 0 non-manifold 0, seam crack max 0.0mm posed, UV 0..1, 4K base-colour clean. 6 zero-area fill slivers + 13 isolated verts invisible, kept/closed.
+- FIX: solid per-pixel perspective-correct UV rasterizer, bilinear full 4K texture, smooth normals, z-buffer, 2x SSAA, contact shadow, arena backdrop, NO text in video or panel. 1280x720 30fps 251 frames Feng neutral/walk/dash/sidestep/light/medium/heavy/stance. Model bytes unchanged from #2110, 53 joints Feng bank.
+- Doc `docs/OKASHII-CLEAN-RENDER-DEC24.md`, proof `proof/okashii-clean-dec24/` (mp4/panel/audit). In-engine gate still owed (execution-risk checkout, owner fresh yes). Counts unchanged pending owner eye. [skip netlify], 0 deletions.
+- CROSS-MODEL: never point-splat/flat-centroid proof again; solid textured render is the proof standard.
