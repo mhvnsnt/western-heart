@@ -1,0 +1,161 @@
+{
+ "schema": "wh-sf6-t8-tools-registry/1",
+ "date": "2026-12-24",
+ "by": "Muse Fringe",
+ "rule": "No pirated game files. No-license tools registered/pinned only, never vendored. Extraction runs only on an owned readable PC copy.",
+ "tools": [
+  {
+   "game": "SF6",
+   "name": "MMDK (Moveset Mod Development Kit)",
+   "repo": "alphazolam/MMDK",
+   "license": "MIT",
+   "pinned": "831564f1993926a9fff834108f24767748d40c06",
+   "held": "staging clone 623MB; Blanka Names (475) landed in repo; PlayerData dumps NOT vendored (derived data, re-pull pinned)",
+   "use": "hex-id<->ATK_/SPA_ names, moveset structure; needs owned SF6 + REFramework to run"
+  },
+  {
+   "game": "SF6",
+   "name": "REFramework",
+   "repo": "praydog/REFramework",
+   "license": "MIT",
+   "pinned": "release v1.5.9.1 (2025-03-05); repo pushed 2026-12-23",
+   "held": "registered, not vendored",
+   "use": "scripting/mod loader on owned PC copy"
+  },
+  {
+   "game": "SF6",
+   "name": "REE.PAK.Tool",
+   "repo": "Ekey/REE.PAK.Tool",
+   "license": "NONE declared - do not vendor",
+   "pinned": "release Latest 2026-04-15; SF6_STM_Release + SF6_PS4_Release file lists",
+   "held": "registered only",
+   "use": "unpack re_chunk_000.pak from owned Steam/PS4 copy"
+  },
+  {
+   "game": "SF6",
+   "name": "ree-pak-gui",
+   "repo": "eigeen/ree-pak-gui",
+   "license": "NONE declared - do not vendor",
+   "pinned": "release v0.7.0 2026-12-24",
+   "held": "registered only",
+   "use": "pak extract/repack GUI, file lists"
+  },
+  {
+   "game": "SF6",
+   "name": "fmt_RE_MESH Noesis plugin",
+   "repo": "alphazolam/fmt_RE_MESH-Noesis-Plugin",
+   "license": "NONE declared - do not vendor",
+   "pinned": "pushed 2024-09-21; SF6 mesh .230110883 tex .143230113",
+   "held": "registered only",
+   "use": "Noesis mesh/motlist import, FBX multitake export"
+  },
+  {
+   "game": "SF6",
+   "name": "RE Mesh Editor (Blender)",
+   "repo": "NSACloud/RE-Mesh-Editor",
+   "license": "GPL-3.0",
+   "pinned": "622daa75b41ec622c3444ecb44ef31a651692687",
+   "held": "staging clone 15MB",
+   "use": "native RE mesh/mdf2 in Blender, no Noesis"
+  },
+  {
+   "game": "SF6",
+   "name": "REE Content Editor",
+   "repo": "kagenocookie/REE-Content-Editor",
+   "license": "MIT",
+   "pinned": "pushed 2026-12-19",
+   "held": "registered, not vendored (32MB)",
+   "use": "motlist read/write, anim preview, glTF, retarget"
+  },
+  {
+   "game": "SF6",
+   "name": "sf6-mod-viewer",
+   "repo": "maxhorng/sf6-mod-viewer",
+   "license": "GPL-3.0",
+   "pinned": "6a0280d6f69c360ed0401ee225f430b2270f2fa3",
+   "held": "staging clone 3.4MB",
+   "use": "read-only pak viewer, eye-check ATK_5LP before export; needs owned copy"
+  },
+  {
+   "game": "SF6",
+   "name": "REEngine Modding Documentation",
+   "repo": "Havens-Night/REEngine-Modding-Documentation",
+   "license": "NONE declared",
+   "pinned": "pushed 2026-08-24",
+   "held": "registered (wiki)",
+   "use": "extraction guides"
+  },
+  {
+   "game": "SF6",
+   "name": "sf6-sensei frame data",
+   "repo": "RyoSogawa/sf6-sensei",
+   "license": "data CC-BY-SA-4.0 (SuperCombo Wiki), code MIT",
+   "pinned": "1b617eec3b2d5db39ca31e3e71f6da15b8a5dd9b",
+   "held": "32 chars / 2442 moves LANDED game/assets/anim/sf6/frame-data/",
+   "use": "frame data wiring, Charger/Blanka 85 moves"
+  },
+  {
+   "game": "T8",
+   "name": "Polaris TKData ModLoader",
+   "repo": "umin135/Polaris_TKDataModLoader",
+   "license": "NONE declared, closed source - do not vendor",
+   "pinned": "release v0.802 2026-06-01; repo pushed 2026-12-21",
+   "held": "registered only",
+   "use": "runtime tkdata.bin injection on owned PC copy"
+  },
+  {
+   "game": "T8",
+   "name": "Polaris TKData ModEditor",
+   "repo": "umin135/Polaris_TKDataModEditor",
+   "license": "NONE declared - do not vendor",
+   "pinned": "pushed 2026-12-14, no release",
+   "held": "registered only",
+   "use": "moveset/customization/stage editor"
+  },
+  {
+   "game": "T8",
+   "name": "TekkenMovesetExtractor",
+   "repo": "Kiloutre/TekkenMovesetExtractor",
+   "license": "GPL-3.0",
+   "pinned": "ddd676a50222bf29ef72bd6e053ffd8de0f2709d (2023)",
+   "held": "staging clone 1.1MB",
+   "use": "T7/Tag2 moveset extract/import; T8 superseded by TKData tools"
+  },
+  {
+   "game": "T8",
+   "name": "FModel",
+   "repo": "4sval/FModel",
+   "license": "GPL-3.0",
+   "pinned": "release nov-2026 2026-10-31",
+   "held": "registered, not vendored",
+   "use": "UE pak/ucas/utoc explorer on owned PC copy (needs AES key from owned install)"
+  },
+  {
+   "game": "T8",
+   "name": "UAssetGUI",
+   "repo": "atenfyr/UAssetGUI",
+   "license": "MIT",
+   "pinned": "release v1.1.0 2026-05-01",
+   "held": "registered, not vendored",
+   "use": "uasset examination/edit"
+  },
+  {
+   "game": "T8",
+   "name": "UE4SS",
+   "repo": "UE4SS-RE/RE-UE4SS",
+   "license": "MIT",
+   "pinned": "release v4.0.0 2026-11-12",
+   "held": "registered, not vendored",
+   "use": "UE scripting/SDK dump on owned PC copy"
+  },
+  {
+   "game": "T8",
+   "name": "tekkendocs / wavu frame data",
+   "repo": "pbruvoll/tekkendocs",
+   "license": "repo NONE; wavu data CC0-1.0",
+   "pinned": "201023ed5d7c1880a8175a41771d820c90e62802",
+   "held": "44 files / 6729 moves staging; generic (48) LANDED, 43 chars already in repo",
+   "use": "frame data refresh"
+  }
+ ]
+}
