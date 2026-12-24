@@ -121,3 +121,8 @@ Held with reason: #2012/#2011/#2010/#2009/#2006/#2004/#2001/#1987 instruction-ga
 - OWNER 12:49 CST: teeth still clipping top lip; top lip stretches triangles aperture line; industry standard no shortcuts.
 - ROOT: centroid-deletion aperture sawtooth (25 boundary verts), amplified transferred morphs stretch AA max1.90, teeth crowns at lip surface specks, prior gate z-footprint only.
 - FIX: lip-loop retopo boundary snapped smooth lines, corrective morphs weld-unified/Laplacian/PBD (AA p99 1.36->1.20), slab replaced GNM_LIP_ROLL exact source texture all-19-morphs, teeth reseated clearance 8.3mm. Eyelids/blink/materials identical. Defect: AA incisor blob residual extreme closeup. Model 458a5479. Proof proof/okashii-eyes7-mouth-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes8: lip weights sensed + third eyelid dome (eyes7 weights/lid UNUSED_DO_NOT_USE)
+- OWNER 13:34 CST screenshots: two top lips, teeth clip, skin/bone weights aperture, sense lip not recolor. Then third eyelid cleanly over eyeball like bottom, no clipping out.
+- ROOT: upper lip Jaw-weighted mean0.81/max0.97 dragged down on jaw open; roll seam proud on skin = second lip; third lid flat crease slit.
+- FIX: weights repainted upper lip 100% Head jaw->0, roll tucked behind skin, teeth sensed vs skin surface, third blink dome over eyeball. Bottom lids untouched. Model 3e3c037e. Proof proof/okashii-eyes8-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
