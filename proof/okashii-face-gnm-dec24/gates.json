@@ -1,0 +1,264 @@
+{
+ "verts": 158666,
+ "tris": 284749,
+ "meshes": 16,
+ "mesh_names": [
+  "OkashiiGyoza",
+  "GNM_TEETH_UPPER",
+  "GNM_TEETH_LOWER",
+  "GNM_GUMS_UPPER",
+  "GNM_GUMS_LOWER",
+  "GNM_TONGUE",
+  "GNM_MOUTH_SOCK",
+  "GNM_SOFT_PALATE",
+  "GNM_UVULA",
+  "GNM_PHARYNX",
+  "GNM_EYE_L",
+  "GNM_SOCKET_L",
+  "GNM_LID_L",
+  "GNM_EYE_R",
+  "GNM_SOCKET_R",
+  "GNM_LID_R"
+ ],
+ "joints": 54,
+ "jaw_node": [
+  {
+   "name": "Jaw",
+   "translation": [
+    0.0,
+    0.048,
+    0.025
+   ]
+  },
+  {
+   "name": "GNM_TEETH_UPPER",
+   "mesh": 1,
+   "skin": 0
+  },
+  {
+   "name": "GNM_TEETH_LOWER",
+   "mesh": 2,
+   "skin": 0
+  },
+  {
+   "name": "GNM_GUMS_UPPER",
+   "mesh": 3,
+   "skin": 0
+  },
+  {
+   "name": "GNM_GUMS_LOWER",
+   "mesh": 4,
+   "skin": 0
+  },
+  {
+   "name": "GNM_TONGUE",
+   "mesh": 5,
+   "skin": 0
+  },
+  {
+   "name": "GNM_MOUTH_SOCK",
+   "mesh": 6,
+   "skin": 0
+  },
+  {
+   "name": "GNM_SOFT_PALATE",
+   "mesh": 7,
+   "skin": 0
+  },
+  {
+   "name": "GNM_UVULA",
+   "mesh": 8,
+   "skin": 0
+  },
+  {
+   "name": "GNM_PHARYNX",
+   "mesh": 9,
+   "skin": 0
+  },
+  {
+   "name": "GNM_EYE_L",
+   "mesh": 10,
+   "skin": 0
+  },
+  {
+   "name": "GNM_SOCKET_L",
+   "mesh": 11,
+   "skin": 0
+  },
+  {
+   "name": "GNM_LID_L",
+   "mesh": 12,
+   "skin": 0
+  },
+  {
+   "name": "GNM_EYE_R",
+   "mesh": 13,
+   "skin": 0
+  },
+  {
+   "name": "GNM_SOCKET_R",
+   "mesh": 14,
+   "skin": 0
+  },
+  {
+   "name": "GNM_LID_R",
+   "mesh": 15,
+   "skin": 0
+  }
+ ],
+ "animations": [
+  "blink_talk"
+ ],
+ "targetNames": [
+  "blink_L",
+  "blink_R",
+  "jaw_open",
+  "AA",
+  "OH",
+  "OO",
+  "EE",
+  "MM",
+  "FV",
+  "smile",
+  "brow_raise",
+  "brow_furrow",
+  "nose_wrinkle",
+  "nostril_flare",
+  "cheek_raise",
+  "jawline_tense",
+  "squint",
+  "mouth_seal"
+ ],
+ "sparse_decode_max_err": 9.906810191750992e-06,
+ "boundary_edges": 85,
+ "nonmanifold_edges": 0,
+ "boundary_verts": 85,
+ "boundary_y_range": [
+  1.527,
+  1.603
+ ],
+ "weight_sum_err": 4.6566128730773926e-08,
+ "jaw_weighted_verts": 1051,
+ "donor_bounds": {
+  "GNM_TEETH_UPPER": {
+   "zmax": 0.0437,
+   "xmax": 0.0285,
+   "ymin": 1.534,
+   "ymax": 1.543
+  },
+  "GNM_TEETH_LOWER": {
+   "zmax": 0.0421,
+   "xmax": 0.0282,
+   "ymin": 1.517,
+   "ymax": 1.526
+  },
+  "GNM_GUMS_UPPER": {
+   "zmax": 0.0425,
+   "xmax": 0.029,
+   "ymin": 1.537,
+   "ymax": 1.553
+  },
+  "GNM_GUMS_LOWER": {
+   "zmax": 0.0413,
+   "xmax": 0.0348,
+   "ymin": 1.51,
+   "ymax": 1.523
+  },
+  "GNM_TONGUE": {
+   "zmax": 0.0369,
+   "xmax": 0.0203,
+   "ymin": 1.511,
+   "ymax": 1.53
+  },
+  "GNM_MOUTH_SOCK": {
+   "zmax": 0.0407,
+   "xmax": 0.0345,
+   "ymin": 1.511,
+   "ymax": 1.544
+  },
+  "GNM_SOFT_PALATE": {
+   "zmax": 0.0052,
+   "xmax": 0.0305,
+   "ymin": 1.523,
+   "ymax": 1.551
+  },
+  "GNM_UVULA": {
+   "zmax": -0.0186,
+   "xmax": 0.0078,
+   "ymin": 1.519,
+   "ymax": 1.541
+  },
+  "GNM_PHARYNX": {
+   "zmax": -0.0197,
+   "xmax": 0.0344,
+   "ymin": 1.454,
+   "ymax": 1.546
+  },
+  "GNM_EYE_L": {
+   "zmax": 0.0535,
+   "xmax": 0.0547,
+   "ymin": 1.579,
+   "ymax": 1.612
+  },
+  "GNM_SOCKET_L": {
+   "zmax": 0.0507,
+   "xmax": 0.0597,
+   "ymin": 1.574,
+   "ymax": 1.617
+  },
+  "GNM_LID_L": {
+   "zmax": 0.0585,
+   "xmax": 0.0599,
+   "ymin": 1.584,
+   "ymax": 1.608
+  },
+  "GNM_EYE_R": {
+   "zmax": 0.0536,
+   "xmax": 0.0548,
+   "ymin": 1.579,
+   "ymax": 1.612
+  },
+  "GNM_SOCKET_R": {
+   "zmax": 0.0509,
+   "xmax": 0.0598,
+   "ymin": 1.574,
+   "ymax": 1.617
+  },
+  "GNM_LID_R": {
+   "zmax": 0.0581,
+   "xmax": 0.0599,
+   "ymin": 1.584,
+   "ymax": 1.608
+  }
+ },
+ "teeth_front_z": 0.0437,
+ "lip_front_z": 0.065,
+ "blink_eye_coverage": {
+  "L": 1.0,
+  "R": 1.0
+ },
+ "chin_drop_mm_jaw12": 11.1,
+ "brow_raise_mean_mm": 2.52,
+ "nostril_flare_mean_mm": 1.08,
+ "jawline_tense_mean_mm": 0.87,
+ "morph_max_mm": {
+  "blink_L": 5.1,
+  "blink_R": 5.07,
+  "jaw_open": 36.46,
+  "AA": 5.06,
+  "OH": 7.67,
+  "OO": 4.07,
+  "EE": 3.94,
+  "MM": 2.48,
+  "FV": 1.27,
+  "smile": 5.88,
+  "brow_raise": 3.84,
+  "brow_furrow": 2.51,
+  "nose_wrinkle": 1.09,
+  "nostril_flare": 1.89,
+  "cheek_raise": 3.88,
+  "jawline_tense": 4.46,
+  "squint": 1.76,
+  "mouth_seal": 0.85
+ }
+}
