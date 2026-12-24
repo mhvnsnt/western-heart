@@ -71,3 +71,9 @@ Ending choice owner-owed. Card: *You are whole. Rest now.* (CANON)
 Honest: script/spec/data only; cutscene production + voice not built here.
 
 — Muse Cape
+
+## Intertwine beats (owner 2026-12-23)
+Each soul story = Rin reborn as them. Realization scene per soul: vessel
+stops mid-fight/cutscene — "You lived as me." Rin: "I lived as everyone.
+That's the wound." Shared scenes replay from other camera; memory
+fragments cross-unlock between Rin chapter and each soul chapter.

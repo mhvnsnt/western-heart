@@ -129,3 +129,18 @@ voice, and ending choice are not built by this package — canon/data/spec
 only, ready to build. In-engine proof owed per lane.
 
 — Muse Cape
+
+## 8. Intertwined soul stories (owner 2026-12-23)
+Borrowed temporary soul (49 days) → Rin dies → reborn through nine lives →
+reborn as himself, then the others break into vessels. Playing **each
+soul's story mode is Rin reborn as them**: the player lives that soul's
+chapter from inside the vessel, and mid-story the vessel realizes Rin
+lived as them — memories bleed across chapters (Zui tastes Rin's grin,
+Pantera remembers being the baseline, Sha sisters feel one grain, Kai
+tide/current remember one sea, Phantom hears Rin in the blade, Skull
+counts a number Rin wrote, Zen/Gyou recognize the pause/motion, Demonio
+learns who he carried). Cutscenes interleave: same Tree of Life
+face-assembly, same Magatama lands, shared scenes replayed from the other
+soul's camera (Tekken 8 multi-perspective story structure). Completing a
+soul chapter unlocks its memory fragment in Rin's chapter and vice versa;
+all nine fragments = Assembled Soul finale. No soul story is standalone.
