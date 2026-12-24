@@ -824,7 +824,11 @@
   "closed dome normals = true dome normals via NORMAL morph, never rest-band normals (Dec24)",
   "mouth aperture center sits ON computed source painted mouth line (y1527.09 center), never above it (Dec24)",
   "painted mouth line must coincide with aperture, never visible as extra line at aperture edge / three lips (Dec24)",
-  "jaw weights sense painted mouth line: upper lip 100% Head above line (Dec24)"
+  "jaw weights sense painted mouth line: upper lip 100% Head above line (Dec24)",
+  "mouth sock upper Head / lower Jaw, never 100% Jaw (Dec24)",
+  "no aperture-spanning skin tris; aperture cut complete both sides (Dec24)",
+  "commissure anchored: lower roll/cheek jaw tapers to corner, corner opening tapers (Dec24)",
+  "lower gums behind lower teeth front, lower teeth ~5mm behind upper (Dec24)"
  ],
  "headfix_dec24": {
   "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
@@ -941,6 +945,16 @@
    "what": "PR #2154 eyes9 mouth aperture placement: aperture center +1.86mm above source painted mouth line (corners +2.60mm), painted line at aperture bottom edge",
    "why": "owner Dec24 14:48 CST: aperture too high, mouth line not across actual mouth line, three lips from extra aperture; compute source mouth line and move aperture down onto it",
    "locked": "2026-12-24 eyes10 aperture center on computed painted line offset 0.00mm"
+  },
+  {
+   "what": "PR #2155 eyes10 inner-mouth weights: mouth sock 100% Jaw all verts, lower roll corner jaw .80/.75/.70/.60 constant across x, cheek skin jaw to .98 lip band",
+   "why": "owner Dec24 16:52 CST: inside mouth/lips skin+bone weighting stretching down covering teeth when talks; side mouth not hole/cavity/sock",
+   "locked": "2026-12-24 eyes11 sock upper Head/lower Jaw, commissure anchored"
+  },
+  {
+   "what": "eyes10 aperture flap skin tris 165610/165616/165617/165619 (+x side, 21.6mm2) + lower dentition seating (lower teeth z50.7, lower gums z56.0 in front of teeth) + OO morph upper drag dy-2.08/dz-0.67",
+   "why": "flap stretched as rigid pink triangle covering side teeth, side opening filled by gum/roll shelf, OO covered teeth",
+   "locked": "2026-12-24 eyes11 flap removed spanning 0, dentition reseated, OO pucker forward"
   }
  ],
  "eyes_refit_dec24": {
@@ -1033,6 +1047,16 @@
   "unchanged": "bottom eyes/lids/sockets, third eye/lid dome+UV+normal morph, all morphs, materials, images, animation/blink timing lower2.0s/third4.0s delay0.45s, skin outside mouth - gates array-identical vs eyes9",
   "defects": "rest teeth sliver + thin lower-roll pink strip extreme closeup; interior jagged; side AA tongue protrusion; jaw_open morph unused weight0 would sense overlap if driven alone; in-engine+owner verdict owed",
   "proof": "proof/okashii-eyes10-dec24/ before-after mouth+closeup+strip+video+contact",
+  "owner_verdict": "pending"
+ },
+ "eyes11_innermouth_dec24": {
+  "model_sha256": "2d3191ab63f042cae74369d338a4fb5b524ac04fec5981f074ec57097c22d14a",
+  "model_bytes": 38125140,
+  "fix": "inner mouth/lip weights + side cavity: sock repaint upper Head/lower Jaw smoothstep y1536-1518 (was 100% Jaw, AA upper sock dy -5.41->-0.23mm); aperture flap cut completion removed 4 aperture-spanning skin tris +x side 21.6mm2 (spanning 4->0); commissure anchor lower roll corner jaw .80/.75/.70/.60->.20/.19/.18/.15 + cheek skin anchor lip band (corner opening AA 8.48->2.21mm, center 15.24 unchanged); lower dentition reseat teeth +6mm z front56.7, gums -1mm front55.0 behind teeth, tongue +4mm tip53.9; OO corrective morph pucker forward upper dy -2.08->-0.73 dz -0.67->+1.53; aperture center 1527.09 offset 0.00; gates 62/62",
+  "unchanged": "bottom eyes/lids/sockets, third eye/socket/lid, all morphs except OO, materials, images, animation/blink timing lower2.0s/third4.0s delay0.45s, skin/roll/sock POSITION/NORMAL/UV, skin weights outside lip/cheek band - gates array-identical vs eyes10",
+  "defects": "rest teeth sliver + thin pink strip extreme closeup; side AA/OH lower lip/tongue pink protrusion; interior jagged; sock wall stretch p99 AA1.43/OH1.53; jaw_open morph unused; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes11-dec24/ before-after mouth+side, closeup+strip, no-words blink+talk video+contact, gates",
+  "bake_ready": "almost: owner verdict eyes11, in-engine select/talk/blink/fingers/Feng Wei check, rest sliver + side profile verdict, then lock/merge stacked PRs in order, molecule alternate default OFF",
   "owner_verdict": "pending"
  }
 }
