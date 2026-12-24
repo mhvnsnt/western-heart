@@ -354,7 +354,9 @@ export const MODEL_URLS = {
   // the MODEL_URLS key was missing, failing no-wrong-body on every PR.
   // Key restored to Rin's own v2 body; owner rejected v2 quality
   // 2026-12-23, Tripo-standard v3 rebuild owed and will replace this file.
-  'rin-body': 'assets/models/rin-body-v2.glb',
+  // RIN OWNER-LOCKED 2026-12-23: approved combined GLB (218MB, 26 parts in
+  // roster/rin/source/); _loadOne concatenates parts. Aura: rin-in-game.js.
+  'rin-body': '../roster/rin/source/rin-approved-combined.glb.part00',
   'jin-t7': 'assets/models/jin.glb',
   // JIN KAZAMA "Bloodline Ember" (owner 2026-10-18 — see
   // roster/jin/attires/bloodline-ember/README.md): devil-gene texture reskin of the
@@ -1502,6 +1504,23 @@ class AssetManager {
       }
     };
     const attemptBody = async (signal, armStall) => {
+      // RIN approved combined: 26-part GLB (>100MB GitHub blob limit).
+      // Fetch parts in order, concatenate byte-identical, parse once.
+      if (id === 'rin-body' && url.endsWith('.part00')) {
+        const chunks = []; let loaded = 0;
+        for (let i = 0; i < 26; i++) {
+          const partUrl = url.replace(/\.part00$/, '.part' + String(i).padStart(2, '0'));
+          const res = await fetch(partUrl, { signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading rin part ${i}`);
+          const buf = await res.arrayBuffer(); chunks.push(new Uint8Array(buf));
+          loaded += buf.byteLength; armStall();
+          if (onProgress) onProgress((i + 1) / 26, loaded, 218139932, id);
+        }
+        const merged = new Uint8Array(loaded); let off = 0;
+        for (const c of chunks) { merged.set(c, off); off += c.byteLength; }
+        if (!looksLikeModel(merged.buffer)) throw new Error('rin approved parts did not reassemble to a GLB');
+        return _sharedGLTFLoader().parseAsync(merged.buffer, url);
+      }
       let firstErr = null;
       let lastErr = null;
       for (const cand of candidates) {
