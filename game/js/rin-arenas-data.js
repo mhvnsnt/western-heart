@@ -19,8 +19,8 @@ export const RIN_ARENA_DEFS = [
       ['#ffffff', '#c8d2dc', 2.2], ['#ffffff', 2.2, [-8, 10, 6]], ['#bcd2e8', 0.7, [8, 6, -7]], ['#ffffff', 1.1, [0, 4, 10]],
       { color: '#ffffff', count: 120, size: 0.04, opacity: 0.35 }, { exposure: 1.35, bloom: 0.45 }),
     { kind: 'stone', tint: '#eef2f5', repeat: 40, platformTint: '#f7fafc', platformRepeat: 8 },
-    ['#e8edf2', '#ffffff'], 'rinliminal', ['rin', 'zui', 'pantera'],
-    { storyFights: [1, 2, 3], roundStates: [{ round: 1, door: 'closed' }, { round: 2, door: 'ajar' }, { round: 3, door: 'open-light' }] }),
+    ['#e8edf2', '#ffffff'], null, ['rin', 'zui', 'pantera'], // builder null: flat procedural rejected owner 2026-12-25, extract-only Map006
+    { selectable: false, fieldable: false, status: 'extract-only-awaiting-map006-extract', storyFights: [1, 2, 3], roundStates: [{ round: 1, door: 'closed' }, { round: 2, door: 'ajar' }, { round: 3, door: 'open-light' }] }),
   base('rin-atlantis', 'SUNKEN ATLANTIS', 'Kai — Land of Dreaming', 'Water',
     'Underwater Atlantis temple floor, god rays, coral, marine life. Kai fight.',
     L([[0, '#02182e'], [0.5, '#064a6e'], [0.85, '#0e7d9e'], [1, '#bfeaf2']], ['#064a6e', 14, 62],

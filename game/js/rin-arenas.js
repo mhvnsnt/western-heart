@@ -363,7 +363,11 @@ export function makeRinBuilders(buildBase) {
       canopies.forEach((c, i) => { c.rotation.z = Math.sin(t * 0.6 + i) * 0.018; }); });
     return { updaters, skyTex, fog };
   }
-  return { rinliminal: liminal, rinatlantis: atlantis, rinamazon: amazon, rinpirate: pirate,
+  // Owner 2026-12-25: flat procedural liminal builder REJECTED/disabled as arena.
+  // Liminal Chamber is extract-only (actual Sparking! ZERO Map006); rinliminal
+  // is intentionally NOT registered, so it cannot be fielded or shown as the arena.
+  return { rinatlantis: atlantis, rinamazon: amazon, rinpirate: pirate,
     rinjellybean: jellybean, rininferno: inferno, rincentral: central, treelife: treeLifeUpgraded };
 }
-export const RIN_ARENA_GROUND_CIRCLES = { 'rin-liminal-chamber': true, 'rin-atlantis': true };
+export const RIN_ARENA_GROUND_CIRCLES = { 'rin-atlantis': true }; // liminal removed: extract-only, procedural builder disabled (owner 2026-12-25)
+export const LIMINAL_PROCEDURAL_BUILDER = { id: 'rinliminal', status: 'owner-rejected-disabled', banned: true, extractOnly: 'Sparking! ZERO Map006' };
