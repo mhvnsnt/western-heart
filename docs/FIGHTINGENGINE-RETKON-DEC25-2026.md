@@ -121,3 +121,50 @@ no purchase, no sign-in homework, no mirrors.
 - Netlify: this update [skip netlify]; batch 20:00 CST or 5+ eligible.
 
 — Muse Fringe
+
+## PULLED 2026-12-25 10:14 CST owner yes — FightingEngine 0.1.0 held
+
+Signed: Muse Fringe. Supersedes "not out / held 0" above for
+FightingEngine only. RETKON still held 0.
+
+- Owner video https://www.youtube.com/watch?v=oLV5bR26z_E is the release
+  video embedded on https://fightingengine.com. Download page:
+  Windows 0.1.0, 173 MB, Linux/Mac coming soon, unsigned installer warning.
+- Official host only: github.com/ssencho/FightingEngine-Releases v0.1.0
+  `FightingEngine-0.1.0-Win64-Setup.exe`, 181,862,324 bytes, SHA-256
+  `4bbee70d4ee75dc33542341038dd8494479d905e7eb07951a0ed27c51319bd42`
+  = published hash exact. NSIS extracted sandboxed with 7-Zip 26.06;
+  installer never executed. 4,149 files / 431,513,723 bytes held locally.
+- License held verbatim (`LICENSE.txt`): FightingEngine Software License
+  1.0 — may create/edit/test/play incl. commercial, keep rights to own
+  work, may publish/sell games/match packs/characters/stages/screenpacks,
+  may include templates and sample scripts. Editor/player/native tools
+  proprietary: may NOT copy into a release, redistribute installer, or
+  sublicense; players need own copy for match packs. Blender add-on
+  GPL-3.0+. Bundled assets per-asset (FightMan voice CC0, screenpack
+  CC0/OFL, round calls CC-BY-3.0/MIT). **No binaries committed to repo.**
+- Held content exact: 1 character FightMan (+ blaze form; 158 states,
+  158 commands, 113 poses, 35 rules, 11 attacks: elbow, high_kick,
+  lk_low, low_kick16, nj_2k, nj_p, nj_pp, nj_pppp, nj_stomp, side_kick,
+  ws_kick), 1 stage TrappedUnderIce, 1 screenpack Default, SDK 27 guide
+  docs + presets (movement, default reactions, camera Duel/Follow-1P/2P,
+  universal body/push), Blender rig add-on zip. No Jin/Link roster in
+  0.1.0 — trailers are not the shipped roster. Online play not yet.
+- Formats wired: `Characters/<Name>/character.json` + `fighter.json`
+  skeleton nodes + `character.fedef/.festate/.fecmd/.fepose/.ferules`
+  readable text; `roster.json`/`scene.json` schemas in registry
+  `game/data/mugen3d/fightingengine-0.1.0-registry.json`;
+  `buildFightingEngineRoster()` in `game/js/mugen3d-export.js`, tests 5/5.
+  Assumptions: A1/A3/A4/A5 confirmed, A2 refuted (fighter.json, not
+  glTF/FBX), A6 partial (round calls/audio banks; announcer in-engine
+  proof owed — Windows-only build, owner no PC, Linux coming soon).
+- Owner mapping rule applied: FightMan has no existing Western Heart
+  moveset host, so he becomes an owner character by reskin with moveset
+  kept (identity/name owner choice, not invented) and/or universal
+  template base; movement/reactions/commands/camera attach roster-wide.
+  TrappedUnderIce = arena format reference for Western Heart arena
+  fleshing; story mode builds on match-pack/roster/scene formats next.
+- Owed: in-engine Pantera pilot eye-check (needs Windows or Linux build),
+  FightMan reskin identity, arena/story fleshing, RETKON recheck.
+
+— Muse Fringe
