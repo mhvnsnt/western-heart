@@ -51,13 +51,29 @@ export function isModelReady(fighterId) {
    until the user customizes cards in the creation suite (Tekken-style card
    customization from teardown parts). */
 export const CARD_CONFIG = {
-  // e.g. 'pantera': { portrait: 'assets/portraits/pantera-alt.png', background: 'ember', frame: 'gold' },
+  // Rin (owner 2026-12-24): first picture zoom-head = DEFAULT card,
+  // exact crop byte-identical (860x880, sha256 b0f20e20...). Alternates
+  // only, never default again: V1 seated card (sha256 72287282..., was
+  // mislabelled old-v2 in bake-lock lane) + V2 standing card
+  // (sha256 87542e9d...). Owner: V1 saved as another alternate.
+  rin: { portrait: 'assets/portraits/rin.png',
+         alternatePortrait: 'assets/portraits/rin-alt-old-v2.png',
+         alternateLabel: 'V2 standing card (secondary alternate)',
+         alternates: [
+           { portrait: 'assets/portraits/rin-alt-old-v2.png', label: 'V2 standing card (secondary alternate)' },
+           { portrait: 'assets/portraits/rin-alt-v1.png', label: 'V1 seated card (alternate)' },
+           { portrait: 'assets/portraits/rin-alt-eastern-mind-original.png', label: 'Original Eastern Mind bitmap card (alternate)' },
+           { portrait: 'assets/portraits/rin-alt-intro-poster.png', label: 'Opening intro poster (alternate)' },
+         ] },
 };
 
 export function getCardConfig(fighterId) {
   const over = CARD_CONFIG[fighterId] || {};
   return {
     portrait: over.portrait || `${PORTRAIT_BASE}/${fighterId}.png`,
+    alternatePortrait: over.alternatePortrait || null,
+    alternateLabel: over.alternateLabel || null,
+    alternates: over.alternates || [],
     background: over.background ?? DEFAULT_CARD.background,
     frame: over.frame || DEFAULT_CARD.frame,
     status: modelStatus(fighterId),

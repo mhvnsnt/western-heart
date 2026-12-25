@@ -33,6 +33,7 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 // base first (R2 once the bucket exists), then jsDelivr. One config
 // line in asset-config.js moves the base — no per-model changes.
 import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
+import { BAKED_MODELS, bakedPartUrls } from './baked-models.js';
 
 export const MODEL_URLS = {
   // 2026-11-27: same file as pantera.glb (kept) with weights re-smoothed on the T7 King poses the fight plays
@@ -79,7 +80,7 @@ export const MODEL_URLS = {
   // Rigged 2026-10-21 (Claude session): the A1 Tripo was an unrigged static (ZERO skinned
   // meshes -> invisible fighter). Auto-rigged with tools/auto_rig (GameRig backend +
   // smooth_weights.py); the owner's original stays untouched beside it as model.glb.
-  'zui-attire1': '../roster/zui/attires/attire1/model-rigged.glb',
+  'zui-attire1': '../roster/zui/source/zui-baked.glb', // baked parts, baked-models.js (owner perfect 2026-12-24)
   'zui-attire2': '../roster/zui/attires/attire2/model.glb',
   // (Zen block restored 2026-10-22: dropped by 3942b8584 'Lane 4 rig batch 1', which left 'zen'/'zen-attire1'
   // unresolvable — game/tests/model-key-guard.test.mjs. Lines below are e09288722 + 292ca2b17 verbatim.)
@@ -354,7 +355,7 @@ export const MODEL_URLS = {
   // the MODEL_URLS key was missing, failing no-wrong-body on every PR.
   // Key restored to Rin's own v2 body; owner rejected v2 quality
   // 2026-12-23, Tripo-standard v3 rebuild owed and will replace this file.
-  'rin-body': 'assets/models/rin-body-v2.glb',
+  'rin-body': '../roster/rin/source/rin-approved-baked.glb', // APPROVED BASE baked parts, baked-models.js (owner perfect 2026-12-24); v2 superseded
   'jin-t7': 'assets/models/jin.glb',
   // JIN KAZAMA "Bloodline Ember" (owner 2026-10-18 — see
   // roster/jin/attires/bloodline-ember/README.md): devil-gene texture reskin of the
@@ -1502,6 +1503,25 @@ class AssetManager {
       }
     };
     const attemptBody = async (signal, armStall) => {
+      // Baked split-parts models (Rin approved base / Zui tangent bake):
+      // fetch parts in order, concat byte-identical, parse. Hash gate
+      // is in baked-models.js + manifests; size gate enforced here.
+      const partUrls = bakedPartUrls(id);
+      if (partUrls) {
+        const chunks = []; let loaded = 0;
+        for (const u of partUrls) {
+          const res = await fetch(u, { signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading baked part ${u}`);
+          const b = new Uint8Array(await res.arrayBuffer());
+          chunks.push(b); loaded += b.byteLength; armStall();
+          if (onProgress) onProgress(loaded / BAKED_MODELS[id].bytes / Math.max(total, 1), loaded, BAKED_MODELS[id].bytes, id);
+        }
+        if (loaded !== BAKED_MODELS[id].bytes)
+          throw new Error(`baked model ${id} size ${loaded} != locked ${BAKED_MODELS[id].bytes} (hash gate manifest)`);
+        const merged = new Uint8Array(loaded); let off = 0;
+        for (const c of chunks) { merged.set(c, off); off += c.byteLength; }
+        return await _sharedGLTFLoader().parseAsync(merged.buffer, partUrls[0]);
+      }
       let firstErr = null;
       let lastErr = null;
       for (const cand of candidates) {

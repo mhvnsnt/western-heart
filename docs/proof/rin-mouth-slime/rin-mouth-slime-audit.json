@@ -1,0 +1,372 @@
+{
+ "label": "RIN Mouth Slime",
+ "source_pr": 2113,
+ "sim_source": "rin-ooze-teeth-collision/build_proof.py lines 1-319 verbatim",
+ "sim_source_sha256": "2bcfe28562045e134e237edd712233b8b079ef2b9b510a738669e6674fdcc6a2",
+ "sim_module_sha256": "ca3cd96316d0aa595442694422163c13422a3a407f6727e3e6658d7e679b33da",
+ "saved_video_sha256": "8bae82b15a64b51e7f413f6176b290e6f1b4cc7a9a97fde91e17d19126cf2344",
+ "saved_closeup_sha256": "fb1d627fc810babf738f5e74713639ada1f4c19041ed881b961cdf486d0cb9ae",
+ "saved_audit_sha256": "3962fc093d520959232f50a715e2b186191c8fcb1b08311a91035e03c25b3efe",
+ "particles_final": 1669,
+ "saved_particles_final": 1669,
+ "contacts": {
+  "body": 6632,
+  "face": 5459,
+  "chin_neck": 268,
+  "torso": 886,
+  "legs": 19,
+  "floor": 90447,
+  "mouth": 204321,
+  "teeth_slide": 94674,
+  "tongue_stick": 40718,
+  "cavity_stick": 30313,
+  "lip_cling": 38615,
+  "spill_gate_particles": 1012,
+  "sealed_underjaw_attempts": 42848,
+  "underjaw_exterior_unspilled": 0,
+  "spill_gate_y_min": 0.5750001142441299,
+  "spill_gate_y_max": 0.6092139391843786,
+  "spill_gate_z_min": 0.12400566387261241,
+  "detached_drops": 131,
+  "detached_steps": 60841,
+  "fall_verticality": 0.5505147994590921,
+  "thigh_diagonal_slide_steps": 15
+ },
+ "teeth_collision": {
+  "shell_points": 2939,
+  "ccd_hits": 0,
+  "projected": 17,
+  "particle_penetration_final": 0,
+  "mesh_penetration_before": 0,
+  "mesh_penetration_after": 0,
+  "min_particle_teeth_dist_m": 0.017999999999999954,
+  "min_mesh_teeth_dist_m": 9.9
+ },
+ "tier_counts": {
+  "seep": 20,
+  "pulse": 20
+ },
+ "frame_audit": [
+  {
+   "frame": 0,
+   "particles": 417,
+   "exterior_particles": 25,
+   "stream_length_m": 0.04865495930161334,
+   "mesh_verts": 407,
+   "mesh_faces": 548
+  },
+  {
+   "frame": 1,
+   "particles": 425,
+   "exterior_particles": 65,
+   "stream_length_m": 0.18064978720913683,
+   "mesh_verts": 1191,
+   "mesh_faces": 1542
+  },
+  {
+   "frame": 2,
+   "particles": 432,
+   "exterior_particles": 105,
+   "stream_length_m": 0.3231763020178616,
+   "mesh_verts": 1787,
+   "mesh_faces": 2284
+  },
+  {
+   "frame": 3,
+   "particles": 440,
+   "exterior_particles": 145,
+   "stream_length_m": 0.46362881207804296,
+   "mesh_verts": 2387,
+   "mesh_faces": 3062
+  },
+  {
+   "frame": 4,
+   "particles": 447,
+   "exterior_particles": 185,
+   "stream_length_m": 0.6077613444074711,
+   "mesh_verts": 3002,
+   "mesh_faces": 3790
+  },
+  {
+   "frame": 5,
+   "particles": 455,
+   "exterior_particles": 225,
+   "stream_length_m": 0.7443321405698913,
+   "mesh_verts": 3531,
+   "mesh_faces": 4516
+  },
+  {
+   "frame": 6,
+   "particles": 462,
+   "exterior_particles": 265,
+   "stream_length_m": 0.8909030457112643,
+   "mesh_verts": 4305,
+   "mesh_faces": 5536
+  },
+  {
+   "frame": 7,
+   "particles": 470,
+   "exterior_particles": 304,
+   "stream_length_m": 1.0358705145299842,
+   "mesh_verts": 5072,
+   "mesh_faces": 6420
+  },
+  {
+   "frame": 8,
+   "particles": 519,
+   "exterior_particles": 327,
+   "stream_length_m": 1.1607791069803142,
+   "mesh_verts": 5773,
+   "mesh_faces": 7394
+  },
+  {
+   "frame": 9,
+   "particles": 570,
+   "exterior_particles": 352,
+   "stream_length_m": 1.3066643710535648,
+   "mesh_verts": 6324,
+   "mesh_faces": 7994
+  },
+  {
+   "frame": 10,
+   "particles": 623,
+   "exterior_particles": 372,
+   "stream_length_m": 1.4442990409095047,
+   "mesh_verts": 6646,
+   "mesh_faces": 8242
+  },
+  {
+   "frame": 11,
+   "particles": 678,
+   "exterior_particles": 391,
+   "stream_length_m": 1.5589520940044737,
+   "mesh_verts": 6577,
+   "mesh_faces": 8158
+  },
+  {
+   "frame": 12,
+   "particles": 733,
+   "exterior_particles": 427,
+   "stream_length_m": 1.5623422328543386,
+   "mesh_verts": 6725,
+   "mesh_faces": 8414
+  },
+  {
+   "frame": 13,
+   "particles": 789,
+   "exterior_particles": 467,
+   "stream_length_m": 1.5611762912175284,
+   "mesh_verts": 7161,
+   "mesh_faces": 8940
+  },
+  {
+   "frame": 14,
+   "particles": 845,
+   "exterior_particles": 507,
+   "stream_length_m": 1.556851896250535,
+   "mesh_verts": 7561,
+   "mesh_faces": 9532
+  },
+  {
+   "frame": 15,
+   "particles": 903,
+   "exterior_particles": 547,
+   "stream_length_m": 1.5638641282801746,
+   "mesh_verts": 7829,
+   "mesh_faces": 9862
+  },
+  {
+   "frame": 16,
+   "particles": 960,
+   "exterior_particles": 587,
+   "stream_length_m": 1.561583138714835,
+   "mesh_verts": 7686,
+   "mesh_faces": 9622
+  },
+  {
+   "frame": 17,
+   "particles": 1019,
+   "exterior_particles": 627,
+   "stream_length_m": 1.566040616185966,
+   "mesh_verts": 7571,
+   "mesh_faces": 9550
+  },
+  {
+   "frame": 18,
+   "particles": 1078,
+   "exterior_particles": 667,
+   "stream_length_m": 1.569415637276916,
+   "mesh_verts": 7318,
+   "mesh_faces": 9172
+  },
+  {
+   "frame": 19,
+   "particles": 1138,
+   "exterior_particles": 707,
+   "stream_length_m": 1.5604695829098785,
+   "mesh_verts": 6946,
+   "mesh_faces": 8660
+  },
+  {
+   "frame": 20,
+   "particles": 1199,
+   "exterior_particles": 747,
+   "stream_length_m": 1.5652474858666854,
+   "mesh_verts": 7049,
+   "mesh_faces": 8736
+  },
+  {
+   "frame": 21,
+   "particles": 1259,
+   "exterior_particles": 787,
+   "stream_length_m": 1.5633284908710008,
+   "mesh_verts": 7181,
+   "mesh_faces": 8940
+  },
+  {
+   "frame": 22,
+   "particles": 1318,
+   "exterior_particles": 827,
+   "stream_length_m": 1.568646723556343,
+   "mesh_verts": 7486,
+   "mesh_faces": 9314
+  },
+  {
+   "frame": 23,
+   "particles": 1374,
+   "exterior_particles": 867,
+   "stream_length_m": 1.5703654977883137,
+   "mesh_verts": 7605,
+   "mesh_faces": 9486
+  },
+  {
+   "frame": 24,
+   "particles": 1429,
+   "exterior_particles": 903,
+   "stream_length_m": 1.566681118404131,
+   "mesh_verts": 7904,
+   "mesh_faces": 9910
+  },
+  {
+   "frame": 25,
+   "particles": 1481,
+   "exterior_particles": 941,
+   "stream_length_m": 1.5640556609123564,
+   "mesh_verts": 8182,
+   "mesh_faces": 10158
+  },
+  {
+   "frame": 26,
+   "particles": 1531,
+   "exterior_particles": 971,
+   "stream_length_m": 1.563322504848025,
+   "mesh_verts": 8410,
+   "mesh_faces": 10464
+  },
+  {
+   "frame": 27,
+   "particles": 1579,
+   "exterior_particles": 981,
+   "stream_length_m": 1.555996262085309,
+   "mesh_verts": 8046,
+   "mesh_faces": 10040
+  },
+  {
+   "frame": 28,
+   "particles": 1587,
+   "exterior_particles": 993,
+   "stream_length_m": 1.5518645023337716,
+   "mesh_verts": 7559,
+   "mesh_faces": 9510
+  },
+  {
+   "frame": 29,
+   "particles": 1594,
+   "exterior_particles": 993,
+   "stream_length_m": 1.547275036382096,
+   "mesh_verts": 6683,
+   "mesh_faces": 8456
+  },
+  {
+   "frame": 30,
+   "particles": 1602,
+   "exterior_particles": 993,
+   "stream_length_m": 1.4663376310929788,
+   "mesh_verts": 6105,
+   "mesh_faces": 7680
+  },
+  {
+   "frame": 31,
+   "particles": 1609,
+   "exterior_particles": 994,
+   "stream_length_m": 1.5189930287205728,
+   "mesh_verts": 5558,
+   "mesh_faces": 7014
+  },
+  {
+   "frame": 32,
+   "particles": 1617,
+   "exterior_particles": 996,
+   "stream_length_m": 1.507611022375126,
+   "mesh_verts": 4969,
+   "mesh_faces": 6292
+  },
+  {
+   "frame": 33,
+   "particles": 1624,
+   "exterior_particles": 998,
+   "stream_length_m": 1.5588675065138522,
+   "mesh_verts": 4074,
+   "mesh_faces": 5102
+  },
+  {
+   "frame": 34,
+   "particles": 1632,
+   "exterior_particles": 1000,
+   "stream_length_m": 1.5355770692389665,
+   "mesh_verts": 3209,
+   "mesh_faces": 4056
+  },
+  {
+   "frame": 35,
+   "particles": 1639,
+   "exterior_particles": 1002,
+   "stream_length_m": 1.4891788236075836,
+   "mesh_verts": 2540,
+   "mesh_faces": 3208
+  },
+  {
+   "frame": 36,
+   "particles": 1647,
+   "exterior_particles": 1003,
+   "stream_length_m": 1.5389157115471108,
+   "mesh_verts": 1922,
+   "mesh_faces": 2446
+  },
+  {
+   "frame": 37,
+   "particles": 1654,
+   "exterior_particles": 1006,
+   "stream_length_m": 1.5130891611356565,
+   "mesh_verts": 1368,
+   "mesh_faces": 1720
+  },
+  {
+   "frame": 38,
+   "particles": 1662,
+   "exterior_particles": 1007,
+   "stream_length_m": 1.506696888659104,
+   "mesh_verts": 1232,
+   "mesh_faces": 1582
+  },
+  {
+   "frame": 39,
+   "particles": 1669,
+   "exterior_particles": 1012,
+   "stream_length_m": 1.538024404656689,
+   "mesh_verts": 993,
+   "mesh_faces": 1270
+  }
+ ],
+ "saved_frame_audit_match": false
+}
