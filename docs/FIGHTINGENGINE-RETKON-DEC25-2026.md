@@ -86,3 +86,38 @@ legitimate public routes only, no purchases, no sign-in homework, no mirrors.
 - Charger/Burger, SF6/T8 pull, announcer ear/device verdicts
 
 — Muse Fringe
+
+## Recheck 2026-12-25 01:56–01:58 CST (07:57 UTC) — still not out
+
+Signed: Muse Fringe. Second same-day check, legitimate public routes only,
+no purchase, no sign-in homework, no mirrors.
+
+- https://fightingengine.com fetched fresh 2026-12-25 07:57 UTC, full text:
+  "This will be released for free soon. Just like MUGEN, it is yours to use
+  however you want. It runs on a native isolated engine. Create any kind of
+  characters of your own and build your own fighting game!" No download link,
+  no file name/size/hash, no license text, no import spec on the page.
+- https://hanmincho.com/my-own-3d-fighting-game.html fetched same minute:
+  identical "released for free soon" text, no download.
+- Search for min2hound/FightingEngine download/GitHub release: only the
+  Nov 2026 announcement ("released as FREE ... on 25 December, 2026",
+  https://www.youtube.com/watch?v=Lko4SWLXVEU) and lookalikes (Online
+  Fighting Engine GameMaker, Universal Fighting Engine 2 paid Unity asset).
+  No official Dec 25 build found.
+- RETKON https://www.youtube.com/watch?v=q-d2WGyepTw description re-fetched
+  (crawl 2026-12-25 04:54 UTC): "a beta of this will be out there ... more
+  cool shit coming soon for yall to see and play the updated version".
+  Future tense, no download URL (only ko-fi/bandcamp/linktree socials).
+  Earlier alpha/gofile-mediafire statements remain intention only.
+- **Held counts unchanged, exact: FightingEngine 0 builds / 0 source /
+  0 license text / 0 import spec. RETKON 0 builds / 0 source / 0 license
+  text / 0 import spec. Nothing pulled, nothing claimed held.**
+- Pilot re-run local: `node --test` both copies 8/8 pass (4 unique).
+- Named recheck: later Dec 25 (developer-day release can post after
+  02:00 CST) and Dec 26 morning; surfaces: fightingengine.com,
+  hanmincho.com page, RETKON channel/Ko-fi. Unverified surfaces still:
+  FightingEngine Discord + RETKON Linktree need live-browser open to rule
+  out completely; not guessed, no sign-in homework handed to owner.
+- Netlify: this update [skip netlify]; batch 20:00 CST or 5+ eligible.
+
+— Muse Fringe
