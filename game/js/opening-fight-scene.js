@@ -110,7 +110,15 @@ export const OPENING_REGISTRY = {
   'purplerain': {action:'stance-idle',line:null,bespoke:false},
   'rave': {action:'stance-idle',line:null,bespoke:false},
   'retsu': {action:'stance-idle',line:null,bespoke:false},
-  'rin': {action:'kunimitsu-stance-idle mouth-open-close head-tilt',line:null,bespoke:true},
+  'rin': {action:'kunimitsu-stance-idle mouth-open-close head-tilt',line:null,bespoke:true,
+    // Owner 2026-12-24: Opening Fight Scene carries locked aura + most
+    // recent approved black ooze, runtime attachable, NEVER baked into model.
+    effects:{aura:{locked:true,source:'PR #2100 attachRinAura',shell:'normal-expanded fresnel rim',
+        expand:0.012,core:[0.015,0,0.03],rim:[0.30,0.05,0.55],particles:900,bakedIntoModel:false},
+      ooze:{locked:true,source:'PR #2113 stream placement perfect + top-teeth collision (PR #2109/#2103 throat/biological pacing)',
+        origin:'throat behind tongue below uvula',exit:'over lower teeth/lips then gravity stream',
+        pacing:'biological seep/pulse/overflow intervals, not faucet',viscosityPaS:8.0,
+        topTeethCollision:true,bakedIntoModel:false}}},
   'ryuji-rock': {action:'stance-idle',line:null,bespoke:false},
   'ryusan': {action:'stance-idle',line:null,bespoke:false},
   'sakura': {action:'stance-idle',line:null,bespoke:false},
@@ -134,6 +142,7 @@ export function openingFor(p1,p2,opts={}){
   const a=OPENING_REGISTRY[p1], b=OPENING_REGISTRY[p2];
   if(!a||!b) throw new Error('opening-fight-scene: unknown fighter '+(a?p2:p1));
   return {kind:'opening-fight-scene',p1,p2,arena:opts.arena||null,
+    effects:{p1:a.effects||null,p2:b.effects||null},
     beats:[
       {id:'establishing',dur:2.4,shot:'establishing',shotTo:'otsP1',body:{p1:a.action,p2:b.action}},
       {id:'p2-intro',dur:2.6,shot:'otsP1',shotTo:'cuP2',line:b.line?{who:p2,text:b.line}:null,body:{p2:b.action,p1:'stance-idle'}},

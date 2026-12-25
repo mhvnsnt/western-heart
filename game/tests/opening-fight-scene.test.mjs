@@ -26,3 +26,13 @@ assert.deepEqual(Object.keys(OPENING_FIGHT_SCENE.shots),
 assert.equal(TIMING_CAMERA_LOCK.proofFrames,166);
 assert.ok(Math.abs(TIMING_CAMERA_LOCK.proofSeconds-13.8333333333)<1e-9);
 console.log('opening-fight-scene PASS',c,'timing/camera lock 14.0s beats / 13.833s proof');
+// Owner 2026-12-24: Rin locked aura + most recent approved ooze in opening, runtime not baked.
+assert.equal(RIN_ZUI_OPENING.effects.p1.aura.locked,true);
+assert.equal(RIN_ZUI_OPENING.effects.p1.aura.expand,0.012);
+assert.equal(RIN_ZUI_OPENING.effects.p1.aura.particles,900);
+assert.equal(RIN_ZUI_OPENING.effects.p1.aura.bakedIntoModel,false);
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.locked,true);
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.topTeethCollision,true);
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.bakedIntoModel,false);
+assert.equal(RIN_ZUI_OPENING.effects.p2,null);
+console.log('rin aura+ooze opening PASS');

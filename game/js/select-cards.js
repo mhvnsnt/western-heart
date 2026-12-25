@@ -52,11 +52,17 @@ export function isModelReady(fighterId) {
    customization from teardown parts). */
 export const CARD_CONFIG = {
   // Rin (owner 2026-12-24): first picture zoom-head = DEFAULT card,
-  // exact crop byte-identical (860x880, sha256 b0f20e20...). Old v2
-  // seated card = secondary alternate only, never default again.
+  // exact crop byte-identical (860x880, sha256 b0f20e20...). Alternates
+  // only, never default again: V1 seated card (sha256 72287282..., was
+  // mislabelled old-v2 in bake-lock lane) + V2 standing card
+  // (sha256 87542e9d...). Owner: V1 saved as another alternate.
   rin: { portrait: 'assets/portraits/rin.png',
          alternatePortrait: 'assets/portraits/rin-alt-old-v2.png',
-         alternateLabel: 'old v2 seated card (secondary alternate)' },
+         alternateLabel: 'V2 standing card (secondary alternate)',
+         alternates: [
+           { portrait: 'assets/portraits/rin-alt-old-v2.png', label: 'V2 standing card (secondary alternate)' },
+           { portrait: 'assets/portraits/rin-alt-v1.png', label: 'V1 seated card (alternate)' },
+         ] },
 };
 
 export function getCardConfig(fighterId) {
@@ -65,6 +71,7 @@ export function getCardConfig(fighterId) {
     portrait: over.portrait || `${PORTRAIT_BASE}/${fighterId}.png`,
     alternatePortrait: over.alternatePortrait || null,
     alternateLabel: over.alternateLabel || null,
+    alternates: over.alternates || [],
     background: over.background ?? DEFAULT_CARD.background,
     frame: over.frame || DEFAULT_CARD.frame,
     status: modelStatus(fighterId),
