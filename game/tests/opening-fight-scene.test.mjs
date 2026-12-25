@@ -35,4 +35,11 @@ assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.locked,true);
 assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.topTeethCollision,true);
 assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.bakedIntoModel,false);
 assert.equal(RIN_ZUI_OPENING.effects.p2,null);
-console.log('rin aura+ooze opening PASS');
+// RIN Mouth Slime gate: exact owner label + hash lock, never regress.
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.label,'RIN Mouth Slime');
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.simSourceSha256,'2bcfe28562045e134e237edd712233b8b079ef2b9b510a738669e6674fdcc6a2');
+assert.equal(RIN_ZUI_OPENING.effects.p1.ooze.savedVideoSha256,'8bae82b15a64b51e7f413f6176b290e6f1b4cc7a9a97fde91e17d19126cf2344');
+assert.match(RIN_ZUI_OPENING.effects.p1.ooze.bannedSubstitute,/analytic tube/);
+assert.equal(RIN_ZUI_OPENING.effects.p1.aura.renderAuraSha256,'f53ac457ef18f6835c83b861943fdd281bbbc8a49ab3cfe7530ac75ea99c8761');
+assert.match(RIN_ZUI_OPENING.effects.p1.aura.bannedSubstitute,/inverted-hull/);
+console.log('rin aura+ooze opening PASS — RIN Mouth Slime hash-locked');

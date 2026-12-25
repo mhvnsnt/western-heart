@@ -113,9 +113,23 @@ export const OPENING_REGISTRY = {
   'rin': {action:'kunimitsu-stance-idle mouth-open-close head-tilt',line:null,bespoke:true,
     // Owner 2026-12-24: Opening Fight Scene carries locked aura + most
     // recent approved black ooze, runtime attachable, NEVER baked into model.
-    effects:{aura:{locked:true,source:'PR #2100 attachRinAura',shell:'normal-expanded fresnel rim',
+    effects:{aura:{locked:true,source:'PR #2100 attachRinAura exact, never hand-tool/from scratch unless owner tells',
+        renderAuraSha256:'f53ac457ef18f6835c83b861943fdd281bbbc8a49ab3cfe7530ac75ea99c8761',
+        auraShellSha256:'13d1634fb91cf4ca035f4b25d84fd21ceb86d695de0df1d7786d868af27375cb',
+        savedVideoSha256:'9d3633d5b839f88ad4a2ce24225ed173b796cb05e3a64ca289e1ade6fe66003b',
+        bannedSubstitute:'solid inverted-hull shell + invented particle dots',
+        shell:'normal-expanded fresnel rim + flame-noise alpha silhouette',
         expand:0.012,core:[0.015,0,0.03],rim:[0.30,0.05,0.55],particles:900,bakedIntoModel:false},
-      ooze:{locked:true,source:'PR #2113 stream placement perfect + top-teeth collision (PR #2109/#2103 throat/biological pacing)',
+      // Owner label 2026-12-25 exact name: RIN Mouth Slime. Latest approved
+      // ooze saved PR #2113; hash-locked, analytic-tube substitute banned.
+      ooze:{locked:true,label:'RIN Mouth Slime',
+        source:'PR #2113 stream placement perfect + top-teeth collision (PR #2109/#2103 throat/biological pacing)',
+        sim:'SPH throat emitter + mouth/body SDF collision + anisotropic surface-net mesh',
+        simSourceSha256:'2bcfe28562045e134e237edd712233b8b079ef2b9b510a738669e6674fdcc6a2',
+        simModuleSha256:'ca3cd96316d0aa595442694422163c13422a3a407f6727e3e6658d7e679b33da',
+        savedVideoSha256:'8bae82b15a64b51e7f413f6176b290e6f1b4cc7a9a97fde91e17d19126cf2344',
+        savedCloseupSha256:'fb1d627fc810babf738f5e74713639ada1f4c19041ed881b961cdf486d0cb9ae',
+        bannedSubstitute:'hand-tooled analytic tube+pool+drips labelled as PR2113',
         origin:'throat behind tongue below uvula',exit:'over lower teeth/lips then gravity stream',
         pacing:'biological seep/pulse/overflow intervals, not faucet',viscosityPaS:8.0,
         topTeethCollision:true,bakedIntoModel:false}}},
