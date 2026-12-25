@@ -1,0 +1,15 @@
+import assert from 'node:assert';
+import { hitEffectTemplates, getHitEffectSelection, setHitEffectSelection, resolveHitEffectStyle } from '../game/js/hit-effects-customization.js';
+const store = new Map();
+globalThis.localStorage = { getItem:k=>store.get(k)??null, setItem:(k,v)=>store.set(k,v) };
+assert.ok(hitEffectTemplates('hitEffect').length >= 14, 'hit templates');
+assert.ok(hitEffectTemplates('koEffect').length >= 2, 'ko templates');
+assert.equal(getHitEffectSelection('pantera').hitEffect, 'default');
+setHitEffectSelection('pantera', 'hitEffect', 'cyclone-red');
+assert.equal(getHitEffectSelection('pantera').hitEffect, 'cyclone-red');
+assert.equal(getHitEffectSelection('tobi').hitEffect, 'default', 'per-character isolation');
+const s = resolveHitEffectStyle('pantera', 'counter');
+assert.equal(s.templateId, 'cyclone-red'); assert.ok(s.spark > 1.3 && s.ring);
+assert.equal(resolveHitEffectStyle('pantera', 'ko').slot, 'koEffect');
+assert.throws(() => setHitEffectSelection('pantera', 'hitEffect', 'ko-comic'));
+console.log('hit-effects-customization: 8/8 pass');
