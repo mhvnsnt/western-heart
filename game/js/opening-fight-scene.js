@@ -131,6 +131,18 @@ export const OPENING_REGISTRY = {
         savedCloseupSha256:'fb1d627fc810babf738f5e74713639ada1f4c19041ed881b961cdf486d0cb9ae',
         bannedSubstitute:'hand-tooled analytic tube+pool+drips labelled as PR2113',
         origin:'throat behind tongue below uvula',exit:'over lower teeth/lips then gravity stream',
+        // Owner 2026-12-25 origin correction vs earlier example video
+        // (PR #2113 close-up/full): Opening proof heuristic anchor was
+        // +67mm front / +61mm up / -47mm lateral from the spill gate.
+        // Placement = exact PR #2113 transform only, never heuristic.
+        placement:{transform:'sdf_to_glb + head-skin translation (mh-m) + placed transform',
+          sdfToGlbScale:0.5062846522,axisMap:'x_glb<-z_sdf, y<-y, z_glb<--x_sdf',
+          throatEmitterSdf:[0,0.632,-0.055],spillGateSdf:[0,0.59,0.124],
+          mouthSdf:[0,0.620,0.060],
+          measuredMouthSdf:{bagZ:[-0.104,0.128],bagY:[0.572,0.704],
+            tongueZ:[0.028,0.097],tongueY:[0.566,0.601],
+            uvulaZ:[0.032,0.048],uvulaY:[0.628,0.648]},
+          bannedAnchor:'head x-percentile / fixed mouth-y / lateral-zero heuristic anchor'},
         pacing:'biological seep/pulse/overflow intervals, not faucet',viscosityPaS:8.0,
         topTeethCollision:true,bakedIntoModel:false}}},
   'ryuji-rock': {action:'stance-idle',line:null,bespoke:false},
