@@ -4,7 +4,7 @@
 
 **168 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 122 · ⏳ running: 0 · ⚔️ conflicted: 41** (also 🟠 blocked: 3 · 🔗 stacked: 2 · 📝 draft, green-or-idle: 0; 8 of 168 are drafts)
 
-_Generated 2026-12-25 07:13 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-25 07:14 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -32,7 +32,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` (on #2100) | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-24 06:03 UTC |
 | 🔗 stacked | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `rin-mouth-v19-20261223` | · | · | ✅ | ⊘ | 7✅ | mergeable (clean) | 2026-12-24 06:03 UTC |
-| 🔴 failing | [#2160](https://github.com/mhvnsnt/western-heart/pull/2160) FightingEngine/RETKON Dec25 verdict + Pantera pilot export [skip netlify] | ready | mhvnsnt / `lane/fightingengine-dec25-20261225` | `7ebd189` | `main` | ⏳ | ⏳ | ⏳ | ❌ | 3✅ 9⏳ | mergeable (blocked) | 2026-12-25 07:12 UTC |
+| 🔴 failing | [#2160](https://github.com/mhvnsnt/western-heart/pull/2160) FightingEngine/RETKON Dec25 verdict + Pantera pilot export [skip netlify] | ready | mhvnsnt / `lane/fightingengine-dec25-20261225` | `7ebd189` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 6⏳ | mergeable (blocked) | 2026-12-25 07:14 UTC |
 | 🔴 failing | [#2158](https://github.com/mhvnsnt/western-heart/pull/2158) Okashii bake on #2157: perfected locked editable registry, full fighting/blinking/talking  | ready | mhvnsnt / `lane/okashii-bake-perfected-20261224` | `4afc7e1` | `lane/okashii-eyes12-thirdlip-20261224` (on #2157) | · | · | ✅ | ❌ | 5✅ 2❌ | mergeable (unstable) | 2026-12-24 23:42 UTC |
 | 🔴 failing | [#2157](https://github.com/mhvnsnt/western-heart/pull/2157) Okashii eyes12 on #2156: circled third-lip part removed, side aperture cavity [skip netlif | ready | mhvnsnt / `lane/okashii-eyes12-thirdlip-20261224` | `7e96c7e` | `lane/okashii-eyes11-innermouth-20261224` (on #2156) | · | · | ✅ | ❌ | 5✅ 2❌ | mergeable (unstable) | 2026-12-24 23:35 UTC |
 | 🔴 failing | [#2156](https://github.com/mhvnsnt/western-heart/pull/2156) Okashii eyes11 on #2155: inner-mouth weights/sock/flap cleanup, side cavity hole [skip net | ready | mhvnsnt / `lane/okashii-eyes11-innermouth-20261224` | `9f6319e` | `lane/okashii-eyes10-mouthline-20261224` (on #2155) | · | · | ✅ | ❌ | 5✅ 2❌ | mergeable (unstable) | 2026-12-24 23:15 UTC |
