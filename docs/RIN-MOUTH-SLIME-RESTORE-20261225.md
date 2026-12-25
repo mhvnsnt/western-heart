@@ -22,4 +22,23 @@ game/tests/opening-fight-scene.test.mjs. Never hand-tool/from scratch
 unless owner tells. Runtime effects, never baked. Software raster proof,
 not in-engine; owner eye verdict + CI green merge owed.
 
+## Origin correction — 2026-12-25 (owner eye vs earlier example video)
+
+Owner: slime did not come from the exact place as the earlier example
+video (PR #2113 close-up/full, stream centred in mouth over lower
+teeth/lips). Measured root cause: Opening proof placement used a
+heuristic anchor (head x-percentile 90, fixed mouth y=1.262, lateral
+z=0, scale 0.803, lateral sign +) instead of the PR #2113 placement
+transform. At t=6.5s that put the spill gate +67mm in front of the
+mouth, +61mm too high and -47mm lateral (exact gate in Opening space
+[-0.9656, 1.2014, 0.0467]; throat emitter [-1.126, 1.239, 0.0467]).
+
+Fix: exact PR #2113 transform verbatim — sdf_to_glb (scale
+0.5062846522, axis x_glb<-z_sdf, y<-y, z_glb<--x_sdf) + single
+head-skin translation (mh-m, gravity vertical) + Opening placed
+transform; sim-to-Opening scale 0.8961. Heuristic anchor banned in
+registry/test. Proof: docs/proof/rin-mouth-slime-origin/ (close-up
+zoom + full Opening video, timing/camera/aura locks unchanged,
+software raster not in-engine, owner eye verdict owed).
+
 — Muse Cape
