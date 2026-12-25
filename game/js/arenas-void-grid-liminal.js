@@ -23,16 +23,32 @@ export const LIMINAL_CHAMBER = {
   storyFights: [1, 2, 3],
   roundStates: [{ round: 1, door: 'closed' }, { round: 2, door: 'ajar' }, { round: 3, door: 'open-light' }],
   groundCircle: true, // owner liked circle here + underwater only
-  // Source pull denominator — honest, nothing faked:
+  // Source pull denominator — honest, nothing faked. Owner 2026-12-25:
+  // actual Sparking! ZERO game arena from modding community, NOT Sketchfab.
   source: {
-    mostRecentGame: 'Dragon Ball: Sparking! ZERO (2024) — Hyperbolic Time Chamber is a native battle stage',
-    extractedBytesHeld: 0, // no readable owned PC install; community pak not pulled into repo
-    communityRoutes: [
-      'GameBanana DBSZ stage mods (Hyperbolic Time-Chamber BT3 Remastered; Juju H.V.P Hyperbolic TC separate map)',
-      'Nexus DBSZ Juju High Vibes Pack',
-      'Sketchfab CC-BY model by Daisie (1,501,221 faces) — download requires Sketchfab auth (401 unauthenticated)',
+    game: 'Dragon Ball: Sparking! ZERO (UE5.1)',
+    stageId: 'Map006', stageName: 'Hyperbolic Time Chamber',
+    route: 'modding-community extracted/decoded actual-game arena (owner copy extract); Sketchfab substitute banned',
+    // Everything-arena denominator: identified 9/9 categories, bytes held 0/9.
+    categories: {
+      geometryMeshes:   { identified: true, held: 0, note: 'entrance building, platform, hourglasses, landscape' },
+      materialsTextures:{ identified: true, held: 0, note: 'landscape material variants BT3/RHV in Juju H.V.P' },
+      lightingSkyFog:   { identified: true, held: 0, note: 'skybox light effect + light fog in Juju H.V.P notes' },
+      collisionBounds:  { identified: true, held: 0, note: 'fight bounds / invisible walls from stage data' },
+      breakables:       { identified: true, held: 0, note: 'least-destructible stage (sole local-MP stage); count owed on extract' },
+      audio:            { identified: true, held: 0, note: 'stage BGM/ambience slots' },
+      effectsParticles: { identified: true, held: 0, note: 'skybox gloss/light FX' },
+      stageData:        { identified: true, held: 0, note: 'Map006 blueprint/data assets, spawn + camera' },
+      spawnCamera:      { identified: true, held: 0, note: 'intro spawn, stage-select framing' },
+    },
+    extractedBytesHeld: 0, // no readable owned PC install in workspace; no proprietary bytes claimed/faked
+    community: [
+      'GameBanana mods/704048 Hyperbolic Time-Chamber [BT3 Remastered] stage mod',
+      'GameBanana mods/676849 Juju H.V.P — Hyperbolic TC landscape/skybox/fog + separate map file',
+      'SZModLib / StageAPI (GameBanana mods/559777) stage loading',
+      'Extraction toolchain: umodel (UE5.1) / FModel / ZenTools on owner PC install Paks (IoStore .utoc/.ucas + .pak)',
     ],
-    builder: 'rin-arenas.js liminal builder (white void, door, marble/mosaic PBR) on rin-arenas-v2 branch; hyperbolic entrance/hourglass dressing owed on model pull',
+    builder: 'rin-arenas.js liminal builder (white void, door, marble/mosaic PBR); entrance/hourglass dressing + all 9 categories land on Map006 extract',
   },
 };
 export const ARENAS_VOID_GRID_LIMINAL = [VOID_GRID, LIMINAL_CHAMBER];
