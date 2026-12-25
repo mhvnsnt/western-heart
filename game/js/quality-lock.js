@@ -142,3 +142,43 @@ export function assertQuality(m) {
   }
   return true;
 }
+// Universal quality lock — Western Heart, all 83 fighters (Madelyn test rig excluded).
+// Tekken 8 method: authored LODs + GPU realtime render + texture streaming +
+// fixed quality budgets. Hero stays source quality; background scales first.
+// No silent decimation/texture downscale in game or proof. Owner instruction
+// required to change floors. Runtime ooze/aura/liquid/particles never baked.
+export const QUALITY_LOCK = Object.freeze({
+  denominator: 83, excludedTestRig: 'madelyn',
+  heroLod0SourceRatio: 1.0,        // LOD0 = 100% source topology, always
+  proofHeroMinSourceRatio: 0.5,    // proof hero >=50% source tris or full GPU/in-engine
+  textureHeroMinPx: 2048, anisotropyMin: 8,
+  pointSplatAllowed: false, cardImageAllowed: false,
+  silentDecimationAllowed: false, silentTextureDownscaleAllowed: false,
+  backgroundScalesBeforeHero: true, lodByDistanceOnly: true,
+  bakeApprovedFixedOnly: true,
+  runtimeNotBaked: Object.freeze(['ooze','aura','liquid_fx','particles']),
+});
+export function lodForDistance(distanceM, screenHeightRatio=1){
+  // Distance/screen-size only — never frame-rate panic decimation of hero.
+  if (screenHeightRatio>=0.35 || distanceM<=6) return 'LOD0_source_100pct';
+  if (screenHeightRatio>=0.15 || distanceM<=14) return 'LOD1_distance_only';
+  return 'LOD2_distance_only';
+}
+export function validateQuality({id,srcTris,renderTris,textureMaxPx,pointSplat=false,cardImage=false,proof=false}={}){
+  const fails=[];
+  if(pointSplat) fails.push('point-splat banned');
+  if(cardImage) fails.push('card image banned');
+  if(srcTris && renderTris){
+    const ratio=renderTris/srcTris, floor=proof?QUALITY_LOCK.proofHeroMinSourceRatio:QUALITY_LOCK.heroLod0SourceRatio;
+    if(ratio<floor) fails.push(`${id||'model'} tris ratio ${ratio.toFixed(4)} < floor ${floor} (${renderTris}/${srcTris})`);
+  }
+  if(textureMaxPx && textureMaxPx<QUALITY_LOCK.textureHeroMinPx) fails.push(`texture ${textureMaxPx}px < ${QUALITY_LOCK.textureHeroMinPx}px floor`);
+  return {pass:fails.length===0,fails};
+}
+export function assertNoQualityDrop(sample){ const r=validateQuality(sample); if(!r.pass) throw new Error('QUALITY LOCK FAIL: '+r.fails.join('; ')); return r; }
+export function bakeGate(fighter){
+  // Bake LOD chain + quality manifest/hash into approved/fixed package only.
+  return fighter?.bakeAllowed===true
+    ? {bake:true,package:['LOD0_source','LOD1','LOD2','quality_manifest','hash_gate','skeleton_weights','pbr_source']}
+    : {bake:false,queue:fighter?.queue||'fix_first_no_bake',reason:'not fully approved/fixed — fix/audit/verdict first, runtime lock still applies'};
+}

@@ -1,0 +1,2027 @@
+{
+ "date": "2026-12-24",
+ "rule": "Universal quality lock all 83: source quality never drops; hero LOD0=100% source topology/textures; LOD by distance only; proof hero >=50% source tris or full GPU/in-engine; bake approved/fixed only; broken fix-first",
+ "denominator": 83,
+ "excludedTestRig": "madelyn",
+ "floors": {
+  "heroLod0SourceRatio": 1.0,
+  "proofHeroMinSourceRatio": 0.5,
+  "textureHeroMinPx": 2048,
+  "anisotropyMin": 8,
+  "pointSplatAllowed": false,
+  "cardImageAllowed": false,
+  "silentDecimationAllowed": false,
+  "silentTextureDownscaleAllowed": false,
+  "backgroundScalesBeforeHero": true
+ },
+ "summary": {
+  "quality_lock_runtime": 83,
+  "approved_bake_package": 1,
+  "verdict_then_bake": 2,
+  "broken_fix_first_no_bake": 31,
+  "unverified_audit_verdict_then_bake": 49,
+  "model_url_unresolved": 27
+ },
+ "fighters": [
+  {
+   "id": "rin",
+   "modelKey": "rin-body",
+   "modelUrl": "assets/models/rin-body-v2.glb",
+   "category": "approved_bake_candidate",
+   "queue": "bake_package_now",
+   "qualityLockRuntime": true,
+   "bakeAllowed": true,
+   "source": {
+    "srcTris": 4972983,
+    "srcVerts": 2523898,
+    "textureMax": 4096,
+    "proofTrisRejected": 32180,
+    "proofRatioRejected": 0.00647
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "byou",
+   "modelKey": "byou",
+   "modelUrl": "../roster/byou/attires/attire1/model.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "tou",
+   "modelKey": "tou-body",
+   "modelUrl": "assets/models/tou-soul-tex.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "kai",
+   "modelKey": "kai-body",
+   "modelUrl": "assets/models/kai-soul-tex.glb",
+   "category": "not_fully_approved_bake_held",
+   "queue": "verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": 4998908,
+    "srcVerts": 2577828,
+    "textureMax": 4096
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "retsu",
+   "modelKey": "retsu-body",
+   "modelUrl": "assets/models/retsu-body.glb",
+   "category": "not_fully_approved_bake_held",
+   "queue": "verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": 4995800,
+    "srcVerts": 2572455,
+    "textureMax": 4096
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "zen",
+   "modelKey": "zen",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "gyou",
+   "modelKey": "gyou-attire1",
+   "modelUrl": "../roster/gyou/spirit-body/model-gamerig-cdn.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "pantera",
+   "modelKey": "pantera-leoman",
+   "modelUrl": "../roster/pantera/attires/leomon/model.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "demonio",
+   "modelKey": "demonio-a1",
+   "modelUrl": "../roster/demonio/attires/attire1/model.glb",
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "phantom",
+   "modelKey": "phantom",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "diablo",
+   "modelKey": "diablo",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "skull",
+   "modelKey": "skull",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "samura1",
+   "modelKey": "sam-ur-a1",
+   "modelUrl": "../roster/sam-ur-a1/attires/attire1/model-rerig.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "sakura",
+   "modelKey": "saku-ra",
+   "modelUrl": "../roster/sakura/attires/attire1/model-rerig.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "zui",
+   "modelKey": "zui-attire1",
+   "modelUrl": "../roster/zui/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": 1992010,
+    "srcVerts": 1575851,
+    "textureMax": null,
+    "proofTrisRejected": 28272,
+    "proofRatioRejected": 0.01419
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "kinpo",
+   "modelKey": "kinpo",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "waterfall",
+   "modelKey": "waterfall",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "kingtyrant",
+   "modelKey": "king-tyrant-attire1",
+   "modelUrl": "../roster/king-tyrant/attires/attire1/model-rigged-cdn.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "burger",
+   "modelKey": "burger",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "awapop",
+   "modelKey": "awa-pop-attire2",
+   "modelUrl": "../roster/awa-pop/attires/attire2/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "scimitar",
+   "modelKey": "scimitar",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "purplerain",
+   "modelKey": "purple-rain",
+   "modelUrl": "../roster/purplerain/attires/attire1/model-rerig.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "nightwolf",
+   "modelKey": "nightwolf-attire1",
+   "modelUrl": "../roster/nightwolf/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "dio",
+   "modelKey": "dio-attire1",
+   "modelUrl": "../roster/dio/attires/attire1/source/dio-a1-jade-god-rigged-refit.glb",
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "cyborgx",
+   "modelKey": "cyborg-x",
+   "modelUrl": "assets/models/cyborg-x-cdn.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "michiko",
+   "modelKey": "michiko",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "star",
+   "modelKey": "star",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "torch",
+   "modelKey": "torch-tripo-a1",
+   "modelUrl": "assets/models/torch-tripo-a1.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bruno",
+   "modelKey": "bruno-attire2",
+   "modelUrl": "../roster/bruno/attires/attire2/source/bruno-a2-sail-the-sea-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "negativo",
+   "modelKey": "negativo-attire1",
+   "modelUrl": "../roster/negativo/attires/attire1/source/negativo-a1-refit.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "thor",
+   "modelKey": "thor",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "yukihyo",
+   "modelKey": "yukihyo-attire1",
+   "modelUrl": "../roster/yukihyo/attires/attire1/source/yukihyo-a1-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "slice",
+   "modelKey": "slice",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "docfrank",
+   "modelKey": "doc-frank-big",
+   "modelUrl": "../roster/doc-frank/attires/attire1/post-transform/model-rigged.glb",
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "baek-master-white",
+   "modelKey": "kevin-tripo",
+   "modelUrl": "../roster/baek/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "mariposa-monarch",
+   "modelKey": "mariposa-butterfly-default",
+   "modelUrl": "../roster/zafina/attires/butterfly-default/mariposa-butterfly-default.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "dxmmii-patchwork",
+   "modelKey": "dxmmii-tripo",
+   "modelUrl": "../roster/dxmmii/attires/attire1/model-rigged-cdn.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "charger",
+   "modelKey": "charger",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "dorowani",
+   "modelKey": "dorowani",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "chatur",
+   "modelKey": "chatur",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "pond",
+   "modelKey": "pond",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "ryusan",
+   "modelKey": "ryusan",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "tobi",
+   "modelKey": "tobi",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "megami",
+   "modelKey": "megami",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "menajerii",
+   "modelKey": "menajerii",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "kronos",
+   "modelKey": "kronos",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "deathfang",
+   "modelKey": "deathfang",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "ryuji-rock",
+   "modelKey": "ryuji-rock",
+   "modelUrl": "../roster/ryuji-rock/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "koreshi",
+   "modelKey": "koreshi",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "rave",
+   "modelKey": "kiko-tanaka",
+   "modelUrl": "assets/models/kiko-tanaka.glb",
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "buffalo-bill",
+   "modelKey": "buffalo-bill",
+   "modelUrl": "../roster/buffalo-bill/attires/attire3/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "vainabel",
+   "modelKey": "vainabel",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "cainelias",
+   "modelKey": "cain-elias",
+   "modelUrl": "../roster/cain-elias/attires/attire1/model-rigged-cdn.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "chordz",
+   "modelKey": "chordz",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "gashadokuro",
+   "modelKey": "gashadokuro",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "aotsuki",
+   "modelKey": "aotsuki",
+   "modelUrl": null,
+   "category": "broken_or_unresolved_fix_owed",
+   "queue": "fix_first_no_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "silvertongue",
+   "modelKey": "silvertongue",
+   "modelUrl": "../roster/silvertongue/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-aaron-ruben",
+   "modelKey": "bf-aaron-ruben",
+   "modelUrl": "../roster/bf-aaron-ruben/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bannon",
+   "modelKey": "bf-bannon",
+   "modelUrl": "../roster/bf-bannon/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-brutus",
+   "modelKey": "bf-brutus",
+   "modelUrl": "../roster/bf-brutus/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-cipher",
+   "modelKey": "bf-cipher",
+   "modelUrl": "../roster/bf-cipher/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-cody",
+   "modelKey": "bf-cody",
+   "modelUrl": "../roster/bf-cody/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-echo",
+   "modelKey": "bf-echo",
+   "modelUrl": "../roster/bf-echo/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-edwin-kennedy",
+   "modelKey": "bf-edwin-kennedy",
+   "modelUrl": "../roster/bf-edwin-kennedy/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-el-toro-de-oro",
+   "modelKey": "bf-el-toro-de-oro",
+   "modelUrl": "../roster/bf-el-toro-de-oro/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-finxsse",
+   "modelKey": "bf-finxsse",
+   "modelUrl": "../roster/bf-finxsse/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-hall-nighter",
+   "modelKey": "bf-hall-nighter",
+   "modelUrl": "../roster/bf-hall-nighter/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-hollow",
+   "modelKey": "bf-hollow",
+   "modelUrl": "../roster/bf-hollow/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-jager",
+   "modelKey": "bf-jager",
+   "modelUrl": "../roster/bf-jager/attires/attire1/model-rigged-realigned.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-kobra",
+   "modelKey": "bf-kobra",
+   "modelUrl": "../roster/bf-kobra/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-maime",
+   "modelKey": "bf-maime",
+   "modelUrl": "../roster/bf-maime/attires/attire1/model-ashlane.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-master-sensei",
+   "modelKey": "bf-master-sensei",
+   "modelUrl": "../roster/bf-master-sensei/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-onyx",
+   "modelKey": "bf-onyx",
+   "modelUrl": "../roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-pablo",
+   "modelKey": "bf-pablo",
+   "modelUrl": "../roster/bf-pablo/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-stan-combs",
+   "modelKey": "bf-stan-combs",
+   "modelUrl": "../roster/bf-stan-combs/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-static",
+   "modelKey": "bf-static",
+   "modelUrl": "../roster/bf-static/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-stick-up",
+   "modelKey": "bf-stick-up",
+   "modelUrl": "../roster/bf-stick-up/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-tarzanian-devil",
+   "modelKey": "bf-tarzanian-devil",
+   "modelUrl": "../roster/bf-tarzanian-devil/attires/attire1/model-rigged-realigned.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-titan",
+   "modelKey": "bf-titan",
+   "modelUrl": "../roster/bf-titan/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-triple-xxx",
+   "modelKey": "bf-triple-xxx",
+   "modelUrl": "../roster/bf-triple-xxx/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-tyneshia",
+   "modelKey": "bf-tyneshia",
+   "modelUrl": "../roster/bf-tyneshia/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-viper",
+   "modelKey": "bf-viper",
+   "modelUrl": "../roster/bf-viper/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  },
+  {
+   "id": "bf-wreck-patterson",
+   "modelKey": "bf-wreck-patterson",
+   "modelUrl": "../roster/bf-wreck-patterson/attires/attire1/model-rigged.glb",
+   "category": "unverified_not_approved_bake_held",
+   "queue": "audit_verdict_then_bake",
+   "qualityLockRuntime": true,
+   "bakeAllowed": false,
+   "source": {
+    "srcTris": null,
+    "auditOwed": true
+   },
+   "lodChain": [
+    "LOD0_source_100pct",
+    "LOD1_distance_only",
+    "LOD2_distance_only"
+   ],
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ]
+  }
+ ]
+}
