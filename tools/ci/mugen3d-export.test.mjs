@@ -1,11 +1,11 @@
-// Muse Fringe 2026-12-25 — run: node --test test/mugen3d-export.test.mjs
+// Muse Fringe 2026-12-25 — run: node --test tools/ci/mugen3d-export.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMugen3dPilotPackage, buildFightingEngineRoster, MUGEN3D_ENGINES } from '../game/js/mugen3d-export.js';
+import { buildMugen3dPilotPackage, buildFightingEngineRoster, MUGEN3D_ENGINES } from '../../game/js/mugen3d-export.js';
 
-const pilot = JSON.parse(readFileSync(new URL('../game/data/mugen3d/pilot-pantera.json', import.meta.url), 'utf8'));
-const registry = JSON.parse(readFileSync(new URL('../game/data/mugen3d/fightingengine-0.1.0-registry.json', import.meta.url), 'utf8'));
+const pilot = JSON.parse(readFileSync(new URL('../../game/data/mugen3d/pilot-pantera.json', import.meta.url), 'utf8'));
+const registry = JSON.parse(readFileSync(new URL('../../game/data/mugen3d/fightingengine-0.1.0-registry.json', import.meta.url), 'utf8'));
 
 test('FightingEngine 0.1.0 held, RETKON still held 0', () => {
   const fe = MUGEN3D_ENGINES.find((e) => e.id === 'fightingengine');
@@ -47,8 +47,8 @@ test('missing fields rejected, no silent fallback', () => {
   assert.throws(() => buildMugen3dPilotPackage({ ...pilot, fighter: { ...pilot.fighter, clips: [] } }), /clips/);
 });
 
-import { buildReskinImportPlan, FE_FILE_BUCKETS } from '../game/js/mugen3d-export.js';
-const manifest = JSON.parse(readFileSync(new URL('../game/data/mugen3d/fightingengine-0.1.0-file-manifest.json', import.meta.url), 'utf8'));
+import { buildReskinImportPlan, FE_FILE_BUCKETS } from '../../game/js/mugen3d-export.js';
+const manifest = JSON.parse(readFileSync(new URL('../../game/data/mugen3d/fightingengine-0.1.0-file-manifest.json', import.meta.url), 'utf8'));
 test('all 4149 files classified, proprietary bucket never redistributed', () => {
   assert.equal(manifest.totalFiles, 4149);
   assert.equal(Object.values(FE_FILE_BUCKETS).reduce((a,b)=>a+b,0), 4149);
