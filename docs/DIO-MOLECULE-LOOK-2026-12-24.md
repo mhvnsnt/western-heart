@@ -1,3 +1,5 @@
+PARTIAL: device eye-check owed.
+
 # Dio dots / molecule look — root cause + attire option (2026-12-24)
 
 Owner: "Dio dots molecules not clean why; make molecule look attire
