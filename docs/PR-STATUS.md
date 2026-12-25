@@ -4,7 +4,7 @@
 
 **168 open PRs — 🟢 ready to merge: 1 · 🔴 failing: 121 · ⏳ running: 1 · ⚔️ conflicted: 40** (also 🟠 blocked: 3 · 🔗 stacked: 2 · 📝 draft, green-or-idle: 0; 8 of 168 are drafts)
 
-_Generated 2026-12-25 21:31 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-25 22:19 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -28,7 +28,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 🟢 ready to merge | [#2128](https://github.com/mhvnsnt/western-heart/pull/2128) Arena last-5 exact names + labeled panel + defects [skip netlify] | ready | mhvnsnt / `lane/arena-last5-names-dec23` | `ca057f9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (clean) | 2026-12-25 09:21 UTC |
-| ⏳ running | [#2164](https://github.com/mhvnsnt/western-heart/pull/2164) Void Grid practice arena rename + Liminal Chamber hyperbolic registry — Muse Cape | ready | mhvnsnt / `void-grid-liminal-20261225` | `ad71c34` | `opening-fight-scene-20261224` | · | · | ⏳ | ⏳ | 1✅ 6⏳ | mergeable (unstable) | 2026-12-25 21:30 UTC |
+| ⏳ running | [#2164](https://github.com/mhvnsnt/western-heart/pull/2164) Void Grid practice arena rename + Liminal Chamber hyperbolic registry — Muse Cape | ready | mhvnsnt / `void-grid-liminal-20261225` | `1bd55c2` | `opening-fight-scene-20261224` | · | · | ⏳ | ⏳ | 1✅ 6⏳ | mergeable (unstable) | 2026-12-25 22:19 UTC |
 | 🟠 blocked | [#2132](https://github.com/mhvnsnt/western-heart/pull/2132) feat(attire): molecule look option all models default OFF clean [skip netlify] | ready | mhvnsnt / `lane/molecule-attire-dec24` | `4f28a4a` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-25 08:17 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
@@ -63,7 +63,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔴 failing | [#2127](https://github.com/mhvnsnt/western-heart/pull/2127) Zui actual 3D model moving Steve stance/idle, not select card — Muse Cape | ready | mhvnsnt / `zui-actual-model` | `75c730d` | `rin-cutscene-fix` (on #2126) | · | · | ✅ | ❌ | 7✅ | mergeable (unstable) | 2026-12-24 06:24 UTC |
 | 🔴 failing | [#2126](https://github.com/mhvnsnt/western-heart/pull/2126) Rin cutscene fix: locked animated model, static splat optional only | ready | mhvnsnt / `rin-cutscene-fix` | `f5e7ea8` | `tekken-cutscene-systems` (on #2122) | · | · | ✅ | ❌ | 6✅ | mergeable (unstable) | 2026-12-24 06:18 UTC |
 | 🔴 failing | [#2125](https://github.com/mhvnsnt/western-heart/pull/2125) Bake approved only: 1/83 Rin, 82 held broken/unverified — Muse Cape | ready | mhvnsnt / `bake-approved-only-20261224` | `cecc6da` | `bake-audit-all-models-20261224` (on #2123) | · | · | ✅ | ❌ | 6✅ | mergeable (unstable) | 2026-12-24 06:15 UTC |
-| 🔴 failing | [#2124](https://github.com/mhvnsnt/western-heart/pull/2124) Arenas v2 Tekken 8 method: PBR rebuild, ground circles removed except liminal/underwater | ready | mhvnsnt / `rin-arenas-v2-tekken8-20261224` | `208a0db` | `rin-arenas-20261223` (on #2117) | · | · | ✅ | ❌ | 3✅ 3⏳ | mergeable (unstable) | 2026-12-25 21:29 UTC |
+| 🔴 failing | [#2124](https://github.com/mhvnsnt/western-heart/pull/2124) Arenas v2 Tekken 8 method: PBR rebuild, ground circles removed except liminal/underwater | ready | mhvnsnt / `rin-arenas-v2-tekken8-20261224` | `208a0db` | `rin-arenas-20261223` (on #2117) | · | · | ✅ | ❌ | 6✅ | mergeable (unstable) | 2026-12-25 21:29 UTC |
 | 🔴 failing | [#2123](https://github.com/mhvnsnt/western-heart/pull/2123) Bake audit all models: Tekken8 bake vs runtime effects | ready | mhvnsnt / `bake-audit-all-models-20261224` | `48b07a4` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-24 06:11 UTC |
 | 🔴 failing | [#2122](https://github.com/mhvnsnt/western-heart/pull/2122) Tekken cutscene systems + Rin Fight1 actual 3D models | ready | mhvnsnt / `tekken-cutscene-systems` | `17ec281` | `rin-cutscene-runtime-fight1` (on #2116) | · | · | ✅ | ❌ | 6✅ | mergeable (unstable) | 2026-12-24 06:09 UTC |
 | 🔴 failing | [#2121](https://github.com/mhvnsnt/western-heart/pull/2121) Retsu+Kai in game like Rin: Tripo bodies selectable, Gigas/Noctis, split-part landing | ready | mhvnsnt / `retsu-kai-in-game-20261223` | `0195159` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ 2❌ | mergeable (blocked) | 2026-12-24 06:10 UTC |
