@@ -14,7 +14,7 @@ console.log('arenas-void-grid-liminal PASS');
 // Sparking! ZERO Map006 everything-arena denominator (owner 2026-12-25)
 assert.equal(LIMINAL_CHAMBER.source.stageId, 'Map006');
 assert.match(LIMINAL_CHAMBER.source.route, /modding-community/);
-assert.match(LIMINAL_CHAMBER.source.route, /Sketchfab substitute banned/);
+assert.match(LIMINAL_CHAMBER.source.route, /Sketchfab CC-BY interim owner-approved/);
 const cats = Object.values(LIMINAL_CHAMBER.source.categories);
 assert.equal(cats.length, 9, 'geometry/materials/lighting/collision/breakables/audio/effects/stageData/spawnCamera');
 assert.ok(cats.every(c => c.identified && c.held === 0), 'identified 9/9, bytes held 0/9 honest');
@@ -22,13 +22,16 @@ console.log('sparking Map006 denominator PASS');
 // — Muse Cape
 
 // Owner 2026-12-25 flat procedural liminal builder rejected: extract-only gate
-assert.equal(LIMINAL_CHAMBER.fieldable, false);
-assert.equal(LIMINAL_CHAMBER.selectable, false);
-assert.equal(LIMINAL_CHAMBER.status, 'extract-only-awaiting-map006-extract');
+assert.equal(LIMINAL_CHAMBER.fieldable, true);
+assert.equal(LIMINAL_CHAMBER.selectable, true);
+assert.equal(LIMINAL_CHAMBER.status, 'interim-sketchfab-ccby-awaiting-map006-extract');
+assert.match(LIMINAL_CHAMBER.interimModel.credit, /Daisie/);
+assert.equal(LIMINAL_CHAMBER.interimModel.license, 'CC-BY');
+assert.match(LIMINAL_CHAMBER.interimModel.path, /liminal-chamber-sketchfab-interim\.glb$/);
 assert.equal(LIMINAL_CHAMBER.proceduralBuilder.banned, true);
 assert.equal(LIMINAL_CHAMBER.proceduralBuilder.status, 'owner-rejected-disabled');
 assert.equal(LIMINAL_CHAMBER.source.builder, null);
-assert.equal(LIMINAL_CHAMBER.source.extractOnly, true);
+assert.equal(LIMINAL_CHAMBER.source.extractOnly, false);
 assert.ok(LIMINAL_CHAMBER.source.communityPackageSearch20261225.length >= 3);
-console.log('liminal extract-only / procedural builder disabled PASS');
+console.log('liminal interim Sketchfab CC-BY wired / procedural builder disabled PASS');
 // — Muse Cape

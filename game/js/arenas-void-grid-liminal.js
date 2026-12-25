@@ -24,8 +24,19 @@ export const LIMINAL_CHAMBER = {
   // Owner 2026-12-25: flat procedural builder REJECTED. Extract-only:
   // not selectable/fieldable, no procedural fallback, until actual
   // Sparking! ZERO Map006 extract bytes are held and wired.
-  status: 'extract-only-awaiting-map006-extract',
-  selectable: false, fieldable: false,
+  status: 'interim-sketchfab-ccby-awaiting-map006-extract',
+  selectable: true, fieldable: true,
+  // Owner 2026-12-25: Sketchfab one for now. Interim model wired below;
+  // Sparking! ZERO Map006 extract remains ultimate swap-in (0/9 held).
+  interimModel: {
+    path: 'game/assets/stages/liminal-chamber/liminal-chamber-sketchfab-interim.glb',
+    bytes: 898316, sha256: 'bc5197f8ecb206edbed70d28e87a8cef2a9572ac1a87fb829943f09966bab197',
+    sourceZipSha256: 'f36cdc0b9e6f36c966adbccc0ffd83ed15b3062cfad92ec345ba291d94e15510',
+    credit: 'Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY',
+    license: 'CC-BY', author: 'Daisie', via: 'Sketchfab download 2026-12-25 (htc5.blend -> GLB Draco, Blender 4.2.3)',
+    meshes: 36, sourcePolys: 27499, evaluatedPolys: 749337, bbox: [[-33.42,-27.14,0.19],[45.96,52.46,28.11]],
+    interim: true, replacesWhen: 'Sparking! ZERO Map006 extract lands',
+  },
   proceduralBuilder: { id: 'rin-arenas rinliminal', status: 'owner-rejected-disabled', banned: true,
     reason: 'flat procedural arena, owner 2026-12-25; never present as Liminal Chamber' },
   roundStates: [{ round: 1, door: 'closed' }, { round: 2, door: 'ajar' }, { round: 3, door: 'open-light' }],
@@ -35,7 +46,7 @@ export const LIMINAL_CHAMBER = {
   source: {
     game: 'Dragon Ball: Sparking! ZERO (UE5.1)',
     stageId: 'Map006', stageName: 'Hyperbolic Time Chamber',
-    route: 'modding-community extracted/decoded actual-game arena (owner copy extract); Sketchfab substitute banned',
+    route: 'modding-community extracted/decoded actual-game arena (owner copy extract); Sketchfab CC-BY interim owner-approved 2026-12-25 until Map006 extract',
     // Everything-arena denominator: identified 9/9 categories, bytes held 0/9.
     categories: {
       geometryMeshes:   { identified: true, held: 0, note: 'entrance building, platform, hourglasses, landscape' },
@@ -56,7 +67,7 @@ export const LIMINAL_CHAMBER = {
       'Extraction toolchain: umodel (UE5.1) / FModel / ZenTools on owner PC install Paks (IoStore .utoc/.ucas + .pak)',
     ],
     builder: null, // DISABLED owner 2026-12-25: flat procedural rinliminal builder rejected/removed as arena
-    extractOnly: true,
+    extractOnly: false, // interim Sketchfab fieldable; Map006 extract still ultimate
     communityPackageSearch20261225: [
       'No standalone extracted Map006 package found (GameBanana/Nexus/web search 2026-12-25)',
       'GameBanana mods/704048 + mods/676849 + Nexus mods/1308 are mod paks overriding Map006 in an owned install, not a clean extract to wire',
@@ -70,9 +81,11 @@ export function assertArenaRename() {
   if (VOID_GRID.id === LIMINAL_CHAMBER.id) throw new Error('void-grid/liminal-chamber id collision');
   if (!VOID_GRID.practice) throw new Error('void-grid must be practice arena');
   if (LIMINAL_CHAMBER.source.extractedBytesHeld !== 0) throw new Error('extracted bytes claim without pull');
-  if (LIMINAL_CHAMBER.fieldable || LIMINAL_CHAMBER.selectable) throw new Error('liminal fieldable before Map006 extract');
+  if (!LIMINAL_CHAMBER.interimModel || !/Daisie/.test(LIMINAL_CHAMBER.interimModel.credit) || LIMINAL_CHAMBER.interimModel.license !== 'CC-BY')
+    throw new Error('liminal interim must carry CC-BY Daisie credit');
+  if (!LIMINAL_CHAMBER.fieldable || !LIMINAL_CHAMBER.selectable) throw new Error('liminal interim Sketchfab must be fieldable/selectable');
   if (!LIMINAL_CHAMBER.proceduralBuilder.banned || LIMINAL_CHAMBER.source.builder !== null)
     throw new Error('flat procedural liminal builder must stay disabled/banned');
-  if (!LIMINAL_CHAMBER.source.extractOnly) throw new Error('liminal must be extract-only');
+  if (LIMINAL_CHAMBER.source.extractOnly) throw new Error('liminal interim wired, not extract-only');
   return true;
 }
