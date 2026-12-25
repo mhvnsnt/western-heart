@@ -179,7 +179,7 @@ export function openingFor(p1,p2,opts={}){
       {id:'fight',dur:1.2,shot:'fight',announcer:'FIGHT',control:true},
     ]};
 }
-export const RIN_ZUI_OPENING = openingFor('rin','zui',{arena:'liminal',p1Name:'RIN',p2Name:'ZUI'});
+export const RIN_ZUI_OPENING = openingFor('rin','zui',{arena:'void-grid',p1Name:'RIN',p2Name:'ZUI'});
 // Rin line is bespoke in the template scene (kept verbatim from #2133/#2138).
 RIN_ZUI_OPENING.beats[2].line={who:'rin',text:'You are the sickness I lived. Drink with me or move.'};
 export function openingDuration(s){return s.beats.reduce((a,b)=>a+b.dur,0);}
