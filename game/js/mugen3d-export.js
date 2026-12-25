@@ -126,3 +126,44 @@ export function buildFightingEngineRoster({ fighters, stages = [], spawnDistance
     stages: [...stages],
   };
 }
+
+// Owner rule 2026-12-25: Western Heart is 3D MUGEN with owner characters.
+// Every imported base (character/moveset/arena) is reskinned to a Western
+// Heart identity with animations/moves kept; if a WH character already
+// carries that moveset, everything attaches to that character instead.
+// License exact: templates/sample scripts + own reskins includable/sellable;
+// editor/player/Runtime/installer never copied into repo/release (sec.3).
+export const FE_FILE_BUCKETS = Object.freeze({
+  'proprietary-no-redistribute': 3355,
+  'sample-character-reskin-base': 545,
+  'sample-stage-reskin-base': 25,
+  'sample-screenpack-per-asset': 36,
+  'template-sample-includable': 61,
+  'sdk-docs-reference': 43,
+  'per-asset-licensed': 64,
+  'license-attribution': 14,
+  'manual-reference': 2,
+  'root-config-template': 3,
+  'gpl-addon': 1,
+}); // total 4149, manifest game/data/mugen3d/fightingengine-0.1.0-file-manifest.json
+
+export function buildReskinImportPlan({ sourceName, sourceGame, movesetId, westernHeartHost = null, arenaName = null } = {}) {
+  const src = requireField({ sourceName }, 'sourceName', 'import');
+  const move = requireField({ movesetId }, 'movesetId', 'import');
+  return {
+    schema: 'western-heart/fightingengine-reskin-import@1',
+    generatedBy: 'Muse Fringe',
+    source: { name: src, game: sourceGame ?? null, movesetId: move },
+    action: westernHeartHost ? 'attach-to-existing-western-heart-character' : 'reskin-into-owner-character',
+    westernHeartHost,
+    keep: ['animations', 'moveset/states/commands', 'reactions', 'hitboxes/frame data'],
+    replace: ['model/skin/textures', 'name/identity/portraits', 'voice (WH announcer/character voice)'],
+    arena: arenaName ? { source: arenaName, action: 'reskin-rebuild-as-western-heart-arena' } : null,
+    packagePaths: {
+      character: `Characters/${westernHeartHost ?? src}/fighter.json`,
+      combat: `Characters/${westernHeartHost ?? src}/character.fedef`,
+    },
+    licenseGate: 'own-reskin-includable; no FE editor/player/Runtime/installer or original sample assets as-is',
+    gates: ['dynamic-clean Pantera standard', 'owner eye-check', 'lock-fix-unused'],
+  };
+}

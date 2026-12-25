@@ -168,3 +168,35 @@ FightingEngine only. RETKON still held 0.
   FightMan reskin identity, arena/story fleshing, RETKON recheck.
 
 — Muse Fringe
+
+## Why not all 4,149 files dumped into Western Heart — 2026-12-25 11:05 CST
+
+Owner: Western Heart is 3D MUGEN with owner characters — import bases,
+reskin to WH identity (or attach to the WH character already carrying that
+moveset), keep animations/moves. Correct, and now wired that way.
+
+License exact (LICENSE.txt, FightingEngine Software License 1.0):
+- Sec.2: keep rights to own work; publish/sell games, match packs,
+  characters, stages, screen packs; include templates and sample scripts.
+  Bundled assets: per-asset license applies.
+- Sec.3: editor, player and native tools are proprietary — may NOT copy
+  them into a release, redistribute the installer, or sublicense. Players
+  need their own copy to run a match pack.
+- Sec.4: Blender add-on GPL-3.0+; third-party components own licenses.
+
+So dumping all 4,149 into the public repo = redistributing the proprietary
+editor/player/Runtime (3,355 files, 355MB, mostly Windows binaries +
+bundled Python/Qt) — license forbids it, and Windows .exe files do nothing
+inside the web game anyway. Instead every file is wired by manifest:
+`game/data/mugen3d/fightingengine-0.1.0-file-manifest.json` — all 4,149
+paths/sizes/SHA-256 classified: proprietary-no-redistribute 3,355;
+sample-character-reskin-base 545 (FightMan); sample-stage 25
+(TrappedUnderIce); screenpack 36; template/sample includable 61;
+SDK docs 43; per-asset licensed 64 (CC0 voice, CC-BY/MIT round calls);
+license/attribution 14; manual 2; root config 3; GPL add-on 1.
+`buildReskinImportPlan()` in `game/js/mugen3d-export.js` encodes the owner
+reskin/attach rule; tests 7/7. Import route: held local install / player's
+own copy -> reskin character+moveset+arena -> WH match pack. Easy import
+comes from the formats/templates/presets, not from copying the editor.
+
+— Muse Fringe
