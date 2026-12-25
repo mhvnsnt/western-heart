@@ -1,25 +1,23 @@
 // Western Heart -> 3D MUGEN (FightingEngine / RETKON) export adapter.
 // Muse Fringe, 2026-12-25.
 //
-// Honest state: as of 2026-12-25 01:08 CST neither Hanmin Cho's
-// FightingEngine nor RETKON has a public downloadable build, license text,
-// or import-format spec (see docs/FIGHTINGENGINE-RETKON-DEC25-2026.md).
-// This adapter therefore does NOT claim engine compatibility. It builds a
-// validated, self-describing pilot package manifest from Western Heart's
-// own held data (fighter / moveset / announcer / arena references) so the
-// day a real release drops, the import audit is a format diff against
-// assumptions A1-A6 instead of a from-scratch scramble. Approved material
-// is referenced by repo path only; nothing is copied, reskinned, or
-// regressed here. Reskin rule: external models enter only as reskinned
-// alternate attires for a named Western Heart character with fit evidence.
+// UPDATE 2026-12-25 10:14 CST owner yes: FightingEngine 0.1.0 pulled from
+// official GitHub release, SHA-256 matches published hash, NSIS extracted
+// sandboxed (installer never run), license + formats audited. Registry:
+// game/data/mugen3d/fightingengine-0.1.0-registry.json. License allows
+// commercial games + templates/sample scripts, forbids redistributing
+// editor/player/tools/installer - never commit those binaries. RETKON
+// still held 0. Reskin rule: external characters become owner characters
+// with movesets kept; if a Western Heart character already carries that
+// moveset, everything attaches to that character.
 
 export const MUGEN3D_ASSUMPTIONS = Object.freeze([
-  { id: 'A1', text: 'Character package is a folder/zip per fighter (MUGEN/EF-12 convention)', status: 'unconfirmed' },
-  { id: 'A2', text: 'Model format is glTF/FBX-class with a named humanoid skeleton', status: 'unconfirmed' },
-  { id: 'A3', text: 'Animations are clip files carrying root motion', status: 'unconfirmed' },
-  { id: 'A4', text: 'Moveset/frame-data/hitbox data is a readable table (JSON/spreadsheet class)', status: 'unconfirmed' },
-  { id: 'A5', text: 'Stage format carries floor/walls/lighting/music hooks', status: 'unconfirmed' },
-  { id: 'A6', text: 'Announcer/audio trigger hooks exist', status: 'unconfirmed' },
+  { id: 'A1', text: 'Character package is a folder/zip per fighter (MUGEN/EF-12 convention)', status: 'confirmed' },
+  { id: 'A2', text: 'Model format is fighter.json skeleton-node JSON (not glTF/FBX in sample)', status: 'refuted-as-guessed' },
+  { id: 'A3', text: 'Animations are clip files carrying root motion', status: 'confirmed' },
+  { id: 'A4', text: 'Moveset/frame-data/hitbox data is a readable table (JSON/spreadsheet class)', status: 'confirmed' },
+  { id: 'A5', text: 'Stage format carries floor/walls/lighting/music hooks', status: 'confirmed' },
+  { id: 'A6', text: 'Round calls + audio banks exist; announcer hook proof in-engine owed', status: 'partial' },
 ]);
 
 export const MUGEN3D_ENGINES = Object.freeze([
@@ -28,10 +26,12 @@ export const MUGEN3D_ENGINES = Object.freeze([
     name: 'FightingEngine (Hanmin Cho / Min / Yasa1)',
     site: 'https://fightingengine.com',
     announcedRelease: '2026-12-25',
-    downloadHeld: false,
-    licenseTextHeld: false,
-    importSpecHeld: false,
-    siteWording20261225: 'This will be released for free soon. Just like MUGEN, it is yours to use however you want.',
+    version: '0.1.0',
+    downloadHeld: true,
+    licenseTextHeld: true,
+    importSpecHeld: true,
+    installerSha256: '4bbee70d4ee75dc33542341038dd8494479d905e7eb07951a0ed27c51319bd42',
+    license: 'FightingEngine Software License 1.0: commercial games allowed, templates/sample scripts includable, editor/player/tools/installer NOT redistributable',
   },
   {
     id: 'retkon',
@@ -69,7 +69,7 @@ export function buildMugen3dPilotPackage({ fighter, announcer, arena, engineId =
     // License gate: free-to-use wording is not a license. Until the release
     // ships license text, packages are evaluation-only and must not be
     // redistributed as engine content.
-    licenseGate: engine.licenseTextHeld ? 'license-held' : 'evaluation-only-no-license-text',
+    licenseGate: engine.licenseTextHeld ? 'license-held-no-binary-redistribution' : 'evaluation-only-no-license-text',
     assumptions: MUGEN3D_ASSUMPTIONS.map((a) => ({ ...a })),
     fighter: {
       id: requireField(fighter, 'id', 'fighter'),
@@ -92,11 +92,37 @@ export function buildMugen3dPilotPackage({ fighter, announcer, arena, engineId =
       assetPath: requireField(arena, 'assetPath', 'arena'),
     },
     gates: [
-      'license text read verbatim before import',
-      'assumptions A1-A6 confirmed/refuted from the release itself',
-      'extraction claims tested number-for-number vs held frame data',
-      'pilot eye-checked vs approved reel; Western Heart build unchanged',
+      'license held: no editor/player/installer binaries in repo or release',
+      'assumptions A1-A6 audited vs 0.1.0 (A2 refuted, A6 partial)',
+      'in-engine pilot eye-checked vs approved reel (Windows build; Linux coming soon)',
       'dynamic-clean gate at Pantera standard before roster rollout',
+      'FightMan reskin identity owner choice; moveset kept',
     ],
+  };
+}
+
+// Real FightingEngine 0.1.0 roster.json package builder (schema audited
+// 2026-12-25 from held build). fighters: [{name, character, combat,
+// portrait, portraitLarge, forms}] with paths like
+// Characters/<Name>/fighter.json. Pure function, no engine calls.
+export function buildFightingEngineRoster({ fighters, stages = [], spawnDistance = 1.5 } = {}) {
+  if (!Array.isArray(fighters) || fighters.length === 0) {
+    throw new Error('mugen3d-export: fighters must be a non-empty array');
+  }
+  return {
+    match: {
+      spawn_distance: spawnDistance,
+      rounds: { wins_required: 2, ready_frames: 60, time_limit_frames: 3600, result_frames: 300, result_motion: true, intro_frames: 176 },
+    },
+    fighters: fighters.map((f) => ({
+      name: requireField(f, 'name', 'fighter'),
+      game: 'Western Heart',
+      character: requireField(f, 'character', 'fighter'),
+      combat: requireField(f, 'combat', 'fighter'),
+      portrait: requireField(f, 'portrait', 'fighter'),
+      portrait_large: requireField(f, 'portraitLarge', 'fighter'),
+      forms: f.forms ?? {},
+    })),
+    stages: [...stages],
   };
 }
