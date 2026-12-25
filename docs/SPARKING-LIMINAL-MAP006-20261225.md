@@ -39,3 +39,35 @@ Owner PC Sparking! ZERO install extract (Map006 all 9 categories) or
 community extracted package; in-engine capture; CI green merge #2164.
 
 — Muse Cape
+
+## Update — flat procedural builder REJECTED/disabled (owner 2026-12-25)
+Owner: the liminal builder proof "looks like a flat procedurally built
+arena" — rejected. It is removed/disabled as the arena everywhere:
+- `arenas-void-grid-liminal.js`: LIMINAL_CHAMBER `fieldable:false`,
+  `selectable:false`, `status:'extract-only-awaiting-map006-extract'`,
+  `proceduralBuilder:{rinliminal, owner-rejected-disabled, banned:true}`,
+  `source.builder:null`, `source.extractOnly:true`; gate throws if
+  fieldable/selectable before extract or builder unbanned.
+- PR #2124 `rin-arenas.js`: `rinliminal` no longer registered in
+  `makeRinBuilders()` (cannot be fielded/shown), ground-circle entry
+  removed; `rin-arenas-data.js`: builder `null`, fieldable/selectable
+  false. Other Rin arenas untouched.
+- No procedural fallback. Liminal Chamber exists as data/registry only
+  until actual Map006 extract bytes are held and wired.
+
+## Community extracted-package search (2026-12-25, honest)
+Searched GameBanana/Nexus/web for a standalone extracted Map006 package:
+- Found NO standalone extracted Map006 asset package to pull/wire.
+- GameBanana mods/704048 (BT3 Remastered), mods/676849 (Juju H.V.P,
+  separate map file), Nexus dragonballsparkingzero mods/1308 are mod
+  paks that override Map006 inside an owned Sparking! ZERO install —
+  they prove the stage route, they are not a clean extract, and no
+  proprietary bytes are claimed/faked/redistributed here.
+- Clean extract route (community toolchain): owned PC Sparking! ZERO
+  install -> ZenTools / umodel (UE5.1) / FModel on Content/Paks
+  (IoStore .utoc/.ucas + .pak) -> Content/Bg Map006, all 9 categories.
+Denominator unchanged: identified 9/9, extracted bytes held **0/9**.
+Owed: owner PC install extract (or a real community extracted package
+if one surfaces), then wire + in-engine capture; CI green merge.
+
+— Muse Cape

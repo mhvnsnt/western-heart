@@ -21,6 +21,13 @@ export const LIMINAL_CHAMBER = {
   modeledAfter: 'Hyperbolic Time Chamber (Room of Spirit and Time)',
   description: 'Endless white liminal void, entrance building with hourglasses, tiled platform, one door, horizon that never arrives. Rin fights Byou, Tou and Sha here.',
   storyFights: [1, 2, 3],
+  // Owner 2026-12-25: flat procedural builder REJECTED. Extract-only:
+  // not selectable/fieldable, no procedural fallback, until actual
+  // Sparking! ZERO Map006 extract bytes are held and wired.
+  status: 'extract-only-awaiting-map006-extract',
+  selectable: false, fieldable: false,
+  proceduralBuilder: { id: 'rin-arenas rinliminal', status: 'owner-rejected-disabled', banned: true,
+    reason: 'flat procedural arena, owner 2026-12-25; never present as Liminal Chamber' },
   roundStates: [{ round: 1, door: 'closed' }, { round: 2, door: 'ajar' }, { round: 3, door: 'open-light' }],
   groundCircle: true, // owner liked circle here + underwater only
   // Source pull denominator — honest, nothing faked. Owner 2026-12-25:
@@ -48,7 +55,13 @@ export const LIMINAL_CHAMBER = {
       'SZModLib / StageAPI (GameBanana mods/559777) stage loading',
       'Extraction toolchain: umodel (UE5.1) / FModel / ZenTools on owner PC install Paks (IoStore .utoc/.ucas + .pak)',
     ],
-    builder: 'rin-arenas.js liminal builder (white void, door, marble/mosaic PBR); entrance/hourglass dressing + all 9 categories land on Map006 extract',
+    builder: null, // DISABLED owner 2026-12-25: flat procedural rinliminal builder rejected/removed as arena
+    extractOnly: true,
+    communityPackageSearch20261225: [
+      'No standalone extracted Map006 package found (GameBanana/Nexus/web search 2026-12-25)',
+      'GameBanana mods/704048 + mods/676849 + Nexus mods/1308 are mod paks overriding Map006 in an owned install, not a clean extract to wire',
+      'Clean route: owner PC Sparking! ZERO install -> ZenTools/umodel UE5.1/FModel extract Content/Bg Map006 all 9 categories',
+    ],
   },
 };
 export const ARENAS_VOID_GRID_LIMINAL = [VOID_GRID, LIMINAL_CHAMBER];
@@ -57,5 +70,9 @@ export function assertArenaRename() {
   if (VOID_GRID.id === LIMINAL_CHAMBER.id) throw new Error('void-grid/liminal-chamber id collision');
   if (!VOID_GRID.practice) throw new Error('void-grid must be practice arena');
   if (LIMINAL_CHAMBER.source.extractedBytesHeld !== 0) throw new Error('extracted bytes claim without pull');
+  if (LIMINAL_CHAMBER.fieldable || LIMINAL_CHAMBER.selectable) throw new Error('liminal fieldable before Map006 extract');
+  if (!LIMINAL_CHAMBER.proceduralBuilder.banned || LIMINAL_CHAMBER.source.builder !== null)
+    throw new Error('flat procedural liminal builder must stay disabled/banned');
+  if (!LIMINAL_CHAMBER.source.extractOnly) throw new Error('liminal must be extract-only');
   return true;
 }

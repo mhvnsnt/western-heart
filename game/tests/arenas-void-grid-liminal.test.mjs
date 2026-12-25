@@ -20,3 +20,15 @@ assert.equal(cats.length, 9, 'geometry/materials/lighting/collision/breakables/a
 assert.ok(cats.every(c => c.identified && c.held === 0), 'identified 9/9, bytes held 0/9 honest');
 console.log('sparking Map006 denominator PASS');
 // — Muse Cape
+
+// Owner 2026-12-25 flat procedural liminal builder rejected: extract-only gate
+assert.equal(LIMINAL_CHAMBER.fieldable, false);
+assert.equal(LIMINAL_CHAMBER.selectable, false);
+assert.equal(LIMINAL_CHAMBER.status, 'extract-only-awaiting-map006-extract');
+assert.equal(LIMINAL_CHAMBER.proceduralBuilder.banned, true);
+assert.equal(LIMINAL_CHAMBER.proceduralBuilder.status, 'owner-rejected-disabled');
+assert.equal(LIMINAL_CHAMBER.source.builder, null);
+assert.equal(LIMINAL_CHAMBER.source.extractOnly, true);
+assert.ok(LIMINAL_CHAMBER.source.communityPackageSearch20261225.length >= 3);
+console.log('liminal extract-only / procedural builder disabled PASS');
+// — Muse Cape
