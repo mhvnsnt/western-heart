@@ -1,0 +1,88 @@
+# Western Heart — FightingEngine / RETKON Dec 25 pull verdict — 2026-12-25
+
+Signed: Muse Fringe. Repo `mhvnsnt/western-heart`, main `45b6b18f` at check.
+Builds on `docs/MUGEN3D-PULL-REGISTRY-2026-12-22.md` (PR #1991/#2000 prep).
+
+## Owner order
+
+2026-12-25 01:08 CST owner sent https://youtu.be/q-d2WGyepTw and said it
+should be out, pull it in and wire everything from it.
+
+## Verdict, plain: neither engine is out yet — held 0 for both
+
+That link is **RETKON**, a separate 3D MUGEN from Hanmin Cho's
+**FightingEngine**. Checked 2026-12-25 01:08–01:10 CST (07:08 UTC),
+legitimate public routes only, no purchases, no sign-in homework, no mirrors.
+
+### RETKON (owner link)
+
+- Video: https://www.youtube.com/watch?v=q-d2WGyepTw — "RETKON - 3D MUGEN -
+  BRAWLING Stages Gameplay", latest channel upload, description future
+  tense: "a beta of this will be out there… more cool shit coming soon for
+  yall to see and play". No download link in the description.
+- Earlier: https://www.youtube.com/watch?v=OUzxXwb1VLQ "ALPHA BUILD IS
+  COMING SOON"; https://www.youtube.com/watch?v=SCC23s3l7rA "boutta release
+  this on gofile, mediafire" — intention only, no URL posted.
+- https://ko-fi.com/yungbartsimpson fetched: support page, no shop file.
+- GitHub/itch/GameJolt/ModDB: no RETKON build. License: none. Import spec:
+  none (workflow claims only: AI-rigged ports, Blender decomp alternative).
+- One unverified surface: the truncated Linktree in descriptions needs a
+  live-browser open to rule out completely. Named, not guessed.
+- **Held: 0 builds, 0 source, 0 docs.**
+
+### FightingEngine (Hanmin Cho, announced Dec 25)
+
+- https://fightingengine.com fetched 2026-12-25 07:08 UTC still says:
+  "This will be released for free soon. Just like MUGEN, it is yours to use
+  however you want. It runs on a native isolated engine."
+- Announcement https://www.youtube.com/watch?v=Lko4SWLXVEU promised free
+  release 25 December 2026; as of this morning the site has not flipped to
+  a download. Discord link truncated in fetched text, invite not publicly
+  recoverable — unverified surface, named.
+- License: only the site wording above. Free-to-use is not a license text;
+  "open-source" is a second-hand comment claim, unproven. No import spec,
+  no file names/sizes, because no build is posted.
+- Lookalikes struck, do not pull as FightingEngine: Fist First Fighting
+  Engine (2D), Arena Fighter Engine, Platform Fighter Engine, Online
+  Fighting Engine (GameMaker), Ikemen GO (2D, MIT, systems reference only).
+- **Held: 0 builds, 0 source, 0 docs.**
+
+## What is wired now (pilot, ready for the drop)
+
+- `game/js/mugen3d-export.js` — validated pilot-package builder. Pure
+  function, no engine calls, no compatibility claim. License gate stays
+  `evaluation-only-no-license-text` until real license text ships.
+  Assumptions A1–A6 carried as unconfirmed, to be confirmed/refuted from
+  the release itself.
+- `game/data/mugen3d/pilot-pantera.json` — Pantera pilot (approved throws
+  floor, referenced only), announcer manifest with chain DEFAULT ON +
+  plain toggle + Sun Ra canon, Octagonal Shrine arena reference.
+- `tools/ci/mugen3d-export.test.mjs` — 4/4 pass: held-0 honesty, license
+  gate, RETKON variant, no silent fallback on missing fields.
+- Reskin rule unchanged: external models only as reskinned alternate
+  attires for a named Western Heart character with fit evidence; RETKON's
+  copyrighted roster dumps default to do-not-import.
+
+## When it drops (same day, in order)
+
+1. Recheck https://fightingengine.com and the RETKON channel/Ko-fi later
+   today — a Dec 25 release can post later in the developer's day.
+2. Official host only; record URL/bytes/sha256 before running; isolated
+   first run.
+3. License text verbatim before any import; no license = evaluation only.
+4. Format audit vs A1–A6; extraction claims tested number-for-number
+   against held T7/T8 frame data.
+5. Pantera pilot eye-checked vs approved reel, Western Heart build
+   unchanged; only on pass, roster packs gated dynamic-clean, announcer
+   triggers mapped, one arena side-by-side.
+
+## Western Heart unfinished board
+
+- FightingEngine/RETKON: not out Dec 25 morning, held 0, pilot wired,
+  recheck later today + Linktree/Discord live-browser surfaces
+- Okashii verdict/in-engine, merge stack gate-green, finger channels
+- Batch conflicts/red gates, merge green, re-gate; clean 19/83 main → 83/83
+- Arena all-49 Tekken 8 quality, Megami/Dio/Chatur, universal collision
+- Charger/Burger, SF6/T8 pull, announcer ear/device verdicts
+
+— Muse Fringe
