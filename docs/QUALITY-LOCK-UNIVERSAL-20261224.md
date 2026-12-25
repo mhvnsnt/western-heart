@@ -1,5 +1,7 @@
 # Western Heart — Universal Quality Lock, all 83 models (2026-12-24)
 
+PARTIAL — runtime quality-lock 83/83; approved bake 1/83, verdict/broken/unverified bake owed below (see denominator + Honest owed). — Muse Cape
+
 Owner: fix quality drop, top quality, no shortcuts, Tekken 8 quality, bake it in,
 universally for all models so none drop quality again.
 
