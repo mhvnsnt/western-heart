@@ -62,6 +62,7 @@ export const CARD_CONFIG = {
          alternates: [
            { portrait: 'assets/portraits/rin-alt-old-v2.png', label: 'V2 standing card (secondary alternate)' },
            { portrait: 'assets/portraits/rin-alt-v1.png', label: 'V1 seated card (alternate)' },
+           { portrait: 'assets/portraits/rin-alt-eastern-mind-original.png', label: 'Original Eastern Mind bitmap card (alternate)' },
          ] },
 };
 
