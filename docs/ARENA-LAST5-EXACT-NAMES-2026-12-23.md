@@ -1,3 +1,5 @@
+PARTIAL: arena last-5 untextured, texture/lighting + owner eye owed.
+
 # Western Heart — Arena last 5 of 49: exact names — Dec 23, 2026
 
 Owner asked exact names of `western-heart-arena-last5-20261223-panel.jpg`.
