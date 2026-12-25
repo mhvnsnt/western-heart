@@ -11,3 +11,12 @@ assert.equal(ARENA_RENAME_LAW.voidGrid, 'void-grid');
 assertArenaRename();
 console.log('arenas-void-grid-liminal PASS');
 // — Muse Cape
+// Sparking! ZERO Map006 everything-arena denominator (owner 2026-12-25)
+assert.equal(LIMINAL_CHAMBER.source.stageId, 'Map006');
+assert.match(LIMINAL_CHAMBER.source.route, /modding-community/);
+assert.match(LIMINAL_CHAMBER.source.route, /Sketchfab substitute banned/);
+const cats = Object.values(LIMINAL_CHAMBER.source.categories);
+assert.equal(cats.length, 9, 'geometry/materials/lighting/collision/breakables/audio/effects/stageData/spawnCamera');
+assert.ok(cats.every(c => c.identified && c.held === 0), 'identified 9/9, bytes held 0/9 honest');
+console.log('sparking Map006 denominator PASS');
+// — Muse Cape
