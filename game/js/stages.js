@@ -917,6 +917,67 @@ for (const [sid, pos, tgt] of [
 /* Thumbnails: rendered own-eyes shots, one per stage
    (tools/stage-arena-pull/render_gallery.py). The select screen shows the
    thumbnail and falls back to the palette swatch when the file is absent. */
+/* ---- VOID GRID (practice) + LIMINAL CHAMBER (interim) ----
+   Owner 2026-12-25 rename law (game/js/arenas-void-grid-liminal.js):
+   grey void + grid floor = VOID GRID practice arena, never "liminal".
+   LIMINAL CHAMBER = hyperbolic-time-chamber-modeled Rin story arena;
+   interim real GLB (Sketchfab CC-BY, Daisie, china-dragon dome reskin,
+   PR #2164) fieldable in stage select / fight flow now; Sparking! ZERO
+   Map006 extract (0/9 categories held) is the ultimate swap-in.
+   Flat procedural liminal builder is owner-rejected/banned.
+   Ground circle: liminal + underwater only (owner). — Muse Cape */
+STAGES.push({
+  id: 'void-grid', name: 'VOID GRID', tier: 'PRACTICE',
+  universe: 'Practice Arena', element: 'Void',
+  description: 'Grey void, grid floor. Practice/training fights. Renamed from the Opening proof data label "liminal" (owner 2026-12-25).',
+  dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
+  spawns: { p1: -3.5, p2: 3.5 },
+  lighting: {
+    sky: [[0.0, '#101014'], [0.6, '#1c1c22'], [1.0, '#0a0a0e']],
+    fog: ['#14141a', 22, 70],
+    hemi: ['#9a9ab0', '#22222c', 1.6],
+    sun: ['#ffffff', 2.2, [-8, 10, 6]],
+    rim: ['#8a8aff', 0.6, [8, 6, -7]],
+    fill: ['#ffffff', 0.9, [0, 4, 10]],
+    grade: { exposure: 1.3, bloom: 0.4 },
+  },
+  floor: { kind: 'dark', tint: '#2a2a32', repeat: 30, platformTint: '#34343e', platformRepeat: 6 },
+  swatch: ['#14141a', '#8a8aff'],
+  builder: 'voidgrid', practice: true, groundCircle: false,
+  associatedFighters: [],
+});
+STAGES.push({
+  id: 'liminal-chamber', name: 'LIMINAL CHAMBER', tier: 'RIN STORY',
+  universe: 'Between Lives', element: 'Void',
+  description: 'Endless white liminal void, entrance building with hourglasses, tiled platform, one door, horizon that never arrives. Rin fights Byou, Tou and Sha here. Interim hyperbolic model until the Sparking! ZERO Map006 extract lands.',
+  dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
+  spawns: { p1: -3.5, p2: 3.5 },
+  lighting: {
+    sky: [[0.0, '#f4f6f8'], [0.55, '#e8edf2'], [0.85, '#d8e2ea'], [1.0, '#ffffff']],
+    fog: ['#e8edf2', 24, 90],
+    hemi: ['#ffffff', '#c8d2dc', 2.2],
+    sun: ['#ffffff', 2.2, [-8, 10, 6]],
+    rim: ['#bcd2e8', 0.7, [8, 6, -7]],
+    fill: ['#ffffff', 1.1, [0, 4, 10]],
+    rig: { charKey: ['#ffffff', 20, 7], rimBoost: 1.15,
+      motes: { color: '#ffffff', count: 120, size: 0.04, opacity: 0.35 } },
+    grade: { exposure: 1.35, bloom: 0.45 },
+  },
+  floor: { kind: 'stone', tint: '#eef2f5', repeat: 40, platformTint: '#f7fafc', platformRepeat: 8 },
+  swatch: ['#e8edf2', '#ffffff'],
+  builder: 'glbstage',
+  glb: 'assets/stages/liminal-chamber/liminal-chamber-china-reskin.glb',
+  // Source bbox ~79x80 footprint / 28 high (arenas-void-grid-liminal.js);
+  // provisional interim framing, in-engine camera verdict owed.
+  glbScale: 0.22, glbRotY: 0, glbOffset: [-1.38, 0, 2.79],
+  hidePlatform: true, groundCircle: true, camDist: 9,
+  interim: true, storyFights: [1, 2, 3],
+  credit: 'Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY; china-dragon dome reskin owner 2026-12-25. See assets/stages/liminal-chamber/CREDIT.md',
+  source: { game: 'Dragon Ball: Sparking! ZERO (ultimate)', stageId: 'Map006',
+    extractedBytesHeld: 0, interimModel: 'Sketchfab CC-BY Daisie china-reskin GLB (PR #2164)' },
+  associatedFighters: ['rin', 'zui', 'pantera'],
+});
+
 /* ---- TEKKEN 7: MISHIMA DOJO (community Blender port of the T7 stage) ----
    Source: teardown/tekken7/arenas/mishima-dojo_2024-map.rar ->
    Mishima_Dojo_Final_2_17_24.blend (T7_DM_ENV_s0* / T7_SM_ENV_s0* meshes,
@@ -978,6 +1039,8 @@ const STAGE_COMPLETION = {
   'palace-of-dreaming': ['real-pano', false], 'phantom-marketplace': ['real-pano', false],
   'cape-jones-arena': ['real-glB', false], 'cape-jones-halloween-beach': ['real-glB', false],
   'sunra': ['real-glB', false],
+  'void-grid': ['practice-grid', false],
+  'liminal-chamber': ['real-glB-interim-ccby', false],
 };
 for (const s of STAGES) {
   if (s.tier === 'TEKKEN RETRO') STAGE_COMPLETION[s.id] = ['real-obj-atlas', false];
@@ -2075,6 +2138,44 @@ function buildCapeBeach(g, def, api) {
   return { updaters, skyTex, fog };
 }
 
+/* ---- Generic real-GLB stage (Liminal Chamber interim) ----
+   Loads def.glb (embedded PBR textures ride in the GLB), applies
+   scale/rot/offset, ground circle ONLY when def.groundCircle
+   (owner: liminal + underwater only). No procedural set dressing. */
+async function buildGlbStage(g, def, api) {
+  const { updaters, skyTex, fog } = buildBase(g, def, api);
+  try {
+    const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb);
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals();
+      o.castShadow = !api.isMobile; o.receiveShadow = true;
+    });
+    gltf.scene.scale.setScalar(def.glbScale || 1);
+    gltf.scene.rotation.y = def.glbRotY || 0;
+    if (def.glbOffset) gltf.scene.position.set(...def.glbOffset);
+    g.add(gltf.scene);
+  } catch (e) {
+    stageAssetError(def, 'glb', def.glb, e);
+  }
+  if (def.groundCircle) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.07, 8, 64),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.03;
+    ring.userData.nearClip = true; g.add(ring);
+  }
+  return { updaters, skyTex, fog };
+}
+
+/* ---- VOID GRID practice arena: grey void + grid floor (its identity).
+   Practice only; never presented as a story arena or as "liminal". */
+function buildVoidGrid(g, def, api) {
+  const { updaters, skyTex, fog } = buildBase(g, def, api);
+  const grid = new THREE.GridHelper(33.6, 42, 0x8a8aff, 0x3a3a4a);
+  grid.position.y = 0.02; g.add(grid);
+  return { updaters, skyTex, fog };
+}
+
 const BUILDERS = {
   shrine: buildShrine, tongnou: buildTongNou, treelife: buildTreeLife,
   chiu: buildChiU, parfang: buildParFang, helix: buildHelix,
@@ -2082,6 +2183,7 @@ const BUILDERS = {
   sunra: buildSunRa, nomercy: buildNoMercy, t7glb: buildT7Glb,
   urstage: buildURStage,
   capehouse: buildCapeHouse, capebeach: buildCapeBeach,
+  glbstage: buildGlbStage, voidgrid: buildVoidGrid,
 };
 
 /* Build a stage into a fresh group. Returns { group, update, def, skyTex, fog }.
@@ -2118,7 +2220,7 @@ export function disposeStage(group) {
 }
 
 /* Tier order for the stage-select screen. */
-export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'URBAN REIGN', 'BOSS STAGES'];
+export const STAGE_TIERS = ['CANON LANDS', 'CAPE JONES', 'TEKKEN RETRO', 'WWF NO MERCY', 'URBAN REIGN', 'BOSS STAGES', 'RIN STORY', 'PRACTICE'];
 
 /* ---------------- SUN RĀ — THE STARING SKY ----------------
    Boss stage. Kevin's home base (he takes Baek's roster slot; can fight
