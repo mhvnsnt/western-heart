@@ -1,4 +1,6 @@
 # Western Heart lane 4 — arena exporter fix land + all-49 PBR/lighting — Dec 25, 2026
+PARTIAL: captures are software-labelled, not in-engine; in-engine recapture 49/49 and owner verdict still owed; Tekken 8 arenas held 0. Last-5 PBR first, all-49 floor PBR applied. — Muse Cape
+
 — Muse Fringe
 
 ## UNFINISHED board (Western Heart)
