@@ -1,5 +1,7 @@
 # Western Heart lane 2 — picker UI + FightMan host proof + CI sparse (Dec 26, 2026)
 
+PARTIAL: picker/host landed; in-match visual proof and CI sparse landing still owed (named below).
+
 Muse Fringe. Owner Dec 26: get all unfinished done, proof, merge
 gate-green only, [skip netlify].
 
