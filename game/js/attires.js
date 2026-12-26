@@ -338,6 +338,9 @@ export const ATTIRE_VARIANTS = {
     { model: 'zen-attire1', label: 'ATTIRE 1 · SPIRIT BODY (TRIPO)' },
     { model: 'zen-body', label: 'ATTIRE 2 · LEGACY BODY' },
   ],
+  'okashii-gyoza': [
+    { model: 'okashii-gyoza', label: 'ATTIRE 1 · THIRD-EYE MONK (TRIPO)' },
+  ],
   'zui': [
     { model: 'zui-attire1', label: 'ATTIRE 1 · DRUNKEN MONK (TRIPO)' },
     { model: 'zui-attire2', label: 'ATTIRE 2 · REWORK V2' },

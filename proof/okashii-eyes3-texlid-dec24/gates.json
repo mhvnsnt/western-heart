@@ -1,0 +1,306 @@
+{
+ "model_sha256": "e0c5f092c929379ff3dd873710ca23b87e92897064965ea2e4c4cc50ae20276d",
+ "unused": "PR2145 eyes2 ada55b96 per-vertex-color lids/lip UNUSED_DO_NOT_USE",
+ "source_material": {
+  "name": "tripo_material_a52df9ff-1ca9-456a-a17c-4e8b040dcda5",
+  "pbrMetallicRoughness": {
+   "baseColorTexture": {
+    "index": 0,
+    "extensions": {}
+   },
+   "metallicRoughnessTexture": {
+    "index": 2,
+    "extensions": {}
+   }
+  },
+  "normalTexture": {
+   "index": 1,
+   "extensions": {}
+  }
+ },
+ "lid_material": {
+  "name": "gnm_lid_skin_tex_exact_source",
+  "pbrMetallicRoughness": {
+   "baseColorTexture": {
+    "index": 0,
+    "extensions": {}
+   },
+   "metallicRoughnessTexture": {
+    "index": 2,
+    "extensions": {}
+   }
+  },
+  "normalTexture": {
+   "index": 1,
+   "extensions": {}
+  },
+  "doubleSided": true
+ },
+ "lid_maps_same_as_source": true,
+ "projection": {
+  "GNM_LID_L": {
+   "n": 2733,
+   "dist_mm_median": 1.8112338201708547,
+   "dist_mm_max": 9.687950023301177,
+   "exact_skin_pct": 15.623856567874132,
+   "relocated_pct": 84.37614343212587,
+   "tex_median_rgb": [
+    169.0,
+    119.0,
+    93.0
+   ]
+  },
+  "GNM_LID_R": {
+   "n": 2732,
+   "dist_mm_median": 1.8449026083314934,
+   "dist_mm_max": 10.311632083697237,
+   "exact_skin_pct": 12.152269399707174,
+   "relocated_pct": 87.84773060029283,
+   "tex_median_rgb": [
+    112.0,
+    75.0,
+    64.0
+   ],
+   "tri_uv_span_max": 0.01267020441618844,
+   "seam_dup_verts": 14
+  },
+  "GNM_LID_3": {
+   "n": 1597,
+   "dist_mm_median": 1.1185923553289623,
+   "dist_mm_max": 3.1038351125894845,
+   "exact_skin_pct": 100.0,
+   "relocated_pct": 0.0,
+   "tex_median_rgb": [
+    193.0,
+    133.0,
+    97.0
+   ]
+  },
+  "GNM_LIP_UPPER": {
+   "n": 1825,
+   "dist_mm_median": 1.5497522974038012,
+   "dist_mm_max": 5.782036907843623,
+   "exact_skin_pct": 72.32876712328768,
+   "relocated_pct": 27.671232876712327,
+   "tex_median_rgb": [
+    138.0,
+    91.0,
+    76.0
+   ],
+   "tri_uv_span_max": 0.0059466645479296105,
+   "seam_dup_verts": 59
+  }
+ },
+ "GNM_LID_L": {
+  "verts": 2733,
+  "tris": 5360,
+  "material": 2,
+  "has_color0": false,
+  "has_uv": true,
+  "tri_uv_span_max": 0.011383503126918056,
+  "tris_uv_span_gt_0p02": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 104,
+  "rim_texel_delta_mean": 6.862179487179488,
+  "rim_texel_delta_p90": 16.566666666666666,
+  "tex_median_rgb": [
+   169.0,
+   119.0,
+   93.0
+  ],
+  "rest_pos_maxdiff_vs_eyes2_mm": 0.0,
+  "blink_morph_maxdiff_vs_eyes2_mm": 0.0
+ },
+ "GNM_LID_R": {
+  "verts": 2746,
+  "tris": 5356,
+  "material": 2,
+  "has_color0": false,
+  "has_uv": true,
+  "tri_uv_span_max": 0.01267020366098534,
+  "tris_uv_span_gt_0p02": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 132,
+  "rim_texel_delta_mean": 7.242424242424242,
+  "rim_texel_delta_p90": 20.3,
+  "tex_median_rgb": [
+   112.0,
+   75.0,
+   64.0
+  ],
+  "rest_pos_maxdiff_vs_eyes2_mm": 0.0,
+  "blink_morph_maxdiff_vs_eyes2_mm": 0.0
+ },
+ "GNM_LID_3": {
+  "verts": 1597,
+  "tris": 3000,
+  "material": 2,
+  "has_color0": false,
+  "has_uv": true,
+  "tri_uv_span_max": 0.000679142845039161,
+  "tris_uv_span_gt_0p02": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 184,
+  "rim_texel_delta_mean": 13.092391304347826,
+  "rim_texel_delta_p90": 45.13333333333352,
+  "tex_median_rgb": [
+   193.0,
+   133.0,
+   97.0
+  ],
+  "rest_pos_maxdiff_vs_eyes2_mm": 0.0,
+  "blink_morph_maxdiff_vs_eyes2_mm": 0.0
+ },
+ "GNM_LIP_UPPER": {
+  "verts": 1884,
+  "tris": 3456,
+  "material": 2,
+  "has_color0": false,
+  "has_uv": true,
+  "tri_uv_span_max": 0.005946664193480803,
+  "tris_uv_span_gt_0p02": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 308,
+  "rim_texel_delta_mean": 16.66885964912281,
+  "rim_texel_delta_p90": 53.9,
+  "tex_median_rgb": [
+   138.0,
+   91.0,
+   75.0
+  ],
+  "rest_pos_maxdiff_vs_eyes2_mm": 0.0
+ },
+ "lip_stretch": {
+  "AA": {
+   "edge_ratio_p99": 1.247862999876047,
+   "edge_ratio_max": 1.2777112693268777
+  },
+  "OH": {
+   "edge_ratio_p99": 1.1986439346780262,
+   "edge_ratio_max": 1.2880323838066126
+  },
+  "OO": {
+   "edge_ratio_p99": 1.216028636804175,
+   "edge_ratio_max": 1.3193269316165561
+  },
+  "EE": {
+   "edge_ratio_p99": 1.3018371629296266,
+   "edge_ratio_max": 1.6361631092115971
+  },
+  "MM": {
+   "edge_ratio_p99": 1.1929804101658266,
+   "edge_ratio_max": 1.3049345300660036
+  },
+  "FV": {
+   "edge_ratio_p99": 1.109849354560714,
+   "edge_ratio_max": 1.1466047065909923
+  },
+  "smile": {
+   "edge_ratio_p99": 1.3872660558151966,
+   "edge_ratio_max": 1.8746958835906202
+  },
+  "mouth_seal": {
+   "edge_ratio_p99": 1.2420656918396593,
+   "edge_ratio_max": 1.3801537818227203
+  }
+ },
+ "donor_bones": {
+  "GNM_TEETH_UPPER": "Head",
+  "GNM_TEETH_LOWER": "Jaw",
+  "GNM_GUMS_UPPER": "Head",
+  "GNM_GUMS_LOWER": "Jaw",
+  "GNM_TONGUE": "Jaw",
+  "GNM_MOUTH_SOCK": "Jaw",
+  "GNM_SOFT_PALATE": "Head",
+  "GNM_UVULA": "Head",
+  "GNM_PHARYNX": "Head",
+  "GNM_EYE_L": "Head",
+  "GNM_SOCKET_L": "Head",
+  "GNM_LID_L": "Head",
+  "GNM_EYE_R": "Head",
+  "GNM_SOCKET_R": "Head",
+  "GNM_LID_R": "Head",
+  "GNM_EYE_3": "Head",
+  "GNM_SOCKET_3": "Head",
+  "GNM_LID_3": "Head",
+  "GNM_LIP_UPPER": "Head"
+ },
+ "GNM_TEETH_UPPER_bbox": {
+  "min": [
+   -0.0254,
+   1.5255,
+   0.0135
+  ],
+  "max": [
+   0.0285,
+   1.5345,
+   0.0667
+  ]
+ },
+ "GNM_TEETH_LOWER_bbox": {
+  "min": [
+   -0.0263,
+   1.5163,
+   0.0091
+  ],
+  "max": [
+   0.0282,
+   1.5255,
+   0.0561
+  ]
+ },
+ "GNM_TONGUE_bbox": {
+  "min": [
+   -0.017,
+   1.509,
+   0.0038
+  ],
+  "max": [
+   0.0203,
+   1.528,
+   0.0589
+  ]
+ },
+ "GNM_MOUTH_SOCK_bbox": {
+  "min": [
+   -0.0309,
+   1.5162,
+   -0.0068
+  ],
+  "max": [
+   0.0345,
+   1.5492,
+   0.0467
+  ]
+ },
+ "animation_channels": 8,
+ "animation_identical_to_eyes2": true,
+ "timing": {
+  "lower_peaks": [
+   0.6,
+   2.6,
+   4.6,
+   6.6
+  ],
+  "lower_period_s": 2.0,
+  "third_peaks": [
+   1.05,
+   5.05
+  ],
+  "third_period_s": 4.0,
+  "period_ratio": 2.0,
+  "third_delay_s": 0.45,
+  "duration_s": 8.0
+ },
+ "skin_pos_identical_eyes2": true,
+ "skin_weights_identical_eyes2": true,
+ "defects": [
+  "face-lid interior UV relocated to nearest exact source skin outside painted eye (84-88% verts; rim exact) - painted iris is not skin",
+  "right lid darker than left: exact source texture baked-lighting asymmetry, continuous with adjacent skin",
+  "lower lid rim slight jagged (geometry, unchanged seat)",
+  "third lid oval edge visible in extreme closeup; sclera stark",
+  "lip patch slab edge visible extreme closeup; AA skin aperture jagged points (main-skin morph)",
+  "upper canine tips peek at rest corners; teeth gaps show cavity in AA closeup",
+  "in-engine check + owner verdict owed"
+ ]
+}

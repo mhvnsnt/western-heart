@@ -1,0 +1,1022 @@
+{
+ "character": "Okashii Gyoza",
+ "status": "BAKED_PERFECTED_OWNER_APPROVED_EDITABLE",
+ "owner_verdict": "2026-12-24 17:20 CST eyes11 all good bake in + editable teeth question YES; circled third-lip fix eyes12 PR #2157 before bake; bake locks eyes12 hash pending owner eye on eyes12/full proof",
+ "model": {
+  "path": "roster/okashii-gyoza/attires/attire1/model-rigged.glb",
+  "sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+  "bytes": 38119188,
+  "bake_meaning": "BAKE = this exact hash is the locked approved default. NOT flattened/merged: 20 separate meshes, 54 joints incl Jaw + 30 finger joints, 19 face morphs, blink_talk animation all remain editable source inside the GLB."
+ },
+ "editability": {
+  "can_reposition_teeth_later": true,
+  "how": "GNM_TEETH_UPPER (Head 100%) and GNM_TEETH_LOWER (Jaw 100%) are separate meshes. Offset their vertices in mm (x side, y up, z forward), keep gums relationship (gums behind teeth front), re-render mouth rest/AA/OH/OO + side, re-run gate_bake.py + eyes12 gates, owner eye, then new hash locks and this hash is marked UNUSED_DO_NOT_USE. Same for tongue/gums/sock/palate/uvula/pharynx/eyes/lids/lip-roll: each separate, see parts bounds/centers.",
+  "never": "never edit the locked hash in place silently; every edit = new version + proof + owner verdict + lock/unused law",
+  "source_tools": "tools/okashii-eyes12-dec24/ build/gates/proof_raster + tools/okashii-bake-dec24/ registry/gate/full-render; Feng Wei bank game/assets/anim/t3/t7_fen/"
+ },
+ "perfected_locked": {
+  "clean_default": "approved Tripo monk clean solid, exact textures/UVs, waist/arm weights, molecule look alternate attire default OFF",
+  "headfix": "skull 100% Head, shoulder leak 0, face twist fixed",
+  "bottom_eyes": "perfected baked: seat/lid color exact source texture/blink together 2.0s",
+  "third_eye": "real geometry full painted extent, original forehead eyelid line moves, lid exact forehead texture, own slower delayed blink 4.0s delay 0.45s",
+  "mouth": "aperture on computed painted line y1527.09mm offset 0.00, lip-loop, upper lip 100% Head, teeth behind lip no clip, sock upper Head/lower Jaw, cavity depth 30.94mm, commissure anchored, OO pucker, eyes12 third-lip removed: lower roll gone, inner shelf full-Jaw, tongue tip z49.9",
+  "talk_morphs": [
+   "blink_L",
+   "blink_R",
+   "blink_3",
+   "jaw_open",
+   "AA",
+   "OH",
+   "OO",
+   "EE",
+   "MM",
+   "FV",
+   "smile",
+   "brow_raise",
+   "brow_furrow",
+   "nose_wrinkle",
+   "nostril_flare",
+   "cheek_raise",
+   "jawline_tense",
+   "squint",
+   "mouth_seal"
+  ],
+  "rig": "53 body/finger joints + Jaw = 54 skin joints, Feng Wei moveset, fingers weighted (finger channels in Feng clips still owed, honest)",
+  "collision": "universal self-collision wired (PR #2129 stack), mouth teeth/lip penetration 0 measured eyes10/11"
+ },
+ "parts": {
+  "OkashiiGyoza": {
+   "node_index": 0,
+   "separate_mesh": true,
+   "verts": 158666,
+   "bounds_mm": {
+    "min": [
+     -841.36,
+     0.0,
+     -241.84
+    ],
+    "max": [
+     841.36,
+     1720.0,
+     241.84
+    ]
+   },
+   "center_mm": [
+    -25.59,
+    897.62,
+    -45.37
+   ],
+   "dominant_joints": {
+    "Hips": 0.0839,
+    "RightLeg": 0.0808,
+    "RightUpLeg": 0.0723
+   },
+   "morphs": [
+    "blink_L",
+    "blink_R",
+    "blink_3",
+    "jaw_open",
+    "AA",
+    "OH",
+    "OO",
+    "EE",
+    "MM",
+    "FV",
+    "smile",
+    "brow_raise",
+    "brow_furrow",
+    "nose_wrinkle",
+    "nostril_flare",
+    "cheek_raise",
+    "jawline_tense",
+    "squint",
+    "mouth_seal"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_TEETH_UPPER": {
+   "node_index": 55,
+   "separate_mesh": true,
+   "verts": 738,
+   "bounds_mm": {
+    "min": [
+     -22.47,
+     1525.07,
+     9.52
+    ],
+    "max": [
+     22.47,
+     1533.24,
+     61.91
+    ]
+   },
+   "center_mm": [
+    -2.59,
+    1528.41,
+    40.45
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_TEETH_LOWER": {
+   "node_index": 56,
+   "separate_mesh": true,
+   "verts": 738,
+   "bounds_mm": {
+    "min": [
+     -19.33,
+     1512.8,
+     11.79
+    ],
+    "max": [
+     19.31,
+     1519.63,
+     56.66
+    ]
+   },
+   "center_mm": [
+    -2.24,
+    1515.48,
+    39.87
+   ],
+   "dominant_joints": {
+    "Jaw": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_GUMS_UPPER": {
+   "node_index": 57,
+   "separate_mesh": true,
+   "verts": 702,
+   "bounds_mm": {
+    "min": [
+     -23.16,
+     1532.79,
+     5.15
+    ],
+    "max": [
+     23.07,
+     1548.52,
+     58.98
+    ]
+   },
+   "center_mm": [
+    -2.38,
+    1537.67,
+    36.52
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_GUMS_LOWER": {
+   "node_index": 58,
+   "separate_mesh": true,
+   "verts": 702,
+   "bounds_mm": {
+    "min": [
+     -28.47,
+     1506.55,
+     7.15
+    ],
+    "max": [
+     29.05,
+     1519.25,
+     55.04
+    ]
+   },
+   "center_mm": [
+    -2.36,
+    1514.51,
+    36.95
+   ],
+   "dominant_joints": {
+    "Jaw": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_TONGUE": {
+   "node_index": 59,
+   "separate_mesh": true,
+   "verts": 933,
+   "bounds_mm": {
+    "min": [
+     -15.8,
+     1503.81,
+     -3.17
+    ],
+    "max": [
+     19.01,
+     1517.66,
+     49.88
+    ]
+   },
+   "center_mm": [
+    0.23,
+    1510.98,
+    25.45
+   ],
+   "dominant_joints": {
+    "Jaw": 1.0
+   },
+   "morphs": [
+    "tongue_up",
+    "tongue_out",
+    "tongue_groove",
+    "tongue_retract"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_MOUTH_SOCK": {
+   "node_index": 60,
+   "separate_mesh": true,
+   "verts": 406,
+   "bounds_mm": {
+    "min": [
+     -27.43,
+     1516.82,
+     -6.87
+    ],
+    "max": [
+     31.05,
+     1543.61,
+     39.26
+    ]
+   },
+   "center_mm": [
+    1.98,
+    1530.35,
+    14.87
+   ],
+   "dominant_joints": {
+    "Head": 0.6425,
+    "Jaw": 0.3575
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_SOFT_PALATE": {
+   "node_index": 61,
+   "separate_mesh": true,
+   "verts": 3403,
+   "bounds_mm": {
+    "min": [
+     -30.51,
+     1517.0,
+     -32.09
+    ],
+    "max": [
+     24.4,
+     1544.41,
+     15.2
+    ]
+   },
+   "center_mm": [
+    -3.17,
+    1532.9,
+    -14.07
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_UVULA": {
+   "node_index": 62,
+   "separate_mesh": true,
+   "verts": 894,
+   "bounds_mm": {
+    "min": [
+     -7.8,
+     1513.49,
+     -19.62
+    ],
+    "max": [
+     1.4,
+     1535.58,
+     -8.58
+    ]
+   },
+   "center_mm": [
+    -3.11,
+    1524.22,
+    -14.76
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [
+    "uvula_sway_fwd",
+    "uvula_sway_side"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_PHARYNX": {
+   "node_index": 63,
+   "separate_mesh": true,
+   "verts": 6242,
+   "bounds_mm": {
+    "min": [
+     -34.43,
+     1452.18,
+     -72.61
+    ],
+    "max": [
+     27.93,
+     1543.85,
+     -17.69
+    ]
+   },
+   "center_mm": [
+    -3.22,
+    1501.12,
+    -52.68
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_EYE_L": {
+   "node_index": 64,
+   "separate_mesh": true,
+   "verts": 771,
+   "bounds_mm": {
+    "min": [
+     22.03,
+     1579.27,
+     19.0
+    ],
+    "max": [
+     54.73,
+     1611.97,
+     53.48
+    ]
+   },
+   "center_mm": [
+    38.38,
+    1595.58,
+    41.84
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_SOCKET_L": {
+   "node_index": 65,
+   "separate_mesh": true,
+   "verts": 771,
+   "bounds_mm": {
+    "min": [
+     17.24,
+     1574.26,
+     5.89
+    ],
+    "max": [
+     59.75,
+     1616.76,
+     50.73
+    ]
+   },
+   "center_mm": [
+    38.5,
+    1595.46,
+    35.59
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_LID_L": {
+   "node_index": 66,
+   "separate_mesh": true,
+   "verts": 2733,
+   "bounds_mm": {
+    "min": [
+     16.1,
+     1583.66,
+     38.91
+    ],
+    "max": [
+     59.96,
+     1608.44,
+     58.46
+    ]
+   },
+   "center_mm": [
+    37.43,
+    1594.06,
+    48.1
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [
+    "blink_L"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_EYE_R": {
+   "node_index": 67,
+   "separate_mesh": true,
+   "verts": 771,
+   "bounds_mm": {
+    "min": [
+     -54.76,
+     1579.22,
+     19.1
+    ],
+    "max": [
+     -22.06,
+     1611.91,
+     53.59
+    ]
+   },
+   "center_mm": [
+    -38.42,
+    1595.52,
+    41.94
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_SOCKET_R": {
+   "node_index": 68,
+   "separate_mesh": true,
+   "verts": 771,
+   "bounds_mm": {
+    "min": [
+     -59.79,
+     1574.18,
+     6.03
+    ],
+    "max": [
+     -17.28,
+     1616.69,
+     50.86
+    ]
+   },
+   "center_mm": [
+    -38.55,
+    1595.38,
+    35.72
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_LID_R": {
+   "node_index": 69,
+   "separate_mesh": true,
+   "verts": 2746,
+   "bounds_mm": {
+    "min": [
+     -59.94,
+     1583.66,
+     38.72
+    ],
+    "max": [
+     -16.08,
+     1608.45,
+     58.12
+    ]
+   },
+   "center_mm": [
+    -37.32,
+    1594.09,
+    48.05
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [
+    "blink_R"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_EYE_3": {
+   "node_index": 70,
+   "separate_mesh": true,
+   "verts": 1597,
+   "bounds_mm": {
+    "min": [
+     -20.8,
+     1629.6,
+     60.55
+    ],
+    "max": [
+     18.8,
+     1649.6,
+     67.52
+    ]
+   },
+   "center_mm": [
+    -1.0,
+    1639.97,
+    64.98
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_SOCKET_3": {
+   "node_index": 71,
+   "separate_mesh": true,
+   "verts": 1595,
+   "bounds_mm": {
+    "min": [
+     -22.19,
+     1629.08,
+     59.35
+    ],
+    "max": [
+     20.19,
+     1650.12,
+     66.06
+    ]
+   },
+   "center_mm": [
+    -1.0,
+    1639.92,
+    63.08
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_LID_3": {
+   "node_index": 72,
+   "separate_mesh": true,
+   "verts": 1597,
+   "bounds_mm": {
+    "min": [
+     -20.8,
+     1642.83,
+     56.98
+    ],
+    "max": [
+     18.8,
+     1652.2,
+     65.03
+    ]
+   },
+   "center_mm": [
+    -1.0,
+    1648.21,
+    61.14
+   ],
+   "dominant_joints": {
+    "Head": 1.0
+   },
+   "morphs": [
+    "blink_3"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  },
+  "GNM_LIP_ROLL": {
+   "node_index": 73,
+   "separate_mesh": true,
+   "verts": 776,
+   "bounds_mm": {
+    "min": [
+     -19.2,
+     1522.84,
+     61.49
+    ],
+    "max": [
+     19.2,
+     1531.34,
+     70.2
+    ]
+   },
+   "center_mm": [
+    -0.0,
+    1527.07,
+    66.11
+   ],
+   "dominant_joints": {
+    "Head": 0.7099,
+    "Jaw": 0.2901
+   },
+   "morphs": [
+    "blink_L",
+    "blink_R",
+    "blink_3",
+    "jaw_open",
+    "AA",
+    "OH",
+    "OO",
+    "EE",
+    "MM",
+    "FV",
+    "smile",
+    "brow_raise",
+    "brow_furrow",
+    "nose_wrinkle",
+    "nostril_flare",
+    "cheek_raise",
+    "jawline_tense",
+    "squint",
+    "mouth_seal"
+   ],
+   "node_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "editable": "translate/rotate/scale this separate mesh's vertices (or node transform in a DCC) without touching other parts; re-run gates; new hash becomes new locked version, previous marked UNUSED_DO_NOT_USE only after owner approval"
+  }
+ },
+ "animation": {
+  "name": "blink_talk",
+  "duration_s": 8.0,
+  "channels": 8,
+  "blink": "lower together 2.0s period, third 4.0s period delayed 0.45s"
+ },
+ "proof": "proof/okashii-bake-dec24/ full no-words fighting+moving+blinking+talking video, contact, panel, gates, registry",
+ "honest_defects": [
+  "rest teeth sliver/thin pink strip extreme closeup",
+  "side AA/OH lower lip/tongue pink protrusion",
+  "mouth interior donor jagged extreme closeup",
+  "finger channels absent in Feng clips (fingers rigged/weighted)",
+  "in-engine select/match check + merge stack gate-green owed; bake locks model, merge still batched"
+ ],
+ "signed": "Muse Fringe"
+}

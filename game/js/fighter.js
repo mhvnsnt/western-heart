@@ -272,6 +272,8 @@ export function bankIdFor(charId, movesetId) {
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
     // retires the 'kuma' stand-in above; megami was previously unbanked (no entry at all).
     megami: 'jun',
+    // 2026-12-23 roster lane: Okashii Gyoza = Feng Wei (owner canon), TTT2 feng bank + T7 fen stance/moves.
+    'okashii-gyoza': 't7_fen',
     // 2026-10-23 (landing wave 3): the bear-bank successors + Silvertongue.
     // Their index entries name the bank (anim_bank/t3_source), but the
     // portrait-capture page resolves banks without the moveset index
@@ -347,7 +349,7 @@ export const OWN_SLOT_CANDIDATES = {
   pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
-  negativo: 't7_negan',
+  negativo: 't7_negan', 'okashii-gyoza': 't7_fen',
 };
 // 2026-11-10 (owner: "negativo should have only had t7 data from negan"): the T7-stance fighters' base characters' own
 // REAL Tekken 7 generic states (t3anims.js T3_BANKS t7_*: walks, dashes, crouch, jumps, sidesteps, guard, damage, KO,
@@ -360,6 +362,8 @@ export const OWN_SLOT_BANKS = {
   negativo: 't7_negan',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).
   thor: 't7_ganryu',
+  // 2026-12-26 lane1: Okashii Gyoza on his canon base Feng Wei's own T7 states (baked eyes12 stack).
+  'okashii-gyoza': 't7_fen',
 };
 export function ownSlotBankFor(charId, { candidates = false } = {}) {
   const b = (candidates ? OWN_SLOT_CANDIDATES : OWN_SLOT_BANKS)[charId];

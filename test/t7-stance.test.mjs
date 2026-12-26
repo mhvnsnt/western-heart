@@ -73,6 +73,8 @@ const WIRED = {
   // 2026-12-04 roster wiring (t7_fighter_wire.py; 741e13540): Yukihyo on Armor King's T7 stance (bound bank
   // 'armorking', FIGHTER_BANK), Demonio on Jin's (canon: Tekken's Jin = DEMONIO).
   yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
+  // 2026-12-26 lane1: Okashii Gyoza on Feng Wei's own T7 stance (baked eyes12 stack)
+  'okashii-gyoza': ['t7_fen', 'fen'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
