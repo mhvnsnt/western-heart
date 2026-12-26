@@ -11,15 +11,17 @@
   "t7_graph_moves": 2293,
   "t7_clips_baked": 629,
   "overlay_rows": 166,
-  "join_resolved": 106,
-  "join_unresolved": 60,
-  "unique_clips": 81,
+  "join_resolved": 105,
+  "join_unresolved": 61,
+  "unique_clips": 83,
   "active_match": 59,
-  "t8_frame_moves": 149
+  "t8_frame_moves": 149,
+  "moves_rows": 166,
+  "names_filled_exact_join_20261225": 104
  },
  "moves": {
   "in rage d+1+2__main": {
-   "name": null,
+   "name": "in rage d+1+2",
    "input": "in rage d+1+2",
    "damage": null,
    "speed": null,
@@ -28,10 +30,11 @@
    "on_hit": "KND",
    "t7_graph_move": "Co_t_slp00",
    "anim_ref": "t7:fen:rotsm_473",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1__main": {
-   "name": null,
+   "name": "Backfist",
    "input": "1",
    "damage": "9",
    "speed": "10",
@@ -40,7 +43,8 @@
    "on_hit": "+8",
    "t7_graph_move": "Ta_lp00F",
    "anim_ref": "t7:fen:rotsm_451",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1, 1": {
    "name": "Jab Spear Fist",
@@ -55,7 +59,7 @@
    "first_active": 25
   },
   "1, 2": {
-   "name": null,
+   "name": "1, 2",
    "input": "1, 2",
    "damage": "9,12",
    "speed": "10",
@@ -64,7 +68,8 @@
    "on_hit": "+7",
    "t7_graph_move": "Ta_lprp",
    "anim_ref": "t7:fen:rotsm_321",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1, 2, 2": {
    "name": "Firestorm",
@@ -79,7 +84,7 @@
    "first_active": 17
   },
   "1, 2, 2, b": {
-   "name": null,
+   "name": "Ta_lprprp_E",
    "input": "1, 2, 2, b",
    "damage": "9,12,13",
    "speed": "10 RBT",
@@ -88,7 +93,8 @@
    "on_hit": "+3",
    "t7_graph_move": "Ta_lprprp",
    "anim_ref": "t7:fen:rotsm_322",
-   "first_active": 17
+   "first_active": 17,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1, 3": {
    "name": "Jab Roundhouse Combo",
@@ -103,7 +109,7 @@
    "first_active": 16
   },
   "2__main": {
-   "name": null,
+   "name": "Adamantine Uppercut",
    "input": "2",
    "damage": "10",
    "speed": "10",
@@ -112,10 +118,11 @@
    "on_hit": "+5",
    "t7_graph_move": "Ta_rp00",
    "anim_ref": "t7:fen:rotsm_340",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "2, 4": {
-   "name": null,
+   "name": "2, 4",
    "input": "2, 4",
    "damage": "10,13",
    "speed": "10",
@@ -124,7 +131,8 @@
    "on_hit": "-1",
    "t7_graph_move": "Ta_rprk",
    "anim_ref": "t7:fen:rotsm_343",
-   "first_active": 17
+   "first_active": 17,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "2, 4, 1": {
    "name": "San Lian Heng",
@@ -139,7 +147,7 @@
    "first_active": 24
   },
   "2, 4, 1, b (Cancel)": {
-   "name": null,
+   "name": "Ta_syourinCom_Turn",
    "input": "2, 4, 1, b (Cancel)",
    "damage": "10,13",
    "speed": "10 RBT",
@@ -148,10 +156,11 @@
    "on_hit": "-2",
    "t7_graph_move": "Ta_syourinCom",
    "anim_ref": "t7:fen:rotsm_344",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3__main": {
-   "name": null,
+   "name": "Bow Kick",
    "input": "3",
    "damage": "20",
    "speed": "16",
@@ -160,10 +169,11 @@
    "on_hit": "0",
    "t7_graph_move": "Ta_lk00",
    "anim_ref": "t7:fen:rotsm_362",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3, 3": {
-   "name": null,
+   "name": "3, 3",
    "input": "3, 3",
    "damage": "20,24",
    "speed": "16",
@@ -172,7 +182,8 @@
    "on_hit": "+1",
    "t7_graph_move": "Ta_lk01",
    "anim_ref": "t7:fen:rotsm_363",
-   "first_active": 17
+   "first_active": 17,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3, 3, 4": {
    "name": "Peacock Sweep",
@@ -187,7 +198,7 @@
    "first_active": 25
   },
   "3, 3, 4, b (Cancel)": {
-   "name": null,
+   "name": "3, 3, 4, b (Cancel)",
    "input": "3, 3, 4, b (Cancel)",
    "damage": "20,24",
    "speed": "16 RBT",
@@ -196,10 +207,11 @@
    "on_hit": "-6",
    "t7_graph_move": "Ta_lk02",
    "anim_ref": "t7:fen:rotsm_364",
-   "first_active": 25
+   "first_active": 25,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "2~1__main": {
-   "name": null,
+   "name": "2~1",
    "input": "2~1",
    "damage": "13",
    "speed": "23~25 (24~)",
@@ -208,10 +220,11 @@
    "on_hit": "+4~+6 OC",
    "t7_graph_move": "Ta_t_srpF",
    "anim_ref": "t7:fen:rotsm_341",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "2~1, 1": {
-   "name": null,
+   "name": "2~1, 1",
    "input": "2~1, 1",
    "damage": "13,27",
    "speed": "23~25 (24~)",
@@ -220,10 +233,11 @@
    "on_hit": "Launch",
    "t7_graph_move": "Ta_t_srpFup",
    "anim_ref": "t7:fen:rotsm_342",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3~4__main": {
-   "name": null,
+   "name": "3~4",
    "input": "3~4",
    "damage": "43",
    "speed": "34~36 (35~)",
@@ -232,10 +246,11 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_senpu",
    "anim_ref": "t7:fen:rotsm_366",
-   "first_active": 34
+   "first_active": 34,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3~4, b": {
-   "name": null,
+   "name": "3~4, b",
    "input": "3~4, b",
    "damage": "43",
    "speed": "34~36 RBT (35~)",
@@ -244,10 +259,11 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_senpu",
    "anim_ref": "t7:fen:rotsm_366",
-   "first_active": 34
+   "first_active": 34,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "3~4, 3": {
-   "name": null,
+   "name": "3~4, 3",
    "input": "3~4, 3",
    "damage": "43,28",
    "speed": "34~36 (35~) RC",
@@ -256,7 +272,8 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_kousoutai2",
    "anim_ref": "t7:fen:rotsm_368",
-   "first_active": 18
+   "first_active": 18,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "4~3__main": {
    "name": "Headspring",
@@ -283,7 +300,7 @@
    "first_active": 21
   },
   "1+4__main": {
-   "name": null,
+   "name": "Xuan Jiao Xiao Yan Shou",
    "input": "1+4",
    "damage": "9,13",
    "speed": "21,41",
@@ -292,10 +309,11 @@
    "on_hit": "+6",
    "t7_graph_move": "Ta_RKsLP",
    "anim_ref": "t7:fen:rotsm_325",
-   "first_active": 21
+   "first_active": 21,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1+4 (Second hit only)__main": {
-   "name": null,
+   "name": "1+4 (Second hit only)",
    "input": "1+4 (Second hit only)",
    "damage": "13",
    "speed": "41",
@@ -304,10 +322,11 @@
    "on_hit": "+6?",
    "t7_graph_move": "Ta_RKsLP",
    "anim_ref": "t7:fen:rotsm_325",
-   "first_active": 21
+   "first_active": 21,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+2__main": {
-   "name": null,
+   "name": "Ta_rp00F",
    "input": "f+2",
    "damage": "16",
    "speed": "16~17",
@@ -316,10 +335,11 @@
    "on_hit": "+3~+4",
    "t7_graph_move": "Ta_rp00F",
    "anim_ref": "t7:fen:rotsm_452",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+2, 1": {
-   "name": null,
+   "name": "f+2, 1",
    "input": "f+2, 1",
    "damage": "16,17",
    "speed": "16~17",
@@ -328,7 +348,8 @@
    "on_hit": "+4",
    "t7_graph_move": "Ta_rp00FH",
    "anim_ref": "t7:fen:rotsm_452",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+2, 1, 2": {
    "name": "Boar's Tusk",
@@ -343,7 +364,7 @@
    "first_active": 19
   },
   "f+3__main": {
-   "name": null,
+   "name": "Ta_tukilk",
    "input": "f+3",
    "damage": "13",
    "speed": "21",
@@ -352,7 +373,8 @@
    "on_hit": "+9",
    "t7_graph_move": "Ta_tukilk",
    "anim_ref": "t7:fen:rotsm_457",
-   "first_active": 21
+   "first_active": 21,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+3, 4": {
    "name": "Climbing Dragon",
@@ -367,7 +389,7 @@
    "first_active": 23
   },
   "f+4__main": {
-   "name": null,
+   "name": "Ta_rk00F",
    "input": "f+4",
    "damage": "20",
    "speed": "18",
@@ -376,10 +398,11 @@
    "on_hit": "CS",
    "t7_graph_move": "Ta_rk00F",
    "anim_ref": "t7:fen:rotsm_460",
-   "first_active": 18
+   "first_active": 18,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+4, B": {
-   "name": null,
+   "name": "f+4, B",
    "input": "f+4, B",
    "damage": "20",
    "speed": "18 RBT",
@@ -388,7 +411,8 @@
    "on_hit": "CS",
    "t7_graph_move": "Ta_rk00F",
    "anim_ref": "t7:fen:rotsm_460",
-   "first_active": 18
+   "first_active": 18,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+4, 3": {
    "name": "Tornado Stomp",
@@ -415,7 +439,7 @@
    "first_active": 32
   },
   "f+4, 4 (Far)": {
-   "name": null,
+   "name": "Ta_zensoutai2",
    "input": "f+4, 4 (Far)",
    "damage": "20,20",
    "speed": "18",
@@ -424,7 +448,8 @@
    "on_hit": "0",
    "t7_graph_move": "Ta_zensoutai2",
    "anim_ref": "t7:fen:rotsm_462",
-   "first_active": 32
+   "first_active": 32,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+1+2__main": {
    "name": "Tiger's Claw",
@@ -439,7 +464,7 @@
    "first_active": 19
   },
   "d/f+1__main": {
-   "name": null,
+   "name": "Silent Arrow",
    "input": "d/f+1",
    "damage": "16",
    "speed": "14",
@@ -448,10 +473,11 @@
    "on_hit": "+6",
    "t7_graph_move": "Ta_t_slpF",
    "anim_ref": "t7:fen:rotsm_486",
-   "first_active": 14
+   "first_active": 14,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/f+2__main": {
-   "name": null,
+   "name": "Monkey Strike",
    "input": "d/f+2",
    "damage": "20",
    "speed": "20",
@@ -460,7 +486,8 @@
    "on_hit": "+4",
    "t7_graph_move": "Ta_shokinda",
    "anim_ref": "t7:fen:rotsm_487",
-   "first_active": 20
+   "first_active": 20,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/f+2, 2": {
    "name": "God Fist",
@@ -475,7 +502,7 @@
    "first_active": 13
   },
   "d/f+3__main": {
-   "name": null,
+   "name": "Ta_sokuteki",
    "input": "d/f+3",
    "damage": "28",
    "speed": "18",
@@ -484,7 +511,8 @@
    "on_hit": "Launch",
    "t7_graph_move": "Ta_sokuteki",
    "anim_ref": "t7:fen:rotsm_489",
-   "first_active": 18
+   "first_active": 18,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/f+4__main": {
    "name": "Front Kick",
@@ -523,7 +551,7 @@
    "first_active": 20
   },
   "d+4__main": {
-   "name": null,
+   "name": "Ta_rakuyou",
    "input": "d+4",
    "damage": "9",
    "speed": "14~15",
@@ -532,7 +560,8 @@
    "on_hit": "0~+1",
    "t7_graph_move": "Ta_rakuyou",
    "anim_ref": "t7:fen:rotsm_481",
-   "first_active": 14
+   "first_active": 14,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d+4, 1+2": {
    "name": "Parting Heavens",
@@ -547,7 +576,7 @@
    "first_active": 26
   },
   "d/b+1__main": {
-   "name": null,
+   "name": "d/b+1",
    "input": "d/b+1",
    "damage": "16",
    "speed": "16",
@@ -556,7 +585,8 @@
    "on_hit": "+4",
    "t7_graph_move": "Ta_t_slp00B",
    "anim_ref": "t7:fen:rotsm_327",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1, 2": {
    "name": "Spear of Lu Bu",
@@ -571,7 +601,7 @@
    "first_active": 23
   },
   "d/b+1, F": {
-   "name": null,
+   "name": "d/b+1, F",
    "input": "d/b+1, F",
    "damage": "16",
    "speed": "16",
@@ -580,10 +610,11 @@
    "on_hit": "0",
    "t7_graph_move": "Ta_t_slp00B",
    "anim_ref": "t7:fen:rotsm_327",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1, F (After stance ends)": {
-   "name": null,
+   "name": "d/b+1, F (After stance ends)",
    "input": "d/b+1, F (After stance ends)",
    "damage": "16",
    "speed": "16",
@@ -592,10 +623,11 @@
    "on_hit": "-25",
    "t7_graph_move": "Ta_t_slp00B",
    "anim_ref": "t7:fen:rotsm_327",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1, B": {
-   "name": null,
+   "name": "d/b+1, B",
    "input": "d/b+1, B",
    "damage": "16",
    "speed": "16",
@@ -604,10 +636,11 @@
    "on_hit": "+7",
    "t7_graph_move": "Ta_t_slp00B",
    "anim_ref": "t7:fen:rotsm_327",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1, B (After stance ends)": {
-   "name": null,
+   "name": "d/b+1, B (After stance ends)",
    "input": "d/b+1, B (After stance ends)",
    "damage": "16",
    "speed": "16",
@@ -616,7 +649,8 @@
    "on_hit": "-19",
    "t7_graph_move": "Ta_t_slp00B",
    "anim_ref": "t7:fen:rotsm_327",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1, 4": {
    "name": "Spinning Neck Strike",
@@ -631,7 +665,7 @@
    "first_active": 24
   },
   "d/b+2__main": {
-   "name": null,
+   "name": "Ta_senkai",
    "input": "d/b+2",
    "damage": "6",
    "speed": "20~21",
@@ -640,10 +674,11 @@
    "on_hit": "0~+1",
    "t7_graph_move": "Ta_senkai",
    "anim_ref": "t7:fen:rotsm_350",
-   "first_active": 20
+   "first_active": 20,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+2, 2": {
-   "name": null,
+   "name": "Ta_senkai2",
    "input": "d/b+2, 2",
    "damage": "6,13",
    "speed": "20~21",
@@ -652,7 +687,8 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_senkai2",
    "anim_ref": "t7:fen:rotsm_351",
-   "first_active": 28
+   "first_active": 28,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+2, 2, 2": {
    "name": "Hellwinds",
@@ -667,7 +703,7 @@
    "first_active": 28
   },
   "d/b+2, 2, B (Cancel)": {
-   "name": null,
+   "name": "d/b+2, 2, B (Cancel)",
    "input": "d/b+2, 2, B (Cancel)",
    "damage": "6",
    "speed": "20~21",
@@ -676,10 +712,11 @@
    "on_hit": "-6~-5",
    "t7_graph_move": "Ta_senkai2",
    "anim_ref": "t7:fen:rotsm_351",
-   "first_active": 28
+   "first_active": 28,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+3__main": {
-   "name": null,
+   "name": "Piercing Arrow",
    "input": "d/b+3",
    "damage": "16",
    "speed": "16~17 RC",
@@ -688,7 +725,8 @@
    "on_hit": "+4~+5 OC",
    "t7_graph_move": "Ta_tessa",
    "anim_ref": "t7:fen:rotsm_492",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+4__main": {
    "name": "Sweep Kick",
@@ -703,7 +741,7 @@
    "first_active": 30
   },
   "d/b+1+2__main": {
-   "name": null,
+   "name": "Ta_housui",
    "input": "d/b+1+2",
    "damage": "20",
    "speed": "21~22",
@@ -712,7 +750,8 @@
    "on_hit": "+8~+9",
    "t7_graph_move": "Ta_housui",
    "anim_ref": "t7:fen:rotsm_332",
-   "first_active": 21
+   "first_active": 21,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d/b+1+2, 2": {
    "name": "Dragon Slayer",
@@ -739,7 +778,7 @@
    "first_active": 10
   },
   "b+2__main": {
-   "name": null,
+   "name": "b+2",
    "input": "b+2",
    "damage": "20",
    "speed": "17",
@@ -748,10 +787,11 @@
    "on_hit": "0 OC",
    "t7_graph_move": "Ta_combo1",
    "anim_ref": "t7:fen:rotsm_466",
-   "first_active": 17
+   "first_active": 17,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "b+2, 3": {
-   "name": null,
+   "name": "b+2, 3",
    "input": "b+2, 3",
    "damage": "20,10",
    "speed": "17",
@@ -760,10 +800,11 @@
    "on_hit": "0",
    "t7_graph_move": "Ta_combo2",
    "anim_ref": "t7:fen:rotsm_467",
-   "first_active": 22
+   "first_active": 22,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "b+2, 3, 4": {
-   "name": null,
+   "name": "b+2, 3, 4",
    "input": "b+2, 3, 4",
    "damage": "20,10,16",
    "speed": "17",
@@ -772,7 +813,8 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_combo3",
    "anim_ref": "t7:fen:rotsm_468",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "b+2, 3, 4, 2": {
    "name": "Hungry Tiger",
@@ -787,7 +829,7 @@
    "first_active": 24
   },
   "b+3__main": {
-   "name": null,
+   "name": "Ta_lk00B",
    "input": "b+3",
    "damage": "16",
    "speed": "23",
@@ -796,7 +838,8 @@
    "on_hit": "+3",
    "t7_graph_move": "Ta_lk00B",
    "anim_ref": "t7:fen:rotsm_470",
-   "first_active": 23
+   "first_active": 23,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "b+3, 3": {
    "name": "Zhuan Shen Lian Wu",
@@ -847,7 +890,7 @@
    "first_active": 13
   },
   "in rage b+1+2*__main": {
-   "name": null,
+   "name": "in rage b+1+2*",
    "input": "in rage b+1+2*",
    "damage": "40?",
    "speed": "13~14?",
@@ -856,7 +899,8 @@
    "on_hit": "KFUD",
    "t7_graph_move": "Ta_tetuzan2",
    "anim_ref": "t7:fen:rotsm_522",
-   "first_active": 13
+   "first_active": 13,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/b+2__main": {
    "name": "Throat Gouge",
@@ -871,7 +915,7 @@
    "first_active": 16
   },
   "u/b+2 (First hit only, Second hit miss)": {
-   "name": null,
+   "name": "u/b+2 (First hit only, Second hit miss)",
    "input": "u/b+2 (First hit only, Second hit miss)",
    "damage": "17",
    "speed": "16",
@@ -880,7 +924,8 @@
    "on_hit": "-26",
    "t7_graph_move": "Ta_tuki",
    "anim_ref": "t7:fen:rotsm_348",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/b+1+2__main": {
    "name": "Death Palm",
@@ -907,7 +952,7 @@
    "first_active": 38
   },
   "u/b or u or u/f+1__main": {
-   "name": null,
+   "name": "Ta_jplp00F",
    "input": "u/b or u or u/f+1",
    "damage": "16",
    "speed": "18",
@@ -916,7 +961,8 @@
    "on_hit": "+4(+12)",
    "t7_graph_move": "Ta_jplp00F",
    "anim_ref": "t7:fen:rotsm_256",
-   "first_active": 18
+   "first_active": 18,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/f+2__main": {
    "name": "Evading Palm Strike",
@@ -931,7 +977,7 @@
    "first_active": 18
   },
   "u/b or u or u/f+3__main": {
-   "name": null,
+   "name": "Ta_jplk00F",
    "input": "u/b or u or u/f+3",
    "damage": "29",
    "speed": "21~22",
@@ -940,10 +986,11 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_jplk00F",
    "anim_ref": "t7:fen:motbin_103",
-   "first_active": 21
+   "first_active": 21,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/b+4__main": {
-   "name": null,
+   "name": "Ta_jprk00B",
    "input": "u/b+4",
    "damage": "14",
    "speed": "15",
@@ -952,10 +999,11 @@
    "on_hit": "-8",
    "t7_graph_move": "Ta_jprk00B",
    "anim_ref": "t7:fen:motbin_109",
-   "first_active": 15
+   "first_active": 15,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u+4__main": {
-   "name": null,
+   "name": "Ta_jprk00",
    "input": "u+4",
    "damage": "20",
    "speed": "15~16",
@@ -964,7 +1012,8 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_jprk00",
    "anim_ref": "t7:fen:motbin_105",
-   "first_active": 15
+   "first_active": 15,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/f+4__main": {
    "name": "Soaring Eagle",
@@ -979,7 +1028,7 @@
    "first_active": 15
   },
   "u/f+3+4__main": {
-   "name": null,
+   "name": "u/f+3+4",
    "input": "u/f+3+4",
    "damage": "13,13,13",
    "speed": "24,31,37",
@@ -988,10 +1037,11 @@
    "on_hit": "Launch",
    "t7_graph_move": "Ta_step_RK00",
    "anim_ref": "t7:fen:rotsm_213",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/f+3+4 (Third hit miss)__main": {
-   "name": null,
+   "name": "u/f+3+4 (Third hit miss)",
    "input": "u/f+3+4 (Third hit miss)",
    "damage": "13,13",
    "speed": "24,31",
@@ -1000,10 +1050,11 @@
    "on_hit": "Launch",
    "t7_graph_move": "Ta_step_RK00",
    "anim_ref": "t7:fen:rotsm_213",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/f+3+4 (second and third hit miss)__main": {
-   "name": null,
+   "name": "u/f+3+4 (second and third hit miss)",
    "input": "u/f+3+4 (second and third hit miss)",
    "damage": "13",
    "speed": "24",
@@ -1012,7 +1063,8 @@
    "on_hit": "-17",
    "t7_graph_move": "Ta_step_RK00",
    "anim_ref": "t7:fen:rotsm_213",
-   "first_active": 24
+   "first_active": 24,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "u/f+3+4, 3": {
    "name": "Assassin's Bow",
@@ -1051,7 +1103,7 @@
    "first_active": null
   },
   "f, F+4": {
-   "name": null,
+   "name": "f, F+4",
    "input": "f, F+4",
    "damage": "17",
    "speed": "19(20~)",
@@ -1060,7 +1112,8 @@
    "on_hit": "Launch (JG?)",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:dash/WR-entry-not-evaluable",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f, F+4, 3": {
    "name": "Spreading Wings",
@@ -1087,7 +1140,7 @@
    "first_active": null
   },
   "f, F+1+2* (Very long hold)": {
-   "name": null,
+   "name": "f, F+1+2* (Very long hold)",
    "input": "f, F+1+2* (Very long hold)",
    "damage": "37",
    "speed": "39(40~)",
@@ -1096,7 +1149,8 @@
    "on_hit": "+23",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:dash/WR-entry-not-evaluable",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "b, f+1": {
    "name": "Falcon's Beak",
@@ -1111,7 +1165,7 @@
    "first_active": null
   },
   "f, f, f+3": {
-   "name": null,
+   "name": "Severing Sword",
    "input": "f, f, f+3",
    "damage": "40",
    "speed": "20~25 (23~)",
@@ -1120,10 +1174,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:f",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+1__main": {
-   "name": null,
+   "name": "WS+1",
    "input": "WS+1",
    "damage": "17",
    "speed": "14",
@@ -1132,10 +1187,11 @@
    "on_hit": "+5",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+1, 2": {
-   "name": null,
+   "name": "WS+1, 2",
    "input": "WS+1, 2",
    "damage": "17,18",
    "speed": "14",
@@ -1144,10 +1200,11 @@
    "on_hit": "+1",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+1, 2, 1": {
-   "name": null,
+   "name": "WS+1, 2, 1",
    "input": "WS+1, 2, 1",
    "damage": "17,18,27",
    "speed": "14",
@@ -1156,10 +1213,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+2__main": {
-   "name": null,
+   "name": "WS+2",
    "input": "WS+2",
    "damage": "22",
    "speed": "15",
@@ -1168,10 +1226,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+3__main": {
-   "name": null,
+   "name": "WS+3",
    "input": "WS+3",
    "damage": "27",
    "speed": "15~16",
@@ -1180,10 +1239,11 @@
    "on_hit": "Launch (JG?)",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+4__main": {
-   "name": null,
+   "name": "WS+4",
    "input": "WS+4",
    "damage": "24",
    "speed": "11~12",
@@ -1192,10 +1252,11 @@
    "on_hit": "+4~+5",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "WS+1+2__main": {
-   "name": null,
+   "name": "Ta_kaityuu",
    "input": "WS+1+2",
    "damage": "33",
    "speed": "23",
@@ -1204,10 +1265,11 @@
    "on_hit": "KND(+32)",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+d/f+1__main": {
-   "name": null,
+   "name": "FC+d/f+1",
    "input": "FC+d/f+1",
    "damage": "24",
    "speed": "21 RC",
@@ -1216,10 +1278,11 @@
    "on_hit": "-2",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+d/f+2__main": {
-   "name": null,
+   "name": "FC+d/f+2",
    "input": "FC+d/f+2",
    "damage": null,
    "speed": "18",
@@ -1228,10 +1291,11 @@
    "on_hit": "hKZD",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+2__main": {
-   "name": null,
+   "name": "SS+2",
    "input": "SS+2",
    "damage": "24",
    "speed": "15 RBT(24~)",
@@ -1240,10 +1304,11 @@
    "on_hit": "+9",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+3__main": {
-   "name": null,
+   "name": "SS+3",
    "input": "SS+3",
    "damage": "16",
    "speed": "18(27~)",
@@ -1252,10 +1317,11 @@
    "on_hit": "-2",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+3, b": {
-   "name": null,
+   "name": "Ta_sWALKB",
    "input": "SS+3, b",
    "damage": "16",
    "speed": "18 RBT(27~)",
@@ -1264,10 +1330,11 @@
    "on_hit": "0",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+3, 2": {
-   "name": null,
+   "name": "SS+3, 2",
    "input": "SS+3, 2",
    "damage": "16,27",
    "speed": "18(27~) RBT",
@@ -1276,10 +1343,11 @@
    "on_hit": "CS",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+4__main": {
-   "name": null,
+   "name": "SS+4",
    "input": "SS+4",
    "damage": "18",
    "speed": "21(30~)",
@@ -1288,10 +1356,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+4 (Far)__main": {
-   "name": null,
+   "name": "SS+4 (Far)",
    "input": "SS+4 (Far)",
    "damage": "18",
    "speed": "21(30~)",
@@ -1300,10 +1369,11 @@
    "on_hit": "-2",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+1+2__main": {
-   "name": null,
+   "name": "Ta_kaityuu",
    "input": "SS+1+2",
    "damage": "32",
    "speed": "22?(31~)",
@@ -1312,10 +1382,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "Grounded face up 3+4__main": {
-   "name": null,
+   "name": "Grounded face up 3+4",
    "input": "Grounded face up 3+4",
    "damage": "27",
    "speed": "30~31",
@@ -1324,10 +1395,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "Opponent Down d+3+4__main": {
-   "name": null,
+   "name": "Opponent Down d+3+4",
    "input": "Opponent Down d+3+4",
    "damage": "24",
    "speed": "24",
@@ -1336,7 +1408,8 @@
    "on_hit": "-2",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1+3+4__main": {
    "name": "Taunt",
@@ -1351,7 +1424,7 @@
    "first_active": 0
   },
   "1+2+3+4__main": {
-   "name": null,
+   "name": "1+2+3+4",
    "input": "1+2+3+4",
    "damage": null,
    "speed": "24",
@@ -1360,10 +1433,11 @@
    "on_hit": null,
    "t7_graph_move": "Ta_SUPER_0",
    "anim_ref": "t7:fen:rotsm_626",
-   "first_active": 0
+   "first_active": 0,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "1+2+3+4*__main": {
-   "name": null,
+   "name": "1+2+3+4*",
    "input": "1+2+3+4*",
    "damage": null,
    "speed": "24",
@@ -1372,10 +1446,11 @@
    "on_hit": null,
    "t7_graph_move": "Ta_SUPER_0",
    "anim_ref": "t7:fen:rotsm_626",
-   "first_active": 0
+   "first_active": 0,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+3+4__main": {
-   "name": null,
+   "name": "Shifting Clouds",
    "input": "f+3+4",
    "damage": "25",
    "speed": "3~",
@@ -1384,10 +1459,11 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_RSTEP",
    "anim_ref": "t7:fen:rotsm_381",
-   "first_active": 0
+   "first_active": 0,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "STC b__main": {
-   "name": null,
+   "name": "STC b",
    "input": "STC b",
    "damage": null,
    "speed": "RBT",
@@ -1396,7 +1472,8 @@
    "on_hit": null,
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:b",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "STC 1__main": {
    "name": "Bao Dan Po",
@@ -1447,7 +1524,7 @@
    "first_active": 31
   },
   "STC 4 (Far)__main": {
-   "name": null,
+   "name": "STC 4 (Far)",
    "input": "STC 4 (Far)",
    "damage": "27",
    "speed": "21(41~)",
@@ -1456,10 +1533,11 @@
    "on_hit": "+3",
    "t7_graph_move": "Ta_BSTEP_rk",
    "anim_ref": "t7:fen:rotsm_388",
-   "first_active": 31
+   "first_active": 31,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "STC 1+2__main": {
-   "name": null,
+   "name": "STC 1+2",
    "input": "STC 1+2",
    "damage": "9",
    "speed": "15~16 (35~)",
@@ -1468,10 +1546,11 @@
    "on_hit": "+2~+3",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:1+2",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "STC 1+2, 1": {
-   "name": null,
+   "name": "STC 1+2, 1",
    "input": "STC 1+2, 1",
    "damage": "9,10",
    "speed": "15~16 (35~)",
@@ -1480,7 +1559,8 @@
    "on_hit": "0",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:1+2",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "STC 1+2, 1, 2": {
    "name": "Feng Ya Lian Ji",
@@ -1507,7 +1587,7 @@
    "first_active": 0
   },
   "KNP f__main": {
-   "name": null,
+   "name": "KNP f",
    "input": "KNP f",
    "damage": null,
    "speed": "15~16 (35~)",
@@ -1516,7 +1596,8 @@
    "on_hit": null,
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:f",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "KNP 1__main": {
    "name": "Fractured Diamond",
@@ -1555,7 +1636,7 @@
    "first_active": 20
   },
   "KNP 4__main": {
-   "name": null,
+   "name": "KNP 4",
    "input": "KNP 4",
    "damage": "40",
    "speed": "31~34 RC (46~)",
@@ -1564,7 +1645,8 @@
    "on_hit": "KND",
    "t7_graph_move": "Ta_Shiranui",
    "anim_ref": "t7:fen:rotsm_425",
-   "first_active": 20
+   "first_active": 20,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "KNP 4, 3+4": {
    "name": "Leaping Lion",
@@ -1615,7 +1697,7 @@
    "first_active": null
   },
   "qcf, 3": {
-   "name": null,
+   "name": "qcf, 3",
    "input": "qcf, 3",
    "damage": "27",
    "speed": "15~16 (17~)",
@@ -1624,10 +1706,11 @@
    "on_hit": "Launch (JG?)",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:qcf",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "qcf, 4": {
-   "name": null,
+   "name": "qcf, 4",
    "input": "qcf, 4",
    "damage": "24",
    "speed": "11~12 (13~)",
@@ -1636,7 +1719,8 @@
    "on_hit": "+4~+5",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:qcf",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "qcf+1+2__main": {
    "name": "Yan Wang's Wrath",
@@ -1651,7 +1735,7 @@
    "first_active": null
   },
   "qcf+3+4__main": {
-   "name": null,
+   "name": "Ta_RSTEP",
    "input": "qcf+3+4",
    "damage": null,
    "speed": "16(18~)",
@@ -1660,10 +1744,11 @@
    "on_hit": null,
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:qcf+3+4",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "qcf+1+4__main": {
-   "name": null,
+   "name": "qcf+1+4",
    "input": "qcf+1+4",
    "damage": "9,13",
    "speed": "21,41 (23~)",
@@ -1672,10 +1757,11 @@
    "on_hit": "+6",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:qcf+1+4",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "qcf+1+4 (Second hit only)__main": {
-   "name": null,
+   "name": "qcf+1+4 (Second hit only)",
    "input": "qcf+1+4 (Second hit only)",
    "damage": "13",
    "speed": "41(43~)",
@@ -1684,7 +1770,8 @@
    "on_hit": "+6",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:qcf+1+4",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT 1__main": {
    "name": "Backfist",
@@ -1699,7 +1786,7 @@
    "first_active": null
   },
   "BT 2__main": {
-   "name": null,
+   "name": "Adamantine Uppercut",
    "input": "BT 2",
    "damage": "16",
    "speed": "16 RBT",
@@ -1708,7 +1795,8 @@
    "on_hit": "+5",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:BT 2",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT 2, 2": {
    "name": "Circling Tiger",
@@ -1723,7 +1811,7 @@
    "first_active": null
   },
   "BT 3__main": {
-   "name": null,
+   "name": "Bow Kick",
    "input": "BT 3",
    "damage": "40",
    "speed": "32~33",
@@ -1732,7 +1820,8 @@
    "on_hit": "+8~+9 OC",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:BT 3",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT 1+2__main": {
    "name": "Hustle Elbow",
@@ -1747,7 +1836,7 @@
    "first_active": null
   },
   "BT d+3__main": {
-   "name": null,
+   "name": "Reverse Sweep Kick",
    "input": "BT d+3",
    "damage": "18",
    "speed": "18 RC",
@@ -1756,10 +1845,11 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:BT d+3",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT d+3 (Far)__main": {
-   "name": null,
+   "name": "BT d+3 (Far)",
    "input": "BT d+3 (Far)",
    "damage": "18",
    "speed": "19 RC",
@@ -1768,10 +1858,11 @@
    "on_hit": "-3",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:BT d+3",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT 1+4 or 2+3__main": {
-   "name": null,
+   "name": "BT 1+4 or 2+3",
    "input": "BT 1+4 or 2+3",
    "damage": "50",
    "speed": "13",
@@ -1780,10 +1871,11 @@
    "on_hit": "Throw",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:2+3",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "Command__main": {
-   "name": null,
+   "name": "Command",
    "input": "Command",
    "damage": "Damage",
    "speed": "Start up frame",
@@ -1792,10 +1884,11 @@
    "on_hit": "Hit frame",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:Command",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "4__main": {
-   "name": null,
+   "name": "Rising Heel Kick",
    "input": "4",
    "damage": "22",
    "speed": "11",
@@ -1804,10 +1897,11 @@
    "on_hit": "+5",
    "t7_graph_move": "Ta_rk00",
    "anim_ref": "t7:fen:rotsm_370",
-   "first_active": 11
+   "first_active": 11,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f+1__main": {
-   "name": null,
+   "name": "Ta_lp00F",
    "input": "f+1",
    "damage": "9",
    "speed": "10",
@@ -1816,10 +1910,11 @@
    "on_hit": "+8",
    "t7_graph_move": "Ta_lp00F",
    "anim_ref": "t7:fen:rotsm_451",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "f, F+1": {
-   "name": null,
+   "name": "f, F+1",
    "input": "f, F+1",
    "damage": "9",
    "speed": "10(11~)",
@@ -1828,10 +1923,11 @@
    "on_hit": "+8",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:dash/WR-entry-not-evaluable",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d+1__main": {
-   "name": null,
+   "name": "Co_t_slp00",
    "input": "d+1",
    "damage": "6",
    "speed": "10 RC",
@@ -1840,10 +1936,11 @@
    "on_hit": "+6",
    "t7_graph_move": "Co_t_slp00",
    "anim_ref": "t7:fen:rotsm_473",
-   "first_active": 10
+   "first_active": 10,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d+3__main": {
-   "name": null,
+   "name": "Reverse Sweep Kick",
    "input": "d+3",
    "damage": "16",
    "speed": "16 RC",
@@ -1852,10 +1949,11 @@
    "on_hit": "-3",
    "t7_graph_move": "Co_t_slk00",
    "anim_ref": "t7:fen:rotsm_480",
-   "first_active": 16
+   "first_active": 16,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "d+3+4__main": {
-   "name": null,
+   "name": "Thunder Stomp",
    "input": "d+3+4",
    "damage": "9",
    "speed": "12 RC",
@@ -1864,10 +1962,11 @@
    "on_hit": "-2",
    "t7_graph_move": "Co_t_srk00",
    "anim_ref": "t7:fen:common_93",
-   "first_active": 12
+   "first_active": 12,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+d/b or d+1__main": {
-   "name": null,
+   "name": "Co_t_slp00",
    "input": "FC+d/b or d+1",
    "damage": "6",
    "speed": "10s",
@@ -1876,10 +1975,11 @@
    "on_hit": "+6",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+d/b or d+2__main": {
-   "name": null,
+   "name": "Ta_hebi",
    "input": "FC+d/b or d+2",
    "damage": "10",
    "speed": "11s",
@@ -1888,10 +1988,11 @@
    "on_hit": "+7",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+3__main": {
-   "name": null,
+   "name": "FC+3",
    "input": "FC+3",
    "damage": "16",
    "speed": "16s",
@@ -1900,10 +2001,11 @@
    "on_hit": "-3",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "FC+4__main": {
-   "name": null,
+   "name": "FC+4",
    "input": "FC+4",
    "damage": "13",
    "speed": "12s",
@@ -1912,10 +2014,11 @@
    "on_hit": "-4",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+1__main": {
-   "name": null,
+   "name": "SS+1",
    "input": "SS+1",
    "damage": "9",
    "speed": "10(11~)",
@@ -1924,10 +2027,11 @@
    "on_hit": "+8",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "SS+3+4__main": {
-   "name": null,
+   "name": "Ta_lk00",
    "input": "SS+3+4",
    "damage": "20",
    "speed": "16(17~)",
@@ -1936,10 +2040,11 @@
    "on_hit": "0",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:state-entry-not-in-evaluable-stance-graph",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
   },
   "BT 4__main": {
-   "name": null,
+   "name": "Rising Heel Kick",
    "input": "BT 4",
    "damage": "33",
    "speed": "10",
@@ -1948,7 +2053,73 @@
    "on_hit": "KND",
    "t7_graph_move": null,
    "anim_ref": "UNRESOLVED:no-evaluable-press:BT 4",
-   "first_active": null
+   "first_active": null,
+   "name_source": "t7-feng-wei.json exact-input join 2026-12-25"
+  },
+  "f+3+4__2": {
+   "name": "Shifting Clouds",
+   "input": "f+3+4",
+   "damage": "25",
+   "speed": null,
+   "hit_level": "Parry, m(STC)",
+   "on_block": "-17",
+   "on_hit": "KND",
+   "t7_graph_move": "Ta_RSTEP",
+   "anim_ref": "t7:fen:0x4000:381",
+   "first_active": null,
+   "added": "2026-12-25 exact row from t7-feng-wei.json (was missing from overlay; overlay_rows claimed 166, moves held 161)"
+  },
+  "f+3__2": {
+   "name": "Ta_tukilk",
+   "input": "f+3",
+   "damage": "13",
+   "speed": "21",
+   "hit_level": "m",
+   "on_block": "-3",
+   "on_hit": "+9",
+   "t7_graph_move": "Ta_tukilk",
+   "anim_ref": "t7:fen:0x4000:457",
+   "first_active": null,
+   "added": "2026-12-25 exact row from t7-feng-wei.json (was missing from overlay; overlay_rows claimed 166, moves held 161)"
+  },
+  "WS+3__2": {
+   "name": "WS+3",
+   "input": "WS+3",
+   "damage": "27",
+   "speed": null,
+   "hit_level": "m (TJ)",
+   "on_block": "-12~-11",
+   "on_hit": "Launch (JG?)",
+   "t7_graph_move": null,
+   "anim_ref": "UNMAPPED:duplicate-notation-row-no-clip-join",
+   "first_active": null,
+   "added": "2026-12-25 exact row from t7-feng-wei.json (was missing from overlay; overlay_rows claimed 166, moves held 161)"
+  },
+  "u+2__2": {
+   "name": "Leaping Hammer Fist",
+   "input": "u+2",
+   "damage": "40",
+   "speed": "38",
+   "hit_level": "m (TJ)",
+   "on_block": "+1",
+   "on_hit": "KND",
+   "t7_graph_move": null,
+   "anim_ref": "UNMAPPED:duplicate-notation-row-no-clip-join",
+   "first_active": null,
+   "added": "2026-12-25 exact row from t7-feng-wei.json (was missing from overlay; overlay_rows claimed 166, moves held 161)"
+  },
+  "SS+2__2": {
+   "name": "SS+2",
+   "input": "SS+2",
+   "damage": "24",
+   "speed": null,
+   "hit_level": "h",
+   "on_block": "-1",
+   "on_hit": "+9",
+   "t7_graph_move": null,
+   "anim_ref": "UNMAPPED:duplicate-notation-row-no-clip-join",
+   "first_active": null,
+   "added": "2026-12-25 exact row from t7-feng-wei.json (was missing from overlay; overlay_rows claimed 166, moves held 161)"
   }
  },
  "t8_moves": [
@@ -5082,5 +5253,68 @@
    "notes": null
   }
  ],
- "signature": "\u2014 Muse Cape"
+ "signature": "\u2014 Muse Cape",
+ "unmapped_explicit": [
+  "f, F+2",
+  "f, F+3",
+  "f, F+4",
+  "f, F+4, 3",
+  "f, F+1+2",
+  "f, F+1+2* (Very long hold)",
+  "b, f+1",
+  "f, f, f+3",
+  "WS+1__main",
+  "WS+1, 2",
+  "WS+1, 2, 1",
+  "WS+2__main",
+  "WS+3__main",
+  "WS+4__main",
+  "WS+1+2__main",
+  "FC+d/f+1__main",
+  "FC+d/f+2__main",
+  "SS+2__main",
+  "SS+3__main",
+  "SS+3, b",
+  "SS+3, 2",
+  "SS+4__main",
+  "SS+4 (Far)__main",
+  "SS+1+2__main",
+  "Grounded face up 3+4__main",
+  "Opponent Down d+3+4__main",
+  "STC b__main",
+  "STC 1+2__main",
+  "STC 1+2, 1",
+  "STC 1+2, 1, 2",
+  "KNP f__main",
+  "KNP 4, 3+4",
+  "qcf__main",
+  "qcf+1__main",
+  "qcf+2__main",
+  "qcf, 3",
+  "qcf, 4",
+  "qcf+1+2__main",
+  "qcf+3+4__main",
+  "qcf+1+4__main",
+  "qcf+1+4 (Second hit only)__main",
+  "BT 1__main",
+  "BT 2__main",
+  "BT 2, 2",
+  "BT 3__main",
+  "BT 1+2__main",
+  "BT d+3__main",
+  "BT d+3 (Far)__main",
+  "BT 1+4 or 2+3__main",
+  "Command__main",
+  "f, F+1",
+  "FC+d/b or d+1__main",
+  "FC+d/b or d+2__main",
+  "FC+3__main",
+  "FC+4__main",
+  "SS+1__main",
+  "SS+3+4__main",
+  "BT 4__main",
+  "WS+3__2",
+  "u+2__2",
+  "SS+2__2"
+ ]
 }
