@@ -1,0 +1,111 @@
+{
+  "id": "slice-twist-diagnosis-20261226",
+  "status": "CANDIDATE-AWAITING-OWNER-VERDICT",
+  "signed": "— Muse Cape",
+  "base": {
+    "lockFile": "game/data/slice-approved-lock.json",
+    "path": "roster/slice/attires/attire1/model-rigged.glb",
+    "bytes": 49048264,
+    "sha256": "8d944cddcd65bbb213f68f8c7749d2b61058c2042bf654f7d4b7f8d91c937b69",
+    "gitBlobSha": "cb10e7a799cea8416c71965e267b43e5ecb8aa1d",
+    "sourceBranch": "rig-fix-six-20261226",
+    "sourcePR": 2187,
+    "modified": false,
+    "hashVerifiedBeforeAndAfter": true
+  },
+  "conventions": "glTF Y-up, character front +Z, character left +X. Yaw = atan2(z,x) of a left-minus-right line unless stated. Segment facing yaw = mirror-symmetry search: rotation (deg, XZ plane) that makes the segment point cloud mirror-symmetric; 0 = facing straight +Z.",
+  "skeletonBind": {
+    "verdict": "clean symmetric T, zero twist",
+    "shoulderJointLineYawDeg": 0.0,
+    "hipJointLineYawDeg": 0.0,
+    "upperArmLeftYawDeg": 0.0,
+    "upperArmRightYawDeg": 180.0,
+    "forearmLeftYawDeg": 0.0,
+    "forearmRightYawDeg": 180.0,
+    "elbowHeightLeft": 1.445,
+    "elbowHeightRight": 1.445,
+    "handHeightLeft": 1.45,
+    "handHeightRight": 1.45,
+    "headJoint": [0, 1.5637, 0.0118],
+    "spineHeadYawDeg": 0.0
+  },
+  "meshBindBefore": {
+    "segmentFacingYawDeg": {
+      "skull": 50,
+      "waist": 50,
+      "lowerChest": 44,
+      "legs": 22,
+      "feet": 68
+    },
+    "segmentSymmetryIoU": {
+      "skull": 0.953,
+      "waist": 0.704,
+      "lowerChest": 0.615,
+      "legs": 0.653,
+      "feet": 0.688
+    },
+    "meshCentroidLineYawDeg": {
+      "shoulder": -10.8,
+      "upperArm": -5.9,
+      "forearmHand": -0.1,
+      "upLeg": -5.2,
+      "foot": 17.4
+    },
+    "meshCentroidHeightDeltaLeftMinusRight": {
+      "shoulder": -0.013,
+      "upperArm": 0.003,
+      "forearmHand": -0.001
+    }
+  },
+  "rootCause": "Bind MESH authored in a gait twist (head/waist ~50deg, lower chest 44deg, legs 22deg, feet 68deg toward character left) over a clean symmetric T skeleton. Not a skeleton or weight defect: joint lines measure 0.0deg and elbow/hand heights match to 0.000. The earlier arm straightening aligned the distal arms to the skeleton X axis (forearm/hand line -0.1deg), which exposed the mismatch against the still-twisted torso/shoulders/head/pelvis the owner sees on the card.",
+  "candidate": {
+    "kind": "pose-correction layer on a copy; locked base bytes untouched, nothing baked into the GLB",
+    "correctionYawDegAboutWorldY": {
+      "Hips": -28,
+      "Spine": -8,
+      "Spine1": -8,
+      "Spine2": -6,
+      "LeftShoulder": 50,
+      "RightShoulder": 50,
+      "LeftArm": -6,
+      "LeftForeArm": 6,
+      "RightArm": -5,
+      "RightForeArm": 5,
+      "LeftUpLeg": 6,
+      "RightUpLeg": 6,
+      "LeftFoot": -40,
+      "RightFoot": -40
+    },
+    "shoulderCorrectionPivot": [0, 1.44, -0.02],
+    "netYawDeg": {
+      "headChest": -50,
+      "arms": 0,
+      "legs": -22,
+      "feet": -62
+    },
+    "meshAfter": {
+      "segmentFacingYawDeg": {
+        "skull": 0,
+        "waist": 14,
+        "lowerChest": 4,
+        "legs": 0,
+        "feet": 20
+      },
+      "meshCentroidLineYawDeg": {
+        "shoulder": -0.5,
+        "upperArm": -2.9,
+        "forearmHand": 2.2
+      }
+    },
+    "residuals": "Waist 14deg and feet 20deg remain; dark smearing at both shoulder roots where torso-weighted and arm-weighted verts blend across the counter-rotation. A clean final needs the correction baked into bind geometry/weights (or a re-untwist of the mesh like the earlier arm pass) on owner instruction naming Slice, then re-lock. Pose layer alone cannot remove the shoulder blend smear.",
+    "proof": [
+      "docs/proof/slice-twist/slice-before-front.png",
+      "docs/proof/slice-twist/slice-candidate-front.png",
+      "docs/proof/slice-twist/slice-before-vs-candidate-front.png",
+      "docs/proof/slice-twist/slice-before-back.png",
+      "docs/proof/slice-twist/slice-candidate-back.png",
+      "docs/proof/slice-twist/slice-before-top-diagram.png",
+      "docs/proof/slice-twist/slice-candidate-top-diagram.png"
+    ]
+  }
+}
