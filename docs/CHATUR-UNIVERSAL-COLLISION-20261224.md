@@ -1,3 +1,5 @@
+PARTIAL: universal self-collision wired, Chatur penetration 0 measured; ankle residual remains, not claimed clean; in-engine solver-on video and dynamic re-gate owed.
+
 # Western Heart — Chatur + universal limb self-collision wired in-game — 2026-12-24
 
 Owner Dec 24: Ryusan approved perfect (locked, untouched). Chatur
