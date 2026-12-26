@@ -166,6 +166,27 @@ const MOVESET_MAP = {
    Returns the bank id, or null when no decoded bank exists for the
    source: those fighters get NO T3 actions — embedded locomotion +
    procedural combat — never another character's clips. */
+/* Mokujin mimic pool (Lane B 2026-12-23): full own banks only, Jin/Steve
+   excluded by owner rule. Exported for tests; pick is stable per load so
+   preload, select preview and fight agree on the mimicked style. */
+export const MOKUJIN_MIMIC_POOL = Object.freeze([
+  'king', 'bryan', 'xiaoyu', 'yoshimitsu', 'paul', 'lei', 'nina',
+  'hwoarang', 'eddy', 'julia', 'anna', 'bosconovitch', 'law', 'heihachi',
+  'ogre', 'kuma', 'armorking', 'gon', 'roger', 'jun', 'raven',
+  'luckychloe', 'akuma', 'gunjack',
+]);
+let _mokujinPick = null;
+export function mokujinMimicBank(pick = null) {
+  if (pick != null) {
+    const i = Math.abs(Math.floor(pick)) % MOKUJIN_MIMIC_POOL.length;
+    return MOKUJIN_MIMIC_POOL[i];
+  }
+  if (!_mokujinPick) {
+    _mokujinPick = MOKUJIN_MIMIC_POOL[Math.floor(Math.random() * MOKUJIN_MIMIC_POOL.length)];
+    console.log(`[WH] DXMMII (Mokujin mimicry): mimicking '${_mokujinPick}' this load`);
+  }
+  return _mokujinPick;
+}
 export function bankIdFor(charId, movesetId) {
   // Armor King override (2026-10-20, T3 bank remainder lane): his
   // t3_source is 'king', but the 'king' bank is King motion retargeted
@@ -294,11 +315,37 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // Lane B all-anim-fix (2026-12-23, remaining proxy non-bf): own base
+    // or explicit null -- never a proxy/generic bank. Denominators:
+    // docs/anim/ALL-ANIM-FIX-LANE-B-20261223.md.
+    // Kevin = Baek: his OWN TTT2 bank (13/20 slots incl. stance/walks/
+    // light/medium/heavy; rows.pack 315 own rows). Was Hwoarang generic.
+    'baek-master-white': 'baek_doo_san',
+    // Byou = Wang Jinrei: his OWN TTT2 bank (7/20 incl. stance; rows 302).
+    // Was Jin generic (owner rule: Demonio sole Jin).
+    byou: 'wang',
+    // Source motion NOT held as a playable bank (rows/frame data held,
+    // clips owed -- see lane doc): explicit null beats Bryan/King/
+    // Heihachi proxy generic. Embedded/procedural plays their own
+    // inputs/damage until the named source bank lands.
+    charger: null,      // Blanka: SF6/SFV motion owed (203 rows held)
+    kronos: null,       // Zangief+Golem: SF6 + UR Golem bank owed (900 rows)
+    deathfang: null,    // Iori: KOF XV motion owed (98 rows, 196 held file)
+    'ryuji-rock': null, // Yamazaki+Rock: KOF XV + WWE motion owed (129)
+    koreshi: null,      // Kakashi: Naruto Storm motion owed (1080 rows)
+    cainelias: null,    // Undertaker: WWE 2K / No Mercy decode owed (46)
+    bannon: null,       // Jeffry: VF motion unconverted, UR char042 owed (27)
+    vainabel: null,     // Bass: DOA6 606 clips numbered, stance/retarget owed (63)
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
   // game/assets/private/anim/vf5/dural/. Public builds keep zen UNMAPPED (null) as before.
   if (charId === 'zen' && T3_BANKS.dural) return 'dural';
+  // DXMMII = Mokujin (roster style 'Mimicry'): his own-base animation IS
+  // mimicking another style, never fixed Jin generic (Demonio sole Jin,
+  // Steve excluded too). One stable pick per page load from full banks;
+  // per-round re-pick is the follow-up hook. See MOKUJIN_MIMIC_POOL.
+  if (charId === 'dxmmii-patchwork') return mokujinMimicBank();
   if (Object.prototype.hasOwnProperty.call(FIGHTER_BANK, charId)) return FIGHTER_BANK[charId];
   let src = null;
   try {
@@ -360,6 +407,13 @@ export const OWN_SLOT_BANKS = {
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
+  // Lane B (2026-12-23): Star = Christie. Her OWN TTT2 christie slots
+  // (9/20: dash/backdash/crouch/crouch-hold/jumps/light/heavy, rows 374)
+  // layer over the owner-locked capoeira kit bank (eddy, 2026-12-14:
+  // Christie's kit is the capoeira set she shares with Eddy); stance/
+  // walks/block/hit/KO/grab/medium stay on that kit until a Christie
+  // stance bake passes the gate (TTT2 neutral gate-skipped, see lane doc).
+  star: 'christie',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).
   thor: 't7_ganryu',
   // 2026-12-26 lane1: Okashii Gyoza on his canon base Feng Wei's own T7 states (baked eyes12 stack).
