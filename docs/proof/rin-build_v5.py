@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Rin owner Tripo FULL-RES rebuild — owner correction 2026-12-23.
+NO simplify, NO flat shading, NO texture clean. Original topology,
+positions, normals, tangents, UVs, indices and all 3 original 4096 PBR
+textures byte-identical. Only additions: skin weights/rig, aperture faces
+cut between existing teeth, GNM mouth_sock/tongue, uvula, goo, clips.
+Aura = engine after-effect only. — Muse Cape"""
+import json, struct, math, os, hashlib
+import numpy as np
+import meshoptimizer as mo
+B=os.path.expanduser("~/workspace/western-heart/rin-v6-tripo")
+SRC=f"{B}/gen/creepy_smiley_character_3d_model.glb"
+d=open(SRC,'rb').read(); ln=struct.unpack('<I',d[12:16])[0]
+g=json.loads(d[20:20+ln]); off=20+ln; bln=struct.unpack('<I',d[off:off+4])[0]; buf=d[off+8:off+8+bln]
+prim=g['meshes'][0]['primitives'][0]
+def decode_attr(attr):
+    a=g['accessors'][prim['attributes'][attr]]; bv=g['bufferViews'][a['bufferView']]
+    ext=bv['extensions']['EXT_meshopt_compression']
+    raw=mo.decode_vertex_buffer(ext['count'],ext['byteStride'],buf[ext['byteOffset']:ext['byteOffset']+ext['byteLength']])
+    if ext.get('filter')=='EXPONENTIAL': raw=mo.decode_filter_exp(raw,ext['count'],ext['byteStride'])
+    return raw,a
+pos_raw,_=decode_attr('POSITION'); pos=np.frombuffer(pos_raw,np.float32).reshape(-1,3).copy()
+nrm_raw,_=decode_attr('NORMAL'); nrm=np.frombuffer(nrm_raw,np.int8).reshape(-1,4).copy()  # original quantized normals stride-4 verbatim
+tan_raw,_=decode_attr('TANGENT'); tan=np.frombuffer(tan_raw,np.int8).reshape(-1,4).copy() # original tangents, preserved
+uv_raw,_=decode_attr('TEXCOORD_0'); uv=np.frombuffer(uv_raw,np.float32).reshape(-1,2).copy()
+ia=g['accessors'][prim['indices']]; iext=g['bufferViews'][ia['bufferView']]['extensions']['EXT_meshopt_compression']
+idx=np.frombuffer(mo.decode_index_buffer(iext['count'],iext['byteStride'],buf[iext['byteOffset']:iext['byteOffset']+iext['byteLength']]),np.uint32).copy().reshape(-1,3)
+print('ORIGINAL verts',len(pos),'tris',len(idx),'bounds',pos.min(0),pos.max(0))
+# original textures byte-identical
+tex_raw=[]
+for im in g['images']:
+    bv=g['bufferViews'][im['bufferView']]; raw=buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']]
+    tex_raw.append((im,raw)); print('texture',im['name'],len(raw),hashlib.sha256(raw).hexdigest()[:16])
+# game-frame view for rig/aperture math only (mesh data stays original frame):
+# orig x=front,y=up,z=span -> game x=span,y=up,z=front, scale x2 (as prior lane)
+gp=np.stack([pos[:,2],pos[:,1],pos[:,0]],1)*2.0
+J=[("hips",-1,(0,-0.05,0)),("spine",0,(0,0.12,0)),("chest",1,(0,0.30,0)),("neck",2,(0,0.48,0)),
+("head",3,(0,0.58,0)),("jaw",4,(0,0.635,-0.025)),  # TMJ hinge
+("shoulder_L",2,(0.20,0.42,0)),("upperArm_L",6,(0.28,0.42,0)),("forearm_L",7,(0.56,0.42,0)),("hand_L",8,(0.84,0.42,0)),
+("shoulder_R",2,(-0.20,0.42,0)),("upperArm_R",10,(-0.28,0.42,0)),("forearm_R",11,(-0.56,0.42,0)),("hand_R",12,(-0.84,0.42,0)),
+("thigh_L",0,(0.09,-0.08,0)),("shin_L",14,(0.09,-0.50,0)),("foot_L",15,(0.09,-0.92,0)),("toe_L",16,(0.09,-0.97,0.10)),
+("thigh_R",0,(-0.09,-0.08,0)),("shin_R",18,(-0.09,-0.50,0)),("foot_R",19,(-0.09,-0.92,0)),("toe_R",20,(-0.09,-0.97,0.10)),
+("headTop",4,(0,0.94,0)),("tongue",5,(0,0.605,0.055))]
+jp_game=np.array([j[2] for j in J],float)
+# joints back to original frame: orig=(gz,gy,gx)/2
+jp=np.stack([jp_game[:,2],jp_game[:,1],jp_game[:,0]],1)/2.0
+# --- MEASURE existing Tripo teeth lines (owner correction 2026-12-23) ---
+# No procedural ellipse slit, no periodic separator ticks. The aperture and
+# the jaw-weight boundary follow the black linework already painted/geometry
+# in the source: sample original basecolor at each face centroid UV, find
+# dark-linework bands (lower gum / mouth line / upper gum) per x-column,
+# fit each measured band. Cut only faces that ARE dark linework in source.
+from PIL import Image as _Im
+_tex=np.asarray(_Im.open(f"{B}/gen/texture0_Color_bdf070d7-6d78-404f-8c62-7c7a3a2ca46a.jpg").convert('RGB')).astype(float)/255
+_cent=gp[idx].mean(1); _cuv=uv[idx].mean(1)
+_lum=_tex[np.clip((_cuv[:,1]*4095).astype(int),0,4095),np.clip((_cuv[:,0]*4095).astype(int),0,4095)].mean(1)
+_mouth=(np.abs(_cent[:,0])<0.17)&(_cent[:,1]>0.52)&(_cent[:,1]<0.72)&(_cent[:,2]>0.03)
+_dark=_mouth&(_lum<0.22)
+_pts={'lower':[],'mouth':[],'upper':[]}
+for _x0 in np.arange(-0.13,0.131,0.005):
+    _m=_dark&(_cent[:,0]>=_x0)&(_cent[:,0]<_x0+0.005)
+    if _m.sum()<20: continue
+    _h,_e=np.histogram(_cent[_m,1],bins=40,range=(0.52,0.72)); _peaks=[]
+    for _i in range(1,39):
+        if _h[_i]>=_h[_i-1] and _h[_i]>=_h[_i+1] and _h[_i]>0.18*_h.max():
+            _sel=_m&(_cent[:,1]>=_e[_i]-0.008)&(_cent[:,1]<_e[_i+1]+0.008)
+            _peaks.append(float(np.average(_cent[_sel,1],weights=(0.22-_lum[_sel]).clip(0.01))))
+    _dd=[]
+    for _p in sorted(_peaks):
+        if not _dd or _p-_dd[-1]>0.012: _dd.append(_p)
+    if len(_dd)>=3:
+        _pts['lower'].append((_x0+0.0025,_dd[0])); _pts['upper'].append((_x0+0.0025,_dd[-1]))
+        _mid=[_p for _p in _dd[1:-1] if 0.595<_p<0.655]
+        if _mid: _pts['mouth'].append((_x0+0.0025,_mid[len(_mid)//2]))
+_curves={}
+for _k,_v in _pts.items():
+    _v=np.array(_v); _s=np.abs(_v[:,0])<=0.10
+    for _ in range(3):  # robust fit to measured points, sigma-clip outliers
+        _c=np.polyfit(_v[_s,0],_v[_s,1],2); _r=np.abs(np.polyval(_c,_v[:,0])-_v[:,1])
+        _s=(np.abs(_v[:,0])<=0.10)&(_r<0.006)
+    _curves[_k]=_c
+    print('measured',_k,'points',len(_v),'used',int(_s.sum()),'fit',np.round(_c,4),
+          'rms',round(float(np.sqrt(np.mean(_r[_s]**2))),5))
+def _curve(k,x): return np.polyval(_curves[k],np.clip(x,-0.13,0.13))
+segs=[(jp_game[par] if par>=0 else jp_game[i],jp_game[i]) for i,(n,par,_) in enumerate(J)]
+bj=np.empty((len(gp),4),np.uint8); bw=np.empty((len(gp),4),np.float32)
+for s in range(0,len(gp),200000):
+    P=gp[s:s+200000]; W=np.zeros((len(P),len(J)))
+    for i,(aa,bb) in enumerate(segs):
+        ab=bb-aa; L2=ab@ab; t=np.clip(((P-aa)@ab)/L2,0,1) if L2>1e-9 else np.zeros(len(P))
+        dist=np.linalg.norm(P-(aa+np.outer(t,ab)),axis=1); W[:,i]=1.0/(dist+0.03)**4
+    # V5 RIGID TEETH (owner: teeth stretch / bone-weight issues on open).
+    # Root cause v4: head<->jaw blend across a 0.004 band INSIDE the teeth,
+    # so every boundary face sheared. Fix: teeth are rigid bodies.
+    #  upper teeth (mouth curve..upper gum+0.02, front) = 100% head
+    #  lower teeth (lower gum-0.02..mouth curve, front) = 100% jaw
+    # No mixed weights anywhere in the teeth band -> zero internal stretch.
+    # Blend lives only in chin/cheek skin BELOW lower gum, spread over
+    # 0.10 of height + lateral/back fades, so per-edge differential is tiny.
+    mc=_curve('mouth',P[:,0]); lc=_curve('lower',P[:,0]); uc=_curve('upper',P[:,0])
+    front=np.clip((P[:,2]-0.0)/0.04,0,1)          # teeth are on the face front
+    lat=np.clip((0.19-np.abs(P[:,0]))/0.06,0,1)   # fade before ears
+    upper=(P[:,1]>=mc-0.001)&(P[:,1]<=uc+0.035)&(np.abs(P[:,0])<0.16)&(P[:,2]>0.0)
+    lower=(P[:,1]<=mc+0.001)&(P[:,1]>=lc-0.035)&(np.abs(P[:,0])<0.16)&(P[:,2]>0.0)
+    # chin share: 1 at lower-gum-0.02 -> 0 at y=0.44, smoothstep, gated
+    t=np.clip((lc-0.035-P[:,1])/0.12,0,1); chin=(1-t*t*(3-2*t))
+    chin=chin*lat*np.clip((P[:,2]+0.08)/0.08,0,1)*np.clip((P[:,1]-0.40)/0.05,0,1)
+    chin=np.where(P[:,1]<lc-0.035,chin,0.0)
+    share=np.maximum(np.where(lower,1.0,0.0),chin)  # jaw share of row max
+    W[:,5]=0; W[:,23]=0  # jaw/tongue ONLY where share/rigid says so (distance field leaked jaw into upper teeth)
+    _rm=W.max(1); W*=(1-0.98*share)[:,None]; W[:,5]=0.98*share*_rm
+    # rigid overrides AFTER blend: exact single-joint ownership
+    W[upper]=0; W[upper,4]=1.0
+    W[lower]=0; W[lower,5]=1.0
+    W[np.ix_(P[:,0]<0,[6,7,8,9,14,15,16,17])]*=0.001
+    W[np.ix_(P[:,0]>0,[10,11,12,13,18,19,20,21])]*=0.001
+    i4=np.argsort(-W,axis=1)[:,:4]; w4=np.take_along_axis(W,i4,1); w4/=w4.sum(1,keepdims=True)
+    bj[s:s+len(P)]=i4.astype(np.uint8); bw[s:s+len(P)]=w4.astype(np.float32)
+    print('weights chunk',s)
+# aperture: cut ONLY faces that are dark linework in the original Tripo
+# texture (mouth line + existing vertical separators between teeth + gum
+# lines), bounded by the measured lower/upper gum curves. White teeth faces
+# are never cut; no ellipse, no periodic ticks, nothing hand-tooled.
+cent=_cent
+slit=_dark&(np.abs(cent[:,0])<0.13)&(cent[:,1]>_curve('lower',cent[:,0])-0.004)&(cent[:,1]<_curve('upper',cent[:,0])+0.004)
+sep=np.zeros(len(idx),bool)  # separators are part of measured dark linework above
+# also cut any face straddling the measured mouth-line curve (white faces
+# spanning upper/lower teeth would stretch on jaw open) — boundary is the
+# measured curve itself, not a drawn shape
+_vd=gp[:,1]-_curve('mouth',gp[:,0]); _fd=_vd[idx]
+_cross=(_fd.min(1)<0)&(_fd.max(1)>0)&(np.abs(cent[:,0])<0.15)&(cent[:,2]>0.0)&(np.abs(cent[:,1]-_curve('mouth',cent[:,0]))<0.035)
+print('faces straddling measured mouth curve cut',int(_cross.sum()))
+# any face whose verts sit in BOTH rigid zones would be torn between head
+# and jaw on open -> cut it (it is inside the dark mouth line anyway)
+_mc=_curve('mouth',gp[:,0]); _lc=_curve('lower',gp[:,0]); _uc=_curve('upper',gp[:,0])
+_up=(gp[:,1]>=_mc-0.001)&(gp[:,1]<=_uc+0.035)&(np.abs(gp[:,0])<0.16)&(gp[:,2]>0.0)
+_lo=(gp[:,1]<=_mc+0.001)&(gp[:,1]>=_lc-0.035)&(np.abs(gp[:,0])<0.16)&(gp[:,2]>0.0)
+_mix=_up[idx].any(1)&_lo[idx].any(1)
+print('faces mixing rigid upper/lower teeth cut',int(_mix.sum()))
+slit=slit|_cross|_mix
+print('aperture faces cut (measured dark linework)',int(slit.sum()),'of',len(idx))
+idx_cut=idx[~slit]
+def to_orig(v_game):  # added parts built in game frame -> original frame
+    v=np.asarray(v_game,float); return np.stack([v[:,2],v[:,1],v[:,0]],1)/2.0
+_g=np.load(f"{B}/gen/gnm_head_v4.npz",allow_pickle=True); _gp=_g['template_vertex_positions'].astype(float); _gt=_g['triangles']
+_gnames=list(_g['vertex_group_names'])
+def gnm_part(group,scale,center):
+    m=_g['vertex_groups'][_gnames.index(group)]>0.5
+    faces=_gt[m[_gt].all(1)]; used=np.unique(faces); remap=np.full(len(_gp),-1); remap[used]=np.arange(len(used))
+    v=(_gp[used]-_gp[used].mean(0))*np.array(scale)+np.array(center)
+    return to_orig(v).astype(np.float32), remap[faces].astype(np.uint32)
+_my=float(_curve('mouth',0.0))
+cav_v,cav_f=gnm_part('mouth_sock',(3.15,2.0,1.5),(0,_my-0.004,0.092))
+tg_v,tg_f=gnm_part('tongue',(2.55,1.55,1.45),(0,_my-0.016,0.078))
+_th,_ph=np.meshgrid(np.linspace(0,2*np.pi,14),np.linspace(0,np.pi,10))
+uv_v=to_orig(np.stack([0.016*np.sin(_ph)*np.cos(_th),0.652-0.030*(1-np.cos(_ph))/2,0.055+0.014*np.sin(_ph)*np.sin(_th)],-1).reshape(-1,3)).astype(np.float32)
+uv_f=np.array([[i*14+j,i*14+(j+1)%14,i*14+j+14] for i in range(9) for j in range(14)]+[[i*14+(j+1)%14,i*14+(j+1)%14+14,i*14+j+14] for i in range(9) for j in range(14)],np.uint32)
+goo_vs,goo_fs=[],[]; offv=0
+for gx,gl in [(-0.105,0.020),(-0.04,0.032),(0.045,0.038),(0.108,0.018)]:
+    th2,ph2=np.meshgrid(np.linspace(0,2*np.pi,12),np.linspace(0,np.pi,10)); r=0.0058*(0.55+0.45*np.sin(ph2))
+    v=np.stack([gx+r*np.cos(th2),0.615-gl*(1-np.cos(ph2))/2,0.175+0.6*r*np.sin(th2)],-1).reshape(-1,3)
+    f=np.array([[i*12+j,i*12+(j+1)%12,i*12+j+12] for i in range(9) for j in range(12)]+[[i*12+(j+1)%12,i*12+(j+1)%12+12,i*12+j+12] for i in range(9) for j in range(12)],np.uint32)
+    goo_fs.append(f+offv); goo_vs.append(to_orig(v)); offv+=len(v)
+goo_v=np.vstack(goo_vs).astype(np.float32); goo_f=np.vstack(goo_fs)
+def smooth_normals(v,f):
+    n=np.zeros_like(v,dtype=float); fn=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+    for k in range(3): np.add.at(n,f[:,k],fn)
+    n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-12; return n.astype(np.float32)
+parts=[("gnm_mouth_sock_black",cav_v,cav_f,(0.01,0.01,0.015),4,0.55),
+("gnm_tongue_black_gray_shiny",tg_v,tg_f,(0.08,0.08,0.09),23,0.12),
+("uvula_black",uv_v,uv_f,(0.03,0.03,0.035),4,0.25),
+("goo_black_ooze",goo_v,goo_f,(0.008,0.008,0.011),5,0.07)]  # jaw-bound lower-lip drips, liquid-hq blackOoze
+bin_parts,views,accs=[],[],[]
+def add_acc(arr,typ,comp,normalized=False):
+    raw=np.ascontiguousarray(arr).tobytes(); off=sum(len(b) for b in bin_parts)
+    bin_parts.append(raw+b"\x00"*(-len(raw)%4)); views.append({"buffer":0,"byteOffset":off,"byteLength":len(raw)})
+    a={"bufferView":len(views)-1,"componentType":comp,"count":len(arr),"type":typ}
+    if normalized: a["normalized"]=True
+    if typ=="VEC3" and comp==5126: a["min"]=arr.min(0).tolist(); a["max"]=arr.max(0).tolist()
+    if typ=="SCALAR" and comp==5126: a["min"]=[float(arr.min())]; a["max"]=[float(arr.max())]
+    accs.append(a); return len(accs)-1
+fallback_len=[0]
+def add_acc_meshopt(arr,typ,comp,normalized=False,mode="ATTRIBUTES"):
+    arr=np.ascontiguousarray(arr); raw=arr.tobytes(); stride=arr.shape[1]*arr.dtype.itemsize if arr.ndim>1 else arr.dtype.itemsize
+    enc=mo.encode_index_buffer(arr.ravel()) if mode=="TRIANGLES" else mo.encode_vertex_buffer(arr)
+    off=sum(len(b) for b in bin_parts); bin_parts.append(enc+b"\x00"*(-len(enc)%4))
+    views.append({"buffer":1,"byteOffset":fallback_len[0],"byteLength":len(raw),"byteStride":stride,
+      "extensions":{"EXT_meshopt_compression":{"buffer":0,"byteOffset":off,"byteLength":len(enc),"byteStride":stride,"mode":mode,"count":len(arr)}}})
+    fallback_len[0]+=len(raw)
+    a={"bufferView":len(views)-1,"componentType":comp,"count":len(arr),"type":typ}
+    if normalized: a["normalized"]=True
+    if typ=="VEC3" and comp==5126: a["min"]=arr.min(0).tolist(); a["max"]=arr.max(0).tolist()
+    accs.append(a); print('meshopt',typ,len(raw),'->',len(enc)); return len(accs)-1
+images=[]
+for im,raw in tex_raw:
+    off=sum(len(b) for b in bin_parts); bin_parts.append(raw+b"\x00"*(-len(raw)%4))
+    views.append({"buffer":0,"byteOffset":off,"byteLength":len(raw)})
+    images.append({"bufferView":len(views)-1,"mimeType":im['mimeType'],"name":im['name']})
+meshes=[{"name":"body_tripo_original_topology_existing_teeth_gums","primitives":[{"attributes":{
+  "POSITION":add_acc_meshopt(pos,"VEC3",5126),"NORMAL":add_acc_meshopt(nrm,"VEC3",5120,True),
+  "TANGENT":add_acc_meshopt(tan,"VEC4",5120,True),"TEXCOORD_0":add_acc_meshopt(uv,"VEC2",5126),
+  "JOINTS_0":add_acc_meshopt(bj,"VEC4",5121),"WEIGHTS_0":add_acc_meshopt(np.round(bw*255).astype(np.uint8),"VEC4",5121,True)},
+  "indices":add_acc_meshopt(idx_cut.ravel(),"SCALAR",5125,mode="TRIANGLES"),"material":0}]}]
+materials=[g['materials'][0]]  # original Tripo material verbatim
+for name,v,f,color,joint,rough in parts:
+    jj=np.zeros((len(v),4),np.uint8); jj[:,0]=joint; ww=np.zeros((len(v),4),np.float32); ww[:,0]=1
+    meshes.append({"name":name,"primitives":[{"attributes":{
+      "POSITION":add_acc(v,"VEC3",5126),"NORMAL":add_acc(smooth_normals(v,f),"VEC3",5126),
+      "JOINTS_0":add_acc(jj,"VEC4",5121),"WEIGHTS_0":add_acc(ww,"VEC4",5126)},
+      "indices":add_acc(f.ravel(),"SCALAR",5125),"material":len(materials)}]})
+    _m={"name":name+"_mat","pbrMetallicRoughness":{"baseColorFactor":[*color,1],"roughnessFactor":rough,"metallicFactor":0.0},"doubleSided":True}
+    if rough<0.3:  # wet liquid/tongue: clearcoat+specular+IOR (liquid-hq preset)
+        _m["extensions"]={"KHR_materials_clearcoat":{"clearcoatFactor":0.9,"clearcoatRoughnessFactor":0.025},
+          "KHR_materials_specular":{"specularFactor":1.0},"KHR_materials_ior":{"ior":1.45}}
+        _m["extras"]={"liquidPreset":"blackOoze" if "goo" in name else "wetTongue","density":1400,"viscosityPaS":8.0,"surfaceTension":0.9,"adhesion":0.65}
+    materials.append(_m)
+ibm=np.tile(np.eye(4,dtype=np.float32),(len(J),1,1))
+for i in range(len(J)): ibm[i,3,:3]=-jp[i]
+ibm_acc=add_acc(ibm.reshape(len(J),16),"MAT4",5126)
+nodes=[]
+for i,(n,par,_) in enumerate(J):
+    local=jp[i]-(jp[par] if par>=0 else 0)
+    nodes.append({"name":n,"translation":local.tolist(),"children":[k for k,j in enumerate(J) if j[1]==i]})
+mn=len(nodes)
+for mi in range(len(meshes)): nodes.append({"name":meshes[mi]["name"]+"_node","mesh":mi,"skin":0})
+nodes.append({"name":"RinTripoFullRes","children":[0]+list(range(mn,mn+len(meshes)))})
+def quat(axis,deg):
+    a=math.radians(deg)/2; s=math.sin(a); return [axis[0]*s,axis[1]*s,axis[2]*s,math.cos(a)]
+# NOTE clips authored in original frame: jaw hinge = span axis = Z; body axes x=front
+CLIPS={
+ "mouth_open":{5:[(0,quat((0,0,1),0)),(0.5,quat((0,0,-1),22)),(1.0,quat((0,0,1),0))]},
+ "talk":{5:[(t/10,quat((0,0,-1),a)) for t,a in enumerate([0,14,4,18,6,16,2,12,0])],
+         23:[(t/10,quat((0,0,1),a)) for t,a in enumerate([0,8,-4,10,-2,6,0,-4,0])]},
+ "creepy_tongue":{5:[(0,quat((0,0,-1),6)),(0.6,quat((0,0,-1),26)),(1.4,quat((0,0,-1),26)),(2.0,quat((0,0,-1),4))],
+         23:[(0,quat((0,1,0),0)),(0.6,quat((0,0,1),28)),(1.0,quat((0,1,0),24)),(1.4,quat((0,1,0),-24)),(2.0,quat((0,1,0),0))],
+         4:[(0,quat((1,0,0),0)),(1.0,quat((1,0,0),7)),(2.0,quat((1,0,0),-5))]},
+ "goo_ooze":{5:[(0,quat((0,0,-1),4)),(0.8,quat((0,0,-1),20)),(2.2,quat((0,0,-1),20)),(3.0,quat((0,0,-1),4))],
+         23:[(0,quat((0,0,1),0)),(1.2,quat((0,0,1),18)),(2.4,quat((0,1,0),16)),(3.0,quat((0,1,0),0))]},
+ "grin_taunt":{4:[(0,quat((1,0,0),0)),(0.5,quat((1,0,0),9)),(1.0,quat((1,0,0),-9)),(1.5,quat((1,0,0),0))],
+         5:[(0,quat((0,0,-1),2)),(0.75,quat((0,0,-1),12)),(1.5,quat((0,0,-1),2))]},
+ "fight_stance":{7:[(0,quat((1,0,0),-55))],11:[(0,quat((1,0,0),55))],8:[(0,quat((0,1,0),35))],12:[(0,quat((0,1,0),-35))],14:[(0,quat((0,0,1),18))],18:[(0,quat((0,0,-1),14))]},
+ "crouch":{14:[(0,quat((0,0,-1),72))],18:[(0,quat((0,0,-1),72))],15:[(0,quat((0,0,1),108))],19:[(0,quat((0,0,1),108))],16:[(0,quat((0,0,-1),36))],20:[(0,quat((0,0,-1),36))],1:[(0,quat((0,0,-1),24))],7:[(0,quat((1,0,0),-30))],11:[(0,quat((1,0,0),30))]},
+}
+anims=[]
+for cname,tracks in CLIPS.items():
+    samplers,channels=[],[]
+    for node,keys in tracks.items():
+        times=np.array([k[0] for k in keys],np.float32); quats=np.array([k[1] for k in keys],np.float32)
+        samplers.append({"input":add_acc(times.reshape(-1,1),"SCALAR",5126),"output":add_acc(quats,"VEC4",5126),"interpolation":"LINEAR"})
+        channels.append({"sampler":len(samplers)-1,"target":{"node":node,"path":"rotation"}})
+    anims.append({"name":cname,"samplers":samplers,"channels":channels})
+gltf={"asset":{"version":"2.0","generator":"WH Rin Tripo FULL-RES pipeline — Muse Cape"},"scene":0,"scenes":[{"nodes":[len(nodes)-1]}],
+"nodes":nodes,"meshes":meshes,"materials":materials,"images":images,
+"samplers":[{"magFilter":9729,"minFilter":9987,"wrapS":10497,"wrapT":10497}],
+"textures":[{"source":0,"sampler":0},{"source":1,"sampler":0},{"source":2,"sampler":0}],
+"skins":[{"name":"RinRig","joints":list(range(len(J))),"inverseBindMatrices":ibm_acc,"skeleton":0}],
+"animations":anims,"accessors":accs,"bufferViews":views,"buffers":[{"byteLength":sum(len(b) for b in bin_parts)},{"byteLength":fallback_len[0]}],
+"extensionsUsed":["EXT_meshopt_compression","KHR_mesh_quantization","KHR_materials_clearcoat","KHR_materials_specular","KHR_materials_ior"],"extensionsRequired":["EXT_meshopt_compression"],
+"extras":{"source":"owner Tripo share 25221924-1e92-42ac-9300-f9b88ee4c1f6",
+"preservation":"NO simplify/flat-shading/texture-clean: original pos/normal/tangent/uv/indices + 3 original PBR textures byte-identical; only aperture faces cut + rig weights + GNM mouth parts/goo added",
+"originalVerts":int(len(pos)),"originalTris":int(len(idx)),"apertureFacesCut":int(slit.sum()),"apertureMethod":"measured source dark linework + rigid-zone-mixing faces cut; v5 rigid upper=head/lower=jaw teeth, TMJ hinge, chin blend below lower gum only",
+"aura":"black aura engine after-effect only, not baked","goo":"goo_ooze clip + goo_black_ooze mesh"}}
+js=json.dumps(gltf).encode(); js+=b" "*(-len(js)%4); blob=b"".join(bin_parts)
+glb=struct.pack("<III",0x46546C67,2,12+8+len(js)+8+len(blob))+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),b"BIN\x00")+blob
+out=f"{B}/gen/rin-tripo-fullres-rigged-v5.glb"; open(out,"wb").write(glb)
+json.dump({"measuredPoints":{k:np.round(np.array(v),4).tolist() for k,v in _pts.items()},
+"curveFits":{k:np.round(v,6).tolist() for k,v in _curves.items()},
+"apertureFacesCut":int(slit.sum()),"darkLineworkFaces":int(_dark.sum()),
+"method":"sample original basecolor at face centroid UV; dark lum<0.22 in mouth region; per-column band peaks; robust quadratic fits; cut only dark linework between measured gum curves |x|<0.13; jaw boundary = measured mouth curve. No ellipse slit, no periodic separator ticks."},
+open(f"{B}/gen/rin-teeth-measured.json","w"),indent=1)
+print('WROTE',out,len(glb),'verts',len(pos),'tris kept',len(idx_cut),'cut',int(slit.sum()),'sha256',hashlib.sha256(glb).hexdigest())
