@@ -24,14 +24,20 @@ console.log('sparking Map006 denominator PASS');
 // Owner 2026-12-25 flat procedural liminal builder rejected: extract-only gate
 assert.equal(LIMINAL_CHAMBER.fieldable, true);
 assert.equal(LIMINAL_CHAMBER.selectable, true);
-assert.equal(LIMINAL_CHAMBER.status, 'interim-sketchfab-ccby-awaiting-map006-extract');
+assert.equal(LIMINAL_CHAMBER.status, 'interim-sketchfab-ccby-china-reskin-awaiting-map006-extract');
 assert.match(LIMINAL_CHAMBER.interimModel.credit, /Daisie/);
 assert.equal(LIMINAL_CHAMBER.interimModel.license, 'CC-BY');
-assert.match(LIMINAL_CHAMBER.interimModel.path, /liminal-chamber-sketchfab-interim\.glb$/);
+assert.match(LIMINAL_CHAMBER.interimModel.path, /liminal-chamber-china-reskin\.glb$/);
 assert.equal(LIMINAL_CHAMBER.proceduralBuilder.banned, true);
 assert.equal(LIMINAL_CHAMBER.proceduralBuilder.status, 'owner-rejected-disabled');
 assert.equal(LIMINAL_CHAMBER.source.builder, null);
 assert.equal(LIMINAL_CHAMBER.source.extractOnly, false);
 assert.ok(LIMINAL_CHAMBER.source.communityPackageSearch20261225.length >= 3);
 console.log('liminal interim Sketchfab CC-BY wired / procedural builder disabled PASS');
+// — Muse Cape
+
+// Owner 2026-12-25 fine-china dragon dome reskin, kept parts locked
+assert.match(LIMINAL_CHAMBER.interimModel.reskin.owner, /fine-china Asian-dragon/);
+assert.deepEqual(LIMINAL_CHAMBER.interimModel.reskin.kept, ['street lamps','green hourglasses','pink roof parts','blue platform','white walls','yellow finial/hourglass caps/lamp stems']);
+console.log('liminal china-dragon reskin PASS');
 // — Muse Cape

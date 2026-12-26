@@ -24,13 +24,15 @@ export const LIMINAL_CHAMBER = {
   // Owner 2026-12-25: flat procedural builder REJECTED. Extract-only:
   // not selectable/fieldable, no procedural fallback, until actual
   // Sparking! ZERO Map006 extract bytes are held and wired.
-  status: 'interim-sketchfab-ccby-awaiting-map006-extract',
+  status: 'interim-sketchfab-ccby-china-reskin-awaiting-map006-extract',
   selectable: true, fieldable: true,
   // Owner 2026-12-25: Sketchfab one for now. Interim model wired below;
   // Sparking! ZERO Map006 extract remains ultimate swap-in (0/9 held).
   interimModel: {
-    path: 'game/assets/stages/liminal-chamber/liminal-chamber-sketchfab-interim.glb',
-    bytes: 898316, sha256: 'bc5197f8ecb206edbed70d28e87a8cef2a9572ac1a87fb829943f09966bab197',
+    path: 'game/assets/stages/liminal-chamber/liminal-chamber-china-reskin.glb',
+    bytes: 1049364, sha256: '708e6fa7c86f5480cdc587d6dfa198900622551f735303636966643fd945416c',
+    baseInterim: { path: 'game/assets/stages/liminal-chamber/liminal-chamber-sketchfab-interim.glb', bytes: 898316, sha256: 'bc5197f8ecb206edbed70d28e87a8cef2a9572ac1a87fb829943f09966bab197' },
+    reskin: { owner: '2026-12-25 white/blue fine-china Asian-dragon ornamental top dome', mesh: 'roof (central dome only)', texture: 'game/assets/stages/liminal-chamber/china-dragon-texture.png', textureSize: '2048x1024', material: 'LiminalChinaDragonPorcelain clearcoat', kept: ['street lamps','green hourglasses','pink roof parts','blue platform','white walls','yellow finial/hourglass caps/lamp stems'] },
     sourceZipSha256: 'f36cdc0b9e6f36c966adbccc0ffd83ed15b3062cfad92ec345ba291d94e15510',
     credit: 'Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY',
     license: 'CC-BY', author: 'Daisie', via: 'Sketchfab download 2026-12-25 (htc5.blend -> GLB Draco, Blender 4.2.3)',
@@ -83,6 +85,7 @@ export function assertArenaRename() {
   if (LIMINAL_CHAMBER.source.extractedBytesHeld !== 0) throw new Error('extracted bytes claim without pull');
   if (!LIMINAL_CHAMBER.interimModel || !/Daisie/.test(LIMINAL_CHAMBER.interimModel.credit) || LIMINAL_CHAMBER.interimModel.license !== 'CC-BY')
     throw new Error('liminal interim must carry CC-BY Daisie credit');
+  if (!/china-reskin\.glb$/.test(LIMINAL_CHAMBER.interimModel.path) || !/fine-china/.test(LIMINAL_CHAMBER.interimModel.reskin.owner)) throw new Error('liminal china-dragon dome reskin must stay wired');
   if (!LIMINAL_CHAMBER.fieldable || !LIMINAL_CHAMBER.selectable) throw new Error('liminal interim Sketchfab must be fieldable/selectable');
   if (!LIMINAL_CHAMBER.proceduralBuilder.banned || LIMINAL_CHAMBER.source.builder !== null)
     throw new Error('flat procedural liminal builder must stay disabled/banned');
