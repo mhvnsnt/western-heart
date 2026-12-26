@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-24",
+  "signed": "Muse Fringe",
+  "chatur": {
+    "chains": [
+      "arm-L-1",
+      "arm-L-2",
+      "arm-R-1",
+      "arm-R-2",
+      "leg-L-1",
+      "leg-R-1"
+    ],
+    "capsules": 20,
+    "worstPenetrationBeforeM": 0.1909,
+    "worstPenetrationAfterM": 0
+  },
+  "ryusanApprovedPerfectLock": {
+    "chains": [
+      "arm-L-1",
+      "arm-R-1",
+      "leg-L-1",
+      "leg-R-1"
+    ],
+    "capsules": 16,
+    "cleanPoseUntouched": true,
+    "worstBeforeM": 0,
+    "worstAfterM": 0
+  },
+  "opponent": {
+    "beforeM": 0.2204,
+    "afterM": 0
+  },
+  "floor": {
+    "beforeM": 0.0994,
+    "afterM": 0,
+    "wristY": 0.0503
+  },
+  "tekken8Held": {
+    "meshes": 0,
+    "clips": 0,
+    "collisionCode": 0,
+    "note": "Xbox owned, install encrypted; no T8 file claimed pulled/baked"
+  },
+  "chaturAnkleResidual": "R ankle 60deg light clip (Dec23 gate) remains; solver never rotates foot bone, not claimed fixed",
+  "rosterCoverage": "universal attach at spawn for all fighters; measured sample Chatur+Ryusan real rigs; in-game audit() counts no-chain rigs, 83-rig audit owed in-engine"
+}

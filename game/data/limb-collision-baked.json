@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "date": "2026-12-24",
+  "signed": "Muse Fringe",
+  "ownerOrder": "Chatur clipping/twisting fix, fully clean self-collision all models universal, no clip self/floor/opponent; Ryusan approved perfect Dec24 locked",
+  "method": "Tekken-class stack documented in game/js/collision.js: PhAT-style analytic capsules per bone + PBD projection + IK de-penetration, applied after animation pose, before spring-bone hair/cloth",
+  "tekken8Held": {
+    "meshes": 0,
+    "clips": 0,
+    "arenas": 0,
+    "audio": 0,
+    "collisionCode": 0,
+    "owned": "Tekken 8 Xbox Standard + Season passes (install encrypted/unreadable)",
+    "registry": "game/assets/anim/t8/T8-PULL-REGISTRY.json",
+    "note": "No Tekken 8 file claimed pulled, decoded or baked. Legitimate owned/community route only; held counts honest."
+  },
+  "universal": {
+    "appliesTo": "every spawned fighter via integration.js attach (all 83 roster rigs; Madeline test rig excluded from clean denominator)",
+    "noChainRigs": "counted in WHLimbCollision.stats.noChains + audit(), never claimed covered",
+    "cleanPosesUntouched": true,
+    "maxCorrectionRadPerFrame": 0.6,
+    "distalHandFootBoneRotated": false
+  },
+  "capsuleSpec": {
+    "radiiFracOfHeight": {
+      "pelvis": 0.085,
+      "abdomen": 0.075,
+      "chest": 0.09,
+      "upperChest": 0.085,
+      "neck": 0.035,
+      "head": 0.065,
+      "shoulder": 0.04,
+      "upperArm": 0.032,
+      "forearm": 0.026,
+      "thigh": 0.055,
+      "shin": 0.04
+    },
+    "torsoStack": [
+      "Hips->Spine pelvis",
+      "Spine->Spine1 abdomen",
+      "Spine1->Chest chest",
+      "Chest->Neck upperChest",
+      "Neck->Head neck",
+      "Head head(up 0.055H)"
+    ],
+    "limbSegments": "every discovered chain upper->fore + fore->hand, owner=chain key; opponent capsules owner=opponent; floor plane y=0"
+  },
+  "measuredSample": {
+    "chatur": {
+      "chains": [
+        "arm-L-1",
+        "arm-L-2",
+        "arm-R-1",
+        "arm-R-2",
+        "leg-L-1",
+        "leg-R-1"
+      ],
+      "capsules": 20,
+      "waistArmsCanon": "DEF-upper_armL002->DEF-forearmL002->DEF-handL001 (+R mirror), four arms preserved",
+      "worstPenetrationBeforeM": 0.1909,
+      "worstPenetrationAfterM": 0,
+      "ankleResidual": "R ankle 60deg light clip remains (Dec23 gate), not claimed fixed"
+    },
+    "ryusan": {
+      "status": "APPROVED PERFECT Dec24, locked, untouched",
+      "chains": [
+        "arm-L-1",
+        "arm-R-1",
+        "leg-L-1",
+        "leg-R-1"
+      ],
+      "capsules": 16,
+      "cleanPoseUntouched": true
+    }
+  },
+  "proof": "proof/chatur-universal-collision-20261224/proof.json + panel.png; game/js/limb-collision.test.mjs 14/14",
+  "owed": [
+    "in-engine Chatur closeup/video with solver on (owner eye verdict)",
+    "83-rig attach audit in-engine",
+    "penetration column in roster gate",
+    "Chatur light ankle residual source fix"
+  ]
+}
