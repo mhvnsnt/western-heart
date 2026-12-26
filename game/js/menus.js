@@ -629,6 +629,11 @@ function buildMenuButtons() {
   // on — routed by main.js data-action handler to modes.js.
   mk('WRESTLING', 'pin · submission · count-out', 'mode-wrestling', false,
     document.querySelector('[data-action="mode-moveset"]') || trader);
+  // Deep customization (Dec 26 2026, Muse Fringe): two separate editors
+  // (Create-A-Fighter + Create/Edit Moveset) with selectable hit
+  // effects/auras; routed by main.js to game/deep-customization.html.
+  mk('DEEP CUSTOMIZATION', 'create fighter · moveset · effects', 'mode-deep-custom', false,
+    document.querySelector('[data-action="mode-wrestling"]') || trader);
   mk('OPTIONS', null, 'mode-options', true, howto);
   mk('RECORDS', null, 'mode-records', true,
     document.querySelector('[data-action="mode-options"]') || howto);

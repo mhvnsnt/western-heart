@@ -202,6 +202,10 @@ export class Game {
        camOverride (scene.js) gives it the third-person camera. Null =
        classic versus flow. */
     this.brawler = null;
+    /* Per-fixed-step hooks (replay recorder, training): consumers push
+       here; Game._update fires them. Was never initialized — recorder
+       attach threw 'reading push' in-engine Dec 26 2026 (Muse Fringe). */
+    this._tickHooks = [];
 
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
@@ -630,6 +634,9 @@ export class Game {
   }
 
   _update(dt) {
+    if (this._tickHooks && this._tickHooks.length) {
+      for (const hook of [...this._tickHooks]) { try { hook(dt); } catch (e) { console.warn('[WH] tick hook failed:', e); } }
+    }
     if (this.roundState === 'intro') {
       this._roundLockT -= dt;
       this.p1.update(dt, this.p2);

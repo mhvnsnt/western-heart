@@ -233,6 +233,21 @@
         "game/styles.css"
       ],
       "note": "T8 1/2/3/4 limb notation on PS diamond (square=1,triangle=2,cross=3,circle=4); Heat=2+3, Rage Art=1+2 in rage"
+    },
+    "screen-deep-customization": {
+      "status": "sourced",
+      "sources": [
+        "teardown/tekken7-steam-ui/T7-UI-LAYOUT.md",
+        "teardown/tekken7/tekkenmods-docs/files/en/Tekken_8/Basic_Information/Overview/Moveset/Structures/Input_Sequence/index.md"
+      ],
+      "files": [
+        "game/deep-customization.html",
+        "game/js/deep-customization.js",
+        "game/js/creation-effects-picker.js",
+        "game/js/menus.js",
+        "game/js/main.js"
+      ],
+      "note": "Deep customization Dec 26 2026 Muse Fringe: two separate editors mixed from 2K26 Create-A-Superstar/Create-A-Moveset, Tekken 8 customization slots, MK Armageddon Kreate-A-Fighter/MK11 Kustomize, Def Jam Fight for NY; research docs/DEEP-CUSTOM-RESEARCH-WWE-TEKKEN-DEC26.md + docs/DEEP-CUSTOM-RESEARCH-MK-DEFJAM-DEC26.md. Tekken menu structure per teardown sources above."
     }
   }
 }
