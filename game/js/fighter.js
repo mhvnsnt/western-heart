@@ -39,7 +39,7 @@ import { assets } from './assets.js';
 import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOURCE_TO_BANK, T3_BANKS,
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
-  applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
+  applyT7Stance, applyEmbeddedSlots, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
   T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton,
   ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
@@ -1322,6 +1322,7 @@ export class Fighter {
     }
     layerOwnSlots(this.char.id, clips, model, THREE, modelKey); // the fighter's OWN character's slots over the bound bank
     applyT7Stance(this.char.id, bank, clips, model, THREE, modelKey); // real T7 stance where baked (t3anims.js T7_STANCES)
+    applyEmbeddedSlots(modelKey, clips, assets.clips[modelKey]); // baked GLB clip fills a missing bank slot (MegamiWalk -> walkFwd)
     // Real T7 per-move clips (t3anims.js T7_MOVES), loaded per fighter in the background; until they arrive the
     // moves keep their current clips. They retarget lazily with the stance's bind-time rest pose.
     try { const p = ensureT7Moves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
@@ -5422,7 +5423,16 @@ export class Fighter {
       case 'attack': case 'vskill': case 'vreversal': t3Wanted = attackClipFor(); break;
       case 'tekgraph': t3Wanted = this._t7gActionName(); break;
     }
-    if (t3Wanted && !this.t3actions[t3Wanted] && this.t3actions.stance) t3Wanted = 'stance';
+    // SO REAL WALK (owner Dec 26, 2026, Megami merge-clean): Megami's Jun
+    // bank has no walk_fwd clip, so forward walk fell back to her fight
+    // stance (stance-slide) and zeroed the embedded layer. When the bank
+    // lacks walkFwd but the model bakes an embedded Walk (MegamiWalk,
+    // aliased in assets.js), let that baked So Real walk own forward
+    // walk; stance/idle, walkBack and every attack stay the bank's.
+    const _embeddedWalkOwns = this.state === 'walk' && dirSign > 0
+      && !this.t3actions.walkFwd && this.actions && this.actions.Walk;
+    if (_embeddedWalkOwns) t3Wanted = null;
+    else if (t3Wanted && !this.t3actions[t3Wanted] && this.t3actions.stance) t3Wanted = 'stance';
     const t3Active = !!(t3Wanted && this.t3actions[t3Wanted]);
 
     // 3) Locomotion crossfade (embedded mocap base layer). When a T3 clip
@@ -5717,6 +5727,10 @@ export class Fighter {
         // a bound bank the embedded Mixamo locomotion layer (above) shows.
         let loco = null;
         if (this.state === 'walk' && this.t3actions.walkFwd) loco = dirSign > 0 || !this.t3actions.walkBack ? 'walkFwd' : 'walkBack';
+        // Embedded So Real walk owns forward walk when the bank has no
+        // walkFwd (Megami/Jun, Dec 26): stop the bank layer so the baked
+        // MegamiWalk shows instead of stance-sliding.
+        else if (this.state === 'walk' && dirSign > 0 && this.actions && this.actions.Walk) loco = null;
         else if (this.t3actions.stance) loco = 'stance';
         if (loco && this._playT3(loco, { loop: true, fade: 0.12 })) this._t3stateKey = null;
         else this._stopT3();
