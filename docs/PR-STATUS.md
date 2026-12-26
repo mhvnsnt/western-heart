@@ -4,7 +4,7 @@
 
 **168 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 121 · ⏳ running: 3 · ⚔️ conflicted: 39** (also 🟠 blocked: 3 · 🔗 stacked: 2 · 📝 draft, green-or-idle: 0; 8 of 168 are drafts)
 
-_Generated 2026-12-26 03:05 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-26 03:06 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -29,7 +29,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ⏳ running | [#2149](https://github.com/mhvnsnt/western-heart/pull/2149) SF6+T8 legit pull: SF6 frame 32/2442, Blanka names 475 ATK_5LP=0600, T8 generic, 17 tools  | ready | mhvnsnt / `lane/sf6-t8-legit-pull-20261224` | `51e4bab` | `main` | ✅ | ✅ | ✅ | ✅ | 7✅ 6⏳ | mergeable (unstable) | 2026-12-26 02:53 UTC |
 | ⏳ running | [#2135](https://github.com/mhvnsnt/western-heart/pull/2135) Dio/Chatur: solver-on pen 0, Ryusan untouched, Akuma source proof [skip netlify] | ready | mhvnsnt / `lane/dio-chatur-solver-on-dec24` | `91a01bc` | `lane/chatur-universal-collision-dec24` (on #2129) | · | · | ✅ | ✅ | 6✅ 1⏳ | mergeable (unstable) | 2026-12-26 02:21 UTC |
-| ⏳ running | [#2129](https://github.com/mhvnsnt/western-heart/pull/2129) Universal limb self-collision wired in-game: Chatur DEF waist arms, Ryusan lock [skip netl | ready | mhvnsnt / `lane/chatur-universal-collision-dec24` | `310b3e2` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 5⏳ | mergeable (unstable) | 2026-12-26 02:53 UTC |
+| ⏳ running | [#2129](https://github.com/mhvnsnt/western-heart/pull/2129) Universal limb self-collision wired in-game: Chatur DEF waist arms, Ryusan lock [skip netl | ready | mhvnsnt / `lane/chatur-universal-collision-dec24` | `310b3e2` | `main` | ✅ | ✅ | ✅ | ✅ | 9✅ 4⏳ | mergeable (unstable) | 2026-12-26 02:53 UTC |
 | 🟠 blocked | [#2132](https://github.com/mhvnsnt/western-heart/pull/2132) feat(attire): molecule look option all models default OFF clean [skip netlify] | ready | mhvnsnt / `lane/molecule-attire-dec24` | `4f28a4a` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-25 08:17 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
