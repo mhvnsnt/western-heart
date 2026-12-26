@@ -1,4 +1,6 @@
 # Arenas reconciliation — #2164 / #2171 / #2124 (2026-12-25)
+PARTIAL: Liminal Chamber is an interim Sketchfab CC-BY Daisie china-dragon reskin (Sparking! ZERO Map006 extract 0/9 held); in-engine capture/camera verdict owed for liminal-chamber + void-grid; last-5 PBR in #2171 and Rin other-6 in #2117/#2124 are unmerged. Proof here is software-labelled, not in-engine. — Muse Cape
+
 — Muse Cape
 
 ## Denominator (honest states)
