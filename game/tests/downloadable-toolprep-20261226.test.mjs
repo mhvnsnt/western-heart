@@ -19,13 +19,12 @@ for (const s of reg.downloadableSources) {
     vendoredFiles += 1;
   }
 }
-// Vendored payload sanity: BVH header, FBX header, glTF JSON.
+// Vendored payload sanity: BVH header, FBX header. KayKit banned-unused: no payload.
 const bvh = readFileSync(new URL('../../game/assets/downloadable-toolprep-20261226/cmu/143_23.bvh', import.meta.url), 'utf8');
 if (!bvh.startsWith('HIERARCHY') || !/Frames:\s*815/.test(bvh)) errors.push('cmu BVH header/frames unexpected');
 const fbx = readFileSync(new URL('../../game/assets/downloadable-toolprep-20261226/quaternius/BaseCharacter.fbx', import.meta.url));
 if (!fbx.subarray(0, 20).toString('latin1').includes('Kaydara FBX Binary')) errors.push('quaternius FBX header unexpected');
-const gltf = JSON.parse(readFileSync(new URL('../../game/assets/downloadable-toolprep-20261226/kaykit/sword_1handed.gltf', import.meta.url), 'utf8'));
-if (!gltf.meshes || gltf.meshes.length === 0) errors.push('kaykit glTF has no meshes');
+if (reg.downloadableSources.some((s) => /kaykit/i.test(s.id))) errors.push('KayKit banned-unused must not be a downloadable source');
 const toolBytes = reg.toolRoutes.reduce((n, r) => n + r.bytesHeld, 0);
 if (errors.length) { console.error('FAIL\n' + errors.join('\n')); process.exit(1); }
 console.log(`PASS downloadable=${reg.downloadableSources.length} toolRoutes=${reg.toolRoutes.length} vendoredFiles=${vendoredFiles} vendoredBytes=${vendoredBytes} toolBytesHeld=${toolBytes} mixamoRawBytes=0`);

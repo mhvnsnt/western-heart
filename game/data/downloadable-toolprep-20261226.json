@@ -1,1 +1,396 @@
-{"contextPrs":[2188,2189],"date":"2026-12-26","downloadableSources":[{"assignedNamedMoveset":null,"fetchOnDemand":[{"bytes":3659532,"name":"Knight.glb (1 skin, 76 animations, verified by parsing the GLB JSON chunk)","reason":"multi-MB binary kept out of the repo; fetch script verifies this hash","sha256":"60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168","vendored":false}],"genericFallbackForNamedFighter":false,"id":"kaykit-adventurers","license":"CC0-1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","pinnedCommit":"672074b73ba276876a19e8816ecdc5241817ab47","retailLabel":false,"sourceUrl":"https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0","vendored":[{"bytes":3080,"path":"game/assets/downloadable-toolprep-20261226/kaykit/sword_1handed.gltf","sha256":"f88345d0c89d52710ddb00555964fe7a6f4024874d7ee902ee4c742c048a1958"},{"bytes":13256,"path":"game/assets/downloadable-toolprep-20261226/kaykit/sword_1handed.bin","sha256":"780ebfd002cd181fd5b1626f5a6ae8dda0ff2df58c3ff1fd6e7584f53a969d8a"},{"bytes":14172,"path":"game/assets/downloadable-toolprep-20261226/kaykit/knight_texture.png","sha256":"5d250ccc5da020e6126bfa3839f83bd9a465a951ed223e4d13c08b1925e154d4"},{"bytes":891,"path":"game/assets/downloadable-toolprep-20261226/kaykit/LICENSE.txt","sha256":"ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"}]},{"archiveUrl":"https://opengameart.org/sites/default/files/ultimate_animated_character_pack_by_quaternius.zip","assignedNamedMoveset":null,"fetchOnDemand":[{"bytes":48430012,"name":"ultimate_animated_character_pack_by_quaternius.zip (52 FBX characters)","reason":"48 MB archive kept out of the repo; fetch script verifies this hash","sha256":"0295062cbc72da52ee804f39ac38694901a40458011f9b2638fc7ef13ed509da","vendored":false}],"genericFallbackForNamedFighter":false,"id":"quaternius-ultimate-animated","license":"CC0-1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","retailLabel":false,"sourceUrl":"https://quaternius.com/packs/ultimatedanimatedcharacter.html","vendored":[{"bytes":1488428,"path":"game/assets/downloadable-toolprep-20261226/quaternius/BaseCharacter.fbx","sha256":"366d77fa536dffddb766f064872f100d878921fc956fb3ffd54ee9229bb2f5f0"}]},{"assignedNamedMoveset":null,"fetchOnDemand":[],"genericFallbackForNamedFighter":false,"id":"cmu-mocap","license":"free-for-all-uses-not-CC0","licenseNote":"CMU: free for all uses, may be copied/modified/redistributed, may be included in commercially-sold products, may not be resold directly even in converted form. Notice: data obtained from mocap.cs.cmu.edu, NSF EIA-0196217.","mirrorUrl":"https://github.com/una-dinosauria/cmu-mocap","retailLabel":false,"sourceUrl":"https://mocap.cs.cmu.edu/","vendored":[{"bytes":621290,"frameTime":0.0083333,"frames":815,"path":"game/assets/downloadable-toolprep-20261226/cmu/143_23.bvh","sha256":"718db7ec0e356968b8581c79c015b99eba0cd6a53020d8c8b51f1fcbe033416e"}]},{"assignedNamedMoveset":null,"fetchOnDemand":[],"genericFallbackForNamedFighter":false,"id":"mixamo-packed-only","license":"Adobe-royalty-free-packed-only-not-CC0","licenseNote":"Royalty-free in personal/commercial/non-profit projects including games; raw character/animation files must not be redistributed as an asset pack, template or free raw distribution; no ML training. Therefore raw bytes are never committed here.","packedOnly":true,"rawBytesHeld":0,"retailLabel":false,"sourceUrl":"https://www.mixamo.com/","unlock":"Adobe ID sign-in, download FBX, pack into the game build only; do not commit raw FBX","vendored":[]}],"id":"downloadable-toolprep-20261226","law":"Downloadable ship-safe sources are never labelled as a named retail moveset and never used as a generic fallback for a named fighter. Tool-only routes hold 0 game bytes until a readable owned PC install exists. No keys recorded. No pirated packs.","sign":"— Muse Cape","toolRoutes":[{"bytesHeld":0,"engine":"RE Engine","id":"sf6","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"REE.Unpacker.exe with Projects folder beside the exe; open the owned install PAK, SF6 file list, extract to <out>","inputs":".pak","name":"REE.PAK.Tool (REE.Unpacker)","outputs":".mesh/.mdf2/.tex/motion files","sourceUrl":"https://github.com/Ekey/REE.PAK.Tool","version":"Latest release 2026-04-15"},{"command":"ree-pak-tool portable exe; open owned game folder, filter, export models as glTF/FBX and textures as DDS/PNG","inputs":".pak","name":"ree-pak-gui","outputs":"glTF/FBX/DDS/PNG/JSON","sourceUrl":"https://github.com/eigeen/ree-pak-gui","version":"v0.7.1 (2026-12-25)"},{"command":"Blender: install addon zip from main branch (not Releases), import .mesh + .mdf2","inputs":".mesh/.mdf2/.tex","name":"RE Mesh Editor (Blender addon)","outputs":"Blender scene / FBX / glTF","sourceUrl":"https://github.com/NSACloud/RE-Mesh-Editor","version":"V0.66 (2026-03-20), support ended"},{"command":"ContentEditor-win64 or linux build; load PAK directly, export .mesh as FBX/GLTF","inputs":".pak/.mesh","name":"REE Content Editor","outputs":"FBX/GLTF","sourceUrl":"https://github.com/kagenocookie/REE-Content-Editor","version":"v0.8.2 (2026-11-23)"},{"command":"REFramework script in the owned install; dump/inspect moveset dictionary, export JSON","inputs":"runtime moveset data","name":"MMDK moveset kit","outputs":"moveset JSON","sourceUrl":"https://github.com/alphazolam/MMDK","version":"v1.0.8 commit 831564f19939 (2024-12-06)"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"Unreal Engine 4","id":"kofxv","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"FModel.exe; Add Undetected Game pointing at <owned-install> Content/Paks, set the UE4 version the build reports, export mesh/animation/texture","inputs":".pak","name":"FModel","outputs":"glTF/FBX/PNG/JSON","sourceUrl":"https://github.com/4sval/FModel","version":"nov-2026 release (2026-10-31)"},{"command":"umodel -export -path=<owned-install>/Content/Paks -out=<out> <package>","inputs":".pak/.uasset","name":"UE Viewer (umodel)","outputs":"PSK/PSA/TGA","sourceUrl":"https://www.gildor.org/en/projects/umodel","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"Dragon Engine 2.0","id":"vf5-revo","keysRecorded":false,"piratedPack":false,"proofOwed":".par decode proof on the R.E.V.O. build itself; Ultimate Showdown structure is reference only","status":"tool-only-owned-pc","tools":[{"command":"ParTool.exe list <archive.par> -r ; ParTool.exe extract <archive.par> <out> -r","inputs":".par (chara/stage/motion)","name":"ParManager / ParTool","outputs":".gmd/.gmt/.dds loose files","sourceUrl":"https://github.com/SRMM-Studio/ParManager","version":"commit 35a5455f878d (2025-08-13), no release pinned"},{"command":"Blender: import extracted .gmd mesh and .gmt motion, export FBX/glTF","inputs":".gmd/.gmt","name":"yk_gmd_io + GMT Blender loaders","outputs":"FBX/glTF","sourceUrl":"https://modding.rgg-games.wiki/wiki/Virtua_Fighter_5:_Ultimate_Showdown","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"correction":"PR 2189 listed this as UE4 FModel/umodel; Storm is NUCC/XFBIN, so that route would not open it","engine":"CyberConnect2 NUCC (not Unreal)","id":"naruto-storm","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"NSC-Toolbox GUI; open param .xfbin files from the owned install data folder, export/edit, save to a work folder (never overwrite the install)","inputs":".xfbin param files","name":"NSC-Toolbox","outputs":"edited .xfbin / JSON views","sourceUrl":"https://github.com/TheLeonX/NSC-Toolbox","version":"2.1.2.1 (2026-08-30)"},{"command":"list/extract the owned .cpk, then Blender XFBIN importer on character .xfbin for skeleton/skinning/animation","inputs":".cpk/.xfbin","name":"CriPakTools + XFBIN Blender importer","outputs":"Blender scene / FBX","sourceUrl":"https://www.willofninja.com/resources/modding-resources","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"blocker":"CakeView access is Patreon-gated; no free full extractor found 2026-12-26, so the $0 route is TheLab plus manual folders until CakeView access exists","bytesHeld":0,"engine":"proprietary (Cake pipeline)","id":"wrestling-2k26","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"CakeView GUI against the owned Steam install; bake/extract model, arena and entrance folders to <out>","inputs":".pac and baked folders","name":"CakeView / CakeHook","outputs":"model/texture/arena folders","sourceUrl":"https://prowrestlingmods.io/wiki/link/9","version":"Patreon-gated, version unpinned"},{"command":"TheLab.exe on Windows 10/11 with WebView2; Textures/Arenas/Characters tools against the owned install","inputs":"DDS/arena/character files","name":"TheLab","outputs":"edited DDS/arena/character files","sourceUrl":"https://github.com/Carldvaz/TheLab","version":"v0.16.0-beta (2026-12-26)"},{"command":"select CakeView.exe once, pick a 2K25/2K24 wrestler folder, Convert to 2K26 format","inputs":"older wrestler folders","name":"Gorilla Model Formatter","outputs":"2K26-format model/skeleton/weights","sourceUrl":"https://www.patreon.com/GorillaModding/posts/free-gorilla-1-1-172064636","version":"1.1.2 (2026-10-14), free"}],"unlock":"readable owned PC install (Steam); console copy is encrypted"},{"bytesHeld":0,"engine":"Unreal Engine 5.1","id":"sparking-zero","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"umodel -export -game=ue5.1 -path=<owned-install>/SparkingZERO/Content/Paks -out=<out> <package> ; if it prompts for a key, stop: no key is recorded in this repo","inputs":".pak/.utoc/.ucas","name":"UE Viewer (umodel) UE5.1 build","outputs":"PSK/PSA/TGA (no morph targets)","sourceUrl":"https://www.gildor.org/en/projects/umodel","version":"unpinned, verify on install"},{"command":"FModel.exe; add the owned Paks folder, UE5.1, export face meshes with morph targets","inputs":".pak/.utoc/.ucas","name":"FModel","outputs":"glTF/FBX with morphs","sourceUrl":"https://github.com/4sval/FModel","version":"nov-2026 release (2026-10-31)"},{"command":"install Mods folder into the owned install SparkingZERO folder; stage data read through StageAPI","inputs":"stage packages","name":"SZModLib / StageAPI","outputs":"stage registration data","sourceUrl":"https://gamebanana.com/mods/559777","version":"1.2.6"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"Unreal Engine 4.17","id":"soulcalibur6","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"FModel.exe; Add Undetected Game at <owned-install> Content/Paks, UE4.17, export mesh/animation/texture","inputs":".pak","name":"FModel","outputs":"glTF/FBX/PNG/JSON","sourceUrl":"https://github.com/4sval/FModel","version":"nov-2026 release (2026-10-31)"},{"command":"umodel -export -path=<owned-install>/Content/Paks -out=<out> <package>","inputs":".pak/.uasset","name":"UE Viewer (umodel)","outputs":"PSK/PSA/TGA","sourceUrl":"https://www.gildor.org/en/projects/umodel","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"custom Unreal Engine 4.27 (MK1) / UE3-era (IJ2)","id":"mk1-injustice2","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"umodel_acl_2.1.exe; set game to Mortal Kombat, morph targets off, export PSK models and TGA textures; if it prompts for a key, stop: no key is recorded in this repo","inputs":".pak/.utoc/.ucas","name":"umodel ACL build","outputs":"PSK/TGA","sourceUrl":"https://www.nexusmods.com/mortalkombat/mods/7?tab=files","version":"umodel_acl_2.1"},{"command":"umodel -export -path=<owned-install> -out=<out> <package>","inputs":"IJ2 packages","name":"Gildor IJ2 tools (UE Viewer)","outputs":"PSK/PSA/TGA","sourceUrl":"https://www.gildor.org/en/projects/umodel","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"Dragon Engine","id":"rgg-lad-judgment","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"ParTool.exe list <archive.par> -r ; ParTool.exe extract <archive.par> <out> -r","inputs":"chara/motion/stage .par","name":"ParManager / ParTool","outputs":".gmd/.gmt/.dds loose files","sourceUrl":"https://github.com/SRMM-Studio/ParManager","version":"commit 35a5455f878d (2025-08-13), no release pinned"},{"command":"Blender: import .gmd mesh and .gmt motion, export FBX/glTF","inputs":".gmd/.gmt","name":"yk_gmd_io + GMT Blender loaders","outputs":"FBX/glTF","sourceUrl":"https://modding.rgg-games.wiki/wiki/Modding_Terms","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"},{"bytesHeld":0,"engine":"Katana Engine (Koei Tecmo)","id":"kt-stance2","keysRecorded":false,"piratedPack":false,"status":"tool-only-owned-pc","tools":[{"command":"put ProjectG1M.dll in the Noesis plugins folder; open extracted .g1m with .g1t/.g1a beside it, export mesh and skeletal animation","inputs":".g1m/.g1t/.g1a/.g2a","name":"Project-G1M (Noesis plugin)","outputs":"FBX/glTF/PNG","sourceUrl":"https://github.com/Joschuka/Project-G1M","version":"v1.8.2 (2026-09-28)"},{"command":"unpack the owned install data archives to loose .g1m/.g1a first; the exact unpacker build must be proven on the owned install before any bytes are claimed","inputs":"install data archives","name":"archive unpack step","outputs":"loose .g1m/.g1t/.g1a","sourceUrl":"https://github.com/Joschuka/Project-G1M/issues/39","version":"unpinned, verify on install"}],"unlock":"readable owned PC install"}]}
+{
+  "contextPrs": [
+    2188,
+    2189
+  ],
+  "date": "2026-12-26",
+  "downloadableSources": [
+    {
+      "archiveUrl": "https://opengameart.org/sites/default/files/ultimate_animated_character_pack_by_quaternius.zip",
+      "assignedNamedMoveset": null,
+      "fetchOnDemand": [
+        {
+          "bytes": 48430012,
+          "name": "ultimate_animated_character_pack_by_quaternius.zip (52 FBX characters)",
+          "reason": "48 MB archive kept out of the repo; fetch script verifies this hash",
+          "sha256": "0295062cbc72da52ee804f39ac38694901a40458011f9b2638fc7ef13ed509da",
+          "vendored": false
+        }
+      ],
+      "genericFallbackForNamedFighter": false,
+      "id": "quaternius-ultimate-animated",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retailLabel": false,
+      "sourceUrl": "https://quaternius.com/packs/ultimatedanimatedcharacter.html",
+      "vendored": [
+        {
+          "bytes": 1488428,
+          "path": "game/assets/downloadable-toolprep-20261226/quaternius/BaseCharacter.fbx",
+          "sha256": "366d77fa536dffddb766f064872f100d878921fc956fb3ffd54ee9229bb2f5f0"
+        }
+      ]
+    },
+    {
+      "assignedNamedMoveset": null,
+      "fetchOnDemand": [],
+      "genericFallbackForNamedFighter": false,
+      "id": "cmu-mocap",
+      "license": "free-for-all-uses-not-CC0",
+      "licenseNote": "CMU: free for all uses, may be copied/modified/redistributed, may be included in commercially-sold products, may not be resold directly even in converted form. Notice: data obtained from mocap.cs.cmu.edu, NSF EIA-0196217.",
+      "mirrorUrl": "https://github.com/una-dinosauria/cmu-mocap",
+      "retailLabel": false,
+      "sourceUrl": "https://mocap.cs.cmu.edu/",
+      "vendored": [
+        {
+          "bytes": 621290,
+          "frameTime": 0.0083333,
+          "frames": 815,
+          "path": "game/assets/downloadable-toolprep-20261226/cmu/143_23.bvh",
+          "sha256": "718db7ec0e356968b8581c79c015b99eba0cd6a53020d8c8b51f1fcbe033416e"
+        }
+      ]
+    },
+    {
+      "assignedNamedMoveset": null,
+      "fetchOnDemand": [],
+      "genericFallbackForNamedFighter": false,
+      "id": "mixamo-packed-only",
+      "license": "Adobe-royalty-free-packed-only-not-CC0",
+      "licenseNote": "Royalty-free in personal/commercial/non-profit projects including games; raw character/animation files must not be redistributed as an asset pack, template or free raw distribution; no ML training. Therefore raw bytes are never committed here.",
+      "packedOnly": true,
+      "rawBytesHeld": 0,
+      "retailLabel": false,
+      "sourceUrl": "https://www.mixamo.com/",
+      "unlock": "Adobe ID sign-in, download FBX, pack into the game build only; do not commit raw FBX",
+      "vendored": []
+    }
+  ],
+  "id": "downloadable-toolprep-20261226",
+  "law": "Downloadable ship-safe sources are never labelled as a named retail moveset and never used as a generic fallback for a named fighter. Tool-only routes hold 0 game bytes until a readable owned PC install exists. No keys recorded. No pirated packs. KayKit models/characters/parts are owner-banned (low-quality square cheap look, 2026-12-26): no KayKit asset bytes, fetch-on-demand, or assignment unless a future piece is not like that and passes owner eye verdict + game/data/kaykit-quality-ban-20261226.json exception gate.",
+  "sign": "\u2014 Muse Cape",
+  "toolRoutes": [
+    {
+      "bytesHeld": 0,
+      "engine": "RE Engine",
+      "id": "sf6",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "REE.Unpacker.exe with Projects folder beside the exe; open the owned install PAK, SF6 file list, extract to <out>",
+          "inputs": ".pak",
+          "name": "REE.PAK.Tool (REE.Unpacker)",
+          "outputs": ".mesh/.mdf2/.tex/motion files",
+          "sourceUrl": "https://github.com/Ekey/REE.PAK.Tool",
+          "version": "Latest release 2026-04-15"
+        },
+        {
+          "command": "ree-pak-tool portable exe; open owned game folder, filter, export models as glTF/FBX and textures as DDS/PNG",
+          "inputs": ".pak",
+          "name": "ree-pak-gui",
+          "outputs": "glTF/FBX/DDS/PNG/JSON",
+          "sourceUrl": "https://github.com/eigeen/ree-pak-gui",
+          "version": "v0.7.1 (2026-12-25)"
+        },
+        {
+          "command": "Blender: install addon zip from main branch (not Releases), import .mesh + .mdf2",
+          "inputs": ".mesh/.mdf2/.tex",
+          "name": "RE Mesh Editor (Blender addon)",
+          "outputs": "Blender scene / FBX / glTF",
+          "sourceUrl": "https://github.com/NSACloud/RE-Mesh-Editor",
+          "version": "V0.66 (2026-03-20), support ended"
+        },
+        {
+          "command": "ContentEditor-win64 or linux build; load PAK directly, export .mesh as FBX/GLTF",
+          "inputs": ".pak/.mesh",
+          "name": "REE Content Editor",
+          "outputs": "FBX/GLTF",
+          "sourceUrl": "https://github.com/kagenocookie/REE-Content-Editor",
+          "version": "v0.8.2 (2026-11-23)"
+        },
+        {
+          "command": "REFramework script in the owned install; dump/inspect moveset dictionary, export JSON",
+          "inputs": "runtime moveset data",
+          "name": "MMDK moveset kit",
+          "outputs": "moveset JSON",
+          "sourceUrl": "https://github.com/alphazolam/MMDK",
+          "version": "v1.0.8 commit 831564f19939 (2024-12-06)"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Unreal Engine 4",
+      "id": "kofxv",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "FModel.exe; Add Undetected Game pointing at <owned-install> Content/Paks, set the UE4 version the build reports, export mesh/animation/texture",
+          "inputs": ".pak",
+          "name": "FModel",
+          "outputs": "glTF/FBX/PNG/JSON",
+          "sourceUrl": "https://github.com/4sval/FModel",
+          "version": "nov-2026 release (2026-10-31)"
+        },
+        {
+          "command": "umodel -export -path=<owned-install>/Content/Paks -out=<out> <package>",
+          "inputs": ".pak/.uasset",
+          "name": "UE Viewer (umodel)",
+          "outputs": "PSK/PSA/TGA",
+          "sourceUrl": "https://www.gildor.org/en/projects/umodel",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Dragon Engine 2.0",
+      "id": "vf5-revo",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "proofOwed": ".par decode proof on the R.E.V.O. build itself; Ultimate Showdown structure is reference only",
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "ParTool.exe list <archive.par> -r ; ParTool.exe extract <archive.par> <out> -r",
+          "inputs": ".par (chara/stage/motion)",
+          "name": "ParManager / ParTool",
+          "outputs": ".gmd/.gmt/.dds loose files",
+          "sourceUrl": "https://github.com/SRMM-Studio/ParManager",
+          "version": "commit 35a5455f878d (2025-08-13), no release pinned"
+        },
+        {
+          "command": "Blender: import extracted .gmd mesh and .gmt motion, export FBX/glTF",
+          "inputs": ".gmd/.gmt",
+          "name": "yk_gmd_io + GMT Blender loaders",
+          "outputs": "FBX/glTF",
+          "sourceUrl": "https://modding.rgg-games.wiki/wiki/Virtua_Fighter_5:_Ultimate_Showdown",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "correction": "PR 2189 listed this as UE4 FModel/umodel; Storm is NUCC/XFBIN, so that route would not open it",
+      "engine": "CyberConnect2 NUCC (not Unreal)",
+      "id": "naruto-storm",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "NSC-Toolbox GUI; open param .xfbin files from the owned install data folder, export/edit, save to a work folder (never overwrite the install)",
+          "inputs": ".xfbin param files",
+          "name": "NSC-Toolbox",
+          "outputs": "edited .xfbin / JSON views",
+          "sourceUrl": "https://github.com/TheLeonX/NSC-Toolbox",
+          "version": "2.1.2.1 (2026-08-30)"
+        },
+        {
+          "command": "list/extract the owned .cpk, then Blender XFBIN importer on character .xfbin for skeleton/skinning/animation",
+          "inputs": ".cpk/.xfbin",
+          "name": "CriPakTools + XFBIN Blender importer",
+          "outputs": "Blender scene / FBX",
+          "sourceUrl": "https://www.willofninja.com/resources/modding-resources",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "blocker": "CakeView access is Patreon-gated; no free full extractor found 2026-12-26, so the $0 route is TheLab plus manual folders until CakeView access exists",
+      "bytesHeld": 0,
+      "engine": "proprietary (Cake pipeline)",
+      "id": "wrestling-2k26",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "CakeView GUI against the owned Steam install; bake/extract model, arena and entrance folders to <out>",
+          "inputs": ".pac and baked folders",
+          "name": "CakeView / CakeHook",
+          "outputs": "model/texture/arena folders",
+          "sourceUrl": "https://prowrestlingmods.io/wiki/link/9",
+          "version": "Patreon-gated, version unpinned"
+        },
+        {
+          "command": "TheLab.exe on Windows 10/11 with WebView2; Textures/Arenas/Characters tools against the owned install",
+          "inputs": "DDS/arena/character files",
+          "name": "TheLab",
+          "outputs": "edited DDS/arena/character files",
+          "sourceUrl": "https://github.com/Carldvaz/TheLab",
+          "version": "v0.16.0-beta (2026-12-26)"
+        },
+        {
+          "command": "select CakeView.exe once, pick a 2K25/2K24 wrestler folder, Convert to 2K26 format",
+          "inputs": "older wrestler folders",
+          "name": "Gorilla Model Formatter",
+          "outputs": "2K26-format model/skeleton/weights",
+          "sourceUrl": "https://www.patreon.com/GorillaModding/posts/free-gorilla-1-1-172064636",
+          "version": "1.1.2 (2026-10-14), free"
+        }
+      ],
+      "unlock": "readable owned PC install (Steam); console copy is encrypted"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Unreal Engine 5.1",
+      "id": "sparking-zero",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "umodel -export -game=ue5.1 -path=<owned-install>/SparkingZERO/Content/Paks -out=<out> <package> ; if it prompts for a key, stop: no key is recorded in this repo",
+          "inputs": ".pak/.utoc/.ucas",
+          "name": "UE Viewer (umodel) UE5.1 build",
+          "outputs": "PSK/PSA/TGA (no morph targets)",
+          "sourceUrl": "https://www.gildor.org/en/projects/umodel",
+          "version": "unpinned, verify on install"
+        },
+        {
+          "command": "FModel.exe; add the owned Paks folder, UE5.1, export face meshes with morph targets",
+          "inputs": ".pak/.utoc/.ucas",
+          "name": "FModel",
+          "outputs": "glTF/FBX with morphs",
+          "sourceUrl": "https://github.com/4sval/FModel",
+          "version": "nov-2026 release (2026-10-31)"
+        },
+        {
+          "command": "install Mods folder into the owned install SparkingZERO folder; stage data read through StageAPI",
+          "inputs": "stage packages",
+          "name": "SZModLib / StageAPI",
+          "outputs": "stage registration data",
+          "sourceUrl": "https://gamebanana.com/mods/559777",
+          "version": "1.2.6"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Unreal Engine 4.17",
+      "id": "soulcalibur6",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "FModel.exe; Add Undetected Game at <owned-install> Content/Paks, UE4.17, export mesh/animation/texture",
+          "inputs": ".pak",
+          "name": "FModel",
+          "outputs": "glTF/FBX/PNG/JSON",
+          "sourceUrl": "https://github.com/4sval/FModel",
+          "version": "nov-2026 release (2026-10-31)"
+        },
+        {
+          "command": "umodel -export -path=<owned-install>/Content/Paks -out=<out> <package>",
+          "inputs": ".pak/.uasset",
+          "name": "UE Viewer (umodel)",
+          "outputs": "PSK/PSA/TGA",
+          "sourceUrl": "https://www.gildor.org/en/projects/umodel",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "custom Unreal Engine 4.27 (MK1) / UE3-era (IJ2)",
+      "id": "mk1-injustice2",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "umodel_acl_2.1.exe; set game to Mortal Kombat, morph targets off, export PSK models and TGA textures; if it prompts for a key, stop: no key is recorded in this repo",
+          "inputs": ".pak/.utoc/.ucas",
+          "name": "umodel ACL build",
+          "outputs": "PSK/TGA",
+          "sourceUrl": "https://www.nexusmods.com/mortalkombat/mods/7?tab=files",
+          "version": "umodel_acl_2.1"
+        },
+        {
+          "command": "umodel -export -path=<owned-install> -out=<out> <package>",
+          "inputs": "IJ2 packages",
+          "name": "Gildor IJ2 tools (UE Viewer)",
+          "outputs": "PSK/PSA/TGA",
+          "sourceUrl": "https://www.gildor.org/en/projects/umodel",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Dragon Engine",
+      "id": "rgg-lad-judgment",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "ParTool.exe list <archive.par> -r ; ParTool.exe extract <archive.par> <out> -r",
+          "inputs": "chara/motion/stage .par",
+          "name": "ParManager / ParTool",
+          "outputs": ".gmd/.gmt/.dds loose files",
+          "sourceUrl": "https://github.com/SRMM-Studio/ParManager",
+          "version": "commit 35a5455f878d (2025-08-13), no release pinned"
+        },
+        {
+          "command": "Blender: import .gmd mesh and .gmt motion, export FBX/glTF",
+          "inputs": ".gmd/.gmt",
+          "name": "yk_gmd_io + GMT Blender loaders",
+          "outputs": "FBX/glTF",
+          "sourceUrl": "https://modding.rgg-games.wiki/wiki/Modding_Terms",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    },
+    {
+      "bytesHeld": 0,
+      "engine": "Katana Engine (Koei Tecmo)",
+      "id": "kt-stance2",
+      "keysRecorded": false,
+      "piratedPack": false,
+      "status": "tool-only-owned-pc",
+      "tools": [
+        {
+          "command": "put ProjectG1M.dll in the Noesis plugins folder; open extracted .g1m with .g1t/.g1a beside it, export mesh and skeletal animation",
+          "inputs": ".g1m/.g1t/.g1a/.g2a",
+          "name": "Project-G1M (Noesis plugin)",
+          "outputs": "FBX/glTF/PNG",
+          "sourceUrl": "https://github.com/Joschuka/Project-G1M",
+          "version": "v1.8.2 (2026-09-28)"
+        },
+        {
+          "command": "unpack the owned install data archives to loose .g1m/.g1a first; the exact unpacker build must be proven on the owned install before any bytes are claimed",
+          "inputs": "install data archives",
+          "name": "archive unpack step",
+          "outputs": "loose .g1m/.g1t/.g1a",
+          "sourceUrl": "https://github.com/Joschuka/Project-G1M/issues/39",
+          "version": "unpinned, verify on install"
+        }
+      ],
+      "unlock": "readable owned PC install"
+    }
+  ],
+  "bannedSources": [
+    {
+      "id": "kaykit",
+      "status": "banned-unused",
+      "vendored": [],
+      "fetchOnDemand": [],
+      "reason": "owner: low quality square cheap Minecraft look"
+    }
+  ]
+}

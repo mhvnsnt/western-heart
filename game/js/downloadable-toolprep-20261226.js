@@ -6,7 +6,7 @@ export function validateDownloadableToolprep(reg) {
   const errors = [];
   const dl = reg.downloadableSources || [];
   const routes = reg.toolRoutes || [];
-  if (dl.length !== 4) errors.push(`downloadableSources=${dl.length} want 4`);
+  if (dl.length !== 3) errors.push(`downloadableSources=${dl.length} want 3 (KayKit banned-unused)`);
   if (routes.length !== 10) errors.push(`toolRoutes=${routes.length} want 10`);
   for (const s of dl) {
     if (s.retailLabel !== false) errors.push(`${s.id}: retailLabel must be false`);
@@ -18,6 +18,15 @@ export function validateDownloadableToolprep(reg) {
       if (!(v.bytes > 0)) errors.push(`${s.id}: vendored bytes must be >0 ${v.path}`);
       if (!v.path.includes('downloadable-toolprep-20261226')) errors.push(`${s.id}: vendored path outside lane dir ${v.path}`);
     }
+  }
+  for (const s of dl) {
+    if (/kaykit/i.test(s.id) || (s.vendored||[]).some((x)=>/kaykit/i.test(x.path)) || (s.fetchOnDemand||[]).some((x)=>/kaykit/i.test(x.name||''))) {
+      errors.push(`${s.id}: KayKit banned-unused (owner quality ban 2026-12-26)`);
+    }
+  }
+  const banned = (reg.bannedSources || []).find((s) => s.id === 'kaykit');
+  if (!banned || banned.status !== 'banned-unused' || (banned.vendored||[]).length || (banned.fetchOnDemand||[]).length) {
+    errors.push('kaykit must stay banned-unused with 0 vendored/fetch-on-demand');
   }
   const mixamo = dl.find((s) => s.id === 'mixamo-packed-only');
   if (!mixamo || mixamo.packedOnly !== true || mixamo.rawBytesHeld !== 0 || (mixamo.vendored || []).length !== 0) {
