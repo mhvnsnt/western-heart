@@ -1,0 +1,94 @@
+
+=== default-a2-flora ===
+ MEG_body                     kind=body    mesh0 skin=Parvati(470) prims=[('Torso-3', 5237), ('Legs-2', 3736), ('Arms-3', 4344), ('Fingernails-2', 680), ('Toenails-2', 520), ('GP_Torso-1', 2131), ('GP_Torso_Back-1', 344), ('GNM glam skin (bake v1 over params v3)', 11170), ('GNM flat teeth', 1868), ('GNM flat gums', 1796), ('GNM flat tongue', 933), ('GNM flat scleras', 1192), ('GNM flat irises', 434), ('GNM flat pupils', 189)]
+ MEG_flora-hair               kind=hair    mesh1 skin=FloraHairRig(23) prims=[('Cap-1', 2413), ('Bangs1-1', 8580), ('Bangs2-1', 570), ('Front1-1', 94240), ('SideBangs1-1', 3960), ('Back1-2', 61160), ('SideBangs2-1', 900), ('Front2-1', 8940), ('Back2-2', 3820)]
+ MEG_gauntlets-black          kind=clothes mesh2 skin=Parvati(470) prims=[('24_Material44_0.25_0_0', 4134)]
+ MEG_roses-bows-garter-belt   kind=clothes mesh3 skin=Parvati(470) prims=[('garter-1', 414), ('metal-4', 20596), ('bow garter-1', 3352)]
+ MEG_roses-bows-pantie        kind=clothes mesh4 skin=Parvati(470) prims=[('bottom-1', 944), ('bow bottom-1', 1349)]
+ MEG_roses-bows-stockings     kind=clothes mesh5 skin=Parvati(470) prims=[('Socks-1', 5374)]
+ MEG_sugar-choker             kind=clothes mesh6 skin=Parvati(470) prims=[('leather-1', 1100), ('metal-5', 2445)]
+ body_ref {'prims': ['Torso-3', 'Legs-2', 'Arms-3', 'GP_Torso-1', 'GP_Torso_Back-1', 'GNM glam skin (bake v1 over params v3)'], 'verts': 26962, 'tris': 49521, 'watertight': False, 'bbox_min': [-0.45, -0.001, -0.199], 'bbox_max': [0.449, 1.602, 0.151]} probe {'hips_center(0,1.05,0)': -0.0685, 'far_outside(2,1,0)': -1.5541, 'head_center(0,1.55,0)': 0.0492}
+ bind         MEG_flora-hair               inside=  4.64% >5mm=   5163 (2.797%) max=58.27mm
+ bind         MEG_gauntlets-black          inside=  0.27% >5mm=      3 (0.073%) max=16.88mm
+ bind         MEG_roses-bows-garter-belt   inside=  0.10% >5mm=      0 (0.0%) max=4.87mm
+ bind         MEG_roses-bows-pantie        inside=  0.00% >5mm=      0 (0.0%) max=-4.25mm
+ bind         MEG_roses-bows-stockings     inside=  1.71% >5mm=     36 (0.67%) max=9.66mm
+ bind         MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-11.02mm
+  [bind 95.3s]
+ walk_t0.000  MEG_flora-hair               inside=  6.42% >5mm=   8213 (4.449%) max=60.23mm
+ walk_t0.000  MEG_gauntlets-black          inside=  7.62% >5mm=    156 (3.774%) max=23.39mm
+ walk_t0.000  MEG_roses-bows-garter-belt   inside=  1.58% >5mm=    112 (0.46%) max=18.81mm
+ walk_t0.000  MEG_roses-bows-pantie        inside=  3.01% >5mm=     42 (1.832%) max=18.88mm
+ walk_t0.000  MEG_roses-bows-stockings     inside=  0.74% >5mm=      0 (0.0%) max=4.17mm
+ walk_t0.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-4.8mm
+  [walk_t0.000 99.5s]
+ walk_t0.333  MEG_flora-hair               inside=  7.74% >5mm=  10906 (5.908%) max=50.72mm
+ walk_t0.333  MEG_gauntlets-black          inside=  6.39% >5mm=    111 (2.685%) max=28.87mm
+ walk_t0.333  MEG_roses-bows-garter-belt   inside=  1.15% >5mm=    197 (0.809%) max=27.37mm
+ walk_t0.333  MEG_roses-bows-pantie        inside=  1.57% >5mm=     15 (0.654%) max=10.99mm
+ walk_t0.333  MEG_roses-bows-stockings     inside=  9.53% >5mm=    319 (5.936%) max=32.5mm
+ walk_t0.333  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-4.8mm
+  [walk_t0.333 101.5s]
+ walk_t0.667  MEG_flora-hair               inside= 10.08% >5mm=  15094 (8.177%) max=52.46mm
+ walk_t0.667  MEG_gauntlets-black          inside=  6.58% >5mm=    101 (2.443%) max=20.69mm
+ walk_t0.667  MEG_roses-bows-garter-belt   inside=  0.09% >5mm=      0 (0.0%) max=4.93mm
+ walk_t0.667  MEG_roses-bows-pantie        inside=  3.58% >5mm=     50 (2.181%) max=20.82mm
+ walk_t0.667  MEG_roses-bows-stockings     inside=  0.95% >5mm=      0 (0.0%) max=4.48mm
+ walk_t0.667  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-4.8mm
+  [walk_t0.667 118.4s]
+ walk_t1.000  MEG_flora-hair               inside=  7.52% >5mm=   9899 (5.363%) max=42.28mm
+ walk_t1.000  MEG_gauntlets-black          inside=  6.65% >5mm=    162 (3.919%) max=22.88mm
+ walk_t1.000  MEG_roses-bows-garter-belt   inside=  0.35% >5mm=     45 (0.185%) max=14.9mm
+ walk_t1.000  MEG_roses-bows-pantie        inside=  2.53% >5mm=     22 (0.959%) max=14.09mm
+ walk_t1.000  MEG_roses-bows-stockings     inside=  4.65% >5mm=    171 (3.182%) max=33.5mm
+ walk_t1.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-4.8mm
+  [walk_t1.000 105.3s]
+ idle_t0.000  MEG_flora-hair               inside=  7.68% >5mm=  10342 (5.603%) max=39.82mm
+ idle_t0.000  MEG_gauntlets-black          inside=  0.63% >5mm=     12 (0.29%) max=16.88mm
+ idle_t0.000  MEG_roses-bows-garter-belt   inside=  0.11% >5mm=      0 (0.0%) max=4.88mm
+ idle_t0.000  MEG_roses-bows-pantie        inside=  0.00% >5mm=      0 (0.0%) max=-3.46mm
+ idle_t0.000  MEG_roses-bows-stockings     inside=  1.92% >5mm=     32 (0.595%) max=9.89mm
+ idle_t0.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-9.98mm
+  [idle_t0.000 118.7s]
+ idle_t1.000  MEG_flora-hair               inside=  7.20% >5mm=   9597 (5.199%) max=58.42mm
+ idle_t1.000  MEG_gauntlets-black          inside=  0.58% >5mm=     17 (0.411%) max=17.23mm
+ idle_t1.000  MEG_roses-bows-garter-belt   inside=  0.09% >5mm=      0 (0.0%) max=4.93mm
+ idle_t1.000  MEG_roses-bows-pantie        inside=  0.00% >5mm=      0 (0.0%) max=-2.92mm
+ idle_t1.000  MEG_roses-bows-stockings     inside=  1.95% >5mm=     33 (0.614%) max=10.01mm
+ idle_t1.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-8.66mm
+  [idle_t1.000 122.4s]
+ idle_t2.000  MEG_flora-hair               inside=  7.47% >5mm=  10513 (5.696%) max=59.02mm
+ idle_t2.000  MEG_gauntlets-black          inside=  0.63% >5mm=     14 (0.339%) max=16.88mm
+ idle_t2.000  MEG_roses-bows-garter-belt   inside=  0.09% >5mm=      0 (0.0%) max=4.93mm
+ idle_t2.000  MEG_roses-bows-pantie        inside=  0.00% >5mm=      0 (0.0%) max=-2.73mm
+ idle_t2.000  MEG_roses-bows-stockings     inside=  1.97% >5mm=     35 (0.651%) max=10.03mm
+ idle_t2.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-4.8mm
+  [idle_t2.000 171.9s]
+ idle_t3.000  MEG_flora-hair               inside=  7.72% >5mm=  10200 (5.526%) max=54.33mm
+ idle_t3.000  MEG_gauntlets-black          inside=  0.60% >5mm=     10 (0.242%) max=16.88mm
+ idle_t3.000  MEG_roses-bows-garter-belt   inside=  0.10% >5mm=      0 (0.0%) max=4.87mm
+ idle_t3.000  MEG_roses-bows-pantie        inside=  0.00% >5mm=      0 (0.0%) max=-3.05mm
+ idle_t3.000  MEG_roses-bows-stockings     inside=  1.94% >5mm=     33 (0.614%) max=10.02mm
+ idle_t3.000  MEG_sugar-choker             inside=  0.00% >5mm=      0 (0.0%) max=-5.24mm
+  [idle_t3.000 168.9s]
+
+=== alternate-a1-afro ===
+ MEG_a1_1                     kind=clothes mesh0 skin=Parvati(491) prims=[('24_Material42_0.25_0_0', 5889), ('24_Material44_0.25_0_0', 746)]
+ MEG_a1_2                     kind=clothes mesh1 skin=Parvati(491) prims=[('24_Material43_0.25_0_0', 2232), ('24_Material45_0.25_0_0', 7738)]
+ MEG_a1_3                     kind=clothes mesh2 skin=Parvati(491) prims=[('24_Material44-gauntlet-black', 4134)]
+ MEG_a1_4                     kind=clothes mesh3 skin=Parvati(491) prims=[('24_Material43_0.25_0_0', 3086)]
+ MEG_afro                     kind=hair    mesh4 skin=Parvati(491) prims=[('AngelAfroDomeMat', 689), ('AngelAfroMat', 871813)]
+ MEG_body                     kind=body    mesh5 skin=Parvati(491) prims=[('Torso-3', 5237), ('Legs-2', 3736), ('Arms-3', 4344), ('Fingernails-2', 680), ('Toenails-2', 520), ('GP_Torso-1', 2131), ('GP_Torso_Back-1', 344), ('GNM glam skin (bake v1 over params v3)', 11170), ('GNM flat teeth', 1868), ('GNM flat gums', 1796), ('GNM flat tongue', 933), ('GNM flat scleras', 1192), ('GNM flat irises', 434), ('GNM flat pupils', 189)]
+ MEG_scalp_cap                kind=hair    mesh6 skin=Parvati(491) prims=[('AngelHairBlack', 480)]
+ body_ref {'prims': ['Torso-3', 'Legs-2', 'Arms-3', 'GP_Torso-1', 'GP_Torso_Back-1', 'GNM glam skin (bake v1 over params v3)'], 'verts': 26962, 'tris': 49521, 'watertight': False, 'bbox_min': [-0.45, -0.001, -0.199], 'bbox_max': [0.449, 1.602, 0.151]} probe {'hips_center(0,1.05,0)': -0.0685, 'far_outside(2,1,0)': -1.5541, 'head_center(0,1.55,0)': 0.0492}
+ bind         MEG_a1_1                     inside=  4.99% >5mm=     77 (1.161%) max=70.64mm
+ bind         MEG_a1_2                     inside=  3.16% >5mm=     25 (0.251%) max=23.02mm
+ bind         MEG_a1_3                     inside=  0.44% >5mm=      6 (0.145%) max=20.94mm
+ bind         MEG_a1_4                     inside=  1.46% >5mm=     13 (0.421%) max=23.94mm
+ bind         MEG_afro                     inside=  0.00% >5mm=      0 (0.0%) max=-11.17mm
+ bind         MEG_scalp_cap                inside=  0.62% >5mm=      0 (0.0%) max=2.72mm
+  [bind 199.1s]
+ walk_t0.000  MEG_a1_1                     inside=  7.51% >5mm=    156 (2.351%) max=26.35mm
+ walk_t0.000  MEG_a1_2                     inside=  6.03% >5mm=    189 (1.896%) max=26.59mm
+ walk_t0.000  MEG_a1_3                     inside=  8.06% >5mm=     75 (1.814%) max=21.56mm
+ walk_t0.000  MEG_a1_4                     inside=  3.40% >5mm=     27 (0.875%) max=23.94mm

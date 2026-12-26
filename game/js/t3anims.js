@@ -818,6 +818,35 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
   return clips;
 }
 
+/* EMBEDDED SLOT CLIPS (owner Dec 26, 2026, Megami merge-clean): a model's
+   own baked GLB clip fills a bank slot the bank itself lacks. Megami's
+   Jun bank has no walk_fwd clip, so forward walk stance-slid; her So Real
+   default/alternate GLBs bake MegamiWalk (her So Real walking, hair and
+   finger channels included) on this exact rig, so it fills walkFwd with
+   no retarget. Her Jun fight stance, walkBack, crouch and every attack
+   stay the bank's; MegamiIdle stays the embedded Idle (assets.js alias),
+   never replacing the Jun fight stance. Gap-fill only: a slot the bank
+   already has is never overridden here. */
+export const EMBEDDED_SLOT_CLIPS = {
+  megami: { walkFwd: 'MegamiWalk' },
+  'megami-attire1': { walkFwd: 'MegamiWalk' },
+  'megami-attire2': { walkFwd: 'MegamiWalk' },
+};
+export function applyEmbeddedSlots(modelKey, clips, embeddedClips) {
+  const map = modelKey && EMBEDDED_SLOT_CLIPS[modelKey];
+  if (!map || !clips || !embeddedClips) return clips;
+  for (const [slot, clipName] of Object.entries(map)) {
+    if (clips[slot]) continue; // bank's own clip wins; gap-fill only
+    const src = embeddedClips[clipName];
+    if (!src) continue;
+    const clip = src.clone();
+    clip.name = slot;
+    clip.userData = { ...(src.userData || {}), loop: true, embeddedSlot: clipName };
+    clips[slot] = clip;
+  }
+  return clips;
+}
+
 /* REAL TEKKEN 7 MOVES (2026-10-31; owner work order: finish single-source fighters first). A fighter's per-move
    clips from its own T7 base, for the moveset rows tools/anim/t7_move_resolve.py maps exactly: the row's input,
    pressed from the T7 stance, reaches the motbin move through the game's own cancel graph AND the move's damage
@@ -2256,6 +2285,10 @@ export const RETARGET_PROFILES = {
   // estimator as the arm layer; every other fighter untouched.
   megami: { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
   'megami-attire1': { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  // Dec 26 merge-clean: Attire 2 (A1 + afro) is the same Parvati rig on the
+  // same Jun bank — it was missing this profile, so its legs/ankles/facing
+  // retargeted uncorrected while Attire 1 was corrected.
+  'megami-attire2': { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
   ryusan: { legFrameCorr: true },
   'okashii-gyoza': { bankYawDeg: -90, bankYawBanks: ['feng'] },
   'okashii-gyoza-attire1': { bankYawDeg: -90, bankYawBanks: ['feng'] },
