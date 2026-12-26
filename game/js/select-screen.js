@@ -33,7 +33,7 @@ import * as THREE from 'three';
 import { assets } from './assets.js';
 import { loadGuardStance, createAimStance } from './stance-aim.js';
 import { attiresFor, selectableAttires, selectedAttireModel, setAttire, attireLabel, attireEyeGlow } from './attires.js';
-import { loadT3Clips, createT3Actions, retargetT3Clips, applyT7Stance } from './t3anims.js';
+import { loadT3Clips, createT3Actions, retargetT3Clips, applyT7Stance, applyEmbeddedSlots } from './t3anims.js';
 import { bankIdFor, ownSlotBankFor, layerOwnSlots } from './fighter.js';
 import { getMovesetInfo } from './movesets.js';
 import { warmSelect, warmFight } from './preload.js';
@@ -218,6 +218,7 @@ export class PreviewPane {
           const rc = retargetT3Clips(clips, bank, inst.model, THREE, modelId) || {};
           layerOwnSlots(c.id, rc, inst.model, THREE, modelId); // the fighter's OWN character's slots, same as the fight
           applyT7Stance(c.id, bank, rc, inst.model, THREE, modelId); // real T7 stance where baked, same as the fight
+          applyEmbeddedSlots(modelId, rc, assets.clips[modelId]); // baked GLB clip fills a missing bank slot (MegamiWalk), same as the fight
           const t3 = createT3Actions(inst.mixer, rc, THREE);
           if (t3.stance) {
             if (inst.actions && inst.actions.Idle) inst.actions.Idle.setEffectiveWeight(0);
