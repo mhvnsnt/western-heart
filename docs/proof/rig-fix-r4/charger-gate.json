@@ -1,0 +1,266 @@
+{
+ "r4": {
+  "label": "charger_r4",
+  "verts": 1011689,
+  "tris": 1945424,
+  "joints": 49,
+  "ibm_max_err": 5.9369802407616135e-08,
+  "wsum_max_err": 1.1920928955078125e-07,
+  "zero_mass": [],
+  "min_mass": [
+   "RightHandThumb2",
+   527.7
+  ],
+  "masses": {
+   "Hips": 100535,
+   "Spine": 80352,
+   "Spine1": 84096,
+   "Spine2": 74187,
+   "Neck": 6082,
+   "Head": 223122,
+   "LeftShoulder": 24013,
+   "LeftArm": 36306,
+   "LeftForeArm": 20759,
+   "LeftHand": 5827,
+   "LeftHandThumb1": 731,
+   "LeftHandThumb2": 651,
+   "LeftHandIndex1": 669,
+   "LeftHandIndex2": 684,
+   "LeftHandIndex3": 591,
+   "LeftHandMiddle1": 1079,
+   "LeftHandMiddle2": 982,
+   "LeftHandMiddle3": 1063,
+   "LeftHandRing1": 1197,
+   "LeftHandRing2": 832,
+   "LeftHandRing3": 535,
+   "LeftHandPinky1": 645,
+   "LeftHandPinky2": 568,
+   "RightShoulder": 24603,
+   "RightArm": 36465,
+   "RightForeArm": 20743,
+   "RightHand": 5300,
+   "RightHandThumb1": 948,
+   "RightHandThumb2": 528,
+   "RightHandThumb3": 1107,
+   "RightHandIndex1": 619,
+   "RightHandIndex2": 623,
+   "RightHandIndex3": 564,
+   "RightHandMiddle1": 1014,
+   "RightHandMiddle2": 921,
+   "RightHandMiddle3": 1038,
+   "RightHandRing1": 1192,
+   "RightHandRing2": 786,
+   "RightHandRing3": 540,
+   "RightHandPinky1": 601,
+   "RightHandPinky2": 564,
+   "LeftUpLeg": 57583,
+   "LeftLeg": 40382,
+   "LeftFoot": 21359,
+   "LeftToeBase": 4702,
+   "RightUpLeg": 56608,
+   "RightLeg": 40774,
+   "RightFoot": 21692,
+   "RightToeBase": 4850
+  },
+  "animations": [
+   {
+    "name": "Idle",
+    "channels": 147
+   }
+  ],
+  "hashes": {
+   "POSITION": "dd170455824ad6ed",
+   "NORMAL": "c2aee6bb7f8cdaf3",
+   "TEXCOORD_0": "bdbc100e9fa33261",
+   "JOINTS_0": "ee241a268b0f31e1",
+   "WEIGHTS_0": "a1712c08b9385ebf"
+  },
+  "indices_hash": "fa0a4e6bb068b869",
+  "image_hashes": [
+   "d8397dea67294289",
+   "a73421f3bd803289",
+   "f4edd0dd276cf38c"
+  ],
+  "materials_hash": "a50a91383844b0e1",
+  "edge_weight_grad": {
+   "mean": 0.0134,
+   "p99": 0.1915,
+   "frac_gt_0.5": 0.00035
+  },
+  "head_mass_y_lt_1.05": 124.4,
+  "neck_mass": 6082.0,
+  "strain": [
+   {
+    "p95": 1.222,
+    "p95_big": 1.262,
+    "p99": 2.369,
+    "frac_gt_1.5": 0.0213,
+    "frac_gt_2": 0.01211,
+    "vis_edges": 7339,
+    "elong_gt_5mm": 5796,
+    "y_min": 0.0,
+    "pose": "Idle t0.8"
+   },
+   {
+    "p95": 1.025,
+    "p95_big": 1.037,
+    "p99": 1.256,
+    "frac_gt_1.5": 0.00331,
+    "frac_gt_2": 0.00187,
+    "vis_edges": 1276,
+    "elong_gt_5mm": 1062,
+    "y_min": -0.0,
+    "pose": "arms+elbow60"
+   },
+   {
+    "p95": 1.362,
+    "p95_big": 1.435,
+    "p99": 3.643,
+    "frac_gt_1.5": 0.03581,
+    "frac_gt_2": 0.02212,
+    "vis_edges": 12517,
+    "elong_gt_5mm": 8654,
+    "y_min": 0.107,
+    "pose": "leg+knee+twist"
+   }
+  ],
+  "bind_recon_max_err_sampled": 2.384185791015625e-07,
+  "idle_foot_ymin": {
+   "min": 0.0,
+   "max": 0.0,
+   "keys": 48
+  }
+ },
+ "r3": {
+  "label": "charger_r3",
+  "verts": 1011689,
+  "tris": 1945424,
+  "joints": 49,
+  "ibm_max_err": 5.9369802407616135e-08,
+  "wsum_max_err": 1.1920928955078125e-07,
+  "zero_mass": [],
+  "min_mass": [
+   "RightHandRing3",
+   175.2
+  ],
+  "masses": {
+   "Hips": 100555,
+   "Spine": 45323,
+   "Spine1": 41203,
+   "Spine2": 83205,
+   "Neck": 2553,
+   "Head": 306930,
+   "LeftShoulder": 14884,
+   "LeftArm": 46806,
+   "LeftForeArm": 21427,
+   "LeftHand": 6553,
+   "LeftHandThumb1": 1766,
+   "LeftHandThumb2": 927,
+   "LeftHandIndex1": 652,
+   "LeftHandIndex2": 473,
+   "LeftHandIndex3": 321,
+   "LeftHandMiddle1": 850,
+   "LeftHandMiddle2": 602,
+   "LeftHandMiddle3": 617,
+   "LeftHandRing1": 886,
+   "LeftHandRing2": 581,
+   "LeftHandRing3": 179,
+   "LeftHandPinky1": 289,
+   "LeftHandPinky2": 483,
+   "RightShoulder": 15306,
+   "RightArm": 46254,
+   "RightForeArm": 21922,
+   "RightHand": 6319,
+   "RightHandThumb1": 1554,
+   "RightHandThumb2": 614,
+   "RightHandThumb3": 677,
+   "RightHandIndex1": 643,
+   "RightHandIndex2": 481,
+   "RightHandIndex3": 328,
+   "RightHandMiddle1": 813,
+   "RightHandMiddle2": 585,
+   "RightHandMiddle3": 621,
+   "RightHandRing1": 863,
+   "RightHandRing2": 568,
+   "RightHandRing3": 175,
+   "RightHandPinky1": 280,
+   "RightHandPinky2": 499,
+   "LeftUpLeg": 46382,
+   "LeftLeg": 48627,
+   "LeftFoot": 16028,
+   "LeftToeBase": 6638,
+   "RightUpLeg": 45149,
+   "RightLeg": 48925,
+   "RightFoot": 16534,
+   "RightToeBase": 6872
+  },
+  "animations": [
+   {
+    "name": "Idle",
+    "channels": 147
+   }
+  ],
+  "hashes": {
+   "POSITION": "dd170455824ad6ed",
+   "NORMAL": "c2aee6bb7f8cdaf3",
+   "TEXCOORD_0": "bdbc100e9fa33261",
+   "JOINTS_0": "b1700e61cc1d0665",
+   "WEIGHTS_0": "46ca21a5b6bcb4a2"
+  },
+  "indices_hash": "fa0a4e6bb068b869",
+  "image_hashes": [
+   "d8397dea67294289",
+   "a73421f3bd803289",
+   "f4edd0dd276cf38c"
+  ],
+  "materials_hash": "a50a91383844b0e1",
+  "edge_weight_grad": {
+   "mean": 0.0135,
+   "p99": 0.1387,
+   "frac_gt_0.5": 0.00099
+  },
+  "head_mass_y_lt_1.05": 9881.1,
+  "neck_mass": 2552.9,
+  "strain": [
+   {
+    "p95": 1.574,
+    "p95_big": 1.465,
+    "p99": 6.78,
+    "frac_gt_1.5": 0.05666,
+    "frac_gt_2": 0.02927,
+    "vis_edges": 10604,
+    "elong_gt_5mm": 5376,
+    "y_min": 0.0,
+    "pose": "Idle t0.8"
+   },
+   {
+    "p95": 1.054,
+    "p95_big": 1.049,
+    "p99": 1.561,
+    "frac_gt_1.5": 0.01088,
+    "frac_gt_2": 0.00697,
+    "vis_edges": 2083,
+    "elong_gt_5mm": 1016,
+    "y_min": -0.0,
+    "pose": "arms+elbow60"
+   },
+   {
+    "p95": 2.079,
+    "p95_big": 1.924,
+    "p99": 7.531,
+    "frac_gt_1.5": 0.0884,
+    "frac_gt_2": 0.05356,
+    "vis_edges": 24223,
+    "elong_gt_5mm": 13153,
+    "y_min": 0.107,
+    "pose": "leg+knee+twist"
+   }
+  ],
+  "bind_recon_max_err_sampled": 2.384185791015625e-07,
+  "idle_foot_ymin": {
+   "min": 0.0,
+   "max": 0.0,
+   "keys": 48
+  }
+ }
+}

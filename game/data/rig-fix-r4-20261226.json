@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-26",
+ "dynamicClean": "19/83 unchanged until in-engine proof + owner verdict",
+ "fighters": {
+  "charger": {
+   "bytes": 37022648,
+   "idleStrainP95": [
+    1.574,
+    1.222
+   ],
+   "path": "roster/charger/attires/attire1/model-rigged.glb",
+   "sha256": "984f3ea289affa848e28c46422bb77b63397e975f005571efbbd3fffd095b3f7",
+   "zeroMass": "0/49"
+  },
+  "deathfang": {
+   "laneFixGate": {
+    "leftForearm": 0.97,
+    "leftHand": 0.71,
+    "rightHand": 1.07
+   },
+   "measuredBattleTriAreaMedian": {
+    "leftForearm": 0.5,
+    "leftHand": 0.48
+   },
+   "modelPushedByThisLane": false,
+   "path": "roster/deathfang/attires/attire1/model.glb",
+   "reason": "parallel GNM-eye lane already pushed R4/R5 to branch head a66b25c; do not overwrite eye work"
+  },
+  "diablo": {
+   "bytes": 27159304,
+   "idleStrainP95R2R3R4": [
+    1.345,
+    1.506,
+    1.343
+   ],
+   "path": "roster/diablo/attires/attire1/model-rigged.glb",
+   "sha256": "0752bfb7e0bdbc81dfa19e894b1c106fee826119b2ada1fee77f2febd3f9b43d",
+   "ship": "prune+quantize+meshopt from plain master, decode verified 989472 verts/1 skin/2 anims"
+  },
+  "dorowani": {
+   "bytes": 39431788,
+   "path": "roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb",
+   "seamSeparationP99Mm": [
+    5.22,
+    0.0
+   ],
+   "sha256": "ffa08f9ba31bd33c92e902beafd5f8a6cc7e744213eb02571136693796122e69",
+   "strainP99F36": [
+    8.174,
+    5.579
+   ]
+  }
+ },
+ "ownerVerdict": "Dorowani/Charger/Diablo/Deathfang closer but deformities/triangle stretches/weight-skin-bone not like source; fix closer to source, no shortcuts. Slice perfect locked, Dio approved, untouched.",
+ "pr": 2187,
+ "proofKind": "Blender Cycles software render of actual GLBs, not in-engine",
+ "untouched": [
+  "slice",
+  "dio"
+ ]
+}
