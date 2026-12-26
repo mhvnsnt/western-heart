@@ -1,5 +1,7 @@
 # Western Heart lane 5 — Tekken 50/50 + FightingEngine pilot/arena/story + SF6/T8 recheck — 2026-12-26
 
+PARTIAL declaration: Tekken 50/50 + T8 pack + FE wiring land complete in this pack; SF6/T8 meshes/clips, RETKON build, FE in-engine eye-check and template-bank hosts remain owed/blocked as named below, not claimed done.
+
 Signed: Muse Fringe. Owner Dec 26: get all unfinished done, proof,
 merge gate-green only, [skip netlify]. UNFINISHED board carried below.
 
