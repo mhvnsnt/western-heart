@@ -26,7 +26,7 @@ export const FULL_ROSTER = [
   // SHA is the SOUL shared by three sisters (Saku Ra + Kinpo + Awa Pop),
   // not a fighter. The single fighter is SAKU RA (sakura, MAIN_IDS).
   // sha.json is KEPT until the single-fighter load is verified.
-  { id: 'kai', name: 'KAI', title: 'The Sea Soul', base: 'Eddy Gordo', moveset: 'demonio', model: 'kai-body', tintStrength: 0.25,
+  { id: 'kai', name: 'KAI', title: 'The Sea Soul', base: 'Noctis Lucis Caelum', moveset: 'kai', /* owner locked 2026-12-23: Kai gets Noctis; King Tyrant Eddy sole, Star Christie sole */ model: 'kai-body', tintStrength: 0.25,
     colors: { suit: 0x1a4a6b, trim: 0x3a8acc }, style: 'Capoeira', archetype: 'Rushdown' },
   { id: 'retsu', name: 'RETSU', title: 'The Violent Soul', base: 'Bryan Fury', moveset: 'bryan', model: 'retsu-body', tintStrength: 0.25,
     colors: { suit: 0x3a1a1a, trim: 0xcc2222 }, style: 'Kickboxing', archetype: 'Rushdown' },
