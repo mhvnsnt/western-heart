@@ -1,4 +1,5 @@
 # Western Heart — all-18-routes execution board (2026-12-26, lane D)
+PARTIAL: board/registry/test/panel complete; 10 of 18 routes blocked on readable owned PC installs, dynamic clean 19/83, perfected 0/83 — shortfalls stated first, per route below.
 
 — Muse Cape
 
