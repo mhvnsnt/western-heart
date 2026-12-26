@@ -1,0 +1,45 @@
+{
+  "character": "megami",
+  "source": {
+    "repo": "mhvnsnt/so-real",
+    "mainHead": "2fbc2035da40178b97f810705aa07fc562a7875a",
+    "mainHeadDateUtc": "2026-12-25T19:48:34Z",
+    "newestMegamiWork": "Leonida v32-v34 Flora + A2 Roses & Bows locked, afro + A1 swappable exclusive",
+    "defaultModelFile": "megami-a2only.glb",
+    "defaultModelBytesApprox": 35000000,
+    "defaultModelSha256": "a632bd899fd1167572549fa5eeac72919bd717f8ed1b60f3e3a9e9d221659ae9",
+    "defaultModelNote": "So Real v32/v34 stripped render GLB: hidden afro/strand/clumps/A1 layers removed, source GLBs untouched. Identical hash v32 and v34 work copies."
+  },
+  "ownerDirectionDec25": "Squashed/broken select-card Megami fixed by pulling newest So Real model on top of Western Heart. Afro selectable. Outfit shown (A1 Shrine Regalia) alternate. So Real other outfit (A2 Roses & Bows) default. Wire it.",
+  "default": { "outfit": "a2-roses-bows", "hair": "flora" },
+  "outfits": [
+    { "id": "a2-roses-bows", "label": "A2 Roses & Bows", "role": "default",
+      "parts": ["roses-bows-pantie","roses-bows-garter-belt","roses-bows-stockings","sugar-choker","gauntlets-black"],
+      "bra": "removed owner order" },
+    { "id": "a1-shrine-regalia", "label": "A1 Shrine Regalia", "role": "alternate",
+      "note": "Outfit shown on Dec23 select card / in final-combine-v2 served GLB. Alternate only, not default." }
+  ],
+  "hair": [
+    { "id": "flora", "label": "Flora long waves + bangs", "role": "default",
+      "parts": "flora-hair.glb western-heart customization/parts/megami-default" },
+    { "id": "afro", "label": "Angel afro", "role": "selectable",
+      "reseat": { "dz_m": -0.10, "dy_m": -0.015 },
+      "keep": ["AngelAfro","scalp_cap","strand_full"],
+      "note": "Selectable exclusive switch, never stacked with Flora/clumps/straight/headband/goggles." },
+    { "id": "parvati-clumps-goggles", "label": "Parvati clumps + goggles", "role": "saved-option" },
+    { "id": "straight-headband", "label": "Angel straight + headband", "role": "saved-option-rebuild-owed" }
+  ],
+  "exclusiveSwitchRule": "Exactly one hair system and one outfit visible at a time. Stacked hair layers were the v26/select-card defect.",
+  "westernHeartCurrent": {
+    "pr2136": "open dirty, head 7de342471, served model sha256 bbb1ad5485e7dd38a672ae2f9ada95548590cfb82898113715be7253dcb36af8 (final-combine-v2 A1+afro stacked)",
+    "selectCardDec23": "UNUSED_DO_NOT_USE as default proof - squashed/broken, red afro/black face artifact, owner rejected Dec25",
+    "moveset": "Jun bank unchanged, yaw180/spine fixes in PR2136 keep"
+  },
+  "landingOwed": [
+    "Bucket/repo landing of megami-a2only.glb (35MB) + Flora parts as Megami default attire, A1 as alternate attire, afro as selectable hair",
+    "In-engine Western Heart capture default A2+Flora and alternate A1+afro, owner eye",
+    "Lash refit (~60mm low), tiger eyes, gauntlet wing-like scale",
+    "Merge PR2136 conflict fix + re-gate clean"
+  ],
+  "signed": "Muse Fringe"
+}

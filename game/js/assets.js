@@ -553,8 +553,15 @@ export const MODEL_URLS = {
   // the outfit was textureless described the stripped conversion, not
   // the source blend). model-rigged-nooutfit.glb stays on disk untouched
   // as the named no-outfit option from 2026-11-03.
-  megami: '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
-  'megami-attire1': '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
+  // SO REAL NEWEST DEFAULT (owner Dec 25, 2026): assembled A2 Roses & Bows +
+  // Flora hair seated/fitted exactly as So Real v32-v35, MegamiWalk/MegamiIdle
+  // baked in, 470-joint Parvati rig clean. Old squashed model-rigged-cdn.glb
+  // retired from default (kept in repo, UNUSED_DO_NOT_USE as default proof).
+  // Alternate = A1 Shrine Regalia + afro selectable, exclusive, never stacked.
+  // Assembly/proof: docs/MEGAMI-SOREAL-DEFAULT-2026-12-25.md - Muse Fringe
+  megami: '../roster/parvati/attires/attire1/model-soreal-default-a2-flora.glb',
+  'megami-attire1': '../roster/parvati/attires/attire1/model-soreal-default-a2-flora.glb',
+  'megami-attire2': '../roster/parvati/attires/attire2/model-soreal-alt-a1-afro.glb',
   // MENAJERII (2026-10-23, SmutBase 6 pipeline fighters 5-6): SmutBase Vixen
   // commission intake (Injustice 2-based). In-repo build = meshopt-compressed
   // (41.7 MB, validated); intake original (629.7 MB) archived on release
