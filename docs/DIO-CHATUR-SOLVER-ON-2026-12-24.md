@@ -1,3 +1,5 @@
+PARTIAL: solver-on penetration 0 above 3cm deadband; Chatur ankle residual and Dio robe slab remain, neither claimed clean; in-engine owner verdict owed.
+
 # Western Heart — Dio Akuma source + Chatur solver-on video — 2026-12-24
 
 Owner lane: Dio deeper Akuma stance/animations/rig source exact proof,
