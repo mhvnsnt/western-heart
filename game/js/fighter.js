@@ -321,7 +321,29 @@ export function bankIdFor(charId, movesetId) {
   // gate. Their own base's T7 states ARE their bank: bind it
   // directly. No proxy substitution; fighters without an own-slot
   // bank still return null (zen stays unmapped above).
-  return ownSlotBankFor(charId);
+  // 2026-12-23 (owner yes, Burger exact standing light): t7_bob now
+  // carries light/medium/heavy = Bob's exact standing 1/3/4
+  // (Ft_lp00/Ft_lk00/Ft_rk00 from his own bob-graph pack,
+  // tools/anim/burger_bob_generic_slots.py), the same complete
+  // profile as t7_lee/t7_negan. The Dec 23 rig-fix-all shared-bryan
+  // underlay (generic jump-punch light, and T7_MOVES/T7_STANCES bank
+  // mismatch so his Bob pack could not play) is retired: Burger
+  // binds t7_bob directly like purplerain/negativo bind theirs.
+  const own = ownSlotBankFor(charId);
+  if (own) return own;
+  // Shared-bank fallback (2026-12-22 missing-clips family): kinpo/
+  // waterfall/scimitar/michiko (demonio), cyborgx (gunjack) and
+  // bruno/slice (bryan) name an unmapped T7 base as t3_source, so
+  // they resolved null and stance/walk/light — and their own T7
+  // move packs, keyed to the shared bank in T7_MOVES/T7_REST_POSES
+  // (kinpo jin, cyborgx gunjack, bruno/slice bryan) — could never
+  // load. Bind the moveset's shared bank their T7 wiring already
+  // names; their own-base T7 moves ride on top, per-move row clips
+  // still only play when the row source maps to the bound bank.
+  // Fighters with no shared bank named (vainabel) stay null.
+  const shared = MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null;
+  return shared && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, shared)
+    ? SOURCE_TO_BANK[shared] : null;
 }
 
 /* OWN-SLOT BANKS (2026-11-07; owner: "ur using incorrect banks for some characters ... some should have fully one

@@ -36,14 +36,22 @@ const SIDES = {
 
 export function findLegs(model) {
   const bones = []; model.traverse((o) => { if (o.isBone) bones.push(o); });
-  const pick = (re, exclude = []) => bones.find((b) => re.test(b.name) && !exclude.includes(b) && !/twist|roll|end|nub|_end|helper/i.test(b.name));
+  const pick = (re, exclude = []) => bones.find((b) => re.test(b.name) && !exclude.includes(b)
+    && !/twist|roll|end|nub|_end|helper|rev|\.ik|\.fk|twk|marker|socket|parent/i.test(b.name));
   const out = {};
   for (const s of ['L', 'R']) {
     const [ru, rl, rf, rt] = SIDES[s];
     const up = s === 'L' ? (bones.find((b) => /^(mixamorig[:_]?)?LeftUpLeg$/i.test(b.name)) || pick(ru)) : (bones.find((b) => /^(mixamorig[:_]?)?RightUpLeg$/i.test(b.name)) || pick(ru));
     const leg = s === 'L' ? (bones.find((b) => /^(mixamorig[:_]?)?LeftLeg$/i.test(b.name)) || pick(rl, [up])) : (bones.find((b) => /^(mixamorig[:_]?)?RightLeg$/i.test(b.name)) || pick(rl, [up]));
-    const foot = pick(rf, [up, leg]);
-    let toe = pick(rt, [up, leg, foot]);
+    // Exact deform names first (2026-12-22): DAZ rigs (vixen/
+    // menajerii, parvati) carry foot.rev.L/R reverse-IK helpers
+    // that the loose Foot_?R pattern matched before the real
+    // RightFoot, reporting ankle 105-123deg / knee-back / toes-
+    // backward on a helper bone that never deforms the foot.
+    const foot = bones.find((b) => new RegExp(`^(mixamorig[:_]?)?${s === 'L' ? 'Left' : 'Right'}Foot$`, 'i').test(b.name))
+      || pick(rf, [up, leg]);
+    let toe = bones.find((b) => new RegExp(`^(mixamorig[:_]?)?${s === 'L' ? 'Left' : 'Right'}Toe(Base)?$`, 'i').test(b.name))
+      || pick(rt, [up, leg, foot]);
     if (!toe && foot) toe = foot.children.find((c) => c.isBone) || null;
     if (up && leg && foot) out[s] = { up, leg, foot, toe };
   }
@@ -80,9 +88,14 @@ function bodyFrame(L, hips) {
 /* Capture the bind pose reference: the body's LEFT vector (the knee and ankle hinge axis at rest) in each leg bone's
    local space. A knee is a hinge: carried by the thigh and by the shin, that vector must stay (nearly) the same; the
    ankle's flex axis likewise follows the shin. This stays well defined at any bend, unlike a forward vector. */
-export function captureBind(model, L) {
+export function captureBind(model, L, rest = null) {
   const meshes = []; model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) meshes.push(o); });
-  for (const m of meshes) m.skeleton.pose();
+  // Authored rest, not skeleton.pose() (2026-12-22: pose() lies
+  // Burger/Charger sideways and un-quantizes purplerain/negativo/
+  // dio to 16383-unit space; ankle/toes references measured there
+  // are garbage). Callers with a buildFighter result pass fx.rest.
+  if (rest) { for (const [b, p, q, s] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); } }
+  else for (const m of meshes) m.skeleton.pose();
   model.updateMatrixWorld(true);
   _frameRef = null;
   let { left, fwd } = bodyFrame(L);
@@ -210,7 +223,7 @@ export async function gateFighter(fx, clipNames, { fps = 10, secs = 1.5, id } = 
   const { inst } = fx;
   const L = findLegs(inst.model);
   if (!L.legs.L || !L.legs.R) return { id, error: 'leg bones not found', clips: {} };
-  const ref = captureBind(inst.model, L.legs);
+  const ref = captureBind(inst.model, L.legs, fx.rest);
   const bind = measure(inst.model, L.legs, ref);
   const out = { id, bones: Object.fromEntries(['L', 'R'].map((s) => [s, ['up', 'leg', 'foot', 'toe'].map((k) => L.legs[s][k] && L.legs[s][k].name)])), bind, clips: {} };
   for (const name of clipNames) {
