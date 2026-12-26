@@ -1,0 +1,2217 @@
+{
+ "date": "2026-12-24",
+ "standard": "Tekken 8 / industry bake-into-model; ooze/aura/liquid/particles runtime attachable, never baked",
+ "bakeIntoModel": [
+  "skeleton_joints",
+  "skin_weights",
+  "mouth_teeth_tongue",
+  "morphs_facs",
+  "colliders_selfcollision",
+  "clips_stance_idle",
+  "sockets",
+  "pbr_textures",
+  "lods",
+  "manifest_hash_gate"
+ ],
+ "runtimeNotBaked": [
+  "ooze",
+  "aura",
+  "liquid_fx",
+  "particles"
+ ],
+ "summary": {
+  "fighters": 83,
+  "excludedTestRig": 1,
+  "bakeCandidate": 1,
+  "bodyWiredBakeOwed": 2,
+  "modelWiredAuditOwed": 53,
+  "modelKeyUnresolved": 27
+ },
+ "fighters": [
+  {
+   "id": "rin",
+   "modelKey": "rin-body",
+   "modelUrl": "assets/models/rin-body-v2.glb",
+   "excludedTestRig": false,
+   "status": "bake_candidate_pr2119",
+   "bakeChecklist": {
+    "skeleton_joints": "candidate_baked",
+    "skin_weights": "candidate_baked",
+    "mouth_teeth_tongue": "candidate_baked",
+    "morphs_facs": "candidate_baked",
+    "colliders_selfcollision": "candidate_baked",
+    "clips_stance_idle": "candidate_baked",
+    "sockets": "candidate_baked",
+    "pbr_textures": "candidate_baked",
+    "lods": "candidate_baked",
+    "manifest_hash_gate": "candidate_baked"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": "Hand/finger Kunimitsu fix + industry bake candidate PR #2119, owner verdict owed; approved base preserved. Aura PR2100 + ooze PR2102-2115 runtime, not baked."
+  },
+  {
+   "id": "byou",
+   "modelKey": "byou",
+   "modelUrl": "../roster/byou/attires/attire1/model.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "tou",
+   "modelKey": "tou-body",
+   "modelUrl": "assets/models/tou-soul-tex.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "kai",
+   "modelKey": "kai-body",
+   "modelUrl": "assets/models/kai-soul-tex.glb",
+   "excludedTestRig": false,
+   "status": "body_wired_bake_owed_pr2121",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": "Tripo sea-tyrant PR #2121, 78 joints/clips/manifest; full bake owed."
+  },
+  {
+   "id": "retsu",
+   "modelKey": "retsu-body",
+   "modelUrl": "assets/models/retsu-body.glb",
+   "excludedTestRig": false,
+   "status": "body_wired_bake_owed_pr2121",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": "Tripo body selectable PR #2121, 59 joints/clips/manifest; full Tekken8 bake audit owed. Symbiote ooze runtime PR2118/2120."
+  },
+  {
+   "id": "zen",
+   "modelKey": "zen",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "gyou",
+   "modelKey": "gyou-attire1",
+   "modelUrl": "../roster/gyou/spirit-body/model-gamerig-cdn.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "pantera",
+   "modelKey": "pantera-leoman",
+   "modelUrl": "../roster/pantera/attires/leomon/model.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "demonio",
+   "modelKey": "demonio-a1",
+   "modelUrl": "../roster/demonio/attires/attire1/model.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "phantom",
+   "modelKey": "phantom",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "diablo",
+   "modelKey": "diablo",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "skull",
+   "modelKey": "skull",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "samura1",
+   "modelKey": "sam-ur-a1",
+   "modelUrl": "../roster/sam-ur-a1/attires/attire1/model-rerig.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "sakura",
+   "modelKey": "saku-ra",
+   "modelUrl": "../roster/sakura/attires/attire1/model-rerig.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "zui",
+   "modelKey": "zui-attire1",
+   "modelUrl": "../roster/zui/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "kinpo",
+   "modelKey": "kinpo",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "waterfall",
+   "modelKey": "waterfall",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "kingtyrant",
+   "modelKey": "king-tyrant-attire1",
+   "modelUrl": "../roster/king-tyrant/attires/attire1/model-rigged-cdn.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "burger",
+   "modelKey": "burger",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "awapop",
+   "modelKey": "awa-pop-attire2",
+   "modelUrl": "../roster/awa-pop/attires/attire2/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "scimitar",
+   "modelKey": "scimitar",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "purplerain",
+   "modelKey": "purple-rain",
+   "modelUrl": "../roster/purplerain/attires/attire1/model-rerig.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nightwolf",
+   "modelKey": "nightwolf-attire1",
+   "modelUrl": "../roster/nightwolf/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dio",
+   "modelKey": "dio-attire1",
+   "modelUrl": "../roster/dio/attires/attire1/source/dio-a1-jade-god-rigged-refit.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cyborgx",
+   "modelKey": "cyborg-x",
+   "modelUrl": "assets/models/cyborg-x-cdn.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "michiko",
+   "modelKey": "michiko",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "star",
+   "modelKey": "star",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "torch",
+   "modelKey": "torch-tripo-a1",
+   "modelUrl": "assets/models/torch-tripo-a1.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bruno",
+   "modelKey": "bruno-attire2",
+   "modelUrl": "../roster/bruno/attires/attire2/source/bruno-a2-sail-the-sea-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "negativo",
+   "modelKey": "negativo-attire1",
+   "modelUrl": "../roster/negativo/attires/attire1/source/negativo-a1-refit.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thor",
+   "modelKey": "thor",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yukihyo",
+   "modelKey": "yukihyo-attire1",
+   "modelUrl": "../roster/yukihyo/attires/attire1/source/yukihyo-a1-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "slice",
+   "modelKey": "slice",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "docfrank",
+   "modelKey": "doc-frank-big",
+   "modelUrl": "../roster/doc-frank/attires/attire1/post-transform/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "baek-master-white",
+   "modelKey": "kevin-tripo",
+   "modelUrl": "../roster/baek/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mariposa-monarch",
+   "modelKey": "mariposa-butterfly-default",
+   "modelUrl": "../roster/zafina/attires/butterfly-default/mariposa-butterfly-default.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dxmmii-patchwork",
+   "modelKey": "dxmmii-tripo",
+   "modelUrl": "../roster/dxmmii/attires/attire1/model-rigged-cdn.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "charger",
+   "modelKey": "charger",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dorowani",
+   "modelKey": "dorowani",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "chatur",
+   "modelKey": "chatur",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "pond",
+   "modelKey": "pond",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ryusan",
+   "modelKey": "ryusan",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "tobi",
+   "modelKey": "tobi",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "megami",
+   "modelKey": "megami",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "menajerii",
+   "modelKey": "menajerii",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "kronos",
+   "modelKey": "kronos",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "deathfang",
+   "modelKey": "deathfang",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ryuji-rock",
+   "modelKey": "ryuji-rock",
+   "modelUrl": "../roster/ryuji-rock/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "koreshi",
+   "modelKey": "koreshi",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "rave",
+   "modelKey": "kiko-tanaka",
+   "modelUrl": "assets/models/kiko-tanaka.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "buffalo-bill",
+   "modelKey": "buffalo-bill",
+   "modelUrl": "../roster/buffalo-bill/attires/attire3/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "vainabel",
+   "modelKey": "vainabel",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cainelias",
+   "modelKey": "cain-elias",
+   "modelUrl": "../roster/cain-elias/attires/attire1/model-rigged-cdn.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "chordz",
+   "modelKey": "chordz",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "gashadokuro",
+   "modelKey": "gashadokuro",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "aotsuki",
+   "modelKey": "aotsuki",
+   "modelUrl": null,
+   "excludedTestRig": false,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "silvertongue",
+   "modelKey": "silvertongue",
+   "modelUrl": "../roster/silvertongue/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-aaron-ruben",
+   "modelKey": "bf-aaron-ruben",
+   "modelUrl": "../roster/bf-aaron-ruben/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bannon",
+   "modelKey": "bf-bannon",
+   "modelUrl": "../roster/bf-bannon/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-brutus",
+   "modelKey": "bf-brutus",
+   "modelUrl": "../roster/bf-brutus/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-cipher",
+   "modelKey": "bf-cipher",
+   "modelUrl": "../roster/bf-cipher/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-cody",
+   "modelKey": "bf-cody",
+   "modelUrl": "../roster/bf-cody/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-echo",
+   "modelKey": "bf-echo",
+   "modelUrl": "../roster/bf-echo/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-edwin-kennedy",
+   "modelKey": "bf-edwin-kennedy",
+   "modelUrl": "../roster/bf-edwin-kennedy/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-el-toro-de-oro",
+   "modelKey": "bf-el-toro-de-oro",
+   "modelUrl": "../roster/bf-el-toro-de-oro/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-finxsse",
+   "modelKey": "bf-finxsse",
+   "modelUrl": "../roster/bf-finxsse/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-hall-nighter",
+   "modelKey": "bf-hall-nighter",
+   "modelUrl": "../roster/bf-hall-nighter/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-hollow",
+   "modelKey": "bf-hollow",
+   "modelUrl": "../roster/bf-hollow/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-jager",
+   "modelKey": "bf-jager",
+   "modelUrl": "../roster/bf-jager/attires/attire1/model-rigged-realigned.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-kobra",
+   "modelKey": "bf-kobra",
+   "modelUrl": "../roster/bf-kobra/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-maime",
+   "modelKey": "bf-maime",
+   "modelUrl": "../roster/bf-maime/attires/attire1/model-ashlane.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-master-sensei",
+   "modelKey": "bf-master-sensei",
+   "modelUrl": "../roster/bf-master-sensei/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-onyx",
+   "modelKey": "bf-onyx",
+   "modelUrl": "../roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-pablo",
+   "modelKey": "bf-pablo",
+   "modelUrl": "../roster/bf-pablo/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-stan-combs",
+   "modelKey": "bf-stan-combs",
+   "modelUrl": "../roster/bf-stan-combs/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-static",
+   "modelKey": "bf-static",
+   "modelUrl": "../roster/bf-static/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-stick-up",
+   "modelKey": "bf-stick-up",
+   "modelUrl": "../roster/bf-stick-up/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-tarzanian-devil",
+   "modelKey": "bf-tarzanian-devil",
+   "modelUrl": "../roster/bf-tarzanian-devil/attires/attire1/model-rigged-realigned.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-titan",
+   "modelKey": "bf-titan",
+   "modelUrl": "../roster/bf-titan/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-triple-xxx",
+   "modelKey": "bf-triple-xxx",
+   "modelUrl": "../roster/bf-triple-xxx/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-tyneshia",
+   "modelKey": "bf-tyneshia",
+   "modelUrl": "../roster/bf-tyneshia/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-viper",
+   "modelKey": "bf-viper",
+   "modelUrl": "../roster/bf-viper/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "bf-wreck-patterson",
+   "modelKey": "bf-wreck-patterson",
+   "modelUrl": "../roster/bf-wreck-patterson/attires/attire1/model-rigged.glb",
+   "excludedTestRig": false,
+   "status": "model_wired_bake_audit_owed",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  },
+  {
+   "id": "madelyn",
+   "modelKey": "madelyn",
+   "modelUrl": null,
+   "excludedTestRig": true,
+   "status": "model_key_unresolved_in_assets_parse",
+   "bakeChecklist": {
+    "skeleton_joints": "owed_verify_parse_glb",
+    "skin_weights": "owed_verify_parse_glb",
+    "mouth_teeth_tongue": "owed_verify_parse_glb",
+    "morphs_facs": "owed_verify_parse_glb",
+    "colliders_selfcollision": "owed_verify_parse_glb",
+    "clips_stance_idle": "owed_verify_parse_glb",
+    "sockets": "owed_verify_parse_glb",
+    "pbr_textures": "owed_verify_parse_glb",
+    "lods": "owed_verify_parse_glb",
+    "manifest_hash_gate": "owed_verify_parse_glb"
+   },
+   "runtimeNotBaked": [
+    "ooze",
+    "aura",
+    "liquid_fx",
+    "particles"
+   ],
+   "note": ""
+  }
+ ],
+ "honest": "Audit from main roster-full.js/assets.js wiring + PR2119/2121 candidate manifests. Individual GLBs beyond Rin/Retsu/Kai were not all parsed in this lane; checklist marked owed_verify_parse_glb, not claimed baked."
+}
