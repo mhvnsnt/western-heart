@@ -67,14 +67,15 @@ export class WHLimbCollision {
       bones: [byName.get(c.upper), byName.get(c.fore), byName.get(c.hand)].filter(Boolean),
     })).filter((c) => c.bones.length >= 2);
 
-    // Height the same way bodyColliders sizes capsules: hips->head x2.9.
-    const hips = bones.find((b) => /^(mixamorig:)?(hips|pelvis)$/i.test(b.name));
-    const head = bones.find((b) => /^(mixamorig:)?head$/i.test(b.name));
+    // Height from the actual skinned bounds (Dec 24 solver-on proof:
+    // hips->head x2.9 overestimated Chatur 2.17m / Ryusan 1.87m, so
+    // every capsule was fat and approved poses got pushed apart).
     let H = 1.75;
-    if (hips && head) {
-      const a = worldPos(hips), b = worldPos(head);
-      H = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * 2.9 || H;
-    }
+    try {
+      const box = new THREE.Box3().setFromObject(root);
+      const h = box.max.y - box.min.y;
+      if (h > 1.0 && h < 2.6) H = Math.min(h, 1.82); // bind bounds include hair/arms; cap at canon fighter height
+    } catch (e) { /* fallback H */ }
 
     // Full universal capsule spec (own set — springbones' 9-capsule
     // hair/cloth set has no pelvis/abdomen/forearm/shin surface).
@@ -171,12 +172,13 @@ export class WHLimbCollision {
         const r = SEGMENT_RADIUS[c.kind];
         return {
           key: c.key, kind: c.kind, bones: c.bones, joints,
+          trim: c.pair > 1 ? 0.55 : c.kind === 'leg' ? 0.45 : 0.3,
           radii: [r.upper * entry.H, r.fore * entry.H],
         };
       });
 
-      const r = solveLimbCollision(chains, body, { floorY: this.floorY, iterations: 6 });
-      worstBefore = Math.max(worstBefore, r.worstBefore);
+      const r = solveLimbCollision(chains, body, { floorY: this.floorY, iterations: 32 });
+      worstBefore = Math.max(worstBefore, r.worstBefore); this.stats.worstPairBefore = r.worstPairBefore; this.stats.worstPairAfter = r.worstPairAfter;
       worstAfter = Math.max(worstAfter, r.worstAfter);
       contacts += r.contacts;
 
