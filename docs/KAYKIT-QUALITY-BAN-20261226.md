@@ -6,7 +6,7 @@ that. Unless it's like not like that then we'll get it."
 
 ## Law
 - KayKit models/characters/parts/accessories/weapons are **banned-unused**.
-- Removed from main: 65 files / 46,895,839 bytes (customization parts,
+- Removed from main: 64 files / 46,894,067 bytes (customization parts,
   game accessories, downloadable-toolprep payload). Exact paths + hashes
   gate: `game/data/kaykit-quality-ban-20261226.json`.
 - Downloadable sources 4 -> 3 (Quaternius, CMU, Mixamo packed-only).
