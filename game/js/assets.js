@@ -446,7 +446,7 @@ export const MODEL_URLS = {
   // as her fallback attire.
   'michiko-attire1': '../roster/michiko/attires/attire1/model-rigged.glb',
   'michiko-attire2': '../roster/michiko/attires/attire2/model-rigged.glb',
-  dio: 'assets/models/dio.glb',
+  dio: '../roster/dio/attires/attire1/source/dio-a1-akuma-source-packed.glb', // 2026-12-23 source Akuma (T7 mrx canon), texture-repack+meshopt of assets/models/dio.glb 45.2MB -> 15.2MB CDN-fit; rig/weights source-exact, original kept
   bruno: 'assets/models/bruno.glb',
   // T3 cast with no WH roster body (moveset sweep 2026-10-29): their T3 teardown rigs,
   // re-exported as skinned GLBs in lab/ (private: not in the --shell-only Pages set).
