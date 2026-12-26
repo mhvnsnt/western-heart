@@ -1,5 +1,7 @@
 # Megami merge-clean proof verification record — Muse Fringe
 
+PARTIAL: in-engine capture owed (named below); panels/video/penetration verified as listed.
+
 Dec 26, 2026. Front/side/back renders eye-checked (hair seated over
 shoulders/back, clothes fitted, no gross clipping; gauntlets oversized
 known defect). Default/alternate panels + walk video from Dec 25/26
