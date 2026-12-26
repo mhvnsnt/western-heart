@@ -2,6 +2,8 @@
 
 — Muse Cape
 
+PARTIAL — dynamic clean 19/83 not re-proven; remaining 64/83 named below.
+
 ## Exact denominators (unchanged, no fake advance)
 
 | Check | Result |
