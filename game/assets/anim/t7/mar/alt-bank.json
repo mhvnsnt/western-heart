@@ -1,0 +1,1375 @@
+{
+ "format": "wh-t7-alt-bank/1",
+ "code": "mar",
+ "dir": "mar",
+ "host": "jotei",
+ "kind": "template-host-claim",
+ "evidence": "registry Dec23: file fighter_field=jotei; no roster fighter yet, template bank",
+ "stance": "stance.json",
+ "skeleton": "skeleton.json",
+ "graph_moves": 2365,
+ "graph_clips": 671,
+ "throws": {
+  "pairs": "throws/pairs.json",
+  "contacts": "throws/contacts.json",
+  "chains": "throws/chains.json",
+  "files": 52
+ },
+ "moves_wired": 96,
+ "clips_referenced": 64,
+ "shards_needed": [
+  0,
+  1,
+  3,
+  4,
+  5
+ ],
+ "selection": "stance press evaluable damaging SIMPLE first-per-input + string walk depth<=5 (t7_fighter_wire.py selection); damage/active exact motbin",
+ "skipped": {},
+ "moves": {
+  "d+1+3~t7.mar": {
+   "clip": "rotsm_439",
+   "shard": 1,
+   "frames": 53,
+   "input": "d+1+3",
+   "motbin_move": "ThrmvLOW_00",
+   "damage": 16384,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 230"
+  },
+  "d+2+4~t7.mar": {
+   "clip": "rotsm_439",
+   "shard": 1,
+   "frames": 53,
+   "input": "d+2+4",
+   "motbin_move": "ThrmvLOW_01",
+   "damage": 16384,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 231"
+  },
+  "f+1+3~t7.mar": {
+   "clip": "common_710",
+   "shard": 1,
+   "frames": 56,
+   "input": "f+1+3",
+   "motbin_move": "ThrmvLB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 256"
+  },
+  "f+2+4~t7.mar": {
+   "clip": "common_20",
+   "shard": 1,
+   "frames": 55,
+   "input": "f+2+4",
+   "motbin_move": "ThrmvRB2_00F",
+   "damage": 16384,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 257"
+  },
+  "1+3~t7.mar": {
+   "clip": "common_709",
+   "shard": 1,
+   "frames": 40,
+   "input": "1+3",
+   "motbin_move": "ThrmvLB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 260"
+  },
+  "2+4~t7.mar": {
+   "clip": "rotsm_434",
+   "shard": 1,
+   "frames": 40,
+   "input": "2+4",
+   "motbin_move": "ThrmvRB2_00",
+   "damage": 16384,
+   "active_frames": [
+    12,
+    14
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 261"
+  },
+  "u/f+1+2~t7.mar": {
+   "clip": "rotsm_385",
+   "shard": 0,
+   "frames": 55,
+   "input": "u/f+1+2",
+   "motbin_move": "Va_mongo00",
+   "damage": 21,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 374"
+  },
+  "u/f+3+4~t7.mar": {
+   "clip": "rotsm_292",
+   "shard": 1,
+   "frames": 61,
+   "input": "u/f+3+4",
+   "motbin_move": "Va_jplrk00F",
+   "damage": 25,
+   "active_frames": [
+    31,
+    36
+   ],
+   "first_active": 31,
+   "source": "neutral stance cancel row 375"
+  },
+  "u/b+1+2~t7.mar": {
+   "clip": "rotsm_384",
+   "shard": 1,
+   "frames": 60,
+   "input": "u/b+1+2",
+   "motbin_move": "Va_Hammer",
+   "damage": 21,
+   "active_frames": [
+    22,
+    24
+   ],
+   "first_active": 22,
+   "source": "neutral stance cancel row 376"
+  },
+  "u/b+3+4~t7.mar": {
+   "clip": "rotsm_292",
+   "shard": 1,
+   "frames": 61,
+   "input": "u/b+3+4",
+   "motbin_move": "Va_jplrk00B",
+   "damage": 25,
+   "active_frames": [
+    31,
+    36
+   ],
+   "first_active": 31,
+   "source": "neutral stance cancel row 377"
+  },
+  "u+1+2~t7.mar": {
+   "clip": "rotsm_237",
+   "shard": 1,
+   "frames": 52,
+   "input": "u+1+2",
+   "motbin_move": "Co_jplp00",
+   "damage": 12,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 378"
+  },
+  "u+3+4~t7.mar": {
+   "clip": "rotsm_292",
+   "shard": 1,
+   "frames": 61,
+   "input": "u+3+4",
+   "motbin_move": "Va_jplrk00",
+   "damage": 25,
+   "active_frames": [
+    31,
+    36
+   ],
+   "first_active": 31,
+   "source": "neutral stance cancel row 379"
+  },
+  "u/f+1~t7.mar": {
+   "clip": "motbin_131",
+   "shard": 1,
+   "frames": 48,
+   "input": "u/f+1",
+   "motbin_move": "Va_9lp",
+   "damage": 14,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "neutral stance cancel row 386"
+  },
+  "u/f+2~t7.mar": {
+   "clip": "common_83",
+   "shard": 1,
+   "frames": 54,
+   "input": "u/f+2",
+   "motbin_move": "Co_sJP_RP",
+   "damage": 17,
+   "active_frames": [
+    15,
+    16
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 387"
+  },
+  "u/f+3~t7.mar": {
+   "clip": "rotsm_259",
+   "shard": 1,
+   "frames": 65,
+   "input": "u/f+3",
+   "motbin_move": "Va_jplk00F",
+   "damage": 25,
+   "active_frames": [
+    20,
+    22
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 388"
+  },
+  "u/f+4~t7.mar": {
+   "clip": "rotsm_274",
+   "shard": 1,
+   "frames": 53,
+   "input": "u/f+4",
+   "motbin_move": "Va_jprk00F",
+   "damage": 13,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 389"
+  },
+  "u/b+1~t7.mar": {
+   "clip": "rotsm_237",
+   "shard": 1,
+   "frames": 52,
+   "input": "u/b+1",
+   "motbin_move": "Co_jplp00B",
+   "damage": 12,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 396"
+  },
+  "u/b+2~t7.mar": {
+   "clip": "common_83",
+   "shard": 1,
+   "frames": 54,
+   "input": "u/b+2",
+   "motbin_move": "Co_sJP_RP",
+   "damage": 17,
+   "active_frames": [
+    15,
+    16
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 397"
+  },
+  "u/b+3~t7.mar": {
+   "clip": "rotsm_259",
+   "shard": 1,
+   "frames": 65,
+   "input": "u/b+3",
+   "motbin_move": "Va_jplk00B",
+   "damage": 25,
+   "active_frames": [
+    20,
+    22
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 398"
+  },
+  "u/b+4~t7.mar": {
+   "clip": "rotsm_274",
+   "shard": 1,
+   "frames": 53,
+   "input": "u/b+4",
+   "motbin_move": "Va_jprk00B",
+   "damage": 11,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 399"
+  },
+  "u+1~t7.mar": {
+   "clip": "rotsm_237",
+   "shard": 1,
+   "frames": 52,
+   "input": "u+1",
+   "motbin_move": "Co_jplp00",
+   "damage": 12,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 405"
+  },
+  "u+2~t7.mar": {
+   "clip": "common_83",
+   "shard": 1,
+   "frames": 54,
+   "input": "u+2",
+   "motbin_move": "Co_sJP_RP",
+   "damage": 17,
+   "active_frames": [
+    15,
+    16
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 409"
+  },
+  "u+3~t7.mar": {
+   "clip": "rotsm_259",
+   "shard": 1,
+   "frames": 65,
+   "input": "u+3",
+   "motbin_move": "Va_jplk00",
+   "damage": 25,
+   "active_frames": [
+    20,
+    22
+   ],
+   "first_active": 20,
+   "source": "neutral stance cancel row 410"
+  },
+  "u+4~t7.mar": {
+   "clip": "rotsm_274",
+   "shard": 1,
+   "frames": 53,
+   "input": "u+4",
+   "motbin_move": "Va_jprk00",
+   "damage": 15,
+   "active_frames": [
+    15,
+    17
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 411"
+  },
+  "d/f+1+2~t7.mar": {
+   "clip": "rotsm_376",
+   "shard": 1,
+   "frames": 66,
+   "input": "d/f+1+2",
+   "motbin_move": "Va_Head",
+   "damage": 23,
+   "active_frames": [
+    17,
+    18
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 412"
+  },
+  "d/b+1+2~t7.mar": {
+   "clip": "rotsm_329",
+   "shard": 1,
+   "frames": 83,
+   "input": "d/b+1+2",
+   "motbin_move": "Va_t_sPuAB",
+   "damage": 23,
+   "active_frames": [
+    26,
+    27
+   ],
+   "first_active": 26,
+   "source": "neutral stance cancel row 414"
+  },
+  "d+1+2~t7.mar": {
+   "clip": "rotsm_380",
+   "shard": 0,
+   "frames": 75,
+   "input": "d+1+2",
+   "motbin_move": "Va_st00",
+   "damage": 22,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "neutral stance cancel row 416"
+  },
+  "d/f+1~t7.mar": {
+   "clip": "motbin_162",
+   "shard": 1,
+   "frames": 55,
+   "input": "d/f+1",
+   "motbin_move": "Va_t_slpF",
+   "damage": 15,
+   "active_frames": [
+    15,
+    16
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 418"
+  },
+  "d/f+2~t7.mar": {
+   "clip": "rotsm_347",
+   "shard": 1,
+   "frames": 47,
+   "input": "d/f+2",
+   "motbin_move": "Va_t_srpF",
+   "damage": 16,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 419"
+  },
+  "d/f+3~t7.mar": {
+   "clip": "motbin_164",
+   "shard": 1,
+   "frames": 57,
+   "input": "d/f+3",
+   "motbin_move": "Va_t_slkF",
+   "damage": 13,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 420"
+  },
+  "d/f+4~t7.mar": {
+   "clip": "motbin_166",
+   "shard": 0,
+   "frames": 52,
+   "input": "d/f+4",
+   "motbin_move": "Va_t_srkF",
+   "damage": 13,
+   "active_frames": [
+    13,
+    14
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 421"
+  },
+  "d/b+1~t7.mar": {
+   "clip": "rotsm_330",
+   "shard": 1,
+   "frames": 39,
+   "input": "d/b+1",
+   "motbin_move": "Co_t_slp00",
+   "damage": 5,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 422"
+  },
+  "d/b+2~t7.mar": {
+   "clip": "rotsm_354",
+   "shard": 1,
+   "frames": 63,
+   "input": "d/b+2",
+   "motbin_move": "Va_t_srp00B",
+   "damage": 20,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 423"
+  },
+  "d/b+3~t7.mar": {
+   "clip": "motbin_168",
+   "shard": 1,
+   "frames": 56,
+   "input": "d/b+3",
+   "motbin_move": "Va_t_slk00B",
+   "damage": 10,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 424"
+  },
+  "d/b+4~t7.mar": {
+   "clip": "rotsm_391",
+   "shard": 1,
+   "frames": 91,
+   "input": "d/b+4",
+   "motbin_move": "Va_kani00",
+   "damage": 12,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 425"
+  },
+  "d+1~t7.mar": {
+   "clip": "rotsm_338",
+   "shard": 1,
+   "frames": 59,
+   "input": "d+1",
+   "motbin_move": "Va_t_slp00",
+   "damage": 20,
+   "active_frames": [
+    18,
+    19
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 426"
+  },
+  "d+2~t7.mar": {
+   "clip": "rotsm_339",
+   "shard": 1,
+   "frames": 60,
+   "input": "d+2",
+   "motbin_move": "Va_t_srp00",
+   "damage": 15,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 428"
+  },
+  "d+3~t7.mar": {
+   "clip": "rotsm_341",
+   "shard": 1,
+   "frames": 54,
+   "input": "d+3",
+   "motbin_move": "Va_t_slk00",
+   "damage": 18,
+   "active_frames": [
+    16,
+    16
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 429"
+  },
+  "d+4~t7.mar": {
+   "clip": "rotsm_342",
+   "shard": 1,
+   "frames": 62,
+   "input": "d+4",
+   "motbin_move": "Va_t_srk",
+   "damage": 16,
+   "active_frames": [
+    14,
+    15
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 430"
+  },
+  "f+1+4~t7.mar": {
+   "clip": "rotsm_375",
+   "shard": 1,
+   "frames": 68,
+   "input": "f+1+4",
+   "motbin_move": "Va_jtac00",
+   "damage": 25,
+   "active_frames": [
+    21,
+    35
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 431"
+  },
+  "b+2+3~t7.mar": {
+   "clip": "rotsm_334",
+   "shard": 1,
+   "frames": 126,
+   "input": "b+2+3",
+   "motbin_move": "Va_hrp00",
+   "damage": 70,
+   "active_frames": [
+    80,
+    81
+   ],
+   "first_active": 80,
+   "source": "neutral stance cancel row 433"
+  },
+  "f+1+2~t7.mar": {
+   "clip": "motbin_154",
+   "shard": 0,
+   "frames": 56,
+   "input": "f+1+2",
+   "motbin_move": "Va_doubleSP",
+   "damage": 21,
+   "active_frames": [
+    15,
+    15
+   ],
+   "first_active": 15,
+   "source": "neutral stance cancel row 434"
+  },
+  "f+3+4~t7.mar": {
+   "clip": "rotsm_374",
+   "shard": 1,
+   "frames": 77,
+   "input": "f+3+4",
+   "motbin_move": "Va_tackle",
+   "damage": 30,
+   "active_frames": [
+    32,
+    35
+   ],
+   "first_active": 32,
+   "source": "neutral stance cancel row 438"
+  },
+  "b+1+2~t7.mar": {
+   "clip": "rotsm_327",
+   "shard": 0,
+   "frames": 80,
+   "input": "b+1+2",
+   "motbin_move": "Va_lp00B",
+   "damage": 10,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 439"
+  },
+  "b+3+4~t7.mar": {
+   "clip": "motbin_159",
+   "shard": 1,
+   "frames": 70,
+   "input": "b+3+4",
+   "motbin_move": "Va_WK00B",
+   "damage": 30,
+   "active_frames": [
+    18,
+    18
+   ],
+   "first_active": 18,
+   "source": "neutral stance cancel row 440"
+  },
+  "f+1~t7.mar": {
+   "clip": "motbin_138",
+   "shard": 0,
+   "frames": 39,
+   "input": "f+1",
+   "motbin_move": "Va_lp00F",
+   "damage": 7,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 443"
+  },
+  "f+2~t7.mar": {
+   "clip": "rotsm_319",
+   "shard": 0,
+   "frames": 62,
+   "input": "f+2",
+   "motbin_move": "Va_Binta00",
+   "damage": 20,
+   "active_frames": [
+    16,
+    18
+   ],
+   "first_active": 16,
+   "source": "neutral stance cancel row 444"
+  },
+  "f+3~t7.mar": {
+   "clip": "rotsm_310",
+   "shard": 1,
+   "frames": 65,
+   "input": "f+3",
+   "motbin_move": "Va_lk00F",
+   "damage": 13,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "neutral stance cancel row 445"
+  },
+  "f+4~t7.mar": {
+   "clip": "rotsm_316",
+   "shard": 1,
+   "frames": 65,
+   "input": "f+4",
+   "motbin_move": "Va_rk00F",
+   "damage": 20,
+   "active_frames": [
+    19,
+    22
+   ],
+   "first_active": 19,
+   "source": "neutral stance cancel row 446"
+  },
+  "b+1~t7.mar": {
+   "clip": "rotsm_327",
+   "shard": 0,
+   "frames": 80,
+   "input": "b+1",
+   "motbin_move": "Va_lp00B",
+   "damage": 10,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 447"
+  },
+  "b+2~t7.mar": {
+   "clip": "rotsm_379",
+   "shard": 1,
+   "frames": 80,
+   "input": "b+2",
+   "motbin_move": "Va_rp00B",
+   "damage": 24,
+   "active_frames": [
+    22,
+    23
+   ],
+   "first_active": 22,
+   "source": "neutral stance cancel row 448"
+  },
+  "b+3~t7.mar": {
+   "clip": "rotsm_313",
+   "shard": 1,
+   "frames": 59,
+   "input": "b+3",
+   "motbin_move": "Va_lk00B",
+   "damage": 26,
+   "active_frames": [
+    21,
+    22
+   ],
+   "first_active": 21,
+   "source": "neutral stance cancel row 449"
+  },
+  "b+4~t7.mar": {
+   "clip": "rotsm_315",
+   "shard": 1,
+   "frames": 55,
+   "input": "b+4",
+   "motbin_move": "Va_rk00B",
+   "damage": 20,
+   "active_frames": [
+    14,
+    15
+   ],
+   "first_active": 14,
+   "source": "neutral stance cancel row 450"
+  },
+  "1~t7.mar": {
+   "clip": "motbin_138",
+   "shard": 0,
+   "frames": 39,
+   "input": "1",
+   "motbin_move": "Va_lp00F",
+   "damage": 7,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 451"
+  },
+  "2~t7.mar": {
+   "clip": "rotsm_308",
+   "shard": 1,
+   "frames": 40,
+   "input": "2",
+   "motbin_move": "Va_rp00",
+   "damage": 10,
+   "active_frames": [
+    10,
+    10
+   ],
+   "first_active": 10,
+   "source": "neutral stance cancel row 452"
+  },
+  "3~t7.mar": {
+   "clip": "rotsm_309",
+   "shard": 1,
+   "frames": 61,
+   "input": "3",
+   "motbin_move": "Va_lk00",
+   "damage": 28,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "neutral stance cancel row 453"
+  },
+  "4~t7.mar": {
+   "clip": "rotsm_314",
+   "shard": 1,
+   "frames": 47,
+   "input": "4",
+   "motbin_move": "Va_rk00",
+   "damage": 16,
+   "active_frames": [
+    13,
+    13
+   ],
+   "first_active": 13,
+   "source": "neutral stance cancel row 454"
+  },
+  "u/f+1,2~t7.mar": {
+   "clip": "motbin_132",
+   "shard": 3,
+   "frames": 58,
+   "input": "u/f+1,2",
+   "motbin_move": "Va_9lprp",
+   "damage": 20,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Va_9lp"
+  },
+  "d/f+2,1~t7.mar": {
+   "clip": "rotsm_349",
+   "shard": 4,
+   "frames": 58,
+   "input": "d/f+2,1",
+   "motbin_move": "Va_fsrplp",
+   "damage": 21,
+   "active_frames": [
+    17,
+    19
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of Va_t_srpF"
+  },
+  "d/f+3,1+2~t7.mar": {
+   "clip": "rotsm_377",
+   "shard": 4,
+   "frames": 76,
+   "input": "d/f+3,1+2",
+   "motbin_move": "Va_lkHead",
+   "damage": 28,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Va_t_slkF"
+  },
+  "d/f+3,d/f+1~t7.mar": {
+   "clip": "rotsm_345",
+   "shard": 4,
+   "frames": 68,
+   "input": "d/f+3,d/f+1",
+   "motbin_move": "Va_lkup00",
+   "damage": 10,
+   "active_frames": [
+    27,
+    27
+   ],
+   "first_active": 27,
+   "source": "string walk, cancel row 1 of Va_t_slkF"
+  },
+  "d/f+3,1~t7.mar": {
+   "clip": "rotsm_303",
+   "shard": 4,
+   "frames": 48,
+   "input": "d/f+3,1",
+   "motbin_move": "Va_lklp00",
+   "damage": 7,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "string walk, cancel row 2 of Va_t_slkF"
+  },
+  "d/f+4,2~t7.mar": {
+   "clip": "motbin_167",
+   "shard": 3,
+   "frames": 66,
+   "input": "d/f+4,2",
+   "motbin_move": "Va_Rkfswing",
+   "damage": 25,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 4 of Va_t_srkF"
+  },
+  "d/b+3,1~t7.mar": {
+   "clip": "motbin_169",
+   "shard": 4,
+   "frames": 64,
+   "input": "d/b+3,1",
+   "motbin_move": "Va_bhand",
+   "damage": 16,
+   "active_frames": [
+    25,
+    26
+   ],
+   "first_active": 25,
+   "source": "string walk, cancel row 0 of Va_t_slk00B"
+  },
+  "d/b+3,4~t7.mar": {
+   "clip": "motbin_170",
+   "shard": 4,
+   "frames": 63,
+   "input": "d/b+3,4",
+   "motbin_move": "Va_kneelkrk",
+   "damage": 16,
+   "active_frames": [
+    26,
+    26
+   ],
+   "first_active": 26,
+   "source": "string walk, cancel row 1 of Va_t_slk00B"
+  },
+  "d+1,d+1+2~t7.mar": {
+   "clip": "rotsm_380",
+   "shard": 0,
+   "frames": 75,
+   "input": "d+1,d+1+2",
+   "motbin_move": "Va_st00",
+   "damage": 22,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "string walk, cancel row 1 of Va_t_slp00"
+  },
+  "d+2,d+1+2~t7.mar": {
+   "clip": "rotsm_380",
+   "shard": 0,
+   "frames": 75,
+   "input": "d+2,d+1+2",
+   "motbin_move": "Va_st00",
+   "damage": 22,
+   "active_frames": [
+    19,
+    19
+   ],
+   "first_active": 19,
+   "source": "string walk, cancel row 0 of Va_t_srp00"
+  },
+  "d+2,4~t7.mar": {
+   "clip": "rotsm_340",
+   "shard": 4,
+   "frames": 50,
+   "input": "d+2,4",
+   "motbin_move": "Va_Hiza00",
+   "damage": 21,
+   "active_frames": [
+    17,
+    17
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 1 of Va_t_srp00"
+  },
+  "b+2+3,1+2~t7.mar": {
+   "clip": "rotsm_547",
+   "shard": 4,
+   "frames": 126,
+   "input": "b+2+3,1+2",
+   "motbin_move": "Va_hrpspear",
+   "damage": 16384,
+   "active_frames": [
+    60,
+    60
+   ],
+   "first_active": 60,
+   "source": "string walk, cancel row 1 of Va_hrp00"
+  },
+  "f+1,f+1+4~t7.mar": {
+   "clip": "rotsm_375",
+   "shard": 1,
+   "frames": 68,
+   "input": "f+1,f+1+4",
+   "motbin_move": "Va_jtac00",
+   "damage": 25,
+   "active_frames": [
+    21,
+    35
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 0 of Va_lp00F"
+  },
+  "f+1,2~t7.mar": {
+   "clip": "rotsm_306",
+   "shard": 3,
+   "frames": 42,
+   "input": "f+1,2",
+   "motbin_move": "Va_lprp00",
+   "damage": 12,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "string walk, cancel row 2 of Va_lp00F"
+  },
+  "f+3,2~t7.mar": {
+   "clip": "rotsm_310",
+   "shard": 1,
+   "frames": 65,
+   "input": "f+3,2",
+   "motbin_move": "Va_lk00FR",
+   "damage": 13,
+   "active_frames": [
+    23,
+    24
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 2 of Va_lk00F"
+  },
+  "f+4,f+1+4~t7.mar": {
+   "clip": "rotsm_375",
+   "shard": 1,
+   "frames": 68,
+   "input": "f+4,f+1+4",
+   "motbin_move": "Va_jtac00",
+   "damage": 25,
+   "active_frames": [
+    21,
+    35
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 1 of Va_rk00F"
+  },
+  "b+2,3~t7.mar": {
+   "clip": "rotsm_334",
+   "shard": 1,
+   "frames": 126,
+   "input": "b+2,3",
+   "motbin_move": "Va_hrp00",
+   "damage": 70,
+   "active_frames": [
+    80,
+    81
+   ],
+   "first_active": 80,
+   "source": "string walk, cancel row 3 of Va_rp00B"
+  },
+  "b+3,2~t7.mar": {
+   "clip": "rotsm_334",
+   "shard": 1,
+   "frames": 126,
+   "input": "b+3,2",
+   "motbin_move": "Va_hrp00",
+   "damage": 70,
+   "active_frames": [
+    80,
+    81
+   ],
+   "first_active": 80,
+   "source": "string walk, cancel row 2 of Va_lk00B"
+  },
+  "1,f+1+4~t7.mar": {
+   "clip": "rotsm_375",
+   "shard": 1,
+   "frames": 68,
+   "input": "1,f+1+4",
+   "motbin_move": "Va_jtac00",
+   "damage": 25,
+   "active_frames": [
+    21,
+    35
+   ],
+   "first_active": 21,
+   "source": "string walk, cancel row 0 of Va_lp00F"
+  },
+  "1,2~t7.mar": {
+   "clip": "rotsm_306",
+   "shard": 3,
+   "frames": 42,
+   "input": "1,2",
+   "motbin_move": "Va_lprp00",
+   "damage": 12,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "string walk, cancel row 2 of Va_lp00F"
+  },
+  "2,d+1+2~t7.mar": {
+   "clip": "rotsm_382",
+   "shard": 4,
+   "frames": 81,
+   "input": "2,d+1+2",
+   "motbin_move": "Va_rpst00",
+   "damage": 22,
+   "active_frames": [
+    26,
+    26
+   ],
+   "first_active": 26,
+   "source": "string walk, cancel row 0 of Va_rp00"
+  },
+  "2,1~t7.mar": {
+   "clip": "rotsm_421",
+   "shard": 4,
+   "frames": 56,
+   "input": "2,1",
+   "motbin_move": "SPVaA_02",
+   "damage": 12,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of Va_rp00"
+  },
+  "d/f+3,d/f+1,2~t7.mar": {
+   "clip": "motbin_165",
+   "shard": 5,
+   "frames": 68,
+   "input": "d/f+3,d/f+1,2",
+   "motbin_move": "Va_3lk3lprp",
+   "damage": 28,
+   "active_frames": [
+    22,
+    23
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 0 of Va_lkup00"
+  },
+  "d/f+3,1,2~t7.mar": {
+   "clip": "rotsm_306",
+   "shard": 3,
+   "frames": 42,
+   "input": "d/f+3,1,2",
+   "motbin_move": "Va_lklprp00",
+   "damage": 10,
+   "active_frames": [
+    12,
+    12
+   ],
+   "first_active": 12,
+   "source": "string walk, cancel row 1 of Va_lklp00"
+  },
+  "d/b+3,4,1+2~t7.mar": {
+   "clip": "motbin_171",
+   "shard": 5,
+   "frames": 90,
+   "input": "d/b+3,4,1+2",
+   "motbin_move": "Va_1LkRkSpear",
+   "damage": 16384,
+   "active_frames": [
+    24,
+    24
+   ],
+   "first_active": 24,
+   "source": "string walk, cancel row 0 of Va_kneelkrk"
+  },
+  "f+1,2,f+1~t7.mar": {
+   "clip": "rotsm_370",
+   "shard": 4,
+   "frames": 56,
+   "input": "f+1,2,f+1",
+   "motbin_move": "Va_rprhi00",
+   "damage": 21,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of Va_lprp00"
+  },
+  "f+1,2,3~t7.mar": {
+   "clip": "rotsm_369",
+   "shard": 4,
+   "frames": 60,
+   "input": "f+1,2,3",
+   "motbin_move": "Va_rplk00",
+   "damage": 12,
+   "active_frames": [
+    20,
+    20
+   ],
+   "first_active": 20,
+   "source": "string walk, cancel row 2 of Va_lprp00"
+  },
+  "b+2,3,1+2~t7.mar": {
+   "clip": "rotsm_547",
+   "shard": 4,
+   "frames": 126,
+   "input": "b+2,3,1+2",
+   "motbin_move": "Va_hrpspear",
+   "damage": 16384,
+   "active_frames": [
+    60,
+    60
+   ],
+   "first_active": 60,
+   "source": "string walk, cancel row 1 of Va_hrp00"
+  },
+  "b+3,2,1+2~t7.mar": {
+   "clip": "rotsm_547",
+   "shard": 4,
+   "frames": 126,
+   "input": "b+3,2,1+2",
+   "motbin_move": "Va_hrpspear",
+   "damage": 16384,
+   "active_frames": [
+    60,
+    60
+   ],
+   "first_active": 60,
+   "source": "string walk, cancel row 1 of Va_hrp00"
+  },
+  "1,2,f+1~t7.mar": {
+   "clip": "rotsm_370",
+   "shard": 4,
+   "frames": 56,
+   "input": "1,2,f+1",
+   "motbin_move": "Va_rprhi00",
+   "damage": 21,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of Va_lprp00"
+  },
+  "1,2,3~t7.mar": {
+   "clip": "rotsm_369",
+   "shard": 4,
+   "frames": 60,
+   "input": "1,2,3",
+   "motbin_move": "Va_rplk00",
+   "damage": 12,
+   "active_frames": [
+    20,
+    20
+   ],
+   "first_active": 20,
+   "source": "string walk, cancel row 2 of Va_lprp00"
+  },
+  "2,1,3~t7.mar": {
+   "clip": "rotsm_422",
+   "shard": 5,
+   "frames": 57,
+   "input": "2,1,3",
+   "motbin_move": "SPVaA_03",
+   "damage": 8,
+   "active_frames": [
+    17,
+    18
+   ],
+   "first_active": 17,
+   "source": "string walk, cancel row 0 of SPVaA_02"
+  },
+  "d/f+3,1,2,f+1~t7.mar": {
+   "clip": "rotsm_370",
+   "shard": 4,
+   "frames": 56,
+   "input": "d/f+3,1,2,f+1",
+   "motbin_move": "Va_rprhi00",
+   "damage": 21,
+   "active_frames": [
+    23,
+    23
+   ],
+   "first_active": 23,
+   "source": "string walk, cancel row 1 of Va_lklprp00"
+  },
+  "d/f+3,1,2,3~t7.mar": {
+   "clip": "rotsm_369",
+   "shard": 4,
+   "frames": 60,
+   "input": "d/f+3,1,2,3",
+   "motbin_move": "Va_rplk00",
+   "damage": 12,
+   "active_frames": [
+    20,
+    20
+   ],
+   "first_active": 20,
+   "source": "string walk, cancel row 2 of Va_lklprp00"
+  },
+  "f+1,2,3,1+2~t7.mar": {
+   "clip": "rotsm_377",
+   "shard": 4,
+   "frames": 76,
+   "input": "f+1,2,3,1+2",
+   "motbin_move": "Va_lkHead2",
+   "damage": 28,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Va_rplk00"
+  },
+  "1,2,3,1+2~t7.mar": {
+   "clip": "rotsm_377",
+   "shard": 4,
+   "frames": 76,
+   "input": "1,2,3,1+2",
+   "motbin_move": "Va_lkHead2",
+   "damage": 28,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Va_rplk00"
+  },
+  "2,1,3,1~t7.mar": {
+   "clip": "rotsm_423",
+   "shard": 5,
+   "frames": 68,
+   "input": "2,1,3,1",
+   "motbin_move": "SPVaA_04",
+   "damage": 6,
+   "active_frames": [
+    22,
+    23
+   ],
+   "first_active": 22,
+   "source": "string walk, cancel row 1 of SPVaA_03"
+  },
+  "d/f+3,1,2,3,1+2~t7.mar": {
+   "clip": "rotsm_377",
+   "shard": 4,
+   "frames": 76,
+   "input": "d/f+3,1,2,3,1+2",
+   "motbin_move": "Va_lkHead2",
+   "damage": 28,
+   "active_frames": [
+    29,
+    30
+   ],
+   "first_active": 29,
+   "source": "string walk, cancel row 0 of Va_rplk00"
+  },
+  "2,1,3,1,2~t7.mar": {
+   "clip": "rotsm_424",
+   "shard": 5,
+   "frames": 62,
+   "input": "2,1,3,1,2",
+   "motbin_move": "SPVaA_05",
+   "damage": 12,
+   "active_frames": [
+    16,
+    18
+   ],
+   "first_active": 16,
+   "source": "string walk, cancel row 1 of SPVaA_04"
+  }
+ }
+}

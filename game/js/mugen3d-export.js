@@ -167,3 +167,93 @@ export function buildReskinImportPlan({ sourceName, sourceGame, movesetId, weste
     gates: ['dynamic-clean Pantera standard', 'owner eye-check', 'lock-fix-unused'],
   };
 }
+
+// --- Dec 26, 2026 pilot / arena / story-ladder wiring (Muse Fringe) ---
+// Schemas audited from the held FightingEngine 0.1.0 package itself:
+// scene.json {schema:1, characters[], rounds, stage_model, actors[],
+// combat_packages[], arena{half_x,half_z,floor_height,ground_policy,
+// outline,edges,walls}}; Stages/<Name>/stage.json {schema:1,name,author,
+// player_start[2],model,environment,arena,camera_occlusion,ring,motions,
+// plugins,screen}; match pack = roster.json + scene.json + Characters/ +
+// Stages/Roster/ + Screenpacks/Default/ (SDK guide 04-match-pack).
+// FightingEngine 0.1.0 has NO story/campaign mode (no story schema in the
+// held SDK docs); Western Heart story therefore wires as an ordered
+// match-pack ladder of scenes, honest until the engine ships a story mode.
+
+export const FE_ROUNDS_DEFAULT = Object.freeze({
+  wins_required: 2, ready_frames: 60, time_limit_frames: 3600,
+  result_frames: 300, result_motion: true, intro_frames: 176,
+});
+
+// Arena stage descriptor in held stage.json shape. Model/environment bytes
+// stay with the reskinned Western Heart arena export; this builder emits
+// the wiring (starts, bounds, ring) and refuses fake geometry.
+export function buildFightingEngineArenaStage({ id, displayName, halfX = 12, halfZ = 12, floorHeight = 0, spawnDistance = 1.5, modelFile = null } = {}) {
+  const name = requireField({ displayName }, 'displayName', 'arena');
+  requireField({ id }, 'id', 'arena');
+  if (!(halfX > 0) || !(halfZ > 0)) throw new Error('mugen3d-export: arena halfX/halfZ must be positive');
+  const half = spawnDistance / 2;
+  return {
+    schema: 1,
+    name,
+    author: 'Western Heart',
+    westernHeartArenaId: id,
+    player_start: [
+      { position: [-half, 0, 0], yaw: Math.PI / 2 },
+      { position: [half, 0, 0], yaw: -Math.PI / 2 },
+    ],
+    model: modelFile ? { file: modelFile } : null,
+    modelHeld: modelFile !== null,
+    arena: {
+      half_x: halfX, half_z: halfZ, floor_height: floorHeight,
+      ground_policy: 'map',
+      outline: [[-halfX, -halfZ], [halfX, -halfZ], [halfX, halfZ], [-halfX, halfZ]],
+      edges: ['wall', 'wall', 'wall', 'wall'],
+      walls: [],
+    },
+    reskinRule: 'Western Heart arena identity/theme on the held stage format; sample stage assets never shipped as-is',
+    gates: ['in-engine arena eye-check vs Western Heart arena', 'dynamic-clean Pantera standard', 'owner eye verdict'],
+  };
+}
+
+// One scene.json (first-match setup) in held schema-1 shape.
+export function buildFightingEngineScene({ characters, combatPackages, stageModel, arena, spawnDistance = 1.5, rounds = FE_ROUNDS_DEFAULT } = {}) {
+  if (!Array.isArray(characters) || characters.length !== 2) throw new Error('mugen3d-export: scene needs exactly 2 character paths');
+  if (!Array.isArray(combatPackages) || combatPackages.length !== 2) throw new Error('mugen3d-export: scene needs exactly 2 combat packages');
+  requireField({ stageModel }, 'stageModel', 'scene');
+  if (!arena || typeof arena !== 'object') throw new Error('mugen3d-export: scene arena bounds required');
+  const half = spawnDistance / 2;
+  return {
+    schema: 1,
+    characters: [...characters],
+    rounds: { ...rounds },
+    stage_model: stageModel,
+    actors: [
+      { character: 0, position: [-half, 0, 0], yaw: Math.PI / 2, forms: {} },
+      { character: 1, position: [half, 0, 0], yaw: -Math.PI / 2, forms: {} },
+    ],
+    combat_packages: [...combatPackages],
+    arena,
+  };
+}
+
+// Story ladder: ordered scenes over the match-pack format. Each rung is a
+// real scene descriptor; no story mode is claimed for FightingEngine 0.1.0.
+export function buildStoryLadder({ title, rungs } = {}) {
+  requireField({ title }, 'title', 'ladder');
+  if (!Array.isArray(rungs) || rungs.length === 0) throw new Error('mugen3d-export: ladder rungs must be a non-empty array');
+  return {
+    schema: 'western-heart/story-ladder@1',
+    generatedBy: 'Muse Fringe',
+    title,
+    engineStoryModeHeld: false,
+    engineStoryNote: 'FightingEngine 0.1.0 held SDK has match packs only, no story/campaign schema; ladder is ordered scenes until a story mode ships',
+    rungs: rungs.map((r, i) => ({
+      order: i + 1,
+      opponent: requireField(r, 'opponent', 'rung'),
+      arena: requireField(r, 'arena', 'rung'),
+      scene: r.scene ?? null,
+      unlock: r.unlock ?? null,
+    })),
+  };
+}

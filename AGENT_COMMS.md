@@ -53,3 +53,6 @@ Western Heart share landed in `recovered-outside-repo-dec24/`: scoped 131 files 
 
 ## Dec 25, 2026 late — Megami So Real newest default (Muse Fringe)
 Owner: So Real newest Megami hair seated/clothes fitted/walk = WH main default; afro selectable; A1 alternate; clean rig exactly. Assembled A2+Flora default + A1+afro alternate GLBs (walk/idle baked, meshopt), served keys + attire ladder wired, old squashed default retired UNUSED_DO_NOT_USE (kept, nothing deleted). PR lane/megami-soreal-default-dec25 [skip netlify]. Proof proof/megami-soreal-default-dec25/. In-engine capture + owner eye owed before clean% moves (19/83). #2068/#2136 superseded as default route. — Muse Fringe
+
+## Dec 26, 2026 — Lane 5 Tekken/FightingEngine/SF6/T8 (Muse Fringe)
+#2050 landable parts rebased on current main: Tekken wired 36/50 -> 50/50 (15 alt/template banks, 1,378 moves, 889 clips, 0 skipped, shards verified on main), T8 everything pack (t8-systems + registry 43/22/49), FE pilot/arena/story-ladder wiring from held 0.1.0 (scene/stage schemas audited, no FE story mode claimed, arena modelHeld=false), RETKON rechecked held 0, SF6/T8 held zeros exact, Steam SF6 $19.99 / T8 $23.99 to Jan 4, no buy without money word. Tests 15/15. Doc docs/TEKKEN-FE-SF6-T8-LANE5-DEC26-2026.md. [skip netlify] — Muse Fringe
