@@ -1,0 +1,125 @@
+{
+ "glb": "rin-tripo-fullres-rigged-v10.glb",
+ "bytes": 64542216,
+ "sha256": "3d42c61f14ea2806eea09d2dd4831f98a88b5d7c623b134f268b7b78a0c279c6",
+ "base": "rin-kunimitsu-rigged-v9.glb 67 joints (v9 dropped v8 cavity primitive = white returned, root cause)",
+ "method": "computed sensing: C BVH raycast az/el grid x jaw 0-24deg through measured aperture, first-hit basecolor classification; sealed mouth-bag+backdrop membrane geometry sized by sensing until zero leak/hole; direct sensed faces only to cavity material; final wider/denser verify",
+ "cavity_faces_computed": 5323,
+ "bag_membrane_ry_rz": [
+  0.995,
+  0
+ ],
+ "history": [
+  {
+   "iter": 0,
+   "rays": 678205,
+   "occluded": 515203,
+   "black": 74257,
+   "tongue": 3656,
+   "white_leak": 82418,
+   "hole": 1326,
+   "other": 1345,
+   "unique_leak_faces": 26662
+  },
+  {
+   "bag_membrane": [
+    0.96,
+    0
+   ],
+   "rays": 678205,
+   "occluded": 519912,
+   "black": 152251,
+   "tongue": 3539,
+   "white_leak": 1957,
+   "hole": 5,
+   "other": 541,
+   "unique_leak_faces": 837
+  },
+  {
+   "bag_membrane": [
+    0.98,
+    0
+   ],
+   "rays": 678205,
+   "occluded": 518183,
+   "black": 153589,
+   "tongue": 3587,
+   "white_leak": 2177,
+   "hole": 5,
+   "other": 664,
+   "unique_leak_faces": 935
+  },
+  {
+   "bag_membrane": [
+    0.995,
+    0
+   ],
+   "rays": 678205,
+   "occluded": 516245,
+   "black": 155176,
+   "tongue": 3637,
+   "white_leak": 2367,
+   "hole": 7,
+   "other": 773,
+   "unique_leak_faces": 1029
+  },
+  {
+   "iter": "final",
+   "rays": 4166105,
+   "occluded": 3291171,
+   "black": 838646,
+   "tongue": 19911,
+   "white_leak": 10680,
+   "hole": 1001,
+   "other": 4696,
+   "unique_leak_faces": 4374,
+   "cavity_faces": 1025
+  },
+  {
+   "iter": "final2",
+   "rays": 4166105,
+   "occluded": 3291171,
+   "black": 849279,
+   "tongue": 19911,
+   "white_leak": 81,
+   "hole": 1001,
+   "other": 4662,
+   "unique_leak_faces": 76,
+   "cavity_faces": 5323
+  },
+  {
+   "iter": "final3",
+   "rays": 4166105,
+   "occluded": 3291171,
+   "black": 849279,
+   "tongue": 19911,
+   "white_leak": 81,
+   "hole": 1001,
+   "other": 4662,
+   "unique_leak_faces": 76,
+   "cavity_faces": 5323
+  },
+  {
+   "iter": "final4",
+   "rays": 4166105,
+   "occluded": 3291171,
+   "black": 849279,
+   "tongue": 19911,
+   "white_leak": 81,
+   "hole": 1001,
+   "other": 4662,
+   "unique_leak_faces": 76,
+   "cavity_faces": 5323
+  }
+ ],
+ "final_verify": {
+  "rays": 4166105,
+  "occluded": 3291171,
+  "black": 849279,
+  "tongue": 19911,
+  "white_leak": 81,
+  "hole": 1001,
+  "other": 4662
+ },
+ "proof": "proof/mouth-v10/rin-mouth-v10-proof.png"
+}
