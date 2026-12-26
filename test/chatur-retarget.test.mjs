@@ -145,7 +145,7 @@ test('chatur: move rows retarget with the secondary layer too (row 38 = her "1")
 });
 
 test('profile is data, not a name hack: known profiles only, and chatur chains resolve on her rig', () => {
-  assert.deepEqual(Object.keys(T.RETARGET_PROFILES), ['megami', 'megami-attire1', 'ryusan', 'okashii-gyoza', 'okashii-gyoza-attire1', 'ryusan-attire1', 'chatur']);
+  assert.deepEqual(Object.keys(T.RETARGET_PROFILES), ['megami', 'megami-attire1', 'megami-attire2', 'ryusan', 'okashii-gyoza', 'okashii-gyoza-attire1', 'ryusan-attire1', 'chatur']);
   const p = T.retargetProfileFor('chatur');
   assert.equal(p.secondaryChains.length, 2);
   assert.equal(T.retargetProfileFor('pantera'), null);
