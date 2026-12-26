@@ -1,0 +1,125 @@
+{
+ "label": "RIN Mouth Slime",
+ "origin": {
+  "owner_example": "PR #2113 rin-ooze-teeth-closeup/full video (slime centred in mouth, over lower teeth/lips)",
+  "prior_opening_anchor_heuristic": {
+   "head_x_percentile90": -0.899,
+   "mouth_y_fixed": 1.262,
+   "lateral_z": 0.0,
+   "scale": 0.8033,
+   "lateral_sign": "+x_sdf"
+  },
+  "exact_transform": "PR2113 sdf_to_glb scale 0.5062846522 axis x<-z,y<-y,z<--x + head-skin translation (mh-m) + Opening RIN_N placed transform",
+  "sim_to_opening_scale": 0.8961,
+  "throat_emitter_sdf": [
+   0.0,
+   0.632,
+   -0.055
+  ],
+  "spill_gate_sdf": [
+   0.0,
+   0.59,
+   0.124
+  ],
+  "throat_opening_t6p5": [
+   -1.126,
+   1.239,
+   0.0467
+  ],
+  "gate_opening_t6p5": [
+   -0.9656,
+   1.2014,
+   0.0467
+  ],
+  "tongue_front_opening_t6p5": [
+   -0.9898,
+   1.1951,
+   0.0467
+  ],
+  "mouth_opening_t6p5": [
+   -1.0229,
+   1.2283,
+   0.0467
+  ],
+  "prior_anchor_error_mm": {
+   "front": 67,
+   "up": 61,
+   "lateral": -47
+  },
+  "measured_mouth_sdf": {
+   "bag_z": [
+    -0.104,
+    0.128
+   ],
+   "bag_y": [
+    0.572,
+    0.704
+   ],
+   "tongue_z": [
+    0.028,
+    0.097
+   ],
+   "tongue_y": [
+    0.566,
+    0.601
+   ],
+   "uvula_z": [
+    0.032,
+    0.048
+   ],
+   "uvula_y": [
+    0.628,
+    0.648
+   ]
+  },
+  "ground_clip": "triangles below Opening floor y=0 clipped; origin/scale exact"
+ },
+ "timing_camera": {
+  "frames": 166,
+  "fps": 12,
+  "duration_s": 13.833333333333334,
+  "resolution": "1280x720",
+  "beats": [
+   [
+    2.4,
+    "establishing",
+    "otsP1"
+   ],
+   [
+    2.6,
+    "otsP1",
+    "cuP2"
+   ],
+   [
+    3.0,
+    "otsP2",
+    "cuP1"
+   ],
+   [
+    2.0,
+    "lowAngle",
+    "orbit"
+   ],
+   [
+    1.6,
+    "orbit",
+    "fight"
+   ],
+   [
+    1.2,
+    "fight",
+    "fight"
+   ],
+   [
+    1.2,
+    "fight",
+    "fight"
+   ]
+  ],
+  "camera_interpolation": "smoothstep per beat, verbatim prior",
+  "game_js_beats_total_s": 14.0,
+  "note": "166 not 168 frames: per-beat int(dur*12) truncation, identical to prior approved proof"
+ },
+ "render": "solid triangle mesh, per-pixel PBR base/normal/ORM 4096+mips, TBN, GGX/fresnel/ACES, SSAA2x, z-buffer",
+ "note": "software raster not in-engine; owner eye verdict owed \u2014 Muse Cape"
+}

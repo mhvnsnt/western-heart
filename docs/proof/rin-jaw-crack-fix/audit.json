@@ -1,0 +1,72 @@
+{
+ "tool": "prim-boundary-crack",
+ "sharedAccessors": {
+  "POSITION": true,
+  "NORMAL": true,
+  "TANGENT": true,
+  "TEXCOORD_0": true,
+  "JOINTS_0": true,
+  "WEIGHTS_0": true,
+  "morphTargets": true
+ },
+ "boundaryFacesBefore": 934,
+ "darkFractionBefore": 0.4422,
+ "boundaryLumPct": [
+  0.001,
+  0.043,
+  0.583,
+  0.723,
+  0.783
+ ],
+ "gate": 0.02,
+ "zoneBoundaryFacesBefore": 659,
+ "zoneDarkFractionBefore": 0.6024,
+ "iterations": 36,
+ "facesMovedSkinToCheek": 3711,
+ "boundaryFacesAfter": 925,
+ "darkFractionAfter": 0.4086,
+ "boundaryLumPctAfter": [
+  0.0,
+  0.052,
+  0.608,
+  0.725,
+  0.783
+ ],
+ "skinTrisAfter": 4929528,
+ "cheekTrisAfter": 13542,
+ "zoneBoundaryFacesAfter": 629,
+ "zoneDarkFractionAfter": 0.5453,
+ "coincidentWeightHarmonization": {
+  "regionVerts": 242512,
+  "coincidentGroups": 5613,
+  "harmonizedVerts": 11395,
+  "jawSpreadMaxBefore": 0.9843,
+  "jawSpreadMaxAfter": 0.0,
+  "method": "weld-weights: average full weight vector per coincident-position group"
+ },
+ "jawWeightSmoothing": {
+  "regionVerts": 96343,
+  "changedVerts": 59846,
+  "iters": 60,
+  "gradientBefore": {
+   "meanAbsEdgeDelta": 0.00373,
+   "p99AbsEdgeDelta": 0.0235,
+   "maxAbsEdgeDelta": 0.7098
+  },
+  "gradientAfter": {
+   "meanAbsEdgeDelta": 0.00285,
+   "p99AbsEdgeDelta": 0.0312,
+   "maxAbsEdgeDelta": 0.0984
+  },
+  "method": "Laplacian smooth-weights jaw<->head, Dirichlet outside lateral jaw band"
+ },
+ "mouthBagInset": {
+  "mesh": 2,
+  "verts": 648,
+  "vertsInset": 81,
+  "minDistMmBefore": 0.176,
+  "vertsUnder2mmBefore": 29,
+  "clearanceTargetMm": 5.0,
+  "method": "inset sealed mouth bag inside head shell (SDF-clearance), material/colour untouched"
+ }
+}

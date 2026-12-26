@@ -1,0 +1,161 @@
+{
+ "render": "solid triangle mesh, per-pixel PBR base/normal/ORM 4096+mips, TBN, GGX/fresnel/ACES, SSAA2x, z-buffer",
+ "quality_drop_diagnosis": {
+  "cause": "proof script only: vertex-cluster decimation Rin 4972983->32180 tris (0.65%), Zui 1992010->28272 (1.42%); 4096 textures downscaled to 1024 and sampled per-vertex; flat per-triangle colour/normal; normal+ORM maps ignored; no mip/AA; flat ambient lighting",
+  "source_glb_changed": false,
+  "game_changed": false,
+  "tekken_how": "fixed LOD chain baked per character (LOD0 source, screen-size LOD selection), full-res textures+mips streamed, never decimate below screen coverage; quality budgets gated in build, regression fails build",
+  "lock": "QUALITY_FLOOR gate in proof script + game/js/quality-lock.js runtime lock; below-floor proof/render FAILS, owner instruction required to change floor"
+ },
+ "quality_floor": {
+  "proof_tris_per_fighter_min": 350000,
+  "texture_px": 4096,
+  "ssaa_min": 2,
+  "per_pixel_interpolation": true,
+  "normal_map": true,
+  "orm_map": true,
+  "mip_chain": true
+ },
+ "point_splat": false,
+ "card_image": false,
+ "t_pose": false,
+ "rin_src_tris": 4972983,
+ "rin_proof_tris": 689743,
+ "zui_src_tris": 1992010,
+ "zui_proof_tris": 519999,
+ "timing_camera": {
+  "owner_question": "why sped 2s vs last 13s, camera angles changed",
+  "root_cause": "clean-mesh proof script only: prior clean proof rendered 18 static-cut frames at 9fps (2.000s, 960x540, shots establishing/otsP1/otsP2/fight, no interpolation, lowAngle/orbit/cuP1/cuP2 dropped) instead of restoring the approved beat list when swapping point-splat for solid mesh. Game JS beats/shots were NOT changed (openingFor beats total 14.0s, same 8 shots).",
+  "prior_approved_proof": {
+   "frames": 166,
+   "fps": 12,
+   "duration_s": 13.833333333333334,
+   "resolution": "1280x720",
+   "beats": [
+    [
+     2.4,
+     "establishing",
+     "otsP1"
+    ],
+    [
+     2.6,
+     "otsP1",
+     "cuP2"
+    ],
+    [
+     3.0,
+     "otsP2",
+     "cuP1"
+    ],
+    [
+     2.0,
+     "lowAngle",
+     "orbit"
+    ],
+    [
+     1.6,
+     "orbit",
+     "fight"
+    ],
+    [
+     1.2,
+     "fight",
+     "fight"
+    ],
+    [
+     1.2,
+     "fight",
+     "fight"
+    ]
+   ]
+  },
+  "trimmed_clean_proof": {
+   "frames": 18,
+   "fps": 9,
+   "duration_s": 2.0,
+   "resolution": "960x540",
+   "shots": [
+    "establishing",
+    "otsP1",
+    "otsP2",
+    "fight"
+   ],
+   "camera_interpolation": false
+  },
+  "restored_clean_proof": {
+   "frames": 166,
+   "fps": 12,
+   "duration_s": 13.833333333333334,
+   "resolution": "1280x720",
+   "beats": [
+    [
+     2.4,
+     "establishing",
+     "otsP1"
+    ],
+    [
+     2.6,
+     "otsP1",
+     "cuP2"
+    ],
+    [
+     3.0,
+     "otsP2",
+     "cuP1"
+    ],
+    [
+     2.0,
+     "lowAngle",
+     "orbit"
+    ],
+    [
+     1.6,
+     "orbit",
+     "fight"
+    ],
+    [
+     1.2,
+     "fight",
+     "fight"
+    ],
+    [
+     1.2,
+     "fight",
+     "fight"
+    ]
+   ],
+   "camera_interpolation": "smoothstep per beat, verbatim prior",
+   "game_js_beats_total_s": 14.0,
+   "note": "166 not 168 frames: per-beat int(dur*12) truncation, identical to prior approved proof"
+  },
+  "lock": "No silent timing/camera change. Beat durations, shot endpoints, interpolation, cards/dialogue/QTE/step-in are locked in game JS + test; change only on explicit owner instruction."
+ },
+ "seamfix": {
+  "rin": [
+   {
+    "src_tris": 4933239,
+    "tangent_source": "source",
+    "method": "meshoptimizer simplify_with_attributes uv/normal/tangent LOCK_BORDER",
+    "old_position_only_cross_seam_uv_cells": null,
+    "new_seam_aware_cross_seam_uv_cells": 0,
+    "simplify_error": 0.00015537033323198557,
+    "proof_tris": 649999
+   }
+  ],
+  "zui": [
+   {
+    "src_tris": 1992010,
+    "tangent_source": "computed-mikktspace-uv-gradient",
+    "method": "meshoptimizer simplify_with_attributes uv/normal/tangent LOCK_BORDER",
+    "old_position_only_cross_seam_uv_cells": null,
+    "new_seam_aware_cross_seam_uv_cells": 0,
+    "simplify_error": 0.0007117658969946206,
+    "proof_tris": 519999
+   }
+  ],
+  "diagnosis": "Rin seam (owner 2026-12-24 still down him): Rin proof LOD was legacy position-only vertex-cluster decimation, merging UV-seam duplicate vertices (same position, different UV/normal/tangent) and keeping first-rep UV, so triangles interpolated across the 4096 atlas to pink gum/teeth texels = pink seam lines down head/face/body along UV chart boundaries. Rin GLB HAS source TANGENT + TEXCOORD_0 (measured); source texture/GLB clean, approved base sha256 7c463ee8 byte-identical untouched. Zui: no TANGENT in GLB, proof defaulted +X (fixed prior).",
+  "fix": "Rin+Zui both meshoptimizer simplify_with_attributes (UV/normal/tangent weighted, LOCK_BORDER; indices reference original vertices, cross-seam merges 0 by construction, no cluster cracks), Rin source tangents kept, Zui MikkTSpace tangents, source-clean 4096 base/normal/ORM + trilinear mips lod bias -0.5, per-pixel PBR SSAA2x, Tekken8-level key/fill/rim GGX/fresnel/ACES/hemisphere ambient. Seam gate now asserted Rin+Zui (was Zui only).",
+  "bad_bake": "prior quality manifest claimed LOD bake from seam-broken proof LOD; superseded/removed, replaced v2 manifest approved-only (Rin package manifest, GLB byte-identical; Zui runtime/manifest only, no model bake)"
+ },
+ "note": "proof LOD seam-aware simplify_with_attributes at/above quality floor for raster only; source GLB topology/texture untouched approved base preserved; software raster labelled not in-engine; in-engine GPU capture owed"
+}

@@ -1,0 +1,344 @@
+{
+ "facing_fix": {
+  "owner": "Rin facing Zui correct, Zui facing away Rin only fix Zui yaw 180",
+  "root_cause": "sign error: proof yaw(pts,deg)=pts@R.T maps model +Z forward to (sin deg,0,cos deg); prior yaw +90 sent Zui forward to +X, away from Rin at x=-1.1, despite comment/law claiming -X. Rin untouched.",
+  "zui_yaw_old_deg": 90,
+  "zui_yaw_new_deg": -90,
+  "rin_changed": false,
+  "measured": [
+   {
+    "frame": 0,
+    "torso_forward_posed": [
+     -0.6254,
+     0.0,
+     0.7803
+    ],
+    "head_forward_posed": [
+     -0.0364,
+     0.0,
+     0.9993
+    ],
+    "left_toe_dir_posed": [
+     0.0808,
+     0.0,
+     0.9967
+    ],
+    "old_yaw90_torso_dot_to_rin": -0.7803,
+    "old_yaw90_head_dot_to_rin": -0.9993,
+    "new_yaw_minus90_torso": [
+     -0.7803,
+     0.0,
+     -0.6254
+    ],
+    "new_yaw_minus90_head": [
+     -0.9993,
+     0.0,
+     -0.0364
+    ],
+    "new_yaw_minus90_torso_dot_to_rin": 0.7803,
+    "new_yaw_minus90_head_dot_to_rin": 0.9993
+   },
+   {
+    "frame": 24,
+    "torso_forward_posed": [
+     -0.1824,
+     0.0,
+     0.9832
+    ],
+    "head_forward_posed": [
+     0.107,
+     0.0,
+     0.9943
+    ],
+    "left_toe_dir_posed": [
+     0.0541,
+     0.0,
+     0.9985
+    ],
+    "old_yaw90_torso_dot_to_rin": -0.9832,
+    "old_yaw90_head_dot_to_rin": -0.9943,
+    "new_yaw_minus90_torso": [
+     -0.9832,
+     0.0,
+     -0.1824
+    ],
+    "new_yaw_minus90_head": [
+     -0.9943,
+     0.0,
+     0.107
+    ],
+    "new_yaw_minus90_torso_dot_to_rin": 0.9832,
+    "new_yaw_minus90_head_dot_to_rin": 0.9943
+   },
+   {
+    "frame": 48,
+    "torso_forward_posed": [
+     -0.6772,
+     0.0,
+     0.7358
+    ],
+    "head_forward_posed": [
+     -0.0898,
+     0.0,
+     0.996
+    ],
+    "left_toe_dir_posed": [
+     0.0958,
+     0.0,
+     0.9954
+    ],
+    "old_yaw90_torso_dot_to_rin": -0.7358,
+    "old_yaw90_head_dot_to_rin": -0.996,
+    "new_yaw_minus90_torso": [
+     -0.7358,
+     0.0,
+     -0.6772
+    ],
+    "new_yaw_minus90_head": [
+     -0.996,
+     0.0,
+     -0.0898
+    ],
+    "new_yaw_minus90_torso_dot_to_rin": 0.7358,
+    "new_yaw_minus90_head_dot_to_rin": 0.996
+   },
+   {
+    "frame": 72,
+    "torso_forward_posed": [
+     -0.0241,
+     0.0,
+     0.9997
+    ],
+    "head_forward_posed": [
+     0.2072,
+     0.0,
+     0.9783
+    ],
+    "left_toe_dir_posed": [
+     0.0895,
+     0.0,
+     0.996
+    ],
+    "old_yaw90_torso_dot_to_rin": -0.9997,
+    "old_yaw90_head_dot_to_rin": -0.9783,
+    "new_yaw_minus90_torso": [
+     -0.9997,
+     0.0,
+     -0.0241
+    ],
+    "new_yaw_minus90_head": [
+     -0.9783,
+     0.0,
+     0.2072
+    ],
+    "new_yaw_minus90_torso_dot_to_rin": 0.9997,
+    "new_yaw_minus90_head_dot_to_rin": 0.9783
+   }
+  ]
+ },
+ "zui_rig_fix": {
+  "old_err_deg": {
+   "0": {
+    "Hips": 1.2074182697257333e-06,
+    "Spine": 48.50894942060839,
+    "Spine2": 80.39080029894157,
+    "Neck": 119.12848607770323,
+    "Head": 155.4264803051222,
+    "LeftShoulder": 176.97539147201545,
+    "LeftArm": 133.33353982985193,
+    "LeftForeArm": 77.05627526990668,
+    "LeftHand": 168.33551111626664,
+    "RightShoulder": 119.1284860777032,
+    "RightArm": 159.41696229332507,
+    "RightForeArm": 170.4984244126454,
+    "RightHand": 151.30763073872595,
+    "LeftUpLeg": 48.06217696249332,
+    "LeftLeg": 63.422358667314924,
+    "LeftFoot": 82.73469398875504,
+    "LeftToeBase": 98.05739832861931,
+    "RightUpLeg": 47.028997049730656,
+    "RightLeg": 92.52799681965755,
+    "RightFoot": 136.51762570510385,
+    "RightToeBase": 172.70710163561472
+   },
+   "24": {
+    "Hips": 0.0,
+    "Spine": 35.46255151824894,
+    "Spine2": 38.76424494189718,
+    "Neck": 54.973086543645394,
+    "Head": 87.67791593389546,
+    "LeftShoulder": 54.973086543645394,
+    "LeftArm": 82.73372312661547,
+    "LeftForeArm": 111.34554409451106,
+    "LeftHand": 142.07561604777504,
+    "RightShoulder": 54.97308654364537,
+    "RightArm": 77.8500076671766,
+    "RightForeArm": 116.44897218856714,
+    "RightHand": 174.56396260820128,
+    "LeftUpLeg": 47.58868085252471,
+    "LeftLeg": 40.28324276464315,
+    "LeftFoot": 54.484579104792545,
+    "LeftToeBase": 67.67859831371835,
+    "RightUpLeg": 37.67694244718683,
+    "RightLeg": 66.15454699074999,
+    "RightFoot": 96.05984520288393,
+    "RightToeBase": 138.9628990798562
+   },
+   "48": {
+    "Hips": 0.0,
+    "Spine": 49.9076373974405,
+    "Spine2": 85.50447401878597,
+    "Neck": 128.27750511875496,
+    "Head": 166.61450816309252,
+    "LeftShoulder": 176.8088205734996,
+    "LeftArm": 128.2622605839322,
+    "LeftForeArm": 82.88704406900331,
+    "LeftHand": 174.64488371414905,
+    "RightShoulder": 128.27750511875496,
+    "RightArm": 170.38048490560496,
+    "RightForeArm": 177.34369112314477,
+    "RightHand": 137.8343553820381,
+    "LeftUpLeg": 47.291858337129206,
+    "LeftLeg": 66.27559652082452,
+    "LeftFoot": 86.60379832043698,
+    "LeftToeBase": 102.63945740463843,
+    "RightUpLeg": 48.31401501368001,
+    "RightLeg": 95.65647488337439,
+    "RightFoot": 141.53017817103273,
+    "RightToeBase": 166.53806939728838
+   },
+   "72": {
+    "Hips": 1.2074182697257333e-06,
+    "Spine": 33.21088808594448,
+    "Spine2": 24.91378943951479,
+    "Neck": 37.851361879823195,
+    "Head": 77.98466421368947,
+    "LeftShoulder": 37.851361879823195,
+    "LeftArm": 65.18929816232836,
+    "LeftForeArm": 92.67618560873437,
+    "LeftHand": 137.30462128869038,
+    "RightShoulder": 37.851361879823195,
+    "RightArm": 62.56418965443195,
+    "RightForeArm": 112.47242373423438,
+    "RightHand": 177.28554193411944,
+    "LeftUpLeg": 50.13187216424137,
+    "LeftLeg": 33.863201058397806,
+    "LeftFoot": 49.821637026999575,
+    "LeftToeBase": 60.437030777373536,
+    "RightUpLeg": 38.63974061856011,
+    "RightLeg": 61.31659737618098,
+    "RightFoot": 85.5146648228359,
+    "RightToeBase": 125.95174592603466
+   }
+  },
+  "new_err_deg": {
+   "0": {
+    "Hips": 0.0,
+    "Spine": 0.0,
+    "Spine2": 0.0,
+    "Neck": 0.0,
+    "Head": 0.0,
+    "LeftShoulder": 1.7075472925031877e-06,
+    "LeftArm": 0.0,
+    "LeftForeArm": 0.0,
+    "LeftHand": 0.0,
+    "RightShoulder": 0.0,
+    "RightArm": 0.0,
+    "RightForeArm": 0.0,
+    "RightHand": 1.7075472925031877e-06,
+    "LeftUpLeg": 2.091309789151873e-06,
+    "LeftLeg": 0.0,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 1.7075472925031877e-06,
+    "RightFoot": 0.0,
+    "RightToeBase": 1.7075472925031877e-06
+   },
+   "24": {
+    "Hips": 0.0,
+    "Spine": 0.0,
+    "Spine2": 0.0,
+    "Neck": 0.0,
+    "Head": 0.0,
+    "LeftShoulder": 1.2074182697257333e-06,
+    "LeftArm": 0.0,
+    "LeftForeArm": 0.0,
+    "LeftHand": 0.0,
+    "RightShoulder": 0.0,
+    "RightArm": 0.0,
+    "RightForeArm": 0.0,
+    "RightHand": 0.0,
+    "LeftUpLeg": 0.0,
+    "LeftLeg": 0.0,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 0.0,
+    "RightFoot": 0.0,
+    "RightToeBase": 0.0
+   },
+   "48": {
+    "Hips": 0.0,
+    "Spine": 0.0,
+    "Spine2": 0.0,
+    "Neck": 0.0,
+    "Head": 0.0,
+    "LeftShoulder": 0.0,
+    "LeftArm": 0.0,
+    "LeftForeArm": 0.0,
+    "LeftHand": 0.0,
+    "RightShoulder": 0.0,
+    "RightArm": 0.0,
+    "RightForeArm": 1.7075472925031877e-06,
+    "RightHand": 1.7075472925031877e-06,
+    "LeftUpLeg": 0.0,
+    "LeftLeg": 0.0,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 0.0,
+    "RightFoot": 1.2074182697257333e-06,
+    "RightToeBase": 1.2074182697257333e-06
+   },
+   "72": {
+    "Hips": 0.0,
+    "Spine": 0.0,
+    "Spine2": 0.0,
+    "Neck": 0.0,
+    "Head": 0.0,
+    "LeftShoulder": 1.7075472925031877e-06,
+    "LeftArm": 0.0,
+    "LeftForeArm": 0.0,
+    "LeftHand": 0.0,
+    "RightShoulder": 0.0,
+    "RightArm": 0.0,
+    "RightForeArm": 1.2074182697257333e-06,
+    "RightHand": 0.0,
+    "LeftUpLeg": 1.2074182697257333e-06,
+    "LeftLeg": 1.7075472925031877e-06,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 1.2074182697257333e-06,
+    "RightFoot": 0.0,
+    "RightToeBase": 0.0
+   }
+  },
+  "old_err_deg_mean": 91.02049068032747,
+  "old_err_deg_max": 177.34369112314477,
+  "new_err_deg_mean": 2.737642588991878e-07,
+  "new_err_deg_max": 2.091309789151873e-06
+ },
+ "diagnosis": "old cutscene solved local rotations vs bind parent (compounding), yaw180 back-to-camera, no root_t, per-frame renormalize; weights sum 1.0 zero verts 0 pinky zero-mass only",
+ "scene": "Rin/Zui facing each other profile, Tekken shot grammar establishing/OTS/CU/low/orbit/fight",
+ "held": {
+  "t8_frame": "43/43",
+  "t8_cutscene_clip_bytes": 0,
+  "t8_prefight_clip_bytes": 0,
+  "t7_stance": "Steve boyt_kamae 94f + Kunimitsu stance/creepy_smile in locked Rin GLB"
+ },
+ "models": "actual locked Rin GLB + actual Zui Tripo GLB, skinned, point-splat software render NOT in-engine",
+ "frames": 166,
+ "fps": 12
+}

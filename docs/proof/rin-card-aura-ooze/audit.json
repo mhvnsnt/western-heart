@@ -1,0 +1,35 @@
+{
+ "cards": {
+  "default": {
+   "path": "game/assets/portraits/rin.png",
+   "sha256": "b0f20e20 (unchanged)"
+  },
+  "alt_v2": {
+   "path": "game/assets/portraits/rin-alt-old-v2.png",
+   "sha256": "87542e9ddcc400b93365b44328a871e708781be928148c086964f6991b1bc368"
+  },
+  "alt_v1": {
+   "path": "game/assets/portraits/rin-alt-v1.png",
+   "sha256": "722872825d513a53b858811fab501320232dc6840717cee59ca195dfbf9125e0"
+  },
+  "correction": "prior bake-lock mislabelled V1 file as old-v2; both now saved correctly byte-identical"
+ },
+ "effects": {
+  "aura": "locked PR #2100 expand0.012 core[0.015,0,0.03] rim[0.30,0.05,0.55] 900 particles runtime not baked",
+  "ooze": "most recent approved PR #2113 stream+top-teeth, throat origin, biological pacing, runtime not baked"
+ },
+ "arena": {
+  "named": "liminal (Liminal Chamber)",
+  "shown": "gradient + grid floor placeholder, NOT arena asset",
+  "owed": "arena asset hookup + in-engine capture"
+ },
+ "proof": {
+  "frames": 166,
+  "fps": 12,
+  "duration_s": 13.833,
+  "resolution": "1280x720",
+  "timing_camera_lock": "unchanged",
+  "render": "software per-pixel PBR, not in-engine"
+ },
+ "baked_models_preserved": true
+}
