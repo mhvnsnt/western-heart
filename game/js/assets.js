@@ -35,6 +35,8 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
 
 export const MODEL_URLS = {
+  'okashii-gyoza': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
+  'okashii-gyoza-attire1': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
   // 2026-11-27: same file as pantera.glb (kept) with weights re-smoothed on the T7 King poses the fight plays
   // (tools/auto_rig/game_pose_seam_smooth.py): no strap shards off the shin / trouser tears in kicks.
   // Proof: docs/proof/2026-11-27/pantera-attires/.

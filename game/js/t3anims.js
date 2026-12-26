@@ -143,6 +143,9 @@ export const T3_BANKS = {
   // (docs/anim/RAVEN-ANIM-GAP-20261023.md isolation doctrine). raven serves Pond, luckychloe serves Ryusan.
   raven:      'assets/anim/t3/raven/',
   luckychloe: 'assets/anim/t3/luckychloe/',
+  // 2026-12-23 roster lane: feng (TTT2 Feng Wei bank, already in repo) serves Okashii Gyoza.
+  feng: 'assets/anim/t3/feng/',
+  t7_fen: 'assets/anim/t3/t7_fen/',
   // 2026-12-14: akuma serves Dio (owner 2026-10-22: Dio takes Akuma's slot, all of his moves, stance and animations).
   // Akuma's OWN T7 state moves, copied out of game/assets/anim/t7/mrx/graph-clips by tools/anim/t7_bank_from_graph.py
   // (the same converted frames the baker writes; slot picks match tools/anim/t7_generic_slots.py on mrx).
@@ -743,6 +746,7 @@ export const T7_STANCES = {
   // bound banks are their own T7-sourced banks (T3_BANKS raven / luckychloe above).
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  'okashii-gyoza': { bank: 't7_fen', dir: 'assets/anim/t7/fen/' },
   // 2026-12-14: Dio stands in Akuma's own T7 kamae (mrx/stance.json, roster batch dir).
   dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },
   // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
@@ -862,6 +866,7 @@ export const T7_MOVES = {
   // tools/anim/t7_move_resolve.py (cancel graph + exact frame data) and baked by tools/anim/t7_move_bake.py.
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  'okashii-gyoza': { bank: 't7_fen', dir: 'assets/anim/t7/fen/' },
   // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
   dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
   // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
@@ -2243,6 +2248,18 @@ function targetPosed(rig, W, want) {
    rows with no layer2 entry keep this fill.
    ============================================================ */
 export const RETARGET_PROFILES = {
+  // LEG-FRAME opt-ins (2026-12-23 roster lane): Megami (Jun TTT2 bank:
+  // ankle local carries a ~90-140 deg frame constant vs 23-32 deg on
+  // T7 banks; gate ankle 101/84 deg, knee-back 64 deg in stance) and
+  // Ryusan (Lucky Chloe bank on the split Rigify rig; R ankle 50 deg /
+  // R knee-back 72 deg in light). Measured-constant leg roll, same
+  // estimator as the arm layer; every other fighter untouched.
+  megami: { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  'megami-attire1': { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  ryusan: { legFrameCorr: true },
+  'okashii-gyoza': { bankYawDeg: -90, bankYawBanks: ['feng'] },
+  'okashii-gyoza-attire1': { bankYawDeg: -90, bankYawBanks: ['feng'] },
+  'ryusan-attire1': { legFrameCorr: true },
   chatur: {
     chestAnchor: 'Chest',
     secondaryChains: [
@@ -2440,7 +2457,50 @@ const ARM_CORR_SHOULDER_MIN_DEG = 25;
 const ARM_CORR_JOINTS = ['LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand',
   'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'];
 const ARM_CHAIN = ['Shoulder', 'Arm', 'ForeArm', 'Hand']; // top-down per side
-function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDeg) {
+const LEG_CORR_JOINTS = ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
+const LEG_CHAIN = ['UpLeg', 'Leg', 'Foot']; // top-down per side
+/* ANKLE-FRAME NORMALIZATION (2026-12-23 roster lane, profile opt-in):
+   Jun's TTT2 bank ankle local (Leg^-1 * Foot) carries a large frame
+   constant (stance rel mean 50 deg, per-frame 35-165 deg; T7 banks
+   13-17 deg mean) so Megami's feet landed twisted 101/84 deg in
+   stance. Same measured-constant pattern as the head layer: circular
+   mean of the stance ankle rel per side, counter-rotated out of every
+   clip in the shin frame; variation around it (the flex acting) is
+   preserved. Only where the profile opts in. */
+function estimateAnkleCorr(skel, stanceClip, THREE) {
+  const raw = stanceClip && stanceClip.userData && stanceClip.userData.raw;
+  if (!raw || !raw.rot) return undefined;
+  const src = sourceInfo(skel, THREE);
+  if (!src || !src.par) return null;
+  const out = {};
+  for (const side of ['Left', 'Right']) {
+    const G = {}; let sx = 0, sy = 0, sz = 0, sw = 0, samples = 0, ref = null;
+    let n = 0;
+    for (const j of src.order) if (raw.rot[j] && raw.rot[j].length > n) n = raw.rot[j].length;
+    for (let f = 0; f < n; f++) {
+      for (const j of src.order) {
+        const q = G[j] || (G[j] = new THREE.Quaternion());
+        const r = raw.rot[j];
+        if (r && r.length) { const v = r[Math.min(f, r.length - 1)]; q.set(v[0], v[1], v[2], v[3]); } else q.identity();
+        const pp = src.par[j];
+        if (pp && G[pp]) q.premultiply(G[pp]);
+      }
+      if (!G[side + 'Leg'] || !G[side + 'Foot']) continue;
+      const rel = G[side + 'Leg'].clone().invert().multiply(G[side + 'Foot']);
+      if (!ref) ref = rel;
+      const sgn = (rel.x * ref.x + rel.y * ref.y + rel.z * ref.z + rel.w * ref.w) < 0 ? -1 : 1;
+      sx += sgn * rel.x; sy += sgn * rel.y; sz += sgn * rel.z; sw += sgn * rel.w; samples++;
+    }
+    if (samples < 8) return undefined;
+    const len = Math.hypot(sx, sy, sz, sw);
+    if (!(len > 1e-9)) continue;
+    const off = new THREE.Quaternion(sx / len, sy / len, sz / len, sw / len);
+    const deg = 2 * Math.acos(Math.min(1, Math.abs(off.w))) * 180 / Math.PI;
+    if (deg >= 20) out[side] = off;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDeg, chain = ARM_CHAIN, joints = ARM_CORR_JOINTS) {
   // Returns undefined when the stance data needed is not in this
   // call (defer), null when the (bank, rig) pair measures clean,
   // else { jointName: thetaRad } for the joints over their gate.
@@ -2452,7 +2512,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   // Probe tracks by canonical joint name (tracks ARE the target
   // locals the real frame loop emitted for the stance).
   const trackOf = {};
-  for (const jn of ARM_CORR_JOINTS) {
+  for (const jn of joints) {
     const b = rig.by[jn];
     if (!b) continue;
     const tn = rig.trackName(b) + '.quaternion';
@@ -2463,11 +2523,11 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   // frame loop composes G.
   let n = 0;
   for (const j of src.order) if (raw.rot[j] && raw.rot[j].length > n) n = raw.rot[j].length;
-  for (const jn of ARM_CORR_JOINTS) if (trackOf[jn]) n = Math.min(n, trackOf[jn].length / 4);
+  for (const jn of joints) if (trackOf[jn]) n = Math.min(n, trackOf[jn].length / 4);
   if (n < 8) return undefined;
   const G = {};
   const srcLocal = {}; // joint -> [Quaternion per frame]
-  for (const jn of ARM_CORR_JOINTS) srcLocal[jn] = new Array(n);
+  for (const jn of joints) srcLocal[jn] = new Array(n);
   for (let f = 0; f < n; f++) {
     for (const j of src.order) {
       const q = G[j] || (G[j] = new THREE.Quaternion());
@@ -2476,7 +2536,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
       const p = src.par[j];
       if (p && G[p]) q.premultiply(G[p]);
     }
-    for (const jn of ARM_CORR_JOINTS) {
+    for (const jn of joints) {
       if (!G[jn]) continue;
       const p = src.par[jn];
       srcLocal[jn][f] = (p && G[p]) ? G[p].clone().invert().multiply(G[jn]) : G[jn].clone();
@@ -2496,7 +2556,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   const out = {};
   const theta = {}; // solved (gated) thetas, radians, per joint name
   for (const side of ['Left', 'Right']) {
-    for (const role of ARM_CHAIN) {
+    for (const role of chain) {
       const jn = side + role;
       theta[jn] = 0;
       const vals = trackOf[jn], bone = rig.by[jn];
@@ -2507,9 +2567,9 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
       const srcDir = src.dirs[role === 'Hand' ? side + 'ForeArm' : jn];
       if (!srcDir || srcDir === 'leg' || !srcDir.lengthSq) continue;
       const axS = srcDir.clone().normalize();
-      const childJn = role === 'Hand' ? null : side + ARM_CHAIN[ARM_CHAIN.indexOf(role) + 1];
+      const childJn = (role === 'Hand' || role === 'Foot') ? null : side + chain[chain.indexOf(role) + 1];
       const segA = role === 'Hand' ? rig.by[side + 'ForeArm'] : bone;
-      const segB = role === 'Hand' ? bone : rig.by[childJn];
+      const segB = role === 'Hand' ? bone : role === 'Foot' ? rig.by[side + 'ToeBase'] : rig.by[childJn];
       if (!segA || !segB) continue;
       const dirT = rig.rest(segB).pos.clone().sub(rig.rest(segA).pos);
       if (dirT.lengthSq() < 1e-12) continue;
@@ -2525,7 +2585,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
         : rig.rest(bone).quat.clone()).invert();
       // Parent correction factor: applies only when the chain
       // parent is this bone's actual parent in the rig.
-      const parJn = role === 'Shoulder' ? null : side + ARM_CHAIN[ARM_CHAIN.indexOf(role) - 1];
+      const parJn = (role === 'Shoulder' || role === 'UpLeg') ? null : side + chain[chain.indexOf(role) - 1];
       const parTheta = (parJn && rig.by[parJn] && bone.parent === rig.by[parJn]) ? (theta[parJn] || 0) : 0;
       let parOwnAx = null;
       if (parTheta && parJn) {
@@ -2868,11 +2928,23 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     }
   }
   const headCorrInv = (skel._headCorr && _layerOn('head')) ? skel._headCorr.clone().invert() : null;
+  let ankleCorr = null;
+  if (profile && profile.ankleFrameCorr && _layerOn('ankle') && t3Clips.stance) {
+    if (skel._ankleCorr === undefined) skel._ankleCorr = estimateAnkleCorr(skel, t3Clips.stance, THREE);
+    ankleCorr = skel._ankleCorr || null;
+  }
   const rig = (cached && cached.rig) || analyzeRig(model, THREE, profile);
   if (!rig) { perModel.set(bankId, null); return null; }
   const src = sourceInfo(skel, THREE);
   const F = new THREE.Quaternion();
   if (rig.facesNegZ) F.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+  // BANK-YAW (2026-12-23 roster lane, profile opt-in): Jun's TTT2 bank
+  // was baked in the Tekken fight frame (forward +X) instead of the
+  // canonical +Z every other bank declares — FK of its stance/rows
+  // puts head/feet/hands along +X with the stagger on X, and rotating
+  // the FK by Ry(-90) centers the feet under the hips facing +Z.
+  // F carries that yaw through D/A/hinge-roll exactly as the -Z flip.
+  if (profile && profile.bankYawDeg && (!profile.bankYawBanks || profile.bankYawBanks.includes(bankId))) F.setFromAxisAngle(new THREE.Vector3(0, 1, 0), profile.bankYawDeg * Math.PI / 180);
   const Finv = F.clone().invert();
   // A(c): target rest dir -> source rest dir (source dir brought into the target frame by F).
   const A = {};
@@ -3086,7 +3158,7 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       // and bone directions unchanged, only the roll split
       // between adjacent locals moves (see estimateArmCorr).
       if (corr) {
-        for (const jn of ARM_CORR_JOINTS) {
+        for (const jn of [...ARM_CORR_JOINTS, ...LEG_CORR_JOINTS]) {
           const th = corr[jn];
           if (!th || !G[jn]) continue;
           const sd = src.dirs[jn.endsWith('Hand') ? jn.slice(0, -4) + 'ForeArm' : jn];
@@ -3094,6 +3166,32 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
           tmpV.copy(sd).normalize().applyQuaternion(G[jn]);
           tmpQ.setFromAxisAngle(tmpV, th);
           G[jn].premultiply(tmpQ);
+        }
+      }
+      // ANKLE-FRAME NORMALIZATION (profile opt-in, see
+      // estimateAnkleCorr): remove the bank's measured ankle frame
+      // constant in the shin frame, every clip.
+      if (ankleCorr) {
+        for (const s of ['Left', 'Right']) {
+          const off = ankleCorr[s], gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!off || !gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);
+          tmpQ.premultiply(tmpQ2.copy(off).invert());
+          gf.copy(gl).multiply(tmpQ);
+        }
+      }
+      // ANKLE HINGE-ONLY (2026-12-23 roster lane, profile opt-in
+      // ankleHingeOnly): TTT2 Jun/Feng bank ankle locals carry per-frame
+      // twist (spread 99 deg) no constant removes; keep only the hinge
+      // flex (rotation about the shin-left axis) from the source rel,
+      // foot-left stays aligned with shin-left. Flex acting preserved.
+      if (profile && profile.ankleHingeOnly && _layerOn('ankle')) {
+        for (const s of ['Left', 'Right']) {
+          const gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);
+          const flex = 2 * Math.atan2(tmpQ.z, tmpQ.w);
+          gf.copy(gl).multiply(tmpQ2.setFromAxisAngle(new THREE.Vector3(0, 0, 1), flex));
         }
       }
       // ANKLE HINGE REMAP (2026-12-18, OFF by default; opt in with
@@ -3340,13 +3438,37 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       }
     }
   }
+  // LEG-FRAME NORMALIZATION (2026-12-23 roster lane, profile opt-in
+  // only): same measured-constant roll estimator as the arm layer,
+  // over UpLeg/Leg/Foot. Megami's Jun TTT2 bank ankle local carries a
+  // ~90-140 deg frame constant (T7 banks: 23-32 deg) that the swing
+  // alignment cannot carry, so her feet landed twisted 101/84 deg
+  // with the knee bending backward in stance; Ryusan's split rig
+  // measures the same class on the right leg in light. Opt-in via
+  // RETARGET_PROFILES[model].legFrameCorr so approved fighters
+  // (Pantera/Purple Rain/Negativo/Burger) keep their exact transfer.
+  let legCorr = cached ? cached.legCorr : undefined;
+  if (legCorr === undefined && _layerOn('leg') && !layerActive && profile && profile.legFrameCorr &&
+      t3Clips.stance && (names.includes('stance') || (cached && cached.out.stance))) {
+    const probe = buildClip('stance', armCorr || null, spineCorr || 0);
+    if (probe) {
+      const est = estimateArmCorr(rig, skel, t3Clips.stance, probe, THREE, undefined, LEG_CHAIN, LEG_CORR_JOINTS);
+      if (est !== undefined) {
+        legCorr = est;
+        if (est) console.log(`[WH-T3] bank '${bankId}': leg-frame constants measured in its stance — normalized out of every clip (roster lane 2026-12-23): ` +
+          Object.entries(est).map(([j, th]) => `${j} ${(th * 180 / Math.PI).toFixed(1)}°`).join(', '));
+      }
+    }
+  }
+  const corrAll = (armCorr || legCorr) ? { ...(armCorr || {}), ...(legCorr || {}) } : null;
   for (const action of names) {
     if (cached && cached.out[storeKey(action)]) { out[storeKey(action)] = cached.out[storeKey(action)]; continue; }
-    const rc = buildClip(action, armCorr || null, spineCorr || 0);
+    const rc = buildClip(action, corrAll, spineCorr || 0);
     if (rc) out[storeKey(action)] = rc;
   }
   const c = cached || { rig, out: {} };
   if (armCorr !== undefined) c.armCorr = armCorr;
+  if (legCorr !== undefined) c.legCorr = legCorr;
   if (spineCorr !== undefined) c.spineCorr = spineCorr;
   Object.assign(c.out, out);
   perModel.set(bankId, c);
