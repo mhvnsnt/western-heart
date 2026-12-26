@@ -39,7 +39,7 @@ review Okashii, editor character, editor moveset, arena contact sheet,
 - Second pairing run on OCTAGONAL SHRINE PAR-FANG: fighters visible,
   Megami `1+3` throw executing on Okashii (throwing/thrown →
   throwExec/thrownExec), hit spark visible
-  (`03b-fight-octagonal.png`).
+  (`02b-vs-octagonal.png`, `03b-fight-octagonal.png`).
 - Review stage stance: Megami Jun stance, hair seated down back, A2
   fitted, no visible twist (`review-megami.png`); Okashii Feng stance
   clean, sash/pants/wraps seated, no holes visible
