@@ -16,6 +16,10 @@ assert.ok(sceneDuration()>12);
 assert.equal(beatAt(0).beat.id,'establishing');
 assert.equal(HELD.t8CutsceneClipBytes,0); // honest denominator
 assert.equal(RETARGET_LAW.solveLocalAgainst,'posed-parent-world');
-assert.equal(RETARGET_LAW.zuiYawToFaceP1Deg,90);
+assert.equal(RETARGET_LAW.zuiYawToFaceP1Deg,-90);
+// facing law: yaw maps model +Z forward -> (sin deg,0,cos deg); must be -X toward p1
+{const d=RETARGET_LAW.zuiYawToFaceP1Deg*Math.PI/180;
+ assert.ok(Math.abs(Math.sin(d)+1)<1e-9 && Math.abs(Math.cos(d))<1e-9,'Zui forward -X toward Rin');
+ assert.equal(RETARGET_LAW.rinChanged,false);}
 assert.equal(RETARGET_LAW.perFrameRenormalize,false);
 console.log('tekken-cutscene-base PASS moved',moved,'dur',sceneDuration());
