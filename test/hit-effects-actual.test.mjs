@@ -9,7 +9,8 @@ assert.equal(CONTACT_TYPES.hit.color, 0xffd76a);
 assert.equal(CONTACT_TYPES.counter.effekseerKind, 'heavy');
 assert.equal(CONTACT_TYPES.ko.effekseerKind, 'ko');
 assert.ok(EFFEKSEER_LAYERS['toon-hit'].file.endsWith('ToonHit.efkefc'));
-assert.ok(HELD_UNUSED_NOT_SELECTABLE.some((f) => f.includes('Arrow1')));
+assert.deepEqual(HELD_UNUSED_NOT_SELECTABLE, []); // owner Dec25 evening: was-unused now selectable
+assert.ok(EFFEKSEER_LAYERS['arrow1'].file.endsWith('Arrow1.efkefc'));
 // per-character defaults: Tobi pink trim, Pantera purple surge / red trim
 const tobi = { surge: { color: 0xffffff }, colors: { trim: 0xff6a9a } };
 const pantera = { surge: { color: 0x8b2bd8 }, colors: { trim: 0xcc0000 } };
