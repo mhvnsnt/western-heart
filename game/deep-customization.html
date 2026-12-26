@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WESTERN HEART — Deep Customization</title>
+<style>
+  html,body{margin:0;background:#14091f;color:#fff;font-family:system-ui,sans-serif}
+  header{padding:16px} h1{margin:0;font-size:26px;letter-spacing:.04em}
+  h1 span{color:#b06ee8} .sub{color:#cbb8e8;font-size:13px;margin-top:4px}
+  .tabs{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+  .tabs button{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #8b2bd8;
+    background:#1a0b2e;color:#fff;font-weight:800;cursor:pointer}
+  .tabs button.active{background:#8b2bd8}
+  section{padding:0 16px 24px;max-width:960px}
+  h2{font-size:18px;margin:18px 0 8px} h3{font-size:14px;color:#fe8;margin:14px 0 6px}
+  .slots{display:flex;flex-wrap:wrap;gap:6px}
+  .slot{border:1px solid rgba(139,43,216,.55);border-radius:8px;padding:6px 10px;
+    font-size:12px;background:#1a0b2e}
+  label{display:block;margin:8px 0;font-size:14px}
+  select{min-height:44px;border-radius:8px;background:#111;color:#fff;border:1px solid #8b2bd8;padding:6px}
+  .note{color:#cbb8e8;font-size:12px;line-height:1.5}
+  #status{color:#8f8;font:13px monospace;padding:0 16px 16px}
+  a{color:#b06ee8}
+</style>
+</head>
+<body>
+<header>
+  <h1>DEEP <span>CUSTOMIZATION</span></h1>
+  <div class="sub">Two separate editors, 2K way: Create-A-Fighter and Create / Edit Moveset.
+  Tekken animations/moves/poses ride selectable banks (Tekken has no moveset editor).
+  Only held-bank entries are selectable — invented/procedural entries are rejected.</div>
+  <div class="sub"><a href="index.html">← Back to game</a> ·
+  <a href="../customization/creation-suite-ui/index.html">Creation Suite</a></div>
+</header>
+<nav class="tabs">
+  <button id="tab-character" class="active">CREATE-A-FIGHTER</button>
+  <button id="tab-moveset">CREATE / EDIT MOVESET</button>
+</nav>
+<section id="panel-character"></section>
+<section id="panel-moveset" hidden></section>
+<div id="status">loading…</div>
+<script type="module">
+import { CHARACTER_EDITOR, MOVESET_EDITOR, BANKS, slotCount,
+  createProfile, completeness, save, load } from './js/deep-customization.js';
+import { mountEffectsPicker, fightManPickerModel } from './js/creation-effects-picker.js';
+
+const $ = (id) => document.getElementById(id);
+const profile = load(localStorage).megami || createProfile('megami');
+
+function renderEditor(panel, editor, surface) {
+  const title = document.createElement('h2');
+  title.textContent = `${editor.label} — ${slotCount(editor)} slots`;
+  panel.appendChild(title);
+  const src = document.createElement('div');
+  src.className = 'note';
+  src.textContent = 'Mixed from: ' + editor.sources.join(' · ');
+  panel.appendChild(src);
+  for (const [group, slots] of Object.entries(editor.groups)) {
+    const h = document.createElement('h3'); h.textContent = group; panel.appendChild(h);
+    const wrap = document.createElement('div'); wrap.className = 'slots';
+    for (const slot of slots) {
+      const d = document.createElement('span'); d.className = 'slot';
+      d.dataset.slot = slot; d.textContent = slot; wrap.appendChild(d);
+    }
+    panel.appendChild(wrap);
+  }
+  const fxTitle = document.createElement('h3');
+  fxTitle.textContent = 'Hit Effect / Aura / Trail / K.O. Effect (actual + was-unused, selectable)';
+  panel.appendChild(fxTitle);
+  const fx = document.createElement('div'); fx.id = `effects-${surface}`;
+  panel.appendChild(fx);
+  mountEffectsPicker(fx, { surface, charId: 'megami', storage: localStorage,
+    onChange: (sel) => { $('status').textContent =
+      `${surface} effects saved: ${JSON.stringify(sel)}`; } });
+}
+
+renderEditor($('panel-character'), CHARACTER_EDITOR, 'character-creation');
+renderEditor($('panel-moveset'), MOVESET_EDITOR, 'moveset-creation');
+
+// FightMan shelf: shelved, not playable; moves/animations selectable here.
+// Async so tabs/status/ready never block on the registry fetch.
+(async () => {
+try {
+  const registry = await (await fetch('data/mugen3d/fightman-shelf-moveset-creator-registry.json')).json();
+  const model = fightManPickerModel(registry);
+  const h = document.createElement('h3');
+  h.textContent = `FightMan shelf — ${model.totalSelectable} moves/animations selectable (shelved, not playable)`;
+  $('panel-moveset').appendChild(h);
+  const wrap = document.createElement('div'); wrap.className = 'slots';
+  for (const e of model.entries.slice(0, 60)) {
+    const d = document.createElement('span'); d.className = 'slot';
+    d.textContent = `${e.kind}: ${e.label}`; wrap.appendChild(d);
+  }
+  $('panel-moveset').appendChild(wrap);
+} catch (e) {
+  console.warn('FightMan registry load failed: ' + e.message);
+}
+})();
+
+const banks = document.createElement('div');
+banks.className = 'note';
+banks.textContent = 'Banks held: ' + Object.entries(BANKS)
+  .map(([k, v]) => `${k} (${v.label})`).join(' · ');
+$('panel-character').appendChild(banks);
+
+function show(which) {
+  $('panel-character').hidden = which !== 'character';
+  $('panel-moveset').hidden = which !== 'moveset';
+  $('tab-character').classList.toggle('active', which === 'character');
+  $('tab-moveset').classList.toggle('active', which === 'moveset');
+}
+$('tab-character').addEventListener('click', () => show('character'));
+$('tab-moveset').addEventListener('click', () => show('moveset'));
+show(new URLSearchParams(location.search).get('tab') === 'moveset' ? 'moveset' : 'character');
+
+save(localStorage, { megami: profile });
+const c = completeness(profile);
+$('status').textContent =
+  `ready: character ${c.characterSlots} slots (${c.character}%), moveset ${c.movesetSlots} slots (${c.moveset}%)`;
+window.__deepCustom = { profile, completeness: c };
+</script>
+</body>
+</html>
