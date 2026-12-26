@@ -4,7 +4,7 @@
 
 **162 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 115 · ⏳ running: 1 · ⚔️ conflicted: 40** (also 🟠 blocked: 5 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 162 are drafts)
 
-_Generated 2026-12-26 13:24 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-26 13:37 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,7 +26,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2182](https://github.com/mhvnsnt/western-heart/pull/2182) Lane1 Okashii baked eyes12 on main + gate fixes, Megami preserved [skip netlify] — Muse Fr | ready | mhvnsnt / `lane/okashii-bake-main-dec26` | `e95932a` | `main` | ⏳ | ✅ | ✅ | ⏳ | 2✅ 11⏳ | mergeable (blocked) | 2026-12-26 13:24 UTC |
+| ⏳ running | [#2182](https://github.com/mhvnsnt/western-heart/pull/2182) Lane1 Okashii baked eyes12 on main + gate fixes, Megami preserved [skip netlify] — Muse Fr | ready | mhvnsnt / `lane/okashii-bake-main-dec26` | `690b8c4` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 1✅ 12⏳ | mergeable (blocked) | 2026-12-26 13:37 UTC |
 | 🟠 blocked | [#2180](https://github.com/mhvnsnt/western-heart/pull/2180) Lane4 roster clean + Dio/Chatur/Charger/Burger audit Dec26 [skip netlify] — Muse Fringe | ready | mhvnsnt / `lane4-roster-clean-dec26` | `c1b422f` | `main` | ✅ | ✅ | ✅ | ⊘ | 11✅ | mergeable (blocked) | 2026-12-26 11:53 UTC |
 | 🟠 blocked | [#2132](https://github.com/mhvnsnt/western-heart/pull/2132) feat(attire): molecule look option all models default OFF clean [skip netlify] | ready | mhvnsnt / `lane/molecule-attire-dec24` | `4f28a4a` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-25 08:17 UTC |
 | 🟠 blocked | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `main` | ✅ | ✅ | ✅ | ⊘ | 12✅ | mergeable (clean) | 2026-12-26 05:46 UTC |
