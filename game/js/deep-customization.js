@@ -1,4 +1,4 @@
-// Western Heart deep customization — two separate editors, WWE 2K way,
+// Western Heart deep customization — two separate editors, 2K way,
 // mixed with Tekken 8 customization, MK Armageddon Kreate-A-Fighter /
 // MK11 Kustomize, and Def Jam create-a-fighter. Muse Fringe, Dec 26 2026.
 // Pure data + logic: no procedural effects, selectable entries must exist
@@ -7,7 +7,7 @@
 export const CHARACTER_EDITOR = {
   id: "create-a-fighter",
   label: "Create-A-Fighter / Character Customization",
-  sources: ["WWE 2K26 Create-A-Superstar", "Tekken 8 Character Customization",
+  sources: ["2K26 Create-A-Superstar", "Tekken 8 Character Customization",
     "MK Armageddon Kreate-A-Fighter", "MK11 Kustomize", "Def Jam Fight for NY"],
   groups: {
     identity: ["name", "nickname", "hometown", "announcerName", "voice", "personality"],
@@ -31,7 +31,7 @@ export const CHARACTER_EDITOR = {
 export const MOVESET_EDITOR = {
   id: "create-a-moveset",
   label: "Create / Edit Moveset",
-  sources: ["WWE 2K26 Create-A-Moveset", "Tekken 7/8 animation banks (no editor in Tekken)",
+  sources: ["2K26 Create-A-Moveset", "Tekken 7/8 animation banks (no editor in Tekken)",
     "MK Armageddon fighting style + special moves", "MK11 variation abilities",
     "Def Jam styles + Blazin' moves", "FightingEngine FightMan bank"],
   groups: {
@@ -58,7 +58,7 @@ export const BANKS = {
   hitEffects: { label: "Actual + was-unused hit effects/auras",
     registry: "game/data/customization/hit-effects-selectable-registry.json" },
   sf6: { label: "Street Fighter 6 frame data", characters: 32, moves: 2442, clips: 0 },
-  wwe2k26: { label: "WWE 2K26 creation/moveset taxonomy", meshes: 0, clips: 0, code: 0,
+  twok26: { label: "2K26 creation/moveset taxonomy", meshes: 0, clips: 0, code: 0,
     bannonMoveRecordsBound: "7098/14999 (47.3%)" },
   mortalKombat: { label: "MK Armageddon/MK11 customization taxonomy", meshes: 0, clips: 0, code: 0 },
   defJam: { label: "Def Jam Fight for NY (Vendetta has no creator)", meshes: 0, clips: 0, code: 0,
