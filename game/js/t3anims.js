@@ -173,6 +173,13 @@ export const T3_BANKS = {
   t7_ganryu:     'assets/anim/t3/t7_ganryu/',
   // 2026-11-10: Gyou's base Paul Phoenix (code pau, tools/anim/t7_generic_slots/pau.json), same bake path.
   t7_paul:       'assets/anim/t3/t7_paul/',
+  // 2026-12-23 own generic banks from held graph-clips (no Jin/Steve fallback). — Muse Cape
+  t7_shaheen: 'assets/anim/t3/t7_shaheen/', t7_steve: 'assets/anim/t3/t7_steve/',
+  t7_asuka: 'assets/anim/t3/t7_asuka/', t7_josie: 'assets/anim/t3/t7_josie/',
+  t7_katarina: 'assets/anim/t3/t7_katarina/', t7_alisa: 'assets/anim/t3/t7_alisa/',
+  t7_miguel: 'assets/anim/t3/t7_miguel/', t7_dragunov: 'assets/anim/t3/t7_dragunov/',
+  t7_zafina: 'assets/anim/t3/t7_zafina/', t7_lili: 'assets/anim/t3/t7_lili/',
+  t7_jack7: 'assets/anim/t3/t7_jack7/', t7_kunimitsu: 'assets/anim/t3/t7_kunimitsu/',
   // TTT2-sourced banks (2026-11-04): REAL Tekken Tag Tournament 2 motion decoded with the shipped
   // 0x64/0xC8 MOTA decoders and baked via the calibrated sampler convention (tools/anim/ttt2_bank_bake.py)
   // — each bank is the character's OWN TTT2 state moves per the join tables
@@ -232,6 +239,10 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  shaheen: 't7_shaheen', steve: 't7_steve', asuka: 't7_asuka', josie: 't7_josie',
+  katarina: 't7_katarina', alisa: 't7_alisa', miguel: 't7_miguel', dragunov: 't7_dragunov',
+  zafina: 't7_zafina', lili: 't7_lili', jack7: 't7_jack7', kunimitsu: 't7_kunimitsu',
+  bob: 't7_bob', lars: 't7_lars', ganryu: 't7_ganryu',
 };
 
 /**
@@ -736,11 +747,11 @@ export const T7_STANCES = {
   aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
   nightwolf: { bank: 'julia', dir: 'assets/anim/t7/julia/' },
   purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
-  chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
+  chordz: { bank: 't7_lars', dir: 'assets/anim/t7/lars/' },
   negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   // 2026-11-10: Thor (canon base Ganryu) stands in Ganryu's own T7 kamae (0xC8, ganrotsm clip 198), not the Tekken 3
   // Bryan stance his retarget could not reproduce (docs/proof/2026-11-09/refit-thor/: torso 12.6 / arms 11-12 deg off).
-  thor: { bank: 'bryan', dir: 'assets/anim/t7/ganryu/' },
+  thor: { bank: 't7_ganryu', dir: 'assets/anim/t7/ganryu/' },
   // 2026-11-03 (SmutBase T7 bank production): Pond and Ryusan stand in their OWN T7 stances, baked from
   // their bases' kamae clips (0x64, converted by the game's own sampler like every attack below). Their
   // bound banks are their own T7-sourced banks (T3_BANKS raven / luckychloe above).
@@ -760,31 +771,31 @@ export const T7_STANCES = {
    skeleton rest pose that t7MoveClip needs; applyT7Stance never swaps it in. Kept apart from T7_STANCES, which is the
    owner's stance wiring. */
 export const T7_REST_POSES = {
-  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
-  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  rin: { bank: 't7_kunimitsu', dir: 'assets/anim/t7/knm/' },
+  zui: { bank: 't7_steve', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
-  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
-  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
-  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  samura1: { bank: 't7_jack7', dir: 'assets/anim/t7/jac/' },
+  kinpo: { bank: 't7_asuka', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 't7_josie', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
-  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
-  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  scimitar: { bank: 't7_shaheen', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 't7_alisa', dir: 'assets/anim/t7/asa/' },
   // Burger keeps his Bob stance (T7_STANCES bob/); bob-graph is captured only as the rest pose of his Bob T7 move pack
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
   // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
   // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
   // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
-  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  michiko: { bank: 't7_katarina', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
-  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
-  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
-  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  bruno: { bank: 't7_miguel', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 't7_dragunov', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 't7_zafina', dir: 'assets/anim/t7/zaf/' },
   rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
   'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
-  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
+  silvertongue: { bank: 't7_lili', dir: 'assets/anim/t7/lil/' },
 };
 const _t7stance = {}; // fighterId -> { bank, skelId, clip }
 async function loadT7Stance(fid, def, THREE) {
@@ -869,7 +880,7 @@ export const T7_MOVES = {
   negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
-  chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
+  chordz: { bank: 't7_lars', dir: 'assets/anim/t7/lars/' },
   // 2026-11-01: the rest of the single-source fighters (same pipeline). Fighters sharing a base dir each have their
   // own pack (`pack`); every pack loads page first, then jsDelivr (fetchT7Json).
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
@@ -886,7 +897,7 @@ export const T7_MOVES = {
   // ganmot.bin, his own 1 / 2 / 3 / 4 / f+4 included (tools/moveset-merge/t7_sheet_fill.py put Ganryu's sheet rows
   // back on the inputs Bryan's T3 stand-ins held). His d/f+1+2 double slap stays out (its second slap is a separate
   // follow-up motbin move).
-  thor: { bank: 'bryan', dir: 'assets/anim/t7/ganryu/' },
+  thor: { bank: 't7_ganryu', dir: 'assets/anim/t7/ganryu/' },
   tobi: { bank: 'hwoarang', dir: 'assets/anim/t7/hwoarang/', pack: 'moves.tobi.pack.json' },
   gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
   aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
@@ -899,28 +910,28 @@ export const T7_MOVES = {
   // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
   dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
   // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
-  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.rin.pack.json' },
-  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  // rin: Kunimitsu pack owed (owner lock 2026-12-23) — Jin pack removed, never Jin. — Muse Cape
+  zui: { bank: 't7_steve', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
-  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  samura1: { bank: 't7_jack7', dir: 'assets/anim/t7/jac/' },
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
-  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
-  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  kinpo: { bank: 't7_asuka', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 't7_josie', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
-  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
-  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
-  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  scimitar: { bank: 't7_shaheen', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 't7_alisa', dir: 'assets/anim/t7/asa/' },
+  michiko: { bank: 't7_katarina', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
-  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
-  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
-  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  bruno: { bank: 't7_miguel', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 't7_dragunov', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 't7_zafina', dir: 'assets/anim/t7/zaf/' },
   rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
   'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
-  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
+  silvertongue: { bank: 't7_lili', dir: 'assets/anim/t7/lil/' },
 };
 const _t7moves = {}; // fighterId -> { bank, skelId, clips: { name: clip }, moves: { moveKey: { clip, active, motbin } } }
 const _t7movesLoading = {};
