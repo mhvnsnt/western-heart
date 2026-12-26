@@ -21,7 +21,10 @@ test('the arena clips flagged floor rings near the camera', () => {
 test('every decorative floor edge ring is flagged', () => {
   const s = src('game/js/stages.js');
   const rings = s.match(/new THREE\.TorusGeometry\((8\.9|7\.6|def\.dims\.wallDistance),[^)]*\)/g) || [];
-  assert.ok(rings.length >= 4, `${rings.length} floor rings`);
+  // Lane 4 (Dec 25 2026): the white ground-ring edge markers in the
+  // T3/No Mercy/Urban Reign builders were removed (owner defect), so
+  // only the 2 canon set-piece rings remain; both stay nearClip-flagged.
+  assert.ok(rings.length >= 2, `${rings.length} floor rings`);
   const flagged = (s.match(/userData\.nearClip = true/g) || []).length;
-  assert.ok(flagged >= 4, `${flagged} rings flagged nearClip`);
+  assert.ok(flagged >= rings.length, `${flagged} rings flagged nearClip`);
 });
