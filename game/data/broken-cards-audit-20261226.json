@@ -46,7 +46,7 @@
   "bf-viper",
   "bf-wreck-patterson"
  ],
- "stillBrokenOnMain": 43,
+ "stillBrokenOnMain": 41,
  "fixedApprovedAwaitingMerge": [
   "dio"
  ],
@@ -69,11 +69,9 @@
   "cainelias",
   "bf-aaron-ruben",
   "bf-brutus",
-  "bf-onyx",
   "rave",
   "bf-cipher",
   "bf-cody",
-  "bf-echo",
   "bf-edwin-kennedy",
   "bf-el-toro-de-oro",
   "bf-finxsse",
@@ -105,7 +103,7 @@
   "aotsuki",
   "silvertongue"
  ],
- "note": "GLB refit alone does not fix select card; recapture + owner eye verdict required per fighter. Slice/Dio models untouched.",
+ "note": "GLB refit alone does not fix select card; recapture + owner eye verdict required per fighter. Slice/Dio models untouched. Onyx head tilt and Echo stretched mouth owner-approved keep 2026-12-26, hash-locked, removed from remaining.",
  "rows": [
   {
    "id": "diablo",
@@ -217,9 +215,10 @@
   },
   {
    "id": "bf-onyx",
-   "status": "broken-on-main",
+   "status": "owner-approved-keep-locked",
    "mainCardSha256": "e8925fbe4b500a3456d575ed68dbe4f8ad86de0f1bede66ce78cd68930fb5124",
-   "mainCardBytes": 127078
+   "mainCardBytes": 127078,
+   "approvedTrait": "head tilt"
   },
   {
    "id": "rave",
@@ -241,9 +240,10 @@
   },
   {
    "id": "bf-echo",
-   "status": "broken-on-main",
+   "status": "owner-approved-keep-locked",
    "mainCardSha256": "b27cc0e939b67b641675eb85e0577a2b3d951db4c779b5879bd9a9468db43bb2",
-   "mainCardBytes": 133783
+   "mainCardBytes": 133783,
+   "approvedTrait": "stretched mouth"
   },
   {
    "id": "bf-edwin-kennedy",
@@ -367,6 +367,10 @@
   }
  ],
  "signature": "\u2014 Muse Cape",
- "remainingAfterDioMerge": 42,
- "sliceCardAttempt": "Rendered stance from owner-perfect bind model; fused-leg sheet visible, NOT shipped. Seam-split/morph decision owed; Slice model untouched."
+ "remainingAfterDioMerge": 40,
+ "sliceCardAttempt": "Rendered stance from owner-perfect bind model; fused-leg sheet visible, NOT shipped. Seam-split/morph decision owed; Slice model untouched.",
+ "ownerApprovedKeep": [
+  "bf-onyx",
+  "bf-echo"
+ ]
 }
