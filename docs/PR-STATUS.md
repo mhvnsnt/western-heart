@@ -4,7 +4,7 @@
 
 **165 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 115 · ⏳ running: 5 · ⚔️ conflicted: 40** (also 🟠 blocked: 3 · 🔗 stacked: 2 · 📝 draft, green-or-idle: 0; 8 of 165 are drafts)
 
-_Generated 2026-12-26 06:02 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-26 06:10 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,11 +26,11 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2178](https://github.com/mhvnsnt/western-heart/pull/2178) Lane B MODELS clean-wave per-fighter queue + denominator gate [skip netlify] — Muse Cape | ready | mhvnsnt / `model-clean-wave-b-20261225` | `435c2c2` | `main` | ✅ | ✅ | ✅ | ⏳ | 7✅ 6⏳ | mergeable (blocked) | 2026-12-26 05:43 UTC |
-| ⏳ running | [#2176](https://github.com/mhvnsnt/western-heart/pull/2176) Story/opening runtime hookup + bespoke next batch (13 registered) [skip netlify] — Muse Ca | ready | mhvnsnt / `story-opening-runtime-20261225` | `b090ec9` | `opening-fight-scene-20261224` | · | · | ✅ | ✅ | 3✅ 3⏳ | mergeable (unstable) | 2026-12-26 05:44 UTC |
-| ⏳ running | [#2175](https://github.com/mhvnsnt/western-heart/pull/2175) Arenas reconcile: Liminal interim + Void Grid wired, registry 49->51 [skip netlify] — Muse | ready | mhvnsnt / `arenas-reconcile-dec25` | `02d9b82` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 5⏳ | mergeable (unstable) | 2026-12-26 05:42 UTC |
-| ⏳ running | [#2171](https://github.com/mhvnsnt/western-heart/pull/2171) Arena lane 4: exporter fix land + all-49 PBR/lighting (last-5 first) [skip netlify] | ready | mhvnsnt / `arena-lane4-pbr-dec25` | `a7adfa6` | `main` | ✅ | ⏳ | ✅ | ✅ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-26 05:46 UTC |
-| ⏳ running | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `main` | ✅ | ✅ | ⏳ | ⊘ | 8✅ 4⏳ | mergeable (blocked) | 2026-12-26 05:46 UTC |
+| ⏳ running | [#2178](https://github.com/mhvnsnt/western-heart/pull/2178) Lane B MODELS clean-wave per-fighter queue + denominator gate [skip netlify] — Muse Cape | ready | mhvnsnt / `model-clean-wave-b-20261225` | `435c2c2` | `main` | ✅ | ✅ | ✅ | ⏳ | 8✅ 5⏳ | mergeable (blocked) | 2026-12-26 06:07 UTC |
+| ⏳ running | [#2176](https://github.com/mhvnsnt/western-heart/pull/2176) Story/opening runtime hookup + bespoke next batch (13 registered) [skip netlify] — Muse Ca | ready | mhvnsnt / `story-opening-runtime-20261225` | `b090ec9` | `opening-fight-scene-20261224` | · | · | ✅ | ✅ | 5✅ 1⏳ | mergeable (unstable) | 2026-12-26 05:44 UTC |
+| ⏳ running | [#2175](https://github.com/mhvnsnt/western-heart/pull/2175) Arenas reconcile: Liminal interim + Void Grid wired, registry 49->51 [skip netlify] — Muse | ready | mhvnsnt / `arenas-reconcile-dec25` | `02d9b82` | `main` | ✅ | ✅ | ✅ | ✅ | 10✅ 3⏳ | mergeable (unstable) | 2026-12-26 05:42 UTC |
+| ⏳ running | [#2171](https://github.com/mhvnsnt/western-heart/pull/2171) Arena lane 4: exporter fix land + all-49 PBR/lighting (last-5 first) [skip netlify] | ready | mhvnsnt / `arena-lane4-pbr-dec25` | `a7adfa6` | `main` | ✅ | ✅ | ✅ | ✅ | 7✅ 6⏳ | mergeable (unstable) | 2026-12-26 05:46 UTC |
+| ⏳ running | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `main` | ✅ | ✅ | ✅ | ⊘ | 9✅ 3⏳ | mergeable (unstable) | 2026-12-26 05:46 UTC |
 | 🟠 blocked | [#2132](https://github.com/mhvnsnt/western-heart/pull/2132) feat(attire): molecule look option all models default OFF clean [skip netlify] | ready | mhvnsnt / `lane/molecule-attire-dec24` | `4f28a4a` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-25 08:17 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
