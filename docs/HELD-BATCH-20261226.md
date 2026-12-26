@@ -7,6 +7,20 @@ Base main `050c880b`. Context: PR #2189 (18-route denominator, open),
 Law: generic fallback banned, UNMAPPED explicit, no hand-tool
 substitutes, exact joins only, merge green-only.
 
+## Coded-id map (full source names live in docs only)
+
+`game/data/held-batch-20261226.json` and its test use coded ids only
+(canon-names gate, PR #2191); this doc is the sole name key:
+
+- `src-a` = Tekken 7 / Tekken Tag Tournament 2 / Tekken 3 exact joins
+- `src-b` = Dead or Alive 6 number->move map (held named moves:
+  Bass/Tina/Ayane/Kasumi/Jann Lee)
+- `src-c` = Urban Reign 461 name-proof (PCSX2 capture/name table owed)
+- `src-d` = AKI batch retarget registry
+- `src-e` = Def Jam .orl/.ord decode (WAZA decoder owed)
+- `src-f` = Fire Pro / King of Colosseum II CPU logic/priority
+- `src-g` = Samurai Shodown Kusaregedo timing onto Burger
+
 ## Honest result: audit + registry landed; 0 newly proven
 
 Verified on main today: registry 18 fighters, T7 refs 5,012, T3 refs

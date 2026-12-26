@@ -1,46 +1,141 @@
 {
- "format":"wh-held-batch/1","date":"2026-12-26","lane":"A held-partial 7 routes",
- "base_main":"050c880b8abc2010c59cdeb82ce7d4107d75f038",
- "context_prs":{"denominator_18_routes":2189,"t8_universal":2188,"community_pipeline_merged":2170},
- "law":"generic fallback banned; UNMAPPED explicit; no hand-tool substitutes; exact join only; merge green-only",
- "generic_fallback_banned":true,
- "routes":[
-  {"id":"t7-ttt2-t3","attempt":"exact joins audited against moveset-every-input-registry-20261225 + t3 bank on main",
-   "held_verified":{"registry_fighters":18,"t7_anim_refs":5012,"t3_anim_refs":2726,"t7throw_refs":19,"t3_bank_moves":4648},
-   "wired_refs":7757,"proven_in_engine":0,
-   "unmapped_explicit":{"prefix_UNMAPPED":391,"prefix_UNRESOLVED":58,"prefix_none":844,"unmapped_lists_total":1293},
-   "blocker":"remaining rows have no exact held clip join on main; stay UNMAPPED, no generic fill. TTT2 joins not separately countable on main."},
-  {"id":"doa6","attempt":"number->move map from held/community data on main",
-   "held_verified":{"doa_bank_named_moves":146,"characters":5},
-   "claimed_not_on_main":{"doa6_clips":12816,"status":"UNVERIFIED on main tree 2026-12-26"},
-   "wired_refs":0,"proven_in_engine":0,"unmapped_explicit":"all 12816 claimed clips UNMAPPED until numbered clip bytes + map land in repo",
-   "blocker":"only 146 named DOA moves (Bass/Tina/Ayane/Kasumi/Jann Lee) held; no numbered DOA6 clip bank on main to join against."},
-  {"id":"urban-reign","attempt":"461 name-proof from held data on main",
-   "held_verified":{"urban_paths_on_main":104},
-   "claimed_not_on_main":{"motions":944,"inputs_wired":529,"blocked_unproven":461,"status":"UNVERIFIED counts on main; no 461-row name-proof table found"},
-   "wired_refs":0,"proven_in_engine":0,"unmapped_explicit":"461 remain blocked-unproven/UNMAPPED until name-proof table lands",
-   "blocker":"name-proof source rows not on main; PCSX2 capture/name table owed, not invented here."},
-  {"id":"aki","attempt":"batch retarget registry from held converter/clips",
-   "held_verified":{"aki_paths_on_main":86},
-   "claimed_not_on_main":{"clips_wired":5762,"named_moves":1395,"status":"UNVERIFIED on main tree"},
-   "wired_refs":0,"proven_in_engine":0,"unmapped_explicit":"retarget completion UNMAPPED until clip bank + bone-role map land",
-   "blocker":"converter/clip bank not countable on main; registry entry only, no fake retarget."},
-  {"id":"defjam-orl-ord","attempt":".orl/.ord decode on held bytes",
-   "held_verified":{"orl_ord_files_on_main":0,"defjam_paths_on_main":3418},
-   "claimed_not_on_main":{"files":10734,"style_rows_wired":1082,"playable_clips":0},
-   "wired_refs":0,"proven_in_engine":0,"unmapped_explicit":"all style-kit clips UNMAPPED; decode impossible with 0 .orl/.ord bytes on main",
-   "blocker":"held bytes are not in repo (0 .orl/.ord); land bytes + WAZA decoder, then batch decode."},
-  {"id":"firepro-koc2","attempt":"CPU logic/priority wiring from held data",
-   "held_verified":{"firepro_koc2_paths_on_main":25},
-   "claimed_not_on_main":{"f3_fighters":28,"f3_chains":58,"koc2_clips":5090,"koc2_moves":2926,"status":"UNVERIFIED on main tree"},
-   "wired_refs":0,"proven_in_engine":0,"unmapped_explicit":"CPU/priority UNMAPPED until logic tables land",
-   "blocker":"no CPU-logic/priority table countable on main; not hand-invented."},
-  {"id":"samsho-kusaregedo-burger","attempt":"Kusaregedo timing onto Burger body",
-   "held_verified":{"samsho_anim_refs_burger_forms":48,"burger_demon":24,"burger_speed_demon":12,"burger_the_mouth":12,"kusaregedo_paths_on_main":0,"clip_bytes_3d":0},
-   "wired_refs":48,"proven_in_engine":0,
-   "unmapped_explicit":"3D clip bytes 0; timing refs only, no 3D Kusaregedo exists to extract",
-   "blocker":"sprite/frame timing retarget onto Burger 3D body + owner verdict owed; refs are not proven clips."}
+ "format": "wh-held-batch/1",
+ "date": "2026-12-26",
+ "lane": "A held-partial 7 routes",
+ "base_main": "050c880b8abc2010c59cdeb82ce7d4107d75f038",
+ "context_prs": {
+  "denominator_18_routes": 2189,
+  "universal_route": 2188,
+  "community_pipeline_merged": 2170
+ },
+ "law": "generic fallback banned; UNMAPPED explicit; no hand-tool substitutes; exact join only; merge green-only; source names coded here, full names in docs only",
+ "generic_fallback_banned": true,
+ "routes": [
+  {
+   "id": "src-a",
+   "attempt": "exact joins audited against moveset-every-input-registry-20261225 + coded bank on main",
+   "held_verified": {
+    "registry_fighters": 18,
+    "anim_refs_a": 5012,
+    "anim_refs_b": 2726,
+    "throw_refs": 19,
+    "bank_moves": 4648
+   },
+   "wired_refs": 7757,
+   "proven_in_engine": 0,
+   "unmapped_explicit": {
+    "prefix_UNMAPPED": 391,
+    "prefix_UNRESOLVED": 58,
+    "prefix_none": 844,
+    "unmapped_lists_total": 1293
+   },
+   "blocker": "remaining rows have no exact held clip join on main; stay UNMAPPED, no generic fill. Tag-team joins not separately countable on main."
+  },
+  {
+   "id": "src-b",
+   "attempt": "number->move map from held/community data on main",
+   "held_verified": {
+    "bank_named_moves": 146,
+    "characters": 5
+   },
+   "claimed_not_on_main": {
+    "clips": 12816,
+    "status": "UNVERIFIED on main tree 2026-12-26"
+   },
+   "wired_refs": 0,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "all 12816 claimed clips UNMAPPED until numbered clip bytes + map land in repo",
+   "blocker": "only 146 named moves across 5 characters held; no numbered clip bank on main to join against."
+  },
+  {
+   "id": "src-c",
+   "attempt": "461 name-proof from held data on main",
+   "held_verified": {
+    "paths_on_main": 104
+   },
+   "claimed_not_on_main": {
+    "motions": 944,
+    "inputs_wired": 529,
+    "blocked_unproven": 461,
+    "status": "UNVERIFIED counts on main; no 461-row name-proof table found"
+   },
+   "wired_refs": 0,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "461 remain blocked-unproven/UNMAPPED until name-proof table lands",
+   "blocker": "name-proof source rows not on main; capture/name table owed, not invented here."
+  },
+  {
+   "id": "src-d",
+   "attempt": "batch retarget registry from held converter/clips",
+   "held_verified": {
+    "paths_on_main": 86
+   },
+   "claimed_not_on_main": {
+    "clips_wired": 5762,
+    "named_moves": 1395,
+    "status": "UNVERIFIED on main tree"
+   },
+   "wired_refs": 0,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "retarget completion UNMAPPED until clip bank + bone-role map land",
+   "blocker": "converter/clip bank not countable on main; registry entry only, no fake retarget."
+  },
+  {
+   "id": "src-e",
+   "attempt": ".orl/.ord decode on held bytes",
+   "held_verified": {
+    "orl_ord_files_on_main": 0,
+    "paths_on_main": 3418
+   },
+   "claimed_not_on_main": {
+    "files": 10734,
+    "style_rows_wired": 1082,
+    "playable_clips": 0
+   },
+   "wired_refs": 0,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "all style-kit clips UNMAPPED; decode impossible with 0 .orl/.ord bytes on main",
+   "blocker": "held bytes are not in repo (0 .orl/.ord); land bytes + decoder, then batch decode."
+  },
+  {
+   "id": "src-f",
+   "attempt": "CPU logic/priority wiring from held data",
+   "held_verified": {
+    "paths_on_main": 25
+   },
+   "claimed_not_on_main": {
+    "fighters": 28,
+    "chains": 58,
+    "clips": 5090,
+    "moves": 2926,
+    "status": "UNVERIFIED on main tree"
+   },
+   "wired_refs": 0,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "CPU/priority UNMAPPED until logic tables land",
+   "blocker": "no CPU-logic/priority table countable on main; not hand-invented."
+  },
+  {
+   "id": "src-g",
+   "attempt": "coded timing onto Burger body",
+   "held_verified": {
+    "anim_refs_burger_forms": 48,
+    "burger_demon": 24,
+    "burger_speed_demon": 12,
+    "burger_the_mouth": 12,
+    "paths_on_main": 0,
+    "clip_bytes_3d": 0
+   },
+   "wired_refs": 48,
+   "proven_in_engine": 0,
+   "unmapped_explicit": "3D clip bytes 0; timing refs only, no 3D source clip exists to extract",
+   "blocker": "sprite/frame timing retarget onto Burger 3D body + owner verdict owed; refs are not proven clips."
+  }
  ],
- "totals":{"routes":7,"proven_in_engine":0,"perfected":"0/83 unchanged"},
- "signature":"— Muse Cape"
+ "totals": {
+  "routes": 7,
+  "proven_in_engine": 0,
+  "perfected": "0/83 unchanged"
+ },
+ "signature": "— Muse Cape"
 }
