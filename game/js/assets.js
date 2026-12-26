@@ -1881,8 +1881,18 @@ class AssetManager {
     // (preferred) or Stage_Idle as its idle in this same
     // clip-selection path. Models with a real Idle are unchanged.
     const idleClip = clips.Idle || clips.Battle_Idle || clips.Stage_Idle || null;
+    // SO REAL LOCOMOTION ALIAS (owner Dec 26, 2026, Megami merge-clean):
+    // Megami's So Real default/alternate GLBs bake her walking + idle as
+    // MegamiWalk / MegamiIdle. Nothing aliased those names, so the clips
+    // never played and her Jun bank (which has no walk_fwd clip) fell
+    // back to stance for forward walk. Register the baked So Real clips
+    // as her embedded Walk/Idle; her Jun fight stance/moveset/bank stay
+    // on top in fighter.js (stance wins idle in a fight, walkBack and
+    // every attack stay Jun). Scoped to the exact clip names.
+    const walkClip = clips.Walk || clips.MegamiWalk || null;
+    const idleClip2 = idleClip || clips.MegamiIdle || null;
     for (const name of ['Idle', 'Walk', 'Run']) {
-      const clip = name === 'Idle' ? idleClip : clips[name];
+      const clip = name === 'Idle' ? idleClip2 : name === 'Walk' ? walkClip : clips[name];
       // ANIMATION GATE (owner t117u): in-game fighter instances are FIGHT context.
       if (clip && checkClip(name, clip, CTX.FIGHT).ok) {
         actions[name] = mixer.clipAction(clip);
