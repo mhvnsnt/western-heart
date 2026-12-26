@@ -1,0 +1,14 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert';
+const reg = JSON.parse(readFileSync(new URL('../data/slice-go-back-diagnosis-20261226.json', import.meta.url)));
+assert.equal(reg.status, 'GO-BACK-PERFECT-BASE-DIAGNOSIS-NO-CHANGE');
+assert.equal(reg.base.modified, false);
+assert.equal(reg.rejectedCandidatePr, 2202);
+const lock = JSON.parse(readFileSync(new URL('../data/slice-approved-lock.json', import.meta.url)));
+assert.equal(reg.base.sha256, lock.sha256);
+const glb = readFileSync(new URL('../../' + lock.path, import.meta.url));
+assert.equal(glb.length, lock.bytes);
+assert.equal(createHash('sha256').update(glb).digest('hex'), lock.sha256, 'slice perfect base changed');
+for (const p of reg.proof) assert.ok(existsSync(new URL('../../' + p, import.meta.url)), 'missing ' + p);
+console.log('slice-go-back-diagnosis PASS base=' + lock.sha256.slice(0,12) + ' candidate2202=rejected modified=false');
