@@ -4,7 +4,7 @@
 
 **171 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 126 · ⏳ running: 0 · ⚔️ conflicted: 40** (also 🟠 blocked: 3 · 🔗 stacked: 2 · 📝 draft, green-or-idle: 0; 8 of 171 are drafts)
 
-_Generated 2026-12-26 01:57 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-26 01:58 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -33,7 +33,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` (on #2100) | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-24 06:03 UTC |
 | 🔗 stacked | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `rin-mouth-v19-20261223` | · | · | ✅ | ⊘ | 7✅ | mergeable (clean) | 2026-12-24 06:03 UTC |
 | 🔴 failing | [#2170](https://github.com/mhvnsnt/western-heart/pull/2170) Community conversion pipeline: already-converted routes + FightingEngine retarget gate [sk | ready | mhvnsnt / `community-conversion-pipeline-20261225` | `1716a53` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 4⏳ | mergeable (blocked) | 2026-12-26 01:53 UTC |
-| 🔴 failing | [#2169](https://github.com/mhvnsnt/western-heart/pull/2169) FightMan shelf: moves/animations selectable in Moveset Creator, not playable [skip netlify | ready | mhvnsnt / `lane/fightman-shelf-dec25` | `99cca3f` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1⏳ | mergeable (blocked) | 2026-12-26 01:56 UTC |
+| 🔴 failing | [#2169](https://github.com/mhvnsnt/western-heart/pull/2169) FightMan shelf: moves/animations selectable in Moveset Creator, not playable [skip netlify | ready | mhvnsnt / `lane/fightman-shelf-dec25` | `99cca3f` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1⏳ | mergeable (blocked) | 2026-12-26 01:57 UTC |
 | 🔴 failing | [#2168](https://github.com/mhvnsnt/western-heart/pull/2168) Verify unverified 49 + broken 31 defect map + FightingEngine import exact [skip netlify] — | ready | mhvnsnt / `verify-clean-all-20261225` | `b6251d5` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ 1❌ | mergeable (blocked) | 2026-12-26 01:13 UTC |
 | 🔴 failing | [#2167](https://github.com/mhvnsnt/western-heart/pull/2167) Movesets missing all characters: exact denominators + time estimate [skip netlify] | ready | mhvnsnt / `moveset-missing-audit-20261225` | `7dbe3e4` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (blocked) | 2026-12-26 01:10 UTC |
 | 🔴 failing | [#2166](https://github.com/mhvnsnt/western-heart/pull/2166) WH 100% audit Dec25: models/movesets not perfected, denominators + remaining [skip netlify | ready | mhvnsnt / `wh-100-audit-20261225` | `be56082` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (blocked) | 2026-12-26 01:05 UTC |
