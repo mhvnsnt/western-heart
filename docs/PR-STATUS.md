@@ -26,7 +26,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2180](https://github.com/mhvnsnt/western-heart/pull/2180) Lane4 roster clean + Dio/Chatur/Charger/Burger audit Dec26 [skip netlify] — Muse Fringe | ready | mhvnsnt / `lane4-roster-clean-dec26` | `c1b422f` | `main` | ✅ | ✅ | ✅ | ⏳ | 6✅ 5⏳ | mergeable (blocked) | 2026-12-26 11:52 UTC |
+| ⏳ running | [#2180](https://github.com/mhvnsnt/western-heart/pull/2180) Lane4 roster clean + Dio/Chatur/Charger/Burger audit Dec26 [skip netlify] — Muse Fringe | ready | mhvnsnt / `lane4-roster-clean-dec26` | `c1b422f` | `main` | ✅ | ✅ | ✅ | ⏳ | 7✅ 4⏳ | mergeable (blocked) | 2026-12-26 11:53 UTC |
 | 🟠 blocked | [#2132](https://github.com/mhvnsnt/western-heart/pull/2132) feat(attire): molecule look option all models default OFF clean [skip netlify] | ready | mhvnsnt / `lane/molecule-attire-dec24` | `4f28a4a` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-25 08:17 UTC |
 | 🟠 blocked | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `main` | ✅ | ✅ | ✅ | ⊘ | 12✅ | mergeable (clean) | 2026-12-26 05:46 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
