@@ -8,7 +8,10 @@ game/assets/stages/nomercy/<name>.glb.
 - One GLTF mesh per OBJ `g` group (group name preserved as mesh name so the
   reskin pipeline can target pieces, e.g. Titan_Tron, Ring_Mat).
 - Flat (per-face) normals -> authentic N64 hard-surface look.
-- Vertex colors from the .vc sidecar (COLOR_0, linear 0-1).
+- Vertex colors from the .vc sidecar (COLOR_0). .vc bytes are sRGB
+  display values; glTF COLOR_0 is linear, so convert sRGB->linear
+  (FIX Muse Fringe Dec 25 2026: byte/255 written raw washed every
+  arena beige under the sRGB output transform).
 - UVs preserved (TEXCOORD_0) for the future texture-pairing lane.
 - Uniform world scale: 0.007 (ring mat 1040 units -> 7.28 m).
 - Y offset: the fighting surface (largest-area near-horizontal level in the
@@ -276,7 +279,9 @@ def convert(name, obj_bytes, vc_bytes):
     vc_lines = vc_bytes.decode().split()
     assert len(vc_lines) == 3 * len(verts), \
         f"{name}: vc count {len(vc_lines)//3} != verts {len(verts)}"
-    vcol = (np.array(vc_lines, np.float32).reshape(-1, 3) / 255.0)
+    _srgb = np.array(vc_lines, np.float64).reshape(-1, 3) / 255.0
+    vcol = np.where(_srgb <= 0.04045, _srgb / 12.92,
+                    ((_srgb + 0.055) / 1.055) ** 2.4).astype(np.float32)
     # procedural placement for template-stacked groups (parking-lot cars)
     for pat, dx, dz in ARENA_TRANSLATE.get(name, []):
         rx = _re.compile(pat, _re.I)

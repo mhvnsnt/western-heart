@@ -163,43 +163,79 @@ export function makeSkyTexture(stops) {
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
   return t;
 }
-// Generic mottled floor. kind: 'stone' | 'sand' | 'scorched' | 'metal' | 'dream' | 'dark'
-export function makeFloorTexture(kind, tint, repeat) {
-  const base = {
-    stone: '#3a3440', sand: '#8a6f4d', scorched: '#2a1410',
-    metal: '#3c4048', dream: '#2c2a55', dark: '#141418',
-  }[kind] || '#3a3440';
-  const t = _canvas(512, (ctx, s) => {
-    ctx.fillStyle = base; ctx.fillRect(0, 0, s, s);
-    const n = kind === 'metal' ? 2500 : 9000;
-    for (let i = 0; i < n; i++) {
-      const v = 20 + Math.random() * 60;
-      ctx.fillStyle = `rgba(${v},${v * 0.96},${v * 0.92},${Math.random() * 0.4})`;
-      const sz = kind === 'scorched' ? 1 + Math.random() * 5 : 2;
-      ctx.fillRect(Math.random() * s, Math.random() * s, sz, sz);
-    }
-    if (kind === 'stone' || kind === 'metal') { // tile seams
-      ctx.strokeStyle = 'rgba(8,6,10,0.9)'; ctx.lineWidth = 4;
-      const step = kind === 'metal' ? 128 : 128;
-      for (let x = 0; x <= s; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, s); ctx.stroke(); }
-      for (let y = 0; y <= s; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke(); }
-    }
-    if (kind === 'scorched') { // ember cracks
-      ctx.strokeStyle = 'rgba(255,90,30,0.55)'; ctx.lineWidth = 2;
-      for (let i = 0; i < 26; i++) {
-        ctx.beginPath();
-        let x = Math.random() * s, y = Math.random() * s;
-        ctx.moveTo(x, y);
-        for (let k = 0; k < 6; k++) { x += (Math.random() - 0.5) * 90; y += (Math.random() - 0.5) * 90; ctx.lineTo(x, y); }
-        ctx.stroke();
-      }
-    }
-  });
+// Real PBR surface sets (Poly Haven CC0, 1k diffuse/normal/roughness),
+// shared by every arena: game/assets/stages/pbr/<set>-{diffuse,detail,
+// normal,rough}.jpg. Lane 4 (Muse Fringe, Dec 25 2026) replaces the
+// procedural canvas floor (flat procedural shapes are banned as a
+// quality route) and the untextured No Mercy vertex-color-only look.
+// 'detail' variants are desaturated/lifted diffuse used as detail maps
+// where the authored vertex-color bake already carries the albedo.
+const _pbrCache = new Map();
+function loadPbrTexture(path, srgb, repeat) {
+  const key = `${path}|${repeat}`;
+  if (_pbrCache.has(key)) return _pbrCache.get(key);
+  const t = new THREE.TextureLoader().load(path, undefined, undefined,
+    (e) => console.error(`[WH][PBR] texture failed: ${path}`, e));
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(repeat, repeat);
-  t.anisotropy = 4;
-  const mat = new THREE.MeshStandardMaterial({ map: t, roughness: kind === 'metal' ? 0.35 : 0.9, metalness: kind === 'metal' ? 0.75 : 0.05, color: tint });
-  return mat;
+  t.anisotropy = 8;
+  _pbrCache.set(key, t);
+  return t;
+}
+export function pbrMaterial(set, { detail = false, repeat = 1, tint = '#ffffff',
+    tintLift = 0, roughness = 1, metalness = 0, vertexColors = false } = {}) {
+  const base = `assets/stages/pbr/${set}`;
+  let color = new THREE.Color(tint);
+  if (tintLift) color = color.lerp(new THREE.Color(0xffffff), tintLift);
+  return new THREE.MeshStandardMaterial({
+    map: loadPbrTexture(`${base}-${detail ? 'detail' : 'diffuse'}.jpg`, true, repeat),
+    normalMap: loadPbrTexture(`${base}-normal.jpg`, false, repeat),
+    roughnessMap: loadPbrTexture(`${base}-rough.jpg`, false, repeat),
+    color, roughness, metalness, vertexColors, fog: true,
+  });
+}
+// Floor/platform for all 49 arenas: real PBR set per floor kind. The
+// stage tint is lifted toward white so it grades the real diffuse
+// instead of crushing it to the old canvas-floor darkness.
+export function makeFloorTexture(kind, tint, repeat) {
+  const set = { stone: 'concrete', sand: 'sand', scorched: 'rock',
+    metal: 'metal', dream: 'marble', dark: 'asphalt' }[kind] || 'concrete';
+  return pbrMaterial(set, { repeat, tint, tintLift: 0.72,
+    roughness: kind === 'metal' ? 0.55 : 0.95,
+    metalness: kind === 'metal' ? 0.65 : 0.0 });
+}
+// No Mercy named-group surface class. Node names carry an arena prefix
+// (0x75d_Backstage_Boiler_Room_Orange_Tank): strip leading arena tokens
+// or every boiler-room piece classifies as 'boiler' metal, every
+// parking-lot piece as asphalt, etc.
+const _NM_STOP = new Set(['backstage','boiler','parking','locker','hallway',
+  'lobby','bar','lounge','arena','raw','smackdown','royal','rumble',
+  'wrestlemania','king','of','the','ring','summerslam','survivor','series',
+  'backlash','armageddon','no','mercy','cage','match','room','lot']);
+export function nmSurfaceClass(name) {
+  const toks = (name || '').toLowerCase().split('_')
+    .filter((t) => t && !t.startsWith('0x'));
+  while (toks.length && _NM_STOP.has(toks[0])) toks.shift();
+  const n = toks.join('_');
+  if (n.includes('brick')) return 'brick';
+  if (/curtain|ring_mat|floormat|carpet|apron|canvas/.test(n)) return 'fabric';
+  if (/road|asphalt|street/.test(n)) return 'asphalt';
+  if (/wood|cabinet|bench|table|chair|shelf|crate|wardrobe|counter|dart|bottle/.test(n)) return 'wood';
+  if (/scaffold|barricade|locker|tank|pipe|metal|steel|tron|shutter|railing|truss|cage|car_|_car|door|frame|light|sign|box|chest|machine|boiler|pillar|column|beam|fence|gate/.test(n)) return 'metal';
+  return 'concrete';
+}
+const _nmMatCache = new Map();
+function nmPbrMaterial(cls) {
+  if (_nmMatCache.has(cls)) return _nmMatCache.get(cls);
+  // Detail-map PBR over the authored vertex bake: detail diffuse +
+  // real normal/roughness, lit by the stage rig. Repeat 2 matches the
+  // GLBs' tiling UVs at fight scale.
+  const m = pbrMaterial(cls, { detail: true, repeat: 2, vertexColors: true,
+    roughness: cls === 'metal' ? 0.6 : 0.92,
+    metalness: cls === 'metal' ? 0.55 : 0.0 });
+  _nmMatCache.set(cls, m);
+  return m;
 }
 export function makeWoodTexture() {
   return _canvas(256, (ctx, s) => {
@@ -1548,10 +1584,7 @@ async function buildT3Retro(g, def, api) {
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
   }
-  // arena edge markers in the stage palette
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
-    new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-  edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+  // lane 4: white ground-ring edge marker removed (owner defect)
   return { updaters, skyTex, fog };
 }
 
@@ -1680,14 +1713,21 @@ async function buildNoMercy(g, def, api) {
         // dark arena rig and double-darkened it (measured proof
         // luminance 16 -> 69). Unlit basic presents the authored
         // colors exactly, like the ROM and the OBJ path below.
+        // ROOT FIX (Muse Fringe, Dec 25 2026): nmMat was created but
+        // NEVER ASSIGNED, so meshes kept the GLTF lit Standard material
+        // and the interior PointLights re-lit the authored vertex bake
+        // into blown beige (owner eye-check, Dec 23/25). The GLBs also
+        // shipped COLOR_0 as raw sRGB bytes in a linear slot (exporter
+        // fix in tools/stage-arena-pull/convert_nomercy.py; all 17 GLBs
+        // re-exported). Now every named piece gets its real PBR detail
+        // set (concrete/brick/metal/wood/fabric/asphalt) over the bake;
+        // pieces without vertex colors keep the unlit fallback.
         const nmMat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
         arena.traverse((o) => {
           if (o.isMesh) {
             o.castShadow = true; o.receiveShadow = true;
-            // GLBs ship vertex colors; make sure the material honors them.
-            if (o.material && o.geometry.getAttribute('color'))
-              o.material.vertexColors = true;
-            if (o.material) o.material.needsUpdate = true;
+            o.material = o.geometry.getAttribute('color')
+              ? nmPbrMaterial(nmSurfaceClass(o.name)) : nmMat;
           }
         });
         if (def.ropes) assembleNoMercyRing(arena);
@@ -1699,14 +1739,14 @@ async function buildNoMercy(g, def, api) {
         // enclosed backstage rooms: warm ceiling lights (the sun/rim rig is
         // built for open arenas and doesn't reach indoors)
         for (const [lx, lz] of [[-2.5, -1.5], [2.5, 1.5], [0, 0]]) {
-          const pl = new THREE.PointLight(0xffd9a0, 7, 14, 2);
+          const pl = new THREE.PointLight(0xffd9a0, 4, 14, 2); // lane 4: 7 blew out the bake; PBR detail needs shape, not glare
           pl.position.set(lx, 2.0, lz); g.add(pl);
         }
       }
       if (def.id === 'nm-parking-lot') {
         // night lot: cool sodium streetlights so the fighters read
         for (const [lx, lz] of [[-6, -5], [6, 5], [0, 0]]) {
-          const pl = new THREE.PointLight(0xbfd4ff, 30, 30, 2);
+          const pl = new THREE.PointLight(0xbfd4ff, 18, 30, 2); // lane 4 rebalance, same reason
           pl.position.set(lx, 6.0, lz); g.add(pl);
         }
       }
@@ -1784,10 +1824,7 @@ async function buildNoMercy(g, def, api) {
         }
       }
       if (def.crowd) buildCrowd(g, def, updaters); // held ROM crowd sprites, ring arenas only (lane E fit table below)
-      // arena edge marker in the stage palette
-      const edge = new THREE.Mesh(new THREE.TorusGeometry(def.dims.wallDistance, 0.07, 10, 48),
-        new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-      edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+      // lane 4: white ground-ring edge marker removed (owner defect)
   } else if (def.obj) {
     /* WWF No Mercy arenas (teardown-integration 2026-10-19): real assembled
        arena geometry from teardown/wwf-no-mercy/arenas/ (AkiModel pieces grouped
@@ -1886,9 +1923,7 @@ async function buildURStage(g, def, api) {
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
   }
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(8.9, 0.08, 10, 48),
-    new THREE.MeshBasicMaterial({ color: _hex(def.lighting.sun[0]) }));
-  edge.rotation.x = Math.PI / 2; edge.position.y = 0.02; edge.userData.nearClip = true; g.add(edge);
+  // lane 4: white ground-ring edge marker removed (owner defect)
   return { updaters, skyTex, fog };
 }
 
