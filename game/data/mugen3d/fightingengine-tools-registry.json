@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "held_files": 4149,
+  "rule": "Check this registry before hand-building; FightingEngine tool/format/preset route is mandatory where it covers the piece. Reskin base to WH identity, keep moves/animations.",
+  "license": "Editor/player/tools proprietary, not redistributed; registry/formats/templates/presets in repo",
+  "tools": {
+    "blender_addon": "Tools/Blender/fightingengine_rig-0.11.1.zip",
+    "retarget": [
+      "Runtime/bin/retarget_bridge.exe",
+      "Runtime/bin/inspect_retarget.exe"
+    ],
+    "checkers": [
+      "check_game_roster",
+      "check_stage_bundle",
+      "check_screen_pack",
+      "check_match_playback",
+      "inspect_material_bundle"
+    ],
+    "renders": [
+      "render_character_card",
+      "render_stage",
+      "stage_live"
+    ],
+    "runners": [
+      "headless_match",
+      "training_match",
+      "fightingengine_sokol",
+      "fightingengine_editor"
+    ]
+  },
+  "formats": [
+    ".fecmd",
+    ".festate",
+    ".fepose",
+    ".fedef",
+    ".feanim",
+    ".feshape",
+    "fighter.json",
+    "stage.json"
+  ],
+  "presets": {
+    "movement": 12,
+    "reactions": 39,
+    "camera": 3
+  },
+  "sample": {
+    "fighter": "FightMan+Blaze",
+    "stage": "TrappedUnderIce",
+    "screenpack": "Default"
+  },
+  "repo_exporter": "game/js/mugen3d-export.js",
+  "doc": "docs/FIGHTINGENGINE-TOOLS-REGISTRY.md",
+  "signed": "Muse Fringe"
+}
