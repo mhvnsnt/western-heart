@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-26",
+ "ownerDirection": "Onyx/Echo cards approved keep (Onyx head tilt, Echo stretched mouth, heads/positioning good); fix how their bodies look, do not mess up heads/positioning.",
+ "oldCardsAlternatePr": 2194,
+ "fighters": {
+  "bf-onyx": {
+   "modelPath": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "modelBeforeSha256": "80b56eeb79da1e6e75a22f55e29e99fddac46db55c4d74cce74d74a79bd95c94",
+   "modelAfterSha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+   "cardBeforeSha256": "e8925fbe4b500a3456d575ed68dbe4f8ad86de0f1bede66ce78cd68930fb5124",
+   "cardAfterSha256": "6df65a1bd783cd17c148422a2e44431b857f8d5ad516cb37075bb26fa926bcb8",
+   "frozenHeadVerts": 1209,
+   "verts": 12567,
+   "strainP95Before": 1.6378,
+   "strainP95After": 1.354,
+   "edgesOver15Before": 1725,
+   "edgesOver15After": 1199,
+   "weightGradP95Before": 0.5,
+   "weightGradP95After": 0.109,
+   "supersededBy": "onyx-arms-topology-r4-20261226.json"
+  },
+  "bf-echo": {
+   "modelPath": "roster/bf-echo/attires/attire1/model-rigged.glb",
+   "modelBeforeSha256": "3993da643726880e6d3886fe9dc9a6b182f514416f149eb55e56271156b9e3d0",
+   "modelAfterSha256": "126734a8b5ae4cfaeaa1e0cf11abb964b37a8f853ef294125f2e00276fe91660",
+   "cardBeforeSha256": "b27cc0e939b67b641675eb85e0577a2b3d951db4c779b5879bd9a9468db43bb2",
+   "cardAfterSha256": "a7bba612cac489b8bfb88ae712018a6a87d12151116167d52566c2d21cfc8e3f",
+   "frozenHeadVerts": 1859,
+   "verts": 12819,
+   "strainP95Before": 1.2678,
+   "strainP95After": 1.0831,
+   "edgesOver15Before": 1077,
+   "edgesOver15After": 285,
+   "weightGradP95Before": 0.367,
+   "weightGradP95After": 0.106
+  }
+ },
+ "headWeightsMaxDiff": 0.0,
+ "zeroCoreMassAfter": 0,
+ "proof": "docs/proof/onyx-echo-body-fix/",
+ "honestLimits": "Blender Cycles software proof, not in-engine capture; dynamic-clean denominator unchanged until in-engine proof + owner eye verdict. Finger bones remain mostly zero-mass (hands ride Hand bone). Echo leg seam lines visible under extreme pose test."
+}
