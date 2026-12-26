@@ -350,8 +350,9 @@ async function boot() {
           const r = orig.call(this, x, y, z, color, scale);
           const S = WHIntegration.systems;
           try {
-            if (S.hits) S.hits.spawn(x, y, z, color, scale);
-            else if (S.hitfx && scale >= 0.9) S.hitfx.spawn(x, y, z, color, scale);
+            // Effekseer/nebula layering now happens in the HitFX.spawn
+            // wrap below (orig -> hitfx.spawn), so _spawnImpact must not
+            // spawn it again here (double burst). Physics debris stays.
             if (S.physics) {
               S.physics.debris({ x, y, z }, { color, count: 5, power: 4 + scale * 2 });
               S.physics.blast({ x, y, z }, { radius: 1.6, power: 3 * scale });
@@ -388,6 +389,66 @@ async function boot() {
           return r;
         };
       }
+      // Actual hit effects (Dec 25 correction, Muse Fringe): normal
+      // contact in game.js calls hitfx.spawn directly and bypassed the
+      // Effekseer layer. Wrap HitFX.spawn so EVERY contact also layers
+      // the existing Effekseer effects (ToonHit/Light/Blow via
+      // WHHitEffects kinds) alongside the spark stack. No new effects;
+      // PR #2162 procedural templates are UNUSED_DO_NOT_USE. Per-character
+      // selection (hit-effects-actual.js, wh_hit_effects_actual_v1) can
+      // pick a single existing layer or none; default = actual mapping.
+      try {
+        const [hitfxMod, actualMod] = await Promise.all([
+          import('./hitfx.js'), import('./hit-effects-actual.js')]);
+        const Hp = hitfxMod.HitFX && hitfxMod.HitFX.prototype;
+        if (Hp && !Hp._whPatchedSpawn) {
+          Hp._whPatchedSpawn = true;
+          const origSpawn = Hp.spawn;
+          Hp.spawn = function (type, x, y, z, opts = {}) {
+            const r = origSpawn.call(this, type, x, y, z, opts);
+            try {
+              const S = WHIntegration.systems;
+              const sel = actualMod.selectionFor(opts.charId);
+              const rc = actualMod.resolveContact(type,
+                { color: opts.color, scale: opts.scale || 1, selection: sel });
+              if (rc.effekseerKind) {
+                if (sel.effekseerLayer !== 'actual' && S.efx && S.efx.ready) {
+                  S.efx.play(sel.effekseerLayer, x, y, z, { scale: rc.scale, color: rc.color });
+                } else if (S.hits) {
+                  S.hits.spawn(x, y, z, rc.color, rc.scale, rc.effekseerKind);
+                } else if (S.hitfx && rc.scale >= 0.9) {
+                  S.hitfx.spawn(x, y, z, rc.color, rc.scale);
+                }
+              }
+            } catch (e) { console.warn('[WHIntegration] hitfx layer', e); }
+            return r;
+          };
+        }
+        // Kick wind trail: existing WHHitEffects.trailStart (Blow1) had
+        // no caller. Wire it on a successful kick, anchored to a foot/
+        // ankle bone when the rig exposes one, else the fighter root.
+        const fighterMod = await import('./fighter.js');
+        const Fp = fighterMod.Fighter && fighterMod.Fighter.prototype;
+        if (Fp && Fp.tryAttack && !Fp._whPatchedKickTrail) {
+          Fp._whPatchedKickTrail = true;
+          const origTry = Fp.tryAttack;
+          Fp.tryAttack = function (name) {
+            const r = origTry.call(this, name);
+            try {
+              const S = WHIntegration.systems;
+              if (r && name === 'kick' && S.hits &&
+                  actualMod.selectionFor(this.char && this.char.id).kickTrail !== 'none') {
+                const bones = this.bones || {};
+                const key = Object.keys(bones).find((k) => /foot|ankle/i.test(k));
+                const anchor = (key && bones[key]) || this.root;
+                const id = anchor && S.hits.trailStart(anchor);
+                if (id != null) setTimeout(() => { try { S.hits.trailStop(id); } catch (e) {} }, 400);
+              }
+            } catch (e) { /* trail is presentation only */ }
+            return r;
+          };
+        }
+      } catch (e) { console.warn('[WHIntegration] actual hit effects hook', e); }
       console.info('[WHIntegration] Game.prototype hooks installed');
 
       // ---- Soul Urge FX hooks (prototype patches — no soulurge.js /
