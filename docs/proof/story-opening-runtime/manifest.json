@@ -1,0 +1,89 @@
+{
+  "label": "Story / Opening runtime timeline \u2014 agent-labelled proof (diagram only, not in-engine)",
+  "ownerApprovedForRepo": "2026-12-25",
+  "meaning": "Map/scoreboard of Opening Fight Scene beats + bespoke-intro and Rin-story denominators; no model/card/arena/voice shown.",
+  "beats": [
+    [
+      "establishing",
+      2.4
+    ],
+    [
+      "p2-intro",
+      2.6
+    ],
+    [
+      "p1-intro",
+      3.0
+    ],
+    [
+      "face-off",
+      2.0
+    ],
+    [
+      "stance-lock",
+      1.6
+    ],
+    [
+      "ROUND 1",
+      1.2
+    ],
+    [
+      "FIGHT",
+      1.2
+    ]
+  ],
+  "gameBeatsSeconds": 14.0,
+  "riggedProofSeconds": 13.833,
+  "diagramVideoSeconds": 7.0,
+  "denominators": {
+    "universalOpening": "83/83",
+    "bespokeDone": "2/83 (Rin, Zui)",
+    "nextBatchRegistered": 13,
+    "bespokeOwedAfterBatch": "68/83",
+    "storyFightSlots": 25,
+    "cutsceneSlots": 22,
+    "cutscenesBuilt": "1/22"
+  },
+  "nextBatchStoryOrder": [
+    "pantera",
+    "sakura",
+    "kinpo",
+    "awapop",
+    "kingtyrant",
+    "star",
+    "phantom",
+    "skull",
+    "zen",
+    "gyou",
+    "demonio",
+    "diablo",
+    "dio"
+  ],
+  "blockers": [
+    "voice recordings (never TTS)",
+    "owner line verdicts",
+    "in-engine renderer consumption + capture",
+    "stack merge green-only"
+  ],
+  "files": {
+    "story-opening-timeline.png": {
+      "bytes": 55789,
+      "sha256": "b0ef1afbcb42c045437f93feaaffd0d59ad98db918514ee17287e1ffaf9648e4"
+    },
+    "story-opening-timeline.mp4": {
+      "bytes": 55665,
+      "sha256": "7f1f602cff56030f41902ced858423d5d3598d96458a2ca7df989086ab005e54"
+    },
+    "audit.json": {
+      "bytes": 374,
+      "sha256": "4e31289b5ded07f613ae279f084d4a7bb812b9d9fce680ba04fd527f48bc3d68"
+    },
+    "README.md": {
+      "bytes": 3714,
+      "sha256": "c336853178de21e1c28a4775f31860c83ea47c8bf3d163f8dca029750f982405"
+    }
+  },
+  "doc": "docs/STORY-OPENING-RUNTIME-20261225.md",
+  "pr": 2176,
+  "signature": "\u2014 Muse Cape"
+}

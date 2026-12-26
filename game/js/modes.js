@@ -30,6 +30,7 @@ import { getRules } from './rules.js';
 import { announcer } from './announcer.js';
 
 import { playCutscene, EM_CUTSCENES } from './cutscenes.js';
+import { attachStoryOpening } from './story-opening-runtime.js'; // story/opening hookup 2026-12-25 — Muse Cape
 
 /* Eastern Mind face-assembly art for the reincarnation screen:
    the original game's own eyes / noses / mouths (D_FACE bitmaps),
@@ -700,6 +701,7 @@ export class ModeController {
     // straight into its arena with the soul-spirit picks it was started with.
     if (resume && resume.stage) { opts.stage = resume.stage; opts.skipStage = true; }
     if (resume && resume.spirit) opts._spirit = resume.spirit;
+    attachStoryOpening(opts, { mode: 'versus', p1: p1id, p2: p2id });
     this.startFight(p1id, p2id, opts);
   }
   /* FIGHT-LOAD RECOVERY v2 (2026-11-01): main.js reloads the page when a fight's game files fail to load (the
@@ -944,7 +946,10 @@ export class ModeController {
       foeEntry = { ...foe, ai: scaledAi(foe, st.diff) };
     }
     this.game.onMatchEnd = (won) => this._storyEnd(won);
-    this.startFight(this.story.vesselId, null, { mode: 'story', playerChar: buffed, enemyChar: foeEntry });
+    const storyOpts = attachStoryOpening(
+      { mode: 'story', playerChar: buffed, enemyChar: foeEntry },
+      { mode: 'story', p1: this.story.vesselId, p2: foeEntry && foeEntry.id });
+    this.startFight(this.story.vesselId, null, storyOpts);
   }
   _storyEnd(won) {
     // fold this match's stats into the soul's accumulated actions
