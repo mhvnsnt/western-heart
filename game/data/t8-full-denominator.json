@@ -1,0 +1,35 @@
+{
+  "schema": "wh-t8-full-denominator/1",
+  "date": "2026-12-25",
+  "answer": "No: Tekken 8 is NOT fully extracted/decrypted/decoded in hand. Frame data + community moveset exports + clip-maps held; meshes, fight/cutscene clip bytes, rigs/skeletons, facial, voice, arenas held 0.",
+  "denominator": {
+    "frame_data_chars": {"held": 43, "of": 43, "moves": 6676, "source": "wavu CC0 docs/t7t8-reference/frame-data-t8-full/"},
+    "moveset_exports_chars": {"held_named": ["king", "bryan", "jin", "heihachi", "shaheen", "yoshimitsu", "asuka"], "screw_combos_pack_chars": 24, "of": 43, "source": "Kaiutzi21/Tekken8Movesets + TekkenMods, GRE release t8-community-pieces-v1 (26 assets), name_keys 45716"},
+    "clip_maps_wh_fighters": {"held": 8, "fighters": ["pantera", "phantom", "skull", "burger", "kinpo", "demonio", "diablo", "scimitar"]},
+    "meshes": {"held": 0},
+    "fight_clip_bytes": {"held": 0},
+    "cutscene_prefight_clip_bytes": {"held": 0},
+    "rigs_skeletons_joints": {"held": 0, "note": "no T8 skeleton/hand-finger bytes; WH rigs are T7-skeleton based (e.g. Rin Kunimitsu T7 21/21)"},
+    "opponent_reaction_anim_bytes": {"held": 0, "note": "reaction data held via T7 motbin graphs (Pantera t7_motbin: 2787 moves, 482 reactions, 838 hit_conditions, 11862 cancels); T8 reaction clip bytes 0"},
+    "targeting_mapping": {"held": "frame target/startup/block/hit/ch 43/43 chars; export cancel graphs for exported chars only"},
+    "arenas": {"held": 0},
+    "facial_lipsync_voice": {"held": 0}
+  },
+  "pantera_king": {
+    "t8_frame_rows": 215,
+    "wh_moves": 901,
+    "wh_slots": 414,
+    "slot_anim_before": {"t7": 191, "t8_ref_only": 99, "t3": 83, "t7throw": 19, "UNMAPPED": 19, "wh": 3},
+    "wrong_move_root_cause": "19 slots UNMAPPED:t7-clip-pending fall back to wrong/generic move; plus T8 rows whose anim_ref is T7/T3 clip (name-mapped, not T8 clip bytes)",
+    "fixed_20261225": 11,
+    "still_unmapped": ["SS.2+4", "b+1+2,1+2", "d+3+4,4", "d+3+4,4,4,4", "d/b+1+2", "f+3+4", "f+3,1+2", "u/f+3+4"],
+    "still_unmapped_reason": "T8-only / no exact-name held clip; explicit UNMAPPED, never fallback-claimed. Unlock: readable owned PC T8 install (FModel/umodel/TKData) or community clip export."
+  },
+  "optimized_roster_pull": [
+    "1. Frame+export graph per WH-assigned T8 base (43 chars) -> rows/inputs/cancels/reactions/targeting, hash-gated",
+    "2. Exact-name held-clip join (T7/T3) first, UNMAPPED explicit, no generic fallback",
+    "3. T8 clip/rig/mesh bytes only from owned PC install extract or community export; 0 held today, do not fake",
+    "4. Retarget onto WH approved model rig, opponent reaction pair wiring, every-input in-engine proof + owner verdict per fighter"
+  ],
+  "signature": "— Muse Cape"
+}
