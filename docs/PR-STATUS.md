@@ -4,7 +4,7 @@
 
 **161 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 113 · ⏳ running: 2 · ⚔️ conflicted: 42** (also 🟠 blocked: 3 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 161 are drafts)
 
-_Generated 2026-12-26 19:28 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-26 19:29 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,7 +26,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2191](https://github.com/mhvnsnt/western-heart/pull/2191) Held-partial 7 routes batch: audit+registry, UNMAPPED explicit [skip netlify] — Muse Cape | ready | mhvnsnt / `held-batch-20261226` | `ba1b0d2` | `main` | ⏳ | ⏳ | ✅ | ⊘ | 4✅ 8⏳ | mergeable (blocked) | 2026-12-26 19:27 UTC |
+| ⏳ running | [#2191](https://github.com/mhvnsnt/western-heart/pull/2191) Held-partial 7 routes batch: audit+registry, UNMAPPED explicit [skip netlify] — Muse Cape | ready | mhvnsnt / `held-batch-20261226` | `ba1b0d2` | `main` | ⏳ | ⏳ | ✅ | ⊘ | 6✅ 6⏳ | mergeable (blocked) | 2026-12-26 19:27 UTC |
 | ⏳ running | [#2187](https://github.com/mhvnsnt/western-heart/pull/2187) Rig fix six: Diablo Dio Dorowani Charger Deathfang Slice | ready | mhvnsnt / `rig-fix-six-20261226` | `d99bceb` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 5⏳ | mergeable (unstable) | 2026-12-26 19:22 UTC |
 | 🟠 blocked | [#2099](https://github.com/mhvnsnt/western-heart/pull/2099) Rin canonical APPROVED combined (v19 base lock): no goo, v15 arms, black gums, extreme jaw | ready | mhvnsnt / `rin-approved-combined-20261223` | `4a380c8` | `main` | ✅ | ✅ | ✅ | ⊘ | 12✅ | mergeable (clean) | 2026-12-26 05:46 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
