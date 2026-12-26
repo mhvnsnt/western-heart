@@ -1,0 +1,1331 @@
+{
+ "format": "wh-doa-vf-wrestling-registry/1",
+ "date": "2026-12-23",
+ "rule": "proven-field classification only; unclassified counted, never guessed; no generic Jin/Steve",
+ "doa": {
+  "bank_rows": 146,
+  "characters": {
+   "Bass Armstrong (DOA5 Last Round / DOA Ultimate)": 24,
+   "Kasumi (DOA5 Last Round)": 23,
+   "Ryu Hayabusa (DOA5 Last Round)": 20,
+   "Ayane (DOA4 / DOA Ultimate)": 26,
+   "Tina Armstrong (DOA4 / DOA Ultimate)": 30,
+   "Jann Lee (DOA4 / DOA Ultimate)": 23
+  },
+  "hold_rows": 23,
+  "holds_by_class": {
+   "mid-punch": 6,
+   "high": 7,
+   "low": 6,
+   "mid-kick": 4
+  },
+  "strike_rows_classified": 13,
+  "strikes_by_hold_class": {
+   "high": 6,
+   "low": 5,
+   "mid-punch": 1,
+   "mid-kick": 1
+  },
+  "throw_rows": 17,
+  "unclassified_rows": 93,
+  "hold_triangle": "strike > throw > hold > strike (4-way: 8H high / 4H mid-punch / 6H mid-kick / 2H low)",
+  "rows": [
+   {
+    "id": "doa:bass:1",
+    "name": "Bass P \u2014 Palm Jab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/palm-jab"
+   },
+   {
+    "id": "doa:bass:3",
+    "name": "Bass K \u2014 High Kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:bass/high-kick"
+   },
+   {
+    "id": "doa:bass:d-f+1",
+    "name": "Bass df+P \u2014 Elbow Smash",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/elbow-smash"
+   },
+   {
+    "id": "doa:bass:d+1",
+    "name": "Bass d+P \u2014 Low Knuckle",
+    "kind": "strike",
+    "hold_class": "low",
+    "basis": "name",
+    "anim_ref": "doa:bass/low-knuckle"
+   },
+   {
+    "id": "doa:bass:d-f+3",
+    "name": "Bass df+K \u2014 Front Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/front-kick"
+   },
+   {
+    "id": "doa:bass:d+3",
+    "name": "Bass d+K \u2014 Low Kick",
+    "kind": "strike",
+    "hold_class": "low",
+    "basis": "name",
+    "anim_ref": "doa:bass/low-kick"
+   },
+   {
+    "id": "doa:bass:1-2",
+    "name": "Bass PP \u2014 Double Palm",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/pp"
+   },
+   {
+    "id": "doa:bass:1-2-1",
+    "name": "Bass PPP \u2014 Combo Gong",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/combo-gong"
+   },
+   {
+    "id": "doa:bass:f+1",
+    "name": "Bass 6P \u2014 Wild Swing",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/wild-swing"
+   },
+   {
+    "id": "doa:bass:1+2",
+    "name": "Bass P+K \u2014 Hell Stab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/hell-stab"
+   },
+   {
+    "id": "doa:bass:qcf+3",
+    "name": "Bass 236K \u2014 Drop Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/drop-kick"
+   },
+   {
+    "id": "doa:bass:f+1+2",
+    "name": "Bass 6P+K \u2014 Bass Lariat",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:bass/lariat"
+   },
+   {
+    "id": "doa:bass:1+3",
+    "name": "Bass T \u2014 Falcon Arrow",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:bass/falcon-arrow"
+   },
+   {
+    "id": "doa:bass:hcf+1+3",
+    "name": "Bass 41236T \u2014 Fisherman's Buster",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:bass/fishermans-buster"
+   },
+   {
+    "id": "doa:bass:hcb+1+3",
+    "name": "Bass 63214T \u2014 spinning throw",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:bass/63214t"
+   },
+   {
+    "id": "doa:bass:b+1+2",
+    "name": "Bass 4H \u2014 Arm Whip (mid P hold)",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:bass/arm-whip"
+   },
+   {
+    "id": "doa:bass:u-b+1+2",
+    "name": "Bass 8H \u2014 Locking Hammer (high hold)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:bass/locking-hammer"
+   },
+   {
+    "id": "doa:bass:d-b+1+2",
+    "name": "Bass 2H \u2014 Leg Split (low hold)",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:bass/leg-split"
+   },
+   {
+    "id": "doa:bass:3+4",
+    "name": "Platform Drop [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-bass:sig:platform-drop"
+   },
+   {
+    "id": "doa:bass:1+4",
+    "name": "Overtime Shift [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-bass:sig:overtime-shift"
+   },
+   {
+    "id": "doa:bass:p+k",
+    "name": "Overtime Shift [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-bass:sig:overtime-shift"
+   },
+   {
+    "id": "doa:bass:s",
+    "name": "Platform Drop [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-bass:sig:platform-drop"
+   },
+   {
+    "id": "doa:bass:string:1-2",
+    "name": "string 1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:bass:string:1-2-1",
+    "name": "string 1,2,1",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:kasumi:1",
+    "name": "Kasumi P \u2014 jab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/p-jab"
+   },
+   {
+    "id": "doa:kasumi:3",
+    "name": "Kasumi K \u2014 high kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:kasumi/k"
+   },
+   {
+    "id": "doa:kasumi:f+1",
+    "name": "Kasumi 6P \u2014 elbow",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/6p-elbow"
+   },
+   {
+    "id": "doa:kasumi:d-f+1",
+    "name": "Kasumi 3P \u2014 mid palm",
+    "kind": "strike",
+    "hold_class": "mid-punch",
+    "basis": "name+limb",
+    "anim_ref": "doa:kasumi/3p"
+   },
+   {
+    "id": "doa:kasumi:1-2",
+    "name": "Kasumi PP string",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/pp"
+   },
+   {
+    "id": "doa:kasumi:1-2-1-2",
+    "name": "Kasumi PPPP \u2014 Ren-Kaio-Sentotsu",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/pppp"
+   },
+   {
+    "id": "doa:kasumi:1-2-3-4-3",
+    "name": "Kasumi PPKKK \u2014 Tenshin-Rengo",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/ppkkk"
+   },
+   {
+    "id": "doa:kasumi:f-f+1",
+    "name": "Kasumi 66P \u2014 dash elbow",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/66p"
+   },
+   {
+    "id": "doa:kasumi:qcf+1",
+    "name": "Kasumi 236P \u2014 Hoshinpo strike",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/236p"
+   },
+   {
+    "id": "doa:kasumi:d-b+1+2",
+    "name": "Kasumi 4P+K \u2014 chop",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/4pk"
+   },
+   {
+    "id": "doa:kasumi:u-f+1",
+    "name": "Kasumi 9P \u2014 jumping punch",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:kasumi/9p"
+   },
+   {
+    "id": "doa:kasumi:1+3",
+    "name": "Kasumi T \u2014 throw",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:kasumi/t"
+   },
+   {
+    "id": "doa:kasumi:f+1+3",
+    "name": "Kasumi 6T \u2014 wall throw",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:kasumi/6t"
+   },
+   {
+    "id": "doa:kasumi:b+1+2",
+    "name": "Kasumi 4H \u2014 mid punch hold",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:kasumi/4h-hold"
+   },
+   {
+    "id": "doa:kasumi:f+1+2",
+    "name": "Kasumi 6H \u2014 mid kick hold",
+    "kind": "hold",
+    "hold_class": "mid-kick",
+    "basis": "doa_input",
+    "anim_ref": "doa:kasumi/6h-hold"
+   },
+   {
+    "id": "doa:kasumi:u+1+2",
+    "name": "Kasumi 8H \u2014 high hold",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:kasumi/8h-hold"
+   },
+   {
+    "id": "doa:kasumi:1+2",
+    "name": "Petal Scatter [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-kasumi:sig:petal-scatter"
+   },
+   {
+    "id": "doa:kasumi:d+1",
+    "name": "Mist Vanish [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-kasumi:sig:mist-vanish"
+   },
+   {
+    "id": "doa:kasumi:d+p",
+    "name": "Mist Vanish [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-kasumi:sig:mist-vanish"
+   },
+   {
+    "id": "doa:kasumi:s",
+    "name": "Petal Scatter [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-kasumi:sig:petal-scatter"
+   },
+   {
+    "id": "doa:kasumi:string:1-2",
+    "name": "string 1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:kasumi:string:1-2-1-2",
+    "name": "string 1,2,1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:kasumi:string:1-2-3-4-3",
+    "name": "string 1,2,3,4,3",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:hayabusa:1",
+    "name": "Hayabusa P \u2014 jab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/p"
+   },
+   {
+    "id": "doa:hayabusa:3",
+    "name": "Hayabusa K \u2014 kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/k"
+   },
+   {
+    "id": "doa:hayabusa:1-2",
+    "name": "Hayabusa PP string",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/pp"
+   },
+   {
+    "id": "doa:hayabusa:f+1",
+    "name": "Hayabusa 6P \u2014 elbow",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/6p"
+   },
+   {
+    "id": "doa:hayabusa:u-f+1",
+    "name": "Hayabusa 9P \u2014 jumping punch",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/9p"
+   },
+   {
+    "id": "doa:hayabusa:u-b+1",
+    "name": "Hayabusa 7P \u2014 back jump punch",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/7p"
+   },
+   {
+    "id": "doa:hayabusa:u-b+1-2",
+    "name": "Hayabusa 7PK \u2014 jump string",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/7pk"
+   },
+   {
+    "id": "doa:hayabusa:b-b+1",
+    "name": "Hayabusa 44P \u2014 backdash punch",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/44p"
+   },
+   {
+    "id": "doa:hayabusa:qcb+1",
+    "name": "Hayabusa 214P \u2014 spinning punch",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:hayabusa/214p"
+   },
+   {
+    "id": "doa:hayabusa:d-f+3",
+    "name": "Hayabusa 3K \u2014 mid kick",
+    "kind": "strike",
+    "hold_class": "mid-kick",
+    "basis": "name+limb",
+    "anim_ref": "doa:hayabusa/3k"
+   },
+   {
+    "id": "doa:hayabusa:1+3",
+    "name": "Hayabusa T \u2014 throw",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:hayabusa/t"
+   },
+   {
+    "id": "doa:hayabusa:b+1+2",
+    "name": "Hayabusa 4H \u2014 mid punch hold",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:hayabusa/4h-hold"
+   },
+   {
+    "id": "doa:hayabusa:f+1+2",
+    "name": "Hayabusa 6H \u2014 mid kick hold",
+    "kind": "hold",
+    "hold_class": "mid-kick",
+    "basis": "doa_input",
+    "anim_ref": "doa:hayabusa/6h-hold"
+   },
+   {
+    "id": "doa:hayabusa:d-b+1+2",
+    "name": "Hayabusa 2H \u2014 low hold",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:hayabusa/2h-hold"
+   },
+   {
+    "id": "doa:hayabusa:1+2",
+    "name": "Dragon's Shadow [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-hayabusa:sig:dragons-shadow"
+   },
+   {
+    "id": "doa:hayabusa:u+4",
+    "name": "Falcon's Perch [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-hayabusa:sig:falcons-perch"
+   },
+   {
+    "id": "doa:hayabusa:s",
+    "name": "Dragon's Shadow [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-hayabusa:sig:dragons-shadow"
+   },
+   {
+    "id": "doa:hayabusa:u+k",
+    "name": "Falcon's Perch [WH SIGNATURE]",
+    "kind": "special",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "wh:doa-hayabusa:sig:falcons-perch"
+   },
+   {
+    "id": "doa:hayabusa:string:1-2",
+    "name": "string 1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:hayabusa:string:u-b+1-2",
+    "name": "string u/b+1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:ayane:1",
+    "name": "Ayane P \u2014 Supreme Edge",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-p"
+   },
+   {
+    "id": "doa:ayane:3",
+    "name": "Ayane K \u2014 Supreme Heaven Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-k"
+   },
+   {
+    "id": "doa:ayane:d-f+1",
+    "name": "Ayane df+P \u2014 Wind Murder Knife",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-df+p"
+   },
+   {
+    "id": "doa:ayane:d+1",
+    "name": "Ayane d+P \u2014 Earth Edge",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-d+p"
+   },
+   {
+    "id": "doa:ayane:d-f+3",
+    "name": "Ayane df+K \u2014 Flash People's Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-df+k"
+   },
+   {
+    "id": "doa:ayane:d+3",
+    "name": "Ayane d+K \u2014 Flowing Dust Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-d+k"
+   },
+   {
+    "id": "doa:ayane:u+1",
+    "name": "Ayane u+P \u2014 Arcing Sky Murder",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-u+p"
+   },
+   {
+    "id": "doa:ayane:u+3",
+    "name": "Ayane u+K \u2014 Arcing Sky Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-u+k"
+   },
+   {
+    "id": "doa:ayane:1-2",
+    "name": "Ayane PP \u2014 Combo Edge",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-pp"
+   },
+   {
+    "id": "doa:ayane:1-2-1",
+    "name": "Ayane PPP \u2014 God's Double Mount",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-ppp"
+   },
+   {
+    "id": "doa:ayane:1-2-3",
+    "name": "Ayane PPK \u2014 Heaven's Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-ppk"
+   },
+   {
+    "id": "doa:ayane:f+1",
+    "name": "Ayane f+P \u2014 Wave Needle",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-f+p"
+   },
+   {
+    "id": "doa:ayane:f-f+1",
+    "name": "Ayane ff+P \u2014 Mount Destruction",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-ff+p"
+   },
+   {
+    "id": "doa:ayane:qcf+3",
+    "name": "Ayane 236K \u2014 Genmu-So",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:ayane/ayane-236k"
+   },
+   {
+    "id": "doa:ayane:b+1+3",
+    "name": "Ayane b,T \u2014 Kiri-Madoi",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:ayane/ayane-b,t"
+   },
+   {
+    "id": "doa:ayane:u+1+3",
+    "name": "Ayane u,T \u2014 Ryugaku-Ko",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:ayane/ayane-u,t"
+   },
+   {
+    "id": "doa:ayane:d-b+1+3",
+    "name": "Ayane d,T \u2014 Setsuna-Otoshi (low)",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:ayane/ayane-d,t"
+   },
+   {
+    "id": "doa:ayane:u+1+2",
+    "name": "Ayane \u2014 Kamiyoi (vs high punch)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:u+3+4",
+    "name": "Ayane \u2014 Hyorin (vs high kick)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:b+1+2",
+    "name": "Ayane \u2014 Aya-Tsumuji (vs mid punch)",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:f+1+2",
+    "name": "Ayane \u2014 Fubu-Jin (vs mid kick)",
+    "kind": "hold",
+    "hold_class": "mid-kick",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:d-b+1+2",
+    "name": "Ayane \u2014 Kogarashi (vs low punch)",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:d-b+3+4",
+    "name": "Ayane \u2014 Futenro (vs low kick)",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:ayane/ayane"
+   },
+   {
+    "id": "doa:ayane:string:1-2",
+    "name": "string 1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:ayane:string:1-2-1",
+    "name": "string 1,2,1",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:ayane:string:1-2-3",
+    "name": "string 1,2,3",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:tina:1",
+    "name": "Tina P \u2014 Jab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-p"
+   },
+   {
+    "id": "doa:tina:3",
+    "name": "Tina K \u2014 High Kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:tina/tina-k"
+   },
+   {
+    "id": "doa:tina:d-f+1",
+    "name": "Tina df+P \u2014 Upper",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-df+p"
+   },
+   {
+    "id": "doa:tina:d+1",
+    "name": "Tina d+P \u2014 Low Knuckle",
+    "kind": "strike",
+    "hold_class": "low",
+    "basis": "name",
+    "anim_ref": "doa:tina/tina-d+p"
+   },
+   {
+    "id": "doa:tina:d-f+3",
+    "name": "Tina df+K \u2014 Middle Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-df+k"
+   },
+   {
+    "id": "doa:tina:d+3",
+    "name": "Tina d+K \u2014 Low Kick",
+    "kind": "strike",
+    "hold_class": "low",
+    "basis": "name",
+    "anim_ref": "doa:tina/tina-d+k"
+   },
+   {
+    "id": "doa:tina:b+1",
+    "name": "Tina b+P \u2014 Turn Spin Knuckle",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-b+p"
+   },
+   {
+    "id": "doa:tina:u-f+1",
+    "name": "Tina uf+P \u2014 Front Fist Drop",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-uf+p"
+   },
+   {
+    "id": "doa:tina:u-f+3",
+    "name": "Tina uf+K \u2014 Drop Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-uf+k"
+   },
+   {
+    "id": "doa:tina:1-2",
+    "name": "Tina PP \u2014 Jab Straight",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-pp"
+   },
+   {
+    "id": "doa:tina:1-2-3",
+    "name": "Tina PPK \u2014 Machine Gun Middle",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-ppk"
+   },
+   {
+    "id": "doa:tina:1-2-1-3",
+    "name": "Tina PPPK \u2014 M.G. Elbow Knee",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-pppk"
+   },
+   {
+    "id": "doa:tina:1+2",
+    "name": "Tina P+K \u2014 S.R. Lariat",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-p+k"
+   },
+   {
+    "id": "doa:tina:f-f+1+2",
+    "name": "Tina ff+P+K \u2014 Jumping Hip Attack",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-ff+p+k"
+   },
+   {
+    "id": "doa:tina:3-4",
+    "name": "Tina KK \u2014 Ankle Spin Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-kk"
+   },
+   {
+    "id": "doa:tina:1+3",
+    "name": "Tina T \u2014 Death Valley Bomb",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:tina/tina-t"
+   },
+   {
+    "id": "doa:tina:b+1+3",
+    "name": "Tina b,T \u2014 Frankensteiner",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:tina/tina-b,t"
+   },
+   {
+    "id": "doa:tina:f-f+1+3",
+    "name": "Tina ff,T \u2014 Burst J.O.S.",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:tina/tina-ff,t"
+   },
+   {
+    "id": "doa:tina:hcf+1+3",
+    "name": "Tina hcf,T \u2014 Fisherman's Buster",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:tina/tina-hcf,t"
+   },
+   {
+    "id": "doa:tina:d-b+1+3",
+    "name": "Tina d,T \u2014 Neck Crusher (low)",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:tina/tina-d,t"
+   },
+   {
+    "id": "doa:tina:d+p+k",
+    "name": "Tina d,P+K \u2014 Moonsault Press",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:tina/tina-d,p+k"
+   },
+   {
+    "id": "doa:tina:u+1+2",
+    "name": "Tina \u2014 Locking Hammer (vs high punch)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:tina/tina"
+   },
+   {
+    "id": "doa:tina:u+3+4",
+    "name": "Tina \u2014 Spring Leg Lock (vs high kick)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:tina/tina"
+   },
+   {
+    "id": "doa:tina:b+1+2",
+    "name": "Tina \u2014 Arm Whip (vs mid punch)",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:tina/tina"
+   },
+   {
+    "id": "doa:tina:f+1+2",
+    "name": "Tina \u2014 R.T. Lock (vs mid kick)",
+    "kind": "hold",
+    "hold_class": "mid-kick",
+    "basis": "doa_input",
+    "anim_ref": "doa:tina/tina"
+   },
+   {
+    "id": "doa:tina:d-b+1+2",
+    "name": "Tina \u2014 Leg Split (vs low)",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:tina/tina"
+   },
+   {
+    "id": "doa:tina:string:1-2",
+    "name": "string 1,2",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:tina:string:1-2-3",
+    "name": "string 1,2,3",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:tina:string:1-2-1-3",
+    "name": "string 1,2,1,3",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:tina:string:3-4",
+    "name": "string 3,4",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:jannlee:1",
+    "name": "Jann Lee P \u2014 Jab",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-p"
+   },
+   {
+    "id": "doa:jannlee:3",
+    "name": "Jann Lee K \u2014 High Kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:jannlee/jann-lee-k"
+   },
+   {
+    "id": "doa:jannlee:d-f+1",
+    "name": "Jann Lee df+P \u2014 Uppercut",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-df+p"
+   },
+   {
+    "id": "doa:jannlee:d+1",
+    "name": "Jann Lee d+P \u2014 Low Knuckle",
+    "kind": "strike",
+    "hold_class": "low",
+    "basis": "name",
+    "anim_ref": "doa:jannlee/jann-lee-d+p"
+   },
+   {
+    "id": "doa:jannlee:d-f+3",
+    "name": "Jann Lee df+K \u2014 Sidekick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-df+k"
+   },
+   {
+    "id": "doa:jannlee:d+3",
+    "name": "Jann Lee d+K \u2014 Thrust Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-d+k"
+   },
+   {
+    "id": "doa:jannlee:b+1",
+    "name": "Jann Lee b+P \u2014 Sekkan Chop",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-b+p"
+   },
+   {
+    "id": "doa:jannlee:u-f+1",
+    "name": "Jann Lee uf+P \u2014 Knuckle Upper",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-uf+p"
+   },
+   {
+    "id": "doa:jannlee:u+3",
+    "name": "Jann Lee u+K \u2014 Read High Kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:jannlee/jann-lee-u+k"
+   },
+   {
+    "id": "doa:jannlee:u-f+3-4",
+    "name": "Jann Lee uf+K,K \u2014 Nikikyaku",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-uf+k,k"
+   },
+   {
+    "id": "doa:jannlee:1-3",
+    "name": "Jann Lee P,K \u2014 Jab High Kick",
+    "kind": "strike",
+    "hold_class": "high",
+    "basis": "name",
+    "anim_ref": "doa:jannlee/jann-lee-p,k"
+   },
+   {
+    "id": "doa:jannlee:f-f+3",
+    "name": "Jann Lee ff+K \u2014 Dragon Rush",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-ff+k"
+   },
+   {
+    "id": "doa:jannlee:d-f-d-f+1",
+    "name": "Jann Lee df,df+P \u2014 Dragon Cannon",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-df,df+p"
+   },
+   {
+    "id": "doa:jannlee:d-f-d-f+3",
+    "name": "Jann Lee df,df+K \u2014 Dragon Kick",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-df,df+k"
+   },
+   {
+    "id": "doa:jannlee:1+3",
+    "name": "Jann Lee T \u2014 Hell Drive",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:jannlee/jann-lee-t"
+   },
+   {
+    "id": "doa:jannlee:f+1+3",
+    "name": "Jann Lee f,T \u2014 Side Buster",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:jannlee/jann-lee-f,t"
+   },
+   {
+    "id": "doa:jannlee:d+1+3",
+    "name": "Jann Lee d,T \u2014 Fireman's Carry",
+    "kind": "throw",
+    "hold_class": null,
+    "basis": "type",
+    "anim_ref": "doa:jannlee/jann-lee-d,t"
+   },
+   {
+    "id": "doa:jannlee:u+1+2",
+    "name": "Jann Lee u,P+K \u2014 Enter the Dragon (to knocked-down foe)",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": "doa:jannlee/jann-lee-u,p+k"
+   },
+   {
+    "id": "doa:jannlee:u-b+1+2",
+    "name": "Jann Lee \u2014 Counter Knuckle (vs punch)",
+    "kind": "hold",
+    "hold_class": "high",
+    "basis": "doa_input",
+    "anim_ref": "doa:jannlee/jann-lee"
+   },
+   {
+    "id": "doa:jannlee:b+1+2",
+    "name": "Jann Lee \u2014 Front Face Lock (vs mid)",
+    "kind": "hold",
+    "hold_class": "mid-punch",
+    "basis": "doa_input",
+    "anim_ref": "doa:jannlee/jann-lee"
+   },
+   {
+    "id": "doa:jannlee:d-b+1+2",
+    "name": "Jann Lee \u2014 Low Front Face Lock (vs low)",
+    "kind": "hold",
+    "hold_class": "low",
+    "basis": "doa_input",
+    "anim_ref": "doa:jannlee/jann-lee"
+   },
+   {
+    "id": "doa:jannlee:string:1-3",
+    "name": "string 1,3",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   },
+   {
+    "id": "doa:jannlee:string:u-f+3-4",
+    "name": "string u/f+3,4",
+    "kind": "strike",
+    "hold_class": null,
+    "basis": "unclassified",
+    "anim_ref": null
+   }
+  ]
+ },
+ "doa6": {
+  "clips_held": 12816,
+  "bank_files": 32,
+  "stance_mapped": 18,
+  "stance_unmapped": [
+   "doa6-Bass",
+   "doa6-Bayman",
+   "doa6-BradWong",
+   "doa6-Christie",
+   "doa6-Eliot",
+   "doa6-Hayabusa",
+   "doa6-Helena",
+   "doa6-Hitomi",
+   "doa6-JannLee",
+   "doa6-Kokoro",
+   "doa6-Lisa",
+   "doa6-Raidou",
+   "doa6-Rig",
+   "doa6-Zack"
+  ],
+  "bass_clips": 606,
+  "bass_stance_mapped": false,
+  "note": "numbered clips, no number->move mapping; playable = stance only. Vain Abel/Bass owned by other lane."
+ },
+ "vf": {
+  "vf_bank_rows": 48,
+  "vf5_bank_rows": 96,
+  "by_character": {
+   "Akira Yuki (Virtua Fighter 5 Final Showdown)": 20,
+   "Sarah Bryant (Virtua Fighter 5 Final Showdown)": 14,
+   "Kage-Maru (Virtua Fighter 5 Final Showdown)": 14,
+   "EL BLAZE (VF)": 28,
+   "JEFFRY (VF)": 25,
+   "WOLF (VF)": 21,
+   "LEI-FEI (VF)": 22
+  },
+  "signature_map": {
+   "WOLF (VF)": {
+    "wh": "EL TORO DE ORO",
+    "rows": 21,
+    "status": "signature reference; UR ur-char030 is deeper base"
+   },
+   "EL BLAZE (VF)": {
+    "wh": "PABLO",
+    "rows": 28,
+    "status": "signature reference; UR ur-char003 is deeper base"
+   },
+   "JEFFRY (VF)": {
+    "wh": "BANNON",
+    "rows": 25,
+    "status": "already wired verbatim in bannon.json"
+   },
+   "LEI-FEI (VF)": {
+    "wh": "FINXSSE (canon, owner call owed)",
+    "rows": 22,
+    "status": "vf-leifei.json holds 812 rows separately"
+   }
+  },
+  "unassigned_characters": [
+   "Akira Yuki",
+   "Sarah Bryant",
+   "Kage-Maru"
+  ],
+  "motion_packs_held": 0,
+  "note": "rows only; VF5 motion never converted, no vf anim pack in tree"
+ },
+ "aki_no_mercy": {
+  "bank_rows": 4409,
+  "grammar_families": {
+   "strike": 235,
+   "turnbuckle": 287,
+   "other": 188,
+   "front-weak-grapple": 252,
+   "front-strong-grapple": 604,
+   "front-special-grapple": 373,
+   "back-weak-grapple": 70,
+   "back-strong-grapple": 218,
+   "back-special-grapple": 89,
+   "counter": 151,
+   "irish-whip": 262,
+   "running": 237,
+   "ground-grapple": 768,
+   "aerial": 136,
+   "taunt": 481,
+   "grapple-other": 58
+  },
+  "slot_eligible_rows": 1966,
+  "input_null_rows": 256,
+  "source_character_null_rows": 4409,
+  "identities_unmapped": 42,
+  "note": "42 wrestler identities cannot resolve from this bank (source_character null on every row); owner/community identity map owed, not invented here",
+  "anim_refs": "teardown .npy clip paths on all rows; WH-rig retarget/playable proof owed"
+ },
+ "wmxix": {
+  "bank_rows": 169,
+  "identity_status": "provisional registry labels, per-clip identity not decoded",
+  "slot_eligible_rows": 169
+ },
+ "defjam": {
+  "status": "converter+wire in open PR #2022 (not duplicated here)",
+  "parts_in_tree": 3409,
+  "playable_clips": 0
+ },
+ "fire_pro": {
+  "transfers_wired": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9",
+   "F12"
+  ],
+  "transfers_owed": [
+   "F4",
+   "F10",
+   "F11",
+   "F13"
+  ],
+  "formulas": "BLOCKED on Assembly-CSharp.dll + saves (owner PC)"
+ },
+ "koc2": {
+  "raw_paths_held": 39467,
+  "decoded": 0,
+  "wired": 0
+ }
+}
