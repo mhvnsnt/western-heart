@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-26",
+  "companion": "Tekken 8 handled in T8-FULL-PULL lane: frame 43/43 held, mesh/clip/rig/arena/facial/voice bytes 0, unlock readable owned PC install",
+  "totalRoutes": 18,
+  "heldPartial": 7,
+  "downloadable": 1,
+  "toolOnlyOwnedPc": 10,
+  "completeLegalConvertedPack": 0,
+  "automationAfterBytes": "8/9 stages",
+  "notNeededAsClipSource": [
+    "Skyrim (systems/docs only)",
+    "Sifu/God Hand (brawler grammar reference)",
+    "Bloody Roar (form-change reference; Burger forms use Bob+Kusaregedo)",
+    "Persona/Nemesis/Spore (story/CAW grammar only)"
+  ],
+  "law": "No hand-tooled substitute, no generic fallback. Missing bytes stay UNMAPPED explicit. Retail rips internal reference with provenance; ship WH identity + clean-room/CC0.",
+  "routes": [
+    {
+      "id": "tekken7-ttt2-t3",
+      "game": "Tekken 7 / TTT2 / Tekken 3",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "most assigned bases, reactions/throws/targeting",
+      "held": "graph 51/51 codes, large clip banks, T3 1989 anims",
+      "missing": "exact joins for remaining rows; T8-quality replacements",
+      "extractor": "held motbin/graph + TKMovesets2",
+      "unlock": "none - batch exact-name join now"
+    },
+    {
+      "id": "doa6-doa5",
+      "game": "Dead or Alive 6 / 5",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "holds/strike-throw-hold, Critical Stun, Danger Zones, Christie-adjacent motion",
+      "held": "DOA6 12816 clips, DOA4 GLBs",
+      "missing": "number->move map, fight-move wiring 0/12816",
+      "extractor": "rdbtool + g1mtools / Project-G1M (g1m/g1a)",
+      "unlock": "build number->move map from held data; owned PC for gaps"
+    },
+    {
+      "id": "urban-reign",
+      "game": "Urban Reign",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "bf-* stub fighters (23 stub kits)",
+      "held": "944 motions, 529 inputs wired",
+      "missing": "461 blocked-unproven inputs, name proof",
+      "extractor": "held motdat + PCSX2 capture for 87 name-only",
+      "unlock": "name-proof batch, no new install"
+    },
+    {
+      "id": "aki-nomercy-vpw2",
+      "game": "AKI No Mercy / VPW2",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "grapple grammar, Cain/wrestling",
+      "held": "5762 clips wired, converter built, 1395 named moves",
+      "missing": "identity/retarget completion",
+      "extractor": "held AKI converter",
+      "unlock": "none - batch retarget now"
+    },
+    {
+      "id": "defjam-ffny",
+      "game": "Def Jam: Fight for NY",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "style kits, blazin, arena/crowd",
+      "held": "10734 files, 1082 style rows wired",
+      "missing": "playable clips 0: .orl/.ord motion decode",
+      "extractor": "held WAZA converter; .orl/.ord decoder owed",
+      "unlock": "decoder work on held bytes, no install"
+    },
+    {
+      "id": "fp-koc2",
+      "game": "FP Wrestling World / KOC2 (full name in docs)",
+      "status": "held-partial",
+      "priority": "P1",
+      "whNeed": "CPU logic/personality, priority attacks",
+      "held": "F3 wired 28 fighters/58 chains, KOC2 5090 clips/2926 moves",
+      "missing": "full CPU/sim wiring",
+      "extractor": "held data",
+      "unlock": "none - wire now"
+    },
+    {
+      "id": "samsho-kusaregedo",
+      "game": "Samurai Shodown V/VI (Kusaregedo)",
+      "status": "held-partial",
+      "priority": "P0",
+      "whNeed": "Burger Yokai forms",
+      "held": "819 sprites, 361 actions, frame data",
+      "missing": "3D clip bytes 0 - no 3D Kusaregedo exists in any SamSho",
+      "extractor": "held MUGEN/SSVI decode",
+      "unlock": "retarget timing/hitboxes onto Burger 3D body; no install can give 3D"
+    },
+    {
+      "id": "cc0-mixamo",
+      "game": "KayKit / Quaternius / CMU CC0 + Mixamo",
+      "status": "downloadable",
+      "priority": "P1",
+      "whNeed": "ship-safe generic motion, auto-rig fill",
+      "held": "catalogued",
+      "missing": "download + pack",
+      "extractor": "direct download",
+      "unlock": "pull now; never label as named retail moveset"
+    },
+    {
+      "id": "sf6",
+      "game": "Street Fighter 6",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Charger=Blanka, Kronos=Zangief clips/rigs",
+      "held": "frame/audit data only, clip bytes 0",
+      "missing": "mesh/rig/clips/facial/arena bytes",
+      "extractor": "REE.PAK.Tool/RETool + RE Mesh Editor/Asset Library + MMDK moveset dictionary",
+      "unlock": "readable owned PC SF6 install"
+    },
+    {
+      "id": "kofxv",
+      "game": "King of Fighters XV",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Deathfang=Iori",
+      "held": "audit only, clip bytes 0",
+      "missing": "mesh/rig/clips bytes",
+      "extractor": "FModel/umodel (UE4)",
+      "unlock": "readable owned PC KOF XV install"
+    },
+    {
+      "id": "vf5-revo",
+      "game": "Virtua Fighter 5 R.E.V.O.",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Bannon=Jeffry",
+      "held": "audit only, clip bytes 0",
+      "missing": "mesh/rig/clips; Dragon Engine .par decode proof",
+      "extractor": "Dragon Engine .par route (RGG modding tools)",
+      "unlock": "readable owned PC VF5 install"
+    },
+    {
+      "id": "naruto-storm",
+      "game": "Naruto Ultimate Ninja Storm",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Koreshi=Kakashi",
+      "held": "audit only, clip bytes 0",
+      "missing": "mesh/rig/clips bytes",
+      "extractor": "FModel/umodel (UE4)",
+      "unlock": "readable owned PC Storm install"
+    },
+    {
+      "id": "wwe2k26",
+      "game": "W2K26 (+back-catalog; full name in docs)",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Cain=Undertaker, wrestling, entrances, announcer, crowd, CAW, arenas",
+      "held": "BANNON-lane extracts partial; WH clip bytes not complete",
+      "missing": "full models/rigs/moves/entrances/arenas/announcer",
+      "extractor": "CakeView/CakeTools + WWE2K_MDL Blender addon + Gorilla Model Formatter (older-to-current)",
+      "unlock": "readable owned PC W2K26 install (Steam); Xbox copy is encrypted"
+    },
+    {
+      "id": "sparking-zero",
+      "game": "Dragon Ball Sparking! ZERO",
+      "status": "tool-only-owned-pc",
+      "priority": "P0",
+      "whNeed": "Liminal Chamber Map006 arena 9/9 categories",
+      "held": "interim Sketchfab CC-BY china reskin wired; Map006 bytes 0/9",
+      "missing": "Map006 geometry/materials/lighting/collision/breakables/audio/fx/data/spawn",
+      "extractor": "umodel UE5.1 + FModel (morphs) + SZModLib/StageAPI",
+      "unlock": "readable owned PC Sparking! ZERO install"
+    },
+    {
+      "id": "soulcalibur6",
+      "game": "SoulCalibur VI",
+      "status": "tool-only-owned-pc",
+      "priority": "P1",
+      "whNeed": "weapon fighters, arena, ring-out",
+      "held": "0 bytes held",
+      "missing": "mesh/rig/clips/arena",
+      "extractor": "FModel/umodel UE4.17",
+      "unlock": "readable owned PC SCVI install"
+    },
+    {
+      "id": "mk1-injustice2",
+      "game": "Mortal Kombat 1 / Injustice 2",
+      "status": "tool-only-owned-pc",
+      "priority": "P1",
+      "whNeed": "blood/fatal reactions, arena interactables",
+      "held": "liquid-gamefx clean-room only, bytes 0",
+      "missing": "mesh/rig/clips/facial/arena",
+      "extractor": "umodel ACL build + custom UE (MK1), Gildor IJ2 tools",
+      "unlock": "readable owned PC MK1/IJ2 install"
+    },
+    {
+      "id": "lad-series",
+      "game": "Like a Dragon + Judgment (full name in docs)",
+      "status": "tool-only-owned-pc",
+      "priority": "P1",
+      "whNeed": "Heat actions, street arena density, brawler grammar",
+      "held": "teardown docs only, 0 game data",
+      "missing": "chara/motion/stage .par bytes",
+      "extractor": "Dragon Engine .par + GMT/GMD loaders, RGG modding wiki structure",
+      "unlock": "readable owned PC LAD/Judgment install"
+    },
+    {
+      "id": "nioh2",
+      "game": "N-series 1 / 2 (full name in docs)",
+      "status": "tool-only-owned-pc",
+      "priority": "P1",
+      "whNeed": "stance/Ki, yokai motion",
+      "held": "0 held / 0 wired",
+      "missing": "g1m/g1a mesh+anim bytes",
+      "extractor": "Project-G1M (same Koei Tecmo g1m family as DOA6)",
+      "unlock": "readable owned PC N-series install"
+    }
+  ],
+  "sign": "\u2014 Muse Cape"
+}
