@@ -24,6 +24,12 @@ const FIGHTER_IDS = new Set(FULL_ROSTER.map(f => f.id));
    shown as 'ATTIRE n · CLASSIC'. `src` is internal provenance (which
    source data the slot came from) and is never rendered. */
 export const ATTIRE_VARIANTS = {
+  // MEGAMI (owner Dec 25, 2026): So Real newest A2 + Flora is main default;
+  // A1 + afro selectable alternate, exclusive switch, never stacked.
+  'megami': [
+    { model: 'megami', label: 'ATTIRE 1 · ROSES & BOWS' },
+    { model: 'megami-attire2', label: 'ATTIRE 2 · SHRINE REGALIA' },
+  ],
   // RAVE / Kiko Tanaka — roster/TRIPO-REGISTRY.md slot order
   'kiko-tanaka': [
     { model: 'kiko-tanaka', label: 'ATTIRE 1 · HOODED' },
