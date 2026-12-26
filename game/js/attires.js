@@ -13,6 +13,32 @@ const QUARANTINED = new Set(Object.keys(MATERIAL_STATUS.quarantine || {}));
 const isModelUsable = (key) => !QUARANTINED.has(key);
 
 const LS_KEY = 'wh_attires_v1';
+/* MOLECULE LOOK (owner 2026-12-24): the dotted/molecule texture-tiling
+   look is an attire OPTION on every model, default OFF — the clean
+   authored texture is the default for every fighter. Persisted per
+   fighter in `wh_molecule_v1`; only an explicit ON is stored, so a
+   fighter with no saved entry is always clean. Applied in
+   assets.createInstance (texture repeat x MOLECULE_REPEAT on cloned
+   textures, so ON never leaks into the shared clean default). */
+const LS_MOLECULE_KEY = 'wh_molecule_v1';
+export const MOLECULE_REPEAT = 16;
+function loadMoleculeMap() {
+  try { return JSON.parse(localStorage.getItem(LS_MOLECULE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+/** Molecule look for this fighter. Default OFF (clean) for all models. */
+export function moleculeLook(fighter) {
+  if (!fighter || !fighter.id) return false;
+  return loadMoleculeMap()[fighter.id] === true;
+}
+/** Persist the molecule option. OFF deletes the entry (clean default). */
+export function setMoleculeLook(fighter, on) {
+  if (!fighter || !fighter.id) return false;
+  const map = loadMoleculeMap();
+  if (on) map[fighter.id] = true; else delete map[fighter.id];
+  try { localStorage.setItem(LS_MOLECULE_KEY, JSON.stringify(map)); } catch (e) {}
+  return !!on;
+}
 // Fighter ids: a model key that is another fighter's own id is that fighter's body.
 const FIGHTER_IDS = new Set(FULL_ROSTER.map(f => f.id));
 
@@ -505,5 +531,5 @@ export function attireLabel(fighter, modelId) {
 export function resolveFighterAttire(fighter) {
   if (!fighter) return fighter;
   const model = selectedAttireModel(fighter);
-  return { ...fighter, model, eyeGlow: attireEyeGlow(fighter, model) };
+  return { ...fighter, model, eyeGlow: attireEyeGlow(fighter, model), moleculeLook: moleculeLook(fighter) };
 }

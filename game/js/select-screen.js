@@ -32,7 +32,7 @@ import { selectVisible } from './core-set.js';
 import * as THREE from 'three';
 import { assets } from './assets.js';
 import { loadGuardStance, createAimStance } from './stance-aim.js';
-import { attiresFor, selectableAttires, selectedAttireModel, setAttire, attireLabel, attireEyeGlow } from './attires.js';
+import { attiresFor, selectableAttires, selectedAttireModel, setAttire, attireLabel, attireEyeGlow, moleculeLook, setMoleculeLook } from './attires.js';
 import { loadT3Clips, createT3Actions, retargetT3Clips, applyT7Stance } from './t3anims.js';
 import { bankIdFor, ownSlotBankFor, layerOwnSlots } from './fighter.js';
 import { getMovesetInfo } from './movesets.js';
@@ -169,7 +169,8 @@ export class PreviewPane {
       const inst = assets.createInstance(
         modelId, c.colors?.suit ?? 0xffffff, c.colors?.trim ?? 0x888888,
         c.colorize ? (c.tintStrength ?? 0.3) : 0, // TINT FIX: own textures, no palette wash (real colors)
-        attireEyeGlow(c, modelId)); // per-attire emissive eyes (owner 2026-10-22)
+        attireEyeGlow(c, modelId), // per-attire emissive eyes (owner 2026-10-22)
+        moleculeLook(c)); // molecule attire option, default OFF clean (owner 2026-12-24)
       this._clearModel();
       this.model = inst.model;
       this.model.rotation.y = this.baseRotY;
@@ -641,7 +642,23 @@ renderSoulSpirit(side, null, false);
     const list = selectableAttires(c); // pending (not yet playable) slots stay hidden
     const sel = selectedAttireModel(c);
     els.attires.innerHTML = '';
-    if (list.length < 2) return;
+    // MOLECULE chip (owner 2026-12-24): on EVERY fighter/model, even a
+    // single-attire one. Default OFF = clean authored texture; ON is
+    // the dotted/molecule tiling look. Toggling re-shows the preview.
+    const mol = document.createElement('button');
+    mol.className = 'attire-chip molecule-chip' + (moleculeLook(c) ? ' on' : '');
+    mol.type = 'button';
+    mol.textContent = moleculeLook(c) ? 'MOLECULE · ON' : 'MOLECULE · OFF';
+    mol.disabled = !interactive;
+    mol.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!interactive) return;
+      audio.uiClick();
+      setMoleculeLook(c, !moleculeLook(c));
+      renderAttires(side, c, interactive);
+      showOnSide(side, c);
+    });
+    els.attires.appendChild(mol);
     list.forEach((a) => {
       const chip = document.createElement('button');
       chip.className = 'attire-chip' + (a.model === sel ? ' on' : '');

@@ -1767,7 +1767,7 @@ class AssetManager {
      colored layer over their skin? fix that"). Only an explicitly
      colorized fighter (the Create-a-Fighter skin tone, `colorize: true`)
      passes a tint. */
-  createInstance(fighterId, suitColor, trimColor, tintStrength = 0, eyeGlow = null) {
+  createInstance(fighterId, suitColor, trimColor, tintStrength = 0, eyeGlow = null, moleculeLook = false) {
     const gltf = this.gltfs[fighterId];
     if (!gltf) throw new Error('unknown fighter model: ' + fighterId);
     // The instance root is a wrapper whose space always has the mesh facing
@@ -1829,6 +1829,25 @@ class AssetManager {
         // here. Applied after any tint so the glow color always wins. Runs in
         // fight (fighter.js) and preview (select-screen.js): both call sites
         // pass the resolved slot config through createInstance.
+        // MOLECULE LOOK (owner 2026-12-24): attire option, default OFF.
+        // OFF = the clean authored texture, untouched. ON tiles every
+        // texture map x16 (the dotted/molecule look) on CLONED textures
+        // only — material.clone() shares textures, so cloning here is
+        // what keeps ON from leaking into every clean instance.
+        if (moleculeLook) {
+          for (const slot of ['map', 'normalMap', 'roughnessMap', 'metalnessMap',
+                              'emissiveMap', 'aoMap', 'bumpMap', 'alphaMap']) {
+            const tex = o.material[slot];
+            if (tex && tex.isTexture) {
+              const t = tex.clone();
+              t.wrapS = t.wrapT = THREE.RepeatWrapping;
+              t.repeat.set(tex.repeat.x * 16, tex.repeat.y * 16);
+              t.needsUpdate = true;
+              o.material[slot] = t;
+            }
+          }
+          o.material.needsUpdate = true;
+        }
         if (eyeGlow && Array.isArray(eyeGlow.materials) &&
             (eyeGlow.materials.includes(o.material.name) || eyeGlow.materials.includes(o.name))) {
           o.material.emissive = new THREE.Color(eyeGlow.color ?? 0xff2222);
