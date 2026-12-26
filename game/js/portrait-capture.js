@@ -56,7 +56,8 @@ window.capture = async (id, opts = {}) => {
     const hp = head.getWorldPosition(new THREE.Vector3()), wp = hips.getWorldPosition(new THREE.Vector3());
     const torso = Math.max(0.2, hp.distanceTo(wp)) * 0.62;
     const cy = hp.y + torso * 0.05;
-    const dist = (torso * 1.15) / Math.tan(THREE.MathUtils.degToRad(pane.camera.fov / 2));
+    const FRAME_PULL = { demonio: 1.45, diablo: 1.5, dio: 1.55 }; // bulky/hair models crushed by bust crop (owner 2026-12-23) — Muse Cape
+    const dist = (torso * 1.15 * (FRAME_PULL[id] || 1)) / Math.tan(THREE.MathUtils.degToRad(pane.camera.fov / 2));
     pane.camera.aspect = 1; pane.camera.updateProjectionMatrix();
     // opts.yaw (degrees): orbit the camera around the head, for the facing audit
     // (tools/portraits/facing_probe.mjs renders 0/90/180/270 to find each model's front).
