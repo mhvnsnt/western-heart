@@ -1,0 +1,186 @@
+{
+ "charger": {
+  "frames": 80,
+  "fps": 60.0,
+  "height_scale": 0.8522,
+  "ground_shift_m": [
+   -0.0535,
+   -0.0466
+  ],
+  "ymin_after": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "mid": {
+   "hips": [
+    -0.003,
+    0.81,
+    -0.02
+   ],
+   "head": [
+    0.077,
+    1.302,
+    -0.117
+   ],
+   "left_hand": [
+    0.03,
+    0.82,
+    -0.607
+   ],
+   "right_hand": [
+    0.277,
+    0.945,
+    -0.06
+   ],
+   "left_foot": [
+    -0.039,
+    0.125,
+    -0.482
+   ],
+   "right_foot": [
+    0.082,
+    0.133,
+    0.263
+   ],
+   "left_toe": [
+    0.093,
+    0.045,
+    -0.564
+   ],
+   "right_toe": [
+    0.229,
+    0.053,
+    0.214
+   ],
+   "lead_hand_fwd_m": 0.587,
+   "rear_hand_fwd_m": 0.04,
+   "foot_stagger_m": 0.745,
+   "hand_heights_m": [
+    0.82,
+    0.945
+   ]
+  },
+  "strain_mid": {
+   "p50": 0.994,
+   "p95": 1.321,
+   "p99": 3.276,
+   "frac_gt_1p5": 0.0313,
+   "edges": 94467
+  },
+  "out_plain": "/home/hatch/workspace/western-heart/charger-diablo-stance/work/charger-stance.plain.glb",
+  "out_plain_bytes": 83822868,
+  "out_plain_sha256": "21e519d75a7769b18ce46e3289114b80e5bf925f793d40b2e57290bd563e0699",
+  "clip": "Stance_T7_Bryan_Bx_sKAM00",
+  "source": {
+   "character": "Bryan Fury (Tekken 7)",
+   "for_fighter": "skull",
+   "source": "REAL Tekken 7 motion (0xC8, raw float frames)",
+   "loop": true
+  },
+  "source_t7": {
+   "file": "teardown/tekken7-steam/tkdata/mothead/mask/bryrotsm.arc (private GRE repo)",
+   "sha256": "177006e02b86ae58951e12cd0c8aeb99303b9f99290d4430034ef599bbd3d214",
+   "mota_block": 0,
+   "clip": 126,
+   "anim": "nabx_bx2kam(DVD)",
+   "format": "0xC8",
+   "frames": 80,
+   "moves": [
+    "Bx_sKAM00_"
+   ]
+  }
+ },
+ "diablo": {
+  "frames": 90,
+  "fps": 60.0,
+  "height_scale": 0.9229,
+  "ground_shift_m": [
+   -0.0448,
+   -0.0406
+  ],
+  "ymin_after": [
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "mid": {
+   "hips": [
+    0.011,
+    0.884,
+    -0.002
+   ],
+   "head": [
+    -0.033,
+    1.389,
+    -0.035
+   ],
+   "left_hand": [
+    0.491,
+    0.966,
+    0.021
+   ],
+   "right_hand": [
+    0.073,
+    0.804,
+    0.109
+   ],
+   "left_foot": [
+    0.506,
+    0.13,
+    -0.166
+   ],
+   "right_foot": [
+    -0.4,
+    0.142,
+    0.042
+   ],
+   "left_toe": [
+    0.608,
+    0.04,
+    -0.119
+   ],
+   "right_toe": [
+    -0.391,
+    0.052,
+    0.153
+   ],
+   "lead_hand_fwd_m": 0.479,
+   "rear_hand_fwd_m": 0.061,
+   "foot_stagger_m": 0.906,
+   "hand_heights_m": [
+    0.966,
+    0.804
+   ]
+  },
+  "strain_mid": {
+   "p50": 0.999,
+   "p95": 1.434,
+   "p99": 2.958,
+   "frac_gt_1p5": 0.0445,
+   "edges": 114243
+  },
+  "out_plain": "/home/hatch/workspace/western-heart/charger-diablo-stance/work/diablo-stance.plain.glb",
+  "out_plain_bytes": 169578164,
+  "out_plain_sha256": "5325f577cc95372d02c6ec0a8d2fae35b55759b2b417fc6b670b86ec92c13c8f",
+  "clip": "Stance_T7_Heihachi_He_sKAM00",
+  "source": {
+   "character": "Heihachi Mishima (Tekken 7)",
+   "for_fighter": "diablo",
+   "source": "REAL Tekken 7 motion (0xC8, raw float frames)",
+   "loop": true
+  },
+  "source_t7": {
+   "file": "teardown/tekken7-steam/tkdata/mothead/mask/heirotsm.arc (private GRE repo)",
+   "sha256": "7c63707ca177904acfd46dccb6da27b9ab9a0d89525e032a1ddd5e75ca023101",
+   "mota_block": 0,
+   "clip": 126,
+   "anim": "nahe_he2kam(DVD)",
+   "format": "0xC8",
+   "frames": 90,
+   "moves": [
+    "He_sKAM00_"
+   ]
+  }
+ }
+}

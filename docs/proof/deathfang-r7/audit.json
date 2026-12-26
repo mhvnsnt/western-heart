@@ -1,0 +1,93 @@
+{
+ "dy_m": -0.005,
+ "center_y_before": 1.628,
+ "center_y_after": 1.623,
+ "moved": [
+  {
+   "mesh": "Mesh_0",
+   "prim": 1,
+   "material": "gnm_eye_seated",
+   "verts": 3528,
+   "y_before": [
+    1.6165000200271606,
+    1.6395000219345093,
+    1.628000020980835
+   ],
+   "y_after": [
+    1.6115000247955322,
+    1.6345000267028809,
+    1.623000144958496
+   ]
+  },
+  {
+   "mesh": "Mesh_0",
+   "prim": 2,
+   "material": "gnm_eye_seated",
+   "verts": 3528,
+   "y_before": [
+    1.6165000200271606,
+    1.6395000219345093,
+    1.628000020980835
+   ],
+   "y_after": [
+    1.6115000247955322,
+    1.6345000267028809,
+    1.623000144958496
+   ]
+  },
+  {
+   "mesh": "DeathfangEyelids",
+   "prim": 0,
+   "material": "deathfang_eyelid_skin",
+   "verts": 512,
+   "y_before": [
+    1.6169792413711548,
+    1.6438591480255127,
+    1.6290167570114136
+   ],
+   "y_after": [
+    1.6119792461395264,
+    1.6388591527938843,
+    1.6240167617797852
+   ]
+  }
+ ],
+ "joints": {
+  "LeftEye": {
+   "node": 76,
+   "joint_index": 74,
+   "translation_before": [
+    0.032,
+    0.07190100262339572,
+    0.0338574610450455
+   ],
+   "translation_after": [
+    0.032,
+    0.0669888219444163,
+    0.03479045653781719
+   ]
+  },
+  "RightEye": {
+   "node": 75,
+   "joint_index": 73,
+   "translation_before": [
+    -0.032,
+    0.07190100262339572,
+    0.0338574610450455
+   ],
+   "translation_after": [
+    -0.032,
+    0.0669888219444163,
+    0.03479045653781719
+   ]
+  }
+ },
+ "local_delta": [
+  0.0,
+  -0.004912180678979421,
+  0.0009329954927716871
+ ],
+ "blink_morph_delta_unchanged": true,
+ "face_texture_unchanged_from_r6": true,
+ "plain_sha256": "cbe26f85ad48b7cc20ddcb205b13307a5e9d5d3e4ab8b822f95c74387e0dfe26"
+}
