@@ -780,7 +780,7 @@ export class Game {
             this.arena.shake(0.6 * this.feel.shake, 0.45 * this.feel.shake);
             this._hitStop = 0.18 * this.feel.hitstop;
             this.hitfx.spawn('ko', def.root.position.x, 1.2, def.root.position.z,
-              { dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
+              { charId: atk.char && atk.char.id, dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
             // main: rage KO hook (kept; _spawnImpact dropped — it is now a shim
             // over hitfx.spawn and would double-spawn the KO burst above).
             if (this.rage) this.rage.onHitKO(atk, def);
@@ -789,7 +789,7 @@ export class Game {
             this.arena.shake(0.45 * this.feel.shake, 0.28 * this.feel.shake);
             this._hitStop = 0.1 * this.feel.hitstop;
             this.hitfx.spawn('grab', def.root.position.x, 1.2, def.root.position.z,
-              { color: atk.char.colors.trim || 0xffffff, scale: 1.2,
+              { charId: atk.char && atk.char.id, color: atk.char.colors.trim || 0xffffff, scale: 1.2,
                 dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
             const combo = atk.registerCombo();
             // Practice only: the attack-data panel (a normal fight shows no hit data).
@@ -990,7 +990,7 @@ export class Game {
           // Tekken block presentation: pale-blue spark, short freeze, small thump.
           this._hitStop = 0.05 * this.feel.hitstop;
           this.arena.shake(0.08 * this.feel.shake, 0.12);
-          this.hitfx.spawn('block', hb.x, hb.y, hb.z, { dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
+          this.hitfx.spawn('block', hb.x, hb.y, hb.z, { charId: attacker.char && attacker.char.id, dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
           attacker.combo = 0;
           // The blocked attack: a hit on this attacker while it still recovers from it is a punish (practice panel).
           if (this.training) markBlocked(attacker);
@@ -1009,7 +1009,7 @@ export class Game {
           audio.ko(); audio.grunt(defender.isPlayer ? 1.1 : 0.85); voice.play(defender.char && defender.char.id, 'ko');
           this.arena.shake(0.6 * this.feel.shake, 0.45 * this.feel.shake);
           this._hitStop = 0.18 * this.feel.hitstop;
-          this.hitfx.spawn('ko', hb.x, hb.y, hb.z, { dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
+          this.hitfx.spawn('ko', hb.x, hb.y, hb.z, { charId: attacker.char && attacker.char.id, dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
           // main: rage / xray / stage-break KO hooks (kept; _spawnImpact dropped —
           // it is now a shim over hitfx.spawn and would double-spawn the KO burst).
           if (this.rage) this.rage.onHitKO(attacker, defender);
@@ -1052,6 +1052,7 @@ export class Game {
             ? (attacker.char.surge?.color ?? attacker.char.colors.trim ?? 0xffffff)
             : undefined;
           this.hitfx.spawn(fxType, hb.x, hb.y, hb.z, {
+            charId: attacker.char && attacker.char.id,
             color: fxColor,
             scale: isGrab ? 1.2 : isHeavy ? 1.1 : 0.9,
             dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1,

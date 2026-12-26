@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-25",
+ "effekseer_wired_mostly_not_firing_on_normal_hits": [
+  {
+   "file": "game/assets/fx/effekseer/ToonHit.efkefc",
+   "id": "toon-hit",
+   "role": "impact/heavy"
+  },
+  {
+   "file": "game/assets/fx/effekseer/Light.efkefc",
+   "id": "light",
+   "role": "heavy/ko/block core flash"
+  },
+  {
+   "file": "game/assets/fx/effekseer/Blow1.efkefc",
+   "id": "blow",
+   "role": "KO blast, kick wind trail (trail has no caller)"
+  },
+  {
+   "file": "game/assets/fx/effekseer/Cure1.efkefc",
+   "id": "cure",
+   "role": "Soul Urge aura"
+  }
+ ],
+ "gap": "game.js normal contact calls hitfx.spawn directly, bypassing integration.js _spawnImpact patch, so Effekseer layer fires only on V-Shift/V-Skill/armor + Soul Urge.",
+ "per_character_examples": {
+  "pantera": {
+   "surge_accent": "0xff2222",
+   "surge_color": "0x8b2bd8",
+   "surge_name": "PANTHER'S WRATH",
+   "trim": "0xcc0000"
+  },
+  "tobi": {
+   "surge_accent": "0xff6a9a",
+   "surge_color": "0xffffff",
+   "surge_name": "LONGLEAP SURGE",
+   "trim": "0xff6a9a"
+  }
+ },
+ "registry": "western-heart actual hit effects, selectable per character",
+ "rule": "Only effects already in the game files. No new procedural effects. Dec25 procedural panel = UNUSED_DO_NOT_USE.",
+ "signed": "Muse Fringe",
+ "unused_in_files": [
+  "game/assets/fx/effekseer/Arrow1.efkefc",
+  "game/assets/fx/effekseer/ToonWater.efkefc",
+  "game/assets/fx/effekseer/16/AlphaBlendTexture01.efkefc",
+  "game/assets/fx/effekseer/16/Curve01.efkefc",
+  "effekseer Texture/Parts library (~90 files, only referenced parts used)",
+  "kick wind trail trailStart/trailStop (no caller)",
+  "nebula dust kind (no caller)"
+ ],
+ "used_on_contact": [
+  {
+   "color": "0xffd76a",
+   "debris": 10,
+   "flash": 0,
+   "id": "hit",
+   "life": 0.26,
+   "ring": false,
+   "source": "game/js/hitfx.js STYLE.hit",
+   "spark": 1.0,
+   "when": "normal landed hit"
+  },
+  {
+   "color": "0xffbe3c",
+   "debris": 14,
+   "flash": 0.1,
+   "id": "heavy",
+   "life": 0.32,
+   "ring": true,
+   "source": "game/js/hitfx.js STYLE.heavy",
+   "spark": 1.35,
+   "when": "knock>=4"
+  },
+  {
+   "color": "0xff4a1e",
+   "debris": 18,
+   "flash": 0.22,
+   "id": "counter",
+   "life": 0.36,
+   "ring": true,
+   "source": "game/js/hitfx.js STYLE.counter",
+   "spark": 1.6,
+   "when": "counter hit"
+  },
+  {
+   "color": "0x9fd8ff",
+   "debris": 6,
+   "flash": 0,
+   "id": "block",
+   "life": 0.2,
+   "ring": false,
+   "source": "game/js/hitfx.js STYLE.block",
+   "spark": 0.65,
+   "when": "blocked"
+  },
+  {
+   "color": "attacker trim (throw path)",
+   "debris": 12,
+   "flash": 0.06,
+   "id": "grab",
+   "life": 0.3,
+   "ring": false,
+   "source": "game/js/hitfx.js STYLE.grab",
+   "spark": 1.2,
+   "when": "grab/throw"
+  },
+  {
+   "color": "0xffe9a8",
+   "debris": 24,
+   "flash": 0.32,
+   "id": "ko",
+   "life": 0.45,
+   "ring": true,
+   "source": "game/js/hitfx.js STYLE.ko",
+   "spark": 2.1,
+   "when": "KO"
+  },
+  {
+   "color": "attacker surge.color ?? trim",
+   "debris": 20,
+   "flash": 0.28,
+   "id": "surge",
+   "life": 0.4,
+   "ring": true,
+   "source": "game/js/hitfx.js STYLE.surge",
+   "spark": 1.8,
+   "when": "surge attack"
+  }
+ ],
+ "procedural_pr2162_registry": "UNUSED_DO_NOT_USE \u2014 owner rejected Dec 25: hand-tooled flat effects not in a match. Superseded by this actual registry.",
+ "selectable": {
+  "contact": "actual HitFX STYLE table (hit/heavy/counter/block/grab/ko/surge)",
+  "effekseerLayer": [
+   "actual",
+   "toon-hit",
+   "light",
+   "blow",
+   "cure",
+   "none"
+  ],
+  "kickTrail": [
+   "blow",
+   "none"
+  ],
+  "persistence": "localStorage wh_hit_effects_actual_v1 per character id",
+  "defaults": "surge color = surge.color ?? trim; grab = trim (Tobi pink 0xff6a9a, Pantera surge 0x8b2bd8 trim 0xcc0000)"
+ },
+ "wiring": "integration.js wraps HitFX.spawn: every normal contact layers WHHitEffects Effekseer kind alongside spark stack; kick trailStart wired on successful kick; game.js passes attacker charId."
+}
