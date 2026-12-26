@@ -54,7 +54,8 @@ Proofs `charger-*.png`. Plate geometry read remains source design.
 Blender Cycles software proof, not in-engine; dynamic-clean stays 19/83 until
 in-engine capture + owner eye verdict per fighter. Bank clips: Dorowani must
 use world-delta retarget, Diablo segment retarget + grounding, Charger
-Bryan/Blanka bank + Dio Akuma baked clips still owed. Dorowani GLB 69.5MB
-(TANGENT added). Weights field+diffusion, not hand-painted.
+Bryan/Blanka bank + Dio Akuma baked clips still owed. Dorowani GLB 38,970,712 B sha256 `2878f90d…42d55c`
+(glTF-Transform quantize + meshopt recompression of the 69.5MB build,
+decode-verified same 1,623,482 verts/1 skin/2 anims/75 nodes). Weights field+diffusion, not hand-painted.
 
 — Muse Cape
