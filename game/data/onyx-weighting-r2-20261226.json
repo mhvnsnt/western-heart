@@ -1,1 +1,30 @@
-{"bindGeometryTouched":false,"date":"2026-12-26","dynamicClean":"19/83","dynamicCleanClaimed":0,"fighter":"bf-onyx","glb":"roster/bf-onyx/attires/attire1/model-rigged.glb","bytes":517976,"sha256":"f1eee6e933bd9f752c43f3127d6e091aa9d293e44391a41e4e352021a9c7182d","method":"segment-distance field k=0.65 island-prior^1.8 + 50x graph diffusion a=0.4, fingers exact, head rigid","strainGuard":{"before":{"p95":1.302,"tris15":778,"tris3":368},"after":{"p95":1.075,"tris15":234,"tris3":62}},"weightGradP95":0.051,"zeroCoreMass":[],"ownerDirection":"Onyx still has skin weighting and bone weighting issues","pr":2197,"proof":"docs/proof/onyx-weighting-r2/","signed":"— Muse Cape"}
+{
+ "bindGeometryTouched": false,
+ "date": "2026-12-26",
+ "dynamicClean": "19/83",
+ "dynamicCleanClaimed": 0,
+ "fighter": "bf-onyx",
+ "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+ "bytes": 513864,
+ "sha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+ "method": "segment-distance field k=0.65 island-prior^1.8 + 50x graph diffusion a=0.4, fingers exact, head rigid",
+ "strainGuard": {
+  "before": {
+   "p95": 1.302,
+   "tris15": 778,
+   "tris3": 368
+  },
+  "after": {
+   "p95": 1.075,
+   "tris15": 234,
+   "tris3": 62
+  }
+ },
+ "weightGradP95": 0.051,
+ "zeroCoreMass": [],
+ "ownerDirection": "Onyx still has skin weighting and bone weighting issues",
+ "pr": 2197,
+ "proof": "docs/proof/onyx-weighting-r2/",
+ "signed": "\u2014 Muse Cape",
+ "supersededBy": "onyx-arms-topology-r4-20261226.json"
+}

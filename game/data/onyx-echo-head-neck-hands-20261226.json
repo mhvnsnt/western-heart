@@ -1,1 +1,39 @@
-{"bindGeometryTouched":false,"date":"2026-12-26","dynamicClean":"19/83","dynamicCleanClaimed":0,"fighters":{"bf-echo":{"bytes":512108,"glb":"roster/bf-echo/attires/attire1/model-rigged.glb","neckMassAfter":528.7,"neckMassBefore":196.7,"sha256":"c8d398bbbe19f834466ca2fe5fcdb4297a2c69430fbc6fe6aeaa21866fae10d3","weightGradP95":0.109,"zeroCoreMass":[]},"bf-onyx":{"bytes":517976,"glb":"roster/bf-onyx/attires/attire1/model-rigged.glb","handMassAfter":{"Left":409.3,"Right":365.0},"handMassBefore":{"Left":455.8,"Right":401.8},"neckMassAfter":486.3,"neckMassBefore":205.0,"sha256":"f1eee6e933bd9f752c43f3127d6e091aa9d293e44391a41e4e352021a9c7182d","supersededBy":"onyx-weighting-r2-20261226.json","weightGradP95":0.051,"zeroCoreMass":[]}},"ownerDirection":"fix head/neck/all, Onyx hand weight/skin, cleaner like previous proof; Onyx head tilt + Echo stretched mouth kept, old cards exact alternates PR #2194","pr":2197,"proof":"docs/proof/onyx-echo-head-neck-hands/","signed":"\u2014 Muse Cape"}
+{
+ "bindGeometryTouched": false,
+ "date": "2026-12-26",
+ "dynamicClean": "19/83",
+ "dynamicCleanClaimed": 0,
+ "fighters": {
+  "bf-echo": {
+   "bytes": 512108,
+   "glb": "roster/bf-echo/attires/attire1/model-rigged.glb",
+   "neckMassAfter": 528.7,
+   "neckMassBefore": 196.7,
+   "sha256": "c8d398bbbe19f834466ca2fe5fcdb4297a2c69430fbc6fe6aeaa21866fae10d3",
+   "weightGradP95": 0.109,
+   "zeroCoreMass": []
+  },
+  "bf-onyx": {
+   "bytes": 513864,
+   "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "handMassAfter": {
+    "Left": 409.3,
+    "Right": 365.0
+   },
+   "handMassBefore": {
+    "Left": 455.8,
+    "Right": 401.8
+   },
+   "neckMassAfter": 486.3,
+   "neckMassBefore": 205.0,
+   "sha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+   "supersededBy": "onyx-arms-topology-r4-20261226.json",
+   "weightGradP95": 0.051,
+   "zeroCoreMass": []
+  }
+ },
+ "ownerDirection": "fix head/neck/all, Onyx hand weight/skin, cleaner like previous proof; Onyx head tilt + Echo stretched mouth kept, old cards exact alternates PR #2194",
+ "pr": 2197,
+ "proof": "docs/proof/onyx-echo-head-neck-hands/",
+ "signed": "\u2014 Muse Cape"
+}
