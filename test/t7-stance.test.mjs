@@ -55,7 +55,10 @@ const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akum
   // jin, aki — Demonio's base Jin (jinrotsm.arc clip 127) and Yukihyo's base Armor King (akirotsm.arc clip 202),
   // 2026-12-04 roster wiring: TKMovesets2 native-pose bakes (#1880) like mrx, without the 0xC8 applier record
   // CLIPS checks (no tool commit in t7_source.applier). Both FK-exact (fk_selfcheck_max_m 0.0).
-  jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)' };
+  jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)',
+  // fen — Okashii's base Feng Wei (fenrotsm.arc clip 123 kjta_kamae01), lane1 Dec 26 baked eyes12 stack:
+  // TKMovesets2 native bake like jin/aki, no 0xC8 applier commit record, FK-exact 0.0.
+  fen: 'Feng kamae, TKMovesets2 native-pose bake (lane1 Dec 26)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
@@ -73,6 +76,8 @@ const WIRED = {
   // 2026-12-04 roster wiring (t7_fighter_wire.py; 741e13540): Yukihyo on Armor King's T7 stance (bound bank
   // 'armorking', FIGHTER_BANK), Demonio on Jin's (canon: Tekken's Jin = DEMONIO).
   yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
+  // 2026-12-26 lane1: Okashii Gyoza on Feng Wei's own T7 stance (baked eyes12 stack)
+  'okashii-gyoza': ['t7_fen', 'fen'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)

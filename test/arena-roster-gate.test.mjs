@@ -91,13 +91,14 @@ test('roster: selectable denominator + rigged/animated proof per entry', () => {
   }
   console.log(`roster: ${FULL_ROSTER.length} entries, selectable ${selectable}/${FULL_ROSTER.length}, ` +
     `rigged+stance-proven ${proven}/${selectable}, named-unproven: ${named.join(',')}`);
-  // 84 entries = 83 fighters + madelyn, the morph/bone/joint/key
-  // test rig (owner 2026-12-22), excluded from moveset/dynamic
-  // denominators; selectable 84/84 unchanged, material stays.
-  assert.equal(FULL_ROSTER.length, 84);
+  // 85 entries = 84 fighters (Okashii Gyoza added Dec 23, baked
+  // perfected Dec 24 owner-approved) + madelyn, the morph/bone/
+  // joint/key test rig (owner 2026-12-22), excluded from moveset/
+  // dynamic denominators; selectable 85/85, material stays.
+  assert.equal(FULL_ROSTER.length, 85);
   assert.equal(FULL_ROSTER.filter((c) => c.testRig).map((c) => c.id).join(','), 'madelyn');
-  assert.equal(selectable, 84);
-  assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/84`); // bf-maime bones 58 measured 2026-12-21
+  assert.equal(selectable, 85);
+  assert.ok(proven >= 82, `rigged+stance proven regressed: ${proven}/85`); // bf-maime bones 58 measured 2026-12-21
 });
 
 test('roster: unrigged models refused at instance creation', () => {

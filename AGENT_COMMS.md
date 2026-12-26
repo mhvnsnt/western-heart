@@ -1,3 +1,5 @@
+PARTIAL: see latest lane entries below — owed items named per entry, no percentage moves without re-gate proof.
+
 # AGENT_COMMS — Western Heart coordination log
 
 Append-only. One entry per landing: date, lane, files, proof, state left behind. Percentages come only from the canonical board (`docs/PROGRESS-BOARD-2026-12-21.md`) with stated denominators. Claim rows live in `BOARD.md`; this log records what landed and what is owed.
@@ -56,3 +58,118 @@ Owner: So Real newest Megami hair seated/clothes fitted/walk = WH main default; 
 
 ## Dec 26, 2026 — Lane 5 Tekken/FightingEngine/SF6/T8 (Muse Fringe)
 #2050 landable parts rebased on current main: Tekken wired 36/50 -> 50/50 (15 alt/template banks, 1,378 moves, 889 clips, 0 skipped, shards verified on main), T8 everything pack (t8-systems + registry 43/22/49), FE pilot/arena/story-ladder wiring from held 0.1.0 (scene/stage schemas audited, no FE story mode claimed, arena modelHeld=false), RETKON rechecked held 0, SF6/T8 held zeros exact, Steam SF6 $19.99 / T8 $23.99 to Jan 4, no buy without money word. Tests 15/15. Doc docs/TEKKEN-FE-SF6-T8-LANE5-DEC26-2026.md. [skip netlify] — Muse Fringe
+## 2026-12-23 roster lane — Okashii rigged/selectable gate CLEAN, Ryusan hierarchy, Megami root cause
+- Okashii Gyoza: Tripo source rigged (53 bones incl 30 fingers, Zui-donor KNN weights), new t7_fen bank from Feng's own T7 graph-clips, roster/select/attires/canon wired, 60Hz gate CLEAN 1/1. Roster 84->85 selectable pending owner eye; clean 19/83 unchanged until re-gate+eye.
+- Ryusan: minimal hierarchy bake non-Hips 46.63%->0%, ankle FAIL gone, residual R knee-back 56 4/36 light. Full bake regressed, rejected.
+- Megami: Jun TTT2 bank frame/twist root cause measured; bank-yaw fixes stance knee/toes, ankle still FAIL, walkFwd missing, textures mesh_3/mesh_12 untextured; newest model/default rides PR #2068, not duplicated.
+- Chatur four arms canon verified front/side/back; R ankle 56 residual. Fingers/collision measured subset in docs/ROSTER-LANE-DEC23.md. Pantera/Purple Rain/Negativo/Burger untouched. [skip netlify], 0 deletions.
+
+## 2026-12-23 21:44 CST — Okashii Gyoza correct model/texture fix (Muse Fringe)
+- OWNER: wrong model showing, good rig/movement, where Tripo model; arms stretch, maybe missing textures.
+- EXACT SHOWING: PR #2092 branch `roster/okashii-gyoza/attires/attire1/model-rigged.glb` blob 2fba7a30 sha256 d937ce44 (not on main). Geometry WAS correct Tripo monk (source main PR #2015 roster/okashii-gyoza/source/okashii-gyoza-tripo.glb, UUID 1eefb80d, base-colour eye-checked sash/dragon pants/wraps/beard); textures broken: rig build dropped interleaved byteStride 32, TEXCOORD garbage, gltfpack baked texture-transform scale 4,105,303 — speckle looked wrong/untextured.
+- FIX: UV rebuilt 0..1, transform stripped, tintStrength 0; same geometry/53 bones/weights/Feng movement untouched. Fixed sha256 7f11d0d3, 29MB uncompressed. Arm weights anatomical; reweight variants measured worse, original kept. Gate: texture 285023/285023 PASS, legs stance/walk/light PASS. Proof panel/closeups/video your_files western-heart-okashii-gyoza-correct-model-dec23-* + proof/okashii-gyoza-correct-dec23/. Record docs/OKASHII-CORRECT-MODEL-DEC23.md. Roster 85 pending owner eye. [skip netlify]
+
+## 2026-12-23 22:25 CST — Okashii Gyoza waist/arm/topology fix (stacked on #2092)
+- OWNER: crushed stomach/waist, bendy Stretch-Armstrong arms across models, fix higher quality no holes/defects topology fully high quality.
+- ROOT CAUSES MEASURED: belly 60% leg-weighted, waist 93% leg-weighted (waist area stance 0.71 of bind); arm skeleton axis y1.42/z0 vs geometry y1.385/z-0.08..-0.11 + KNN-from-Zui weights smoothed 24x; 15,809 seam verts unsynced weights cracking 115-154mm in Feng clips (speckle/holes).
+- FIX: anatomical reweight (belly leg 0%, waist leg 3.4%), skeleton refit to geometry centres, topology repaired 158,666v/285,002t boundary 0 non-manifold 0, UV 0..1. Gate: waist area stance 0.98, crack 0.0mm all clips, arm p95 stance 1.46/elbow130 1.25. Residual heavy waist p95 2.34 sash/back, area preserved.
+- Doc `docs/OKASHII-WAIST-ARM-TOPOLOGY-FIX-DEC23.md`, proof `proof/okashii-waist-arm-fix-dec23/`. In-engine gate owed: fresh checkout execution-risk block, owner fresh yes needed. Counts unchanged pending owner eye. [skip netlify], 0 deletions.
+- CROSS-MODEL: audit roster for leg-weighted waist, off-centre skeleton axis, unsynced seam weights; gate = waist area + crack mm + arm p95.
+
+## 2026-12-24 00:25 CST — Okashii Gyoza clean no-text video (stacked on #2110)
+- OWNER: Gyoza video little holes, looks made of molecules; make clean like source/image (bald bearded heavyset monk, third eye, patterned sash, blue dragon/cloud pants, wraps), resend NO words/text, moving + attacks.
+- ROOT CAUSE EXACT: PR #2110 proof video was point-splat (every 2nd vert, 3x3 dots) + burned-in text; panel flat per-face centroid colour from 1024 downscale = speckle shards. Model itself audited: 158,666v/285,002t welded boundary 0 non-manifold 0, seam crack max 0.0mm posed, UV 0..1, 4K base-colour clean. 6 zero-area fill slivers + 13 isolated verts invisible, kept/closed.
+- FIX: solid per-pixel perspective-correct UV rasterizer, bilinear full 4K texture, smooth normals, z-buffer, 2x SSAA, contact shadow, arena backdrop, NO text in video or panel. 1280x720 30fps 251 frames Feng neutral/walk/dash/sidestep/light/medium/heavy/stance. Model bytes unchanged from #2110, 53 joints Feng bank.
+- Doc `docs/OKASHII-CLEAN-RENDER-DEC24.md`, proof `proof/okashii-clean-dec24/` (mp4/panel/audit). In-engine gate still owed (execution-risk checkout, owner fresh yes). Counts unchanged pending owner eye. [skip netlify], 0 deletions.
+- CROSS-MODEL: never point-splat/flat-centroid proof again; solid textured render is the proof standard.
+
+## 2026-12-24 — Okashii Gyoza baked-in lock + fingers/hands proof (stacked on #2130)
+- OWNER: what is baked into the model so no regress; fingers/hands moving rigged source skeleton proof closeups video.
+- LOCK: `roster/okashii-gyoza/LOCK.json` + gate `tools/gate_okashii_lock.py` (79 checks ALL PASS) + doc `docs/OKASHII-LOCK-DEC24.md`. Model sha256 1af90e50, 158,666v/285,002t, welded boundary/nonmanifold 0, UV 0..1 no transform, 3x4096 PBR, 53 joints incl 30 fingers, waist Hips/Spine dominant, crack 0mm, Feng 161 moves/19 t7_fen clips, capsule collision, selectable tint 0 single clean attire, molecule alternate OFF (was proof renderer only).
+- FINGERS: rigged+weighted, curl test 90deg/phalanx moves 6,519 verts mean 27.9mm, panel/video closeups `proof/okashii-lock-dec24/`. HONEST GAP: t7_fen clips 21 bones ZERO finger channels, fingers ride hands open in game until finger bank wired; hands travel light R1.20m/medium R3.21m/heavy R3.08m.
+- Stack #2092>#2110>#2130>lock, NOT on main yet. [skip netlify], 0 deletions. — Muse Fringe
+
+## 2026-12-24 — Okashii Gyoza face/head twist FIX (stacked on #2134)
+- OWNER 02:04 CST fingers video: face/head twisted/deformed. Blink/talk GNM separate lane.
+- DIAGNOSIS: bind/IBM/pivots exact; shoulder/chest weight leakage into skull/jaw (skull L half LShoulder 12.2% max52%, jaw LSh15-16% vs RSh4.3%, crown Head only 93.5%) sheared by Feng shoulder 15-43deg/Neck22/Head33 rotations.
+- FIX: reweight head/neck column only, skull y>=1.55 rigid Head 100%, jaw follows Head, shoulder strip above jaw height-faded, coincident synced. Geometry/texture/UV/skeleton/clips byte-identical, only JOINTS/WEIGHTS patched, same bytes. Model sha e4f2459f (was 1af90e50). Face stretch p95 0.300->0.219, head 0.319->0.290, waist/arm identical. LOCK.json updated + headfix record.
+- PROOF no words: `proof/okashii-headfix-dec24/panel.png` (before|after front/3-4/side stance/light/walk) + `headfix.mp4` 7s face-tracking. Doc `docs/OKASHII-HEADFIX-DEC24.md`. [skip netlify], 0 deletions. — Muse Fringe
+
+## 2026-12-24 — Okashii blink+talk REBUILD on headfix (PR2139 UNUSED_DO_NOT_USE)
+- OWNER rejected PR2139 (low-quality topology, third eye gone, pre-headfix, flat proof). Law 09:26: lock fix + lock changed-from as UNUSED.
+- UNUSED_DO_NOT_USE: PR2139 model/proof, pre-headfix base 1af90e50 as face base, flat vertex-color owner proof. Recorded in LOCK.json + docs/OKASHII-BLINK-TALK-REBUILD-DEC24.md.
+- REBUILD stacked on PR2140 headfix e4f2459f: skin positions + skull/outside-jaw weights identical to headfix (diff 0.0); third eye REAL GNM geometry (EYE_3/SOCKET_3/LID_3) at measured (-0.001,1.640,0.065); lower blink period 2.0s together peaks 0.60/2.60/4.60/6.60, third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; GNM mouth/teeth/tongue donors, 19 morphs, Jaw bone; fixed weights-accessor count bug (3059=161x19).
+- PROOF approved textured rasterizer from shipped GLB: `proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png` + 8s video + gates.json. Model sha ecc0634c. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes REFIT closeup (rebuild eye seating UNUSED_DO_NOT_USE)
+- OWNER rejected PR2139 (low-quality topology, third eye gone, pre-headfix, flat proof). Law 09:26: lock fix + lock changed-from as UNUSED.
+- UNUSED_DO_NOT_USE: PR2139 model/proof, pre-headfix base 1af90e50 as face base, flat vertex-color owner proof. Recorded in LOCK.json + docs/OKASHII-EYES-REFIT-DEC24.md.
+- REBUILD stacked on PR2140 headfix e4f2459f: skin positions + skull/outside-jaw weights identical to headfix (diff 0.0); third eye REAL GNM geometry (EYE_3/SOCKET_3/LID_3) at measured (-0.001,1.640,0.065); lower blink period 2.0s together peaks 0.60/2.60/4.60/6.60, third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; GNM mouth/teeth/tongue donors, 19 morphs, Jaw bone; fixed weights-accessor count bug (3059=161x19).
+- PROOF approved textured rasterizer from shipped GLB: `proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png` + 8s video + gates.json. Model sha fe56c92c. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes2 + upper lip (PR2144 eye/lip UNUSED_DO_NOT_USE)
+- OWNER: third eye geometry only top half, painted eye showing below; face eyes fitted perfect, lids clean to source skin; top lip flattened/jagged.
+- FIX: third almond geometry fills painted y1.6296..1.6504 top-to-bottom, lid blink covers to bottom, slower delayed timing kept; face lid seat/blink untouched, per-vertex source-texture skin color, rim smoothed; GNM_LIP_UPPER volume roll source lip/skin talk morphs seals aperture at rest, upper teeth/gums back+up.
+- UNUSED_DO_NOT_USE: PR2144 fe56c92c eye/lip. Model ada55b96. Proof proof/okashii-eyes2-lip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes3 exact-texture lids/lip + interior seat (PR2145 eyes2 UNUSED_DO_NOT_USE)
+- OWNER: eyelids hand-tooled procedural over old eyelids/skin, exact source skin/texture onto top lids; lip deformation mouth-open industry standard; third lid exact skin; teeth/tongue/cavity seated attached moving talk/jaw.
+- FIX: GNM_LID_L/R/3 + GNM_LIP_UPPER closest-point barycentric projection onto original headfix surface, source UVs, same baseColor/normal/ORM maps+material as source skin, no COLOR_0/tint (painted-eye verts -> nearest exact source skin texel same island, third lid 100% literal); UV seam split, nonmanifold 0; seat/blink/timing/third-fill/headfix unchanged byte-identical. Interior reseated behind lips (upper Head, lower/tongue Jaw), sock winding fixed, lip volume-roll morphs.
+- UNUSED_DO_NOT_USE: PR2145 ada55b96 vertex-color lids/lip. Model e0c5f092. Proof proof/okashii-eyes3-texlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes4 third-eye recess + rim clean (PR2147 third-eye seating UNUSED_DO_NOT_USE)
+- OWNER 11:09 CST: bottom two perfect do not touch; top eye bulging a little, clipping eyelid edge, little triangles eyelid/eye; push back a little and/or clean, few units.
+- FIX: globe+socket recess 1.4mm center-weighted rim exact, socket rim tuck 0.8, eye top tuck 0.8, lid band +0.8 fwd, closed lid recess 0.8, rim smoothing, 3 coarse forehead verts tucked behind eye top (peaks were skin triangles). Gates: only third assembly + 3 skin verts changed; bottom/lip/teeth/timing/texture identical.
+- UNUSED_DO_NOT_USE: PR2147 e0c5f092 third-eye seating. Model 62918427. Proof proof/okashii-eyes4-recess-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes5 original forehead eyelid line + mouth clean (eyes4 lid UNUSED_DO_NOT_USE)
+- OWNER 11:52 CST: eyelid from original forehead line, line must move, no disconnected procedural lid; bottom two bake perfected; mouth lips/teeth clipping clean talk. 11:53 top eye maybe 3 shades darker, fix first show before darker (darkness unchanged).
+- FIX: skin blink_3 line center y1651.0 down 16.5mm fwd 7.5mm feathered; LID_3 20.8->9.37mm crease backing; bottom eyes array-identical gates; teeth/gums/tongue/sock reseated recessed smoothed, lip edges tucked 2.2mm.
+- UNUSED_DO_NOT_USE: PR2148 62918427 procedural lid + mouth seating. Model 88a3682a. Proof proof/okashii-eyes5-origlid-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes6 teeth/lip collision + single top lip, eyelids baked (eyes5 mouth UNUSED_DO_NOT_USE)
+- OWNER 12:30 CST: top teeth clipping top lip; bake eyelids/colors/blink rates good; two top lips talking, smooth/clean; collision teeth move lip, no clip.
+- FIX: slab was median +0.98/max +6.41mm in front of skin lip; conformed behind skin as inner roll (median -0.46mm), morphs from skin morphs, baked collision rest+8 talk morphs penetration 0, teeth recessed 1.2mm tips below lip. Eyelids/blink/animation/materials array-identical.
+- UNUSED_DO_NOT_USE: PR2150 88a3682a mouth seating only. Model 80c57220. Proof proof/okashii-eyes6-teethlip-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes7 mouth rebuild: teeth clip + aperture triangles (eyes6 mouth UNUSED_DO_NOT_USE)
+- OWNER 12:49 CST: teeth still clipping top lip; top lip stretches triangles aperture line; industry standard no shortcuts.
+- ROOT: centroid-deletion aperture sawtooth (25 boundary verts), amplified transferred morphs stretch AA max1.90, teeth crowns at lip surface specks, prior gate z-footprint only.
+- FIX: lip-loop retopo boundary snapped smooth lines, corrective morphs weld-unified/Laplacian/PBD (AA p99 1.36->1.20), slab replaced GNM_LIP_ROLL exact source texture all-19-morphs, teeth reseated clearance 8.3mm. Eyelids/blink/materials identical. Defect: AA incisor blob residual extreme closeup. Model 458a5479. Proof proof/okashii-eyes7-mouth-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes8: lip weights sensed + third eyelid dome (eyes7 weights/lid UNUSED_DO_NOT_USE)
+- OWNER 13:34 CST screenshots: two top lips, teeth clip, skin/bone weights aperture, sense lip not recolor. Then third eyelid cleanly over eyeball like bottom, no clipping out.
+- ROOT: upper lip Jaw-weighted mean0.81/max0.97 dragged down on jaw open; roll seam proud on skin = second lip; third lid flat crease slit.
+- FIX: weights repainted upper lip 100% Head jaw->0, roll tucked behind skin, teeth sensed vs skin surface, third blink dome over eyeball. Bottom lids untouched. Model 3e3c037e. Proof proof/okashii-eyes8-dec24/. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes9: third-lid clean blink restored on fitted dome + mouth video (eyes8 lid texture UNUSED_DO_NOT_USE)
+- OWNER verdict eyes8: blink/close/color/texturing cleaner before, keep new fitted shape; mouth on video; side mouth actual cavity/sock depth.
+- ROOT: eyes8 skin blink_3 35% exposed fitted dome as light patch + rest-band normals on closed dome + normal-map mottling. Variant renders 35/70/100% measured.
+- FIX: skin blink_3 eyes7 full strength over eyes8 dome, NORMAL morph true dome normals, LID_3 UV exact forehead Jacobian/clean anchor. Mouth/bottom/timing/materials gates identical. Side cavity depth measured 30.9mm lip-to-sock. Model 5acafc19. Proof proof/okashii-eyes9-dec24/ incl no-words mouth/blink video. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes10 mouthline: aperture moved down onto computed source mouth line (eyes9 aperture placement UNUSED_DO_NOT_USE)
+- OWNER 14:48 CST: aperture a few units too high, mouth line not across actual mouth line, three lips from extra aperture; compute where mouth line should be, move aperture down right there on rig/texture/model, no scratch redo.
+- MEASURED: painted line from uncut source skin texture raster y1527.09 center; eyes9 aperture center 1528.95 = +1.86mm too high (+2.60 corners), painted dark line at aperture bottom edge.
+- FIX: dy(x) -1.86 center to -2.70 corners on skin boundary band (UV-compensated, paint spatial), lip roll, teeth/gums/tongue/sock/palate/uvula/pharynx; jaw weights repainted sensing painted line, upper lip jaw 0; offset after 0.00mm, cavity 30.94mm, teeth penetration timeline 0.0mm; lids/third/morphs/materials/animation gates identical. Model b3f9028f. Proof proof/okashii-eyes10-dec24/ incl no-words video. Owner verdict pending. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes11 inner mouth: sock/flap/commissure/dentition/OO cleanup, side cavity hole (eyes10 inner weights UNUSED_DO_NOT_USE)
+- OWNER 16:52 CST eyes10 "way better"; clean inside mouth/lips weighting stretching down covering teeth, industry standard, show after; almost ready to bake everything. Follow-up: side mouth not hole/aperture/cavity/sock, fix actual.
+- MEASURED: sock 100% Jaw (AA upper front dy -5.41mm, OH -6.28mm); 4 aperture-spanning skin tris all +x side 21.6mm2 rigid pink triangle over side teeth (hide-part proof); lower roll corner jaw .80 constant, corner opening AA 8.48mm; lower teeth z50.7, lower gums z56.0 in front of teeth; OO upper drag dy-2.08/dz-0.67.
+- FIX: sock upper Head/lower Jaw y1536-1518 (AA dy -0.23mm); flap tris removed spanning 4->0; commissure anchor corner jaw ->.20/.19/.18/.15 + cheek anchor (corner AA 2.21mm, center 15.24 unchanged); lower teeth +6mm z56.7, gums -1mm z55.0, tongue +4mm tip53.9; OO pucker forward. Aperture 1527.09 offset 0.00, eyes/blink/headfix gates 62/62 identical. Model 2d3191ab. Proof proof/okashii-eyes11-dec24/ incl side rest/AA/OH + no-words video. Owner verdict + in-engine owed before bake. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii eyes12 third-lip part removed, side cavity (eyes11 shelf UNUSED_DO_NOT_USE)
+- OWNER circled screenshot before bake: bottom-lip/third-lip pink shelf rest/AA/OH/side, side aperture not full cut, part remove. Bake paused.
+- DIAGNOSIS hide-part: shelf persisted hiding roll/tongue/sock/gums/lower teeth = inner lower-lip skin, front z69.8, jaw mean 0.53-0.66 stretched diagonal flap; lower roll strip 595 tris front z69.6; tongue tip z53.9.
+- FIX: lower roll removed (557 upper kept); shelf tuck dz-3/dy-0.5 + Jaw repaint mean 0.664->0.897 drops with lower lip; tongue dz-4 tip49.9; upper teeth +1mm. Corner tri removal tested/reverted (holes). Eyes/blink/headfix gates identical. Model 8d74225b. Proof proof/okashii-eyes12-dec24/. Owner verdict + in-engine owed before bake. [skip netlify] — Muse Fringe
+
+## 2026-12-24 — Okashii BAKED perfected + editable registry, full fighting/blinking/talking proof
+- OWNER eyes11 all good bake in, asked editable later teeth reposition: YES. Circled third-lip fixed eyes12 first, bake locks eyes12 hash 8d74225b.
+- BAKE = locked approved default hash, NOT flattened: 20 separate meshes, 54 joints incl Jaw/fingers, 19 morphs, blink_talk editable; registry roster/okashii-gyoza/BAKE-REGISTRY.json bounds/centers/edit procedure; gates 11/11.
+- PROOF proof/okashii-bake-dec24/ full no-words Feng neutral/walk/dash/sidestep/light/medium/heavy + blink/talk continuous, contact+panel. Owner eye + in-engine + merge stack owed. [skip netlify] — Muse Fringe
+
+## 2026-12-25 ~02:00 CST — Lane B Okashii stack + batch merge (Muse Fringe)
+
+PARTIAL: Okashii stack landed via tip PR #2158 retargeted to main (commits #2092,#2110,#2130,#2134,#2140,#2143-#2145,#2147,#2148,#2150-#2158 in order; rejected #2139 excluded, never merged). Gate fixes: roster denominator 84->85 selectable (Okashii added, baked perfected owner-approved Dec 24, editable source, no regress), proof verification manifest `proof/VERIFICATION-OKASHII-STACK-DEC25.md`, AGENT_COMMS append-merge of main+stack. Merge [skip netlify] (before 20:00 CST batch window; Dec 24 prod deploy was #2093 merge 20:22 CST, #2159 skipped). Still owed: owner eye eyes12/full proof, in-engine select/match, dynamic clean re-gate on new denominator (84 fighters + madelyn test rig; clean was 19/83 on main, no move claimed until re-gated), batch PRs #2050/#2063/#2068/#2104/#2128/#2129/#2132/#2136/#2141/#2142/#2146/#2149/#2160 gate/conflict fixes named in lane B report. Signed: Muse Fringe
+
+## Dec 26, 2026 — Lane 1 Megami + Okashii (Muse Fringe)
+Claim + landing: Okashii baked eyes12 stack (#2158, head 66d24fb8, model sha256 8d74225b) rebased onto main a8fbf9d7 (Megami So Real default #2179) as one tree commit, conflicts union-resolved (AGENT_COMMS, movesets index; assets/attires/moveset auto-merged, Megami A2+Flora default + A1+afro alternate preserved, Okashii selectable wired). Gate fixes: chatur-retarget profile list updated to the 7 real profiles (megami/megami-attire1/ryusan/okashii-gyoza/okashii-gyoza-attire1/ryusan-attire1/chatur); PARTIAL declarations on OKASHII-CLEAN-RENDER/LOCK docs. Megami in-engine capture + owner eye, lash/tiger/gauntlet/afro-colour/scalp, Jun clip port, Okashii finger channels 0/19 + mesh self-collision + in-engine capture remain open, named in docs/LANE1-MEGAMI-OKASHII-DEC26.md. Clean stays 19/83 until re-gate + owner eye. [skip netlify] — Muse Fringe

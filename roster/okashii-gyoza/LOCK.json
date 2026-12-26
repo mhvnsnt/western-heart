@@ -1,0 +1,1090 @@
+{
+ "fighter": "okashii-gyoza",
+ "display": "OKASHII GYOZA",
+ "locked": "2026-12-24",
+ "by": "Muse Fringe",
+ "stack": {
+  "pr2092": "822e7979a5c18deeedca3057487f97742a3c2b72",
+  "pr2110": "d6e9c0867b00d22ec48d6a8d6af34329ff72a87b",
+  "pr2130_clean_render": "5cd38ae7a008372807bf90b778659af6ecbf9cc2",
+  "on_main": false,
+  "note": "Model/wiring live on the #2092->#2110->#2130 stack, NOT main (main 02e6847e at audit). Merge stack to make it main."
+ },
+ "model": {
+  "path": "roster/okashii-gyoza/attires/attire1/model-rigged.glb",
+  "bytes": 24807100,
+  "sha256": "e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "git_blob": "updated in headfix PR (see commit)",
+  "meshes": 1,
+  "primitives": 1,
+  "verts": 158666,
+  "tris": 285002,
+  "unique_positions": 142513,
+  "bounds_min": [
+   -0.8414,
+   0.0,
+   -0.2418
+  ],
+  "bounds_max": [
+   0.8414,
+   1.72,
+   0.2418
+  ],
+  "height_m": 1.7200000286102295,
+  "attrs": [
+   "POSITION",
+   "NORMAL",
+   "TEXCOORD_0",
+   "JOINTS_0",
+   "WEIGHTS_0"
+  ],
+  "extensions_used": null,
+  "generator": "glTF-Transform v4.1.1"
+ },
+ "source_tripo": {
+  "path": "roster/okashii-gyoza/source/okashii-gyoza-tripo.glb",
+  "bytes": 22234412,
+  "sha256": "cc0e8304d8a3e3e91e3a3f7af9b6982dfde3614f4ab7b468712520ea3f219d20",
+  "git_blob": "d4387617d557b616afd90e8b3d3cc4a2c63658af",
+  "verts": 975104,
+  "nodes": [
+   "tripo_node_a52df9ff-1ca9-456a-a17c-4e8b040dcda5"
+  ],
+  "materials": [
+   "tripo_material_a52df9ff-1ca9-456a-a17c-4e8b040dcda5"
+  ]
+ },
+ "topology": {
+  "welded_boundary_edges": 0,
+  "welded_nonmanifold_edges": 0,
+  "index_boundary_edges_uv_seams": 31966,
+  "index_nonmanifold_edges": 0,
+  "degenerate_tris": 0,
+  "zero_area_tris": 6,
+  "isolated_verts": 13
+ },
+ "uv": {
+  "min": [
+   0.0,
+   0.0
+  ],
+  "max": [
+   1.0,
+   1.0
+  ],
+  "outside_0_1": 0
+ },
+ "images": [
+  {
+   "name": "Color_a52df9ff-1ca9-456a-a17c-4e8b040dcda5",
+   "mime": "image/jpeg",
+   "bytes": 3959682,
+   "size": [
+    4096,
+    4096
+   ],
+   "sha256": "27197589cd2074ccf93007da6a6a940471286e19a92a8e16cabf88885d42033e"
+  },
+  {
+   "name": "ORM_a52df9ff-1ca9-456a-a17c-4e8b040dcda5",
+   "mime": "image/jpeg",
+   "bytes": 2035576,
+   "size": [
+    4096,
+    4096
+   ],
+   "sha256": "d21eb252cbb16ed42ded9942bacbffd7b97d6d3bed3ffa794557501baa4698c5"
+  },
+  {
+   "name": "NormalGL_a52df9ff-1ca9-456a-a17c-4e8b040dcda5",
+   "mime": "image/png",
+   "bytes": 6495582,
+   "size": [
+    4096,
+    4096
+   ],
+   "sha256": "dbd468279b658225f536ff02c90c6e56d94f288241d255286a73f94072b520f4"
+  }
+ ],
+ "materials": [
+  {
+   "name": "tripo_material_a52df9ff-1ca9-456a-a17c-4e8b040dcda5",
+   "baseColorTexture": {
+    "index": 0,
+    "extensions": {}
+   },
+   "metallicRoughnessTexture": {
+    "index": 2,
+    "extensions": {}
+   },
+   "metallicFactor": null,
+   "roughnessFactor": null,
+   "normalTexture": {
+    "index": 1,
+    "extensions": {}
+   },
+   "emissiveTexture": null,
+   "alphaMode": null,
+   "doubleSided": null,
+   "extensions": []
+  }
+ ],
+ "pbr_resolved": {
+  "baseColorTexture": "Color 4096x4096",
+  "metallicRoughnessTexture": "ORM 4096x4096",
+  "normalTexture": "NormalGL 4096x4096",
+  "texture_transform": "none (stripped; UV 0..1)"
+ },
+ "skeleton": {
+  "joints": 53,
+  "names": [
+   "Hips",
+   "Spine",
+   "Spine1",
+   "Spine2",
+   "Chest",
+   "Neck",
+   "Head",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "LeftHandThumb1",
+   "LeftHandThumb2",
+   "LeftHandThumb3",
+   "LeftHandIndex1",
+   "LeftHandIndex2",
+   "LeftHandIndex3",
+   "LeftHandMiddle1",
+   "LeftHandMiddle2",
+   "LeftHandMiddle3",
+   "LeftHandRing1",
+   "LeftHandRing2",
+   "LeftHandRing3",
+   "LeftHandPinky1",
+   "LeftHandPinky2",
+   "LeftHandPinky3",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase",
+   "RightHandThumb1",
+   "RightHandThumb2",
+   "RightHandThumb3",
+   "RightHandIndex1",
+   "RightHandIndex2",
+   "RightHandIndex3",
+   "RightHandMiddle1",
+   "RightHandMiddle2",
+   "RightHandMiddle3",
+   "RightHandRing1",
+   "RightHandRing2",
+   "RightHandRing3",
+   "RightHandPinky1",
+   "RightHandPinky2",
+   "RightHandPinky3"
+  ],
+  "parents": {
+   "Hips": null,
+   "Spine": "Hips",
+   "Spine1": "Spine",
+   "Spine2": "Spine1",
+   "Chest": "Spine2",
+   "Neck": "Chest",
+   "Head": "Neck",
+   "LeftShoulder": "Chest",
+   "LeftArm": "LeftShoulder",
+   "LeftForeArm": "LeftArm",
+   "LeftHand": "LeftForeArm",
+   "LeftUpLeg": "Hips",
+   "LeftLeg": "LeftUpLeg",
+   "LeftFoot": "LeftLeg",
+   "LeftToeBase": "LeftFoot",
+   "LeftHandThumb1": "LeftHand",
+   "LeftHandThumb2": "LeftHandThumb1",
+   "LeftHandThumb3": "LeftHandThumb2",
+   "LeftHandIndex1": "LeftHand",
+   "LeftHandIndex2": "LeftHandIndex1",
+   "LeftHandIndex3": "LeftHandIndex2",
+   "LeftHandMiddle1": "LeftHand",
+   "LeftHandMiddle2": "LeftHandMiddle1",
+   "LeftHandMiddle3": "LeftHandMiddle2",
+   "LeftHandRing1": "LeftHand",
+   "LeftHandRing2": "LeftHandRing1",
+   "LeftHandRing3": "LeftHandRing2",
+   "LeftHandPinky1": "LeftHand",
+   "LeftHandPinky2": "LeftHandPinky1",
+   "LeftHandPinky3": "LeftHandPinky2",
+   "RightShoulder": "Chest",
+   "RightArm": "RightShoulder",
+   "RightForeArm": "RightArm",
+   "RightHand": "RightForeArm",
+   "RightUpLeg": "Hips",
+   "RightLeg": "RightUpLeg",
+   "RightFoot": "RightLeg",
+   "RightToeBase": "RightFoot",
+   "RightHandThumb1": "RightHand",
+   "RightHandThumb2": "RightHandThumb1",
+   "RightHandThumb3": "RightHandThumb2",
+   "RightHandIndex1": "RightHand",
+   "RightHandIndex2": "RightHandIndex1",
+   "RightHandIndex3": "RightHandIndex2",
+   "RightHandMiddle1": "RightHand",
+   "RightHandMiddle2": "RightHandMiddle1",
+   "RightHandMiddle3": "RightHandMiddle2",
+   "RightHandRing1": "RightHand",
+   "RightHandRing2": "RightHandRing1",
+   "RightHandRing3": "RightHandRing2",
+   "RightHandPinky1": "RightHand",
+   "RightHandPinky2": "RightHandPinky1",
+   "RightHandPinky3": "RightHandPinky2"
+  },
+  "finger_joints": [
+   "LeftHandThumb1",
+   "LeftHandThumb2",
+   "LeftHandThumb3",
+   "LeftHandIndex1",
+   "LeftHandIndex2",
+   "LeftHandIndex3",
+   "LeftHandMiddle1",
+   "LeftHandMiddle2",
+   "LeftHandMiddle3",
+   "LeftHandRing1",
+   "LeftHandRing2",
+   "LeftHandRing3",
+   "LeftHandPinky1",
+   "LeftHandPinky2",
+   "LeftHandPinky3",
+   "RightHandThumb1",
+   "RightHandThumb2",
+   "RightHandThumb3",
+   "RightHandIndex1",
+   "RightHandIndex2",
+   "RightHandIndex3",
+   "RightHandMiddle1",
+   "RightHandMiddle2",
+   "RightHandMiddle3",
+   "RightHandRing1",
+   "RightHandRing2",
+   "RightHandRing3",
+   "RightHandPinky1",
+   "RightHandPinky2",
+   "RightHandPinky3"
+  ],
+  "finger_joint_count": 30,
+  "weight_mass_pct": {
+   "Hips": 8.394,
+   "Spine": 4.746,
+   "Spine1": 4.152,
+   "Spine2": 4.847,
+   "Chest": 5.39,
+   "Neck": 3.877,
+   "Head": 6.803,
+   "LeftShoulder": 2.341,
+   "LeftArm": 2.33,
+   "LeftForeArm": 3.342,
+   "LeftHand": 0.902,
+   "LeftUpLeg": 3.648,
+   "LeftLeg": 7.076,
+   "LeftFoot": 5.951,
+   "LeftToeBase": 1.123,
+   "LeftHandThumb1": 0.085,
+   "LeftHandThumb2": 0.091,
+   "LeftHandThumb3": 0.073,
+   "LeftHandIndex1": 0.148,
+   "LeftHandIndex2": 0.078,
+   "LeftHandIndex3": 0.025,
+   "LeftHandMiddle1": 0.114,
+   "LeftHandMiddle2": 0.048,
+   "LeftHandMiddle3": 0.011,
+   "LeftHandRing1": 0.17,
+   "LeftHandRing2": 0.068,
+   "LeftHandRing3": 0.02,
+   "LeftHandPinky1": 0.165,
+   "LeftHandPinky2": 0.122,
+   "LeftHandPinky3": 0.054,
+   "RightShoulder": 2.043,
+   "RightArm": 2.734,
+   "RightForeArm": 3.653,
+   "RightHand": 0.924,
+   "RightUpLeg": 7.229,
+   "RightLeg": 8.083,
+   "RightFoot": 6.477,
+   "RightToeBase": 1.235,
+   "RightHandThumb1": 0.09,
+   "RightHandThumb2": 0.1,
+   "RightHandThumb3": 0.079,
+   "RightHandIndex1": 0.157,
+   "RightHandIndex2": 0.077,
+   "RightHandIndex3": 0.026,
+   "RightHandMiddle1": 0.133,
+   "RightHandMiddle2": 0.049,
+   "RightHandMiddle3": 0.014,
+   "RightHandRing1": 0.204,
+   "RightHandRing2": 0.077,
+   "RightHandRing3": 0.022,
+   "RightHandPinky1": 0.188,
+   "RightHandPinky2": 0.149,
+   "RightHandPinky3": 0.064
+  },
+  "dominant_verts": {
+   "Hips": 13973,
+   "Spine": 7010,
+   "Spine1": 6633,
+   "Spine2": 7999,
+   "Chest": 7656,
+   "Neck": 7831,
+   "Head": 9814,
+   "LeftShoulder": 3487,
+   "LeftArm": 3665,
+   "LeftForeArm": 5432,
+   "LeftHand": 1850,
+   "LeftUpLeg": 5746,
+   "LeftLeg": 10718,
+   "LeftFoot": 9392,
+   "LeftToeBase": 2248,
+   "LeftHandThumb1": 83,
+   "LeftHandThumb2": 127,
+   "LeftHandThumb3": 156,
+   "LeftHandIndex1": 132,
+   "LeftHandIndex2": 116,
+   "LeftHandIndex3": 38,
+   "LeftHandMiddle1": 182,
+   "LeftHandMiddle2": 101,
+   "LeftHandMiddle3": 0,
+   "LeftHandRing1": 161,
+   "LeftHandRing2": 53,
+   "LeftHandRing3": 0,
+   "LeftHandPinky1": 259,
+   "LeftHandPinky2": 147,
+   "LeftHandPinky3": 136,
+   "RightShoulder": 3149,
+   "RightArm": 4239,
+   "RightForeArm": 5907,
+   "RightHand": 1907,
+   "RightUpLeg": 11209,
+   "RightLeg": 12480,
+   "RightFoot": 10247,
+   "RightToeBase": 2470,
+   "RightHandThumb1": 84,
+   "RightHandThumb2": 149,
+   "RightHandThumb3": 188,
+   "RightHandIndex1": 116,
+   "RightHandIndex2": 82,
+   "RightHandIndex3": 40,
+   "RightHandMiddle1": 172,
+   "RightHandMiddle2": 119,
+   "RightHandMiddle3": 0,
+   "RightHandRing1": 237,
+   "RightHandRing2": 46,
+   "RightHandRing3": 0,
+   "RightHandPinky1": 324,
+   "RightHandPinky2": 197,
+   "RightHandPinky3": 159
+  },
+  "influenced_verts_gt1pct": {
+   "Hips": 21821,
+   "Spine": 22545,
+   "Spine1": 18821,
+   "Spine2": 21508,
+   "Chest": 28427,
+   "Neck": 14195,
+   "Head": 20176,
+   "LeftShoulder": 12592,
+   "LeftArm": 8073,
+   "LeftForeArm": 7594,
+   "LeftHand": 3380,
+   "LeftUpLeg": 12330,
+   "LeftLeg": 23638,
+   "LeftFoot": 14691,
+   "LeftToeBase": 2937,
+   "LeftHandThumb1": 893,
+   "LeftHandThumb2": 587,
+   "LeftHandThumb3": 445,
+   "LeftHandIndex1": 1249,
+   "LeftHandIndex2": 517,
+   "LeftHandIndex3": 158,
+   "LeftHandMiddle1": 857,
+   "LeftHandMiddle2": 308,
+   "LeftHandMiddle3": 73,
+   "LeftHandRing1": 1541,
+   "LeftHandRing2": 465,
+   "LeftHandRing3": 140,
+   "LeftHandPinky1": 1177,
+   "LeftHandPinky2": 812,
+   "LeftHandPinky3": 359,
+   "RightShoulder": 9480,
+   "RightArm": 9183,
+   "RightForeArm": 8002,
+   "RightHand": 3720,
+   "RightUpLeg": 18413,
+   "RightLeg": 26127,
+   "RightFoot": 15969,
+   "RightToeBase": 3205,
+   "RightHandThumb1": 965,
+   "RightHandThumb2": 639,
+   "RightHandThumb3": 470,
+   "RightHandIndex1": 1342,
+   "RightHandIndex2": 527,
+   "RightHandIndex3": 163,
+   "RightHandMiddle1": 1034,
+   "RightHandMiddle2": 313,
+   "RightHandMiddle3": 90,
+   "RightHandRing1": 1724,
+   "RightHandRing2": 539,
+   "RightHandRing3": 150,
+   "RightHandPinky1": 1267,
+   "RightHandPinky2": 968,
+   "RightHandPinky3": 426
+  },
+  "weights_sum_min": 0.9999999548890628,
+  "weights_sum_max": 1.0000000484287739,
+  "zero_weight_verts": 0,
+  "mean_influences_gt1pct": 2.260667061626309
+ },
+ "regions": {
+  "waist_dominant": {
+   "Hips": 0.5685,
+   "Spine": 0.2852,
+   "Spine1": 0.0674,
+   "RightUpLeg": 0.0465,
+   "LeftUpLeg": 0.0324
+  },
+  "left_arm_dominant": {
+   "LeftForeArm": 0.4137,
+   "LeftArm": 0.2791,
+   "LeftHand": 0.1409,
+   "LeftShoulder": 0.028,
+   "LeftHandPinky1": 0.0197,
+   "LeftHandMiddle1": 0.0139
+  }
+ },
+ "clips": {
+  "bank": "t7_fen (Feng Wei T7)",
+  "clip_count": 19,
+  "bones_per_clip": 21,
+  "bones": [
+   "Hips",
+   "Spine",
+   "Chest",
+   "Neck",
+   "Head",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase"
+  ],
+  "finger_bones_in_clips": [],
+  "files": {
+   "t3_backdash.json": {
+    "frames": 35,
+    "sha256": "baaa3cb34dd10a171fe5cc1b3d46894f809ee3c2aa96d05124c9d6998883a304",
+    "bytes": 28091
+   },
+   "t3_block.json": {
+    "frames": 60,
+    "sha256": "f54e92e0fdb233c7bb1f602f89164d1c9a36f759937d1170a0b96e08827c3249",
+    "bytes": 46644
+   },
+   "t3_crouch.json": {
+    "frames": 10,
+    "sha256": "888f23255ab1f9b7ad7ba4cb0f177c54f1d5f8132c164d8d5612032f8d7b538e",
+    "bytes": 9132
+   },
+   "t3_crouch_hold.json": {
+    "frames": 60,
+    "sha256": "02ffaff9be339808d7027f3d5f213d30b9fd9db47b5053fa5b33129eb1f98791",
+    "bytes": 47099
+   },
+   "t3_dash_fwd.json": {
+    "frames": 30,
+    "sha256": "ede2169ec1eb69ba09bc6a8b577ccda31728e88f1a9f37a67d93312a739c80ba",
+    "bytes": 24374
+   },
+   "t3_heavy.json": {
+    "frames": 52,
+    "sha256": "738123ff20eb50bcf58eae0ec9173a69db4cfc2e20fc4ccd8c3c54b6bed63b2d",
+    "bytes": 41143
+   },
+   "t3_hit.json": {
+    "frames": 35,
+    "sha256": "f13109dfe5540712f2c8f3c7880d0a4bbf80ecb1d64f78a60de0a025924426f0",
+    "bytes": 27063
+   },
+   "t3_hit_launch.json": {
+    "frames": 50,
+    "sha256": "9f504e7578705885314fe43bf4560dfe448aa76ea52c9bda1e93008b0d23d8d2",
+    "bytes": 38273
+   },
+   "t3_jump_back.json": {
+    "frames": 50,
+    "sha256": "38c2d396bb067ffc86a5a41ff4a60efaa103bdc926cb88df92a4bbabcc5585e0",
+    "bytes": 37180
+   },
+   "t3_jump_fwd.json": {
+    "frames": 50,
+    "sha256": "13850af84f966654fd5c5ce8f28a00908b33a00a33599b91f93d8a457e414f44",
+    "bytes": 37180
+   },
+   "t3_jump_up.json": {
+    "frames": 50,
+    "sha256": "0613b80a206dc190d35c34c542851e646c6251f4b4b8973ec64896bab11767f9",
+    "bytes": 37180
+   },
+   "t3_ko.json": {
+    "frames": 80,
+    "sha256": "b81ff5d3a63463bb7cddb6286eda685231280b69eee233ba2551a2ab6f5e1ebd",
+    "bytes": 59423
+   },
+   "t3_light.json": {
+    "frames": 39,
+    "sha256": "0e025593ba4f630679feaa1b7549a21ce9cc4a2c3d043229ff20f955ffb8ce50",
+    "bytes": 31397
+   },
+   "t3_medium.json": {
+    "frames": 57,
+    "sha256": "49b3dd6384b7ff46a38f6b8384096e6130fea596b2565d9b7deef2af1821a810",
+    "bytes": 44818
+   },
+   "t3_neutral.json": {
+    "frames": 100,
+    "sha256": "f1168d540bf5caaf7901cd026974bf26bebabf0b7ab22fd36134f029956217bb",
+    "bytes": 78111
+   },
+   "t3_sidestep_a.json": {
+    "frames": 41,
+    "sha256": "057de657c30b840618ad71eb0471524c7dbabebbbcf71042a8b0a0cc1ff68e68",
+    "bytes": 32535
+   },
+   "t3_sidestep_b.json": {
+    "frames": 41,
+    "sha256": "27f53fa929e6d3a2937e485c0a88b6a247a809c750e03fe450984c00948738fa",
+    "bytes": 32633
+   },
+   "t3_walk_back.json": {
+    "frames": 42,
+    "sha256": "438077e62999323a3c24abbac1afe99f2c721a43858c7a3c0e8a834eecbaedd5",
+    "bytes": 33346
+   },
+   "t3_walk_fwd.json": {
+    "frames": 20,
+    "sha256": "7708259cc48badd090cc3550c168f292f3ce3f1442f42535958a0c00afd68fc8",
+    "bytes": 16916
+   }
+  }
+ },
+ "waist_arm_gate": {
+  "source": "proof/okashii-waist-arm-fix-dec23/gate.json (PR #2110)",
+  "crack_max_mm_all_sampled": 0.0,
+  "after_p95": {
+   "neutral": {
+    "arm": 1.459,
+    "waist": 1.345
+   },
+   "walk_fwd": {
+    "arm": 1.464,
+    "waist": 1.573
+   },
+   "light": {
+    "arm": 1.526,
+    "waist": 1.516
+   },
+   "medium": {
+    "arm": 1.568,
+    "waist": 1.866
+   },
+   "heavy": {
+    "arm": 1.469,
+    "waist": 2.342
+   }
+  },
+  "waist_area_ratio_after": {
+   "neutral": [
+    0.978,
+    0.985
+   ],
+   "walk_fwd": [
+    0.928,
+    0.945
+   ],
+   "light": [
+    0.938,
+    0.98
+   ],
+   "medium": [
+    0.863,
+    0.991
+   ],
+   "heavy": [
+    0.916,
+    0.996
+   ]
+  },
+  "residual": "heavy/medium waist p95 2.34/1.87 in extreme spin frames (sash/back waist); area 0.86-1.00, no crush, crack 0"
+ },
+ "feng_moves": {
+  "base": "Feng Wei",
+  "t7_code": "fen",
+  "moveset": "game/assets/movesets/okashii-gyoza.json",
+  "moves": 161,
+  "t8_moves_frame_only": 149,
+  "t7_graph_moves": 2293,
+  "t7_baked_clips": 629,
+  "t3_bank": "game/assets/anim/t3/t7_fen/ 19 clips (neutral/walk/dash/sidestep/crouch/block/light/medium/heavy/hit/launch/ko/jumps/backdash)",
+  "fen_pack": "game/assets/anim/t7/fen/moves.pack.json blob 89631432331a552dd5fa9a532eac8277ada8d382",
+  "bank_yaw": "-90 deg for feng bank (t3anims.js), t7_fen stance bank direct"
+ },
+ "fingers_hands": {
+  "rigged": true,
+  "finger_joints": 30,
+  "per_hand": "Thumb/Index/Middle/Ring/Pinky x3 phalanges, parented to LeftHand/RightHand",
+  "curl_test_deg_per_phalanx": {
+   "30": {
+    "moved_verts_gt1mm": 6003,
+    "mean_disp_mm": 12.4
+   },
+   "60": {
+    "moved_verts_gt1mm": 6299,
+    "mean_disp_mm": 22.0
+   },
+   "90": {
+    "moved_verts_gt1mm": 6519,
+    "mean_disp_mm": 27.9
+   }
+  },
+  "hand_travel_m_path": {
+   "neutral": {
+    "Left": {
+     "path_m": 0.134,
+     "span_m": [
+      0.007000000216066837,
+      0.06199999898672104,
+      0.01600000075995922
+     ]
+    },
+    "Right": {
+     "path_m": 0.154,
+     "span_m": [
+      0.01899999938905239,
+      0.06700000166893005,
+      0.02199999988079071
+     ]
+    }
+   },
+   "light": {
+    "Left": {
+     "path_m": 2.185,
+     "span_m": [
+      0.7170000076293945,
+      0.30300000309944153,
+      0.7409999966621399
+     ]
+    },
+    "Right": {
+     "path_m": 1.203,
+     "span_m": [
+      0.7590000033378601,
+      0.14100000262260437,
+      0.20600000023841858
+     ]
+    }
+   },
+   "medium": {
+    "Left": {
+     "path_m": 3.786,
+     "span_m": [
+      1.1109999418258667,
+      0.550000011920929,
+      1.0460000038146973
+     ]
+    },
+    "Right": {
+     "path_m": 3.209,
+     "span_m": [
+      1.190999984741211,
+      0.328000009059906,
+      0.7149999737739563
+     ]
+    }
+   },
+   "heavy": {
+    "Left": {
+     "path_m": 3.278,
+     "span_m": [
+      0.7630000114440918,
+      0.675000011920929,
+      0.8600000143051147
+     ]
+    },
+    "Right": {
+     "path_m": 3.076,
+     "span_m": [
+      0.5059999823570251,
+      0.5899999737739563,
+      0.8370000123977661
+     ]
+    }
+   },
+   "walk_fwd": {
+    "Left": {
+     "path_m": 0.645,
+     "span_m": [
+      0.5989999771118164,
+      0.05299999937415123,
+      0.05900000035762787
+     ]
+    },
+    "Right": {
+     "path_m": 0.654,
+     "span_m": [
+      0.5960000157356262,
+      0.05400000140070915,
+      0.08299999684095383
+     ]
+    }
+   }
+  },
+  "honest_gap": "Feng t7_fen clips carry 21 bones and ZERO finger channels: fingers are rigged+weighted and curl cleanly when driven (proof panel/video), but in game they ride the hands in bind open pose until a finger-channel bank is wired. Hands themselves move fully (light R hand path 1.20m, medium 3.21m, heavy 3.08m)."
+ },
+ "collision": {
+  "type": "capsule hit/hurt + pushbox (game standard, not mesh self-collision)",
+  "hurtbox": "14 capsules over live posed bones (game/js/hitbox.js HURT_SEGMENTS: head/chest/abdomen/pelvis/upper+fore arms/thighs/shins/feet, r 0.13-0.34); all segment bones exist in this rig, no fallback",
+  "hitbox": "weapon limb segment elbow->fist / knee->foot swept + travel segment, LIMB_RADIUS strike 0.22 / grab 0.95",
+  "pushbox": "ground cylinder minDist 1.45, airborne 0.55, off over waist 0.85 (fighter.js)"
+ },
+ "select_default_clean": {
+  "selectable": true,
+  "roster": "game/js/roster-full.js id okashii-gyoza, base Feng Wei, tintStrength 0 (true Tripo colours)",
+  "attire": "single default ATTIRE 1 THIRD-EYE MONK (TRIPO), no alternate attire",
+  "model_url": "../roster/okashii-gyoza/attires/attire1/model-rigged.glb (assets.js, both okashii-gyoza and -attire1 keys)",
+  "molecule_alternate": "OFF / does not exist: molecule look was the old point-splat proof renderer, never a model or in-game mode; shipped render is solid textured mesh",
+  "canon_sizing": "Feng Wei 172cm"
+ },
+ "proof": {
+  "clean_video": "proof/okashii-clean-dec24/proof.mp4 sha256 cf2f49f57568c9fc8878d55d516d4d22e88391389e9e941358cbf4fc07e5ffc2",
+  "clean_panel": "proof/okashii-clean-dec24/panel.png sha256 98a0a3899c9047cbad743a3c55db3f11f3f51a424c887de53421f9e4d61bd1cd",
+  "fingers_panel": "proof/okashii-lock-dec24/fingers-panel.png sha256 09217cf4fbaf6b80069c21824538297fc52c17206bfe78ef3d087195f731736a",
+  "fingers_video": "proof/okashii-lock-dec24/fingers.mp4 sha256 84c36f21f0b55b0968636980f3bfe90957f2282e4c89f3ac2bf10a9d6010ce28",
+  "headfix_panel": "proof/okashii-headfix-dec24/panel.png sha256 3d38863373268b2429f164f13112f6d54abb30db944ef82e6d4166b0fcd330c5",
+  "headfix_video": "proof/okashii-headfix-dec24/headfix.mp4 sha256 dbf8374d0b622567999d43b71571f3ae40d8cbd1517fe6d34403522e35b3decb"
+ },
+ "gate": "tools/gate_okashii_lock.py \u2014 run before/after any model, clip or wiring change; any FAIL = regression, do not ship",
+ "do_not_regress": [
+  "never gltfpack/repack without re-verifying UV 0..1 + no KHR_texture_transform",
+  "never point-splat/flat-centroid proof renders (molecule holes)",
+  "never drop finger joints or reweight waist to legs",
+  "tintStrength stays 0",
+  "single clean attire stays default",
+  "never reintroduce shoulder/chest weight above the jaw (head twist, Dec24)",
+  "never build face/blink/talk on pre-headfix base 1af90e50 (UNUSED_DO_NOT_USE Dec24)",
+  "third eye is real geometry with own slower delayed blink; never let it disappear (Dec24)",
+  "PR2139 UNUSED_DO_NOT_USE, never merge (owner rejected Dec24)",
+  "third eye geometry must fill full painted extent top-to-bottom (Dec24)",
+  "lids colored from source texture skin, never flat donor color (Dec24)",
+  "upper lip volume roll locked; never flat jagged aperture lip (Dec24)",
+  "lids/lip exact source texture via surface projection + source UVs/maps, never per-vertex color (Dec24)",
+  "painted iris/sclera under lid is not skin: relocate to nearest exact source skin texel (Dec24)",
+  "teeth/tongue/cavity seated behind lips, upper skull lower jaw, visible mouth-open (Dec24)",
+  "bottom two eyes perfect Dec24, never touch in third-eye fixes",
+  "third eye recess few units center-weighted, rim seat exact, clean junction triangles (Dec24)",
+  "bottom two eyes PERFECTED BAKED Dec24, array-identical, never touch",
+  "third-eye lid is original forehead skin line moving (skin blink_3), procedural lid backing only, never disconnected oval (Dec24)",
+  "top eye maybe 3 shades darker: show before darker, owner decides (Dec24)",
+  "eyelids, eyelid colors and blink rates BAKED GOOD Dec24 12:30 CST, array-identical, never touch",
+  "single top lip: lip roll behind skin lip surface, morphs move with skin, never slab in front of skin (Dec24)",
+  "teeth-lip collision baked rest+talk morphs: lip moved by teeth, teeth never clip through lip (Dec24)",
+  "aperture boundary stays on smooth lip lines; talk morphs stretch-limited, jaw opens mouth upper lip translates modestly (Dec24)",
+  "lip roll moves with all skin morphs/weights exactly; no slab in front of skin, no atlas-interpolation UV stripe (Dec24)",
+  "teeth front stays behind lip line with clearance, tips below lip line, tongue/sock behind teeth (Dec24)",
+  "upper lip 100% Head, Jaw weight only below mouth line smooth falloff (Dec24)",
+  "lip-roll outer seam tucked behind skin, never proud double surface (Dec24)",
+  "third eyelid closed = dome shell over whole eyeball, no eyeball clip-out (Dec24)",
+  "third eyelid closed = eyes7 clean skin crease over eyes8 fitted dome, never exposed light patch (Dec24)",
+  "skin blink_3 full strength, never softened to expose dome (Dec24)",
+  "closed dome normals = true dome normals via NORMAL morph, never rest-band normals (Dec24)",
+  "mouth aperture center sits ON computed source painted mouth line (y1527.09 center), never above it (Dec24)",
+  "painted mouth line must coincide with aperture, never visible as extra line at aperture edge / three lips (Dec24)",
+  "jaw weights sense painted mouth line: upper lip 100% Head above line (Dec24)",
+  "mouth sock upper Head / lower Jaw, never 100% Jaw (Dec24)",
+  "no aperture-spanning skin tris; aperture cut complete both sides (Dec24)",
+  "commissure anchored: lower roll/cheek jaw tapers to corner, corner opening tapers (Dec24)",
+  "lower gums behind lower teeth front, lower teeth ~5mm behind upper (Dec24)",
+  "no lower lip-roll strip below painted line; upper inner roll only (Dec24)",
+  "inner lower-lip shelf full Jaw weight, never partial-Jaw diagonal flap (Dec24)",
+  "tongue tip behind lower teeth z<=50, never filling aperture shelf (Dec24)",
+  "bake = locked hash + editable separate parts, never flatten/merge teeth/eyes/lids into skin (Dec24)",
+  "teeth reposition = separate mesh offset + gates + owner eye + new lock, old UNUSED after approval (Dec24)"
+ ],
+ "headfix_dec24": {
+  "owner": "Dec 24 02:04 CST fingers video: face/head getting twisted/deformed from source fix",
+  "diagnosis": "Bind pose identity, IBM exact, Neck pivot y1.46 / Head y1.54 sane - NOT joint orientation. Cause: shoulder/chest weight leakage into skull/jaw (skull left half mean LeftShoulder 12.2% max 52%, right half RightShoulder 8.6%, jaw band LSh 15-16% vs RSh 4.3%, face-front Chest 8.2%, crown y>=1.55 Head only 93.5% with 6.5% shoulders). Feng clips rotate shoulders 15-43deg, Neck ~22deg, Head ~33deg, so leaked verts shear the face asymmetrically.",
+  "fix": "Reweight only head/neck column (Head+Neck>=0.10, height-faded strip 1.43-1.49): skull y>=1.55 rigid Head 100%, Head share smoothstep 1.42-1.54 on z-adjusted height (jaw/beard follow Head, back neck follows Neck), Chest faded above neck base, shoulder leakage stripped above jaw, 3 Laplacian smooth iters, coincident verts synced. Geometry/textures/UV/skeleton/clips byte-identical; only JOINTS_0/WEIGHTS_0 accessors patched in place, same 24,807,100 bytes.",
+  "model_sha256_before": "1af90e50d420068cb1e8790e382affdafa31e26058e12664b2d1591cc589e3ec",
+  "model_sha256_after": "e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "leakage_after": {
+   "y>=1.55": {
+    "Head": 1.0,
+    "LeftShoulder": 0.0,
+    "RightShoulder": 0.0
+   },
+   "y>=1.50": {
+    "Head": 0.9057,
+    "LeftShoulder": 0.0093,
+    "RightShoulder": 0.0022
+   }
+  },
+  "stretch_p95_logdev_mean_7clips": {
+   "before": {
+    "head": 0.319,
+    "face": 0.3,
+    "neck_central": 0.35,
+    "trap": 0.408,
+    "waist": 0.596,
+    "armL": 0.417
+   },
+   "after": {
+    "head": 0.29,
+    "face": 0.219,
+    "neck_central": 0.381,
+    "trap": 0.516,
+    "waist": 0.596,
+    "armL": 0.417
+   },
+   "note": "waist/arm identical (unchanged weights); trap/neck boundary stretch up modestly where shoulder blend was removed above jaw - eye-checked clean, no crack/sash pull in panel/video"
+  },
+  "proof": {
+   "panel": "proof/okashii-headfix-dec24/panel.png sha256 3d38863373268b2429f164f13112f6d54abb30db944ef82e6d4166b0fcd330c5",
+   "video": "proof/okashii-headfix-dec24/headfix.mp4 sha256 dbf8374d0b622567999d43b71571f3ae40d8cbd1517fe6d34403522e35b3decb"
+  }
+ },
+ "blink_talk_rebuild_dec24": {
+  "base": "PR2140 headfix model sha256 e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "model_sha256": "ecc0634c1dc4f598b9dd673bee5688f38c2dd69ac3745e59246c3b3093d82cc2",
+  "model_bytes": 35079360,
+  "third_eye": "real GNM geometry GNM_EYE_3/SOCKET_3/LID_3 at (-0.001,1.640,0.065), blink_3 morph",
+  "timing": "lower period 2.0s peaks 0.60/2.60/4.60/6.60 together; third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; 8s blink_talk clip",
+  "gates": "skull/outside-jaw weights identical to headfix (diff 0.0), boundary delta +89 aperture edges, nonmanifold 0, weights accessor 3059=161x19",
+  "proof": {
+   "strip": "proof/okashii-blink-talk-rebuild-dec24/frame_strip_timing.png sha256 9d21045e520177a2900087755d41f5a25960d12c7479fc8a5addf1b9cf21760f",
+   "video": "proof/okashii-blink-talk-rebuild-dec24/okashii_blink_talk_rebuild.mp4 sha256 9b3923e0bfc65b53719eedcd7ec7216249ddef83449f064ecd3a5a7a63f45148"
+  },
+  "owner_verdict": "pending"
+ },
+ "UNUSED_DO_NOT_USE": [
+  {
+   "what": "PR #2139 lane/okashii-face-gnm-20261224 blink/talk model+proof",
+   "why": "owner REJECTED Dec24: low-quality topology, third eye disappeared, pre-headfix base, flat vertex-color proof",
+   "locked": "2026-12-24 by blink/talk rebuild on headfix"
+  },
+  {
+   "what": "pre-headfix base model sha256 1af90e50d420068cb1e8790e382affdafa31e26058e12664b2d1591cc589e3ec as face base",
+   "why": "superseded by approved headfix e4f2459f (PR2140)",
+   "locked": "2026-12-24"
+  },
+  {
+   "what": "flat vertex-color proof renderer for owner proof",
+   "why": "erased painted third eye; approved textured rasterizer only",
+   "locked": "2026-12-24"
+  },
+  {
+   "what": "PR #2144 model fe56c92c third-eye globe/lid + flat jagged top lip",
+   "why": "owner Dec24: third eye only top half, painted eye below; lids wrong skin color; top lip flattened jagged",
+   "locked": "2026-12-24 eyes2/lip"
+  },
+  {
+   "what": "PR #2145 eyes2 model ada55b96 per-vertex-color lids/lip + deep interior seat",
+   "why": "owner Dec24: lids hand-tooled procedural over old eyelids/skin, wants exact source skin texture; teeth/tongue/cavity must seat/move correctly",
+   "locked": "2026-12-24 eyes3 tex lid"
+  },
+  {
+   "what": "PR #2147 eyes3 e0c5f092 third-eye seating",
+   "why": "owner Dec24 11:09 CST: top eye bulging a little, clipping eyelid edge, little mesh triangles where eyelid meets eye; bottom two perfect do not touch",
+   "locked": "2026-12-24 eyes4 recess"
+  },
+  {
+   "what": "PR #2148 eyes4 62918427 third-eye procedural lid + mouth seating",
+   "why": "owner Dec24 11:52 CST: procedural eyelid disconnected, original forehead eyelid line not moving; mouth lips/teeth clipping",
+   "locked": "2026-12-24 eyes5 original-lid"
+  },
+  {
+   "what": "PR #2150 eyes5 88a3682a mouth lip slab/teeth seating (eyelids/blink kept baked)",
+   "why": "owner Dec24 12:30 CST: top teeth clipping through top lip, two top lips when talking",
+   "locked": "2026-12-24 eyes6 teeth-lip collision"
+  },
+  {
+   "what": "PR #2151 eyes6 80c57220 mouth slab/teeth seating (eyelids/blink kept baked)",
+   "why": "owner Dec24 12:49 CST: teeth still clipping top lip, top lip stretches triangles aperture line, fix industry no shortcuts",
+   "locked": "2026-12-24 eyes7 mouth rebuild"
+  },
+  {
+   "what": "PR #2152 eyes7 mouth skin weights (upper lip Jaw-weighted) + proud lip-roll seam + flat third-lid crease",
+   "why": "owner Dec24 13:34 CST screenshots two top lips teeth clip weights; then third eyelid cleanly over eyeball like bottom no clipping out",
+   "locked": "2026-12-24 eyes8 weights/lid dome"
+  },
+  {
+   "what": "PR #2153 eyes8 third-lid closed texture presentation: skin blink_3 softened 35% + rest-band normals on closed dome + old LID_3 UV anchor",
+   "why": "owner Dec24 verdict: eyelid blink/close/color/texturing cleaner before, keep new fitted shape, restore clean blink texture; eyes8 closed dome read light messed-up patch",
+   "locked": "2026-12-24 eyes9 clean blink on fitted dome"
+  },
+  {
+   "what": "PR #2154 eyes9 mouth aperture placement: aperture center +1.86mm above source painted mouth line (corners +2.60mm), painted line at aperture bottom edge",
+   "why": "owner Dec24 14:48 CST: aperture too high, mouth line not across actual mouth line, three lips from extra aperture; compute source mouth line and move aperture down onto it",
+   "locked": "2026-12-24 eyes10 aperture center on computed painted line offset 0.00mm"
+  },
+  {
+   "what": "PR #2155 eyes10 inner-mouth weights: mouth sock 100% Jaw all verts, lower roll corner jaw .80/.75/.70/.60 constant across x, cheek skin jaw to .98 lip band",
+   "why": "owner Dec24 16:52 CST: inside mouth/lips skin+bone weighting stretching down covering teeth when talks; side mouth not hole/cavity/sock",
+   "locked": "2026-12-24 eyes11 sock upper Head/lower Jaw, commissure anchored"
+  },
+  {
+   "what": "eyes10 aperture flap skin tris 165610/165616/165617/165619 (+x side, 21.6mm2) + lower dentition seating (lower teeth z50.7, lower gums z56.0 in front of teeth) + OO morph upper drag dy-2.08/dz-0.67",
+   "why": "flap stretched as rigid pink triangle covering side teeth, side opening filled by gum/roll shelf, OO covered teeth",
+   "locked": "2026-12-24 eyes11 flap removed spanning 0, dentition reseated, OO pucker forward"
+  },
+  {
+   "what": "eyes11 lower lip-roll strip (595 tris below y1527.09) + inner lower-lip skin shelf partial-Jaw weights (mean 0.53-0.66, front z69.8) + tongue seating tip z53.9",
+   "why": "owner circled Dec24 before bake: bottom lip third-lip pink shelf rest/AA/OH/side, side aperture not full cut, part remove",
+   "locked": "2026-12-24 eyes12 lower roll removed, shelf full-Jaw + tucked, tongue recessed"
+  }
+ ],
+ "eyes_refit_dec24": {
+  "base": "PR2140 headfix model sha256 e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+  "model_sha256": "fe56c92cc3d1fc9ec9b11a4c2174ceb9f9096728ebf140860a45fb63bde1ec8d",
+  "model_bytes": 34965944,
+  "third_eye": "real GNM geometry GNM_EYE_3/SOCKET_3/LID_3 at (-0.001,1.640,0.065), blink_3 morph",
+  "timing": "lower period 2.0s peaks 0.60/2.60/4.60/6.60 together; third period 4.0s (2.0x) peaks 1.05/5.05 delay 0.45s slower; 8s blink_talk clip",
+  "gates": "skull/outside-jaw weights identical to headfix (diff 0.0), boundary delta +89 aperture edges, nonmanifold 0, weights accessor 3059=161x19",
+  "proof": {
+   "strip": "proof/okashii-eyes-refit-dec24/frame_strip_timing.png sha256 56d50705824accd601a3054cfa2a89cee7ef7a12d97aa214f69fd8bbbb80543d",
+   "video": "proof/okashii-eyes-refit-dec24/okashii_eyes_refit.mp4 sha256 6b1ca26687c5afcc982bba8d56fdc00ae6f9b4d6f2bb1565371ccec0541f747a"
+  },
+  "owner_verdict": "pending"
+ },
+ "eyes2_lip_dec24": {
+  "model_sha256": "ada55b960e9134c33711373fdcffed28545949df227ca9fecc7fd46310e00f8e",
+  "model_bytes": 35508724,
+  "third_eye": "full-fill almond y1.6296..1.6504 = painted extent; lid blinked bottom 1.6296; timing 4.0s delay0.45",
+  "face_lids": "seat/blink untouched; per-vertex source-texture skin color",
+  "upper_lip": "GNM_LIP_UPPER volume roll +2.3mm source lip/skin, talk morphs, seals aperture at rest",
+  "proof": "proof/okashii-eyes2-lip-dec24/ closeups+strip+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes3_texlid_dec24": {
+  "model_sha256": "e0c5f092c929379ff3dd873710ca23b87e92897064965ea2e4c4cc50ae20276d",
+  "model_bytes": 35483284,
+  "lids_lip": "exact source texture: closest-point barycentric projection onto original headfix surface, source UVs, same baseColor/normal/ORM maps+material as source skin, no COLOR_0/tint; painted-eye/mouth-paint verts relocated to nearest exact source skin texel same island (third lid 100% literal)",
+  "interior": "teeth/tongue/cavity reseated behind lips; upper teeth/gums/palate Head, lower teeth/gums/tongue/sock Jaw; sock winding fixed",
+  "lip_morphs": "volume-roll (tuck+roll+top compression), stretch p99 AA1.25 OH1.20 OO1.22",
+  "unchanged": "lid/lip rest seat, blink morphs, timing lower2.0s third4.0s delay0.45, third fill y1.6296-1.6504, headfix skin pos/weights",
+  "proof": "proof/okashii-eyes3-texlid-dec24/ closeups+strip+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes4_recess_dec24": {
+  "model_sha256": "62918427e0535fef88b8a07dbcb027d52045f5f310413a6e2598dc938344d80f",
+  "model_bytes": 35483288,
+  "fix": "third eye only: globe+socket center-weighted recess 1.4mm (rim seat exact), socket rim tuck 0.8mm, eye top rim tuck 0.8mm, lid lower band +0.8mm fwd, closed lid recess 0.8mm, rim-band smoothing, 3 coarse forehead skin verts tucked z-2.0/y+0.3mm behind eye top (triangle peaks gone)",
+  "unchanged": "bottom two eyes perfect untouched, lip/teeth/tongue/cavity, exact source texture lids, timing lower2.0s third4.0s delay0.45, materials/animation identical (gates.json)",
+  "proof": "proof/okashii-eyes4-recess-dec24/ before-after strip+zoom+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes5_origlid_dec24": {
+  "model_sha256": "88a3682a1d2dff089e22d2bba67b5f2c43c64dab554a31e224df9daa83879ae7",
+  "model_bytes": 37387260,
+  "fix": "original forehead skin blink_3 morph: eyelid line center y1651.0 travels down 16.5mm fwd 7.5mm over globe feathered brow/sides; LID_3 compressed 20.8->9.37mm crease backing only; mouth teeth/gums/tongue/sock reseated recessed smoothed darkened, lip slab edges tucked 2.2mm, no teeth peek/clip rest",
+  "unchanged": "bottom two eyes PERFECTED BAKED array-identical (gates bottom_all_identical), skin rest identical, timing lower2.0s third4.0s delay0.45, materials/animation identical, top-eye darkness unchanged show-before-darker",
+  "proof": "proof/okashii-eyes5-origlid-dec24/ panel+before-after+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes6_teethlip_dec24": {
+  "model_sha256": "80c572205f4470b713952ace4e65759d8904e563cd859d24a110c817b414cc8c",
+  "model_bytes": 37387364,
+  "fix": "single top lip: GNM_LIP_UPPER slab (was median +0.98/max +6.41mm in front of skin = two top lips) conformed behind skin lip as inner roll, bottom rim teeth_front+1.1mm contact; lip morphs resampled from skin morphs; baked teeth collision rest+all talk morphs (MM 104 verts pushed max1.11mm, penetration 0 all poses); teeth/gums recessed 1.2mm lowered 0.3mm tips show below lip never through",
+  "unchanged": "eyelids/colors/blink BAKED GOOD owner Dec24 12:30 CST: EYE/SOCKET/LID L+R+3, skin blink_L/R/3, animation lower2.0s third4.0s delay0.45, materials array-identical gates eyelids_all_identical",
+  "proof": "proof/okashii-eyes6-teethlip-dec24/ before-after+panel+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes7_mouth_dec24": {
+  "model_sha256": "458a54798a0c5d8aa2f3c9329175ad4b521409464f0731f79ecb5325a39bacb9",
+  "model_bytes": 38099728,
+  "fix": "lip-loop retopo: aperture boundary snapped to smooth lip lines (25 welded verts, max2.74mm), boundary morphs chain-smoothed; corrective talk morphs weld-unified+Laplacian+PBD stretch-limited (AA p99 1.36->1.20 max1.90->1.32, OH p99 1.61->1.26), AA/OH upper-lip lift capped jaw opens; GNM_LIP_UPPER slab replaced GNM_LIP_ROLL upper+lower lip-loop strip exact source texture face-island UV, all 19 skin morphs+skin weights; teeth arch recentered/flattened front z61.9 clearance8.3mm behind lip line tips1526.2, tongue/sock recessed darkened",
+  "unchanged": "eyelids/colors/blink BAKED GOOD: EYE/SOCKET/LID L+R+3, skin blink_L/R/3, materials array-identical; timing lower2.0s third4.0s delay0.45",
+  "defects": "AA/OH extreme closeup one incisor white blob above aperture residual; lower pink inner strip; interior low-poly jagged extreme closeup; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes7-mouth-dec24/ before-after+closeup+panel+video+gates",
+  "owner_verdict": "pending"
+ },
+ "eyes8_mouth_lid_dec24": {
+  "model_sha256": "3e3c037e6ff5a55fc36a5712e1e58e72ddda7956153d199dc3eea7e8b47ceb3b",
+  "model_bytes": 38105684,
+  "fix": "mouth skin weights repainted sensing mouth line: upper lip Jaw max0.97->0.0 100% Head, Jaw below line smoothstep, 558 verts; lip-roll outer rows tucked 2.8mm behind skin (was proud band=two lips); teeth sensed vs skin z(x,y) clamp rule, no recolor; third eyelid blink_3 dome shell over eyeball disc expanded forehead+1mm, skin blink_3 35%, timing unchanged",
+  "unchanged": "bottom eyelids/colors/blink baked perfected untouched; third rest band unchanged",
+  "defects": "closed third lid lighter patch extreme closeup; interior jagged extreme; rest teeth sliver; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes8-dec24/ before-after+closeup+strip",
+  "owner_verdict": "pending"
+ },
+ "eyes9_lidtex_dec24": {
+  "model_sha256": "5acafc1949e1d0abfddda45a8b76b36240818f41672033e6797bb725223446a0",
+  "model_bytes": 38125140,
+  "fix": "third eyelid clean blink restored on eyes8 fitted dome: skin blink_3 restored eyes7 full strength (eyes8 35% exposed light patch), blink_3 NORMAL morph to true closed-dome normals (was rest-band normals mean25.8deg/p90 58deg off), LID_3 UV remapped exact forehead-skin Jacobian anchored clean forehead patch (lid color 191,130,95.6 vs forehead field 189.8,130.8,96.5, normal-map G std 9.3->3.2); side mouth cavity measured real depth lip z70.2/teeth z61.9/sock front z39.3 back z-6.9, no geometry change; mouth video proof",
+  "unchanged": "dome shape/fit positions, mouth weights/roll/teeth/sock, bottom eyelids baked perfected, timing lower2.0s/third4.0s delay0.45s, materials, animation - gates array-identical vs eyes8 except skin blink_3 + lid3 UV + lid3 normal morph",
+  "defects": "closed crease thin lid sliver extreme closeup (eyes7 read); interior jagged extreme; side AA tongue/lower-lip protrusion; rest teeth sliver; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes9-dec24/ before-after+closeup+strip+video+contact",
+  "owner_verdict": "pending"
+ },
+ "eyes10_mouthline_dec24": {
+  "model_sha256": "b3f9028f47a94f94bb8c5eb1f8f7e891b5a4f5a26a7e0e8eb248214f98013bed",
+  "model_bytes": 38125140,
+  "fix": "mouth aperture moved DOWN onto computed source painted mouth line: painted line measured from uncut source skin texture raster y1527.09 center; eyes9 aperture center 1528.95 = +1.86mm too high center (+2.60 corners), painted dark line at aperture bottom edge = three lips. dy(x)=-1.86 center to -2.70 corners applied skin boundary band (7mm feather, per-island UV compensation paint stays spatial), lip roll+UV, teeth/gums/tongue/sock/palate/uvula/pharynx same dy(x) seating/cavity preserved (depth 30.94mm), jaw weights repainted sensing painted line upper lip 100% Head jaw0; aperture offset after 0.00mm; teeth penetration timeline 0.0mm",
+  "unchanged": "bottom eyes/lids/sockets, third eye/lid dome+UV+normal morph, all morphs, materials, images, animation/blink timing lower2.0s/third4.0s delay0.45s, skin outside mouth - gates array-identical vs eyes9",
+  "defects": "rest teeth sliver + thin lower-roll pink strip extreme closeup; interior jagged; side AA tongue protrusion; jaw_open morph unused weight0 would sense overlap if driven alone; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes10-dec24/ before-after mouth+closeup+strip+video+contact",
+  "owner_verdict": "pending"
+ },
+ "eyes11_innermouth_dec24": {
+  "model_sha256": "2d3191ab63f042cae74369d338a4fb5b524ac04fec5981f074ec57097c22d14a",
+  "model_bytes": 38125140,
+  "fix": "inner mouth/lip weights + side cavity: sock repaint upper Head/lower Jaw smoothstep y1536-1518 (was 100% Jaw, AA upper sock dy -5.41->-0.23mm); aperture flap cut completion removed 4 aperture-spanning skin tris +x side 21.6mm2 (spanning 4->0); commissure anchor lower roll corner jaw .80/.75/.70/.60->.20/.19/.18/.15 + cheek skin anchor lip band (corner opening AA 8.48->2.21mm, center 15.24 unchanged); lower dentition reseat teeth +6mm z front56.7, gums -1mm front55.0 behind teeth, tongue +4mm tip53.9; OO corrective morph pucker forward upper dy -2.08->-0.73 dz -0.67->+1.53; aperture center 1527.09 offset 0.00; gates 62/62",
+  "unchanged": "bottom eyes/lids/sockets, third eye/socket/lid, all morphs except OO, materials, images, animation/blink timing lower2.0s/third4.0s delay0.45s, skin/roll/sock POSITION/NORMAL/UV, skin weights outside lip/cheek band - gates array-identical vs eyes10",
+  "defects": "rest teeth sliver + thin pink strip extreme closeup; side AA/OH lower lip/tongue pink protrusion; interior jagged; sock wall stretch p99 AA1.43/OH1.53; jaw_open morph unused; in-engine+owner verdict owed",
+  "proof": "proof/okashii-eyes11-dec24/ before-after mouth+side, closeup+strip, no-words blink+talk video+contact, gates",
+  "bake_ready": "almost: owner verdict eyes11, in-engine select/talk/blink/fingers/Feng Wei check, rest sliver + side profile verdict, then lock/merge stacked PRs in order, molecule alternate default OFF",
+  "owner_verdict": "pending"
+ },
+ "eyes12_thirdlip_dec24": {
+  "model_sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+  "model_bytes": 38119188,
+  "fix": "owner circled third-lip shelf before bake: lower GNM_LIP_ROLL 595 tris removed (557 upper kept); inner lower-lip skin shelf tuck dz-3/dy-0.5mm 134 verts front z69.4->66.4 + Jaw weight repaint shelf mean 0.664->0.897 (58 verts) drops with lower lip; tongue dz-4 tip49.9 dy-1; upper teeth/gums +1mm bottom1525.1; corner spanning tri removal tested/reverted (lit backfaces/holes)",
+  "unchanged": "bottom/third eyes lids sockets, sock/palate/uvula/pharynx, lower teeth/gums, skin UV/normal, materials, animation blink lower2.0s/third4.0s delay0.45s, images - gates identical vs eyes11",
+  "defects": "rest teeth sliver smaller extreme closeup; interior jagged; in-engine+owner verdict owed before bake",
+  "proof": "proof/okashii-eyes12-dec24/ strip mouth/side, no-words video, gates",
+  "owner_verdict": "pending, bake paused for this fix"
+ },
+ "bake_perfected_dec24": {
+  "model_sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+  "model_bytes": 38119188,
+  "status": "BAKED_PERFECTED_EDITABLE pending owner eye eyes12/full proof + in-engine",
+  "bake_meaning": "exact hash locked approved default; NOT flattened: 20 separate meshes, 54 joints, 19 morphs, blink_talk editable source; teeth repositionable later separate Head/Jaw meshes, registry roster/okashii-gyoza/BAKE-REGISTRY.json",
+  "perfected": "clean default, headfix, bottom eyes perfected, third eye slower delayed blink, aperture line, mouth cavity, eyes12 third-lip removed, Feng Wei, molecule alternate default OFF",
+  "proof": "proof/okashii-bake-dec24/ full fighting/moving/blinking/talking no-words video, contact, panel, gates 11/11",
+  "defects": "owner eye + in-engine + merge stack owed; rest sliver; finger channels in Feng clips owed"
+ }
+}

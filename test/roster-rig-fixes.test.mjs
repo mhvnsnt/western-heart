@@ -39,15 +39,15 @@ const SPARSE_SKIP = LG ? false : 'sparse CI checkout without tools/anim/leg_gate
 
 test('madelyn is the test rig, excluded from fighter denominators, material kept', () => {
   const fighters = FULL_ROSTER.filter((f) => !f.testRig);
-  assert.equal(FULL_ROSTER.length, 84);
-  assert.equal(fighters.length, 83);
+  assert.equal(FULL_ROSTER.length, 85); // +Okashii Gyoza selectable, lane1 Dec 26
+  assert.equal(fighters.length, 84);
   const madelyn = FULL_ROSTER.find((f) => f.id === 'madelyn');
   assert.equal(madelyn.testRig, true);
   assert.equal(madelyn.model, 'madelyn', 'test-rig model material kept, not deleted');
-  assert.ok(fighters.every((f) => f.moveset), 'every fighter has a moveset 83/83');
+  assert.ok(fighters.every((f) => f.moveset), 'every fighter has a moveset 84/84');
   const select = readFileSync(join(ROOT, 'game/js/select-screen.js'), 'utf8');
   const hidden = select.match(/SELECT_HIDDEN = new Set\(\[([\s\S]*?)\]\)/)[1];
-  assert.ok(!hidden.includes("'madelyn'"), 'selectable 84/84 unchanged: madelyn not hidden from select');
+  assert.ok(!hidden.includes("'madelyn'"), 'selectable 85/85: madelyn not hidden from select');
   const gatePath = join(ROOT, 'tools/anim/roster_dynamic_gate.mjs');
   if (existsSync(gatePath)) {
     const gate = readFileSync(gatePath, 'utf8');
