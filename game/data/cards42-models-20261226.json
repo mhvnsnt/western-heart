@@ -1,0 +1,461 @@
+{
+ "date": "2026-12-26",
+ "signed": "\u2014 Muse Cape",
+ "summary": {
+  "denominator42AfterDio": 42,
+  "dio": "model+card fixed owner-approved PR2187 excluded",
+  "sliceModelPerfect": 1,
+  "cardKeepExact": 3,
+  "cardCandidateSlice": 1,
+  "cardRecaptureVerdictOwed": 38,
+  "modelCounts": {
+   "round3-rig-fix-awaiting-owner-verdict-pr2187": 4,
+   "spec-only-model-fix-owed": 2,
+   "owner-tripo-wired-not-fully-approved": 1,
+   "deep-refit-done-in-engine-recapture-owed": 3,
+   "named-defect-fix-owed": 3,
+   "bank-fixed-model-recapture-owed": 1,
+   "owner-approved-perfect-locked": 1,
+   "structurally-verified-dynamic-unverified": 24,
+   "body-improve-owed-head-position-keep": 3
+  },
+  "dynamicCleanClaimed": 0
+ },
+ "rows": [
+  {
+   "id": "diablo",
+   "modelStatus": "round3-rig-fix-awaiting-owner-verdict-pr2187",
+   "cardStatus": "recapture-after-model-verdict",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038 origin/pivot/scale fixed; recapture owed",
+   "nextAction": "Owner eye verdict R3 proof, then own-stance card recapture + verdict",
+   "keep": null
+  },
+  {
+   "id": "phantom",
+   "modelStatus": "spec-only-model-fix-owed",
+   "cardStatus": "recapture-after-model-fix",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W2-spec-only",
+   "defect": "Deep-refit spec-only (PR2010 11); Yoshimitsu primary; recapture owed",
+   "nextAction": "Real model/rig fix (no spec-only claim), dynamic proof, card recapture",
+   "keep": null
+  },
+  {
+   "id": "retsu",
+   "modelStatus": "owner-tripo-wired-not-fully-approved",
+   "cardStatus": "recapture-owed",
+   "queueCategory": "not_fully_approved_bake_held",
+   "wave": "W5-not-fully-approved-hold",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Retarget/transformation/ooze verdict, dynamic proof, card recapture",
+   "keep": null
+  },
+  {
+   "id": "demonio",
+   "modelStatus": "deep-refit-done-in-engine-recapture-owed",
+   "cardStatus": "recapture-owed",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038: zero-weight core joints, L/R mirrored, toe pivots swapped \u2014 refit done, in-engine recapture owed; devil form/trigger owner decision",
+   "nextAction": "In-engine dynamic recapture + owner verdict, then card",
+   "keep": null
+  },
+  {
+   "id": "burger",
+   "modelStatus": "named-defect-fix-owed",
+   "cardStatus": "recapture-after-model-fix",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W3-named-defect",
+   "defect": "Bob stance ok, not all moves wired; Kusaregedo must retarget onto Burger body (Demon form), bridge mesh rejected",
+   "nextAction": "Resolve named defect/owner call/clip-byte gap in defect field, then recapture + owner verdict; no procedural substitute",
+   "keep": null
+  },
+  {
+   "id": "waterfall",
+   "modelStatus": "bank-fixed-model-recapture-owed",
+   "cardStatus": "recapture-owed",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W4-broken-recapture",
+   "defect": "Josie bank fixed PR2035; recapture owed",
+   "nextAction": "In-engine recapture + owner eye verdict; fix-first on failure; bake only after approval",
+   "keep": null
+  },
+  {
+   "id": "michiko",
+   "modelStatus": "deep-refit-done-in-engine-recapture-owed",
+   "cardStatus": "recapture-owed",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038 dequantize/IBM/canonical remap, grounded; recapture owed",
+   "nextAction": "In-engine dynamic recapture + owner verdict, then card",
+   "keep": null
+  },
+  {
+   "id": "docfrank",
+   "modelStatus": "deep-refit-done-in-engine-recapture-owed",
+   "cardStatus": "recapture-owed",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038; stance was generic CMU fallback; recapture owed",
+   "nextAction": "In-engine dynamic recapture + owner verdict, then card",
+   "keep": null
+  },
+  {
+   "id": "slice",
+   "modelStatus": "owner-approved-perfect-locked",
+   "cardStatus": "new-bind-card-candidate-owner-verdict-owed",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038 dequantize/IBM/remap; float-vs-requantize owner call; recapture owed",
+   "nextAction": "Owner verdict on bind card; stance card only after seam-split/morph decision; do not touch model",
+   "keep": null
+  },
+  {
+   "id": "charger",
+   "modelStatus": "round3-rig-fix-awaiting-owner-verdict-pr2187",
+   "cardStatus": "recapture-after-model-verdict",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038 axis-split Ry90+22 pivots+reweight; Blanka clip bytes 0 (owned SF6 decode)",
+   "nextAction": "Owner eye verdict R3 proof, then own-stance card recapture + verdict",
+   "keep": null
+  },
+  {
+   "id": "megami",
+   "modelStatus": "named-defect-fix-owed",
+   "cardStatus": "recapture-after-model-fix",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W3-named-defect",
+   "defect": "Newer rig in physics-playground-pwa draft; afro merge, unskinned lashes, hide straight hair/goggles, CDN pack owed",
+   "nextAction": "Resolve named defect/owner call/clip-byte gap in defect field, then recapture + owner verdict; no procedural substitute",
+   "keep": null
+  },
+  {
+   "id": "deathfang",
+   "modelStatus": "round3-rig-fix-awaiting-owner-verdict-pr2187",
+   "cardStatus": "recapture-after-model-verdict",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Mesh -Z/skeleton +Z side-swapped; PR2038 Ry180+L/R swap+toe repair; recapture owed; Iori bytes 0",
+   "nextAction": "Owner eye verdict R3 proof, then own-stance card recapture + verdict",
+   "keep": null
+  },
+  {
+   "id": "dorowani",
+   "modelStatus": "round3-rig-fix-awaiting-owner-verdict-pr2187",
+   "cardStatus": "recapture-after-model-verdict",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W1-deep-refit-recapture",
+   "defect": "Deep-refit PR2038 dequantize+23 landmark pivots+reweight; recapture owed",
+   "nextAction": "Owner eye verdict R3 proof, then own-stance card recapture + verdict",
+   "keep": null
+  },
+  {
+   "id": "koreshi",
+   "modelStatus": "named-defect-fix-owed",
+   "cardStatus": "recapture-after-model-fix",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W3-named-defect",
+   "defect": "Kakashi clip bytes 0 (owned Storm decode); recapture owed",
+   "nextAction": "Resolve named defect/owner call/clip-byte gap in defect field, then recapture + owner verdict; no procedural substitute",
+   "keep": null
+  },
+  {
+   "id": "cainelias",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-aaron-ruben",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-brutus",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-onyx",
+   "modelStatus": "body-improve-owed-head-position-keep",
+   "cardStatus": "owner-approved-keep-exact",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Improve body/model only; preserve head/mouth/positioning and exact old card alternate",
+   "keep": "Onyx head tilt"
+  },
+  {
+   "id": "rave",
+   "modelStatus": "spec-only-model-fix-owed",
+   "cardStatus": "recapture-after-model-fix",
+   "queueCategory": "broken_or_unresolved_fix_owed",
+   "wave": "W2-spec-only",
+   "defect": "Spec-only in PR2010 11; recapture owed",
+   "nextAction": "Real model/rig fix (no spec-only claim), dynamic proof, card recapture",
+   "keep": null
+  },
+  {
+   "id": "bf-cipher",
+   "modelStatus": "body-improve-owed-head-position-keep",
+   "cardStatus": "owner-approved-keep-exact",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Improve body/model only; preserve head/mouth/positioning and exact old card alternate",
+   "keep": "Cipher stretched mouth"
+  },
+  {
+   "id": "bf-cody",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-echo",
+   "modelStatus": "body-improve-owed-head-position-keep",
+   "cardStatus": "owner-approved-keep-exact",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Improve body/model only; preserve head/mouth/positioning and exact old card alternate",
+   "keep": "Echo stretched mouth"
+  },
+  {
+   "id": "bf-edwin-kennedy",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-el-toro-de-oro",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-finxsse",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-hall-nighter",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-hollow",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-jager",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-kobra",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-maime",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "mariposa-monarch",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-master-sensei",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-pablo",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-stan-combs",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-static",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-stick-up",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-tarzanian-devil",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-titan",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-triple-xxx",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-tyneshia",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-viper",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  },
+  {
+   "id": "bf-wreck-patterson",
+   "modelStatus": "structurally-verified-dynamic-unverified",
+   "cardStatus": "recapture-after-dynamic-verdict",
+   "queueCategory": "unverified_not_approved_bake_held",
+   "wave": "W6-unverified-dynamic",
+   "defect": "Unverified: structural parse now verified Dec25; dynamic in-engine clean + owner eye verdict owed before bake",
+   "nextAction": "Dynamic in-engine stance/move proof + owner verdict; improve rig/body if defect shows; then card",
+   "keep": null
+  }
+ ],
+ "sliceCard": {
+  "oldSha256": "9106bb3ca892658ff365f9418aa9bcdb3d2f6903a4bdf823f73e297d0ff09587",
+  "newSha256": "aa5352f88f1370931f9bd8e9e6cd1723301383af3a6c76f70c53d65658c4ae00",
+  "newBytes": 528475,
+  "sourceModelSha256": "8d944cddcd65bbb213f68f8c7749d2b61058c2042bf654f7d4b7f8d91c937b69",
+  "plainMasterSha256": "e617f64b94718d3734c7fb2ef02f96ac8f5f493233be0235004ca18d44371018",
+  "render": "Blender 4.2.3 Cycles 48 samples transparent bind/rest, camera/lighting only; model untouched",
+  "stanceLimit": "fused-leg sheet in stance; bind card candidate only, owner verdict owed"
+ },
+ "cipherKeep": {
+  "id": "bf-cipher",
+  "cardSha256": "64cc2952dc86f3a56be495e4d49f62e58dcf717e086c9ad560549630151df239",
+  "cardBytes": 123134,
+  "law": "Owner 2026-12-26: Cipher stretched mouth looks cool, keep it. Improve body/model only; preserve head/mouth/positioning; save exact old card alternate; no recapture fixing mouth without explicit owner instruction."
+ }
+}
