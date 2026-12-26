@@ -346,7 +346,7 @@ export const OWN_SLOT_CANDIDATES = {
   zui: 'steve_fox', kinpo: 'asuka', cyborgx: 'alisa', star: 'christie',
   bruno: 'miguel', thor: 't7_ganryu', slice: 'dragunov',
   'mariposa-monarch': 'zafina', silvertongue: 'emilie',
-  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
+  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_gigas', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan', 'okashii-gyoza': 't7_fen',
@@ -356,7 +356,7 @@ export const OWN_SLOT_CANDIDATES = {
 // and the base's own 1 / 3 / 4), judged by eye in poselab against the Tekken 3 clips they replace
 // (docs/proof/2026-11-10/t7-generic-banks/).
 export const OWN_SLOT_BANKS = {
-  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
+  pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_gigas', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
   negativo: 't7_negan',
