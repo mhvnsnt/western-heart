@@ -329,6 +329,326 @@
    ],
    "move_class": "signature",
    "set": "FIGHT"
+  },
+  "3": {
+   "name": "MAIME moco_dropk (UR ur_m012)",
+   "input": "3",
+   "donor": "ur-char020",
+   "donor_move": "moco_dropk",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.48,
+   "damage": 15,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m012",
+   "input_slots": [
+    "3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "kick",
+    "evidence": "kick/knee/leg token",
+    "clip": "ur_m012",
+    "motion": 12,
+    "frames": 117,
+    "nameProof": "root-stream identity vs motdatP20.bin record 9, maxDev 0.0244 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+3": {
+   "name": "MAIME moco_dvbmoonsalt (UR ur_m013)",
+   "input": "u/f+3",
+   "donor": "ur-char020",
+   "donor_move": "moco_dvbmoonsalt",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.997,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m013",
+   "input_slots": [
+    "u/f+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m013",
+    "motion": 13,
+    "frames": 88,
+    "nameProof": "root-stream identity vs motdatP20.bin record 10, maxDev 0.047 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+4": {
+   "name": "MAIME moco_dvbmoonsalt_z (UR ur_m014)",
+   "input": "u/f+4",
+   "donor": "ur-char020",
+   "donor_move": "moco_dvbmoonsalt_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.997,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m014",
+   "input_slots": [
+    "u/f+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m014",
+    "motion": 14,
+    "frames": 88,
+    "nameProof": "root-stream identity vs motdatP20.bin record 11, maxDev 0.0406 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+3": {
+   "name": "MAIME moco_dvdropk_z (UR ur_m016)",
+   "input": "u+3",
+   "donor": "ur-char020",
+   "donor_move": "moco_dvdropk_z",
+   "startup": 0.346,
+   "active": 0.12,
+   "recovery": 0.917,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m016",
+   "input_slots": [
+    "u+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m016",
+    "motion": 16,
+    "frames": 83,
+    "nameProof": "root-stream identity vs motdatP20.bin record 13, maxDev 0.0401 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+4": {
+   "name": "MAIME moco_dvshotingstar (UR ur_m019)",
+   "input": "u+4",
+   "donor": "ur-char020",
+   "donor_move": "moco_dvshotingstar",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.163,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m019",
+   "input_slots": [
+    "u+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m019",
+    "motion": 19,
+    "frames": 98,
+    "nameProof": "root-stream identity vs motdatP20.bin record 16, maxDev 0.0544 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+1": {
+   "name": "MAIME moco_dvshotingstar_z (UR ur_m020)",
+   "input": "u/f+1",
+   "donor": "ur-char020",
+   "donor_move": "moco_dvshotingstar_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.163,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m020",
+   "input_slots": [
+    "u/f+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m020",
+    "motion": 20,
+    "frames": 98,
+    "nameProof": "root-stream identity vs motdatP20.bin record 17, maxDev 0.0451 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "d+4": {
+   "name": "MAIME moco_lowdropk (UR ur_m024)",
+   "input": "d+4",
+   "donor": "ur-char020",
+   "donor_move": "moco_lowdropk",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.08,
+   "damage": 10,
+   "limb": "legL",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m024",
+   "input_slots": [
+    "d+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "low",
+    "evidence": "low",
+    "clip": "ur_m024",
+    "motion": 24,
+    "frames": 93,
+    "nameProof": "root-stream identity vs motdatP20.bin record 26, maxDev 0.041 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "f,f+3": {
+   "name": "MAIME moco_rundropk (UR ur_m026)",
+   "input": "f,f+3",
+   "donor": "ur-char020",
+   "donor_move": "moco_rundropk",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.13,
+   "damage": 16,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m026",
+   "input_slots": [
+    "f,f+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "dash",
+    "evidence": "dash/run/charge",
+    "clip": "ur_m026",
+    "motion": 26,
+    "frames": 96,
+    "nameProof": "root-stream identity vs motdatP20.bin record 29, maxDev 0.0556 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+2": {
+   "name": "MAIME moco_salbrolk (UR ur_m027)",
+   "input": "u/f+2",
+   "donor": "ur-char020",
+   "donor_move": "moco_salbrolk",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.997,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m027",
+   "input_slots": [
+    "u/f+2"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m027",
+    "motion": 27,
+    "frames": 88,
+    "nameProof": "root-stream identity vs motdatP20.bin record 30, maxDev 0.0447 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+1": {
+   "name": "MAIME moco_salbrolk_z (UR ur_m028)",
+   "input": "u+1",
+   "donor": "ur-char020",
+   "donor_move": "moco_salbrolk_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.997,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char020:ur_m028",
+   "input_slots": [
+    "u+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m028",
+    "motion": 28,
+    "frames": 88,
+    "nameProof": "root-stream identity vs motdatP20.bin record 31, maxDev 0.0412 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
   }
  },
  "strings": [
@@ -348,5 +668,15 @@
  "anim_set_lock": {
   "bank": "pmot020.ppk",
   "donor": "ur-char020"
+ },
+ "ur_map_wiring": {
+  "date": "2026-12-23",
+  "by": "Muse Cape (defjam+ur wire lane)",
+  "method": "additive; existing rows verbatim and win contested inputs; only motdatName-proven clips wired; unproven blocked, never invented",
+  "tool": "tools/ur-map/map_urban_reign.py",
+  "inputs_before": 11,
+  "inputs_after": 21,
+  "wired_now": 10,
+  "blocked_unproven": 10
  }
 }

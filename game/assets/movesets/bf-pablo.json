@@ -850,6 +850,518 @@
    "move_class": "special",
    "note": "aerial splash; Pablo canon: big/fat powerhouse attempting lucha aerials",
    "stub_wiring_source": "vf-elblaze"
+  },
+  "FUFT.3": {
+   "name": "PABLO cbco_dwngnuke_asi_y (UR ur_m004)",
+   "input": "FUFT.3",
+   "donor": "ur-char003",
+   "donor_move": "cbco_dwngnuke_asi_y",
+   "startup": 0.083,
+   "active": 0.05,
+   "recovery": 0.2,
+   "damage": 0,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m004",
+   "input_slots": [
+    "FUFT.3"
+   ],
+   "move_class": "special",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "wakeup",
+    "evidence": "dwngnuke_asi",
+    "clip": "ur_m004",
+    "motion": 4,
+    "frames": 20,
+    "nameProof": "root-stream identity vs motdatP3.bin record 1, maxDev 0.0019 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "FUFT.1": {
+   "name": "PABLO cbco_dwngnuke_atama_y (UR ur_m005)",
+   "input": "FUFT.1",
+   "donor": "ur-char003",
+   "donor_move": "cbco_dwngnuke_atama_y",
+   "startup": 0.083,
+   "active": 0.05,
+   "recovery": 0.2,
+   "damage": 0,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m005",
+   "input_slots": [
+    "FUFT.1"
+   ],
+   "move_class": "special",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "wakeup",
+    "evidence": "dwngnuke_atama",
+    "clip": "ur_m005",
+    "motion": 5,
+    "frames": 20,
+    "nameProof": "root-stream identity vs motdatP3.bin record 2, maxDev 0.0019 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "FUFT.b": {
+   "name": "PABLO cbco_dwngnuke_left_y (UR ur_m006)",
+   "input": "FUFT.b",
+   "donor": "ur-char003",
+   "donor_move": "cbco_dwngnuke_left_y",
+   "startup": 0.083,
+   "active": 0.05,
+   "recovery": 0.2,
+   "damage": 0,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m006",
+   "input_slots": [
+    "FUFT.b"
+   ],
+   "move_class": "special",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "wakeup",
+    "evidence": "dwngnuke_left",
+    "clip": "ur_m006",
+    "motion": 6,
+    "frames": 20,
+    "nameProof": "root-stream identity vs motdatP3.bin record 3, maxDev 0.0019 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "FUFT.f": {
+   "name": "PABLO cbco_dwngnuke_right_y (UR ur_m007)",
+   "input": "FUFT.f",
+   "donor": "ur-char003",
+   "donor_move": "cbco_dwngnuke_right_y",
+   "startup": 0.083,
+   "active": 0.05,
+   "recovery": 0.2,
+   "damage": 0,
+   "limb": "legR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m007",
+   "input_slots": [
+    "FUFT.f"
+   ],
+   "move_class": "special",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "wakeup",
+    "evidence": "dwngnuke_right",
+    "clip": "ur_m007",
+    "motion": 7,
+    "frames": 20,
+    "nameProof": "root-stream identity vs motdatP3.bin record 4, maxDev 0.0019 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+3": {
+   "name": "PABLO moco_doubleairk_y1 (UR ur_m028)",
+   "input": "u/f+3",
+   "donor": "ur-char003",
+   "donor_move": "moco_doubleairk_y1",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.43,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m028",
+   "input_slots": [
+    "u/f+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m028",
+    "motion": 28,
+    "frames": 114,
+    "nameProof": "root-stream identity vs motdatP3.bin record 15, maxDev 0.0511 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+4": {
+   "name": "PABLO moco_doubleairk_y2 (UR ur_m029)",
+   "input": "u/f+4",
+   "donor": "ur-char003",
+   "donor_move": "moco_doubleairk_y2",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.497,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m029",
+   "input_slots": [
+    "u/f+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m029",
+    "motion": 29,
+    "frames": 118,
+    "nameProof": "root-stream identity vs motdatP3.bin record 16, maxDev 0.0603 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+3": {
+   "name": "PABLO moco_dvbrolk (UR ur_m030)",
+   "input": "u+3",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvbrolk",
+   "startup": 0.338,
+   "active": 0.12,
+   "recovery": 0.892,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m030",
+   "input_slots": [
+    "u+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m030",
+    "motion": 30,
+    "frames": 81,
+    "nameProof": "root-stream identity vs motdatP3.bin record 17, maxDev 0.0475 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+4": {
+   "name": "PABLO moco_dvbrolk_z (UR ur_m031)",
+   "input": "u+4",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvbrolk_z",
+   "startup": 0.338,
+   "active": 0.12,
+   "recovery": 0.892,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m031",
+   "input_slots": [
+    "u+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m031",
+    "motion": 31,
+    "frames": 81,
+    "nameProof": "root-stream identity vs motdatP3.bin record 18, maxDev 0.034 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+1": {
+   "name": "PABLO moco_dvdropkreg_z (UR ur_m032)",
+   "input": "u/f+1",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvdropkreg_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.18,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m032",
+   "input_slots": [
+    "u/f+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m032",
+    "motion": 32,
+    "frames": 99,
+    "nameProof": "root-stream identity vs motdatP3.bin record 19, maxDev 0.0397 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+2": {
+   "name": "PABLO moco_dvdropkrolreg_z (UR ur_m033)",
+   "input": "u/f+2",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvdropkrolreg_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.213,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m033",
+   "input_slots": [
+    "u/f+2"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m033",
+    "motion": 33,
+    "frames": 101,
+    "nameProof": "root-stream identity vs motdatP3.bin record 20, maxDev 0.0407 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+1": {
+   "name": "PABLO moco_dvk (UR ur_m034)",
+   "input": "u+1",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvk",
+   "startup": 0.329,
+   "active": 0.12,
+   "recovery": 0.868,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m034",
+   "input_slots": [
+    "u+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m034",
+    "motion": 34,
+    "frames": 79,
+    "nameProof": "root-stream identity vs motdatP3.bin record 21, maxDev 0.0562 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+2": {
+   "name": "PABLO moco_dvk_z (UR ur_m035)",
+   "input": "u+2",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvk_z",
+   "startup": 0.329,
+   "active": 0.12,
+   "recovery": 0.868,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m035",
+   "input_slots": [
+    "u+2"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m035",
+    "motion": 35,
+    "frames": 79,
+    "nameProof": "root-stream identity vs motdatP3.bin record 22, maxDev 0.0358 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+3+4": {
+   "name": "PABLO moco_dvkbrolk_z (UR ur_m036)",
+   "input": "u/f+3+4",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvkbrolk_z",
+   "startup": 0.321,
+   "active": 0.12,
+   "recovery": 0.842,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m036",
+   "input_slots": [
+    "u/f+3+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m036",
+    "motion": 36,
+    "frames": 77,
+    "nameProof": "root-stream identity vs motdatP3.bin record 23, maxDev 0.034 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+3+4": {
+   "name": "PABLO moco_dvregdrop (UR ur_m039)",
+   "input": "u+3+4",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvregdrop",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.263,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m039",
+   "input_slots": [
+    "u+3+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m039",
+    "motion": 39,
+    "frames": 104,
+    "nameProof": "root-stream identity vs motdatP3.bin record 26, maxDev 0.0599 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/b+3": {
+   "name": "PABLO moco_dvregdrop_z (UR ur_m040)",
+   "input": "u/b+3",
+   "donor": "ur-char003",
+   "donor_move": "moco_dvregdrop_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.263,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m040",
+   "input_slots": [
+    "u/b+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m040",
+    "motion": 40,
+    "frames": 104,
+    "nameProof": "root-stream identity vs motdatP3.bin record 27, maxDev 0.0391 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "b+1+3": {
+   "name": "PABLO mohr_tp_spaink_y (UR ur_m049)",
+   "input": "b+1+3",
+   "donor": "ur-char003",
+   "donor_move": "mohr_tp_spaink_y",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 1.98,
+   "damage": 30,
+   "limb": "armR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char003:ur_m049",
+   "input_slots": [
+    "b+1+3"
+   ],
+   "move_class": "throw",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "throw",
+    "evidence": "tp/hagapan/nage (throw)",
+    "clip": "ur_m049",
+    "motion": 49,
+    "frames": 147,
+    "nameProof": "root-stream identity vs motdatP3.bin record 34, maxDev 0.0499 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
   }
  },
  "strings": [
@@ -908,5 +1420,15 @@
    "u/f+1+2"
   ],
   "bank_status": "source move list wired; source bank clips NOT in public repo (msk.farc) — anim_ref rows keep source refs, stance/walk/light and gate-clean unchanged until bank lands"
+ },
+ "ur_map_wiring": {
+  "date": "2026-12-23",
+  "by": "Muse Cape (defjam+ur wire lane)",
+  "method": "additive; existing rows verbatim and win contested inputs; only motdatName-proven clips wired; unproven blocked, never invented",
+  "tool": "tools/ur-map/map_urban_reign.py",
+  "inputs_before": 36,
+  "inputs_after": 52,
+  "wired_now": 16,
+  "blocked_unproven": 29
  }
 }
