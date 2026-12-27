@@ -199,7 +199,7 @@ export function pbrMaterial(set, { detail = false, repeat = 1, tint = '#ffffff',
 // stage tint is lifted toward white so it grades the real diffuse
 // instead of crushing it to the old canvas-floor darkness.
 export function makeFloorTexture(kind, tint, repeat) {
-  const set = { stone: 'concrete', sand: 'sand', scorched: 'rock',
+  const set = { stone: 'concrete', sand: 'sand', scorched: 'rock', wood: 'wood',
     metal: 'metal', dream: 'marble', dark: 'asphalt' }[kind] || 'concrete';
   return pbrMaterial(set, { repeat, tint, tintLift: 0.72,
     roughness: kind === 'metal' ? 0.55 : 0.95,
@@ -222,7 +222,10 @@ export function nmSurfaceClass(name) {
   if (/curtain|ring_mat|floormat|carpet|apron|canvas/.test(n)) return 'fabric';
   if (/road|asphalt|street/.test(n)) return 'asphalt';
   if (/wood|cabinet|bench|table|chair|shelf|crate|wardrobe|counter|dart|bottle/.test(n)) return 'wood';
-  if (/scaffold|barricade|locker|tank|pipe|metal|steel|tron|shutter|railing|truss|cage|car_|_car|door|frame|light|sign|box|chest|machine|boiler|pillar|column|beam|fence|gate/.test(n)) return 'metal';
+  // Dec 26 wrestling lane: walls/ceilings/floors/pillars were falling
+  // through to metal (diamond-plate walls in hallway/locker captures).
+  if (/wall|ceiling|floor|pillar|column|concrete|plaster/.test(n)) return 'concrete';
+  if (/scaffold|barricade|locker|tank|pipe|metal|steel|tron|shutter|railing|truss|cage|car_|_car|door|frame|light|sign|box|chest|machine|boiler|beam|fence|gate/.test(n)) return 'metal';
   return 'concrete';
 }
 const _nmMatCache = new Map();
@@ -231,7 +234,9 @@ function nmPbrMaterial(cls) {
   // Detail-map PBR over the authored vertex bake: detail diffuse +
   // real normal/roughness, lit by the stage rig. Repeat 2 matches the
   // GLBs' tiling UVs at fight scale.
-  const m = pbrMaterial(cls, { detail: true, repeat: 2, vertexColors: true,
+  const rep = { concrete: 4, brick: 4, asphalt: 6, fabric: 3, wood: 3,
+    metal: 3, marble: 4, rock: 4, sand: 4 }[cls] || 2;
+  const m = pbrMaterial(cls, { detail: true, repeat: rep, vertexColors: true,
     roughness: cls === 'metal' ? 0.6 : 0.92,
     metalness: cls === 'metal' ? 0.55 : 0.0 });
   _nmMatCache.set(cls, m);
@@ -602,9 +607,9 @@ export const STAGES = [
         charKey: ['#ffe0b8', 20, 7], rimBoost: 1.1,
         motes: { color: '#FFC85C', count: 120, size: 0.05, opacity: 0.5 },
       },
-      grade: { exposure: 1.4, bloom: 0.6 },
+      grade: { exposure: 1.65, bloom: 0.5 },
     },
-    floor: { kind: 'dark', tint: '#5a3a24', repeat: 24, platformTint: '#6a452a', platformRepeat: 6 },
+    floor: { kind: 'wood', tint: '#9a7452', repeat: 10, platformTint: '#8a6248', platformRepeat: 4 },
     swatch: ['#1c1226', '#ffc890'],
     builder: 'capehouse',
     associatedFighters: ['cyborgx'],
@@ -903,6 +908,17 @@ const NM_ARENAS = [
    '#d0b89a', '#080604', '#1a140e', '#0c0806', '#6a5e4a',
    `Real No Mercy lobby/gorilla position: the area just behind the curtain.`],
 ];
+// Dec 26 wrestling lane exposure gate (measured on Dec 26 captures,
+// target mean luminance 55-85, blown <0.5%): rings were 43-61 mean,
+// parking 14.8, bar/lobby/boiler 25-30, hallway/locker blown.
+const NM_EXPOSURE = {
+  'nm-raw': 1.42, 'nm-smackdown': 1.42, 'nm-royal-rumble': 1.42,
+  'nm-wrestlemania': 1.28, 'nm-king-of-the-ring': 1.38, 'nm-summerslam': 1.34,
+  'nm-survivor-series': 1.46, 'nm-backlash': 1.46, 'nm-armageddon': 1.38,
+  'nm-no-mercy': 1.5, 'nm-cage': 1.36, 'nm-bar': 2.2,
+  'nm-boiler-room': 2.1, 'nm-hallway': 1.75, 'nm-locker-room': 1.5,
+  'nm-parking-lot': 2.0, 'nm-lobby-glb': 2.2,
+};
 for (const [sid, nmName, glb, ropes, cageFlag, w, d, wall, s1, s2, sunC, sky0, sky1, fogC, hemiC, nmDesc] of NM_ARENAS) {
   STAGES.push({
     id: sid, name: nmName, tier: 'WWF NO MERCY',
@@ -917,6 +933,7 @@ for (const [sid, nmName, glb, ropes, cageFlag, w, d, wall, s1, s2, sunC, sky0, s
       sun: [sunC, 2.0, [-10, 7, 5]],
       rim: [sunC, 0.5, [8, 6, -7]],
       fill: ['#ffe0c0', 0.7, [0, 4, 10]],
+      grade: { exposure: NM_EXPOSURE[sid] || 1.45, bloom: 0.45 },
     },
     floor: { kind: 'dark', tint: '#1c1c22', repeat: 30, platformTint: '#22222a', platformRepeat: 6 },
     swatch: [sky1, sunC],
@@ -932,19 +949,37 @@ for (const [sid, nmName, glb, ropes, cageFlag, w, d, wall, s1, s2, sunC, sky0, s
    walls; backstage rooms are small enclosed spaces needing their own
    camera distance and warm interior lights. */
 for (const [sid, camDist, interior, camAngle] of [
-  ['nm-cage', 4.2, false, 0], ['nm-bar', 3.0, true, 0],
-  ['nm-boiler-room', 4.0, true, 0], ['nm-hallway', 5.0, true, 0],
-  ['nm-locker-room', 3.5, true, 0], ['nm-parking-lot', 7, false, 32],
-  ['nm-lobby-glb', 5.0, true, 28],
+  ['nm-cage', 9.0, false, 0], ['nm-bar', 7.5, true, 0],
+  ['nm-boiler-room', 8.5, true, 0], ['nm-hallway', 7.5, true, 0],
+  ['nm-locker-room', 8.5, true, 0], ['nm-parking-lot', 7, false, 32],
+  ['nm-lobby-glb', 8.5, true, 28],
 ]) {
   const s = STAGES.find((x) => x.id === sid);
   if (s) { s.camDist = camDist; if (interior) s.interior = true; if (camAngle) s.camAngle = camAngle; }
 }
-// Explicit elevated poses for the two dense backstage areas (the default
-// fighting camera sits inside pillars/lobby clutter at eye level).
+// Dec 26 wrestling lane camera sightlines: ring arenas get a broadcast
+// pose (pulled back + raised, camHeight/camLookY read in scene.js) so
+// apron, floor, barricade and crowd tiers read and foreground ropes sit
+// below fighter waist height instead of cutting the frame in thirds.
+// The cage camera sits OUTSIDE the front wall, which fades as an
+// occluder cutaway (builder flags it), so the mesh never fills frame.
+for (const s of STAGES) {
+  if (s.tier === 'WWF NO MERCY' && s.ropes && !s.cage) {
+    s.camDist = 9.6; s.camHeight = 3.6; s.camLookY = 0.65;
+  }
+  if (s.id === 'nm-cage') { s.camHeight = 3.8; s.camLookY = 0.7; }
+  if (s.id === 'cape-jones-arena') { s.camDist = 10.5; s.camHeight = 3.2; s.camLookY = 1.0; }
+}
+// Explicit elevated poses for backstage areas (the default fighting
+// camera sits inside pillars/walls/clutter at eye level; poses are
+// framed on each room's held GLB bounds, sightline to fight plane).
 for (const [sid, pos, tgt] of [
-  ['nm-parking-lot', [8, 4.2, 10], [0, 0.4, 0]],
-  ['nm-lobby-glb', [5.5, 3.6, 6.5], [0, 0.4, 0]],
+  ['nm-bar', [3.4, 2.3, 5.0], [0, 0.6, -0.5]],
+  ['nm-boiler-room', [4.4, 2.7, 5.8], [0, 0.5, 0]],
+  ['nm-hallway', [0, 1.9, 6.4], [0, 1.0, -3]],
+  ['nm-locker-room', [4.4, 2.5, 5.6], [0, 0.5, 0]],
+  ['nm-parking-lot', [9, 5.0, 11], [0, 0.4, 0]],
+  ['nm-lobby-glb', [-5.2, 3.2, 6.2], [0.5, 0.5, 0]],
 ]) {
   const s = STAGES.find((x) => x.id === sid);
   if (s) { s.camPos = pos; s.camTgt = tgt; }
@@ -1669,44 +1704,60 @@ const CROWD_ROWS = [
   { r: 10.5, y: 1.55, h: 1.1, files: ['crowd-front-1', 'crowd-front-2', 'crowd-front-3', 'crowd-front-4', 'crowd-front-5', 'crowd-front-6', 'crowd-front-7'] },
   { r: 12.3, y: 2.75, h: 1.1, files: ['crowd-middle-1-left', 'crowd-middle-1-right', 'crowd-middle-2-left', 'crowd-middle-2-right'] },
   { r: 14.1, y: 3.95, h: 1.05, files: ['crowd-back-row-1', 'crowd-back-row-2', 'crowd-back-row-3'] },
+  // Dec 26: fourth upper tier (same held back-row sprites, darker) so
+  // the bowl reads tiered instead of a 2-row ribbon over black void.
+  { r: 15.1, y: 5.1, h: 1.0, files: ['crowd-back-row-2', 'crowd-back-row-3', 'crowd-back-row-1'] },
 ];
 function buildCrowd(g, def, updaters) {
   // Dark bowl wall behind the top tier so the crowd reads seated in an
   // arena bowl, not floating in sky. Colour is the stage's own fog
   // colour (no sky/lighting/colour values changed); backdrop cylinder
   // in the same family as the pano cylinder in buildBase.
+  // Bowl wall with an entrance gap at the back (-z, cylinder theta=pi)
+  // so the held entrance stage/ramp reads through it instead of being
+  // walled off behind crowd + bowl (Dec 26 sightline fix).
   const bowl = new THREE.Mesh(
-    new THREE.CylinderGeometry(15.6, 15.6, 7.5, 48, 1, true),
+    new THREE.CylinderGeometry(15.9, 15.9, 9.5, 48, 1, true, Math.PI + 0.28, Math.PI * 2 - 0.56),
     new THREE.MeshBasicMaterial({ color: _hex(def.lighting.fog[0]), side: THREE.BackSide, fog: true }));
-  bowl.position.y = 2.6; g.add(bowl);
+  bowl.position.y = 3.4; g.add(bowl);
   const loader = new THREE.TextureLoader();
   const mats = [];
-  for (const row of CROWD_ROWS) {
+  CROWD_ROWS.forEach((row, rowIdx) => {
     const segs = 16;
     for (let i = 0; i < segs; i++) {
+      // Entrance aisle: segment 12 sits at the back (-z); leaving it
+      // open in every tier keeps the ramp/entrance sightline clear.
+      if (i === 12) continue;
       const name = row.files[i % row.files.length];
       const frames = [1, 2].map(f => {
         const path = `assets/stages/nomercy/crowd/${name}-frame-${f}.png`;
         const t = loader.load(path, undefined, undefined,
           (e) => stageAssetError(def, 'crowd', path, e));
         t.colorSpace = THREE.SRGBColorSpace;
-        t.wrapS = THREE.RepeatWrapping; t.repeat.set(9, 1); // lane I: 64px sprite rows at human scale, not giants
+        t.wrapS = THREE.RepeatWrapping;
+        t.repeat.set(7 + ((i * 3 + rowIdx) % 5), 1); // varied density per segment, human scale
         t.magFilter = THREE.NearestFilter;
         return t;
       });
+      // Per-segment tint/scale/offset variation + distance darkening
+      // by tier: the repeated identical strip read as wallpaper.
+      const shade = (1.02 - rowIdx * 0.13) * (0.82 + ((i * 37 + rowIdx * 11) % 10) / 10 * 0.3);
       const mat = new THREE.MeshBasicMaterial({
         map: frames[0], transparent: true, alphaTest: 0.35,
         side: THREE.DoubleSide, fog: true,
+        color: new THREE.Color(shade, shade, shade * 1.02),
       });
       mats.push({ mat, frames, phase: (i % 4) * 0.13 });
       const a = (i / segs) * Math.PI * 2;
       const w = (2 * Math.PI * row.r) / segs * 1.02;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, row.h), mat);
-      m.position.set(Math.cos(a) * row.r, row.y, Math.sin(a) * row.r);
-      m.lookAt(0, row.y, 0);
+      const hh = row.h * (0.94 + ((i * 13 + rowIdx * 7) % 5) * 0.03);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), mat);
+      const yy = row.y + (((i * 17 + rowIdx * 5) % 5) - 2) * 0.035;
+      m.position.set(Math.cos(a) * row.r, yy, Math.sin(a) * row.r);
+      m.lookAt(0, yy, 0);
       g.add(m);
     }
-  }
+  });
   updaters.push((dt, t) => {
     for (const c of mats) {
       const f = Math.floor((t + c.phase) * 2.4) % 2;
@@ -1754,12 +1805,12 @@ function assembleNoMercyRing(arena) {
       const b = o.geometry.boundingBox;
       if (b.max.y <= 0.2 && Math.abs(b.min.x) <= 5.3 && Math.abs(b.max.x) <= 5.3 &&
           Math.abs(b.min.z) <= 5.3 && Math.abs(b.max.z) <= 5.3) return;
-      o.position.z -= 16.0; return;
+      o.position.z -= 14.5; return;
     }
     if (n.includes('scaffolding_piece') || n.includes('rafter_sign')) { o.visible = false; return; } // stored at mat level; lifted slabs read as floating junk (viewed), rig placement is arena-code data not held
     if (n.includes('barricade_polygon')) { o.visible = false; return; }
     if (n.includes('ramp')) { o.position.z -= 9.5; return; }
-    o.position.z -= 16.0;
+    o.position.z -= 14.5;
   });
 }
 
@@ -1799,19 +1850,26 @@ async function buildNoMercy(g, def, api) {
         stageAssetError(def, 'glb', def.glb, e);
       }
       if (def.interior) {
-        // enclosed backstage rooms: warm ceiling lights (the sun/rim rig is
-        // built for open arenas and doesn't reach indoors)
+        // Enclosed backstage rooms: warm ceiling practicals. Intensity
+        // is per room from the Dec 26 measured captures: hallway/locker
+        // were blown (lamp cluster clipped), bar/lobby/boiler near-black.
+        const li = { 'nm-bar': 11, 'nm-boiler-room': 10, 'nm-hallway': 6,
+          'nm-locker-room': 5, 'nm-lobby-glb': 11 }[def.id] ?? 4;
         for (const [lx, lz] of [[-2.5, -1.5], [2.5, 1.5], [0, 0]]) {
-          const pl = new THREE.PointLight(0xffd9a0, 4, 14, 2); // lane 4: 7 blew out the bake; PBR detail needs shape, not glare
-          pl.position.set(lx, 2.0, lz); g.add(pl);
+          const pl = new THREE.PointLight(0xffd9a0, li, 18, 2);
+          pl.position.set(lx, 2.7, lz); g.add(pl);
         }
       }
       if (def.id === 'nm-parking-lot') {
-        // night lot: cool sodium streetlights so the fighters read
-        for (const [lx, lz] of [[-6, -5], [6, 5], [0, 0]]) {
-          const pl = new THREE.PointLight(0xbfd4ff, 18, 30, 2); // lane 4 rebalance, same reason
-          pl.position.set(lx, 6.0, lz); g.add(pl);
+        // Night lot: sodium practicals + moon key. The authored bake is
+        // near-black (14.8 mean, 76% near-black measured); builder light
+        // is the honest fix, no invented ROM light claimed.
+        for (const [lx, lz] of [[-6, -5], [6, 5], [0, 0], [-6, 6], [7, -6]]) {
+          const pl = new THREE.PointLight(0xffa040, 42, 34, 2);
+          pl.position.set(lx, 6.5, lz); g.add(pl);
         }
+        const moon = new THREE.DirectionalLight(0xbfd4ff, 1.6);
+        moon.position.set(-8, 14, 6); g.add(moon);
       }
       if (def.cage) {
         // Procedural steel-cage walls: the ROM's cage pieces are placement-less
@@ -1822,13 +1880,13 @@ async function buildNoMercy(g, def, api) {
           const c = document.createElement('canvas'); c.width = c.height = 128;
           const x = c.getContext('2d');
           x.clearRect(0, 0, 128, 128);
-          x.strokeStyle = 'rgba(180,190,205,0.95)'; x.lineWidth = 3;
+          x.strokeStyle = 'rgba(180,190,205,0.9)'; x.lineWidth = 2;
           for (let i = -128; i < 256; i += 16) {
             x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 128, 128); x.stroke();
             x.beginPath(); x.moveTo(i + 128, 0); x.lineTo(i, 128); x.stroke();
           }
           const t = new THREE.CanvasTexture(c);
-          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 12); // Dec 26: chainlink repeat x4 finer
           return t;
         })();
         const wallMat = new THREE.MeshStandardMaterial({
@@ -1836,22 +1894,41 @@ async function buildNoMercy(g, def, api) {
           roughness: 0.4, metalness: 0.8, alphaTest: 0.25,
         });
         const C = 4.7, CH = 4.2; // half-width, height
-        for (const [w, h, px, pz, ry] of [
-          [C * 2, CH, 0, -C, 0], [C * 2, CH, 0, C, 0],
-          [C * 2, CH, -C, 0, Math.PI / 2], [C * 2, CH, C, 0, Math.PI / 2]]) {
-          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+        for (const [w, h, px, pz, ry, front] of [
+          [C * 2, CH, 0, -C, 0, false], [C * 2, CH, 0, C, 0, true],
+          [C * 2, CH, -C, 0, Math.PI / 2, false], [C * 2, CH, C, 0, Math.PI / 2, false]]) {
+          // Front wall gets its own material + occluder flag: scene.js
+          // fades it to a ghost cutaway in the camera lane, so the
+          // broadcast camera outside the cage sees the fight, and the
+          // mesh never fills the frame (Dec 26 cage capture defect).
+          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+            front ? wallMat.clone() : wallMat);
           wall.position.set(px, CH / 2, pz); wall.rotation.y = ry;
-          wall.castShadow = false; wall.receiveShadow = false; g.add(wall);
+          wall.castShadow = false; wall.receiveShadow = false;
+          if (front) wall.userData.occluder = true;
+          g.add(wall);
         }
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0x3a3d45, roughness: 0.5, metalness: 0.7 });
-        const top = new THREE.Mesh(new THREE.BoxGeometry(C * 2 + 0.3, 0.18, C * 2 + 0.3), frameMat);
-        top.position.y = CH + 0.09; g.add(top);
+        const frameMat = pbrMaterial('metal', { repeat: 2, tint: '#8a8f9a',
+          roughness: 0.45, metalness: 0.75 });
+        // Top frame as four edge beams + corner posts (the old solid
+        // slab lid was a flat procedural cap over the whole cage).
+        for (const [bw, bd, px, pz] of [[C * 2 + 0.3, 0.18, 0, -C], [C * 2 + 0.3, 0.18, 0, C],
+            [0.18, C * 2 + 0.3, -C, 0], [0.18, C * 2 + 0.3, C, 0]]) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.18, bd), frameMat);
+          beam.position.set(px, CH + 0.09, pz); g.add(beam);
+          const sill = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.14, bd), frameMat);
+          sill.position.set(px, 0.07, pz); g.add(sill);
+        }
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, CH, 10), frameMat);
+          post.position.set(sx * C, CH / 2, sz * C); post.castShadow = true; g.add(post);
+        }
         // The cage assembly ships no center mat (its "Ring_Mat" label is a tiny
         // mislabeled quad; the true mat geometry isn't in the ROM dump), so the
         // builder lays a procedural mat. The ROM's dark apron ring surrounds it.
         const mat = new THREE.Mesh(
           new THREE.PlaneGeometry(7.3, 7.3),
-          new THREE.MeshStandardMaterial({ color: 0x8a94a8, roughness: 0.95 })
+          pbrMaterial('fabric', { detail: true, repeat: 3, tint: '#b8c2d4', roughness: 0.95 })
         );
         mat.rotation.x = -Math.PI / 2; mat.position.y = 0.012;
         mat.receiveShadow = true; g.add(mat);
@@ -1863,18 +1940,56 @@ async function buildNoMercy(g, def, api) {
         // the mat surface the ROM draws at runtime (same family as the
         // procedural ropes/posts/cage mat), colour sampled from the
         // held mat vertex colours (mean 0.47/0.41/0.32).
+        // Dec 26 ring kit: neutral canvas PBR (fabric set) instead of
+        // the flat per-show hue plane; the show colour lives in the
+        // apron border, ropes and turnbuckle pads only.
+        const SHOW = {
+          'nm-raw': ['#c02828', '#8a1a1a'], 'nm-smackdown': ['#2850c0', '#1a2a6a'],
+          'nm-royal-rumble': ['#7a3ac0', '#3a1a6a'], 'nm-wrestlemania': ['#c09a28', '#6a4a10'],
+          'nm-king-of-the-ring': ['#a02838', '#5a1420'], 'nm-summerslam': ['#c06a18', '#6a3410'],
+          'nm-survivor-series': ['#2848a8', '#14245a'], 'nm-backlash': ['#b02020', '#5a1010'],
+          'nm-armageddon': ['#5a6a3a', '#2c341c'], 'nm-no-mercy': ['#6a3ac0', '#32186a'],
+          'nm-cage': ['#3a3f4a', '#22262e'],
+        }[def.id] || ['#c02828', '#6a1a1a'];
+        const apron = new THREE.Mesh(
+          new THREE.PlaneGeometry(8.7, 8.7),
+          pbrMaterial('fabric', { detail: true, repeat: 4, tint: SHOW[1], roughness: 0.92 }));
+        apron.rotation.x = -Math.PI / 2; apron.position.y = 0.006;
+        apron.receiveShadow = true; g.add(apron);
         const cleanMat = new THREE.Mesh(
           new THREE.PlaneGeometry(7.28, 7.28),
-          new THREE.MeshStandardMaterial({ color: 0x786857, roughness: 0.95 }));
+          pbrMaterial('fabric', { detail: true, repeat: 3, tint: '#ddd6c8', roughness: 0.95 }));
         cleanMat.rotation.x = -Math.PI / 2; cleanMat.position.y = 0.012;
         cleanMat.receiveShadow = true; g.add(cleanMat);
+        // Truss key spot pool over the ring (light only, held rig):
+        // contact shadow + readable canvas instead of a flat wash.
+        const spot = new THREE.SpotLight(0xfff2e0, 170, 30, 0.62, 0.45, 1.6);
+        spot.position.set(0, 10.5, 2.5);
+        spot.target.position.set(0, 0, 0);
+        spot.castShadow = !api.isMobile;
+        if (spot.shadow) { spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0004; }
+        g.add(spot); g.add(spot.target);
+        // Entrance wash: held stage set sits behind the crowd gap at
+        // z~-14.5; a show-colour practical makes tron/ramp read
+        // instead of a black void above the far ropes.
+        const wash = new THREE.PointLight(new THREE.Color(SHOW[0]), 160, 30, 1.8);
+        wash.position.set(0, 5.5, -12.5); g.add(wash);
         // ring mat is ±3.64 m; posts just outside, ropes at 3 heights
-        const postMat = new THREE.MeshStandardMaterial({ color: 0x2a2c34, roughness: 0.5, metalness: 0.7 });
-        const ropeMat = new THREE.MeshStandardMaterial({ color: 0xd83a3a, roughness: 0.8 });
+        const postMat = pbrMaterial('metal', { repeat: 1, tint: '#6a6f7a', roughness: 0.45, metalness: 0.75 });
+        const ropeMat = new THREE.MeshStandardMaterial({ color: SHOW[0], roughness: 0.75 });
+        const padMat = pbrMaterial('fabric', { detail: true, repeat: 1, tint: SHOW[0], roughness: 0.9 });
         const H = 3.95, heights = [0.55, 0.9, 1.25];
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
           const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.5, 10), postMat);
           post.position.set(sx * H, 0.75, sz * H); post.castShadow = true; g.add(post);
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), postMat);
+          cap.position.set(sx * H, 1.52, sz * H); g.add(cap);
+          // Turnbuckle pads at each rope height, facing ring centre.
+          for (const y of heights) {
+            const pad = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.14), padMat);
+            pad.position.set(sx * (H - 0.1), y, sz * (H - 0.1));
+            pad.lookAt(0, y, 0); pad.castShadow = true; g.add(pad);
+          }
         }
         for (const y of heights) {
           for (const [x1, z1, x2, z2] of [[-H, -H, H, -H], [H, -H, H, H], [H, H, -H, H], [-H, H, -H, -H]]) {
@@ -2023,31 +2138,31 @@ async function buildT7Glb(g, def, api) {
    stages/cape-house/living-room.glb (pending; see design doc). */
 function buildCapeHouse(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x2a1e2e, roughness: 0.95 });
+  const wallMat = pbrMaterial('wood', { repeat: 6, tint: '#6a5468', roughness: 0.95 }); // Dec 26: real PBR, not flat colour
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(30, 7, 0.6), wallMat);
   backWall.position.set(0, 3.5, -9); g.add(backWall);
   for (const sx of [-1, 1]) {
     const side = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 14), wallMat);
     side.position.set(sx * 12, 3.5, -2); g.add(side);
   }
-  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x4a2a3a, roughness: 1 });
+  const sofaMat = pbrMaterial('fabric', { repeat: 3, tint: '#7a4458', roughness: 1 });
   const sofa = new THREE.Mesh(new THREE.BoxGeometry(5, 1.1, 2), sofaMat);
-  sofa.position.set(-8.5, 0.55, -7.2); g.add(sofa);
+  sofa.position.set(-7.0, 0.55, -7.2); g.add(sofa);
   const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(5, 1.4, 0.5), sofaMat);
-  sofaBack.position.set(-8.5, 1.4, -8.1); g.add(sofaBack);
-  const tableMat = new THREE.MeshStandardMaterial({ color: 0x3a2418, roughness: 0.9 });
+  sofaBack.position.set(-7.0, 1.4, -8.1); g.add(sofaBack);
+  const tableMat = pbrMaterial('wood', { repeat: 2, tint: '#8a6248', roughness: 0.9 });
   const table = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.15, 1.2), tableMat);
-  table.position.set(-8.5, 0.55, -5.4); g.add(table);
+  table.position.set(-7.0, 0.55, -5.4); g.add(table);
   // CRT TV portal prop (cape-jones tools/crt-tv/ reference): dark shell,
   // glowing screen that flickers — the way in through the TV.
   const tvMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.6 });
   const tv = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.0, 1.4), tvMat);
-  tv.position.set(8.5, 1.4, -7.6); g.add(tv);
+  tv.position.set(7.2, 1.4, -7.6); g.add(tv);
   const screenMat = new THREE.MeshBasicMaterial({ color: 0x9a7aff });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.5), screenMat);
-  screen.position.set(8.5, 1.45, -6.88); g.add(screen);
+  screen.position.set(7.2, 1.45, -6.88); g.add(screen);
   const tvLight = new THREE.PointLight(0x9a7aff, 14, 16, 2);
-  tvLight.position.set(8.5, 1.6, -6); g.add(tvLight);
+  tvLight.position.set(7.2, 1.6, -6); g.add(tvLight);
   // LED wash strip along the back wall (canon living-room LED wash).
   const ledMat = new THREE.MeshBasicMaterial({ color: 0x7a4aff });
   const led = new THREE.Mesh(new THREE.BoxGeometry(20, 0.12, 0.12), ledMat);
@@ -2055,7 +2170,7 @@ function buildCapeHouse(g, def, api) {
   const ledLight = new THREE.PointLight(0x7a4aff, 10, 22, 2);
   ledLight.position.set(0, 4.5, -6); g.add(ledLight);
   // Recliner: EMPTY, stage-right edge. Never seat a figure here.
-  const recMat = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 1 });
+  const recMat = pbrMaterial('fabric', { repeat: 2, tint: '#9a6a42', roughness: 1 });
   const recliner = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 1.4), recMat);
   recliner.position.set(10.5, 0.45, -4.5); recliner.rotation.y = -0.5; g.add(recliner);
   const recBack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.4), recMat);

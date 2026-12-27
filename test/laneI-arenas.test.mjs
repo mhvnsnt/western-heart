@@ -34,10 +34,10 @@ test('UR textures ready 6/6, atlas + cells ship', () => {
 
 test('NM assembly placement + clean mat + crowd seating in builder', () => {
   assert.match(stages, /assembleNoMercyRing/);
-  assert.match(stages, /o\.position\.z -= 16\.0/);
+  assert.match(stages, /o\.position\.z -= 14\.5/); // Dec 26 entrance closer to bowl gap
   assert.match(stages, /cleanMat/);
   assert.match(stages, /r: 10\.5, y: 1\.55/);
-  assert.match(stages, /CylinderGeometry\(15\.6, 15\.6, 7\.5/);
+  assert.match(stages, /CylinderGeometry\(15\.9, 15\.9, 9\.5/); // Dec 26 taller bowl + entrance gap
 });
 
 test('no sky/lighting colour values changed marker: crowd bowl uses fog colour', () => {
