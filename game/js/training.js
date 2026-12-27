@@ -186,7 +186,7 @@ export class DummyRecorder {
     this.calls = [];
     this.tick0 = this.game.tick;
     this._last = {};
-    this.game._tickHooks.push(this._tick);
+    (this.game._tickHooks ??= []).push(this._tick);
     this._patch(this.game.p1);
   }
 
@@ -194,7 +194,7 @@ export class DummyRecorder {
     if (!this.recording) return [];
     this.recording = false;
     this._unpatch();
-    const ix = this.game._tickHooks.indexOf(this._tick);
+    const ix = (this.game._tickHooks || []).indexOf(this._tick);
     if (ix >= 0) this.game._tickHooks.splice(ix, 1);
     return this.calls;
   }
@@ -336,14 +336,14 @@ export class TrainingLab {
 
     this._frame = 0;
     this._tick = () => this._onTick();
-    game._tickHooks.push(this._tick);
+    (game._tickHooks ??= []).push(this._tick);
     this._wirePanel();
     console.log('[WH] Gungaku fight lab attached');
   }
 
   dispose() {
     const g = this.game;
-    const ix = g._tickHooks.indexOf(this._tick);
+    const ix = (g._tickHooks || []).indexOf(this._tick);
     if (ix >= 0) g._tickHooks.splice(ix, 1);
     if (this.recorder) this.recorder.stop();
     this.recorder = null;
