@@ -1,0 +1,93 @@
+{
+ "fighter": "bf-onyx",
+ "date": "2026-12-26",
+ "ownerOrder": "top-left=1 top-right=2 bottom-left=3 bottom-right=4",
+ "attires": [
+  {
+   "slot": 1,
+   "label": "SPIKED",
+   "quadrant": "top-left BASE",
+   "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "glbBytes": 442848,
+   "glbSha256": "c89c72aca9014441ac68e802d4091b9ff89c1fafc1bedc0a33e1a6d232b06f68",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false,
+   "weightCleanup": "R6 seam/hand cleanup: incompatible bleed mass ->0, guard seam excess mean 3.13->0.32mm, seam>1cm 492->10"
+  },
+  {
+   "slot": 2,
+   "label": "CORSET",
+   "quadrant": "top-right CORSET",
+   "glb": "roster/bf-onyx/attires/attire2/model-rigged.glb",
+   "glbBytes": 383248,
+   "glbSha256": "fafc068880e8e67652cf273ea52fed7a60588ed19f2fadce8053e672a70124f1",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false,
+   "weightCleanup": "R6 seam/hand cleanup: incompatible bleed mass ->0, guard seam excess mean 2.99->0.27mm, seam>1cm 390->9"
+  },
+  {
+   "slot": 3,
+   "label": "STRAIGHTJACKET",
+   "quadrant": "bottom-left STRAIGHTJACKET",
+   "glb": "roster/bf-onyx/attires/attire3/model-rigged.glb",
+   "glbBytes": 502468,
+   "glbSha256": "f1b1e3e67c43f2afe86facdea55360568646055a10d6459e8a546002b61ccd4a",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false,
+   "weightCleanup": "R6 seam/hand cleanup: incompatible bleed mass ->0, guard seam excess mean 5.05->0.25mm, seam>1cm 594->6"
+  },
+  {
+   "slot": 4,
+   "label": "STREET",
+   "quadrant": "bottom-right STREET arms-down UNUSED",
+   "glb": "roster/bf-onyx/attires/attire4/model-rigged.glb",
+   "glbBytes": 531076,
+   "glbSha256": "3c4b3efffdbccfddc7390ed74bcf6bd97350e2b1056320c2fa81136462b2454a",
+   "joints": 58,
+   "main": false,
+   "unused": true,
+   "pending": true,
+   "weightCleanup": "R6 seam/hand cleanup: incompatible bleed mass ->0, guard seam excess mean 2.93->0.24mm, seam>1cm 289->10"
+  }
+ ],
+ "mainAttires": [
+  1,
+  2,
+  3
+ ],
+ "unusedAttires": [
+  4
+ ],
+ "automatedCutAttempt": {
+  "method": "segment-distance arm/body margin, smoothstep band, arm-chain-only vs body-strip blend, head core exact",
+  "source": {
+   "label": "source",
+   "strainP95": 1.114,
+   "tris15": 463,
+   "bleedMass": 0.0,
+   "handYguard": {
+    "Left": 0.324,
+    "Right": 0.248
+   }
+  },
+  "bestCut": {
+   "label": "cut bonus=-0.02 band=0.015",
+   "strainP95": 1.154,
+   "tris15": 597,
+   "bleedMass": 8.3,
+   "handYguard": {
+    "Left": 0.276,
+    "Right": 0.258
+   }
+  },
+  "shipped": false,
+  "verdict": "cut-only measured worse than source; not shipped. Attire4 keeps R4 cleaned street exact (continuous arm field, guard tris>1.5x 7 reported PR2197), marked unused/pending until owner verdict."
+ },
+ "dynamicCleanClaimed": 0
+}
