@@ -62,7 +62,8 @@ roster/index updated. Perfected movesets stay **0/83**.
   until then he has no stance clip rather than a borrowed one.
 - Tyneshia/Kobra frame+damage tables not held; MVLT->motbin join owed.
 - Aaron/Maime locomotion/generic slots still ride the bound bank until
-  own-slot generic states are baked; stance and moves are their own.
+  own-slot generic banks (`t7_mar`/`t7_nsd`) are baked — explicitly exempted as owed in
+  `test/t7-generic-banks.test.mjs` (lane C pattern), not silently skipped; stance and moves are their own.
 - Software/data proof only, not in-engine capture.
 
 Proof: `docs/proof/lane-b-4picks/lane-b-4picks-sheet.png`

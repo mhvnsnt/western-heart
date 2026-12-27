@@ -135,7 +135,7 @@ const MOVESET_MAP = {
   'bf-pablo': 'king',
   'bf-stan-combs': 'jin',
   'bf-static': 'bryan',
-  'bf-stick-up': 'xiaoyu',
+  'bf-stick-up': 'forestlaw', // owner approved Forest Law 2026-12-27 lane C (was shared xiaoyu stub)
   'bf-tarzanian-devil': 'yoshimitsu',
   'bf-titan': 'king',
   'bf-triple-xxx': 'yoshimitsu',
@@ -294,6 +294,8 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-27 lane C: Stick-Up = Forest Law, binds Forest Law's own divmot20 bank (stance + row clips).
+    'bf-stick-up': 'forestlaw',
     // 2026-12-27 lane B owner picks: Tyneshia = Michelle Chang, Kobra = Bruce Irvin — bind each to
     // its OWN TTT2 bank (t3anims.js T3_BANKS michelle/bruce), retiring the shared jin/bryan stub bank.
     // Bruce stance clip not yet baked (no t3_neutral.json): UNMAPPED explicit, never a generic stance.
