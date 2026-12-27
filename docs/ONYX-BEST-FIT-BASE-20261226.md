@@ -1,9 +1,8 @@
 # Onyx — best-fit free Tekken base (2026-12-26)
 
-## Recommendation: **Eliza**
+## Recommendation: **Eliza** — OWNER-LOCKED 2026-12-26 (see ONYX-ELIZA-LOCK-20261226.md)
 
-Owner asked which free base fits Onyx best. This is a recommendation,
-not a lock — V picks. Skull keeps Bryan; Onyx's current `tekken_base:
+Owner asked which free base fits Onyx best. V picked Eliza on 2026-12-26; wired in this PR. Skull keeps Bryan; Onyx's current `tekken_base:
 "bryan"` label duplicates Skull while her actual clips are the Urban
 Reign `ur-char056` 11-move Power Brawler stub.
 

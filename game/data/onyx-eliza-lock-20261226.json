@@ -1,0 +1,48 @@
+{
+ "fighter": "bf-onyx",
+ "display": "ONYX",
+ "date": "2026-12-26",
+ "status": "owner-locked",
+ "ownerLock": "V locked Eliza for Onyx 2026-12-26",
+ "base": "Eliza",
+ "t7Code": "elz",
+ "skullSoleBryan": true,
+ "mardukProposal": "PR #2211 superseded",
+ "moves": {
+  "elizaRows": 87,
+  "animWired": 35,
+  "unmappedExplicit": 52,
+  "altBankMovesWired": 55,
+  "strings": 24,
+  "signatureStubKept": 11
+ },
+ "stance": {
+  "file": "game/assets/anim/t7/elz/stance.json",
+  "frames": 80,
+  "wired": "T7_STANCES bf-onyx -> elz dir"
+ },
+ "altBank": {
+  "host": "bf-onyx",
+  "kind": "primary",
+  "dir": "assets/anim/t7/elz/"
+ },
+ "attires": {
+  "appliesToAll": true,
+  "main": [
+   "1 SPIKED",
+   "2 CORSET",
+   "3 STRAIGHTJACKET"
+  ],
+  "unused": [
+   "4 STREET"
+  ],
+  "attirePr": "#2206 (stacked, not main)"
+ },
+ "perfected": "0/83",
+ "owed": [
+  "52 UNMAPPED rows clip resolution",
+  "per-attire in-engine stance/card eye verdict",
+  "every-input in-engine proof",
+  "generic locomotion bank replacement with Eliza own slots when baked"
+ ]
+}
