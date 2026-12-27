@@ -1,0 +1,150 @@
+{
+ "schema": "wh-t8-character-systems-audit/1",
+ "date": "2026-12-26",
+ "signed": "Muse Fringe",
+ "owner_order": "Dec 26 17:58 CST: keep bringing everything from Tekken 8 wiring to models/characters: joint restrictions/limits, bone/rig, weights (own bone weights per model if needed), targeting, IK, collision/self-collision, fingers/hands, physics, abilities/mechanics, cleaner fighting/looking better, no shortcuts. Chimera law: systems exact, look/identity owner characters.",
+ "repo": "mhvnsnt/western-heart",
+ "main_sha_checked": "c08867eaf2ad73d364a18147d4905b7202f1dadd (gh api 2026-12-26)",
+ "ownership": {
+  "tekken8": "Xbox Season 2 Ultimate owned (Season 1+2 DLC), install encrypted/unreadable on VM",
+  "steam": "not owned; $23.99 sale to Jan 4 checked Dec 24/26; NO BUY without owner money word"
+ },
+ "tekken8_exact_held": {
+  "frame_data_chars": "43/43",
+  "frame_moves": 6676,
+  "generic_moves": 48,
+  "clip_maps_wh_fighters": 8,
+  "moveset_exports_named_chars": [
+   "king",
+   "bryan",
+   "jin",
+   "heihachi",
+   "shaheen",
+   "yoshimitsu",
+   "asuka"
+  ],
+  "screw_pack_chars": 24,
+  "name_keys": 45716,
+  "meshes": 0,
+  "clips": 0,
+  "skeletons_rigs": 0,
+  "physics_assets_joint_limits": 0,
+  "skin_weights": 0,
+  "finger_hand_bytes": 0,
+  "ik_rigs": 0,
+  "collision_code": 0,
+  "arenas": 0,
+  "audio": 0,
+  "fx": 0,
+  "ui": 0
+ },
+ "frame_property_rows_of_6724_incl_generic": {
+  "homing": 379,
+  "tornado": 527,
+  "heat_engager": 224,
+  "heat_smash": 51,
+  "floor_break": 297,
+  "balcony": 1728,
+  "throw": 707,
+  "parry": 153,
+  "reversal": 124,
+  "power_crush": 47
+ },
+ "wh_character_systems_held": {
+  "joint_limits": {
+   "before": "0 modules",
+   "now_staged": "game/js/joint-limits.js swing/twist+hinge flex, per-model overrides, audit gate; test 6/6 pass",
+   "t8_exact_values": "0/43 chars",
+   "integration_owed": "wire clamp into limb-collision/t7-fbik/handPoses solvers + gate column + in-engine proof"
+  },
+  "bone_rig": {
+   "structural": "83/83 skinned, joints>=20 (verify-clean-all Dec25)",
+   "dynamic_clean": "19/83 = 22.9%",
+   "t8_skeleton": "0/43"
+  },
+  "weights": {
+   "structural_hasWeights": "83/83",
+   "quality_clean": "19/83; 64/83 owed per-model own weights",
+   "t8_weights": "0/43"
+  },
+  "targeting": {
+   "data": "43/43 chars target/startup/block/hit/ch + tracksLeft/tracksRight fields; homing 379 rows",
+   "behaviour_wiring": "verify/owed in-match tracking+homing proof reel"
+  },
+  "ik": {
+   "wh": "t7-fbik.js 17-joint full-body pair pose match + retarget.js + stance-aim.js",
+   "t8_ik_rig": "0/43",
+   "owed": "foot/hand goals roster-wide + joint-limit clamp inside solver"
+  },
+  "collision_self": {
+   "wh": "limb-collision.js universal capsule spec baked game/data/limb-collision-baked.json, attach all 83 rigs, Chatur penetration 0.1909m->0",
+   "t8_code": "0",
+   "owed": "83-rig attach audit counts, opponent/floor proof, Chatur ankle source-clip fix"
+  },
+  "fingers_hands": {
+   "wh": "handPoses.js fist/palm/point/grip/per-finger, fighter.js wired",
+   "t8_bytes": "0",
+   "owed": "roster finger-capability % measured; clips lack finger channels (Okashii named); moving fingers proof roster-wide"
+  },
+  "physics": {
+   "wh": "physics.js cannon-es props/debris/KO (visuals only), springbones, hair-spring, cloth-hair, jiggle, softbody, ragdoll partial",
+   "t8_phat_cloth": "0/43",
+   "owed": "per-model cloth/hair colliders + joint limits in ragdoll"
+  },
+  "abilities_mechanics": {
+   "wh": "t8-systems.js Heat900f/Burst-300/Engager/chip20%/recoverable/Tornado/Rage/stage-break core; registry 49/49 system items, 43 chars, 22 stages",
+   "owed": "in-match integration + named proof reel (Heat/Tornado/blast)"
+  },
+  "cleaner_fighting_looking": {
+   "clean": "19/83 = 22.9% main; no % move without in-engine recapture + owner eye",
+   "tekken_wired": "50/50 graph banks (lane5 Dec26)"
+  }
+ },
+ "legit_pull_routes_checked_2026_12_26": [
+  {
+   "route": "umin135/Polaris_TKDataModLoader",
+   "state": "v0.802 release 2026-06-01, pushed 2026-12-21, no license declared - registered only, needs owned PC tkdata.bin",
+   "unlocks": "movesets/customization/stage injection from owned install"
+  },
+  {
+   "route": "umin135/Polaris_TKDataModEditor",
+   "state": "pushed 2026-12-14, no release, no license - registered only",
+   "unlocks": "moveset/customization/stage editing on owned install"
+  },
+  {
+   "route": "4sval/FModel",
+   "state": "GPL-3.0, nov-2026 release, pushed 2026-12-26",
+   "unlocks": "UE pak/ucas/utoc explore on owned PC copy (AES from owned install): skeleton/PhAT/mesh/clip JSON"
+  },
+  {
+   "route": "peek6/Polaris-Project + umodel glTF (Nexus tutorial 435)",
+   "state": "public tutorial/project, pushed 2026-05-31; mesh export with all weights per vertex, UE5.2 custom project",
+   "unlocks": "mesh+weights+skeleton export path once owned PC copy exists"
+  },
+  {
+   "route": "Kaiutzi21/Tekken8Movesets",
+   "state": "latest release fahkumram 2026-09-05; held exports already in GRE t8-community-pieces-v1 (26 assets)",
+   "unlocks": "moveset data only, not rig/mesh/clip bytes"
+  },
+  {
+   "route": "pbruvoll/tekkendocs / wavu CC0",
+   "state": "pushed 2026-12-26; held 43/43 + generic in repo",
+   "unlocks": "frame/targeting refresh"
+  },
+  {
+   "route": "community decoded mesh/clip packs",
+   "state": "redistributed game files - NOT pulled",
+   "unlocks": "n/a legitimate"
+  },
+  {
+   "route": "Xbox install",
+   "state": "owned Season 2 Ultimate, encrypted, unreadable",
+   "unlocks": "nothing readable without PC copy"
+  }
+ ],
+ "exact_next": [
+  "Owner money word or not on Steam T8 $23.99 before Jan 4 -> same-day FModel/umodel/TKData extraction: skeleton, Physics Asset joint limits, weights, finger bones, clips per WH host, reskin identity owner characters",
+  "No-buy path now: land joint-limits.js, wire clamp+audit into limb-collision/t7-fbik/handPoses, gate column, in-engine proof; measure roster finger capability %; t8-systems in-match integration reel"
+ ],
+ "unfinished_board": "Announcer 100% ear owed; match smoother approved device playtest owed; Tekken graph+wired 50/50; wrestling 100% device owed; arena 49/49 T8-quality+eye owed; menus 6/6; roster 84/84 selectable clean 19/83=22.9%; T8 frame 43/43, character bytes 0/43"
+}
