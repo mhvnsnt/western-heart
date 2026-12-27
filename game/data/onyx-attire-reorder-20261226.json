@@ -1,0 +1,89 @@
+{
+ "fighter": "bf-onyx",
+ "date": "2026-12-26",
+ "ownerOrder": "top-left=1 top-right=2 bottom-left=3 bottom-right=4",
+ "attires": [
+  {
+   "slot": 1,
+   "label": "SPIKED",
+   "quadrant": "top-left BASE",
+   "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "glbBytes": 424264,
+   "glbSha256": "53ad9996e50c177afb71b5c1d0584ecb19b495099f4a8197b29829d4f803a374",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false
+  },
+  {
+   "slot": 2,
+   "label": "CORSET",
+   "quadrant": "top-right CORSET",
+   "glb": "roster/bf-onyx/attires/attire2/model-rigged.glb",
+   "glbBytes": 365932,
+   "glbSha256": "4b3ed1ca13543fbed308cc1d0b9f98c8507ef78ccb4a8ca72d81d8b6d6469b2d",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false
+  },
+  {
+   "slot": 3,
+   "label": "STRAIGHTJACKET",
+   "quadrant": "bottom-left STRAIGHTJACKET",
+   "glb": "roster/bf-onyx/attires/attire3/model-rigged.glb",
+   "glbBytes": 480392,
+   "glbSha256": "ef5427f3f9443fef0341b5ba9ea10e37927b36fda17bfc20f49f87c9ebf67eae",
+   "joints": 58,
+   "main": true,
+   "unused": false,
+   "pending": false
+  },
+  {
+   "slot": 4,
+   "label": "STREET",
+   "quadrant": "bottom-right STREET arms-down UNUSED",
+   "glb": "roster/bf-onyx/attires/attire4/model-rigged.glb",
+   "glbBytes": 513864,
+   "glbSha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+   "joints": 58,
+   "main": false,
+   "unused": true,
+   "pending": true
+  }
+ ],
+ "mainAttires": [
+  1,
+  2,
+  3
+ ],
+ "unusedAttires": [
+  4
+ ],
+ "automatedCutAttempt": {
+  "method": "segment-distance arm/body margin, smoothstep band, arm-chain-only vs body-strip blend, head core exact",
+  "source": {
+   "label": "source",
+   "strainP95": 1.114,
+   "tris15": 463,
+   "bleedMass": 0.0,
+   "handYguard": {
+    "Left": 0.324,
+    "Right": 0.248
+   }
+  },
+  "bestCut": {
+   "label": "cut bonus=-0.02 band=0.015",
+   "strainP95": 1.154,
+   "tris15": 597,
+   "bleedMass": 8.3,
+   "handYguard": {
+    "Left": 0.276,
+    "Right": 0.258
+   }
+  },
+  "shipped": false,
+  "verdict": "cut-only measured worse than source; not shipped. Attire4 keeps R4 cleaned street exact (continuous arm field, guard tris>1.5x 7 reported PR2197), marked unused/pending until owner verdict."
+ },
+ "dynamicCleanClaimed": 0
+}

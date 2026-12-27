@@ -24,13 +24,15 @@ const FIGHTER_IDS = new Set(FULL_ROSTER.map(f => f.id));
    shown as 'ATTIRE n · CLASSIC'. `src` is internal provenance (which
    source data the slot came from) and is never rendered. */
 export const ATTIRE_VARIANTS = {
-  // ONYX (owner 2026-12-26): attire 1 street = walking statue, arms down at
-  // her sides (head tilt kept); other outfits rigged clean, arms lift.
+  // ONYX (owner 2026-12-26 reorder): sheet quadrants top-left=1 spiked,
+  // top-right=2 corset, bottom-left=3 straightjacket (main attires),
+  // bottom-right=4 street arms-down UNUSED (pending hides it from picker)
+  // until owner verdict. Default model bf-onyx = attire1 spiked.
   'bf-onyx': [
-    { model: 'bf-onyx', label: 'ATTIRE 1 · STREET' },
-    { model: 'bf-onyx-attire2', label: 'ATTIRE 2 · SPIKED' },
-    { model: 'bf-onyx-attire3', label: 'ATTIRE 3 · CORSET' },
-    { model: 'bf-onyx-attire4', label: 'ATTIRE 4 · STRAIGHTJACKET' },
+    { model: 'bf-onyx', label: 'ATTIRE 1 · SPIKED' },
+    { model: 'bf-onyx-attire2', label: 'ATTIRE 2 · CORSET' },
+    { model: 'bf-onyx-attire3', label: 'ATTIRE 3 · STRAIGHTJACKET' },
+    { model: 'bf-onyx-attire4', label: 'ATTIRE 4 · STREET (UNUSED — ARMS-DOWN)', pending: true },
   ],
   // MEGAMI (owner Dec 25, 2026): So Real newest A2 + Flora is main default;
   // A1 + afro selectable alternate, exclusive switch, never stacked.
