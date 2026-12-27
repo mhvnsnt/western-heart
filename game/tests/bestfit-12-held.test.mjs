@@ -13,8 +13,8 @@ assert.equal(new Set(bases).size, 12, "12 distinct bases, no sharing");
 assert.deepEqual([...bases].sort(), [...d.held_bases_used].sort());
 for (const p of d.picks) { assert.ok(p.why.length > 20); assert.ok(p.runner_up); }
 for (const p of d.left_open) assert.ok(p.future_pool);
-assert.equal(d.assignment_locked, true, "owner approved 2026-12-27 with Titan/Aaron swap");
+assert.equal(d.assignment_locked, true, "owner approved 2026-12-27 original Titan/Aaron, swap reverted");
 const byF=Object.fromEntries(d.picks.map(p=>[p.fighter,p.base]));
-assert.equal(byF["Titan"],"Craig Marduk"); assert.equal(byF["Aaron Ruben"],"Jinpachi Mishima");
+assert.equal(byF["Titan"],"Jinpachi Mishima"); assert.equal(byF["Aaron Ruben"],"Craig Marduk");
 assert.ok(d.signature.includes("Muse Cape"));
-console.log(`bestfit-12-held PASS picks=12 leftOpen=7 distinctBases=12 locked=true swap=titan-marduk,aaron-jinpachi`);
+console.log(`bestfit-12-held PASS picks=12 leftOpen=7 distinctBases=12 locked=true original=titan-jinpachi,aaron-marduk`);

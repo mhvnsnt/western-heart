@@ -1,26 +1,28 @@
 {
  "aaron": {
-  "anim_rows_held": 304,
-  "input_rows": "UNMAPPED explicit, join owed",
-  "stance": "t3_neutral"
+  "moves_wired": 210,
+  "signature_moves": 11,
+  "source": "Lane B PR #2228 bf-aaron-ruben.json exact"
  },
  "after": {
-  "Aaron Ruben": "Jinpachi Mishima",
-  "Titan": "Craig Marduk"
+  "Aaron Ruben": "Craig Marduk",
+  "Titan": "Jinpachi Mishima"
  },
- "before": {
+ "before_swap_proposal": {
   "Aaron Ruben": "Craig Marduk",
   "Titan": "Jinpachi Mishima"
  },
  "date": "2026-12-27",
- "owner_direction": "Approve all 12 picks; swap Marduk to Titan and Jinpachi to Aaron Ruben",
+ "owner_direction": "Keep original: Titan=Jinpachi Mishima, Aaron Ruben=Craig Marduk. Swap (Titan=Marduk/Aaron=Jinpachi) raised, then reverted by owner 2026-12-27 \u2014 Titan fits Jinpachi more, Aaron would not be good with Jinpachi.",
  "perfected": "0/83",
  "signature": "\u2014 Muse Cape",
+ "swap_applied_then_reverted": {
+  "Aaron Ruben": "Jinpachi Mishima",
+  "Titan": "Craig Marduk"
+ },
  "titan": {
-  "moves_wired": 340,
-  "source": "game/assets/movesets/marduk.json",
-  "t3_source": "king",
-  "t7_anim": "UNMAPPED per-move",
-  "t7_frame_rows_held": 210
+  "moves_wired": 322,
+  "signature_moves": 11,
+  "source": "Lane A PR #2230 bf-titan.json exact"
  }
 }
