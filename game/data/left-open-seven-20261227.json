@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-27",
+  "signature": "\u2014 Muse Cape",
+  "status": "PROPOSAL + intake \u2014 owner ordered get all left-open-seven material (2026-12-27); assignments not locked until V approves who gets who",
+  "need_count": 7,
+  "fighters": [
+    {
+      "fighter": "Cody",
+      "role": "Toxic Pawn / Former Manager",
+      "primary": "Jacky Bryant",
+      "source": "Virtua Fighter 5 R.E.V.O. (PC/Steam)",
+      "held": "recorded VF candidate; vf-jacky moveset file on main 0; clip bytes 0",
+      "frame_rows_held": 0,
+      "clips_held": 0,
+      "route": "owned VF5 R.E.V.O. PC install extract (Dragon Engine/Yakuza-engine assets) + VFDC command/frame list; intake via source-import-18 vf5 route",
+      "alt": "Victor Chevalier (T8) \u2014 taken by Stan Combs in this lineup, not shared"
+    },
+    {
+      "fighter": "Echo",
+      "role": "Psychological Threat / Aerial",
+      "primary": "Azucena Milagros Ortiz Castillo",
+      "source": "Tekken 8",
+      "held": "frame rows held in game/data/t8_frame_tables.json",
+      "frame_rows_held": 149,
+      "clips_held": 0,
+      "route": "owned Tekken 8 PC extract FModel/umodel AnimSequence PSA (PR #2225 lane); rows buildable now, clips UNMAPPED until extract",
+      "interim_held_bank": {
+        "bank": "doa6-Nyotengu",
+        "clips_banked": 238,
+        "stance_verified": true,
+        "stance_clip": "NYO/Custom/NYO00000_NYO (loop)",
+        "fight_moves_mapped": 0,
+        "note": "numbered clips, no number->move map; do not guess"
+      }
+    },
+    {
+      "fighter": "Hall Nighter",
+      "role": "Powerhouse Enforcer / Endurance",
+      "primary": "Bayman",
+      "source": "Dead or Alive 6",
+      "held": "DOA6 clip bank indexed on main",
+      "frame_rows_held": 0,
+      "clips_held": 685,
+      "route": "build number->move map from owned DOA6 PC install (G1M Tools/REDELBE Layer2) or community mapping; stance clip not verified in bank",
+      "interim_held_bank": {
+        "bank": "doa6-Bayman",
+        "clips_banked": 685,
+        "stance_verified": false,
+        "stance_clip": null,
+        "fight_moves_mapped": 0,
+        "note": "numbered clips, no number->move map; do not guess"
+      }
+    },
+    {
+      "fighter": "Jager",
+      "role": "Predator / Hunter",
+      "primary": "Vanessa Lewis",
+      "source": "Virtua Fighter 5 R.E.V.O. (PC/Steam)",
+      "held": "recorded VF candidate; vf-vanessa moveset file on main 0; clip bytes 0; two-stance kit (striking+grappling)",
+      "frame_rows_held": 0,
+      "clips_held": 0,
+      "route": "owned VF5 R.E.V.O. PC install extract + VFDC command/frame list; intake via source-import-18 vf5 route",
+      "alt": "Victor Chevalier (T8) \u2014 taken by Stan Combs, not shared"
+    },
+    {
+      "fighter": "Stan Combs",
+      "role": "Corporate Architect / Dirty Fighter",
+      "primary": "Victor Chevalier",
+      "source": "Tekken 8",
+      "held": "frame rows held in game/data/t8_frame_tables.json",
+      "frame_rows_held": 122,
+      "clips_held": 0,
+      "route": "owned Tekken 8 PC extract (PR #2225 lane); corporate-spy teleport/knife kit reskinned dirty-fighter",
+      "frame_inputs": [
+        "1",
+        "1+2",
+        "1+2+3+4",
+        "1+3",
+        "1,1",
+        "1,1,2",
+        "1,2",
+        "1,2,1",
+        "1,3",
+        "2"
+      ]
+    },
+    {
+      "fighter": "Static",
+      "role": "Electric Striker / Speed Brawler",
+      "primary": "Reina Mishima",
+      "source": "Tekken 8",
+      "held": "frame rows held; Purple Lightning electric Mishima",
+      "frame_rows_held": 150,
+      "clips_held": 0,
+      "route": "owned Tekken 8 PC extract (PR #2225 lane); electric effects reskin to Static",
+      "frame_inputs": [
+        "1",
+        "1+2",
+        "1+2+3+4",
+        "1+3",
+        "1+4",
+        "1,1",
+        "1,1,2",
+        "1,2",
+        "1,2,2",
+        "1,2,3"
+      ]
+    },
+    {
+      "fighter": "Wreck Patterson",
+      "role": "Wrecking Machine / Demolition Expert",
+      "primary": "Clive Rosfield",
+      "source": "Tekken 8",
+      "held": "frame rows held in game/data/t8_frame_tables.json",
+      "frame_rows_held": 122,
+      "clips_held": 0,
+      "route": "owned Tekken 8 PC extract (PR #2225 lane); heavy sword/Ifrit wrecking kit reskinned demolition",
+      "interim_held_bank": {
+        "bank": "doa6-Zack",
+        "clips_banked": 483,
+        "stance_verified": false,
+        "stance_clip": null,
+        "fight_moves_mapped": 0,
+        "note": "numbered clips, no number->move map; do not guess"
+      }
+    }
+  ],
+  "denominators": {
+    "distinct_primaries": 7,
+    "t8_frame_rows_held": 543,
+    "t8_clip_bytes_held": 0,
+    "doa6_clips_banked_indexed": 12816,
+    "doa6_fight_moves_mapped": 0,
+    "vf_clip_bytes_held": 0,
+    "perfected": "0/83",
+    "dynamic_clean": "19/83"
+  },
+  "law": "No generic fallback, no shared primary, missing clips UNMAPPED explicit, owned-install/community provenance only, no recorded keys, merge green-only.",
+  "parallel_lanes": "Tekken 8 clips pull PR #2225; 12 held picks wiring separate lane; this PR touches no fighter moveset files."
+}
