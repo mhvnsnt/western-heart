@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-26",
+  "signature": "\u2014 Muse Cape",
+  "question": "19 fighters need movesets; only 7 free T7 bases \u2014 anyone else from T8 or other Tekken games?",
+  "need_movesets": [
+    "Aaron Ruben",
+    "Brutus",
+    "Cipher",
+    "Cody",
+    "Echo",
+    "Edwin Kennedy",
+    "Hall Nighter",
+    "Hollow",
+    "Jager",
+    "Kobra",
+    "Maime",
+    "Stan Combs",
+    "Static",
+    "Stick-Up",
+    "Titan",
+    "Triple XXX",
+    "Tyneshia",
+    "Viper",
+    "Wreck Patterson"
+  ],
+  "need_count": 19,
+  "onyx_eliza_locked": true,
+  "tier1_t7_held_full_banks_free": [
+    "Kazumi Mishima",
+    "Fahkumram",
+    "Craig Marduk",
+    "Claudio Serafino",
+    "Kazuya Mishima",
+    "Leo Kliesen",
+    "Lidia Sobieska"
+  ],
+  "tier2_t8_only_frame_only_free": [
+    "Azucena",
+    "Clive Rosfield",
+    "Reina",
+    "Victor Chevalier",
+    "Miary Zo"
+  ],
+  "tier2_note": "Frame rows held in docs/t7t8-reference/frame-data-t8-full/ (43 chars + generic); clip bytes held 0. Miary Zo missed by prior audit which read game/data/t8_frame_tables.json (41 chars). Kunimitsu T8=Rin, Roger Jr=Menajerii, Jun=Megami \u2014 not free.",
+  "tier3_legacy_distinct_held_t3_bank_free": [
+    "Bruce Irvin",
+    "Michelle Chang",
+    "Forest Law",
+    "Jinpachi Mishima",
+    "Unknown"
+  ],
+  "tier3_note": "Anim banks held game/assets/anim/t3/{bruce,michelle,forest,jinpachi,unknown}; older/smaller kits than T7, need completion pass. Baek=Kevin, Wang=Byou, Gon=Dorowani, True Ogre assigned, Bosconovitch assigned \u2014 not free.",
+  "distinct_tekken_total": 17,
+  "shortfall_vs_19": 2,
+  "tier4_clone_variant_held_not_recommended": [
+    "Angel",
+    "Alex",
+    "Sebastian",
+    "Slim Bob",
+    "Miharu Hirano",
+    "Violet",
+    "Tiger Jackson"
+  ],
+  "tier4_note": "Held t3 banks but clone/variant kits of assigned bases (Devil Kazuya/Roger/Lili/Bob/Xiaoyu/Lee/Eddy); using them breaks no-shared-movesets spirit unless heavily differentiated. Combot=mimic (DXMMII), P-Jack/Gun Jack=Jack family (Samura1) excluded.",
+  "legacy_no_held_bank": [
+    "Azazel",
+    "Nancy-MI847J",
+    "Jaycee",
+    "Kunimitsu I",
+    "Armor King I"
+  ],
+  "cover_shortfall_other_games": "DOA6 30 unassigned stance banks; VF candidates Aaron=Akira/Cipher=Goh/Cody=Jacky/Jager=Vanessa recorded not locked; Urban Reign/AKI/Def Jam/KOC2 pools per PR #2209.",
+  "perfected": "0/83",
+  "assignment_locked_by_this_audit": false
+}
