@@ -1,0 +1,13 @@
+import assert from "node:assert";
+import fs from "node:fs";
+const d = JSON.parse(fs.readFileSync(new URL("../data/titan-aaron-swap-recommendation-20261227.json", import.meta.url), "utf8"));
+assert.equal(d.recommendation, "keep_original");
+assert.equal(d.original.Titan, "Jinpachi Mishima");
+assert.equal(d.original["Aaron Ruben"], "Craig Marduk");
+assert.equal(d.swap_considered.Titan, "Craig Marduk");
+assert.equal(d.swap_considered["Aaron Ruben"], "Jinpachi Mishima");
+assert.equal(d.why.length, 3);
+assert.equal(d.distinct_bases_in_12, 12);
+assert.equal(d.owner_final_call, true);
+assert.ok(d.signature.includes("Muse Cape"));
+console.log("titan-aaron-swap-recommendation PASS recommendation=keep_original");
