@@ -112,6 +112,20 @@ export class Arena {
       this.scene.add(built.group);
       this.scene.background = built.skyTex;
       this.scene.fog = built.fog;
+      // Dec 26 wrestling lane: wire the per-stage grade (applyGrade was
+      // imported but never called, so exposure values were dead) and
+      // SNAP the camera to the stage's authored pose on switch. The
+      // old slow lerp from the previous stage's position left the
+      // camera outside the cage / inside backstage walls for seconds
+      // (cage mesh filled the Dec 26 capture frame).
+      applyGrade(this, def);
+      this._camRig = { centerX: 0, span: 5.0 };
+      const _ang = ((def.camAngle || 0) * Math.PI) / 180;
+      const _dist = def.camDist || 7;
+      if (def.camPos) this.camera.position.set(def.camPos[0], def.camPos[1], def.camPos[2]);
+      else this.camera.position.set(Math.sin(_ang) * _dist, def.camHeight || 1.8, Math.cos(_ang) * _dist);
+      this._lookY = def.camTgt ? def.camTgt[1] : (def.camLookY ?? 1.0);
+      this.camera.lookAt(def.camTgt ? def.camTgt[0] : 0, this._lookY, def.camTgt ? def.camTgt[2] : 0);
       console.log(`[WH] stage loaded: ${def.name} (${def.id})`);
     } catch (e) {
       console.error(`[WH] stage ${stageId} failed to build:`, e);
@@ -175,7 +189,11 @@ export class Arena {
     const camScale = ((this._stage && this._stage.def.camDist) || 7) / 7;
     const camAng = (((this._stage && this._stage.def.camAngle) || 0) * Math.PI) / 180;
     let baseX = Math.sin(camAng) * 7 * camScale, baseZ = Math.cos(camAng) * 7 * camScale;
-    let baseY = 1.8, lookY = 1.0;
+    // Per-stage broadcast height/look (wrestling rings: raised so
+    // foreground ropes sit below fighter waist height in frame).
+    const _def0 = this._stage && this._stage.def;
+    let baseY = (_def0 && _def0.camHeight) || 1.8;
+    let lookY = (_def0 && _def0.camLookY) ?? 1.0;
     // Stage wall distance (fighters clamp at ±wallDistance; Tekken
     // standard 8.4 for a 16.8-wide arena). Hoisted here so the shaken
     // camera below can be re-clamped against the same wall (Bug 5).
@@ -213,8 +231,8 @@ export class Arena {
       // up top after floor/balcony breaks): anchor to the current ground
       // and track only height above it — see fight-camera-math.js.
       const _cy = fightCameraY(groundY, maxY);
-      baseY = _cy.baseY;
-      lookY = _cy.lookY;
+      baseY = _cy.baseY + (((_def0 && _def0.camHeight) || 1.75) - 1.75);
+      lookY = _cy.lookY + (((_def0 && _def0.camLookY) ?? 1.0) - 1.0);
     }
     if (camAng) {  // orbit the camera around the target (cluttered stages)
       const rx = baseX * Math.cos(camAng) + baseZ * Math.sin(camAng);
@@ -270,9 +288,13 @@ export class Arena {
     // between camera and fight centre fade to a ghost instead of
     // covering the fighters after a wall break moves the fight past
     // the authored wall (2026-12-22 frames f01575/f01600).
-    if (this._occluders && this._occluders.length && fighterA && fighterB && this._camRig) {
+    if (this._occluders && this._occluders.length) {
+      // Also without fighters (stage preview/capture) on the authored
+      // sightline. NOTE: the steel-cage walls are NOT occluders and
+      // never fade (owner Dec 26 23:06) — this is for flagged props
+      // like the shrine pillar ring only.
       const cx = this.camera.position.x, cz = this.camera.position.z;
-      const tx = this._camRig.centerX;
+      const tx = (fighterA && fighterB && this._camRig) ? this._camRig.centerX : 0;
       for (const o of this._occluders) {
         const d = pointSegmentDistance(o.position.x, this._lookY, o.position.z,
           cx, this._lookY, cz, tx, this._lookY, 0);
