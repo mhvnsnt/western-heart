@@ -1,3 +1,5 @@
+PARTIAL: solver clamp wiring + solver-math proof only; in-engine re-gate on current main and owner eye still owed before any clean number moves. Joint-limit values are WH-authored anatomical defaults, Tekken 8 character bytes held 0/43. Dynamic clean gate-proven 19/84 (Dec 22 gate, denominator corrected Dec 27), unchanged by this lane.
+
 # Western Heart — character systems lane B: joint-limit clamp in solvers (Dec 26, 2026)
 
 Signed: Muse Fringe. Builds on PR #2207 (joint-limits registry/gate
