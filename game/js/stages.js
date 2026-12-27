@@ -1929,12 +1929,18 @@ async function buildNoMercy(g, def, api) {
         for (const [w, h, px, pz, ry, side] of [
           [C * 2, CH, 0, -C, 0, 'back'], [C * 2, CH, 0, C, 0, 'front'],
           [C * 2, CH, -C, 0, Math.PI / 2, 'left'], [C * 2, CH, C, 0, Math.PI / 2, 'right']]) {
-          // ALL FOUR walls stay fully visible at opacity 1, front
-          // included — no occluder flag, no ghost cutaway, ever
-          // (owner Dec 26 23:06). Camera framing does the sightline
-          // work; fighters read through the open diamonds.
-          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+          // ALL FOUR walls stay visible, front included — no occluder
+          // flag, no ghost cutaway, ever (owner Dec 26 23:06). Broadcast-cage
+          // handling (Dec 27 research): broadcast camera outside, the
+          // NEAREST wall's chainlink eases to a 0.6 floor in scene.js
+          // (cageWallOpacity) so fighters read through it while the
+          // cage still reads as a cage; frame stays opaque; close
+          // camera inside eases nothing. Per-wall material clone so
+          // only the near wall eases.
+          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat.clone());
           wall.name = `steel-cage-wall-${side}`;
+          wall.userData.cageWall = side;
+          wall.userData.cageHalf = C;
           wall.position.set(px, CH / 2, pz); wall.rotation.y = ry;
           wall.castShadow = false; wall.receiveShadow = false;
           g.add(wall);
