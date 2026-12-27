@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# UNUSED_DO_NOT_USE — broken exporter (owner order 2026-12-26). Arenas/models are NOT unused;
+# re-export them with tools/wh-export/wh_export.py. See docs/EXPORTER-REGISTRY-2026-12-26.md.
+import sys as _sys; _sys.exit("UNUSED_DO_NOT_USE exporter: use tools/wh-export/wh_export.py (Muse Fringe)")
 """Tekken 3 stage panorama texture-atlas pipeline (Lane E / ARENAS).
 
 Reconstructs real textured panoramas for the 15 T3 fight stages.
