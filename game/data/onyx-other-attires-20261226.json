@@ -2,22 +2,22 @@
  "fighter": "bf-onyx",
  "date": "2026-12-26",
  "attire1": "SPIKED main (owner reorder 2026-12-26); street arms-down = attire4 UNUSED pending, untouched in cleanup lane",
- "method": "segment field + anatomical gates + diffusion, forbidden-strip + harmonic diffusion, island coherence, continuous arm-chain field, small-island coherence; weights only + doubleSided; meshopt medium; + 2026-12-26 weight cleanup: anatomical region classification (island centroid skeleton-segment distance minus bone radius), incompatible region mass zeroed (Hips/Leg vs Arm/Hand etc), constrained harmonic smoothing projected to allowed mask, top-4 prune; weights only",
+ "method": "segment field + anatomical gates + diffusion, forbidden-strip + harmonic diffusion, island coherence, continuous arm-chain field, small-island coherence; weights only + doubleSided; meshopt medium; + 2026-12-26 weight cleanup: anatomical region classification (island centroid skeleton-segment distance minus bone radius), incompatible region mass zeroed (Hips/Leg vs Arm/Hand etc), constrained harmonic smoothing projected to allowed mask, top-4 prune; weights only; + even-cleaner round: alternating selective seam-weld + arm/torso diffusion (see evenCleaner per attire)",
  "attires": [
   {
    "slot": 1,
    "label": "SPIKED",
    "modelKey": "bf-onyx",
    "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
-   "glbBytes": 442848,
-   "glbSha256": "c89c72aca9014441ac68e802d4091b9ff89c1fafc1bedc0a33e1a6d232b06f68",
+   "glbBytes": 418836,
+   "glbSha256": "e09472c8def27a4eee342cedfc6c0a16fe4a502ef44a196865b8e7f9139d767d",
    "source": "mhvnsnt/Brutal-Fist public/models/ONYX_skinned.glb",
    "verts": 13650,
    "tris": 17999,
    "joints": 58,
    "islands": 363,
    "coreZeroMass": [],
-   "weightGradP95": 0.039,
+   "weightGradP95": 0.037,
    "guardSource": {
     "strainP95": 1.453,
     "tris15": 858,
@@ -25,10 +25,10 @@
     "seamOver1cm": 2
    },
    "guardRigged": {
-    "strainP95": 1.096,
-    "tris15": 110,
-    "seamMeanMm": 0.32,
-    "seamOver1cm": 10
+    "strainP95": 1.037,
+    "tris15": 23,
+    "seamMeanMm": 2.89,
+    "seamOver1cm": 238
    },
    "legRigged": {
     "strainP95": 1.074,
@@ -46,8 +46,14 @@
      "tris3": 22
     },
     "guardAfter": {
-     "strainP95": 1.096,
-     "tris15": 110
+     "strainP95": 1.027,
+     "tris15": 2,
+     "areaCollapse": 0,
+     "areaP2": 0.952,
+     "seamMeanMm": 3.45,
+     "seamP95Mm": 10.71,
+     "seamOver1cm": 354,
+     "seamOver5mm": 695
     },
     "islandStretchBefore": {
      "p95": 1.082,
@@ -60,23 +66,114 @@
      "over1.3": 0
     },
     "weightGradP95": 0.039,
-    "coreZeroMass": [],
-    "r6Seam": {
-     "before": {
-      "strainP95": 1.061,
-      "tris15": 78,
-      "seamMeanMm": 3.13,
-      "seamP95Mm": 14.34,
-      "seamOver1cm": 492
-     },
-     "after": {
-      "strainP95": 1.096,
-      "tris15": 110,
-      "seamMeanMm": 0.32,
-      "seamP95Mm": 1.65,
-      "seamOver1cm": 10
-     }
-    }
+    "coreZeroMass": []
+   },
+   "evenCleaner": {
+    "method": "alternating selective seam-weld (coincident patch pairs separating >6mm in guard/elbow/arms-up, arm-arm + shoulder arm-torso + head-torso only) + arm/torso mesh-graph diffusion, 2 rounds; weights only",
+    "armHipLegMassBefore": 0.0,
+    "armHipLegMassAfter": 0.0,
+    "coincidentSeamGuardBefore": {
+     "meanMm": 3.13,
+     "over1cm": 333,
+     "over5mm": 570
+    },
+    "coincidentSeamGuardAfter": {
+     "meanMm": 2.89,
+     "over1cm": 238,
+     "over5mm": 519
+    },
+    "guardBefore": {
+     "strainP95": 1.027,
+     "tris15": 2,
+     "areaCollapse": 0,
+     "areaP2": 0.952,
+     "seamMeanMm": 3.45,
+     "seamP95Mm": 10.71,
+     "seamOver1cm": 354,
+     "seamOver5mm": 695
+    },
+    "guardAfter": {
+     "strainP95": 1.037,
+     "tris15": 23,
+     "areaCollapse": 5,
+     "areaP2": 0.939,
+     "seamMeanMm": 3.24,
+     "seamP95Mm": 8.26,
+     "seamOver1cm": 257,
+     "seamOver5mm": 638
+    },
+    "elbowBefore": {
+     "strainP95": 1.004,
+     "tris15": 4,
+     "areaCollapse": 4,
+     "areaP2": 0.775,
+     "seamMeanMm": 1.79,
+     "seamP95Mm": 7.49,
+     "seamOver1cm": 239,
+     "seamOver5mm": 497
+    },
+    "elbowAfter": {
+     "strainP95": 1.004,
+     "tris15": 7,
+     "areaCollapse": 9,
+     "areaP2": 0.774,
+     "seamMeanMm": 1.81,
+     "seamP95Mm": 7.18,
+     "seamOver1cm": 215,
+     "seamOver5mm": 575
+    },
+    "twistForeBefore": {
+     "strainP95": 1.0,
+     "tris15": 13,
+     "areaCollapse": 105,
+     "areaP2": 0.572,
+     "seamMeanMm": 2.4,
+     "seamP95Mm": 8.71,
+     "seamOver1cm": 307,
+     "seamOver5mm": 511
+    },
+    "twistForeAfter": {
+     "strainP95": 1.0,
+     "tris15": 13,
+     "areaCollapse": 101,
+     "areaP2": 0.573,
+     "seamMeanMm": 2.39,
+     "seamP95Mm": 8.86,
+     "seamOver1cm": 296,
+     "seamOver5mm": 580
+    },
+    "legBefore": {
+     "strainP95": 1.059,
+     "tris15": 109,
+     "areaCollapse": 32,
+     "areaP2": 0.806,
+     "seamMeanMm": 13.6,
+     "seamP95Mm": 101.52,
+     "seamOver1cm": 972,
+     "seamOver5mm": 1158
+    },
+    "legAfter": {
+     "strainP95": 1.059,
+     "tris15": 109,
+     "areaCollapse": 32,
+     "areaP2": 0.806,
+     "seamMeanMm": 13.6,
+     "seamP95Mm": 101.52,
+     "seamOver1cm": 972,
+     "seamOver5mm": 1158
+    },
+    "islandStretchBefore": {
+     "p95": 1.068,
+     "max": 1.145,
+     "over1.3": 0
+    },
+    "islandStretchAfter": {
+     "p95": 1.07,
+     "max": 1.148,
+     "over1.3": 0
+    },
+    "weightGradP95After": 0.037,
+    "coreZeroMass": []
    }
   },
   {
@@ -84,15 +181,15 @@
    "label": "CORSET",
    "modelKey": "bf-onyx-attire2",
    "glb": "roster/bf-onyx/attires/attire2/model-rigged.glb",
-   "glbBytes": 383248,
-   "glbSha256": "fafc068880e8e67652cf273ea52fed7a60588ed19f2fadce8053e672a70124f1",
+   "glbBytes": 362192,
+   "glbSha256": "725097a5d38c7999c2930673fa8caf5420a223bcf8d75ae18df3d546e620c751",
    "source": "mhvnsnt/Brutal-Fist public/models/ONYX_corset_skinned.glb",
    "verts": 13804,
    "tris": 17996,
    "joints": 58,
    "islands": 427,
    "coreZeroMass": [],
-   "weightGradP95": 0.034,
+   "weightGradP95": 0.037,
    "guardSource": {
     "strainP95": 1.206,
     "tris15": 556,
@@ -100,10 +197,10 @@
     "seamOver1cm": 1
    },
    "guardRigged": {
-    "strainP95": 1.076,
-    "tris15": 64,
-    "seamMeanMm": 0.27,
-    "seamOver1cm": 9
+    "strainP95": 1.026,
+    "tris15": 42,
+    "seamMeanMm": 2.31,
+    "seamOver1cm": 243
    },
    "legRigged": {
     "strainP95": 1.07,
@@ -121,8 +218,14 @@
      "tris3": 11
     },
     "guardAfter": {
-     "strainP95": 1.076,
-     "tris15": 64
+     "strainP95": 1.015,
+     "tris15": 4,
+     "areaCollapse": 0,
+     "areaP2": 0.923,
+     "seamMeanMm": 3.12,
+     "seamP95Mm": 15.19,
+     "seamOver1cm": 493,
+     "seamOver5mm": 730
     },
     "islandStretchBefore": {
      "p95": 1.074,
@@ -135,23 +238,114 @@
      "over1.3": 0
     },
     "weightGradP95": 0.034,
-    "coreZeroMass": [],
-    "r6Seam": {
-     "before": {
-      "strainP95": 1.042,
-      "tris15": 73,
-      "seamMeanMm": 2.99,
-      "seamP95Mm": 12.39,
-      "seamOver1cm": 390
-     },
-     "after": {
-      "strainP95": 1.076,
-      "tris15": 64,
-      "seamMeanMm": 0.27,
-      "seamP95Mm": 1.52,
-      "seamOver1cm": 9
-     }
-    }
+    "coreZeroMass": []
+   },
+   "evenCleaner": {
+    "method": "alternating selective seam-weld (coincident patch pairs separating >6mm in guard/elbow/arms-up, arm-arm + shoulder arm-torso + head-torso only) + arm/torso mesh-graph diffusion, 2 rounds; weights only",
+    "armHipLegMassBefore": 0.0,
+    "armHipLegMassAfter": 0.0,
+    "coincidentSeamGuardBefore": {
+     "meanMm": 2.87,
+     "over1cm": 459,
+     "over5mm": 641
+    },
+    "coincidentSeamGuardAfter": {
+     "meanMm": 2.31,
+     "over1cm": 243,
+     "over5mm": 587
+    },
+    "guardBefore": {
+     "strainP95": 1.015,
+     "tris15": 4,
+     "areaCollapse": 0,
+     "areaP2": 0.923,
+     "seamMeanMm": 3.12,
+     "seamP95Mm": 15.19,
+     "seamOver1cm": 493,
+     "seamOver5mm": 730
+    },
+    "guardAfter": {
+     "strainP95": 1.026,
+     "tris15": 42,
+     "areaCollapse": 6,
+     "areaP2": 0.915,
+     "seamMeanMm": 2.59,
+     "seamP95Mm": 8.3,
+     "seamOver1cm": 259,
+     "seamOver5mm": 672
+    },
+    "elbowBefore": {
+     "strainP95": 1.001,
+     "tris15": 4,
+     "areaCollapse": 7,
+     "areaP2": 0.787,
+     "seamMeanMm": 1.41,
+     "seamP95Mm": 7.24,
+     "seamOver1cm": 221,
+     "seamOver5mm": 460
+    },
+    "elbowAfter": {
+     "strainP95": 1.003,
+     "tris15": 3,
+     "areaCollapse": 5,
+     "areaP2": 0.784,
+     "seamMeanMm": 1.42,
+     "seamP95Mm": 6.77,
+     "seamOver1cm": 193,
+     "seamOver5mm": 507
+    },
+    "twistForeBefore": {
+     "strainP95": 1.0,
+     "tris15": 23,
+     "areaCollapse": 104,
+     "areaP2": 0.588,
+     "seamMeanMm": 1.94,
+     "seamP95Mm": 8.4,
+     "seamOver1cm": 287,
+     "seamOver5mm": 478
+    },
+    "twistForeAfter": {
+     "strainP95": 1.0,
+     "tris15": 18,
+     "areaCollapse": 119,
+     "areaP2": 0.587,
+     "seamMeanMm": 1.97,
+     "seamP95Mm": 8.26,
+     "seamOver1cm": 270,
+     "seamOver5mm": 509
+    },
+    "legBefore": {
+     "strainP95": 1.053,
+     "tris15": 58,
+     "areaCollapse": 30,
+     "areaP2": 0.801,
+     "seamMeanMm": 11.79,
+     "seamP95Mm": 86.27,
+     "seamOver1cm": 861,
+     "seamOver5mm": 965
+    },
+    "legAfter": {
+     "strainP95": 1.053,
+     "tris15": 58,
+     "areaCollapse": 30,
+     "areaP2": 0.801,
+     "seamMeanMm": 11.79,
+     "seamP95Mm": 86.27,
+     "seamOver1cm": 861,
+     "seamOver5mm": 965
+    },
+    "islandStretchBefore": {
+     "p95": 1.061,
+     "max": 1.163,
+     "over1.3": 0
+    },
+    "islandStretchAfter": {
+     "p95": 1.064,
+     "max": 1.168,
+     "over1.3": 0
+    },
+    "weightGradP95After": 0.037,
+    "coreZeroMass": []
    }
   },
   {
@@ -159,15 +353,15 @@
    "label": "STRAIGHTJACKET",
    "modelKey": "bf-onyx-attire3",
    "glb": "roster/bf-onyx/attires/attire3/model-rigged.glb",
-   "glbBytes": 502468,
-   "glbSha256": "f1b1e3e67c43f2afe86facdea55360568646055a10d6459e8a546002b61ccd4a",
+   "glbBytes": 478624,
+   "glbSha256": "7ba5fe6460e930359d7f6b9ab4e30b90cff0331d330c2b7a22778c3bb0679fbb",
    "source": "mhvnsnt/Brutal-Fist public/models/ONYX_straightjacket.glb",
    "verts": 12644,
    "tris": 17999,
    "joints": 58,
    "islands": 297,
    "coreZeroMass": [],
-   "weightGradP95": 0.018,
+   "weightGradP95": 0.026,
    "guardSource": {
     "strainP95": 1.894,
     "tris15": 1231,
@@ -175,10 +369,10 @@
     "seamOver1cm": 9
    },
    "guardRigged": {
-    "strainP95": 1.103,
-    "tris15": 56,
-    "seamMeanMm": 0.25,
-    "seamOver1cm": 6
+    "strainP95": 1.04,
+    "tris15": 28,
+    "seamMeanMm": 10.34,
+    "seamOver1cm": 330
    },
    "legRigged": {
     "strainP95": 1.01,
@@ -196,8 +390,14 @@
      "tris3": 11
     },
     "guardAfter": {
-     "strainP95": 1.103,
-     "tris15": 56
+     "strainP95": 1.013,
+     "tris15": 5,
+     "areaCollapse": 1,
+     "areaP2": 0.944,
+     "seamMeanMm": 10.72,
+     "seamP95Mm": 60.6,
+     "seamOver1cm": 608,
+     "seamOver5mm": 821
     },
     "islandStretchBefore": {
      "p95": 1.074,
@@ -210,23 +410,114 @@
      "over1.3": 0
     },
     "weightGradP95": 0.018,
-    "coreZeroMass": [],
-    "r6Seam": {
-     "before": {
-      "strainP95": 1.028,
-      "tris15": 73,
-      "seamMeanMm": 5.05,
-      "seamP95Mm": 26.82,
-      "seamOver1cm": 594
-     },
-     "after": {
-      "strainP95": 1.103,
-      "tris15": 56,
-      "seamMeanMm": 0.25,
-      "seamP95Mm": 1.6,
-      "seamOver1cm": 6
-     }
-    }
+    "coreZeroMass": []
+   },
+   "evenCleaner": {
+    "method": "alternating selective seam-weld (coincident patch pairs separating >6mm in guard/elbow/arms-up, arm-arm + shoulder arm-torso + head-torso only) + arm/torso mesh-graph diffusion, 2 rounds; weights only",
+    "armHipLegMassBefore": 0.0,
+    "armHipLegMassAfter": 0.0,
+    "coincidentSeamGuardBefore": {
+     "meanMm": 10.95,
+     "over1cm": 416,
+     "over5mm": 527
+    },
+    "coincidentSeamGuardAfter": {
+     "meanMm": 10.34,
+     "over1cm": 330,
+     "over5mm": 468
+    },
+    "guardBefore": {
+     "strainP95": 1.013,
+     "tris15": 5,
+     "areaCollapse": 1,
+     "areaP2": 0.944,
+     "seamMeanMm": 10.72,
+     "seamP95Mm": 60.6,
+     "seamOver1cm": 608,
+     "seamOver5mm": 821
+    },
+    "guardAfter": {
+     "strainP95": 1.04,
+     "tris15": 28,
+     "areaCollapse": 6,
+     "areaP2": 0.934,
+     "seamMeanMm": 10.17,
+     "seamP95Mm": 44.12,
+     "seamOver1cm": 510,
+     "seamOver5mm": 768
+    },
+    "elbowBefore": {
+     "strainP95": 1.0,
+     "tris15": 10,
+     "areaCollapse": 4,
+     "areaP2": 0.827,
+     "seamMeanMm": 5.11,
+     "seamP95Mm": 5.0,
+     "seamOver1cm": 275,
+     "seamOver5mm": 305
+    },
+    "elbowAfter": {
+     "strainP95": 1.0,
+     "tris15": 19,
+     "areaCollapse": 6,
+     "areaP2": 0.826,
+     "seamMeanMm": 4.92,
+     "seamP95Mm": 4.98,
+     "seamOver1cm": 244,
+     "seamOver5mm": 281
+    },
+    "twistForeBefore": {
+     "strainP95": 1.0,
+     "tris15": 6,
+     "areaCollapse": 25,
+     "areaP2": 0.72,
+     "seamMeanMm": 6.11,
+     "seamP95Mm": 6.59,
+     "seamOver1cm": 256,
+     "seamOver5mm": 362
+    },
+    "twistForeAfter": {
+     "strainP95": 1.0,
+     "tris15": 23,
+     "areaCollapse": 42,
+     "areaP2": 0.71,
+     "seamMeanMm": 5.82,
+     "seamP95Mm": 5.23,
+     "seamOver1cm": 255,
+     "seamOver5mm": 320
+    },
+    "legBefore": {
+     "strainP95": 1.004,
+     "tris15": 12,
+     "areaCollapse": 7,
+     "areaP2": 0.82,
+     "seamMeanMm": 24.84,
+     "seamP95Mm": 185.47,
+     "seamOver1cm": 1563,
+     "seamOver5mm": 1755
+    },
+    "legAfter": {
+     "strainP95": 1.004,
+     "tris15": 12,
+     "areaCollapse": 7,
+     "areaP2": 0.82,
+     "seamMeanMm": 24.85,
+     "seamP95Mm": 185.47,
+     "seamOver1cm": 1564,
+     "seamOver5mm": 1755
+    },
+    "islandStretchBefore": {
+     "p95": 1.053,
+     "max": 1.155,
+     "over1.3": 0
+    },
+    "islandStretchAfter": {
+     "p95": 1.045,
+     "max": 1.227,
+     "over1.3": 0
+    },
+    "weightGradP95After": 0.026,
+    "coreZeroMass": []
    }
   }
  ],
