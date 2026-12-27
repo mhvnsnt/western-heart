@@ -47,3 +47,38 @@ Blender 4.2.3 Cycles, full source mesh, no decimation/flat-fill.
 - Finger joints mostly zero-mass (hands ride Hand bone), same as attire 1.
 
 — Muse Cape
+
+## Weight cleanup round (owner 2026-12-26 evening)
+
+Owner: "skin and bone mapping and weight mapping issues... leaving part of
+the arms and hands down at the hips like connected to the hip weights."
+Measured root cause: single patches/verts carrying incompatible region
+weights — Hips+Hand, Leg+Hand, Hips+ForeArm — so part of a sleeve/hand
+patch stayed at the hip while the arm lifted (corset thin spike line,
+straightjacket fragments hanging at the hip, spiked sleeve tear).
+
+Automated fix, all three attires, weights only (geometry/UV/texture/
+skeleton byte-identical, doubleSided kept, meshopt medium):
+anatomical region classification per island (centroid skeleton-segment
+distance minus bone radius; large islands per-vertex), incompatible region
+mass zeroed (arm/hand class keeps no Hips/Spine/Leg mass and vice versa;
+only height-gated shoulder/hip blends allowed), constrained harmonic
+smoothing on the mesh graph projected to the allowed mask every iteration,
+top-4 prune + renormalize. Industry weight-cleanup pattern (Maya prune /
+ngSkinTools masks), no hand painting.
+
+Measured (guard pose; tris>1.5x strain):
+- SPIKED: incompatible mass 860.4 -> 0; guard tris 78 -> 2; island stretch max 1.46 -> 1.15
+- CORSET: incompatible mass 770.8 -> 0; guard tris 73 -> 4; island stretch max 3.24 -> 1.16
+- STRAIGHTJACKET: incompatible mass 956.2 -> 0; guard tris 73 -> 5; island stretch max 1.24 -> 1.16
+- Arms-up/elbow/extreme also improved all three; core zero-mass 0/3.
+- Honest: leg pose remains highest strain (spiked 109 tris>1.5x) — named,
+  not hidden. Blender Cycles software proof, not in-engine; dynamic-clean
+  stays 19/83, owner eye verdict + in-engine capture owed.
+- Slots follow owner reorder: 1 SPIKED / 2 CORSET / 3 STRAIGHTJACKET main;
+  attire 4 street arms-down UNUSED pending, untouched in cleanup lane.
+
+Proof: `docs/proof/onyx-other-attires/onyx-*-weight-cleanup-*.png`
+(before/after guard + after bind, Blender 4.2.3 Cycles, full source mesh).
+
+— Muse Cape

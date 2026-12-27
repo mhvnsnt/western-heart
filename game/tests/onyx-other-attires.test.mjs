@@ -11,13 +11,16 @@ for(const a of reg.attires){
   if(a.joints!==58||a.coreZeroMass.length!==0){console.error('RIG',a.label);fail++;}
   if(!a.geometryTextureIdenticalToSource){console.error('QUALITY DROP',a.label);fail++;}
   if(!(a.guardRigged.tris15<a.guardSource.tris15)){console.error('GUARD NOT IMPROVED',a.label);fail++;}
+  if(!a.weightCleanup||a.weightCleanup.incompatibleMassAfter!==0){console.error('INCOMPATIBLE WEIGHT MASS',a.label);fail++;}
+  if(!(a.weightCleanup.guardAfter.tris15<a.weightCleanup.guardBefore.tris15)){console.error('CLEANUP GUARD NOT IMPROVED',a.label);fail++;}
+  if(a.weightCleanup.islandStretchAfter.over1_3!==undefined&&a.weightCleanup.islandStretchAfter['over1.3']!==0){console.error('ISLAND STRETCH',a.label);fail++;}
 }
 const assets=readFileSync(new URL('../js/assets.js',import.meta.url),'utf8');
 const attires=readFileSync(new URL('../js/attires.js',import.meta.url),'utf8');
-for(const k of ['bf-onyx-attire2','bf-onyx-attire3','bf-onyx-attire4']){
+for(const k of ['bf-onyx-attire2','bf-onyx-attire3']){
   if(!assets.includes(k)||!attires.includes(k)){console.error('NOT WIRED',k);fail++;}
 }
-for(const f of ['onyx-other-attires-sheet.png','onyx-base-guard-rigged.png','onyx-corset-guard-rigged.png','onyx-straightjacket-guard-rigged.png']){
+for(const f of ['onyx-other-attires-sheet.png','onyx-base-guard-rigged.png','onyx-corset-guard-rigged.png','onyx-straightjacket-guard-rigged.png','onyx-weight-cleanup-sheet.png']){
   if(!existsSync(new URL('../../docs/proof/onyx-other-attires/'+f,import.meta.url))){console.error('MISSING PROOF',f);fail++;}
 }
 if(reg.dynamicCleanClaimed!==0){console.error('CLAIM');fail++;}
