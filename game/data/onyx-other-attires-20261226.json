@@ -1,0 +1,112 @@
+{
+ "fighter": "bf-onyx",
+ "date": "2026-12-26",
+ "attire1": "street walking-statue arms-down bind, head tilt kept, unchanged in this lane",
+ "method": "segment field + anatomical gates + diffusion, forbidden-strip + harmonic diffusion, island coherence, continuous arm-chain field, small-island coherence; weights only + doubleSided; meshopt medium",
+ "attires": [
+  {
+   "slot": 2,
+   "label": "SPIKED",
+   "modelKey": "bf-onyx-attire2",
+   "glb": "roster/bf-onyx/attires/attire2/model-rigged.glb",
+   "glbBytes": 424264,
+   "glbSha256": "53ad9996e50c177afb71b5c1d0584ecb19b495099f4a8197b29829d4f803a374",
+   "source": "mhvnsnt/Brutal-Fist public/models/ONYX_skinned.glb",
+   "verts": 13650,
+   "tris": 17999,
+   "joints": 58,
+   "islands": 363,
+   "coreZeroMass": [],
+   "weightGradP95": 0.062,
+   "guardSource": {
+    "strainP95": 1.453,
+    "tris15": 858,
+    "seamMeanMm": 1.76,
+    "seamOver1cm": 2
+   },
+   "guardRigged": {
+    "strainP95": 1.061,
+    "tris15": 78,
+    "seamMeanMm": 3.0,
+    "seamOver1cm": 63
+   },
+   "legRigged": {
+    "strainP95": 1.074,
+    "tris15": 225,
+    "seamMeanMm": 1.35,
+    "seamOver1cm": 1
+   },
+   "geometryTextureIdenticalToSource": true
+  },
+  {
+   "slot": 3,
+   "label": "CORSET",
+   "modelKey": "bf-onyx-attire3",
+   "glb": "roster/bf-onyx/attires/attire3/model-rigged.glb",
+   "glbBytes": 365932,
+   "glbSha256": "4b3ed1ca13543fbed308cc1d0b9f98c8507ef78ccb4a8ca72d81d8b6d6469b2d",
+   "source": "mhvnsnt/Brutal-Fist public/models/ONYX_corset_skinned.glb",
+   "verts": 13804,
+   "tris": 17996,
+   "joints": 58,
+   "islands": 427,
+   "coreZeroMass": [],
+   "weightGradP95": 0.057,
+   "guardSource": {
+    "strainP95": 1.206,
+    "tris15": 556,
+    "seamMeanMm": 1.17,
+    "seamOver1cm": 1
+   },
+   "guardRigged": {
+    "strainP95": 1.042,
+    "tris15": 73,
+    "seamMeanMm": 2.28,
+    "seamOver1cm": 33
+   },
+   "legRigged": {
+    "strainP95": 1.07,
+    "tris15": 176,
+    "seamMeanMm": 1.16,
+    "seamOver1cm": 0
+   },
+   "geometryTextureIdenticalToSource": true
+  },
+  {
+   "slot": 4,
+   "label": "STRAIGHTJACKET",
+   "modelKey": "bf-onyx-attire4",
+   "glb": "roster/bf-onyx/attires/attire4/model-rigged.glb",
+   "glbBytes": 480392,
+   "glbSha256": "ef5427f3f9443fef0341b5ba9ea10e37927b36fda17bfc20f49f87c9ebf67eae",
+   "source": "mhvnsnt/Brutal-Fist public/models/ONYX_straightjacket.glb",
+   "verts": 12644,
+   "tris": 17999,
+   "joints": 58,
+   "islands": 297,
+   "coreZeroMass": [],
+   "weightGradP95": 0.026,
+   "guardSource": {
+    "strainP95": 1.894,
+    "tris15": 1231,
+    "seamMeanMm": 5.94,
+    "seamOver1cm": 9
+   },
+   "guardRigged": {
+    "strainP95": 1.028,
+    "tris15": 73,
+    "seamMeanMm": 4.49,
+    "seamOver1cm": 80
+   },
+   "legRigged": {
+    "strainP95": 1.01,
+    "tris15": 71,
+    "seamMeanMm": 2.25,
+    "seamOver1cm": 5
+   },
+   "geometryTextureIdenticalToSource": true
+  }
+ ],
+ "dynamicCleanClaimed": 0,
+ "honestLimits": "Blender Cycles software proof of skinning-sim guard pose, not in-engine; straightjacket left sleeve/strap fragments remain in extreme lateral guard; owner eye verdict + in-engine capture owed"
+}
