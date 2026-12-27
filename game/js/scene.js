@@ -16,6 +16,10 @@ import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDist
 // bloom strength from the stage's lighting.grade block. Serves the bible's
 // "luminous darkness" — each land gets its own grade.
 import { applyGrade } from './lighting-rig.js';
+// Tekken-style presentation (owner Dec 27): broadcast shot selection,
+// high-fall tracking, shake-low. broadcast-wrestling camera/presentation behaviour
+// only — style/gameplay/controls stay Tekken.
+import { selectBroadcastShot, highFallTrack, shakeScale } from './tekken-presentation.js';
 
 const NEAR_CLIP_M = 2.5; // floor rings closer than this in front of the camera are not drawn (see the constructor)
 
@@ -136,7 +140,7 @@ export class Arena {
 
   get stageDef() { return this._stage ? this._stage.def : getStage('shrine'); }
 
-  shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag); this._shakeT = Math.max(this._shakeT, dur); }
+  shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag * shakeScale(this.shakeLevel || 'low')); this._shakeT = Math.max(this._shakeT, dur); }
 
   /* Current fighter bound (stage wallDistance, extended past a broken
      wall by stagebreaks). The fight camera clamps against THIS, not
@@ -232,9 +236,17 @@ export class Arena {
       // Level-following vertical framing (owner 2026-10-25: camera stayed
       // up top after floor/balcony breaks): anchor to the current ground
       // and track only height above it — see fight-camera-math.js.
-      const _cy = fightCameraY(groundY, maxY);
+      const _cy = highFallTrack(groundY, maxY) || fightCameraY(groundY, maxY);
       baseY = _cy.baseY + (((_def0 && _def0.camHeight) || 1.75) - 1.75);
       lookY = _cy.lookY + (((_def0 && _def0.camLookY) ?? 1.0) - 1.0);
+      // Broadcast shot state for presentation/replay/cage handling.
+      // Tekken-wide is the default; cuts only on presentation events.
+      this._broadcastShot = selectBroadcastShot({
+        arenaKind: (_def0 && _def0.cage) ? 'cage'
+          : (_def0 && _def0.ropes) ? 'wrestling-ring' : 'tekken',
+        span: this._camRig.span,
+        airHeight: Math.max(0, maxY - groundY),
+      });
     }
     if (camAng) {  // orbit the camera around the target (cluttered stages)
       const rx = baseX * Math.cos(camAng) + baseZ * Math.sin(camAng);
