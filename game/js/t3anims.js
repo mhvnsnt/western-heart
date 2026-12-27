@@ -753,6 +753,11 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-27 owner-approved lane C picks: own T7 kamae swaps over bound locomotion bank
+  // (bank is the bound-bank match key only, Onyx/Thor pattern; shared stub labels retired).
+  'bf-cipher': { bank: 'xiaoyu', dir: 'assets/anim/t7/leo/' }, // Leo Kliesen, 175f
+  'bf-viper': { bank: 'bryan', dir: 'assets/anim/t7/kzm/' }, // Kazumi Mishima, 118f; Skull sole Bryan moveset
+  'bf-triple-xxx': { bank: 'yoshimitsu', dir: 'assets/anim/t7/ita/' }, // Claudio Serafino, 107f
 };
 /* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
    play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
@@ -998,17 +1003,17 @@ export function ensureT7Moves(fid, THREE) {
    okashii-gyoza (PR #2005/#2009), crz -> retsu (PR #2031), knm -> rin
    (PR #2026/#2035) supersede the Dec 23 registry candidates. */
 export const T7_ALT_BANKS = {
-  ita: { host: 't7-ita', kind: 'standalone-template', dir: 'assets/anim/t7/ita/' },
+  ita: { host: 'bf-triple-xxx', kind: 'primary', dir: 'assets/anim/t7/ita/' }, // owner approved Claudio -> Triple XXX 2026-12-27
   dvj: { host: 'demonio', kind: 'alternate', dir: 'assets/anim/t7/dvj/' },
   elz: { host: 't7-elz', kind: 'standalone-template', dir: 'assets/anim/t7/elz/' },
   nsc: { host: 't7-nsc', kind: 'standalone-template', dir: 'assets/anim/t7/nsc/' },
   fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
   mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
   crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
-  kzm: { host: 'megami', kind: 'alternate', dir: 'assets/anim/t7/kzm/' },
+  kzm: { host: 'bf-viper', kind: 'primary', dir: 'assets/anim/t7/kzm/' }, // owner approved Kazumi -> Viper 2026-12-27; Megami Jun primary unchanged
   kaz: { host: 'diablo', kind: 'alternate', dir: 'assets/anim/t7/kaz/' },
   knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
-  leo: { host: 't7-leo', kind: 'standalone-template', dir: 'assets/anim/t7/leo/' },
+  leo: { host: 'bf-cipher', kind: 'primary', dir: 'assets/anim/t7/leo/' }, // owner approved Leo -> Cipher 2026-12-27
   nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },
   nsd: { host: 't7-nsd', kind: 'standalone-template', dir: 'assets/anim/t7/nsd/' },
   mar: { host: 'jotei', kind: 'template-host-claim', dir: 'assets/anim/t7/mar/' },
