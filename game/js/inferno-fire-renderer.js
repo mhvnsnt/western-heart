@@ -1,5 +1,5 @@
 /* WESTERN HEART — Inferno fire RENDERER (hybrid GPU, no flat cards)
-   Owner Dec 27 2026: WWE 2K26 fire looks better than the flat panel;
+   Owner Dec 27 2026: broadcast-wrestling fire looks better than the flat panel;
    upgrade even more — best most-optimized fire we can get in-game.
    Research verdict (docs/INFERNO-FIRE-RENDERER-2026-12-27.md):
    shipped AAA fire = baked-sim flipbooks layered over shader volume.
