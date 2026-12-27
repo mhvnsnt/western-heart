@@ -4,7 +4,7 @@
 
 **141 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 92 · ⏳ running: 2 · ⚔️ conflicted: 43** (also 🟠 blocked: 3 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 7 of 141 are drafts)
 
-_Generated 2026-12-27 07:59 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-27 08:29 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,8 +26,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2221](https://github.com/mhvnsnt/western-heart/pull/2221) Steel cage camera WWE 2K way: near chainlink eased, never removed [skip netlify] — Muse Fr | ready | mhvnsnt / `lane/cage-camera-2k26-dec27` | `8108a76` | `main` | ✅ | ✅ | ✅ | ⊘ | 6✅ 7⏳ | mergeable (unstable) | 2026-12-27 07:58 UTC |
-| ⏳ running | [#2220](https://github.com/mhvnsnt/western-heart/pull/2220) Roster clean recount: 19/83 was Dec22 gate, denominator now 84 [skip netlify] | ready | mhvnsnt / `lane/roster-clean-recount-dec27` | `df029a3` | `main` | ✅ | ✅ | ✅ | ✅ | 8✅ 4⏳ | mergeable (unstable) | 2026-12-27 07:51 UTC |
+| ⏳ running | [#2221](https://github.com/mhvnsnt/western-heart/pull/2221) Steel cage camera WWE 2K way: near chainlink eased, never removed [skip netlify] — Muse Fr | ready | mhvnsnt / `lane/cage-camera-2k26-dec27` | `4d698b0` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 2✅ 11⏳ | mergeable (blocked) | 2026-12-27 08:28 UTC |
+| ⏳ running | [#2220](https://github.com/mhvnsnt/western-heart/pull/2220) Roster clean recount: 19/83 was Dec22 gate, denominator now 84 [skip netlify] | ready | mhvnsnt / `lane/roster-clean-recount-dec27` | `df029a3` | `main` | ✅ | ✅ | ✅ | ✅ | 11✅ 1⏳ | mergeable (unstable) | 2026-12-27 07:51 UTC |
 | 🟠 blocked | [#2205](https://github.com/mhvnsnt/western-heart/pull/2205) Onyx all attires denominator — WH has 1/4, 3 missing | ready | mhvnsnt / `onyx-all-attires-20261226` | `0853b29` | `main` | ✅ | ✅ | ✅ | ⊘ | 13✅ | mergeable (blocked) | 2026-12-27 01:41 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
