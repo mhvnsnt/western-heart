@@ -58,7 +58,11 @@ const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akum
   jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)',
   // fen — Okashii's base Feng Wei (fenrotsm.arc clip 123 kjta_kamae01), lane1 Dec 26 baked eyes12 stack:
   // TKMovesets2 native bake like jin/aki, no 0xC8 applier commit record, FK-exact 0.0.
-  fen: 'Feng kamae, TKMovesets2 native-pose bake (lane1 Dec 26)' };
+  fen: 'Feng kamae, TKMovesets2 native-pose bake (lane1 Dec 26)',
+  // leo/kzm/ita — lane C 2026-12-27 owner picks (Cipher/Viper/Triple XXX): alt-bank stance bakes,
+  // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
+  leo: 'Leo kamae, alt-bank bake (lane C Dec 27)', kzm: 'Kazumi kamae, alt-bank bake (lane C Dec 27)',
+  ita: 'Claudio kamae, alt-bank bake (lane C Dec 27)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
@@ -78,6 +82,8 @@ const WIRED = {
   yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
   // 2026-12-26 lane1: Okashii Gyoza on Feng Wei's own T7 stance (baked eyes12 stack)
   'okashii-gyoza': ['t7_fen', 'fen'],
+  // 2026-12-27 lane C owner picks: Cipher=Leo, Viper=Kazumi, Triple XXX=Claudio (bound bank = match key)
+  'bf-cipher': ['xiaoyu', 'leo'], 'bf-viper': ['bryan', 'kzm'], 'bf-triple-xxx': ['yoshimitsu', 'ita'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
