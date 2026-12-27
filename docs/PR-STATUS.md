@@ -4,7 +4,7 @@
 
 **141 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 89 · ⏳ running: 0 · ⚔️ conflicted: 48** (also 🟠 blocked: 3 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 7 of 141 are drafts)
 
-_Generated 2026-12-27 22:04 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-27 22:05 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -30,9 +30,9 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2227](https://github.com/mhvnsnt/western-heart/pull/2227) Titan/Aaron swap recommendation: keep original | ready | mhvnsnt / `titan-aaron-swap-recommendation-20261227` | `f4f0719` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-27 22:04 UTC |
-| 🔴 failing | [#2226](https://github.com/mhvnsnt/western-heart/pull/2226) Left-open seven: distinct bases lined up, T8 frame rows 543 held, DOA6/VF routes pinned [s | ready | mhvnsnt / `left-open-seven-20261227` | `f53e9ab` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 2❌ | mergeable (blocked) | 2026-12-27 22:04 UTC |
-| 🔴 failing | [#2225](https://github.com/mhvnsnt/western-heart/pull/2225) T8 clips pull: 43 chars / 6676 rows denominator, clip bytes held 0, intake wired for owned | ready | mhvnsnt / `t8-clips-pull-20261227` | `4caf53e` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-27 22:04 UTC |
+| 🔴 failing | [#2227](https://github.com/mhvnsnt/western-heart/pull/2227) Titan/Aaron swap recommendation: keep original | ready | mhvnsnt / `titan-aaron-swap-recommendation-20261227` | `f4f0719` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (clean) | 2026-12-27 22:05 UTC |
+| 🔴 failing | [#2226](https://github.com/mhvnsnt/western-heart/pull/2226) Left-open seven: distinct bases lined up, T8 frame rows 543 held, DOA6/VF routes pinned [s | ready | mhvnsnt / `left-open-seven-20261227` | `f53e9ab` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 2❌ | mergeable (unstable) | 2026-12-27 22:05 UTC |
+| 🔴 failing | [#2225](https://github.com/mhvnsnt/western-heart/pull/2225) T8 clips pull: 43 chars / 6676 rows denominator, clip bytes held 0, intake wired for owned | ready | mhvnsnt / `t8-clips-pull-20261227` | `4caf53e` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (clean) | 2026-12-27 22:05 UTC |
 | 🔴 failing | [#2216](https://github.com/mhvnsnt/western-heart/pull/2216) Onyx attires close-final audit — R6 current best, candidates rejected measured | ready | mhvnsnt / `onyx-attires-close-final-20261226` | `240863d` | `onyx-other-attires-20261226` (on #2206) | · | · | ✅ | ❌ | 6✅ 1❌ | mergeable (unstable) | 2026-12-27 01:57 UTC |
 | 🔴 failing | [#2215](https://github.com/mhvnsnt/western-heart/pull/2215) Tekken free bases for the 19: 17 distinct, short 2 [skip netlify] — Muse Cape | ready | mhvnsnt / `tekken-free-bases-19-20261226` | `171db0d` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-27 01:49 UTC |
 | 🔴 failing | [#2212](https://github.com/mhvnsnt/western-heart/pull/2212) Newer fighters still sharing movesets: 23/26 stub, 20 need primary connected | ready | mhvnsnt / `newer-sharing-movesets-20261226` | `debaa48` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-27 01:30 UTC |
