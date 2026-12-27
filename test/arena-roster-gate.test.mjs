@@ -54,10 +54,13 @@ test('arena: remaining 5 stages exact state after #1966 (cape GLB pending, not 4
   assert.match(stages, /builder: 'shrine'/);
   assert.match(stages, /builder: 'tongnou'/);
   assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/octagonal-shrine\/pano-wh\.png'/, 'canon pano-wh shell wired');
-  // #1966 exact state: cape-house GLB is pending (glbPending), cape
-  // stages are real-glB:false in the registry — the old 49/49 claim
-  // is not asserted here. Sunra builder loads mars-sky.glb fail-loud.
-  assert.match(stages, /glbPending: 'stages\/cape-house\/living-room\.glb'/);
+  // Dec 26 rest-19 exact state: cape-house living-room GLB wired
+  // (was glbPending), beach prop GLBs wired in builder, shrine/
+  // tong-nou panos wired. Sunra builder loads mars-sky.glb fail-loud.
+  assert.match(stages, /glb: 'assets\/stages\/cape-house\/living-room\.glb'/);
+  assert.ok(!stages.includes('glbPending'), 'no pending-GLB claim remains');
+  assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/shrine\/pano\.png'/);
+  assert.match(stages, /pano: 'assets\/stages\/eastern-mind\/tong-nou\/pano\.png'/);
   assert.match(stages, /'cape-jones-arena': \['real-glB', false\]/);
   assert.ok(stages.includes("'assets/stages/sunra/mars-sky.glb'"), 'sunra mars sky wired in builder');
   assert.match(stages, /builder: 'capehouse'/);
