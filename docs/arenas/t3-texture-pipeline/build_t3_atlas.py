@@ -17,10 +17,18 @@ Decoding rules (PSX GPU):
     bits 5-6 semi-transparency, bits 7-8 texture mode (0 = 4-bit here).
     All 15 stages' panoramas use 4-bit textures (verified).
   - (u, v) are texel offsets from the page origin (u: 0..255, v: 0..255).
+    VRAM is 1024x512 HALFWORDS: a 4-bit page is 64 halfwords = 256 texels,
+    TIM dx/w are halfwords, packet u is texels. Mixing the two units was
+    the jumbled-squares bug (Muse Fringe, Dec 26 2026): TIMs blitted
+    4x too wide from a halfword origin overwrote their neighbours, and
+    sampling added texel u to a halfword page origin. VRAM is now stored
+    as halfwords exactly as uploaded and sampled per texture mode.
+  - PSX colour 0x0000 is transparent; it is written as alpha 0 so the
+    builder's alphaTest cuts fence/sign holes instead of opaque squares.
   - CBA = CLUT base: x = (cba & 0x3F) * 16, y = (cba >> 6) & 0x1FF.
-  - PSX 15-bit color: R = (c & 31) << 3 etc. Textures are opaque
-    (abr = 0 on every key observed) so index 0 decodes to CLUT[0], NOT
-    forced transparent.
+  - PSX 15-bit color: channel expand is bit replication
+    (c<<3)|(c>>2) (31 -> 255), never <<3 alone (max 248, darkened).
+    Colour 0x0000 -> alpha 0 (above); STP+nonzero stays opaque.
 
 Output per stage <letter>:
   - game/assets/stages/t3/stg_<letter>_atlas.png — shelf-packed atlas of
@@ -97,16 +105,18 @@ def parse_tmd(tmd: bytes):
 # ---------------- TIM / VRAM ----------------
 
 def psx_to_rgb(c: int):
-    return ((c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3)
+    r, g, b = c & 0x1F, (c >> 5) & 0x1F, (c >> 10) & 0x1F
+    return ((r << 3) | (r >> 2), (g << 3) | (g >> 2), (b << 3) | (b >> 2))
 
 
 def parse_arc(arc: bytes):
-    """Blit every TIM in the ARC into a 1024x512 index buffer.
+    """Blit every TIM in the ARC into a 1024x512 halfword VRAM buffer.
 
-    Returns (vram_indices, cluts) where vram_indices is a bytearray of
-    1024*512 nibble indices and cluts maps (x, y) -> list of 16-bit colors.
+    Returns (vram, cluts) where vram is a list of 512 rows x 1024
+    halfwords (image data verbatim, dx/dy/w/h already in halfwords)
+    and cluts maps (x, y) -> list of 16-bit colors.
     """
-    vram = bytearray(1024 * 512)  # 4-bit indices, 0 = unset
+    vram = [[0] * 1024 for _ in range(512)]
     cluts: dict[tuple[int, int], list[int]] = {}
     off, n = 0, len(arc)
     parsed = 0
@@ -128,25 +138,16 @@ def parse_arc(arc: bytes):
                 off += 4
                 continue
             data = arc[p + 12:p + bnum]
-            if flags == 0x08:  # 4-bit: 4 texels per 16-bit word
-                pw = w * 4
-                for row in range(h):
-                    for colw in range(w):
-                        if (row * w + colw) * 2 + 1 >= len(data):
-                            break
-                        word = data[(row * w + colw) * 2] | (data[(row * w + colw) * 2 + 1] << 8)
-                        for k in range(4):
-                            x, y = dx + colw * 4 + k, dy + row
-                            if x < 1024 and y < 512:
-                                vram[y * 1024 + x] = (word >> (k * 4)) & 0xF
-            elif flags == 0x09:  # 8-bit: store raw byte (CLUT has 256 entries)
-                for row in range(h):
-                    for col in range(w):
-                        if row * w + col >= len(data):
-                            break
-                        x, y = dx + col, dy + row
-                        if x < 1024 and y < 512:
-                            vram[y * 1024 + x] = data[row * w + col]
+            # Image data is halfwords for every mode (4/8/15-bit differ
+            # only in how the GPU samples them); blit verbatim at dx,dy.
+            for row in range(h):
+                for colw in range(w):
+                    i = (row * w + colw) * 2
+                    if i + 1 >= len(data):
+                        break
+                    x, y = dx + colw, dy + row
+                    if x < 1024 and y < 512:
+                        vram[y][x] = data[i] | (data[i + 1] << 8)
             parsed += 1
             off = p + bnum
         else:
@@ -171,24 +172,42 @@ def build_stage(letter, tmd, arc, out_dir: Path, work_dir: Path):
     cells = []  # (key, PIL image, w, h)
     missing_clut = 0
     import numpy as np
-    vram_np = np.frombuffer(vram, dtype=np.uint8).reshape(512, 1024)
+    vram_np = np.array(vram, dtype=np.uint16)  # (512, 1024) halfwords
     for key in sorted(ext):
         cba, tsb = key
-        page_x = (tsb & 0x0F) * 64
+        page_x = (tsb & 0x0F) * 64          # halfwords
         page_y = 256 if (tsb & 0x10) else 0
+        mode = (tsb >> 7) & 0x3              # 0=4-bit, 1=8-bit, 2=15-bit
         clut_x = (cba & 0x3F) * 16
         clut_y = (cba >> 6) & 0x1FF
         umin, umax, vmin, vmax = ext[key]
         w, h = umax - umin + 1, vmax - vmin + 1
         pal = cluts.get((clut_x, clut_y))
-        if pal is None or len(pal) < 16:
+        if mode != 2 and (pal is None or len(pal) < (256 if mode == 1 else 16)):
             missing_clut += 1
             img = Image.new("RGBA", (w, h), (255, 0, 255, 255))
         else:
-            pal_rgb = np.array([psx_to_rgb(c) for c in pal[:16]], dtype=np.uint8)
-            idx = vram_np[page_y + vmin:page_y + vmax + 1, page_x + umin:page_x + umax + 1]
-            rgb = pal_rgb[idx]  # (h, w, 3)
-            rgba = np.dstack([rgb, np.full((h, w), 255, dtype=np.uint8)])
+            # Sample texels out of halfword VRAM per GPU texture mode.
+            us = np.arange(umin, umax + 1)
+            vs = np.arange(vmin, vmax + 1)
+            if mode == 0:        # 4-bit: 4 texels per halfword
+                words = vram_np[np.ix_(page_y + vs, page_x + us // 4)]
+                idx = ((words >> ((us % 4) * 4)) & 0xF).astype(np.intp)
+                cols = np.array(pal[:16], dtype=np.uint16)[idx]
+            elif mode == 1:      # 8-bit: 2 texels per halfword
+                words = vram_np[np.ix_(page_y + vs, page_x + us // 2)]
+                idx = ((words >> ((us % 2) * 8)) & 0xFF).astype(np.intp)
+                cols = np.array(pal[:256], dtype=np.uint16)[idx]
+            else:                # 15-bit direct colour
+                cols = vram_np[np.ix_(page_y + vs, page_x + us)]
+            _r, _g, _b = cols & 0x1F, (cols >> 5) & 0x1F, (cols >> 10) & 0x1F
+            rgb = np.dstack([(_r << 3) | (_r >> 2),
+                             (_g << 3) | (_g >> 2),
+                             (_b << 3) | (_b >> 2)]).astype(np.uint8)
+            # PSX 0x0000 = transparent (cutout holes); STP+nonzero stays
+            # opaque here, alphaTest in the builder does the cutting.
+            alpha = np.where(cols == 0, 0, 255).astype(np.uint8)
+            rgba = np.dstack([rgb, alpha])
             img = Image.fromarray(rgba, "RGBA")
         cells.append((key, img, w, h))
 

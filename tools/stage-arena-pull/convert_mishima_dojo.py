@@ -1,4 +1,7 @@
 # Converts teardown/tekken7/arenas/mishima-dojo_2024-map.rar (-> Mishima_Dojo_Final_2_17_24.blend)
+# UNUSED_DO_NOT_USE — broken exporter (owner order 2026-12-26). Arenas/models are NOT unused;
+# re-export them with tools/wh-export/wh_export.py. See docs/EXPORTER-REGISTRY-2026-12-26.md.
+import sys as _sys; _sys.exit("UNUSED_DO_NOT_USE exporter: use tools/wh-export/wh_export.py (Muse Fringe)")
 # into an optimized phone GLB. Extract the .rar with 7-Zip 24.09 (7zz), then:
 #   blender -b Mishima_Dojo_Final_2_17_24.blend -P convert_mishima_dojo.py
 # Drops break-state duplicates (fragment/_sepA/center hashira), candle FX, moon; decimates;

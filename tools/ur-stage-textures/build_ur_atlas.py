@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# UNUSED_DO_NOT_USE — broken exporter (owner order 2026-12-26). Arenas/models are NOT unused;
+# re-export them with tools/wh-export/wh_export.py. See docs/EXPORTER-REGISTRY-2026-12-26.md.
+import sys as _sys; _sys.exit("UNUSED_DO_NOT_USE exporter: use tools/wh-export/wh_export.py (Muse Fringe)")
 """Urban Reign stage texture atlas builder (lane I, 2026-12-21).
 
 The stage PPKs contain NO TIM2 (lane E's TIM2 scanner correctly found 0).
