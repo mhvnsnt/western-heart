@@ -200,6 +200,10 @@ export const T3_BANKS = {
   bob_satsuma: 'assets/anim/t3/bob_satsuma/',
   zafina:     'assets/anim/t3/zafina/',
   emilie:     'assets/anim/t3/emilie/',
+  // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — their own TTT2 banks
+  // (rows.pack + t3_neutral own stance) bind as primary; shared proxy banks retired for both.
+  jinpachi:   'assets/anim/t3/jinpachi/',
+  unknown:    'assets/anim/t3/unknown/',
   // 2026-12-27 lane B owner picks: Michelle Chang (Tyneshia) + Bruce Irvin (Kobra) own TTT2 banks,
   // already on disk (rows.pack + hit_frames + state clips); registered so each binds its OWN bank.
   // Bruce bank has no t3_neutral.json yet: his kamae (amba_kamae_500, join Ba_sKAM00_ i=1396) is
@@ -238,6 +242,7 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  jinpachi: 'jinpachi', unknown: 'unknown', // 2026-12-27 lane A: Titan/Hollow own banks
   michelle: 'michelle', bruce: 'bruce', // 2026-12-27 lane B owner picks (Tyneshia/Kobra)
 };
 
@@ -760,6 +765,10 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-27 lane A owner pick: Edwin Kennedy = Kazuya. Kazuya's own T7 kamae
+  // (kaz/stance.json, 88f) swaps over the bound heihachi locomotion bank (Onyx pattern).
+  // Brutus = Fahkumram has NO held stance clip: explicit UNMAPPED, no entry here, no generic.
+  'bf-edwin-kennedy': { bank: 'heihachi', dir: 'assets/anim/t7/kaz/' },
   // 2026-12-27 owner-approved lane C picks: own T7 kamae swaps over bound locomotion bank
   // (bank is the bound-bank match key only, Onyx/Thor pattern; shared stub labels retired).
   'bf-cipher': { bank: 'xiaoyu', dir: 'assets/anim/t7/leo/' }, // Leo Kliesen, 175f
@@ -1023,8 +1032,8 @@ export const T7_ALT_BANKS = {
   fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
   mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
   crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
+  kaz: { host: 'bf-edwin-kennedy', kind: 'primary', dir: 'assets/anim/t7/kaz/' }, // owner 2026-12-27: Edwin = Kazuya primary; diablo keeps Heihachi primary, kaz alternate superseded
   kzm: { host: 'bf-viper', kind: 'primary', dir: 'assets/anim/t7/kzm/' }, // owner approved Kazumi -> Viper 2026-12-27; Megami Jun primary unchanged
-  kaz: { host: 'diablo', kind: 'alternate', dir: 'assets/anim/t7/kaz/' },
   knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
   leo: { host: 'bf-cipher', kind: 'primary', dir: 'assets/anim/t7/leo/' }, // owner approved Leo -> Cipher 2026-12-27
   nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },
