@@ -4,7 +4,7 @@
 
 **140 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 92 · ⏳ running: 1 · ⚔️ conflicted: 43** (also 🟠 blocked: 3 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 7 of 140 are drafts)
 
-_Generated 2026-12-27 09:16 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-27 09:53 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,7 +26,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2222](https://github.com/mhvnsnt/western-heart/pull/2222) Tekken-style presentation: WWE camera/lighting/rope/Inferno/weapons scoped in [skip netlif | ready | mhvnsnt / `lane/tekken-presentation-dec27` | `d596166` | `main` | ✅ | ✅ | ✅ | ✅ | 5✅ 8⏳ | mergeable (unstable) | 2026-12-27 09:15 UTC |
+| ⏳ running | [#2222](https://github.com/mhvnsnt/western-heart/pull/2222) Tekken-style presentation: WWE camera/lighting/rope/Inferno/weapons scoped in [skip netlif | ready | mhvnsnt / `lane/tekken-presentation-dec27` | `9e9d867` | `main` | ✅ | ⏳ | ⏳ | ⏳ | 1✅ 12⏳ | mergeable (blocked) | 2026-12-27 09:53 UTC |
 | 🟠 blocked | [#2205](https://github.com/mhvnsnt/western-heart/pull/2205) Onyx all attires denominator — WH has 1/4, 3 missing | ready | mhvnsnt / `onyx-all-attires-20261226` | `0853b29` | `main` | ✅ | ✅ | ✅ | ⊘ | 13✅ | mergeable (blocked) | 2026-12-27 01:41 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
