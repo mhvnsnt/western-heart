@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const d = JSON.parse(readFileSync(join(root, 'game/data/t8-clips-pull-20261227.json'), 'utf8'));
+const chars = Object.values(d.characters);
+assert.equal(chars.length, 43);
+assert.equal(chars.reduce((a, c) => a + c.frameRows, 0), 6676);
+assert.equal(d.denominator.characters, 43);
+assert.equal(d.denominator.frameMoveRows, 6676);
+assert.equal(d.denominator.intakeSlots, 43 * d.categories.length);
+assert.equal(d.denominator.clipBytesHeld, 0, 'no T8 clip bytes may be claimed held');
+assert.ok(chars.every(c => c.clipBytesHeld === 0 && c.status.startsWith('UNMAPPED')));
+assert.deepEqual(d.denominator.freeT8OnlyBases, ['azucena', 'clive', 'reina', 'victor', 'miary_zo']);
+assert.equal(d.denominator.freeT8OnlyRows, 665);
+assert.ok(d.routes.some(r => r.id === 'tkmovesets2-cli' && r.status.includes('no-pc-install')));
+assert.ok(d.routes.some(r => r.id === 'xbox' && r.status === 'blocked-encrypted'));
+assert.ok(!JSON.stringify(d).match(/fully extracted in hand|clips held [1-9]/i));
+console.log(`t8-clips-pull PASS chars=43 rows=6676 clipBytesHeld=0 slots=${d.denominator.intakeSlots} freeT8Only=5`);
