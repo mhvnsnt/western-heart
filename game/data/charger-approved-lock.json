@@ -1,0 +1,19 @@
+{
+ "id": "charger",
+ "status": "OWNER-APPROVED-BAKED-LOCKED",
+ "ownerVerdict": "2026-12-27: bake Charger (clean80 stance/self-collision proof approved to bake/lock)",
+ "path": "roster/charger/attires/attire1/model-rigged.glb",
+ "bytes": 35222508,
+ "sha256": "c33cbe8fe307ea6dcc34d106eb9e550784f11c6e852c99b752ad8afb934914ca",
+ "bakedInGlb": [
+  "skeleton/pivots",
+  "skin weights (locality-gate + sharpen, dominant unchanged)",
+  "inverse bind matrices",
+  "Stance_T7_Bryan_Bx_sKAM00 80f un-bladed guard + capsule self-collision clearance",
+  "Idle clip untouched",
+  "source geometry/UV/textures preserved"
+ ],
+ "gapNamed": "Bryan-bank stance; Blanka/SF6 clip bytes held 0, not faked. Attire2 not in this lock.",
+ "law": "APPROVED-BASE LOCK: exact hash only base. Change only on explicit owner instruction naming Charger, then re-lock + verdict.",
+ "signed": "\u2014 Muse Cape"
+}

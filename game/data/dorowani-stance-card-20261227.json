@@ -1,0 +1,81 @@
+{
+ "id": "dorowani",
+ "date": "2026-12-27",
+ "status": "STANCE-GUARD-PERFECTED-CARD-NEW-VERDICT-OWED",
+ "signed": "\u2014 Muse Cape",
+ "ownerVerdict": "2026-12-27: Charger/Diablo bake; perfect Dorowani, close to source, stance/posing carded",
+ "glb": {
+  "path": "roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb",
+  "bytes": 40640684,
+  "sha256": "848203a7a7b58c9957a5940c191ce844473732ce3bafada8eef307b188e792cf",
+  "plainSha256": "366db28ccd4ed0bbc1c9a97ce67c34521515a377dd70714d0d72d79edc15a82a",
+  "verts": 1623202,
+  "tris": 1951038,
+  "joints": 73,
+  "clips": [
+   "CMU135_04_boxing_r5_delta_retarget",
+   "R5_limb_test",
+   "Stance_T3_Gon_t3_neutral"
+  ]
+ },
+ "stanceFix": "Automated CCD guard raise on Gon stance only: hand targets (+/-0.27,0.74,0.20), elbow pole down/out/back; geometry/UV/texture/skeleton/weights/bind and other clips untouched",
+ "handsBefore": {
+  "left": [
+   0.3187,
+   0.5293,
+   0.0446
+  ],
+  "right": [
+   -0.272,
+   0.5221,
+   0.0804
+  ]
+ },
+ "handsAfter": {
+  "left": [
+   0.2783,
+   0.7313,
+   0.1711
+  ],
+  "right": [
+   -0.2766,
+   0.7342,
+   0.1779
+  ]
+ },
+ "capsuleClearanceWorstM": 0.07396585278315986,
+ "groundingYminM": 0.0,
+ "armLegBleedGt15": 0,
+ "zeroQuatKeys": 0,
+ "strainStanceBefore": {
+  "p95": 1.3035831624412262,
+  "p99": 2.1966459688289266,
+  "fracGt1p5": 0.026535
+ },
+ "strainStanceAfter": {
+  "p95": 1.3290217603003742,
+  "p99": 2.3138498760343555,
+  "fracGt1p5": 0.029271666666666668
+ },
+ "strainTradeNamed": "Guard raise trades small strain increase for readable fighting guard; gentler y0.68 measured similar p95 1.328, rejected as less readable",
+ "card": {
+  "path": "game/assets/portraits/dorowani.png",
+  "bytes": 484147,
+  "sha256": "2197355b10b88486a8f1deaf32be4fede00a99eab9de77b0f0f8ac528004878b",
+  "size": [
+   768,
+   768
+  ],
+  "transparent": true,
+  "pose": "Stance_T3_Gon_t3_neutral frame 16 three-quarter full body, clean source, no decimation/flat-fill",
+  "oldCardAlternate": "game/assets/portraits/dorowani-alt-old-broken.png",
+  "oldCardSha256": "0d4cc4c28648d669b5145564ba7a814f055fee9bae59e6ad388dc4c53a407a9c"
+ },
+ "proof": [
+  "docs/proof/bake-charger-diablo-dorowani/dorowani-guard-front.png",
+  "docs/proof/bake-charger-diablo-dorowani/dorowani-guard-three-quarter.png",
+  "docs/proof/bake-charger-diablo-dorowani/dorowani-card-new.png",
+  "docs/proof/bake-charger-diablo-dorowani/dorowani-card-before.png"
+ ],
+ "honest": "Blender Cycles software proof, not in-engine; dynamic-clean stays 19/83; owner eye verdict + in-engine capture owed"
+}
