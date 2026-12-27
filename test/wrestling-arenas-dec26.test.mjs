@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 
 const stages = readFileSync(new URL('../game/js/stages.js', import.meta.url), 'utf8');
 const scene = readFileSync(new URL('../game/js/scene.js', import.meta.url), 'utf8');
+const { cageWallOpacity, cageCameraCollisionZ, CAGE_NEAR_WALL_OPACITY } =
+  await import('../game/js/fight-camera-math.js');
 
 const RINGS = ['nm-raw','nm-smackdown','nm-royal-rumble','nm-wrestlemania',
   'nm-king-of-the-ring','nm-summerslam','nm-survivor-series','nm-backlash',
@@ -75,4 +77,25 @@ test('backstage poses + per-room interior light + parking sodium', () => {
 
 test('walls/floors/pillars classify concrete, not diamond-plate metal', () => {
   assert.match(stages, /wall\|ceiling\|floor\|pillar\|column/);
+});
+
+test('cage camera WWE 2K way: outside broadcast, near chainlink eased not removed', () => {
+  // Broadcast camera outside front wall: front eases to floor, rest full.
+  assert.equal(cageWallOpacity(0, 10.4, 'front'), CAGE_NEAR_WALL_OPACITY);
+  assert.ok(CAGE_NEAR_WALL_OPACITY >= 0.55, 'cage never reads removed');
+  for (const side of ['back', 'left', 'right'])
+    assert.equal(cageWallOpacity(0, 10.4, side), 1, side);
+  // Close camera inside the cage: nothing eases.
+  for (const side of ['front', 'back', 'left', 'right'])
+    assert.equal(cageWallOpacity(0, 3.0, side), 1, side);
+  // Camera collision: never in the fence plane.
+  assert.equal(cageCameraCollisionZ(4.7), 5.25);
+  assert.equal(cageCameraCollisionZ(10.4), 10.4);
+  assert.equal(cageCameraCollisionZ(3.0), 3.0);
+  // Wiring: per-wall material, cageWall tag, scene ease + collision.
+  assert.match(stages, /wallMat\.clone\(\)/);
+  assert.match(stages, /wall\.userData\.cageWall = side/);
+  assert.match(scene, /cageWallOpacity\(/);
+  assert.match(scene, /cageCameraCollisionZ\(this\.camera\.position\.z, half\)/);
+  assert.match(scene, /w\.visible = true/);
 });

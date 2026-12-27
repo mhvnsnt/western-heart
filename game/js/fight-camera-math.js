@@ -153,6 +153,36 @@ export function occlusionOpacityCap(dist, laneRadius = 1.4) {
   return 0.12 + 0.88 * (d / r) * (d / r);
 }
 
+/**
+ * Steel-cage camera/fence handling, WWE 2K way (owner Dec 27 research:
+ * docs/CAGE-CAMERA-2K26-2026-12-27.md). Broadcast camera sits OUTSIDE
+ * the cage; the nearest chainlink wall stays VISIBLE but eased so the
+ * fight reads through it, frame/beams/posts stay opaque, far/side
+ * walls stay full. Close cuts put the camera INSIDE the cage, where
+ * no wall is between camera and fighters and nothing eases. The cage
+ * is never removed/ghosted (owner Dec 26 23:06): opacity floor 0.6.
+ */
+export const CAGE_NEAR_WALL_OPACITY = 0.6;
+export function cageWallOpacity(camX, camZ, side, half = 4.7) {
+  const between =
+    (side === 'front' && camZ > half) || (side === 'back' && camZ < -half) ||
+    (side === 'left' && camX < -half) || (side === 'right' && camX > half);
+  return between ? CAGE_NEAR_WALL_OPACITY : 1;
+}
+
+/**
+ * Cage camera collision (2K26 patch 1.07: "Improved camera collision
+ * for steel cage"): the camera may sit outside (broadcast) or inside
+ * (close cut) but never IN the fence plane. A dead zone around the
+ * front wall pushes the camera back outside, so chainlink never
+ * slices through the near plane / fills the frame.
+ */
+export function cageCameraCollisionZ(z, half = 4.7, clearance = 0.55) {
+  if (!Number.isFinite(z)) return half + clearance;
+  if (z > half - clearance && z < half + clearance) return half + clearance;
+  return z;
+}
+
 /** Distance from point P to segment A->B (plain numbers, no THREE). */
 export function pointSegmentDistance(px, py, pz, ax, ay, az, bx, by, bz) {
   const abx = bx - ax, aby = by - ay, abz = bz - az;
