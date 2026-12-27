@@ -1,0 +1,382 @@
+{
+ "fighter": "bf-onyx",
+ "date": "2026-12-26",
+ "lane": "onyx-attires-clean-r6",
+ "ownerNote": "clean arms/hips weight bone skin tears holes hand left at side; top two cleanest, third tears/holes, fourth hand left behind",
+ "method": "region classification (arm/body/skin-hand fragments) + forbidden incompatible mass strip (arm<->hips/legs, body<->arm/hand below shoulder) + continuous arm-chain field blend + screened-Poisson diffusion over mesh edges + same-region cross-island seam edges (<4mm, weight 2.5); weights only, geometry/UV/texture/skeleton preserved, doubleSided, meshopt medium",
+ "attires": [
+  {
+   "slot": 1,
+   "label": "SPIKED",
+   "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "glbBytes": 442848,
+   "glbSha256": "c89c72aca9014441ac68e802d4091b9ff89c1fafc1bedc0a33e1a6d232b06f68",
+   "verts": 13650,
+   "tris": 17999,
+   "joints": 58,
+   "islands": 363,
+   "seamPairs": 5786,
+   "alpha": 0.08,
+   "fieldBlend": 0.35,
+   "before": {
+    "guard": {
+     "strainP95": 1.061,
+     "tris15": 78,
+     "seamMeanMm": 3.13,
+     "seamP95Mm": 14.34,
+     "seamOver1cm": 492
+    },
+    "extreme": {
+     "strainP95": 1.042,
+     "tris15": 117,
+     "seamMeanMm": 4.58,
+     "seamP95Mm": 29.99,
+     "seamOver1cm": 775
+    },
+    "elbow": {
+     "strainP95": 1.019,
+     "tris15": 20,
+     "seamMeanMm": 1.56,
+     "seamP95Mm": 8.95,
+     "seamOver1cm": 245
+    },
+    "arms-up": {
+     "strainP95": 1.017,
+     "tris15": 83,
+     "seamMeanMm": 3.38,
+     "seamP95Mm": 18.55,
+     "seamOver1cm": 466
+    },
+    "leg": {
+     "strainP95": 1.074,
+     "tris15": 225,
+     "seamMeanMm": 13.58,
+     "seamP95Mm": 105.37,
+     "seamOver1cm": 993
+    },
+    "bleedMass": 203.29,
+    "weightGradP95": 0.068
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.096,
+     "tris15": 110,
+     "seamMeanMm": 0.32,
+     "seamP95Mm": 1.65,
+     "seamOver1cm": 10
+    },
+    "extreme": {
+     "strainP95": 1.125,
+     "tris15": 221,
+     "seamMeanMm": 0.71,
+     "seamP95Mm": 2.97,
+     "seamOver1cm": 95
+    },
+    "elbow": {
+     "strainP95": 1.058,
+     "tris15": 25,
+     "seamMeanMm": 0.25,
+     "seamP95Mm": 1.65,
+     "seamOver1cm": 1
+    },
+    "arms-up": {
+     "strainP95": 1.02,
+     "tris15": 128,
+     "seamMeanMm": 0.22,
+     "seamP95Mm": 1.1,
+     "seamOver1cm": 12
+    },
+    "leg": {
+     "strainP95": 1.501,
+     "tris15": 903,
+     "seamMeanMm": 2.57,
+     "seamP95Mm": 17.35,
+     "seamOver1cm": 481
+    },
+    "bleedMass": 0.0,
+    "weightGradP95": 0.092
+   },
+   "unused": false
+  },
+  {
+   "slot": 2,
+   "label": "CORSET",
+   "glb": "roster/bf-onyx/attires/attire2/model-rigged.glb",
+   "glbBytes": 383248,
+   "glbSha256": "fafc068880e8e67652cf273ea52fed7a60588ed19f2fadce8053e672a70124f1",
+   "verts": 13804,
+   "tris": 17996,
+   "joints": 58,
+   "islands": 427,
+   "seamPairs": 5875,
+   "alpha": 0.08,
+   "fieldBlend": 0.65,
+   "before": {
+    "guard": {
+     "strainP95": 1.042,
+     "tris15": 73,
+     "seamMeanMm": 2.99,
+     "seamP95Mm": 12.39,
+     "seamOver1cm": 390
+    },
+    "extreme": {
+     "strainP95": 1.033,
+     "tris15": 111,
+     "seamMeanMm": 4.51,
+     "seamP95Mm": 28.69,
+     "seamOver1cm": 678
+    },
+    "elbow": {
+     "strainP95": 1.009,
+     "tris15": 7,
+     "seamMeanMm": 1.53,
+     "seamP95Mm": 7.82,
+     "seamOver1cm": 212
+    },
+    "arms-up": {
+     "strainP95": 1.011,
+     "tris15": 86,
+     "seamMeanMm": 3.04,
+     "seamP95Mm": 12.07,
+     "seamOver1cm": 350
+    },
+    "leg": {
+     "strainP95": 1.07,
+     "tris15": 176,
+     "seamMeanMm": 11.35,
+     "seamP95Mm": 90.88,
+     "seamOver1cm": 809
+    },
+    "bleedMass": 141.62,
+    "weightGradP95": 0.062
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.076,
+     "tris15": 64,
+     "seamMeanMm": 0.27,
+     "seamP95Mm": 1.52,
+     "seamOver1cm": 9
+    },
+    "extreme": {
+     "strainP95": 1.116,
+     "tris15": 184,
+     "seamMeanMm": 0.68,
+     "seamP95Mm": 3.74,
+     "seamOver1cm": 89
+    },
+    "elbow": {
+     "strainP95": 1.04,
+     "tris15": 26,
+     "seamMeanMm": 0.19,
+     "seamP95Mm": 1.32,
+     "seamOver1cm": 0
+    },
+    "arms-up": {
+     "strainP95": 1.009,
+     "tris15": 65,
+     "seamMeanMm": 0.17,
+     "seamP95Mm": 0.81,
+     "seamOver1cm": 11
+    },
+    "leg": {
+     "strainP95": 1.442,
+     "tris15": 755,
+     "seamMeanMm": 2.23,
+     "seamP95Mm": 15.77,
+     "seamOver1cm": 412
+    },
+    "bleedMass": 0.0,
+    "weightGradP95": 0.088
+   },
+   "unused": false
+  },
+  {
+   "slot": 3,
+   "label": "STRAIGHTJACKET",
+   "glb": "roster/bf-onyx/attires/attire3/model-rigged.glb",
+   "glbBytes": 502468,
+   "glbSha256": "f1b1e3e67c43f2afe86facdea55360568646055a10d6459e8a546002b61ccd4a",
+   "verts": 12644,
+   "tris": 17999,
+   "joints": 58,
+   "islands": 297,
+   "seamPairs": 5172,
+   "alpha": 0.08,
+   "fieldBlend": 0.65,
+   "before": {
+    "guard": {
+     "strainP95": 1.028,
+     "tris15": 73,
+     "seamMeanMm": 5.05,
+     "seamP95Mm": 26.82,
+     "seamOver1cm": 594
+    },
+    "extreme": {
+     "strainP95": 1.013,
+     "tris15": 61,
+     "seamMeanMm": 5.54,
+     "seamP95Mm": 32.0,
+     "seamOver1cm": 728
+    },
+    "elbow": {
+     "strainP95": 1.0,
+     "tris15": 27,
+     "seamMeanMm": 2.5,
+     "seamP95Mm": 12.1,
+     "seamOver1cm": 279
+    },
+    "arms-up": {
+     "strainP95": 1.0,
+     "tris15": 40,
+     "seamMeanMm": 5.99,
+     "seamP95Mm": 33.88,
+     "seamOver1cm": 587
+    },
+    "leg": {
+     "strainP95": 1.01,
+     "tris15": 71,
+     "seamMeanMm": 22.88,
+     "seamP95Mm": 155.7,
+     "seamOver1cm": 1465
+    },
+    "bleedMass": 219.84,
+    "weightGradP95": 0.026
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.103,
+     "tris15": 56,
+     "seamMeanMm": 0.25,
+     "seamP95Mm": 1.6,
+     "seamOver1cm": 6
+    },
+    "extreme": {
+     "strainP95": 1.071,
+     "tris15": 88,
+     "seamMeanMm": 0.54,
+     "seamP95Mm": 2.8,
+     "seamOver1cm": 63
+    },
+    "elbow": {
+     "strainP95": 1.045,
+     "tris15": 26,
+     "seamMeanMm": 0.11,
+     "seamP95Mm": 0.21,
+     "seamOver1cm": 2
+    },
+    "arms-up": {
+     "strainP95": 1.008,
+     "tris15": 63,
+     "seamMeanMm": 0.19,
+     "seamP95Mm": 1.09,
+     "seamOver1cm": 9
+    },
+    "leg": {
+     "strainP95": 1.853,
+     "tris15": 1421,
+     "seamMeanMm": 4.22,
+     "seamP95Mm": 25.51,
+     "seamOver1cm": 641
+    },
+    "bleedMass": 0.0,
+    "weightGradP95": 0.084
+   },
+   "unused": false
+  },
+  {
+   "slot": 4,
+   "label": "STREET",
+   "glb": "roster/bf-onyx/attires/attire4/model-rigged.glb",
+   "glbBytes": 531076,
+   "glbSha256": "3c4b3efffdbccfddc7390ed74bcf6bd97350e2b1056320c2fa81136462b2454a",
+   "verts": 12567,
+   "tris": 18000,
+   "joints": 58,
+   "islands": 218,
+   "seamPairs": 4632,
+   "alpha": 0.08,
+   "fieldBlend": 0.35,
+   "before": {
+    "guard": {
+     "strainP95": 1.053,
+     "tris15": 7,
+     "seamMeanMm": 2.93,
+     "seamP95Mm": 11.76,
+     "seamOver1cm": 289
+    },
+    "extreme": {
+     "strainP95": 1.023,
+     "tris15": 46,
+     "seamMeanMm": 4.72,
+     "seamP95Mm": 25.08,
+     "seamOver1cm": 459
+    },
+    "elbow": {
+     "strainP95": 1.015,
+     "tris15": 127,
+     "seamMeanMm": 1.75,
+     "seamP95Mm": 0.29,
+     "seamOver1cm": 129
+    },
+    "arms-up": {
+     "strainP95": 1.022,
+     "tris15": 33,
+     "seamMeanMm": 2.98,
+     "seamP95Mm": 6.3,
+     "seamOver1cm": 204
+    },
+    "leg": {
+     "strainP95": 1.068,
+     "tris15": 207,
+     "seamMeanMm": 28.24,
+     "seamP95Mm": 175.19,
+     "seamOver1cm": 1203
+    },
+    "bleedMass": 272.61,
+    "weightGradP95": 0.083
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.062,
+     "tris15": 84,
+     "seamMeanMm": 0.24,
+     "seamP95Mm": 1.32,
+     "seamOver1cm": 10
+    },
+    "extreme": {
+     "strainP95": 1.082,
+     "tris15": 185,
+     "seamMeanMm": 0.73,
+     "seamP95Mm": 3.47,
+     "seamOver1cm": 76
+    },
+    "elbow": {
+     "strainP95": 1.059,
+     "tris15": 153,
+     "seamMeanMm": 0.18,
+     "seamP95Mm": 0.54,
+     "seamOver1cm": 8
+    },
+    "arms-up": {
+     "strainP95": 1.023,
+     "tris15": 72,
+     "seamMeanMm": 0.13,
+     "seamP95Mm": 0.48,
+     "seamOver1cm": 9
+    },
+    "leg": {
+     "strainP95": 2.75,
+     "tris15": 1814,
+     "seamMeanMm": 3.35,
+     "seamP95Mm": 19.39,
+     "seamOver1cm": 370
+    },
+    "bleedMass": 0.0,
+    "weightGradP95": 0.103
+   },
+   "unused": true
+  }
+ ],
+ "dynamicCleanClaimed": 0
+}
