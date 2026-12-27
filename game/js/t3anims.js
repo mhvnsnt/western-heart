@@ -200,6 +200,10 @@ export const T3_BANKS = {
   bob_satsuma: 'assets/anim/t3/bob_satsuma/',
   zafina:     'assets/anim/t3/zafina/',
   emilie:     'assets/anim/t3/emilie/',
+  // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — their own TTT2 banks
+  // (rows.pack + t3_neutral own stance) bind as primary; shared proxy banks retired for both.
+  jinpachi:   'assets/anim/t3/jinpachi/',
+  unknown:    'assets/anim/t3/unknown/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -232,6 +236,7 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  jinpachi: 'jinpachi', unknown: 'unknown', // 2026-12-27 lane A: Titan/Hollow own banks
 };
 
 /**
@@ -753,6 +758,10 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-27 lane A owner pick: Edwin Kennedy = Kazuya. Kazuya's own T7 kamae
+  // (kaz/stance.json, 88f) swaps over the bound heihachi locomotion bank (Onyx pattern).
+  // Brutus = Fahkumram has NO held stance clip: explicit UNMAPPED, no entry here, no generic.
+  'bf-edwin-kennedy': { bank: 'heihachi', dir: 'assets/anim/t7/kaz/' },
 };
 /* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
    play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
@@ -1006,7 +1015,7 @@ export const T7_ALT_BANKS = {
   mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
   crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
   kzm: { host: 'megami', kind: 'alternate', dir: 'assets/anim/t7/kzm/' },
-  kaz: { host: 'diablo', kind: 'alternate', dir: 'assets/anim/t7/kaz/' },
+  kaz: { host: 'bf-edwin-kennedy', kind: 'primary', dir: 'assets/anim/t7/kaz/' }, // owner 2026-12-27: Edwin = Kazuya primary; diablo keeps Heihachi primary, kaz alternate superseded
   knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
   leo: { host: 't7-leo', kind: 'standalone-template', dir: 'assets/anim/t7/leo/' },
   nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },

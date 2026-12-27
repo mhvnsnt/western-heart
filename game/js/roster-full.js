@@ -411,7 +411,7 @@ export const FULL_ROSTER = [
   { id: 'bannon', name: 'BANNON', title: 'Protagonist / Power Wrestler', base: 'Jeffry McWild (Virtua Fighter 5)', moveset: 'bannon', model: 'bf-bannon', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Protagonist / Power Wrestler', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Brutus — BF role "Unstoppable Juggernaut", T3 bank king, UR donor ur-char032. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-brutus', name: 'BRUTUS', title: 'Unstoppable Juggernaut', base: 'Juggernaut / Pure Power', moveset: 'bf-brutus', model: 'bf-brutus', tintStrength: 0.25,
+  { id: 'bf-brutus', name: 'BRUTUS', title: 'Unstoppable Juggernaut', base: 'Fahkumram' /* owner approved 2026-12-27; clip bank/stance UNMAPPED, not held */, moveset: 'bf-brutus', model: 'bf-brutus', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Unstoppable Juggernaut', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Cipher — BF role "Agile Disruptor / Speed Fighter", T3 bank xiaoyu, UR donor ur-char045. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-cipher', name: 'CIPHER', title: 'Agile Disruptor / Speed Fighter', base: 'Speed / Agility', moveset: 'bf-cipher', model: 'bf-cipher', tintStrength: 0.25,
@@ -423,7 +423,7 @@ export const FULL_ROSTER = [
   { id: 'bf-echo', name: 'ECHO', title: 'Psychological Threat / Aerial', base: 'Psychological / Aerial', moveset: 'bf-echo', model: 'bf-echo', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Psychological Threat / Aerial', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Edwin Kennedy — BF role "Corporate Mastermind / Power Broker", T3 bank heihachi, UR donor ur-char061. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-edwin-kennedy', name: 'EDWIN KENNEDY', title: 'Corporate Mastermind / Power Broker', base: 'Corporate Power / Calculated Brutality', moveset: 'bf-edwin-kennedy', model: 'bf-edwin-kennedy', tintStrength: 0.25,
+  { id: 'bf-edwin-kennedy', name: 'EDWIN KENNEDY', title: 'Corporate Mastermind / Power Broker', base: 'Kazuya Mishima' /* owner approved 2026-12-27 */, moveset: 'bf-edwin-kennedy', model: 'bf-edwin-kennedy', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Corporate Mastermind / Power Broker', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): El Toro de Oro — BF role "Luchador / Golden Bull", T3 bank king, UR donor ur-char030. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-el-toro-de-oro', name: 'EL TORO DE ORO', title: 'Luchador / Golden Bull', base: 'Luchador / Power', moveset: 'bf-el-toro-de-oro', model: 'bf-el-toro-de-oro', tintStrength: 0.25,
@@ -435,7 +435,7 @@ export const FULL_ROSTER = [
   { id: 'bf-hall-nighter', name: 'HALL NIGHTER', title: 'Powerhouse Enforcer', base: 'Power Brawler / Endurance', moveset: 'bf-hall-nighter', model: 'bf-hall-nighter', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Powerhouse Enforcer', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Hollow — BF role "Phantom / Psychological Warfare", T3 bank yoshimitsu, UR donor ur-char063. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-hollow', name: 'HOLLOW', title: 'Phantom / Psychological Warfare', base: 'Phantom / Psychological', moveset: 'bf-hollow', model: 'bf-hollow', tintStrength: 0.25,
+  { id: 'bf-hollow', name: 'HOLLOW', title: 'Phantom / Psychological Warfare', base: 'Unknown' /* owner approved 2026-12-27 */, moveset: 'bf-hollow', model: 'bf-hollow', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Phantom / Psychological Warfare', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Jager — BF role "Predator / Hunter", T3 bank bryan, UR donor ur-char044. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-jager', name: 'JAGER', title: 'Predator / Hunter', base: 'Predator / Hunter', moveset: 'bf-jager', model: 'bf-jager', tintStrength: 0.25,
@@ -468,7 +468,7 @@ export const FULL_ROSTER = [
   { id: 'bf-tarzanian-devil', name: 'TARZANIAN DEVIL', title: 'Wildman Luchador / Hardcore High Flyer', base: 'Lucha libre / hardcore hybrid', moveset: 'bf-tarzanian-devil', model: 'bf-tarzanian-devil', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Wildman Luchador / Hardcore High Flyer', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Titan — BF role "Colossus / Immovable Object", T3 bank king, UR donor ur-char001. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-titan', name: 'TITAN', title: 'Colossus / Immovable Object', base: 'Colossus / Immovable', moveset: 'bf-titan', model: 'bf-titan', tintStrength: 0.25,
+  { id: 'bf-titan', name: 'TITAN', title: 'Colossus / Immovable Object', base: 'Jinpachi Mishima' /* owner approved 2026-12-27 */, moveset: 'bf-titan', model: 'bf-titan', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Colossus / Immovable Object', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Triple XXX — BF role "Showman / High-Flying Entertainer", T3 bank yoshimitsu, UR donor ur-char062. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Showman / High-Flying', moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
