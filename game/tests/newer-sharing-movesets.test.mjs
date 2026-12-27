@@ -1,0 +1,18 @@
+import assert from "node:assert";
+import fs from "node:fs";
+const reg = JSON.parse(fs.readFileSync(new URL("../data/newer-sharing-movesets-20261226.json", import.meta.url), "utf8"));
+const d = reg.denominator;
+assert.equal(d.fighter_denominator, 83);
+assert.equal(d.newer_bf_cohort, 26);
+assert.equal(d.stub_11_move_sharing, 23);
+assert.equal(d.no_unique_primary, 20);
+assert.equal(d.assigned_but_stub, 3);
+assert.equal(reg.fighters.length, 23);
+assert.equal(new Set(reg.fighters.map((f) => f.id)).size, 23);
+assert.equal(new Set(reg.fighters.map((f) => f.donor)).size, 23);
+assert.ok(reg.fighters.every((f) => f.rows === 11));
+assert.ok(reg.fighters.some((f) => f.id === "bf-onyx" && f.shared_bank_code === "bryan"));
+const groupTotal = Object.values(reg.shared_bank_groups).reduce((n, g) => n + g.length, 0);
+assert.equal(groupTotal, 23);
+assert.equal(Object.keys(reg.shared_bank_groups).length, 6);
+console.log("newer-sharing-movesets PASS cohort=26 stubSharing=23 noPrimary=20 assignedStub=3 banks=6");
