@@ -1,6 +1,6 @@
 # Best-fit picks: 12 held bases lined up for the 19 (2026-12-27)
 
-Owner direction 2026-12-27: line up best-fit picks for the 12 held bases first; V approves who gets who. **Proposal only — nothing locked, nothing wired yet.** Onyx = Eliza already locked, not in this count. Perfected 0/83.
+Owner direction 2026-12-27: line up best-fit picks for the 12 held bases first; V approves who gets who. **OWNER APPROVED 2026-12-27 — all 12 picks, with swap Titan=Craig Marduk / Aaron Ruben=Jinpachi Mishima.** Onyx = Eliza already locked, not in this count. Perfected 0/83.
 
 Held bases = Tekken 7 full banks (7) + legacy Tekken banks (5). Tekken 8 five (Azucena, Clive, Reina, Victor, Miary Zo) are frame-only, clips 0 — not used here.
 
@@ -9,10 +9,10 @@ Held bases = Tekken 7 full banks (7) + legacy Tekken banks (5). Tekken 8 five (A
 | Fighter | Role | Pick | Why |
 |---|---|---|---|
 | Edwin Kennedy | Corporate Mastermind / Power Broker | **Kazuya Mishima** (T7) | Tekken's corporate-CEO devil; calculated brutality is Edwin exactly |
-| Titan | Colossus / Immovable Object | **Jinpachi Mishima** (legacy) | Ancient colossal patriarch, immovable demon power |
+| Titan | Colossus / Immovable Object | **Craig Marduk** (T7, owner swap) | Vale-tudo tackle-and-mount, crushing throws, colossus ground control |
 | Brutus | Unstoppable Juggernaut | **Fahkumram** (T7) | Biggest held body, Muay Thai clinch/endurance juggernaut |
 | Hollow | Phantom / Psychological Warfare | **Unknown** (legacy) | Phantom wolf-spirit possessing a body — Hollow's exact concept |
-| Aaron Ruben | Technical Grappler / Ring General | **Craig Marduk** (T7) | Tackle-and-mount, deepest throw bank held |
+| Aaron Ruben | Technical Grappler / Ring General | **Jinpachi Mishima** (legacy, owner swap) | Ancient Mishima patriarch power, ring-general presence |
 | Maime | Technical Striker / Speed | **Lidia Sobieska** (T7) | Female power-karate technician, stance pressure |
 | Tyneshia | Street Queen / Technical Brawler | **Michelle Chang** (legacy) | Chang brawler with throws, street toughness |
 | Kobra | Street Fighter / Chaos Agent | **Bruce Irvin** (legacy) | Muay Thai street-kickboxer, knees/elbows/chaos |
@@ -35,6 +35,6 @@ Strong fits (identity match): Edwin, Titan, Brutus, Hollow, Aaron, Maime. Good f
 
 ## Next
 
-V approves/swaps picks → wire approved own-bank + stance, retire shared stub bank per fighter, in-engine every-input proof + verdict before bake. No shared movesets: 12 picks use 12 distinct bases.
+Approved picks → wire approved own-bank + stance, retire shared stub bank per fighter, in-engine every-input proof + verdict before bake. No shared movesets: 12 picks use 12 distinct bases.
 
 — Muse Cape

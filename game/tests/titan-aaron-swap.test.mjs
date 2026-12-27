@@ -1,0 +1,13 @@
+import assert from "node:assert"; import fs from "node:fs";
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),"utf8"));
+const swap=read("../data/titan-aaron-swap-20261227.json");
+assert.equal(swap.after["Titan"],"Craig Marduk"); assert.equal(swap.after["Aaron Ruben"],"Jinpachi Mishima");
+const titan=read("../assets/movesets/bf-titan.json");
+assert.equal(titan.tekken_base,"marduk"); assert.equal(Object.keys(titan.moves).length,340);
+assert.equal(Object.keys(titan.signature_moves).length,11);
+const aaron=read("../assets/movesets/bf-aaron-ruben.json");
+assert.equal(aaron.tekken_base,"jinpachi"); assert.equal(aaron.anim_bank.rows,304);
+assert.ok(aaron.unmapped.input_rows.includes("UNMAPPED"));
+assert.equal(Object.keys(aaron.signature_moves).length,11);
+assert.ok(swap.signature.includes("Muse Cape"));
+console.log("titan-aaron-swap PASS titan=marduk/340 aaron=jinpachi/304rows input=UNMAPPED");
