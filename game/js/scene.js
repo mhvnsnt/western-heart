@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { getStage, buildStage, disposeStage } from './stages.js';
-import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance, occlusionOpacityCap, pointSegmentDistance } from './fight-camera-math.js';
+import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance, occlusionOpacityCap, pointSegmentDistance, cageWallOpacity, cageCameraCollisionZ } from './fight-camera-math.js';
 // Per-stage color grade (worker 27 lighting rig): tone-mapping exposure +
 // bloom strength from the stage's lighting.grade block. Serves the bible's
 // "luminous darkness" — each land gets its own grade.
@@ -100,7 +100,9 @@ export class Arena {
       this._stage = built;
       this._nearClipOn = false;
       this._occluders = [];
+      this._cageWalls = [];
       built.group.traverse((o) => {
+        if (o.userData && o.userData.cageWall && o.material) this._cageWalls.push(o);
         if (o.userData && o.userData.occluder && o.material) {
           for (const m of [].concat(o.material)) { m.transparent = true; }
           this._occluders.push(o);
@@ -276,6 +278,21 @@ export class Arena {
       this.camera.position.x = fightCameraCenterX(this.camera.position.x, wallD, 1.2);
       this.camera.position.y = Math.max(groundY + 0.5, this.camera.position.y);
     }
+    // Steel cage, broadcast-cage way (Dec 27): camera collision keeps the
+    // camera out of the fence plane (outside broadcast / inside close
+    // cut, never in the mesh); nearest chainlink eases to the 0.6
+    // floor, never removed/ghosted, frame opaque (not in _cageWalls).
+    if (this._cageWalls && this._cageWalls.length) {
+      const half = this._cageWalls[0].userData.cageHalf || 4.7;
+      this.camera.position.z = cageCameraCollisionZ(this.camera.position.z, half);
+      const k = 1 - Math.exp(-Math.max(dt, 0) * 8);
+      for (const w of this._cageWalls) {
+        const target = cageWallOpacity(
+          this.camera.position.x, this.camera.position.z, w.userData.cageWall, half);
+        w.material.opacity += (target - w.material.opacity) * k;
+        w.visible = true;
+      }
+    }
     if (this._stage && this._stage.def && this._stage.def.camTgt) {
       const t = this._stage.def.camTgt;
       this.camera.lookAt(t[0], this._lookY, t[2]);
@@ -290,9 +307,9 @@ export class Arena {
     // the authored wall (2026-12-22 frames f01575/f01600).
     if (this._occluders && this._occluders.length) {
       // Also without fighters (stage preview/capture) on the authored
-      // sightline. NOTE: the steel-cage walls are NOT occluders and
-      // never fade (owner Dec 26 23:06) — this is for flagged props
-      // like the shrine pillar ring only.
+      // sightline. NOTE: steel-cage walls are NOT occluders and never
+      // ghost (owner Dec 26 23:06); their near-wall ease to the 0.6
+      // floor is the cage block above. This is flagged props only.
       const cx = this.camera.position.x, cz = this.camera.position.z;
       const tx = (fighterA && fighterB && this._camRig) ? this._camRig.centerX : 0;
       for (const o of this._occluders) {
