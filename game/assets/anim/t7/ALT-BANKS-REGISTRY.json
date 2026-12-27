@@ -8,8 +8,8 @@
  "total_clips_referenced": 889,
  "banks": {
   "ita": {
-   "host": "t7-ita",
-   "kind": "standalone-template",
+   "host": "bf-triple-xxx",
+   "kind": "primary",
    "moves": 86,
    "clips": 55,
    "shards": [
@@ -138,8 +138,8 @@
    "alt_bank": "game/assets/anim/t7/crz/alt-bank.json"
   },
   "kzm": {
-   "host": "megami",
-   "kind": "alternate",
+   "host": "bf-viper",
+   "kind": "primary",
    "moves": 83,
    "clips": 52,
    "shards": [
@@ -196,8 +196,8 @@
    "alt_bank": "game/assets/anim/t7/knm/alt-bank.json"
   },
   "leo": {
-   "host": "t7-leo",
-   "kind": "standalone-template",
+   "host": "bf-cipher",
+   "kind": "primary",
    "moves": 107,
    "clips": 71,
    "shards": [
@@ -296,5 +296,6 @@
   "negativo"
  ],
  "charger_sf6": "SF6 Blanka esf015 spec landed game/assets/movesets/charger-sf6.json; SF6 clips held 0, extraction route in docs/CHARGER-SF6-REGISTRY-2026-12-23.md",
- "tekken8_held": "meshes 0, animation clips 0, arenas 0, audio 0 (Xbox Season 2 Ultimate owned, install encrypted; frame data 43/43 held)"
+ "tekken8_held": "meshes 0, animation clips 0, arenas 0, audio 0 (Xbox Season 2 Ultimate owned, install encrypted; frame data 43/43 held)",
+ "lane_c_20261227": "leo->bf-cipher, kzm->bf-viper (megami Jun primary unchanged, Kazumi alternate retired), ita->bf-triple-xxx; owner approved 2026-12-27 \u2014 Muse Cape"
 }
