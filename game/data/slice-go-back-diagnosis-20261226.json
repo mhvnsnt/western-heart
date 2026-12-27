@@ -1,0 +1,19 @@
+{
+  "id": "slice-go-back-diagnosis-20261226",
+  "status": "GO-BACK-PERFECT-BASE-DIAGNOSIS-NO-CHANGE",
+  "ownerCorrection": "Arms were not twisted the way the straightening lane thought; turned bind look is fine. Go back and understand what is actually wrong.",
+  "rejectedCandidatePr": 2202,
+  "base": {
+    "path": "roster/slice/attires/attire1/model-rigged.glb",
+    "bytes": 49048264,
+    "sha256": "8d944cddcd65bbb213f68f8c7749d2b61058c2042bf654f7d4b7f8d91c937b69",
+    "modified": false
+  },
+  "actualWrong": {
+    "posedDeformation": "left arm loop/slab + claw collapse + fused-leg sheet blade in stance pose f40; fused seam 3595 tris bind 0.0067m2 to 0.37-0.44m2 posed",
+    "armMassAsymmetry": {"leftArmCentroidZ": -0.071, "rightArmCentroidZ": 0.012, "leftArmDominantVerts": 31008, "rightArmDominantVerts": 61990, "leftShoulderCentroidZ": -0.033, "rightShoulderCentroidZ": 0.026},
+    "bindAnatomy": ["right elbow slit/crease", "left upper arm tube weak elbow", "claw blades float above wrists", "flat fused-finger hands", "fused-leg sheet"]
+  },
+  "proof": ["docs/proof/slice-go-back/slice-go-back-sheet.png", "docs/proof/slice-go-back/slice-arm-right-zoom.png", "docs/proof/slice-go-back/slice-arm-left-zoom.png"],
+  "signed": "— Muse Cape"
+}
