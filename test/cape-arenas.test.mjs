@@ -76,9 +76,12 @@ test('both arenas use standard WH fight bounds and spawns', () => {
   }
 });
 
-test('exact asset state after #1966: house GLB pending, beach builder props', () => {
-  assert.match(defBlock(HOUSE), /glbPending: 'stages\/cape-house\/living-room\.glb'/,
-    'cape-jones-arena living-room GLB is pending, not shipped (exact state)');
+test('exact asset state Dec 26: held GLBs wired, no pending claim', () => {
+  // Rest-19 closer (Muse Fringe): living-room GLB + beach prop GLBs
+  // were held in repo unwired; now wired fail-loud in the builders.
+  assert.match(defBlock(HOUSE), /glb: 'assets\/stages\/cape-house\/living-room\.glb'/,
+    'cape-jones-arena living-room GLB wired');
+  assert.ok(!stagesSrc.includes('glbPending'), 'no pending-GLB claim remains');
   for (const key of ['obj:', 'pano:', 'map:']) {
     assert.ok(!defBlock(HOUSE).includes(key), `${HOUSE} must not name a ${key} asset`);
     assert.ok(!defBlock(BEACH).includes(key), `${BEACH} must not name a ${key} asset`);
