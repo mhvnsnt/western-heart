@@ -1,5 +1,5 @@
 /* WESTERN HEART — Inferno specialty arena fire system (pure)
-   Owner Dec 27 2026: NOT literal WWE. Our systems/mechanics:
+   Owner Dec 27 2026: NOT literal imported-rules. Our systems/mechanics:
    bigger impact = bigger flame, smaller impact = smaller flame.
    Better fire visual/physics. Tekken inputs/controls only.
    Supersedes the discrete PR #2222 logic (infernoAdd moveClass
