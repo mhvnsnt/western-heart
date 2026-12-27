@@ -294,6 +294,9 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — own TTT2 banks
+    // (own t3_neutral stance) as primary; king/yoshimitsu shared proxy banks retired for both.
+    'bf-titan': 'jinpachi', 'bf-hollow': 'unknown',
     // 2026-12-27 lane C: Stick-Up = Forest Law, binds Forest Law's own divmot20 bank (stance + row clips).
     'bf-stick-up': 'forestlaw',
     // 2026-12-27 lane B owner picks: Tyneshia = Michelle Chang, Kobra = Bruce Irvin — bind each to

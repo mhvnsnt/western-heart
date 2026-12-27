@@ -63,6 +63,8 @@ const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akum
   // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
   leo: 'Leo kamae, alt-bank bake (lane C Dec 27)', kzm: 'Kazumi kamae, alt-bank bake (lane C Dec 27)',
   ita: 'Claudio kamae, alt-bank bake (lane C Dec 27)',
+  // kaz — lane A 2026-12-27 owner pick (Edwin Kennedy=Kazuya): alt-bank stance bake, FK-exact 0.0.
+  kaz: 'Kazuya kamae, alt-bank bake (lane A Dec 27)',
   // mar/nsd — lane B 2026-12-27 owner picks (Aaron Ruben=Marduk, Maime=Lidia): alt-bank stance bakes,
   // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
   mar: 'Marduk kamae, alt-bank bake (lane B Dec 27)', nsd: 'Lidia kamae, alt-bank bake (lane B Dec 27)' };
@@ -87,6 +89,8 @@ const WIRED = {
   'okashii-gyoza': ['t7_fen', 'fen'],
   // 2026-12-27 lane C owner picks: Cipher=Leo, Viper=Kazumi, Triple XXX=Claudio (bound bank = match key)
   'bf-cipher': ['xiaoyu', 'leo'], 'bf-viper': ['bryan', 'kzm'], 'bf-triple-xxx': ['yoshimitsu', 'ita'],
+  // 2026-12-27 lane A owner pick: Edwin Kennedy=Kazuya (bound bank = match key)
+  'bf-edwin-kennedy': ['heihachi', 'kaz'],
   // 2026-12-27 lane B owner picks: Aaron Ruben=Marduk, Maime=Lidia (bound bank = match key)
   'bf-aaron-ruben': ['king', 'mar'], 'bf-maime': ['jin', 'nsd'],
 };

@@ -10,7 +10,7 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const EXPECTED = {
   ita: 'bf-triple-xxx', dvj: 'demonio', elz: 't7-elz', nsc: 't7-nsc',
   fen: 'okashii-gyoza', mry: 't7-mry', crz: 'retsu', kzm: 'bf-viper',
-  kaz: 'diablo', knm: 'rin', leo: 'bf-cipher', nsb: 't7-nsb',
+  kaz: 'bf-edwin-kennedy', knm: 'rin', leo: 'bf-cipher', nsb: 't7-nsb',
   nsd: 'bf-maime', mar: 'bf-aaron-ruben', mrz: 't7-mrz',
 };
 

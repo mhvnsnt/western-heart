@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-27",
+ "lane": "A",
+ "status": "owner-approved-wired",
+ "ownerApproval": "V approved 2026-12-27: Edwin Kennedy=Kazuya, Titan=Jinpachi, Brutus=Fahkumram, Hollow=Unknown (best-fit 12 held proposal PR #2224; other 8 picks remain proposal, not wired here)",
+ "pattern": "Onyx=Eliza PR #2210: held banks only, rows exact, clip locators resolved or explicit UNMAPPED, no generic, own stance wired where held, shared stub retired as primary kept signature_moves provenance, roster/index updated",
+ "base": "main ccf6e95 (branch lane-a-4-picks-20261227, not stacked on PR #2224 proposal)",
+ "fighters": [
+  {
+   "fighter": "bf-edwin-kennedy",
+   "display": "EDWIN KENNEDY",
+   "base": "Kazuya Mishima",
+   "source": "game/assets/movesets/t7-kazuya.json + game/assets/anim/t7/kaz/ (stance 88f, alt-bank 103 graph moves)",
+   "rows": 125,
+   "anim_wired": 55,
+   "unmapped_explicit": 70,
+   "input_mapped": 125,
+   "signature_stub_kept": 11,
+   "stance": "WIRED own T7 kamae assets/anim/t7/kaz/stance.json 88f via T7_STANCES over bound heihachi locomotion bank",
+   "alt_bank": "kaz host bf-edwin-kennedy kind primary (diablo alternate superseded; diablo keeps Heihachi primary)"
+  },
+  {
+   "fighter": "bf-titan",
+   "display": "TITAN",
+   "base": "Jinpachi Mishima",
+   "source": "game/assets/anim/t3/jinpachi/rows.pack.json + hit_frames.json + docs/tech/ttt2-mota/join/jinpachi-join.json",
+   "rows": 322,
+   "anim_wired": 304,
+   "unmapped_explicit": 18,
+   "input_mapped": 0,
+   "input_unmapped": 322,
+   "signature_stub_kept": 11,
+   "stance": "WIRED own TTT2 t3_neutral.json 97f (J8_sKAM00_) via T3_BANKS jinpachi + FIGHTER_BANK bf-titan",
+   "owed": "input/name/damage move table not held in repo — inputs explicit UNMAPPED, not invented"
+  },
+  {
+   "fighter": "bf-brutus",
+   "display": "BRUTUS",
+   "base": "Fahkumram",
+   "source": "game/assets/movesets/t7/t7-fahkumram-lp-rp-lk-rk.json (frame rows held; anim_status UNMAPPED in source)",
+   "rows": 137,
+   "anim_wired": 0,
+   "unmapped_explicit": 137,
+   "input_mapped": 137,
+   "signature_stub_kept": 11,
+   "stance": "UNMAPPED — no Fahkumram stance/clip bank held in repo; no generic substitute; bound locomotion bank stays king until clips land",
+   "owed": "Fahkumram T7 clip bank + stance + move-name join"
+  },
+  {
+   "fighter": "bf-hollow",
+   "display": "HOLLOW",
+   "base": "Unknown",
+   "source": "game/assets/anim/t3/unknown/rows.pack.json + hit_frames.json + docs/tech/ttt2-mota/join/unknown-join.json",
+   "rows": 175,
+   "anim_wired": 159,
+   "unmapped_explicit": 16,
+   "input_mapped": 0,
+   "input_unmapped": 175,
+   "signature_stub_kept": 11,
+   "stance": "WIRED own TTT2 t3_neutral.json 97f (Uj_sKAM00_) via T3_BANKS unknown + FIGHTER_BANK bf-hollow",
+   "owed": "input/name/damage move table not held in repo — inputs explicit UNMAPPED, not invented"
+  }
+ ],
+ "perfected": "0/83",
+ "owed": [
+  "every-input in-engine proof + owner eye verdict per fighter",
+  "Edwin 70 UNMAPPED clip rows resolution",
+  "Brutus Fahkumram clip bank/stance/name join",
+  "Titan/Hollow input+damage tables",
+  "generic locomotion slots for Edwin/Brutus until own-slot banks baked"
+ ],
+ "signature": "— Muse Cape"
+}
