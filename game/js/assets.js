@@ -265,6 +265,12 @@ export const MODEL_URLS = {
   'bf-maime': '../roster/bf-maime/attires/attire1/model-ashlane.glb',
   'bf-master-sensei': '../roster/bf-master-sensei/attires/attire1/model-rigged.glb',
   'bf-onyx': '../roster/bf-onyx/attires/attire1/model-rigged.glb',
+  // Onyx other outfits (owner 2026-12-26): Brutal-Fist attires, clean-rigged
+  // (segment field + gates + strip/diffusion + island coherence + arm field).
+  // Attire 1 street is the walking-statue arms-down bind; 2/3/4 stand clean.
+  'bf-onyx-attire2': '../roster/bf-onyx/attires/attire2/model-rigged.glb',
+  'bf-onyx-attire3': '../roster/bf-onyx/attires/attire3/model-rigged.glb',
+  'bf-onyx-attire4': '../roster/bf-onyx/attires/attire4/model-rigged.glb',
   'bf-pablo': '../roster/bf-pablo/attires/attire1/model-rigged.glb',
   'bf-stan-combs': '../roster/bf-stan-combs/attires/attire1/model-rigged.glb',
   'bf-static': '../roster/bf-static/attires/attire1/model-rigged.glb',
