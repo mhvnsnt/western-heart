@@ -197,7 +197,7 @@ export function bankIdFor(charId, movesetId) {
         bankIdFor._customFallbackLogged = true;
         console.log('[WH] custom fighter: no custom moveset wired yet — falling back to the jin bank (placeholder) for animation; custom moveset slots are still TODO');
       }
-      return 'jin';
+      return null; // 2026-12-23 owner: no Jin generic fallback (Demonio sole Jin); custom binds own style bank when picked, else no bank
     }
   }
   // Per-fighter bank overrides (2026-10-20, anim-bank wiring lane; owner
@@ -294,6 +294,19 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-23 owner: NO generic fallback Jin/Steve unless theirs (Zui sole Steve,
+    // Demonio sole Jin). Own T7 generic banks baked from each base's held graph-clips
+    // (docs/anim/NO-GENERIC-FALLBACK-20261223.md); bank-null bugs kinpo/waterfall/
+    // scimitar/cyborgx/michiko/bruno/slice fixed, proxies zui/rin/mariposa/silvertongue/
+    // samura1/chordz/thor bound to own bank directly. — Muse Cape
+    zui: 't7_steve', kinpo: 't7_asuka', waterfall: 't7_josie', scimitar: 't7_shaheen',
+    cyborgx: 't7_alisa', michiko: 't7_katarina', bruno: 't7_miguel', slice: 't7_dragunov',
+    'mariposa-monarch': 't7_zafina', mariposa: 't7_zafina', silvertongue: 't7_lili',
+    samura1: 't7_jack7', rin: 't7_kunimitsu', chordz: 't7_lars', thor: 't7_ganryu',
+    burger: 't7_bob',
+    // No own bank held yet: explicit null, never Jin (UR/Mokujin/Wang banks owed).
+    byou: null, 'dxmmii-patchwork': null, dxmmii: null,
+    'bf-cody': null, 'bf-maime': null, 'bf-stan-combs': null, 'bf-tyneshia': null,
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
