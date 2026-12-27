@@ -1,5 +1,7 @@
 # Western Heart — Tekken 8 character-systems lane A: held vs missing (Dec 26, 2026)
 
+PARTIAL: audit + joint-limits layer landed; solver integration and in-engine proof still owed, Tekken 8 character bytes 0/43 held (no buy without owner money word). Clean stays 19/83.
+
 Signed: Muse Fringe. Owner Dec 26 17:58 CST: keep bringing everything
 from Tekken 8 wiring to models/characters — joint
 restrictions/limits, bone/rig, weights (own bone weights per model

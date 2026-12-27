@@ -1,5 +1,7 @@
 # Western Heart Tekken 8 character-systems lane C — in-engine proof/gate — Dec 26, 2026
 
+PARTIAL: gate report on existing capture only, GATE FAIL/NOT CLEAN, no new in-engine capture claimed; fresh named capture still owed. Clean stays 19/83.
+
 Signed: Muse Fringe
 
 ## Verdict first
