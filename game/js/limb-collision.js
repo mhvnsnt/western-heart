@@ -66,6 +66,8 @@
    springbones.js in game/js/).
    ============================================================ */
 
+import { clampChainFlex, measureFlexDeg, overridesForModel } from './joint-limits.js';
+
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
@@ -324,6 +326,24 @@ export function solveLimbCollision(chains, body, opts = {}) {
   };
 
   const before = measure();
+  // Joint-limit clamp (Dec 26 lane B): elbow/knee hinge flex per chain,
+  // per-model overrides win. Audit BEFORE clamp names the defect
+  // (Chatur ankle family is the foot chain in t7-fbik/adapter; here the
+  // mid joint is elbow/knee). Clamp runs inside the PBD loop so
+  // de-penetration and limits converge together, never fight after.
+  const jointOverrides = opts.jointOverrides || overridesForModel(opts.modelId);
+  const midBone = (c) => c.midBone || (c.kind === 'leg' ? 'Leg' : 'ForeArm');
+  const jointAudit = chains.map((c) => ({
+    chain: c.key, bone: midBone(c),
+    flexBefore: +measureFlexDeg(c.joints).toFixed(2), clamped: false, excess: 0,
+  }));
+  const clampJoints = () => {
+    chains.forEach((c, i) => {
+      const r = clampChainFlex(c.joints, midBone(c), jointOverrides);
+      if (r.clamped) { jointAudit[i].clamped = true; jointAudit[i].excess = +r.excess.toFixed(2); }
+      jointAudit[i].flexAfter = +r.flexAfter.toFixed(2);
+    });
+  };
 
   for (let it = 0; it < iterations; it++) {
     let moved = 0;
@@ -334,11 +354,13 @@ export function solveLimbCollision(chains, body, opts = {}) {
       moved += resolveJoint(c, 2, body, floorY, margin, trim, deadband);
       moved += resolveJoint(c, 1, body, floorY, margin, trim, deadband);
     }
+    clampJoints();
     if (moved < 1e-6) break;
   }
+  clampJoints();
 
   const after = measure();
-  return { worstBefore: before.worst, worstAfter: after.worst, contacts: after.contacts, worstPairBefore: before.worstPair, worstPairAfter: after.worstPair };
+  return { worstBefore: before.worst, worstAfter: after.worst, contacts: after.contacts, worstPairBefore: before.worstPair, worstPairAfter: after.worstPair, jointAudit };
 }
 
 function segmentsOf(c, trim) {
