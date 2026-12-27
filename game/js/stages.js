@@ -199,9 +199,10 @@ export function pbrMaterial(set, { detail = false, repeat = 1, tint = '#ffffff',
 // stage tint is lifted toward white so it grades the real diffuse
 // instead of crushing it to the old canvas-floor darkness.
 export function makeFloorTexture(kind, tint, repeat) {
-  const set = { stone: 'concrete', sand: 'sand', scorched: 'rock', wood: 'wood',
-    metal: 'metal', dream: 'marble', dark: 'asphalt' }[kind] || 'concrete';
-  return pbrMaterial(set, { repeat, tint, tintLift: 0.72,
+  const set = { stone: 'concrete', sand: 'sand', scorched: 'rock',
+    metal: 'metal', dream: 'marble', dark: 'asphalt', wood: 'wood',
+    brick: 'brick', fabric: 'fabric' }[kind] || 'concrete';
+  return pbrMaterial(set, { repeat, tint, tintLift: 0.84,
     roughness: kind === 'metal' ? 0.55 : 0.95,
     metalness: kind === 'metal' ? 0.65 : 0.0 });
 }
@@ -358,6 +359,8 @@ export const STAGES = [
     floor: { kind: 'stone', tint: '#a89a90', repeat: 30, platformTint: '#b5a498', platformRepeat: 7 },
     swatch: ['#120e33', '#ff7a3c'],
     builder: 'shrine',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
+    pano: 'assets/stages/eastern-mind/shrine/pano.png', // held Eastern Mind bitmap, wired Dec 26 (was unwired)
     associatedFighters: ['phantom', 'diablo'],
     // Stage-break lane (Tekken floor break): cracked crypt seal at center —
     // a heavy slam shatters it and the fight drops to the crypt below.
@@ -372,10 +375,10 @@ export const STAGES = [
     lighting: {
       sky: [[0.0, '#020402'], [0.6, '#041004'], [0.85, '#0a2a12'], [1.0, '#031008']],
       fog: ['#030a05', 18, 60],
-      hemi: ['#2a5a3a', '#050a06', 1.5],
-      sun: ['#7ae08a', 1.4, [-6, 8, 4]],
+      hemi: ['#6d8570', '#050a06', 1.55],
+      sun: ['#c4e4c8', 1.35, [-6, 8, 4]],
       rim: ['#3ae060', 1.1, [6, 5, -6]],
-      fill: ['#b8e8c0', 0.5, [0, 4, 10]],
+      fill: ['#d8ecd8', 0.5, [0, 4, 10]],
       // Lighting rig (worker 27): the Void — sparse soul-lights in darkness
       // (bible: "like plankton in a night ocean"), darker grade, high bloom.
       rig: {
@@ -384,9 +387,11 @@ export const STAGES = [
       },
       grade: { exposure: 1.35, bloom: 0.85 },
     },
-    floor: { kind: 'dark', tint: '#1a2a1e', repeat: 24, platformTint: '#223a28', platformRepeat: 6 },
+    floor: { kind: 'stone', tint: '#7d8478', repeat: 24, platformTint: '#868e82', platformRepeat: 6 },
     swatch: ['#031008', '#3ae060'],
     builder: 'tongnou',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
+    pano: 'assets/stages/eastern-mind/tong-nou/pano.png', // held Eastern Mind bitmap, wired Dec 26 (was unwired)
     associatedFighters: ['diablo'],
   },
   {
@@ -410,9 +415,10 @@ export const STAGES = [
       },
       grade: { exposure: 1.5, bloom: 0.7 },
     },
-    floor: { kind: 'sand', tint: '#c09a68', repeat: 26, platformTint: '#d0aa74', platformRepeat: 6 },
+    floor: { kind: 'sand', tint: '#b89a72', repeat: 26, platformTint: '#c4a87e', platformRepeat: 6 },
     swatch: ['#0a1a2a', '#ffca7a'],
     builder: 'treelife',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
     pano: 'assets/stages/eastern-mind/tree-of-life/pano-wh.png', // WH canon pass: Sato DNA + Wood palette/soul-gold (see docs/research/eastern-mind-ai-pass.md)
     music: { land: 'life', palette: 'jungle greens + soul-gold', em: 'stage.intro.tree-of-life' },
     panoCropTop: 0.1, panoTint: '#b8b8b8',
@@ -427,7 +433,7 @@ export const STAGES = [
     lighting: {
       sky: [[0.0, '#1a0608'], [0.45, '#5a1410'], [0.75, '#c03a18'], [1.0, '#2a0a08']],
       fog: ['#2a0d08', 18, 60],
-      hemi: ['#b05a3a', '#2a0f08', 1.7],
+      hemi: ['#a87052', '#2a0f08', 1.55],
       sun: ['#ff6a2a', 2.8, [-11, 5, 5]],
       rim: ['#ff3a1a', 0.7, [8, 6, -7]],
       fill: ['#ffc0a0', 0.9, [0, 4, 10]],
@@ -437,12 +443,13 @@ export const STAGES = [
         charKey: ['#ffc0a0', 22, 7], rimBoost: 1.1,
         motes: { color: '#E85D1F', count: 240, size: 0.06, opacity: 0.55 },
       },
-      grade: { exposure: 1.55, bloom: 0.75 },
+      grade: { exposure: 1.32, bloom: 0.65 },
     },
-    floor: { kind: 'scorched', tint: '#8a5a48', repeat: 24, platformTint: '#9a6a50', platformRepeat: 6 },
+    floor: { kind: 'scorched', tint: '#8a7663', repeat: 24, platformTint: '#8a6c5c', platformRepeat: 6 },
     swatch: ['#1a0608', '#ff6a2a'],
     builder: 'chiu',
-    pano: 'assets/stages/eastern-mind/plains-of-chi-u/pano-wh.png', // WH canon pass: Sato DNA + Fire palette/flame aureoles
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
+    pano: 'assets/stages/eastern-mind/plains-of-chi-u/pano-wh.png', panoTint: '#cbb0a0',
     music: { land: 'time', palette: 'ember red + burning gold', em: 'stage.intro.plains-of-chi-u' },
     associatedFighters: ['michiko'],
     // Stage-break lane: scorched weak crust off-center — heavy slams break
@@ -458,8 +465,8 @@ export const STAGES = [
     lighting: {
       sky: 'veins',
       fog: ['#0a0810', 20, 62],
-      hemi: ['#4a4a6a', '#141018', 1.4],
-      sun: ['#c0a080', 1.6, [-8, 9, 4]],
+      hemi: ['#5c5c82', '#141018', 1.95],
+      sun: ['#c0a080', 2.05, [-8, 9, 4]],
       rim: ['#6a5a8a', 0.6, [8, 6, -7]],
       fill: ['#d0c0b0', 0.7, [0, 4, 10]],
       // Lighting rig (worker 27): the Source — stillness; Moonface Pale
@@ -470,9 +477,10 @@ export const STAGES = [
       },
       grade: { exposure: 1.4, bloom: 0.7 },
     },
-    floor: { kind: 'stone', tint: '#8a8492', repeat: 26, platformTint: '#9a94a2', platformRepeat: 6, octagon: true },
+    floor: { kind: 'stone', tint: '#a49eb2', repeat: 26, platformTint: '#b2acc0', platformRepeat: 6, octagon: true },
     swatch: ['#0a0810', '#c0a080'],
     builder: 'parfang',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
     pano: 'assets/stages/eastern-mind/octagonal-shrine/pano-wh.png', // WH canon pass: Sato DNA + Earth palette/octagon geometry
     music: { land: 'source', palette: 'lantern gold + vermilion', em: 'stage.intro.octagonal-shrine' },
     associatedFighters: ['pantera'],
@@ -486,8 +494,8 @@ export const STAGES = [
     lighting: {
       sky: [[0.0, '#0a0a18'], [0.5, '#1a1a3a'], [0.8, '#3a2a5a'], [1.0, '#140a20']],
       fog: ['#141020', 18, 58],
-      hemi: ['#6a6ab0', '#1a1428', 1.8],
-      sun: ['#c0d0ff', 2.0, [-9, 8, 5]],
+      hemi: ['#6a6ab0', '#1a1428', 1.25],
+      sun: ['#c0d0ff', 1.35, [-9, 8, 5]],
       rim: ['#ff6ad0', 0.7, [8, 6, -7]],
       fill: ['#e0d0ff', 0.9, [0, 4, 10]],
       // Lighting rig (worker 27): Metal land — refracted light motes
@@ -496,12 +504,13 @@ export const STAGES = [
         charKey: ['#e8f0ff', 20, 7], rimBoost: 1.25,
         motes: { color: '#EAF6FF', count: 200, size: 0.05, opacity: 0.5 },
       },
-      grade: { exposure: 1.45, bloom: 0.85 },
+      grade: { exposure: 1.12, bloom: 0.6 },
     },
     floor: { kind: 'metal', tint: '#a0a8b8', repeat: 20, platformTint: '#b0b8c8', platformRepeat: 5 },
     swatch: ['#0a0a18', '#ff6ad0'],
     builder: 'helix',
-    pano: 'assets/stages/eastern-mind/helix-palace/pano-wh.png', // WH canon pass: Sato DNA + Metal palette/prismatic refraction
+    // pano-wh retired from this def Dec 26: the real Pink Narwhal club
+    // GLB is the set; the pano cylinder clashed with its walls.
     music: { land: 'desire', palette: 'mirror silver + deep violet', em: 'stage.intro.helix-palace' },
     glb: 'assets/stages/pink-narwhal/pink-narwhal.glb',
     hidePlatform: true,
@@ -529,12 +538,13 @@ export const STAGES = [
         charKey: ['#c8f0ff', 20, 7], rimBoost: 1.2,
         motes: { color: '#4FD8E8', count: 220, size: 0.055, opacity: 0.5 },
       },
-      grade: { exposure: 1.45, bloom: 0.85 },
+      grade: { exposure: 1.28, bloom: 0.7 },
     },
-    floor: { kind: 'dream', tint: '#8a90c8', repeat: 18, platformTint: '#9aa0d8', platformRepeat: 5 },
+    floor: { kind: 'dream', tint: '#a8b2d4', repeat: 18, platformTint: '#b6c0de', platformRepeat: 5 },
     swatch: ['#0a1030', '#4ae0ff'],
     builder: 'dreaming',
-    pano: 'assets/stages/eastern-mind/palace-of-dreaming/pano-wh.png', // WH canon pass: Sato DNA + Water palette/bioluminescent drift
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
+    pano: 'assets/stages/eastern-mind/palace-of-dreaming/pano-wh.png', panoTint: '#93a5c9',
     introVideo: '../teardown/eastern-mind/stage-3-palace-of-dreaming/video/W_RMEYE.mp4', // the land's own room film
     music: { land: 'dreaming', palette: 'indigo + ripple cyan', em: 'stage.intro.palace-of-dreaming' },
     associatedFighters: ['waterfall'],
@@ -560,9 +570,10 @@ export const STAGES = [
       },
       grade: { exposure: 1.5, bloom: 0.8 },
     },
-    floor: { kind: 'stone', tint: '#7a6a80', repeat: 26, platformTint: '#8a7a90', platformRepeat: 6 },
+    floor: { kind: 'stone', tint: '#8d7d94', repeat: 26, platformTint: '#9a8aa2', platformRepeat: 6 },
     swatch: ['#0c0a20', '#b06ae0'],
     builder: 'marketplace',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
     pano: 'assets/stages/eastern-mind/phantom-marketplace/pano-wh.png', // WH canon pass: Sato DNA + Trader gold/Malakor thread
     music: { land: 'liminal', palette: 'trader gold + sigil violet', em: 'stage.intro.phantom-marketplace' },
     associatedFighters: ['skull'],
@@ -599,19 +610,20 @@ export const STAGES = [
     lighting: {
       sky: [[0.0, '#0a0812'], [0.5, '#1c1226'], [0.8, '#3a2030'], [1.0, '#120a14']],
       fog: ['#120a14', 18, 60],
-      hemi: ['#8a7a6a', '#241a12', 1.5],
+      hemi: ['#9a8a76', '#241a12', 1.95],
       sun: ['#ffc890', 2.0, [-8, 7, 5]],
       rim: ['#7a6ac0', 0.5, [8, 6, -7]],
-      fill: ['#ffe0c0', 0.9, [0, 4, 10]],
+      fill: ['#ffe0c0', 1.25, [0, 4, 10]],
       rig: {
         charKey: ['#ffe0b8', 20, 7], rimBoost: 1.1,
         motes: { color: '#FFC85C', count: 120, size: 0.05, opacity: 0.5 },
       },
       grade: { exposure: 1.65, bloom: 0.5 },
     },
-    floor: { kind: 'wood', tint: '#9a7452', repeat: 10, platformTint: '#8a6248', platformRepeat: 4 },
+    floor: { kind: 'wood', tint: '#9a7854', repeat: 90, platformTint: '#a88762', platformRepeat: 5 },
     swatch: ['#1c1226', '#ffc890'],
     builder: 'capehouse',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
     associatedFighters: ['cyborgx'],
     // Music coordination (music lane owns game/data/music-library.json):
     // pool id the Ghost Surf Rock rotation set is tagged with.
@@ -622,7 +634,8 @@ export const STAGES = [
     // stages/cape-house/STAGE-SPEC.md is 7.0 x 6.0 m (show-room scale).
     // If the user corrects the reading to literal room bounds, dims is a
     // one-line change — the set dressing does not move.
-    source: { show: 'Cape Jones 3D show', spec: 'stages/cape-house/STAGE-SPEC.md', blend: 'mhvnsnt/cape-jones:3d-assets/living_room.blend', glbPending: 'stages/cape-house/living-room.glb' },
+    glb: 'assets/stages/cape-house/living-room.glb', // held living-room set, wired Dec 26 (was pending)
+    source: { show: 'Cape Jones 3D show', spec: 'stages/cape-house/STAGE-SPEC.md', blend: 'mhvnsnt/cape-jones:3d-assets/living_room.blend' },
   },
   {
     id: 'cape-jones-halloween-beach', name: 'HALLOWEEN BEACH', tier: 'CAPE JONES',
@@ -639,16 +652,17 @@ export const STAGES = [
       hemi: ['#4a3560', '#140a1c', 1.2],
       sun: ['#9a7aaa', 1.1, [-8, 9, 4]],
       rim: ['#5a4a9a', 0.7, [8, 6, -7]],
-      fill: ['#7a5a8a', 0.5, [0, 4, 10]],
+      fill: ['#8a6a9a', 0.85, [0, 4, 10]], // set fill only; locked sky/fog/grade untouched
       rig: {
         charKey: ['#c0a0d0', 16, 7], rimBoost: 1.1,
         motes: { color: '#8A5AC0', count: 120, size: 0.05, opacity: 0.5 },
       },
       grade: { exposure: 1.1, bloom: 0.6 },
     },
-    floor: { kind: 'sand', tint: '#7a6278', repeat: 26, platformTint: '#8a7088', platformRepeat: 6 },
+    floor: { kind: 'sand', tint: '#8d7488', repeat: 26, platformTint: '#9a8296', platformRepeat: 6 },
     swatch: ['#241038', '#ff8a3a'],
     builder: 'capebeach',
+    hidePlatform: true, // Dec 26: PBR ground is the floor; tinted disc removed
     associatedFighters: ['cyborgx'],
     // Music coordination: NEW id the music lane must tag with the same
     // Ghost Surf Rock rotation set (Ghost Surf Rock first, interchange
@@ -718,10 +732,13 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
     // FIX (Muse Fringe, Dec 26): no tinted octagon platform disc under a
     // real backdrop — that disc + tinted ground plane was the flat
     // "colored floor" filling half the frame. Far ground keeps the real
-    // PBR floor set (PR #2171 route) with a neutral tint until the
-    // per-stage T3 floor TIM is extracted from the stage ARC (named
-    // follow-up; the panorama packets do not carry the floor texture).
-    floor: { kind: floorKind, tint: '#8a8a8a', repeat: 26, platformTint: floorTint, platformRepeat: 6 },
+    // PBR floor set (PR #2171 route) graded per stage by floorTint
+    // (Dec 27: neutral #8a8a8a + repeat 26 read as one flat colored
+    // plane in the T3 contact sheet; repeat 14 lets the real PBR
+    // features read at fight scale) until the per-stage T3 floor
+    // TIM is extracted from the stage ARC (named follow-up; the
+    // panorama packets do not carry the floor texture).
+    floor: { kind: floorKind, tint: floorTint, repeat: 14, platformTint: floorTint, platformRepeat: 6 },
     hidePlatform: true,
     swatch: [sky[0][1], sunC],
     builder: 't3retro',
@@ -755,15 +772,21 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
    UR-STAGE-MISSION-DECODE.md, NOT in the game strings (UR stage names stay
    in the teardown). Textures wired 2026-12-21: original PPK atlas + per-draw face groups (docs/ARENA-ROSTER-FINISH-20261221.md). Restored 2026-12-21 after lanes E/F (b4349b5) dropped the map wiring. */
 const URBAN_REIGN = [
-  // ppk, PROPOSED label, verts, tris, panoTint, measured mean vertex color
-  ['stage003', 'UR Arena 003', 57621, 36953, '#ffffff', '#cbcac9'],
-  ['stage004', 'UR Arena 004', 38747, 22769, '#ffffff', '#847a72'],
-  ['stage028', 'UR Arena 028', 26759, 16117, '#ffffff', '#7e746e'],
-  ['stage029', 'UR Arena 029', 77032, 49442, '#ffffff', '#9e9e9b'],
-  ['stage030', 'UR Arena 030', 34873, 20757, '#ffffff', '#999791'],
-  ['stage031', 'UR Arena 031', 46941, 28017, '#ececed', '#ececed'],
+  // ppk, PROPOSED label, verts, tris, panoTint, mean vertex color,
+  // urView [shellScale, shellZ, exposureTint] — Dec 26 rest-19 fix:
+  // the decoded brawler rooms sit ON the fight plane (truck/cart/
+  // pillar at origin filled the frame, camera inside geometry).
+  // Scale up + push the real shell behind the fight plane so the
+  // room reads as the arena backdrop and the fight space is clear;
+  // 030/031 vertex bake is blown, so their material tint pulls down.
+  ['stage003', 'UR Arena 003', 57621, 36953, '#ffffff', '#cbcac9', [1.3, -10, 0.82]],
+  ['stage004', 'UR Arena 004', 38747, 22769, '#ffffff', '#847a72', [1.35, -9, 1.2]],
+  ['stage028', 'UR Arena 028', 26759, 16117, '#ffffff', '#7e746e', [1.4, -9.5, 1.05]],
+  ['stage029', 'UR Arena 029', 77032, 49442, '#ffffff', '#9e9e9b', [1.25, -10, 1.05]],
+  ['stage030', 'UR Arena 030', 34873, 20757, '#ffffff', '#999791', [1.3, -10, 0.72]],
+  ['stage031', 'UR Arena 031', 46941, 28017, '#ececed', '#ececed', [1.3, -10, 0.64]],
 ];
-for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
+for (const [ppk, label, verts, tris, tint, meanHex, urView] of URBAN_REIGN) {
   STAGES.push({
     id: `ur-${ppk}`,
     name: label,
@@ -775,7 +798,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     spawns: { p1: -3.5, p2: 3.5 },
     lighting: {
       sky: [[0.0, '#0a0a18'], [0.55, '#1a2a3a'], [0.85, '#7ab0d0'], [1.0, '#0a0a18']],
-      fog: ['#0a0a18', 22, 80],
+      fog: ['#0a0a18', 34, 120],
       hemi: ['#8a8aa8', '#1a1420', 1.5],
       sun: ['#ffe0c0', 2.2, [-10, 8, 5]],
       rim: ['#ffe0c0', 0.6, [8, 6, -7]],
@@ -784,6 +807,7 @@ for (const [ppk, label, verts, tris, tint, meanHex] of URBAN_REIGN) {
     floor: { kind: 'stone', tint: '#5a5a5a', repeat: 26, platformTint: '#5a5a5a', platformRepeat: 6 },
     swatch: [meanHex, '#ffe0c0'],
     builder: 'urstage',
+    urView,
     obj: `assets/stages/ur/${ppk}.obj`,
     map: `assets/stages/ur/${ppk}_atlas.png`,
     panoTint: tint,
@@ -804,7 +828,7 @@ STAGES.push({
   lighting: {
     sky: [[0.0, '#020208'], [0.5, '#0a0a24'], [0.78, '#1a1040'], [0.9, '#4a1030'], [1.0, '#0a0512']],
     fog: ['#0a0818', 25, 95],
-    hemi: ['#3a3a8a', '#0a0512', 1.6],
+    hemi: ['#4a4aa8', '#0a0512', 1.95],
     sun: ['#ff4a3a', 2.0, [-10, 8, 6]],
     rim: ['#4a6aff', 0.8, [8, 7, -8]],
     fill: ['#8a7aff', 0.7, [0, 5, 12]],
@@ -1019,9 +1043,10 @@ STAGES.push({
     sun: ['#ffffff', 2.2, [-8, 10, 6]],
     rim: ['#8a8aff', 0.6, [8, 6, -7]],
     fill: ['#ffffff', 0.9, [0, 4, 10]],
-    grade: { exposure: 1.3, bloom: 0.4 },
+    grade: { exposure: 1.15, bloom: 0.35 },
   },
-  floor: { kind: 'dark', tint: '#2a2a32', repeat: 30, platformTint: '#34343e', platformRepeat: 6 },
+  floor: { kind: 'dark', tint: '#2e2e38', repeat: 30, platformTint: '#34343e', platformRepeat: 6 },
+  hidePlatform: true, // grid floor is the identity; tinted disc removed Dec 26
   swatch: ['#14141a', '#8a8aff'],
   builder: 'voidgrid', practice: true, groundCircle: false,
   associatedFighters: [],
@@ -1033,23 +1058,23 @@ STAGES.push({
   dims: { width: 16.8, depth: 6.0, wallDistance: 8.4 },
   spawns: { p1: -3.5, p2: 3.5 },
   lighting: {
-    sky: [[0.0, '#f4f6f8'], [0.55, '#e8edf2'], [0.85, '#d8e2ea'], [1.0, '#ffffff']],
-    fog: ['#e8edf2', 24, 90],
-    hemi: ['#ffffff', '#c8d2dc', 2.2],
-    sun: ['#ffffff', 2.2, [-8, 10, 6]],
+    sky: [[0.0, '#dfe7ee'], [0.55, '#ccd8e2'], [0.85, '#b9c9d6'], [1.0, '#e8eef4']],
+    fog: ['#ccd8e2', 30, 110],
+    hemi: ['#ffffff', '#aebfcc', 1.15],
+    sun: ['#ffffff', 1.0, [-8, 10, 6]],
     rim: ['#bcd2e8', 0.7, [8, 6, -7]],
     fill: ['#ffffff', 1.1, [0, 4, 10]],
     rig: { charKey: ['#ffffff', 20, 7], rimBoost: 1.15,
       motes: { color: '#ffffff', count: 120, size: 0.04, opacity: 0.35 } },
-    grade: { exposure: 1.35, bloom: 0.45 },
+    grade: { exposure: 0.92, bloom: 0.3 },
   },
-  floor: { kind: 'stone', tint: '#eef2f5', repeat: 40, platformTint: '#f7fafc', platformRepeat: 8 },
+  floor: { kind: 'stone', tint: '#d8e0e8', repeat: 40, platformTint: '#e2eaf0', platformRepeat: 8 },
   swatch: ['#e8edf2', '#ffffff'],
   builder: 'glbstage',
   glb: 'assets/stages/liminal-chamber/liminal-chamber-china-reskin.glb',
   // Source bbox ~79x80 footprint / 28 high (arenas-void-grid-liminal.js);
   // provisional interim framing, in-engine camera verdict owed.
-  glbScale: 0.22, glbRotY: 0, glbOffset: [-1.38, 0, 2.79],
+  glbScale: 0.17, glbRotY: 0, glbOffset: [-1.1, 0, -6.5], // Dec 26: chamber behind fight plane, camera was inside the building
   hidePlatform: true, groundCircle: true, camDist: 9,
   interim: true, storyFights: [1, 2, 3],
   credit: 'Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY; china-dragon dome reskin owner 2026-12-25. See assets/stages/liminal-chamber/CREDIT.md',
@@ -1115,7 +1140,7 @@ if (globalThis.__WH_PRIVATE_ASSETS) STAGES.push({
 const STAGE_COMPLETION = {
   'shrine': ['real-pano', false], 'tong-nou': ['real-pano', false],
   'tree-of-life': ['real-pano', false], 'plains-of-chi-u': ['real-pano', false],
-  'octagonal-shrine': ['real-pano', false], 'helix-palace': ['real-pano', false],
+  'octagonal-shrine': ['real-pano', false], 'helix-palace': ['real-glB', false],
   'palace-of-dreaming': ['real-pano', false], 'phantom-marketplace': ['real-pano', false],
   'cape-jones-arena': ['real-glB', false], 'cape-jones-halloween-beach': ['real-glB', false],
   'sunra': ['real-glB', false],
@@ -1182,12 +1207,15 @@ function buildBase(g, def, api) {
       panoTex.wrapS = THREE.RepeatWrapping;
       // panoCropTop: fraction of the bitmap's top edge to drop (v=1 is the top row).
       panoTex.repeat.set(3, 1 - (def.panoCropTop || 0));
+      // Rest-19 fix (Muse Fringe, Dec 26): r19/h13 keeps the held pano
+      // art at its authored aspect (segment 39.8m/13m ~= image 2.9:1);
+      // r30/h10 stretched it 2.2x horizontally into a smeared band.
       const pano = new THREE.Mesh(
-        new THREE.CylinderGeometry(30, 30, 10, 48, 1, true),
+        new THREE.CylinderGeometry(19, 19, 13, 48, 1, true),
         new THREE.MeshBasicMaterial({ map: panoTex, side: THREE.BackSide, fog: false,
-          ...(def.panoCropTop ? { color: _hex(def.panoTint || '#ffffff') } : {}) })
+          ...(def.panoTint ? { color: _hex(def.panoTint) } : {}) })
       );
-      pano.position.y = 3.5; g.add(pano);
+      pano.position.y = 4.2; g.add(pano);
     } catch (e) {
       stageAssetError(def, 'pano', def.pano, e);
     }
@@ -1228,21 +1256,20 @@ function buildShrine(g, def, api) {
     new THREE.MeshBasicMaterial({ color: 0xff7a3c }));
   trim.rotation.x = Math.PI / 2; trim.rotation.z = Math.PI / 8; trim.position.y = 0.02; trim.userData.nearClip = true; g.add(trim);
   // dark wood temple panels
-  const woodTex = makeWoodTexture();
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.9, metalness: 0, color: 0x9a7a62 });
+  const woodMat = pbrMaterial('wood', { repeat: 3, tint: '#a8876a', roughness: 0.9 }); // real PBR wood, not canvas grain
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + Math.PI / 10, r = 13.5;
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(8.6, 4.6, 0.5), woodMat);
-    panel.position.set(Math.cos(a) * r, 2.2, Math.sin(a) * r);
-    panel.lookAt(0, 2.2, 0); panel.receiveShadow = true; g.add(panel);
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(8.6, 3.4, 0.5), woodMat);
+    panel.position.set(Math.cos(a) * r, 1.7, Math.sin(a) * r);
+    panel.lookAt(0, 1.7, 0); panel.receiveShadow = true; g.add(panel);
     const beam = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.5, 1.2),
       new THREE.MeshStandardMaterial({ color: 0x17100a, roughness: 0.9 }));
-    beam.position.set(Math.cos(a) * r, 4.7, Math.sin(a) * r);
-    beam.lookAt(0, 4.7, 0); g.add(beam);
+    beam.position.set(Math.cos(a) * r, 3.65, Math.sin(a) * r);
+    beam.lookAt(0, 3.65, 0); g.add(beam);
   }
   // paper lanterns
   const postMat = new THREE.MeshStandardMaterial({ color: 0x1c120a, roughness: 0.8 });
-  const paperMat = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xff9a3c, emissiveIntensity: 1.6, roughness: 0.9 });
+  const paperMat = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xff9a3c, emissiveIntensity: 0.85, roughness: 0.9 });
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2 + Math.PI / 5;
     const px = Math.cos(a) * 11.4, pz = Math.sin(a) * 11.4;
@@ -1253,12 +1280,12 @@ function buildShrine(g, def, api) {
     const capT = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.08, 12), postMat);
     capT.position.set(px, 3.55, pz); g.add(capT);
     const capB = capT.clone(); capB.position.y = 2.85; g.add(capB);
-    const light = new THREE.PointLight(0xff9a4d, 12, 20, 2);
+    const light = new THREE.PointLight(0xff9a4d, 7, 20, 2);
     light.position.set(px, 3.2, pz); g.add(light);
-    lanterns.push({ light, base: 12, phase: Math.random() * 10 });
+    lanterns.push({ light, base: 7, phase: Math.random() * 10 });
   }
   // toro stone lanterns
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6a6a70, roughness: 0.95 });
+  const stoneMat = pbrMaterial('concrete', { repeat: 2, tint: '#9a9aa2', roughness: 0.95 });
   const fireMat = new THREE.MeshStandardMaterial({ color: 0xffc27a, emissive: 0xff8a2a, emissiveIntensity: 2.2 });
   const toroAt = (x, z, ry, withLight) => {
     const tg = new THREE.Group();
@@ -1278,15 +1305,7 @@ function buildShrine(g, def, api) {
   };
   toroAt(-9.4, -2.6, 0.4, true); toroAt(9.4, 2.6, -2.7, false);
   toroAt(-9.4, 2.6, -0.4, false); toroAt(9.4, -2.6, 2.7, true);
-  // distant mountains
-  const mtnMat = new THREE.MeshBasicMaterial({ color: 0x0d0a20 });
-  for (let i = 0; i < 7; i++) {
-    const w = 14 + Math.random() * 16, h = 8 + Math.random() * 14;
-    const m = new THREE.Mesh(new THREE.ConeGeometry(w / 2, h, 5), mtnMat);
-    const a = Math.PI + (i / 6 - 0.5) * 1.6;
-    m.position.set(Math.sin(a) * 46, h / 2 - 1, -Math.cos(a) * 46);
-    g.add(m);
-  }
+  // distant mountains: removed Dec 26 — held pano is the backdrop, cone stand-ins banned.
   // falling maple leaves (instanced)
   const N = api.isMobile ? 60 : 90;
   const leaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.16, 0.16),
@@ -1341,15 +1360,15 @@ function buildTongNou(g, def, api) {
     }
   });
   const head = new THREE.Mesh(new THREE.SphereGeometry(18, 32, 24),
-    new THREE.MeshStandardMaterial({ map: headTex, roughness: 0.7, emissive: 0x0a3a14, emissiveIntensity: 0.7 }));
-  head.position.set(0, 17, -58); g.add(head);
+    new THREE.MeshStandardMaterial({ map: headTex, roughness: 0.7, emissive: 0x0a3a14, emissiveIntensity: 1.05 }));
+  head.position.set(0, 19, -42); g.add(head);
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0xaaffaa });
   const eyeL = new THREE.Mesh(new THREE.SphereGeometry(1.3, 16, 12), eyeMat);
   const eyeR = eyeL.clone();
-  eyeL.position.set(-6, 19, -39); eyeR.position.set(6, 19, -39);
+  eyeL.position.set(-6, 21, -25); eyeR.position.set(6, 21, -25);
   g.add(eyeL, eyeR);
   const eyeLight = new THREE.PointLight(0x5aff7a, 30, 60, 2);
-  eyeLight.position.set(0, 17, -39); g.add(eyeLight);
+  eyeLight.position.set(0, 19, -23); g.add(eyeLight);
   const N = api.isMobile ? 50 : 120;
   const motes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6),
     new THREE.MeshBasicMaterial({ color: 0x9affaa, transparent: true, opacity: 0.85 }), N);
@@ -1383,14 +1402,12 @@ function buildTongNou(g, def, api) {
 /* ---- TREE OF LIFE (Ming-ken): colossal tree + soul fruit + Sha-mo Desert ---- */
 function buildTreeLife(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const barkMat = new THREE.MeshStandardMaterial({ color: 0x4a3420, roughness: 1 });
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.0, 18, 10), barkMat);
-  trunk.position.set(-10, 8, -15); trunk.castShadow = true; g.add(trunk);
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x1e4a24, roughness: 0.9 });
-  for (const [x, y, z, r] of [[-10, 17, -15, 6], [-14, 15, -13, 4], [-6, 15.5, -16, 4.5], [-10, 20, -15, 5]]) {
-    const c = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), leafMat);
-    c.position.set(x, y, z); g.add(c);
-  }
+  // Real PBR bark on the trunk, set back-left so it frames instead of
+  // filling the shot; sphere canopy + sphere dunes removed Dec 26
+  // (primitive stand-ins — the held pano carries the canopy/desert).
+  const barkMat = pbrMaterial('wood', { repeat: 4, tint: '#7a5c3e', roughness: 1 });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.4, 18, 12), barkMat);
+  trunk.position.set(-7.5, 8, -15); trunk.castShadow = true; g.add(trunk);
   const N = api.isMobile ? 24 : 48;
   const fruits = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 10, 8),
     new THREE.MeshStandardMaterial({ color: 0xffd98a, emissive: 0xffb83a, emissiveIntensity: 2.4 }), N);
@@ -1398,18 +1415,11 @@ function buildTreeLife(g, def, api) {
   const fruitData = []; const dummy = new THREE.Object3D();
   for (let i = 0; i < N; i++) {
     const a = Math.random() * Math.PI * 2, r = 1.5 + Math.random() * 3;
-    fruitData.push({ x: -10 + Math.cos(a) * r, y: 11 + Math.random() * 6, z: -15 + Math.sin(a) * r, ph: Math.random() * 10 });
+    fruitData.push({ x: -7.5 + Math.cos(a) * r, y: 11 + Math.random() * 6, z: -15 + Math.sin(a) * r, ph: Math.random() * 10 });
   }
   g.add(fruits);
   const fruitLight = new THREE.PointLight(0xffc86a, 20, 40, 2);
-  fruitLight.position.set(-10, 14, -15); g.add(fruitLight);
-  const duneMat = new THREE.MeshStandardMaterial({ color: 0xa8824e, roughness: 1 });
-  for (let i = 0; i < 6; i++) {
-    const d = new THREE.Mesh(new THREE.SphereGeometry(6 + Math.random() * 6, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), duneMat);
-    const a = Math.PI + (i / 5 - 0.5) * 2.2;
-    d.position.set(Math.sin(a) * 42, -0.4, -Math.cos(a) * 42);
-    d.scale.y = 0.35; g.add(d);
-  }
+  fruitLight.position.set(-7.5, 14, -15); g.add(fruitLight);
   updaters.push((dt, t) => {
     for (let i = 0; i < fruitData.length; i++) {
       const f = fruitData[i];
@@ -1425,10 +1435,10 @@ function buildTreeLife(g, def, api) {
 /* ---- PLAINS OF CHI-U: scorched plains + the Fire Tower of Time ---- */
 function buildChiU(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const towerMat = new THREE.MeshStandardMaterial({ color: 0x1a0f0c, roughness: 0.95 });
+  const towerMat = pbrMaterial('rock', { repeat: 3, tint: '#4a3630', roughness: 0.95 });
   const tower = new THREE.Mesh(new THREE.BoxGeometry(4, 26, 4), towerMat);
   tower.position.set(9, 12, -20); tower.castShadow = true; g.add(tower);
-  const winMat = new THREE.MeshBasicMaterial({ color: 0xff7a2a });
+  const winMat = new THREE.MeshBasicMaterial({ color: 0xd95f1e });
   for (let i = 0; i < 6; i++) {
     const w = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.7), winMat);
     w.position.set(9, 4 + i * 3.6, -17.95); g.add(w);
@@ -1464,7 +1474,7 @@ function buildChiU(g, def, api) {
 /* ---- OCTAGONAL SHRINE PAR-FANG: eight-sided, ancient, still ---- */
 function buildParFang(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const pilMat = new THREE.MeshStandardMaterial({ color: 0x5a5462, roughness: 0.9 });
+  const pilMat = pbrMaterial('concrete', { repeat: 2, tint: '#8d8698', roughness: 0.9 });
   const capMat = new THREE.MeshStandardMaterial({ color: 0xc0a060, emissive: 0x6a4a1a, emissiveIntensity: 0.8, roughness: 0.6 });
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2 + Math.PI / 8, r = 12.5;
@@ -1539,20 +1549,18 @@ async function buildHelix(g, def, api) {
     [0xffd24a, -9, 2.2, -7], [0xff6a2a, 9, 2.2, -7], [0xf0f0ff, 0, 2.6, -11],
     [0xff4a9a, -6, 2.2, 8], [0x8a2ae0, 6, 2.2, 8],
   ];
+  // Desire-room sphere pods removed Dec 26 (floating primitives over a
+  // real club set); the five zone lights stay, marking the rooms.
   const roomMats = [];
   for (const [color, x, y, z] of rooms) {
-    const m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.0, roughness: 0.3 });
-    const pod = new THREE.Mesh(new THREE.SphereGeometry(0.9, 18, 14), m);
-    pod.position.set(x, y, z); g.add(pod);
-    const halo = new THREE.PointLight(color, 8, 14, 2);
+    const halo = new THREE.PointLight(color, 6, 14, 2);
     halo.position.set(x, y, z); g.add(halo);
-    roomMats.push({ m, halo, base: 1.0, ph: Math.random() * 10 });
+    roomMats.push({ halo, ph: Math.random() * 10 });
   }
   updaters.push((dt, t) => {
     for (const r of roomMats) {
       const p = 0.7 + Math.sin(t * 2.4 + r.ph) * 0.3;
-      r.m.emissiveIntensity = r.base * p;
-      r.halo.intensity = 8 * p;
+      r.halo.intensity = 6 * p;
     }
   });
   return { updaters, skyTex, fog };
@@ -1561,16 +1569,8 @@ async function buildHelix(g, def, api) {
 /* ---- PALACE OF DREAMING: rippling walls, mirror floor, a sky that isn't there ---- */
 function buildDreaming(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const walls = [];
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2, r = 14;
-    const w = new THREE.Mesh(new THREE.PlaneGeometry(7, 5.5),
-      new THREE.MeshStandardMaterial({ color: 0x3a5ac0, emissive: 0x1a2a80, emissiveIntensity: 0.7,
-        transparent: true, opacity: 0.55, roughness: 0.2, metalness: 0.3, side: THREE.DoubleSide }));
-    w.position.set(Math.cos(a) * r, 3.2, Math.sin(a) * r);
-    w.lookAt(0, 3.2, 0); g.add(w);
-    walls.push({ w, ph: (i / 8) * Math.PI * 2 });
-  }
+  // Translucent slab walls removed Dec 26 (floating primitives); the
+  // held pano palace gate + drifting orbs carry the land.
   const N = api.isMobile ? 16 : 32;
   const orbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 12, 10),
     new THREE.MeshBasicMaterial({ color: 0x9ae0ff, transparent: true, opacity: 0.7 }), N);
@@ -1582,10 +1582,6 @@ function buildDreaming(g, def, api) {
   }
   g.add(orbs);
   updaters.push((dt, t) => {
-    for (const { w, ph } of walls) {
-      w.material.emissiveIntensity = 0.9 * (0.6 + Math.sin(t * 1.5 + ph) * 0.4);
-      w.position.y = 3.2 + Math.sin(t * 0.9 + ph) * 0.5;
-    }
     for (let i = 0; i < orbData.length; i++) {
       const o = orbData[i];
       dummy.position.set(o.x + Math.sin(t * 0.7 + o.ph) * 1.5, o.y + Math.sin(t * 1.1 + o.ph) * 0.8, o.z);
@@ -1601,40 +1597,9 @@ function buildDreaming(g, def, api) {
 /* ---- PHANTOM MARKETPLACE: bazaar stalls under the Eyeball Mountains ---- */
 function buildMarketplace(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const eyeTex = makeEyeTexture();
-  const mtnMat = new THREE.MeshStandardMaterial({ color: 0x1a1426, roughness: 1 });
-  const eyeAt = (x, z, s) => {
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(7 * s, 16 * s, 7), mtnMat);
-    cone.position.set(x, 8 * s - 1, z); g.add(cone);
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(2.4 * s, 18, 14),
-      new THREE.MeshStandardMaterial({ map: eyeTex, roughness: 0.25 }));
-    eye.position.set(x, 16.5 * s - 1, z); g.add(eye);
-    return eye;
-  };
-  const eyes = [eyeAt(-24, -32, 0.9), eyeAt(0, -40, 1.1), eyeAt(24, -32, 0.9), eyeAt(-16, -14, 0.7), eyeAt(16, -14, 0.7)];
-  const stallWood = new THREE.MeshStandardMaterial({ color: 0x6a4020, roughness: 0.9 });
-  const awnTex = _canvas(128, (ctx, s) => {
-    for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#8a2a4a' : '#e0c080'; ctx.fillRect(i * s / 8, 0, s / 8, s); }
-  });
-  const awnMat = new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.8, side: THREE.DoubleSide });
-  const stallAt = (x, z, ry) => {
-    const st = new THREE.Group();
-    const counter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.0, 1.2), stallWood);
-    counter.position.y = 0.5; counter.castShadow = true; st.add(counter);
-    for (const [px, pz] of [[-1.1, -0.5], [1.1, -0.5], [-1.1, 0.5], [1.1, 0.5]]) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), stallWood);
-      post.position.set(px, 1.2, pz); st.add(post);
-    }
-    const awn = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.8), awnMat);
-    awn.position.y = 2.5; awn.rotation.x = -0.35; st.add(awn);
-    for (let i = 0; i < 4; i++) {
-      const jar = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6),
-        new THREE.MeshStandardMaterial({ color: 0xffc86a, emissive: 0xff9a3a, emissiveIntensity: 1.6 }));
-      jar.position.set(-0.8 + i * 0.5, 1.15, (Math.random() - 0.5) * 0.5); st.add(jar);
-    }
-    st.position.set(x, 0, z); st.rotation.y = ry; g.add(st);
-  };
-  stallAt(-7.5, -3, 0.5); stallAt(7.5, -3, -0.5); stallAt(-7.5, 4, 2.6); stallAt(7.5, 4, -2.6);
+  // Cone eyeball-mountains + box stalls removed Dec 26: the held pano
+  // already carries the bazaar, umbrellas and eyeball mountains at
+  // authored quality; primitives in front only read as stand-ins.
   const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffc86a });
   for (let i = 0; i <= 12; i++) {
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), bulbMat);
@@ -1647,7 +1612,6 @@ function buildMarketplace(g, def, api) {
   const stallLight = new THREE.PointLight(0xffc080, 12, 25, 2);
   stallLight.position.set(0, 3, 1); g.add(stallLight);
   updaters.push((dt, t) => {
-    for (const e of eyes) e.rotation.y = Math.sin(t * 0.4) * 0.25;
     bLight.intensity = 18 * (0.85 + Math.sin(t * 7) * 0.1 + Math.sin(t * 13) * 0.05);
   });
   return { updaters, skyTex, fog };
@@ -2127,6 +2091,7 @@ async function buildURStage(g, def, api) {
         geo.setAttribute('aCell', new THREE.Float32BufferAttribute(aCell, 4));
         mat = new THREE.MeshBasicMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
+          color: new THREE.Color(def.urView ? def.urView[2] : 1, def.urView ? def.urView[2] : 1, def.urView ? def.urView[2] : 1),
           side: THREE.DoubleSide, fog: true, alphaTest: 0.5,
         });
         mat.onBeforeCompile = (sh) => {
@@ -2151,7 +2116,36 @@ async function buildURStage(g, def, api) {
       color: _hex(def.panoTint), roughness: 0.95, metalness: 0,
       side: THREE.DoubleSide, fog: true,
     });
-    const shell = new THREE.Mesh(geo, mat);
+    // Fight-space clearing (Dec 26): drop shell triangles on the
+    // camera side of the room (local z>2) — foreground floor streaks
+    // and props between camera and fighters. Backdrop stays whole.
+    {
+      const pos = geo.getAttribute('position');
+      const keep = [];
+      for (let f = 0; f < pos.count; f += 3) {
+        const cz = (pos.getZ(f) + pos.getZ(f + 1) + pos.getZ(f + 2)) / 3;
+        const cy = (pos.getY(f) + pos.getY(f + 1) + pos.getY(f + 2)) / 3;
+        // floor/foreground only: tall props (truck, gate) stay whole
+        if (!(cz > 6 || (cz > 2 && cy < 0.35))) keep.push(f, f + 1, f + 2);
+      }
+      const clipped = new THREE.BufferGeometry();
+      for (const name of Object.keys(geo.attributes)) {
+        const attr = geo.getAttribute(name);
+        const arr = new Float32Array(keep.length * attr.itemSize);
+        keep.forEach((vi, i) => {
+          for (let k = 0; k < attr.itemSize; k++) arr[i * attr.itemSize + k] = attr.array[vi * attr.itemSize + k];
+        });
+        clipped.setAttribute(name, new THREE.BufferAttribute(arr, attr.itemSize));
+      }
+      geo.dispose();
+      var shellGeo = clipped;
+    }
+    const shell = new THREE.Mesh(shellGeo, mat);
+    if (def.urView) {
+      shell.scale.setScalar(def.urView[0]);
+      shell.position.z = def.urView[1];
+      shell.position.y = -0.08; // shell floor under PBR ground: no streak z-fight
+    }
     g.add(shell);
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
@@ -2191,23 +2185,27 @@ async function buildT7Glb(g, def, api) {
    the light-flicker gag rig lands) — no figure is ever seated there.
    Real geometry upgrade: cape-jones living_room.blend export to
    stages/cape-house/living-room.glb (pending; see design doc). */
-function buildCapeHouse(g, def, api) {
+async function buildCapeHouse(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const wallMat = pbrMaterial('wood', { repeat: 6, tint: '#6a5468', roughness: 0.95 }); // Dec 26: real PBR, not flat colour
+  const wallMat = pbrMaterial('wood', { repeat: 6, tint: '#846c80', roughness: 0.95 });
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(30, 7, 0.6), wallMat);
   backWall.position.set(0, 3.5, -9); g.add(backWall);
   for (const sx of [-1, 1]) {
     const side = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 14), wallMat);
     side.position.set(sx * 12, 3.5, -2); g.add(side);
   }
-  const sofaMat = pbrMaterial('fabric', { repeat: 3, tint: '#7a4458', roughness: 1 });
-  const sofa = new THREE.Mesh(new THREE.BoxGeometry(5, 1.1, 2), sofaMat);
-  sofa.position.set(-7.0, 0.55, -7.2); g.add(sofa);
-  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(5, 1.4, 0.5), sofaMat);
-  sofaBack.position.set(-7.0, 1.4, -8.1); g.add(sofaBack);
-  const tableMat = pbrMaterial('wood', { repeat: 2, tint: '#8a6248', roughness: 0.9 });
-  const table = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.15, 1.2), tableMat);
-  table.position.set(-7.0, 0.55, -5.4); g.add(table);
+  // Real held living-room set (sofa/table/bookcase/lamps), scaled to
+  // fight-room width and pushed behind the fight plane. Box sofa/
+  // table/recliner stand-ins removed Dec 26. Fail-loud if missing.
+  if (def.glb) {
+    try {
+      const gltf = await loadGlbCandidates(new GLTFLoader(), def.glb);
+      gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      gltf.scene.scale.setScalar(3.1);
+      gltf.scene.position.set(0, 0, -8.6);
+      g.add(gltf.scene);
+    } catch (e) { stageAssetError(def, 'glb', def.glb, e); }
+  }
   // CRT TV portal prop (cape-jones tools/crt-tv/ reference): dark shell,
   // glowing screen that flickers — the way in through the TV.
   const tvMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.6 });
@@ -2224,12 +2222,6 @@ function buildCapeHouse(g, def, api) {
   led.position.set(0, 5.6, -8.65); g.add(led);
   const ledLight = new THREE.PointLight(0x7a4aff, 10, 22, 2);
   ledLight.position.set(0, 4.5, -6); g.add(ledLight);
-  // Recliner: EMPTY, stage-right edge. Never seat a figure here.
-  const recMat = pbrMaterial('fabric', { repeat: 2, tint: '#9a6a42', roughness: 1 });
-  const recliner = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 1.4), recMat);
-  recliner.position.set(10.5, 0.45, -4.5); recliner.rotation.y = -0.5; g.add(recliner);
-  const recBack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.4), recMat);
-  recBack.position.set(10.8, 1.0, -5.1); recBack.rotation.y = -0.5; g.add(recBack);
   updaters.push((dt, t) => {
     const fl = 0.8 + Math.sin(t * 9) * 0.12 + Math.sin(t * 23) * 0.08;
     tvLight.intensity = 14 * fl;
@@ -2248,7 +2240,7 @@ function buildCapeHouse(g, def, api) {
    accents + grinning lanterns carry the fun against the dark sky.
    Real-asset upgrade: open-source beach prop GLBs (see design doc);
    the eye texture is the game's own makeEyeTexture (marketplace eyes). */
-function buildCapeBeach(g, def, api) {
+async function buildCapeBeach(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
   const waterMat = new THREE.MeshStandardMaterial({ color: 0x1a1440, roughness: 0.25, metalness: 0.1 });
   const water = new THREE.Mesh(new THREE.PlaneGeometry(90, 16), waterMat);
@@ -2256,37 +2248,27 @@ function buildCapeBeach(g, def, api) {
   const foamMat = new THREE.MeshBasicMaterial({ color: 0x8a7ac0, transparent: true, opacity: 0.5 });
   const foam = new THREE.Mesh(new THREE.PlaneGeometry(90, 0.8), foamMat);
   foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.04, -12.2); g.add(foam);
-  const duneMat = new THREE.MeshStandardMaterial({ color: 0x4a3a52, roughness: 1 });
-  for (let i = 0; i < 5; i++) {
-    const d = new THREE.Mesh(new THREE.SphereGeometry(5 + (i % 3), 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), duneMat);
-    const a = Math.PI + (i / 4 - 0.5) * 2.4;
-    d.position.set(Math.sin(a) * 34, -0.3, -Math.cos(a) * 30);
-    d.scale.y = 0.4; g.add(d);
-  }
-  const palmMat = new THREE.MeshStandardMaterial({ color: 0x1c1226, roughness: 1 });
-  const palmAt = (x, z, s) => {
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * s, 0.34 * s, 6 * s, 7), palmMat);
-    trunk.position.set(x, 3 * s, z); trunk.rotation.z = 0.18; g.add(trunk);
-    for (let i = 0; i < 5; i++) {
-      const frond = new THREE.Mesh(new THREE.ConeGeometry(0.3 * s, 2.6 * s, 4), palmMat);
-      const a = (i / 5) * Math.PI * 2;
-      frond.position.set(x + Math.cos(a) * 1.1 * s + 0.5, 6 * s, z + Math.sin(a) * 1.1 * s);
-      frond.rotation.set(Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1); g.add(frond);
-    }
-  };
-  palmAt(-13, -10, 1.1); palmAt(14, -11, 0.9); palmAt(-20, -6, 0.8);
-  const boardCols = [0xff7a3a, 0x2ac0c0, 0xa05ae0];
-  boardCols.forEach((c, i) => {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.6, 0.12),
-      new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 }));
-    b.position.set(-6 + i * 6, 1.1, -6.5 - (i % 2) * 0.8);
-    b.rotation.set(-0.25, (i - 1) * 0.3, 0.12); g.add(b);
-  });
-  const castleMat = new THREE.MeshStandardMaterial({ color: 0x5a4666, roughness: 1 });
-  const castle = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.4, 8), castleMat);
-  castle.position.set(7.5, 0.7, -4.5); g.add(castle);
-  const castleTop = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.0, 8), castleMat);
-  castleTop.position.set(7.5, 1.9, -4.5); g.add(castleTop);
+  // Real held beach prop GLBs (reodesuxz pack, in repo since Dec 21,
+  // unwired until Dec 26) replace the box surfboards, cylinder castle,
+  // sphere dunes and cone palms. Fail-loud per prop.
+  const beachProps = [
+    ['lifeguard-tower', -9.5, -8.5, 0.5, 1.15],
+    ['beach-umbrella', 7, -6.5, -0.4, 1.3],
+    ['stocked-surfboard-rack', -5, -6.8, 0.25, 1.2],
+    ['longboard-surfboard', 4.2, -5.5, -0.3, 1.1],
+    ['sand-castle', 9, -3.8, 0.3, 2.0],
+  ];
+  await Promise.all(beachProps.map(async ([name, x, z, ry, sc]) => {
+    const path = `assets/stages/cape-beach/${name}.glb`;
+    try {
+      const gltf = await loadGlbCandidates(new GLTFLoader(), path);
+      gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      gltf.scene.scale.setScalar(sc);
+      gltf.scene.position.set(x, 0, z);
+      gltf.scene.rotation.y = ry;
+      g.add(gltf.scene);
+    } catch (e) { stageAssetError(def, 'glb', path, e); }
+  }));
   // Jack-o-lanterns: grinning orange, flickering — the Halloween fun.
   const lampMat = new THREE.MeshStandardMaterial({ color: 0xff7a1a, emissive: 0xff5a00, emissiveIntensity: 1.4, roughness: 0.8 });
   const lamps = [];
@@ -2376,7 +2358,7 @@ async function buildGlbStage(g, def, api) {
    Practice only; never presented as a story arena or as "liminal". */
 function buildVoidGrid(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
-  const grid = new THREE.GridHelper(33.6, 42, 0x8a8aff, 0x3a3a4a);
+  const grid = new THREE.GridHelper(33.6, 42, 0xc4c4ff, 0x767694);
   grid.position.y = 0.02; g.add(grid);
   return { updaters, skyTex, fog };
 }
@@ -2538,21 +2520,21 @@ async function buildSunRa(g, def, api) {
   }
 
   // ---- Mars: the staring head (decimated Tripo GLB sky prop) ----
-  const MARS_POS = new THREE.Vector3(0, 24, -46);
+  const MARS_POS = new THREE.Vector3(0, 15, -46); // lowered Dec 26: head was cropped out of the fight frame
   let marsHead = null;
   const portal = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12),
     new THREE.MeshBasicMaterial({ color: 0xbfe8ff }));
-  portal.position.set(0, 26.6, -40.6); g.add(portal);
+  portal.position.set(0, 17.6, -40.6); g.add(portal);
   const portalLight = new THREE.PointLight(0x4a9aff, 60, 70, 2);
   portalLight.position.copy(portal.position); g.add(portalLight);
   // bleeding-eye glow: twin red points where the eyes stare (Sun Rā never blinks)
   const eyeGlowMat = new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: 0.9 });
   const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), eyeGlowMat);
   const eyeR = eyeL.clone();
-  eyeL.position.set(-1.7, 32, -40.9); eyeR.position.set(1.7, 32, -40.9); // owner 2026-10-19: raised 25% on Y
+  eyeL.position.set(-1.7, 23, -40.9); eyeR.position.set(1.7, 23, -40.9); // owner 2026-10-19 raise kept relative to head
   g.add(eyeL, eyeR);
   const eyeLight = new THREE.PointLight(0xff3a22, 25, 40, 2);
-  eyeLight.position.set(0, 31.75, -40.4); // owner 2026-10-19: raised 25% on Y with the glow g.add(eyeLight);
+  eyeLight.position.set(0, 22.75, -40.4); g.add(eyeLight);
   try {
     const gltf = await loadGlbCandidates(new GLTFLoader(), 'assets/stages/sunra/mars-sky.glb');
     marsHead = gltf.scene;
@@ -2604,7 +2586,7 @@ async function buildSunRa(g, def, api) {
     discTex.wrapS = discTex.wrapT = THREE.RepeatWrapping;
     const disc = new THREE.Mesh(
       new THREE.CircleGeometry(9.18, 48),
-      new THREE.MeshStandardMaterial({ map: discTex, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.96 })
+      new THREE.MeshStandardMaterial({ map: discTex, emissiveMap: discTex, emissive: 0x8a8a9a, emissiveIntensity: 0.55, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.96 })
     );
     disc.rotation.x = -Math.PI / 2; disc.position.y = 0.012;
     g.add(disc);
@@ -2625,7 +2607,7 @@ async function buildSunRa(g, def, api) {
       new THREE.MeshStandardMaterial({ color: 0x1a1a26, roughness: 0.9 }));
     base.position.y = 0.25; grp.add(base);
     const crystal = new THREE.Mesh(td.geo(),
-      new THREE.MeshStandardMaterial({ color: td.color, emissive: td.color, emissiveIntensity: 0.55, roughness: 0.35 }));
+      pbrMaterial('marble', { repeat: 2, tint: '#' + td.color.toString(16).padStart(6, '0'), roughness: 0.35 }));
     crystal.position.y = 2.4; grp.add(crystal);
     const halo = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.06, 8, 40),
       new THREE.MeshBasicMaterial({ color: td.color, transparent: true, opacity: 0.6 }));
@@ -2637,15 +2619,29 @@ async function buildSunRa(g, def, api) {
   // ---- T3 panorama shell: real teardown geometry as the distant fever-dream ridge ----
   try {
     const geo = await fetchStageOBJ('assets/stages/t3/stg_n_panorama.obj');
-    geo.scale(0.02, 0.02, 0.02);
+    // PSX Y-down flip (same root cause as the T3 jumbled squares):
+    // unflipped, the shell hung upside-down as a band of squares.
+    geo.scale(0.016, -0.016, -0.016);
+    // Atlas restored Dec 27 (Muse Fringe): the T3 lane's fixed
+    // exporter + regenerated atlases merged (PR #2217), so the ridge
+    // samples the real stg_n atlas again, same unlit PSX modulation
+    // model as buildT3Retro. Fever tint + translucency keep it a
+    // distant ridge behind Mars, not a second stage. Fail-loud if
+    // the atlas is missing; vertex-color silhouette is the fallback.
     let mat = null;
     try {
       const tex = await new THREE.TextureLoader().loadAsync('assets/stages/t3/stg_n_atlas.png');
       tex.colorSpace = THREE.SRGBColorSpace;
-      mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: !!geo.getAttribute('color'), side: THREE.DoubleSide, fog: true, color: 0x8a7ab8 });
-    } catch (e) { stageAssetError(def, 'atlas', 'assets/stages/t3/stg_n_atlas.png', e); mat = new THREE.MeshBasicMaterial({ vertexColors: !!geo.getAttribute('color'), side: THREE.DoubleSide, fog: true, color: 0x8a7ab8 }); }
+      tex.anisotropy = 4;
+      mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: !!geo.getAttribute('color'),
+        alphaTest: 0.5, side: THREE.DoubleSide, fog: true,
+        color: 0x8a7ab8, transparent: true, opacity: 0.75 });
+    } catch (e) {
+      stageAssetError(def, 'atlas', 'assets/stages/t3/stg_n_atlas.png', e);
+      mat = new THREE.MeshBasicMaterial({ vertexColors: !!geo.getAttribute('color'), side: THREE.DoubleSide, fog: true, color: 0x2e2650, transparent: true, opacity: 0.6 });
+    }
     const shell = new THREE.Mesh(geo, mat);
-    shell.position.y = 7; shell.rotation.y = Math.PI;
+    shell.position.set(0, 0, -14); shell.rotation.y = Math.PI;
     g.add(shell);
   } catch (e) {
     stageAssetError(def, 'obj', 'assets/stages/t3/stg_n_panorama.obj', e);
