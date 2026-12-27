@@ -55,6 +55,9 @@ test('each T7-stance fighter layers its OWN T7 stance base\'s generic bank', () 
     // lane C 2026-12-27 (Cipher=Leo, Viper=Kazumi, Triple XXX=Claudio): own T7 stance + alt-bank primary wired,
     // generic own-slot banks (t7_leo/t7_kzm/t7_ita) not baked yet — owed in docs/LANE-C-APPROVED-PICKS-20261227.md.
     if (fid === 'bf-cipher' || fid === 'bf-viper' || fid === 'bf-triple-xxx') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
+    // lane B 2026-12-27 (Aaron Ruben=Marduk, Maime=Lidia): own T7 stance + alt-bank primary wired,
+    // generic own-slot banks (t7_mar/t7_nsd) not baked yet — owed in docs/LANE-B-4PICKS-20261227.md.
+    if (fid === 'bf-aaron-ruben' || fid === 'bf-maime') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
     const base = def.dir.replace(/\/$/, '').split('/').pop();
     assert.equal(F.OWN_SLOT_BANKS[fid], 't7_' + base, `${fid}: own-slot bank`);
     assert.equal(F.ownSlotBankFor(fid), 't7_' + base);

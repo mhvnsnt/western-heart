@@ -405,7 +405,7 @@ export const FULL_ROSTER = [
   { id: 'silvertongue', name: 'SILVERTONGUE', title: 'The Heiress Soul', base: 'Lili', moveset: 'silvertongue', model: 'silvertongue', tintStrength: 0.25,
     colors: { suit: 0xf0e8f0, trim: 0xc0a062 }, style: 'Acrobatic Elegance', archetype: 'Stylish' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Aaron Ruben — BF role "Technical Grappler / Ring General", T3 bank king, UR donor ur-char002. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-aaron-ruben', name: 'AARON RUBEN', title: 'Technical Grappler / Ring General', base: 'Technical Grappler / Ring General', moveset: 'bf-aaron-ruben', model: 'bf-aaron-ruben', tintStrength: 0.25,
+  { id: 'bf-aaron-ruben', name: 'AARON RUBEN', title: 'Technical Grappler / Ring General', base: 'Craig Marduk' /* owner approved 2026-12-27 lane B */, moveset: 'bf-aaron-ruben', model: 'bf-aaron-ruben', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Technical Grappler / Ring General', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Bannon — BF role "Protagonist / Power Wrestler", T3 bank king, UR donor ur-char042. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bannon', name: 'BANNON', title: 'Protagonist / Power Wrestler', base: 'Jeffry McWild (Virtua Fighter 5)', moveset: 'bannon', model: 'bf-bannon', tintStrength: 0.25,
@@ -441,10 +441,10 @@ export const FULL_ROSTER = [
   { id: 'bf-jager', name: 'JAGER', title: 'Predator / Hunter', base: 'Predator / Hunter', moveset: 'bf-jager', model: 'bf-jager', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Predator / Hunter', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Kobra — BF role "Street Fighter / Chaos Agent", T3 bank bryan, UR donor ur-char043. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-kobra', name: 'KOBRA', title: 'Street Fighter / Chaos Agent', base: 'Street Fighter / Chaos', moveset: 'bf-kobra', model: 'bf-kobra', tintStrength: 0.25,
+  { id: 'bf-kobra', name: 'KOBRA', title: 'Street Fighter / Chaos Agent', base: 'Bruce Irvin' /* owner approved 2026-12-27 lane B */, moveset: 'bf-kobra', model: 'bf-kobra', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Street Fighter / Chaos Agent', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Maime — BF role "Technical Striker", T3 bank jin, UR donor ur-char020. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-maime', name: 'MAIME', title: 'Technical Striker', base: 'Technical Striking / Speed', moveset: 'bf-maime', model: 'bf-maime', tintStrength: 0.25,
+  { id: 'bf-maime', name: 'MAIME', title: 'Technical Striker', base: 'Lidia Sobieska' /* owner approved 2026-12-27 lane B */, moveset: 'bf-maime', model: 'bf-maime', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Technical Striker', archetype: 'Balanced' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Master Sensei — BF role "Martial Arts Master / Discipline Incarnate", T3 bank heihachi, UR donor ur-char016. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-master-sensei', name: 'MASTER SENSEI', title: 'Martial Arts Master / Discipline Incarnate', base: 'Martial Arts Master / Precision', moveset: 'bf-master-sensei', model: 'bf-master-sensei', tintStrength: 0.25,
@@ -474,7 +474,7 @@ export const FULL_ROSTER = [
   { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Claudio Serafino' /* owner approved 2026-12-27 lane C */, moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Showman / High-Flying Entertainer', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Tyneshia — BF role "Street Queen / Technical Brawler", T3 bank jin, UR donor ur-char057. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-tyneshia', name: 'TYNESHIA', title: 'Street Queen / Technical Brawler', base: 'Street Queen / Technical Brawler', moveset: 'bf-tyneshia', model: 'bf-tyneshia', tintStrength: 0.25,
+  { id: 'bf-tyneshia', name: 'TYNESHIA', title: 'Street Queen / Technical Brawler', base: 'Michelle Chang' /* owner approved 2026-12-27 lane B */, moveset: 'bf-tyneshia', model: 'bf-tyneshia', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Street Queen / Technical Brawler', archetype: 'Balanced' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Viper — BF role "Assassin / Strike Specialist", T3 bank bryan, UR donor ur-char021. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-viper', name: 'VIPER', title: 'Assassin / Strike Specialist', base: 'Kazumi Mishima' /* owner approved 2026-12-27 lane C; Skull sole Bryan */, moveset: 'bf-viper', model: 'bf-viper', tintStrength: 0.25,
