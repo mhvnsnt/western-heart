@@ -278,7 +278,7 @@ export class Arena {
       this.camera.position.x = fightCameraCenterX(this.camera.position.x, wallD, 1.2);
       this.camera.position.y = Math.max(groundY + 0.5, this.camera.position.y);
     }
-    // Steel cage, WWE 2K way (Dec 27): camera collision keeps the
+    // Steel cage, broadcast-cage way (Dec 27): camera collision keeps the
     // camera out of the fence plane (outside broadcast / inside close
     // cut, never in the mesh); nearest chainlink eases to the 0.6
     // floor, never removed/ghosted, frame opaque (not in _cageWalls).

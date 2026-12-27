@@ -154,7 +154,7 @@ export function occlusionOpacityCap(dist, laneRadius = 1.4) {
 }
 
 /**
- * Steel-cage camera/fence handling, WWE 2K way (owner Dec 27 research:
+ * Steel-cage camera/fence handling, broadcast-cage way (owner Dec 27 research:
  * docs/CAGE-CAMERA-2K26-2026-12-27.md). Broadcast camera sits OUTSIDE
  * the cage; the nearest chainlink wall stays VISIBLE but eased so the
  * fight reads through it, frame/beams/posts stay opaque, far/side
@@ -171,7 +171,7 @@ export function cageWallOpacity(camX, camZ, side, half = 4.7) {
 }
 
 /**
- * Cage camera collision (2K26 patch 1.07: "Improved camera collision
+ * Cage camera collision (broadcast-cage patch notes: "Improved camera collision
  * for steel cage"): the camera may sit outside (broadcast) or inside
  * (close cut) but never IN the fence plane. A dead zone around the
  * front wall pushes the camera back outside, so chainlink never

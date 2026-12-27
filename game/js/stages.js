@@ -1930,7 +1930,7 @@ async function buildNoMercy(g, def, api) {
           [C * 2, CH, 0, -C, 0, 'back'], [C * 2, CH, 0, C, 0, 'front'],
           [C * 2, CH, -C, 0, Math.PI / 2, 'left'], [C * 2, CH, C, 0, Math.PI / 2, 'right']]) {
           // ALL FOUR walls stay visible, front included — no occluder
-          // flag, no ghost cutaway, ever (owner Dec 26 23:06). WWE 2K
+          // flag, no ghost cutaway, ever (owner Dec 26 23:06). Broadcast-cage
           // handling (Dec 27 research): broadcast camera outside, the
           // NEAREST wall's chainlink eases to a 0.6 floor in scene.js
           // (cageWallOpacity) so fighters read through it while the
