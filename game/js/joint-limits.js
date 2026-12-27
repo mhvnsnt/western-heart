@@ -49,7 +49,7 @@ export const DEFAULT_JOINT_LIMITS = {
   Hand:      { swing1: 70, swing2: 35, twist: 20 },
   UpLeg:     { swing1: 120, swing2: 90, twist: 45 },
   Leg:       { swing1: 8, swing2: 8, twist: 10, hinge: true, flex: [-5, 140] }, // knee
-  Foot:      { swing1: 50, swing2: 30, twist: 25 },
+  Foot:      { swing1: 50, swing2: 30, twist: 25, hinge: true, flex: [-45, 45] }, // ankle: dorsiflexion-/plantarflexion+; Chatur source-clip residual 56-60deg = excess, clamped (Dec 26 lane B)
   ToeBase:   { swing1: 45, swing2: 15, twist: 10, hinge: true, flex: [-30, 60] },
   // fingers: seg1 knuckle, seg2/3 interphalangeal; thumb wider cone
   Finger1:   { swing1: 90, swing2: 20, twist: 10, hinge: true, flex: [-15, 90] },
@@ -74,6 +74,15 @@ export function limitForJoint(boneName, overrides = {}) {
 }
 
 export function jointClass(boneName) {
+  // Rigify DEF deform bones (Chatur waist arms etc.): DEF-upper_armL002,
+  // DEF-forearmL003, DEF-handL001, DEF-thigh/shin/foot/toe/spine/neck/head.
+  const def = String(boneName).match(/^DEF-([a-z_]+?)[LR]?\d*$/i);
+  if (def) {
+    const m = { upper_arm: 'Arm', forearm: 'ForeArm', hand: 'Hand', thigh: 'UpLeg',
+      shin: 'Leg', foot: 'Foot', toe: 'ToeBase', spine: 'Spine', neck: 'Neck',
+      head: 'Head', shoulder: 'Shoulder', pelvis: 'Hips', hips: 'Hips' };
+    if (m[def[1].toLowerCase()]) return m[def[1].toLowerCase()];
+  }
   const n = String(boneName).replace(/^mixamorig:/, '').replace(SIDE, '');
   const f = n.match(FINGER) || String(boneName).match(FINGER);
   if (f) return (f[1] === 'Thumb' ? 'Thumb' : 'Finger') + f[2];
@@ -156,3 +165,122 @@ export const axisAngleQ = ([ax, ay, az], deg) => {
 };
 export const angleDegOfQ = (q) =>
   2 * Math.acos(Math.min(1, Math.abs(q[3]))) * 180 / Math.PI;
+
+/* ---- Dec 26 lane B: solver wiring (clamp + audit + per-model) ---- */
+
+/* Per-model overrides: own rig/weights => own limits, field by field.
+   Named defect families only; unmeasured stays absent (= default).
+   Values are WH anatomical/gate defaults, NOT Tekken 8 values
+   (T8 bytes held 0; extracted values drop into these same fields). */
+export const PER_MODEL_JOINT_OVERRIDES = Object.freeze({
+  // Chatur: R ankle 56-60deg residual in source light clip (Dec 23/24
+  // gate) + Rigify DEF waist-arm pair. Ankle clamped to gate range in
+  // every solver; extra arms get elbow limits via DEF mapping above.
+  chatur: { Foot: { flex: [-45, 45] }, ForeArm: { flex: [-5, 150] } },
+  // Megami: spine/facing defect named Dec 26 — spine twist tightened
+  // until re-gated in-engine; facing stays gateFrame facing column.
+  megami: { Spine: { twist: 20 }, Spine1: { twist: 18 }, Chest: { twist: 20 } },
+  // Okashii: finger channels 0/19 measured (Dec 26) — limits ready,
+  // no channels claimed until skinned-vert proof lands.
+  okashii: { Finger1: { flex: [-15, 90] }, Finger2: { flex: [0, 105] }, Finger3: { flex: [0, 75] } },
+  // Dio robe / Charger / Burger: defect named, joint values UNMAPPED
+  // (robe is cloth physics, not a joint limit) — empty = defaults,
+  // never invented per-model numbers.
+  dio: {}, charger: {}, burger: {},
+});
+export const overridesForModel = (id) =>
+  PER_MODEL_JOINT_OVERRIDES[String(id || '').toLowerCase()] || {};
+
+/** Clamp one hinge flex angle (deg) to its limit. Unknown joint = pass. */
+export function clampFlexAngle(boneName, deg, overrides = {}) {
+  const lim = limitForJoint(boneName, overrides);
+  if (!lim?.flex || !Number.isFinite(deg)) return deg;
+  return clampDeg(deg, lim.flex[0], lim.flex[1]);
+}
+
+/** Finger segment angles clamped per segment (handPoses driver). */
+export function clampFingerAngles(finger, anglesDeg, overrides = {}) {
+  return anglesDeg.map((d, i) =>
+    clampFlexAngle(`${finger}${i + 1}`, d, overrides));
+}
+
+const _sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const _len = (a) => Math.hypot(a[0], a[1], a[2]);
+const _cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const _dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** Flexion (deg) at the middle joint of [root, mid, end] positions:
+    0 = straight, positive = bent. Sign-free (hinge plane from cross). */
+export function measureFlexDeg(joints) {
+  const [a, b, c] = joints;
+  const u = _sub(a, b), v = _sub(c, b);
+  const lu = _len(u), lv = _len(v);
+  if (lu < 1e-9 || lv < 1e-9) return 0;
+  const cos = Math.min(1, Math.max(-1, _dot(u, v) / (lu * lv)));
+  return 180 - Math.acos(cos) * 180 / Math.PI;
+}
+
+/** Position-space hinge clamp: rotate every joint distal of `mid`
+    about the hinge axis through joints[mid] until flex is inside the
+    limit. Segment lengths preserved exactly (rigid rotation).
+    joints mutated in place. Returns {flexBefore, flexAfter, clamped,
+    excess} — excess>0 before clamp is the named defect (ankle spike /
+    knee-backwards / elbow hyperextension family). */
+export function clampChainFlex(joints, boneName, overrides = {}, mid = 1) {
+  const lim = limitForJoint(boneName, overrides);
+  const flexBefore = measureFlexDeg([joints[mid - 1], joints[mid], joints[mid + 1]]);
+  if (!lim?.flex) return { flexBefore, flexAfter: flexBefore, clamped: false, excess: 0 };
+  const [min, max] = lim.flex;
+  const target = clampDeg(flexBefore, Math.max(min, 0), max);
+  const excess = flexBefore > max ? flexBefore - max : 0;
+  if (Math.abs(target - flexBefore) < 1e-9)
+    return { flexBefore, flexAfter: flexBefore, clamped: false, excess };
+  const pivot = joints[mid];
+  const u = _sub(joints[mid - 1], pivot), v = _sub(joints[mid + 1], pivot);
+  let axis = _cross(u, v);
+  const al = _len(axis);
+  if (al < 1e-12) return { flexBefore, flexAfter: flexBefore, clamped: false, excess };
+  axis = axis.map((x) => x / al);
+  // Rotating v toward u increases flex; away decreases it. Pick sign
+  // by testing the distal direction, never by guessing handedness.
+  const delta = (flexBefore - target) * Math.PI / 180; // amount to straighten
+  const rot = (p, ang) => {
+    const r = _sub(p, pivot), c = Math.cos(ang), s = Math.sin(ang);
+    const cr = _cross(axis, r), d = _dot(axis, r);
+    return [pivot[0] + r[0] * c + cr[0] * s + axis[0] * d * (1 - c),
+            pivot[1] + r[1] * c + cr[1] * s + axis[1] * d * (1 - c),
+            pivot[2] + r[2] * c + cr[2] * s + axis[2] * d * (1 - c)];
+  };
+  const probe = rot(joints[mid + 1], delta);
+  const sign = measureFlexDeg([joints[mid - 1], pivot, probe]) <= flexBefore ? 1 : -1;
+  for (let j = mid + 1; j < joints.length; j++) joints[j] = rot(joints[j], sign * delta);
+  const flexAfter = measureFlexDeg([joints[mid - 1], joints[mid], joints[mid + 1]]);
+  return { flexBefore, flexAfter, clamped: true, excess };
+}
+
+/** Finger capability from bone NAMES only (presence, not skinning —
+    dead-bone/weights proof is separate and never claimed here).
+    Channels max 30 (5 fingers x 3 segments x 2 hands). Schemes:
+    canonical/mixamorig, arm-finger (mariposa), single-bone
+    (megami fingers.L/R), two-bone (michiko), none. */
+export function fingerCapability(boneNames = []) {
+  const names = boneNames.map(String);
+  const norm = names.map((n) => n.replace(/^mixamorig:?/i, '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const fingers = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+  let channels = 0; const perHand = { Left: 0, Right: 0 };
+  for (const side of ['left', 'right'])
+    for (const f of fingers)
+      for (let seg = 1; seg <= 3; seg++)
+        if (norm.some((n) => n === `${side}hand${f}${seg}` || n === `${side}${f}${seg}`)) {
+          channels++; perHand[side === 'left' ? 'Left' : 'Right']++;
+        }
+  let scheme = channels ? 'canonical' : 'none';
+  if (!channels && norm.some((n) => /^arm(left|right)finger[1-5][abc]$/.test(n))) {
+    scheme = 'arm-finger';
+    channels = norm.filter((n) => /^arm(left|right)finger[1-5][abc]$/.test(n)).length;
+  }
+  if (!channels && norm.some((n) => n === 'fingersl' || n === 'fingersr')) scheme = 'single-bone-not-drivable';
+  if (!channels && norm.some((n) => /handfinger[12]$/.test(n))) scheme = 'two-bone-not-drivable';
+  return { channels, channelsMax: 30, perHand, scheme,
+           drivable: channels === 30, skinningProven: false };
+}

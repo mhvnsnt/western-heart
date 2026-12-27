@@ -23,6 +23,8 @@
 // Generic: any fighter wiring calls solveT7FullBody(bones, t7World, opts) with its own bone map; nothing is
 // Pantera- or King-specific except the T7 joint names, which every T7 character shares.
 
+import { clampChainFlex, measureFlexDeg, overridesForModel, auditFlexAngles } from './joint-limits.js';
+
 export const T7_FBIK_JOINTS = ['Hips', 'Spine', 'Chest', 'Neck', 'Head', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm',
   'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
 // WH rig bone names for a T7 joint (first that exists wins): Pantera-style rigs have Chest, Demonio-style Spine2.
@@ -229,7 +231,8 @@ export function solveT7FullBody(bones, t7w, opts = {}) {
       if (la && ra && ax && tl && tr) twist(b, ax, la, ra, sub(tr, tl));
     }
   }
-  return { targets: T, ...t7FbikError(bones, T) };
+  const jointAudit = t7ClampJointLimits(bones, opts);
+  return { targets: T, jointAudit, ...t7FbikError(bones, T) };
 }
 /* ---------- single-fighter clips (STEP7, 2026-12-09): strikes, strings, stances ---------- */
 /**
@@ -301,4 +304,56 @@ export function t7FbikError(bones, T) {
     const e = len(sub(wpos(b), T[j])); err[j] = e; if (e > max) max = e;
   }
   return { err, max };
+}
+
+/* ---- Dec 26 lane B: joint-limit clamp + audit inside the IK solve ----
+   Elbow/knee/ankle hinge flex measured from solved joint positions,
+   clamped by rotating the distal bone about the mid joint (segment
+   lengths preserved). Ankle = shin->foot->toe when the rig has a toe
+   bone; without one the ankle is audited from clip flex angles via
+   auditFlexAngles and named unmeasured here, never claimed clamped.
+   Chatur first case: source-clip R ankle 56-60deg vs Foot flex
+   [-45,45] => excess 11-15deg, clamped to 45 when toe present. */
+export function t7JointAudit(bones, opts = {}) {
+  const overrides = opts.jointOverrides || overridesForModel(opts.modelId);
+  const rows = [];
+  for (const S of ['Left', 'Right']) {
+    const chains = [
+      [`${S}ForeArm`, S + 'Arm', S + 'ForeArm', S + 'Hand'],
+      [`${S}Leg`, S + 'UpLeg', S + 'Leg', S + 'Foot'],
+      [`${S}Foot`, S + 'Leg', S + 'Foot', S + 'ToeBase'],
+    ];
+    for (const [bone, a, b, c] of chains) {
+      const ba = bones[a], bb = bones[b], bc = bones[c] || bones[c.replace('ToeBase', 'Toe')];
+      if (!ba || !bb || !bc) { rows.push({ bone, measured: false }); continue; }
+      const flex = measureFlexDeg([wpos(ba), wpos(bb), wpos(bc)]);
+      const excess = auditFlexAngles({ [bone]: flex }, overrides)[0]?.excess || 0;
+      rows.push({ bone, measured: true, flexDeg: +flex.toFixed(2), excess: +excess.toFixed(2) });
+    }
+  }
+  return rows;
+}
+
+export function t7ClampJointLimits(bones, opts = {}) {
+  const overrides = opts.jointOverrides || overridesForModel(opts.modelId);
+  const audit = [];
+  for (const S of ['Left', 'Right']) {
+    const chains = [
+      [S + 'Arm', S + 'ForeArm', S + 'Hand', `${S}ForeArm`],
+      [S + 'UpLeg', S + 'Leg', S + 'Foot', `${S}Leg`],
+      [S + 'Leg', S + 'Foot', S + 'ToeBase', `${S}Foot`],
+    ];
+    for (const [a, b, c, bone] of chains) {
+      const ba = bones[a], bb = bones[b];
+      const bc = bones[c] || bones[c.replace('ToeBase', 'Toe')];
+      if (!ba || !bb || !bc) { audit.push({ bone, measured: false, clamped: false }); continue; }
+      const joints = [wpos(ba), wpos(bb), wpos(bc)];
+      const r = clampChainFlex(joints, bone, overrides);
+      if (r.clamped) swing(bb, bc, joints[2]);
+      audit.push({ bone, measured: true, flexBefore: +r.flexBefore.toFixed(2),
+                   flexAfter: +r.flexAfter.toFixed(2), excess: +r.excess.toFixed(2),
+                   clamped: r.clamped });
+    }
+  }
+  return audit;
 }
