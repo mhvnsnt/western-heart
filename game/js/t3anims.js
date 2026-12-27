@@ -200,6 +200,12 @@ export const T3_BANKS = {
   bob_satsuma: 'assets/anim/t3/bob_satsuma/',
   zafina:     'assets/anim/t3/zafina/',
   emilie:     'assets/anim/t3/emilie/',
+  // 2026-12-27 lane B owner picks: Michelle Chang (Tyneshia) + Bruce Irvin (Kobra) own TTT2 banks,
+  // already on disk (rows.pack + hit_frames + state clips); registered so each binds its OWN bank.
+  // Bruce bank has no t3_neutral.json yet: his kamae (amba_kamae_500, join Ba_sKAM00_ i=1396) is
+  // UNMAPPED explicit until baked — no shared/generic stance substituted.
+  michelle:   'assets/anim/t3/michelle/',
+  bruce:      'assets/anim/t3/bruce/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -232,6 +238,7 @@ export const SOURCE_TO_BANK = {
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  michelle: 'michelle', bruce: 'bruce', // 2026-12-27 lane B owner picks (Tyneshia/Kobra)
 };
 
 /**
@@ -753,6 +760,11 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-27 lane B owner picks: Aaron Ruben = Craig Marduk, Maime = Lidia Sobieska. Own T7 kamae
+  // (mar/stance.json 80f vtkb_kamae; nsd/stance.json 100f ndto_kamae) swaps over the bound locomotion
+  // bank (bank: is the bound-bank match key only, same pattern as Onyx/Eliza PR #2210).
+  'bf-aaron-ruben': { bank: 'king', dir: 'assets/anim/t7/mar/' },
+  'bf-maime': { bank: 'jin', dir: 'assets/anim/t7/nsd/' },
 };
 /* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
    play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
@@ -1010,8 +1022,8 @@ export const T7_ALT_BANKS = {
   knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
   leo: { host: 't7-leo', kind: 'standalone-template', dir: 'assets/anim/t7/leo/' },
   nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },
-  nsd: { host: 't7-nsd', kind: 'standalone-template', dir: 'assets/anim/t7/nsd/' },
-  mar: { host: 'jotei', kind: 'template-host-claim', dir: 'assets/anim/t7/mar/' },
+  nsd: { host: 'bf-maime', kind: 'primary', dir: 'assets/anim/t7/nsd/' }, // owner approved Lidia -> Maime 2026-12-27
+  mar: { host: 'bf-aaron-ruben', kind: 'primary', dir: 'assets/anim/t7/mar/' }, // owner approved Marduk -> Aaron Ruben 2026-12-27 (was jotei template-host-claim)
   mrz: { host: 't7-mrz', kind: 'standalone-template', dir: 'assets/anim/t7/mrz/' },
 };
 export function t7AltBanksForHost(host) {

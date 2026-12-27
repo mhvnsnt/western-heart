@@ -294,6 +294,10 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-27 lane B owner picks: Tyneshia = Michelle Chang, Kobra = Bruce Irvin — bind each to
+    // its OWN TTT2 bank (t3anims.js T3_BANKS michelle/bruce), retiring the shared jin/bryan stub bank.
+    // Bruce stance clip not yet baked (no t3_neutral.json): UNMAPPED explicit, never a generic stance.
+    'bf-tyneshia': 'michelle', 'bf-kobra': 'bruce',
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to

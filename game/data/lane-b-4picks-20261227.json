@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-27",
+ "lane": "B",
+ "status": "owner-approved",
+ "owner_approval": "V approved 2026-12-27: Aaron Ruben=Craig Marduk, Maime=Lidia Sobieska, Tyneshia=Michelle Chang, Kobra=Bruce Irvin (PR #2224 picks)",
+ "perfected": "0/83",
+ "generic_fallback": "banned — UNMAPPED explicit",
+ "fighters": {
+  "bf-aaron-ruben": {
+   "display": "AARON RUBEN",
+   "base": "Craig Marduk",
+   "code": "mar",
+   "denominators": {
+    "rows": 210,
+    "anim_wired": 54,
+    "unmapped_explicit": 156,
+    "alt_bank_moves_wired": 96,
+    "alt_bank_clips_referenced": 64,
+    "signature_stub": 11,
+    "perfected": 0
+   },
+   "stance": {
+    "file": "assets/anim/t7/mar/stance.json",
+    "status": "wired-own",
+    "note": "vtkb_kamae (Va_sKAM00_), 80f loop",
+    "bound_bank_match_key": "king"
+   },
+   "old_stub": {
+    "tekken_base": "king",
+    "donor": "ur-char002",
+    "kept_as": "signature_moves",
+    "rows": 11
+   }
+  },
+  "bf-maime": {
+   "display": "MAIME",
+   "base": "Lidia Sobieska",
+   "code": "nsd",
+   "denominators": {
+    "rows": 157,
+    "anim_wired": 61,
+    "unmapped_explicit": 96,
+    "alt_bank_moves_wired": 111,
+    "alt_bank_clips_referenced": 77,
+    "signature_stub": 11,
+    "perfected": 0
+   },
+   "stance": {
+    "file": "assets/anim/t7/nsd/stance.json",
+    "status": "wired-own",
+    "note": "ndto_kamae (Nd_sKAM00_), 100f loop",
+    "bound_bank_match_key": "jin"
+   },
+   "old_stub": {
+    "tekken_base": "jin",
+    "donor": "ur-char020",
+    "kept_as": "signature_moves",
+    "rows": 11
+   }
+  },
+  "bf-tyneshia": {
+   "display": "TYNESHIA",
+   "base": "Michelle Chang",
+   "code": "mic",
+   "denominators": {
+    "rows": 102,
+    "anim_wired": 0,
+    "unmapped_explicit": 102,
+    "sample_combos": 7,
+    "bank_pack_rows_held": 359,
+    "bank_hit_rows_held": 361,
+    "signature_stub": 11,
+    "perfected": 0
+   },
+   "stance": {
+    "file": "assets/anim/t3/michelle/t3_neutral.json",
+    "status": "wired-own",
+    "note": "ygjz_kamae00 (FACE_KAMAE, bank2 clip684), 60f loop",
+    "bound_bank_match_key": "michelle"
+   },
+   "old_stub": {
+    "tekken_base": "jin",
+    "donor": "ur-char057",
+    "kept_as": "signature_moves",
+    "rows": 11
+   }
+  },
+  "bf-kobra": {
+   "display": "KOBRA",
+   "base": "Bruce Irvin",
+   "code": "bru",
+   "denominators": {
+    "rows": 98,
+    "anim_wired": 0,
+    "unmapped_explicit": 98,
+    "sample_combos": 7,
+    "bank_pack_rows_held": 328,
+    "bank_hit_rows_held": 336,
+    "signature_stub": 11,
+    "perfected": 0
+   },
+   "stance": {
+    "file": null,
+    "status": "UNMAPPED",
+    "note": "amba_kamae_500 (Ba_sKAM00_ join i=1396 / Ba_KAM i=2138, bank1 idx149) — clip not baked in bank (no t3_neutral.json, not in rows.pack)",
+    "bound_bank_match_key": "bruce"
+   },
+   "old_stub": {
+    "tekken_base": "bryan",
+    "donor": "ur-char043",
+    "kept_as": "signature_moves",
+    "rows": 11
+   }
+  }
+ },
+ "signature": "— Muse Cape"
+}
