@@ -753,6 +753,9 @@ export const T7_STANCES = {
   // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
   yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-26 owner lock: Onyx = Eliza. Eliza's own T7 kamae (elz/stance.json, 80f) swaps over the
+  // bound locomotion bank (bank:'bryan' is the bound-bank match key only, like thor/ganryu; Skull sole Bryan moveset).
+  'bf-onyx': { bank: 'bryan', dir: 'assets/anim/t7/elz/' },
 };
 /* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
    play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
@@ -1000,7 +1003,7 @@ export function ensureT7Moves(fid, THREE) {
 export const T7_ALT_BANKS = {
   ita: { host: 't7-ita', kind: 'standalone-template', dir: 'assets/anim/t7/ita/' },
   dvj: { host: 'demonio', kind: 'alternate', dir: 'assets/anim/t7/dvj/' },
-  elz: { host: 't7-elz', kind: 'standalone-template', dir: 'assets/anim/t7/elz/' },
+  elz: { host: 'bf-onyx', kind: 'primary', dir: 'assets/anim/t7/elz/' }, // owner locked Eliza -> Onyx 2026-12-26
   nsc: { host: 't7-nsc', kind: 'standalone-template', dir: 'assets/anim/t7/nsc/' },
   fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
   mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },

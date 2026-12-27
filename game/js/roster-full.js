@@ -450,7 +450,7 @@ export const FULL_ROSTER = [
   { id: 'bf-master-sensei', name: 'MASTER SENSEI', title: 'Martial Arts Master / Discipline Incarnate', base: 'Martial Arts Master / Precision', moveset: 'bf-master-sensei', model: 'bf-master-sensei', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Martial Arts Master / Discipline Incarnate', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Onyx — BF role "Power Brawler", T3 bank bryan, UR donor ur-char056. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-onyx', name: 'ONYX', title: 'Power Brawler', base: 'Power Brawler', moveset: 'bf-onyx', model: 'bf-onyx', tintStrength: 0.25,
+  { id: 'bf-onyx', name: 'ONYX', title: 'Power Brawler', base: 'Eliza' /* owner locked 2026-12-26; Skull sole Bryan */, moveset: 'bf-onyx', model: 'bf-onyx', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Power Brawler', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Pablo — BF role "Mythic Powerhouse / Bull of the Ring", T3 bank king, UR donor ur-char003. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-pablo', name: 'PABLO', title: 'Mythic Powerhouse / Bull of the Ring', base: 'Mythic Power / Bull Rush', moveset: 'bf-pablo', model: 'bf-pablo', tintStrength: 0.25,
