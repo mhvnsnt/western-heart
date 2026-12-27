@@ -24,9 +24,10 @@
    Twist guard: write-back is a world-space delta rotation (twist/
    roll preserved, unlike lookAt aim), capped per frame, and the
    distal hand/foot bone itself is never rotated — so this pass
-   cannot add ankle/wrist twist. Chatur's pre-existing light-clip
-   R ankle 60deg residual (Dec 23 gate) is NOT claimed fixed here;
-   it is a source foot-roll item, named in the Dec 24 doc.
+   cannot add ankle/wrist twist. Chatur's source-clip R ankle 56-60deg residual is clamped at the
+   joint-limit layer (joint-limits.js Foot flex [-45,45], t7-fbik
+   ankle clamp + audit, Dec 26 lane B); in-engine re-gate still owed,
+   dynamic-clean % does not move on wiring alone.
    ============================================================ */
 
 import * as THREE from 'three';
@@ -177,7 +178,8 @@ export class WHLimbCollision {
         };
       });
 
-      const r = solveLimbCollision(chains, body, { floorY: this.floorY, iterations: 32 });
+      const r = solveLimbCollision(chains, body, { floorY: this.floorY, iterations: 32, modelId: entry.id });
+      this.stats.jointAudit = r.jointAudit; // elbow/knee clamp audit per chain (Dec 26 lane B)
       worstBefore = Math.max(worstBefore, r.worstBefore); this.stats.worstPairBefore = r.worstPairBefore; this.stats.worstPairAfter = r.worstPairAfter;
       worstAfter = Math.max(worstAfter, r.worstAfter);
       contacts += r.contacts;

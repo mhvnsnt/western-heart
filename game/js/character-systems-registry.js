@@ -57,9 +57,18 @@ export const LOCKED_UNTOUCHED = Object.freeze({
    Anything not listed here is UNMAPPED, never guessed. */
 export const CHARACTER_EXCEPTIONS = Object.freeze({
   chatur: { extraArmPairs: 1, chains: ['arm-L-1', 'arm-L-2', 'arm-R-1', 'arm-R-2', 'leg-L-1', 'leg-R-1'],
-            waistArmBones: 'DEF-upper_armL002->DEF-forearmL002->DEF-handL001 (+R mirror)' },
-  megami: { fingerScheme: 'fingers.L/R single bone per hand (handPoses scheme 5): NOT per-finger drivable' },
+            waistArmBones: 'DEF-upper_armL002->DEF-forearmL002->DEF-handL001 (+R mirror)',
+            ankleResidualDeg: [56, 60], ankleLimitFlex: [-45, 45],
+            ankleNote: 'source-clip R ankle excess 11-15deg; clamp wired t7-fbik + joint-limits, re-gate owed' },
   michiko: { fingerScheme: 'LeftHandFinger1/2 two bones per hand (handPoses scheme 4): NOT per-finger drivable' },
+  // Dec 26 lane B named defects (values UNMAPPED until measured):
+  okashii: { fingerChannels: 0, fingerChannelsDenominator: 19,
+             note: 'finger channels 0/19 measured Dec 26; limits wired in handPoses, channels owed' },
+  megami: { fingerScheme: 'fingers.L/R single bone per hand (handPoses scheme 5): NOT per-finger drivable',
+            spineFacingDefect: 'named Dec 26; spine twist override in joint-limits PER_MODEL, facing gate column, in-engine re-gate owed' },
+  dio: { robeDefect: 'named Dec 26; cloth physics item, joint values UNMAPPED' },
+  charger: { defect: 'named Dec 26; specifics UNMAPPED until measured' },
+  burger: { defect: 'named Dec 26; specifics UNMAPPED until measured' },
 });
 
 /* Joint gate limits, degrees [min, max] per axis named in the
@@ -187,7 +196,7 @@ export const GATE = Object.freeze({
     anything unmeasured stays UNMAPPED — never invented. */
 export function characterProfile(id, measured = {}) {
   const ex = CHARACTER_EXCEPTIONS[id] || {};
-  const fingerChannels = measured.fingerChannels ?? null;
+  const fingerChannels = measured.fingerChannels ?? ex.fingerChannels ?? null;
   return {
     id,
     lockedUntouched: LOCKED_UNTOUCHED[id] || null,
