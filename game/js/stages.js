@@ -710,7 +710,14 @@ for (const [letter, label, fighters, panoTint, floorKind, floorTint, sky, fogC, 
       rim: [sunC, 0.6, [8, 6, -7]],
       fill: ['#ffe0c0', 0.8, [0, 4, 10]],
     },
-    floor: { kind: floorKind, tint: floorTint, repeat: 26, platformTint: floorTint, platformRepeat: 6 },
+    // FIX (Muse Fringe, Dec 26): no tinted octagon platform disc under a
+    // real backdrop — that disc + tinted ground plane was the flat
+    // "colored floor" filling half the frame. Far ground keeps the real
+    // PBR floor set (PR #2171 route) with a neutral tint until the
+    // per-stage T3 floor TIM is extracted from the stage ARC (named
+    // follow-up; the panorama packets do not carry the floor texture).
+    floor: { kind: floorKind, tint: '#8a8a8a', repeat: 26, platformTint: floorTint, platformRepeat: 6 },
+    hidePlatform: true,
     swatch: [sky[0][1], sunC],
     builder: 't3retro',
     obj: `assets/stages/t3/stg_${letter}_panorama.obj`,
@@ -1614,20 +1621,28 @@ async function buildT3Retro(g, def, api) {
   const { updaters, skyTex, fog } = buildBase(g, def, api);
   try {
     const geo = await fetchStageOBJ(def.obj);
-    geo.scale(0.015, 0.015, 0.015); // T3 units (~±1200) -> game units
+    // FIX (Muse Fringe, Dec 26): PSX/TMD Y is DOWN. Held OBJ walls span
+    // y=0 (floor edge) to y=-861 (top) at z=-1199. Scaling +0.015 on Y
+    // and lifting +6 floated the floor edge at y=+6 and buried the top
+    // of the backdrop under the procedural floor — only an upside-down
+    // band of atlas squares showed. Flip Y (up) and Z (forward); the
+    // pair is a 180-degree X rotation, so winding/normals stay correct.
+    geo.scale(0.015, -0.015, -0.015); // T3 units (~±1200) -> game units
     let mat = null;
     if (def.map) {
       try {
         const tex = await new THREE.TextureLoader().loadAsync(def.map);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
-        // Original textures (atlas + per-draw face groups) over the
-        // decoded vertex-color bake. alphaTest cuts the alpha pages
-        // (fences/signs) instead of drawing them as opaque quads.
-        mat = new THREE.MeshStandardMaterial({
+        // Original textures over the TMD vertex modulation (r/128).
+        // FIX (Muse Fringe, Dec 26): the texture is already shaded;
+        // a lit Standard material re-lit the bake into dark/beige
+        // squares (same root as the No Mercy unlit fix). Unlit basic
+        // material = PSX modulation model. alphaTest now cuts real
+        // alpha (exporter writes 0 for PSX colour 0x0000).
+        mat = new THREE.MeshBasicMaterial({
           map: tex, vertexColors: !!geo.getAttribute('color'),
-          roughness: 0.95, metalness: 0, alphaTest: 0.35,
-          side: THREE.DoubleSide, fog: true,
+          alphaTest: 0.5, side: THREE.DoubleSide, fog: true,
         });
       } catch (e) {
         stageAssetError(def, 'atlas', def.map, e);
@@ -1640,9 +1655,10 @@ async function buildT3Retro(g, def, api) {
       });
     }
     const shell = new THREE.Mesh(geo, mat);
-    // The TMD panorama shell spans y<=0 (below the floor plane) — lift it
-    // so its midsection forms a visible backdrop ridge above the horizon.
-    shell.position.y = 6;
+    // After the Y flip the panorama floor edge (OBJ y=0) sits on the
+    // fighting plane and the backdrop stands 0..~12.9 m tall.
+    shell.position.y = 0;
+    shell.receiveShadow = true;
     g.add(shell);
   } catch (e) {
     stageAssetError(def, 'obj', def.obj, e);
