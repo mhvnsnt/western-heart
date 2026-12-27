@@ -321,6 +321,294 @@
    ],
    "move_class": "signature",
    "set": "FIGHT"
+  },
+  "BACK.1": {
+   "name": "TYNESHIA cbco_bcksokuk (UR ur_m004)",
+   "input": "BACK.1",
+   "donor": "ur-char057",
+   "donor_move": "cbco_bcksokuk",
+   "startup": 0.267,
+   "active": 0.12,
+   "recovery": 0.68,
+   "damage": 14,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m004",
+   "input_slots": [
+    "BACK.1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "back",
+    "evidence": "bck (back-turned)",
+    "clip": "ur_m004",
+    "motion": 4,
+    "frames": 64,
+    "nameProof": "root-stream identity vs motdatP57.bin record 2, maxDev 0.0262 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "f+1": {
+   "name": "TYNESHIA cbco_yokerp (UR ur_m014)",
+   "input": "f+1",
+   "donor": "ur-char057",
+   "donor_move": "cbco_yokerp",
+   "startup": 0.25,
+   "active": 0.12,
+   "recovery": 0.63,
+   "damage": 12,
+   "limb": "armR",
+   "heavy": false,
+   "knock": 2.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m014",
+   "input_slots": [
+    "f+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "punch",
+    "evidence": "punch/hook/elbow token",
+    "clip": "ur_m014",
+    "motion": 14,
+    "frames": 60,
+    "nameProof": "root-stream identity vs motdatP57.bin record 14, maxDev 0.0134 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+3": {
+   "name": "TYNESHIA moco_dvbkick2_z (UR ur_m018)",
+   "input": "u/f+3",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvbkick2_z",
+   "startup": 0.258,
+   "active": 0.12,
+   "recovery": 0.655,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m018",
+   "input_slots": [
+    "u/f+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m018",
+    "motion": 18,
+    "frames": 62,
+    "nameProof": "root-stream identity vs motdatP57.bin record 18, maxDev 0.0275 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+4": {
+   "name": "TYNESHIA moco_dvbknee (UR ur_m019)",
+   "input": "u/f+4",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvbknee",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.93,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m019",
+   "input_slots": [
+    "u/f+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m019",
+    "motion": 19,
+    "frames": 84,
+    "nameProof": "root-stream identity vs motdatP57.bin record 19, maxDev 0.06 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+3": {
+   "name": "TYNESHIA moco_dvbknee_z (UR ur_m020)",
+   "input": "u+3",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvbknee_z",
+   "startup": 0.35,
+   "active": 0.12,
+   "recovery": 0.93,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m020",
+   "input_slots": [
+    "u+3"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m020",
+    "motion": 20,
+    "frames": 84,
+    "nameProof": "root-stream identity vs motdatP57.bin record 20, maxDev 0.0359 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+4": {
+   "name": "TYNESHIA moco_dvkick2 (UR ur_m024)",
+   "input": "u+4",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvkick2",
+   "startup": 0.258,
+   "active": 0.12,
+   "recovery": 0.655,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m024",
+   "input_slots": [
+    "u+4"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m024",
+    "motion": 24,
+    "frames": 62,
+    "nameProof": "root-stream identity vs motdatP57.bin record 24, maxDev 0.0455 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+1": {
+   "name": "TYNESHIA moco_dvkick2_z (UR ur_m025)",
+   "input": "u/f+1",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvkick2_z",
+   "startup": 0.258,
+   "active": 0.12,
+   "recovery": 0.655,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m025",
+   "input_slots": [
+    "u/f+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m025",
+    "motion": 25,
+    "frames": 62,
+    "nameProof": "root-stream identity vs motdatP57.bin record 25, maxDev 0.0272 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u/f+2": {
+   "name": "TYNESHIA moco_dvknee (UR ur_m026)",
+   "input": "u/f+2",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvknee",
+   "startup": 0.333,
+   "active": 0.12,
+   "recovery": 0.88,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m026",
+   "input_slots": [
+    "u/f+2"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m026",
+    "motion": 26,
+    "frames": 80,
+    "nameProof": "root-stream identity vs motdatP57.bin record 26, maxDev 0.0615 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
+  },
+  "u+1": {
+   "name": "TYNESHIA moco_dvknee_z (UR ur_m027)",
+   "input": "u+1",
+   "donor": "ur-char057",
+   "donor_move": "moco_dvknee_z",
+   "startup": 0.333,
+   "active": 0.12,
+   "recovery": 0.88,
+   "damage": 18,
+   "limb": "legR",
+   "heavy": true,
+   "knock": 4.2,
+   "soulGain": 8,
+   "anim_ref": "ur:ur-char057:ur_m027",
+   "input_slots": [
+    "u+1"
+   ],
+   "move_class": "strike",
+   "set": "UR-MAPPED",
+   "estimated": true,
+   "note": "frame split + damage are archetype estimates from the clip's real frame count; not extracted frame data",
+   "ur_map": {
+    "method": "motdat-name-semantics",
+    "category": "air",
+    "evidence": "dv/air/tobi (diving/air)",
+    "clip": "ur_m027",
+    "motion": 27,
+    "frames": 80,
+    "nameProof": "root-stream identity vs motdatP57.bin record 27, maxDev 0.0343 mm",
+    "input_assignment": "WH design (first unused category candidate)"
+   }
   }
  },
  "strings": [
@@ -342,5 +630,15 @@
  "anim_set_lock": {
   "bank": "pmot057.ppk",
   "donor": "ur-char057"
+ },
+ "ur_map_wiring": {
+  "date": "2026-12-23",
+  "by": "Muse Cape (defjam+ur wire lane)",
+  "method": "additive; existing rows verbatim and win contested inputs; only motdatName-proven clips wired; unproven blocked, never invented",
+  "tool": "tools/ur-map/map_urban_reign.py",
+  "inputs_before": 11,
+  "inputs_after": 20,
+  "wired_now": 9,
+  "blocked_unproven": 14
  }
 }

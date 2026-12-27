@@ -1,0 +1,2234 @@
+{
+ "format": "wh-defjam-combs/1",
+ "by": "Muse Cape (defjam+ur wire lane)",
+ "source": "mhvnsnt/wrestling-game teardown/def-jam-fight-for-ny/data/COMBS.XML",
+ "chains": 130,
+ "skill_ids_distinct": 56,
+ "skill_ids_resolved_db1": 36,
+ "skill_ids_unresolved": [
+  1003,
+  1004,
+  1008,
+  1010,
+  1011,
+  1012,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1029,
+  1030
+ ],
+ "unresolved_hypothesis": "ids >= 1000 may index WAZA DB2 offset by 1000; unproven",
+ "combo_chains": [
+  {
+   "skills": [
+    54,
+    57
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    54,
+    58
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    55,
+    74
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    56,
+    57
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    59
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "LIT UP"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    60
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    61
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "B-BOYIN'"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    62
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    55,
+    74,
+    78
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    55,
+    57,
+    60
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    61
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    62
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    76
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    60
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    61
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    62
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    59,
+    63
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "LIT UP",
+    "SMOOTH BACKSPIN"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    59,
+    64
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "LIT UP",
+    "GRIMEY PUNCH"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    60,
+    65
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "THIRSTY KNUCKLES"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    57,
+    60,
+    66
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "DUSTED"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    61,
+    67
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "FOREPLAY"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    61,
+    68
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    62,
+    69
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    54,
+    58,
+    62,
+    70
+   ],
+   "skill_names_db1": [
+    "SMOKIN' JAB",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    74,
+    78,
+    86
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    57,
+    59,
+    64
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "LIT UP",
+    "GRIMEY PUNCH"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    57,
+    60,
+    65
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "THIRSTY KNUCKLES"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    57,
+    60,
+    66
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "DUSTED"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    61,
+    67
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "FOREPLAY"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    61,
+    68
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    62,
+    69
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    55,
+    58,
+    62,
+    70
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    76,
+    84
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    59,
+    64
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "LIT UP",
+    "GRIMEY PUNCH"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    60,
+    65
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "THIRSTY KNUCKLES"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    57,
+    60,
+    66
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "NO FOOLIN'",
+    "SUCKA SURPRISE",
+    "DUSTED"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    61,
+    67
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "FOREPLAY"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    61,
+    68
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "B-BOYIN'",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    62,
+    69
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    56,
+    58,
+    62,
+    70
+   ],
+   "skill_names_db1": [
+    "NO FOOLIN'",
+    "STICK 'EM UP",
+    "HANDSTAND HEADSHOT",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    75
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    71,
+    74
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    72,
+    58
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "STICK 'EM UP"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    73,
+    75
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "1000",
+   "mp_bonus": "3",
+   "name": "HUD_2HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    79
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    76
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    77
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    78
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    72,
+    58,
+    60
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "STICK 'EM UP",
+    "SUCKA SURPRISE"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    76
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    77
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    72,
+    75,
+    78
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    62
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "HANDSTAND HEADSHOT"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    76
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    77
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    78
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "2000",
+   "mp_bonus": "5",
+   "name": "HUD_3HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    79,
+    87
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    76,
+    80
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    76,
+    81
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    77,
+    82
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    74,
+    77,
+    83
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    78,
+    84
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    78,
+    85
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    71,
+    75,
+    79,
+    86
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    58,
+    60,
+    64
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "STICK 'EM UP",
+    "SUCKA SURPRISE",
+    "GRIMEY PUNCH"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    76,
+    80
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    76,
+    81
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    77,
+    82
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    74,
+    77,
+    83
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    75,
+    78,
+    84
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    75,
+    78,
+    85
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    72,
+    75,
+    79,
+    86
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    62,
+    66
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "HANDSTAND HEADSHOT",
+    "DUSTED"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    76,
+    80
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    76,
+    81
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    77,
+    82
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    74,
+    77,
+    83
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    78,
+    84
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    78,
+    85
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    73,
+    75,
+    79,
+    86
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    "NO NAME",
+    "NO NAME",
+    "NO NAME"
+   ],
+   "unresolved_skill_ids": [],
+   "score_bonus": "4000",
+   "mp_bonus": "7",
+   "name": "HUD_4HIT"
+  },
+  {
+   "skills": [
+    1023,
+    1024,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1024,
+    1020
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "DROPPIN HEAT"
+  },
+  {
+   "skills": [
+    1023,
+    1012,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1012,
+    1020
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "DROPPIN HEAT"
+  },
+  {
+   "skills": [
+    1023,
+    1010
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1010
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "HIGH ROLLIN"
+  },
+  {
+   "skills": [
+    1025,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1025,
+    1020
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "BRICKCITY SMASH"
+  },
+  {
+   "skills": [
+    1029,
+    1029
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1029,
+    1029
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "NY NIGHTCAP"
+  },
+  {
+   "skills": [
+    1016,
+    1027,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1027,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "PLAYER HATER"
+  },
+  {
+   "skills": [
+    1017,
+    1027,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1027,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "PLAYER HATER"
+  },
+  {
+   "skills": [
+    1016,
+    1011
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1011
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "SMASH N GRAB"
+  },
+  {
+   "skills": [
+    1017,
+    1011
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1011
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "SMASH N GRAB"
+  },
+  {
+   "skills": [
+    1030,
+    1016
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1030,
+    1016
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "HOLLA BACK"
+  },
+  {
+   "skills": [
+    1030,
+    1017
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1030,
+    1017
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "HOLLA BACK"
+  },
+  {
+   "skills": [
+    1016,
+    1012,
+    1022
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1012,
+    1022
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "PACKIN HEAT"
+  },
+  {
+   "skills": [
+    1017,
+    1012,
+    1022
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1012,
+    1022
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "PACKIN HEAT"
+  },
+  {
+   "skills": [
+    1023,
+    1012,
+    1022
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1012,
+    1022
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "PACKIN HEAT"
+  },
+  {
+   "skills": [
+    1023,
+    1019,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1019,
+    1020
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "MUDHOLE STOMP"
+  },
+  {
+   "skills": [
+    1016,
+    1019,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1019,
+    1020
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "MUDHOLE STOMP"
+  },
+  {
+   "skills": [
+    1017,
+    1019,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1019,
+    1020
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "MUDHOLE STOMP"
+  },
+  {
+   "skills": [
+    1021,
+    1018
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1021,
+    1018
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "CASH MONEY"
+  },
+  {
+   "skills": [
+    1021,
+    1011
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1021,
+    1011
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "CASH MONEY"
+  },
+  {
+   "skills": [
+    1021,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1021,
+    1020
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "CASH MONEY"
+  },
+  {
+   "skills": [
+    119,
+    1011
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1011
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "DRAWER DROPPIN"
+  },
+  {
+   "skills": [
+    119,
+    1018
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1018
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "DRAWER DROPPIN"
+  },
+  {
+   "skills": [
+    119,
+    1020
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1020
+   ],
+   "score_bonus": "7000",
+   "mp_bonus": "15",
+   "name": "DRAWER DROPPIN"
+  },
+  {
+   "skills": [
+    118,
+    1011
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1011
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "BODY COUNT"
+  },
+  {
+   "skills": [
+    118,
+    1018
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1018
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "BODY COUNT"
+  },
+  {
+   "skills": [
+    118,
+    1020
+   ],
+   "skill_names_db1": [
+    "NO NAME",
+    null
+   ],
+   "unresolved_skill_ids": [
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "BODY COUNT"
+  },
+  {
+   "skills": [
+    1008,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1008,
+    1020
+   ],
+   "score_bonus": "3000",
+   "mp_bonus": "10",
+   "name": "LIGHTS OUT"
+  },
+  {
+   "skills": [
+    1016,
+    1018,
+    1011
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1018,
+    1011
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "ROPE A DOPE"
+  },
+  {
+   "skills": [
+    1017,
+    1018,
+    1011
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1018,
+    1011
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "ROPE A DOPE"
+  },
+  {
+   "skills": [
+    1016,
+    1018,
+    1018
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1018,
+    1018
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "ROPE A DOPE"
+  },
+  {
+   "skills": [
+    1017,
+    1018,
+    1018
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1018,
+    1018
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "ROPE A DOPE"
+  },
+  {
+   "skills": [
+    1016,
+    1026
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1026
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "BITCH PLEASE"
+  },
+  {
+   "skills": [
+    1017,
+    1026
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1026
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "15",
+   "name": "BITCH PLEASE"
+  },
+  {
+   "skills": [
+    1023,
+    1026
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1023,
+    1026
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "BITCH PLEASE"
+  },
+  {
+   "skills": [
+    1030,
+    1003,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1030,
+    1003,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "BIG PIMPIN"
+  },
+  {
+   "skills": [
+    1030,
+    1004,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1030,
+    1004,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "BIG PIMPIN"
+  },
+  {
+   "skills": [
+    1017,
+    1003,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1003,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "DIRTY SOUTH SPECIAL"
+  },
+  {
+   "skills": [
+    1016,
+    1004,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1004,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "DIRTY SOUTH SPECIAL"
+  },
+  {
+   "skills": [
+    1017,
+    1004,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1004,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "DIRTY SOUTH SPECIAL"
+  },
+  {
+   "skills": [
+    1016,
+    1003,
+    1020
+   ],
+   "skill_names_db1": [
+    null,
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1003,
+    1020
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "20",
+   "name": "DIRTY SOUTH SPECIAL"
+  },
+  {
+   "skills": [
+    1016,
+    1010
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1016,
+    1010
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "HIGH ROLLIN"
+  },
+  {
+   "skills": [
+    1017,
+    1010
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1017,
+    1010
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "HIGH ROLLIN"
+  },
+  {
+   "skills": [
+    1029,
+    1010
+   ],
+   "skill_names_db1": [
+    null,
+    null
+   ],
+   "unresolved_skill_ids": [
+    1029,
+    1010
+   ],
+   "score_bonus": "5000",
+   "mp_bonus": "10",
+   "name": "HIGH ROLLIN"
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  },
+  {
+   "skills": [],
+   "skill_names_db1": [],
+   "unresolved_skill_ids": [],
+   "score_bonus": "",
+   "mp_bonus": "",
+   "name": ""
+  }
+ ]
+}
