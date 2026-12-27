@@ -956,7 +956,7 @@ for (const [sid, nmName, glb, ropes, cageFlag, w, d, wall, s1, s2, sunC, sky0, s
    walls; backstage rooms are small enclosed spaces needing their own
    camera distance and warm interior lights. */
 for (const [sid, camDist, interior, camAngle] of [
-  ['nm-cage', 9.0, false, 0], ['nm-bar', 7.5, true, 0],
+  ['nm-cage', 10.4, false, 0], ['nm-bar', 7.5, true, 0],
   ['nm-boiler-room', 8.5, true, 0], ['nm-hallway', 7.5, true, 0],
   ['nm-locker-room', 8.5, true, 0], ['nm-parking-lot', 7, false, 32],
   ['nm-lobby-glb', 8.5, true, 28],
@@ -968,13 +968,15 @@ for (const [sid, camDist, interior, camAngle] of [
 // pose (pulled back + raised, camHeight/camLookY read in scene.js) so
 // apron, floor, barricade and crowd tiers read and foreground ropes sit
 // below fighter waist height instead of cutting the frame in thirds.
-// The cage camera sits OUTSIDE the front wall, which fades as an
-// occluder cutaway (builder flags it), so the mesh never fills frame.
+// The cage camera sits OUTSIDE and ABOVE the front wall (owner Dec 26
+// 23:06: "U removed the cage from the cage arena" — the front wall is
+// NEVER faded/ghosted/removed; the fight reads THROUGH the chainlink
+// and over the top beam, like a broadcast steel-cage shot).
 for (const s of STAGES) {
   if (s.tier === 'WWF NO MERCY' && s.ropes && !s.cage) {
     s.camDist = 9.6; s.camHeight = 3.6; s.camLookY = 0.65;
   }
-  if (s.id === 'nm-cage') { s.camHeight = 3.8; s.camLookY = 0.7; }
+  if (s.id === 'nm-cage') { s.camHeight = 5.2; s.camLookY = 0.8; }
   if (s.id === 'cape-jones-arena') { s.camDist = 10.5; s.camHeight = 3.2; s.camLookY = 1.0; }
 }
 // Explicit elevated poses for backstage areas (the default fighting
@@ -1896,48 +1898,79 @@ async function buildNoMercy(g, def, api) {
           const c = document.createElement('canvas'); c.width = c.height = 128;
           const x = c.getContext('2d');
           x.clearRect(0, 0, 128, 128);
-          x.strokeStyle = 'rgba(180,190,205,0.9)'; x.lineWidth = 2;
-          for (let i = -128; i < 256; i += 16) {
-            x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 128, 128); x.stroke();
-            x.beginPath(); x.moveTo(i + 128, 0); x.lineTo(i, 128); x.stroke();
-          }
+          // Owner Dec 26 23:06 cage correction: the 24x12 repeat +
+          // 2px wire aliased to invisibility and the front wall was
+          // ghosted, so the cage read REMOVED. Now: ~16cm diamonds
+          // (repeat 10x5 over the 9.4x4.2m wall), each wire drawn
+          // as a dark edge under a bright steel core so it reads
+          // against both the pale canvas and the dark crowd, while
+          // the open diamonds keep the fighters readable through it.
+          const wire = (style, width) => {
+            x.strokeStyle = style; x.lineWidth = width;
+            for (let i = -128; i < 256; i += 16) {
+              x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 128, 128); x.stroke();
+              x.beginPath(); x.moveTo(i + 128, 0); x.lineTo(i, 128); x.stroke();
+            }
+          };
+          wire('rgba(16,20,28,0.9)', 3.4);
+          wire('rgba(205,216,230,1)', 1.7);
           const t = new THREE.CanvasTexture(c);
-          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 12); // Dec 26: chainlink repeat x4 finer
+          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 5);
+          t.anisotropy = 8;
           return t;
         })();
         const wallMat = new THREE.MeshStandardMaterial({
-          map: linkTex, transparent: true, side: THREE.DoubleSide,
-          roughness: 0.4, metalness: 0.8, alphaTest: 0.25,
+          map: linkTex, transparent: true, opacity: 1, side: THREE.DoubleSide,
+          roughness: 0.35, metalness: 0.35, alphaTest: 0.18,
+          emissive: new THREE.Color(0x4d5866), emissiveMap: linkTex,
+          emissiveIntensity: 0.5,
         });
         const C = 4.7, CH = 4.2; // half-width, height
-        for (const [w, h, px, pz, ry, front] of [
-          [C * 2, CH, 0, -C, 0, false], [C * 2, CH, 0, C, 0, true],
-          [C * 2, CH, -C, 0, Math.PI / 2, false], [C * 2, CH, C, 0, Math.PI / 2, false]]) {
-          // Front wall gets its own material + occluder flag: scene.js
-          // fades it to a ghost cutaway in the camera lane, so the
-          // broadcast camera outside the cage sees the fight, and the
-          // mesh never fills the frame (Dec 26 cage capture defect).
-          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-            front ? wallMat.clone() : wallMat);
+        for (const [w, h, px, pz, ry, side] of [
+          [C * 2, CH, 0, -C, 0, 'back'], [C * 2, CH, 0, C, 0, 'front'],
+          [C * 2, CH, -C, 0, Math.PI / 2, 'left'], [C * 2, CH, C, 0, Math.PI / 2, 'right']]) {
+          // ALL FOUR walls stay fully visible at opacity 1, front
+          // included — no occluder flag, no ghost cutaway, ever
+          // (owner Dec 26 23:06). Camera framing does the sightline
+          // work; fighters read through the open diamonds.
+          const wall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+          wall.name = `steel-cage-wall-${side}`;
           wall.position.set(px, CH / 2, pz); wall.rotation.y = ry;
           wall.castShadow = false; wall.receiveShadow = false;
-          if (front) wall.userData.occluder = true;
           g.add(wall);
         }
-        const frameMat = pbrMaterial('metal', { repeat: 2, tint: '#8a8f9a',
-          roughness: 0.45, metalness: 0.75 });
+        // Plain light steel: the metal PBR set renders near-black here
+        // (no env map in this rig), which read as black bars.
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x8f99a8,
+          roughness: 0.42, metalness: 0.35, emissive: new THREE.Color(0x1c2129) });
         // Top frame as four edge beams + corner posts (the old solid
         // slab lid was a flat procedural cap over the whole cage).
-        for (const [bw, bd, px, pz] of [[C * 2 + 0.3, 0.18, 0, -C], [C * 2 + 0.3, 0.18, 0, C],
-            [0.18, C * 2 + 0.3, -C, 0], [0.18, C * 2 + 0.3, C, 0]]) {
-          const beam = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.18, bd), frameMat);
-          beam.position.set(px, CH + 0.09, pz); g.add(beam);
-          const sill = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.14, bd), frameMat);
-          sill.position.set(px, 0.07, pz); g.add(sill);
+        for (const [bw, bd, px, pz] of [[C * 2 + 0.34, 0.26, 0, -C], [C * 2 + 0.34, 0.26, 0, C],
+            [0.26, C * 2 + 0.34, -C, 0], [0.26, C * 2 + 0.34, C, 0]]) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.26, bd), frameMat);
+          beam.name = 'steel-cage-top-beam';
+          beam.position.set(px, CH + 0.13, pz); g.add(beam);
+          const sill = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.2, bd), frameMat);
+          sill.name = 'steel-cage-sill';
+          sill.position.set(px, 0.1, pz); g.add(sill);
+          // Mid-height panel rail on every wall: panel structure reads
+          // even where the mesh is backlit (real cage panels are framed).
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.09, bd === 0.26 ? 0.09 : bd), frameMat);
+          rail.name = 'steel-cage-mid-rail';
+          rail.position.set(px, CH / 2, pz); g.add(rail);
         }
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, CH, 10), frameMat);
-          post.position.set(sx * C, CH / 2, sz * C); post.castShadow = true; g.add(post);
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, CH + 0.26, 12), frameMat);
+          post.name = 'steel-cage-corner-post';
+          post.position.set(sx * C, (CH + 0.26) / 2, sz * C); post.castShadow = true; g.add(post);
+        }
+        // Vertical panel mullions (quarter points, every wall).
+        for (const f of [-0.5, 0.5]) {
+          for (const [px, pz] of [[f * C * 2, -C], [f * C * 2, C], [-C, f * C * 2], [C, f * C * 2]]) {
+            const mull = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, CH, 8), frameMat);
+            mull.name = 'steel-cage-panel-mullion';
+            mull.position.set(px, CH / 2, pz); g.add(mull);
+          }
         }
         // The cage assembly ships no center mat (its "Ring_Mat" label is a tiny
         // mislabeled quad; the true mat geometry isn't in the ROM dump), so the

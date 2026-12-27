@@ -38,11 +38,22 @@ held 0).
 ## Fixes applied (`game/js/stages.js`, `game/js/scene.js`)
 - Camera snap to the stage's authored pose on `setStage` + `applyGrade`
   wired; per-stage `camHeight`/`camLookY` broadcast pose for rings
-  (camDist 9.6, height 3.6, look 0.65) and cage (outside the front
-  wall, height 3.8); occluder fade now also runs without fighters.
-- Cage cutaway: front chainlink wall is an occluder ghost in the camera
-  lane; chainlink repeat x4 finer (24x12); solid slab lid replaced by
-  four edge beams + sills + corner posts (metal PBR); fabric-PBR mat.
+  (camDist 9.6, height 3.6, look 0.65) and cage (outside + above the
+  front wall, camDist 10.4, height 5.2, look 0.8); occluder fade now
+  also runs without fighters (flagged props only, never cage walls).
+- Cage VISIBLE (owner correction Dec 26 23:06 CST, "U removed the cage
+  from the cage arena"): the first pass ghosted the front wall as an
+  occluder cutaway and the 24x12/2px chainlink aliased invisible, so
+  the cage read removed. Corrected: all four walls opacity 1, front
+  wall never faded/ghosted/removed; ~16cm diamonds (repeat 10x5),
+  dark-edge + bright-steel-core wires, emissiveMap steel, low
+  metalness (0.8/no-env rendered side walls near-black); thicker
+  top beams/sills, mid-height panel rails, corner posts and panel
+  mullions (metal PBR); solid slab lid stays replaced by edge beams;
+  fabric-PBR mat. Fighters read through the open diamonds and over
+  the top beam from the outside/elevated broadcast camera. Proof:
+  `proof/cage-visible-dec26.jpg` (before/after/fight, labels on sheet
+  only).
 - Ring kit all 10 + cage: neutral canvas fabric-detail PBR mat, apron
   border in show colour, per-show rope/turnbuckle-pad colours, metal
   PBR posts with caps, truss key spot pool with contact shadow,
@@ -86,8 +97,8 @@ blown <0.5%.
 | cape-jones-arena | 43.9 / 3.9 / 0 | 54.2 / 4.5 / 0 |
 
 Eye-check: rings now read broadcast — full ring, apron border, ropes
-below fighter waist line, tiered crowd, entrance gap; cage fight plane
-fully visible through the cutaway with side/back mesh reading as cage;
+below fighter waist line, tiered crowd, entrance gap; cage walls all
+four sides visible with fighters readable through the front chainlink;
 parking lot readable sodium-lit; hallway/locker no longer blown.
 
 ## Honest remainder (owner eye verdict owed; none claimed done/T8)

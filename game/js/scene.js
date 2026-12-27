@@ -289,8 +289,10 @@ export class Arena {
     // covering the fighters after a wall break moves the fight past
     // the authored wall (2026-12-22 frames f01575/f01600).
     if (this._occluders && this._occluders.length) {
-      // Also without fighters (stage preview/capture): the cage front
-      // wall cutaway must fade on the authored sightline too.
+      // Also without fighters (stage preview/capture) on the authored
+      // sightline. NOTE: the steel-cage walls are NOT occluders and
+      // never fade (owner Dec 26 23:06) — this is for flagged props
+      // like the shrine pillar ring only.
       const cx = this.camera.position.x, cz = this.camera.position.z;
       const tx = (fighterA && fighterB && this._camRig) ? this._camRig.centerX : 0;
       for (const o of this._occluders) {

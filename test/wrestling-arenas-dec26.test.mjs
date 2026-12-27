@@ -26,16 +26,29 @@ test('exposure grade per NM arena, wired in scene setStage', () => {
   assert.match(scene, /applyGrade\(this, def\)/);
 });
 
-test('ring broadcast camera + cage cutaway distance', () => {
+test('ring broadcast camera + cage outside/elevated distance', () => {
   assert.match(stages, /s\.camDist = 9\.6; s\.camHeight = 3\.6; s\.camLookY = 0\.65/);
-  assert.match(stages, /\['nm-cage', 9\.0, false, 0\]/);
+  assert.match(stages, /\['nm-cage', 10\.4, false, 0\]/);
+  assert.match(stages, /s\.camHeight = 5\.2; s\.camLookY = 0\.8/);
   assert.match(scene, /camHeight/);
   assert.match(scene, /SNAP the camera/);
 });
 
-test('cage front wall is an occluder cutaway, finer chainlink, beam top', () => {
-  assert.match(stages, /front\) wall\.userData\.occluder = true/);
-  assert.match(stages, /t\.repeat\.set\(24, 12\)/);
+test('cage VISIBLE all four walls, front never ghosted (owner Dec 26 23:06)', () => {
+  // The ghost-cutaway front wall read as "cage removed" — banned.
+  assert.doesNotMatch(stages, /wall\.userData\.occluder/);
+  assert.doesNotMatch(stages, /occluder cutaway/);
+  assert.match(stages, /steel-cage-wall-\$\{side\}/);
+  assert.match(stages, /\[C \* 2, CH, 0, C, 0, 'front'\]/);
+  // Chainlink that reads at broadcast distance, fighters through it.
+  assert.match(stages, /t\.repeat\.set\(10, 5\)/);
+  assert.match(stages, /wire\('rgba\(205,216,230,1\)', 1\.7\)/);
+  assert.match(stages, /opacity: 1, side: THREE\.DoubleSide/);
+  assert.match(stages, /emissiveMap: linkTex/);
+  // Frame structure: beams, sills, mid-rails, corner posts, mullions.
+  for (const n of ['steel-cage-top-beam', 'steel-cage-sill', 'steel-cage-mid-rail',
+      'steel-cage-corner-post', 'steel-cage-panel-mullion'])
+    assert.ok(stages.includes(n), n);
   assert.doesNotMatch(stages, /BoxGeometry\(C \* 2 \+ 0\.3, 0\.18, C \* 2 \+ 0\.3\)/);
 });
 
