@@ -414,7 +414,7 @@ export const FULL_ROSTER = [
   { id: 'bf-brutus', name: 'BRUTUS', title: 'Unstoppable Juggernaut', base: 'Fahkumram' /* owner approved 2026-12-27; clip bank/stance UNMAPPED, not held */, moveset: 'bf-brutus', model: 'bf-brutus', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Unstoppable Juggernaut', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Cipher — BF role "Agile Disruptor / Speed Fighter", T3 bank xiaoyu, UR donor ur-char045. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-cipher', name: 'CIPHER', title: 'Agile Disruptor / Speed Fighter', base: 'Speed / Agility', moveset: 'bf-cipher', model: 'bf-cipher', tintStrength: 0.25,
+  { id: 'bf-cipher', name: 'CIPHER', title: 'Agile Disruptor / Speed Fighter', base: 'Leo Kliesen' /* owner approved 2026-12-27 lane C */, moveset: 'bf-cipher', model: 'bf-cipher', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Agile Disruptor / Speed Fighter', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Cody — BF role "Toxic Pawn / Former Manager", T3 bank jin, UR donor ur-char022. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-cody', name: 'CODY', title: 'Toxic Pawn / Former Manager', base: 'Brawler / Interference', moveset: 'bf-cody', model: 'bf-cody', tintStrength: 0.25,
@@ -462,7 +462,7 @@ export const FULL_ROSTER = [
   { id: 'bf-static', name: 'STATIC', title: 'Electric Striker / Speed Brawler', base: 'Electric Striker / Speed Brawler', moveset: 'bf-static', model: 'bf-static', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Electric Striker / Speed Brawler', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Stick-Up — BF role "Agile Disruptor / Speed Fighter", T3 bank xiaoyu, UR donor ur-char059. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-stick-up', name: 'STICK-UP', title: 'Agile Disruptor / Speed Fighter', base: 'Speed / Agility', moveset: 'bf-stick-up', model: 'bf-stick-up', tintStrength: 0.25,
+  { id: 'bf-stick-up', name: 'STICK-UP', title: 'Agile Disruptor / Speed Fighter', base: 'Forest Law' /* owner approved 2026-12-27 lane C */, moveset: 'bf-stick-up', model: 'bf-stick-up', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Agile Disruptor / Speed Fighter', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Tarzanian Devil — BF role "Wildman Luchador / Hardcore High Flyer", T3 bank yoshimitsu, UR donor ur-char041. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-tarzanian-devil', name: 'TARZANIAN DEVIL', title: 'Wildman Luchador / Hardcore High Flyer', base: 'Lucha libre / hardcore hybrid', moveset: 'bf-tarzanian-devil', model: 'bf-tarzanian-devil', tintStrength: 0.25,
@@ -471,13 +471,13 @@ export const FULL_ROSTER = [
   { id: 'bf-titan', name: 'TITAN', title: 'Colossus / Immovable Object', base: 'Jinpachi Mishima' /* owner approved 2026-12-27 */, moveset: 'bf-titan', model: 'bf-titan', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Colossus / Immovable Object', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Triple XXX — BF role "Showman / High-Flying Entertainer", T3 bank yoshimitsu, UR donor ur-char062. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Showman / High-Flying', moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
+  { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Claudio Serafino' /* owner approved 2026-12-27 lane C */, moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Showman / High-Flying Entertainer', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Tyneshia — BF role "Street Queen / Technical Brawler", T3 bank jin, UR donor ur-char057. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-tyneshia', name: 'TYNESHIA', title: 'Street Queen / Technical Brawler', base: 'Street Queen / Technical Brawler', moveset: 'bf-tyneshia', model: 'bf-tyneshia', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Street Queen / Technical Brawler', archetype: 'Balanced' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Viper — BF role "Assassin / Strike Specialist", T3 bank bryan, UR donor ur-char021. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-viper', name: 'VIPER', title: 'Assassin / Strike Specialist', base: 'Assassin / Precision Striker', moveset: 'bf-viper', model: 'bf-viper', tintStrength: 0.25,
+  { id: 'bf-viper', name: 'VIPER', title: 'Assassin / Strike Specialist', base: 'Kazumi Mishima' /* owner approved 2026-12-27 lane C; Skull sole Bryan */, moveset: 'bf-viper', model: 'bf-viper', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Assassin / Strike Specialist', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Wreck Patterson — BF role "Wrecking Machine / Demolition Expert", T3 bank king, UR donor ur-char031. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-wreck-patterson', name: 'WRECK PATTERSON', title: 'Wrecking Machine / Demolition Expert', base: 'Wrecking Machine / Demolition', moveset: 'bf-wreck-patterson', model: 'bf-wreck-patterson', tintStrength: 0.25,

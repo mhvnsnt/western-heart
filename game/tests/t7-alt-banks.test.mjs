@@ -8,9 +8,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
 const EXPECTED = {
-  ita: 't7-ita', dvj: 'demonio', elz: 't7-elz', nsc: 't7-nsc',
-  fen: 'okashii-gyoza', mry: 't7-mry', crz: 'retsu', kzm: 'megami',
-  kaz: 'diablo', knm: 'rin', leo: 't7-leo', nsb: 't7-nsb',
+  ita: 'bf-triple-xxx', dvj: 'demonio', elz: 't7-elz', nsc: 't7-nsc',
+  fen: 'okashii-gyoza', mry: 't7-mry', crz: 'retsu', kzm: 'bf-viper',
+  kaz: 'bf-edwin-kennedy', knm: 'rin', leo: 'bf-cipher', nsb: 't7-nsb',
   nsd: 't7-nsd', mar: 'jotei', mrz: 't7-mrz',
 };
 

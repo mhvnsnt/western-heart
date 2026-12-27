@@ -135,7 +135,7 @@ const MOVESET_MAP = {
   'bf-pablo': 'king',
   'bf-stan-combs': 'jin',
   'bf-static': 'bryan',
-  'bf-stick-up': 'xiaoyu',
+  'bf-stick-up': 'forestlaw', // owner approved Forest Law 2026-12-27 lane C (was shared xiaoyu stub)
   'bf-tarzanian-devil': 'yoshimitsu',
   'bf-titan': 'king',
   'bf-triple-xxx': 'yoshimitsu',
@@ -297,6 +297,8 @@ export function bankIdFor(charId, movesetId) {
     // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — own TTT2 banks
     // (own t3_neutral stance) as primary; king/yoshimitsu shared proxy banks retired for both.
     'bf-titan': 'jinpachi', 'bf-hollow': 'unknown',
+    // 2026-12-27 lane C: Stick-Up = Forest Law, binds Forest Law's own divmot20 bank (stance + row clips).
+    'bf-stick-up': 'forestlaw',
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
