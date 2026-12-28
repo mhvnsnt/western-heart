@@ -62,8 +62,14 @@ export const MATCH_TYPES = [
 
 export const DEFAULT_MATCH_TYPE = 'tekken';
 
+/* Menu ids (menu-flow-data.js MATCH_TYPES) vs canonical ids here:
+   the versus-setup menu writes 'pin', this module's canonical id is
+   'pinfall'. Without the alias getMatchType('pin') silently fell
+   back to Tekken and the PIN MATCH selection did nothing. */
+export const MATCH_TYPE_ALIASES = { pin: 'pinfall', falls: 'falls-anywhere' };
 export function getMatchType(id) {
-  return MATCH_TYPES.find((m) => m.id === id) || MATCH_TYPES[0];
+  const canonical = MATCH_TYPE_ALIASES[id] || id;
+  return MATCH_TYPES.find((m) => m.id === canonical) || MATCH_TYPES[0];
 }
 
 export function matchTypeSub(id) {

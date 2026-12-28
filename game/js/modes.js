@@ -30,6 +30,8 @@ import { getRules } from './rules.js';
 import { announcer } from './announcer.js';
 
 import { playCutscene, EM_CUTSCENES } from './cutscenes.js';
+import { matchTypeOpts } from './match-rules.js';
+import { openingPlanForMode } from './tekken-presentation.js';
 
 /* Eastern Mind face-assembly art for the reincarnation screen:
    the original game's own eyes / noses / mouths (D_FACE bitmaps),
@@ -429,7 +431,17 @@ export class ModeController {
     this.game = deps.game;
     this.ui = deps.ui;
     this.show = deps.show;
-    this.startFight = deps.startFight;
+    // Every mode fight carries the Opening universal timing/camera
+    // lock plan (tekken-presentation.js) unless the caller already
+    // attached a richer plan (opening stack PR #2176). Pure data;
+    // voice owed, never TTS, no bespoke claim made here.
+    this.startFight = (p1, p2, opts = {}) => {
+      if (opts && typeof opts === 'object' && !opts.opening) {
+        const foeId = p2 || (opts.enemyChar && opts.enemyChar.id) || null;
+        opts.opening = openingPlanForMode(opts.mode || this.mode, p1, foeId);
+      }
+      return deps.startFight(p1, p2, opts);
+    };
     this.roster = deps.roster;
     this.getChar = deps.getChar;
     this.audio = deps.audio;
@@ -450,6 +462,11 @@ export class ModeController {
     this.treasure = null;      // { wave, fighterId, chests } — Lane 3, Gap 13
     this._teamTray = null;
     this._teamPending = [];
+    this._lastTeamDraft = null; this._teamElim = null;
+    this._arcadeFoe = null; this._survivalFoe = null; this._treasureFoe = null;
+    this._timeAttackFoe = null; this._teamFoe = null; this._qombatOpts = null;
+    this._surgeFoe = null; this._surgePlayer = null;
+    this._traderFoe = null; this._traderOpts = null;
     this._el = (id) => document.getElementById(id);
     // Piece 1 Break 3/4 gate (TEKKEN-TEARDOWN-SPEC.md §9 D3): never field
     // a foe that cannot animate. The bank resolver is fighter.js
@@ -491,6 +508,7 @@ export class ModeController {
   /* ---------- mode entry (called from menu buttons) ---------- */
   clearState() {
     if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; }
+    if (this._continueTick) { clearInterval(this._continueTick); this._continueTick = null; }
     if (this.timeattack && this.timeattack._watch) { clearInterval(this.timeattack._watch); }
     this.mode = null;
     this.vsStep = 0; this.vsP1 = null; this._lastVersus = null;
@@ -683,12 +701,17 @@ export class ModeController {
     this._lastVersus = [p1id, p2id];
     this._badge(`VERSUS · ${p1.name} VS ${p2.name}`);
     this.game.onMatchEnd = (won, result) => this._versusEnd(won, result);
+    // Versus-setup MATCH TYPE actually reaches the fight: pin /
+    // submission / wrestling / cage / falls-anywhere switch the
+    // finish layer on (match-rules.js); default stays pure Tekken.
     const opts = {
       mode: 'versus',
       roundsToWin: r.roundsVs,
       roundTime: r.roundTime,
       guardDamage: r.guardDamage,
+      ...matchTypeOpts(r.matchType),
     };
+    if (opts.stage) opts.skipStage = true; // cage forces its arena
     if (r.stageMode === 'random') {
       const pool = (window.__stages || []).map((s) => s.id).filter(Boolean);
       if (pool.length) {
@@ -819,6 +842,21 @@ export class ModeController {
       this._beginTraining(this.training.fighterId);
     } else if (this.mode === 'treasure' && this.treasure) {
       this._treasureFight();
+    } else if (this.mode === 'survival' && this.survival) {
+      this._survivalFight();
+    } else if (this.mode === 'timeattack' && this.timeattack) {
+      this.timeattack.fightStart = 0; // clock re-arms on 'fight'
+      this._timeAttackFight();
+    } else if (this.mode === 'team' && this.team) {
+      this._teamFight();
+    } else if (this.mode === 'qombat' && this.qombat) {
+      this._qombatFight();
+    } else if (this.mode === 'surge' && this.surge) {
+      this._surgeFight();
+    } else if (this.mode === 'trader' && this.trader) {
+      this._traderFight();
+    } else if (this.mode === 'fightlab' && this.fightlab) {
+      this._beginFightLab(this.fightlab.fighterId);
     } else if (this.mode === 'heartmind' && window.__heartmind) {
       // Heart and Mind Inside: restart the descent (worker 20, 2026-10-22).
       window.__heartmind.rematch();
@@ -1338,6 +1376,7 @@ export class ModeController {
     this.game.onMatchEnd = (won) => this._teamEnd(won);
     const opts = { mode: 'team', roundsToWin: 1, enemyChar: foeEntry };
     if (t.pHp != null) opts.hpCarry = t.pHp;
+    if (t.cHp != null) opts.hpCarryP2 = t.cHp; // CPU winner stays hurt too
     this.startFight(pId, null, opts);
   }
   _teamEnd(playerWon) {
