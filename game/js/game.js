@@ -11,6 +11,7 @@
 import { inReach, moveReach, attackPhase } from './combat-core.js';
 import { testSweptHit } from './hitbox.js';
 import { reactionFor, feelFor, emit as emitCombat } from './combat-systems.js';
+import { lateralTolerance, pushbackFor, KO_SLOWMO, whiffRecovery } from './tekken-fight-feel.js'; // Dec 28: tracking/homing, wall pushback transfer, KO slow-mo, whiff marking
 import * as THREE from 'three';
 import { Arena } from './scene.js';
 // LOADSPEED (2026-10-22): fighter.js (rigs, T3 wiring, movesets) is fight-only —
@@ -153,6 +154,7 @@ export class Game {
     this._roundLockT = 0;
     this._hitStop = 0;
     this._slowMo = 0; // V-System: V-Shift slow-mo timer (real seconds)
+    this._koSlowMo = 0; // Tekken KO slow-mo timer (real seconds, tekken-fight-feel.js)
     // Tekken hit-effect stack (hitfx.js): spark + debris + ring + flash,
     // dt-driven so hitstop freezes the whole stack like Tekken.
     this.hitfx = new HitFX(this.arena.scene);
@@ -422,6 +424,7 @@ export class Game {
     this._roundLockT = 0;
     this._hitStop = 0;
     this._slowMo = 0; // V-System reset
+    this._koSlowMo = 0; // Tekken KO slow-mo reset
     this._p1BlockWas = false; this._p1BlockUpT = null;
     this._acc = 0;
     this.running = false;
@@ -594,7 +597,8 @@ export class Game {
       } else {
         // V-System: V-Shift slow-mo dilates the sim (arena/camera stay live).
         if (this._slowMo > 0) this._slowMo -= frameDt;
-        this._acc += frameDt * (this._slowMo > 0 ? V.SLOWMO_SCALE : 1);
+        if (this._koSlowMo > 0) this._koSlowMo -= frameDt;
+        this._acc += frameDt * (this._koSlowMo > 0 ? KO_SLOWMO.scale : this._slowMo > 0 ? V.SLOWMO_SCALE : 1);
         // FRAME-STEP (2026-11-02): capped drain — at most MAX_FIXED_STEPS
         // (4) sim steps per render frame; excess accumulator is dropped
         // instead of carried over, so a hitch frame cannot spiral into
@@ -935,7 +939,20 @@ export class Game {
   /* Test attacker's active hitbox against defender's hurtboxes */
   _resolveCombat(attacker, defender) {
     const hb = attacker.getHitbox();
-    if (!hb) return;
+    if (!hb) {
+      // Tekken whiff recovery (Dec 28): a swing whose active window
+      // closed without contact is marked once — full recovery stands,
+      // punish window recorded for practice/AI consumers.
+      if (attacker._swingLive && !attacker.hasHit && attacker.attack) {
+        const w = whiffRecovery(attacker.attack);
+        attacker._lastWhiff = { move: attacker.attackName, ...w };
+        emitCombat({ type: 'whiff', move: attacker.attackName, recoveryFrames: w.recoveryFrames,
+          attacker: attacker.char && attacker.char.id });
+      }
+      attacker._swingLive = false;
+      return;
+    }
+    attacker._swingLive = true;
     // V-System: V-Shift evade — the shifter's i-frames beat an incoming
     // attack inside range -> slow-mo + V-Shift Break window. (Hurtboxes are
     // empty during i-frames, so this check lives outside the loop.)
@@ -987,7 +1004,17 @@ export class Game {
     const ap = attacker.root.position, dp = defender.root.position;
     const reachHit = hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6 &&
       inReach(ap.x, ap.z, attacker.facing, dp.x, dp.z, hb.move, '', hb.reach / Math.max(0.01, moveReach(hb.move, '')));
-    if (geo.hit || reachHit) {
+    // Tekken tracking/homing (Dec 28): inReach's fixed lateral gate
+    // (|dz| > 0.75) is the linear-move rule. A tracking/homing move
+    // (flag on the move record only, never invented) connects across
+    // a sidestep inside its wider tolerance; range/posture gates are
+    // the same inReach test with the lateral offset neutralised.
+    const trackHit = !reachHit && hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6 &&
+      Math.abs(dp.z - ap.z) <= lateralTolerance(hb.move, defender.state === 'sidestep' && defender.ssDir ? ((defender.ssDir * -(attacker.facing || 1)) > 0 ? 'SSL' : 'SSR') : null) &&
+      Math.abs(dp.z - ap.z) > 0.75 &&
+      inReach(ap.x, dp.z, attacker.facing, dp.x, dp.z, hb.move, '', hb.reach / Math.max(0.01, moveReach(hb.move, '')));
+    const reachConnected = reachHit || trackHit;
+    if (geo.hit || reachConnected) {
       const hu = geo.segment || hurts[0];
       attacker._lastHitSegment = hu ? hu.id : null;
       defender._lastHitSegment = hu ? hu.id : null;
@@ -1026,6 +1053,17 @@ export class Game {
         }
 
         if (result === 'block') {
+          // Tekken pushback transfer (Dec 28): defender's back to the
+          // wall -> the spacing the wall refuses moves the attacker.
+          try {
+            const atWall = !!(this.arena && this.arena.nearWall && this.arena.nearWall(defender));
+            if (atWall) {
+              const pb = pushbackFor(hb.move, { blocked: true, defenderAtWall: true });
+              const dir = Math.sign(defender.root.position.x - attacker.root.position.x) || 1;
+              attacker.vx = -dir * pb.attacker;
+              defender.vx = dir * pb.defender;
+            }
+          } catch (e) { /* pushback transfer is advisory; never break a block */ }
           audio.block();
           // Tekken block presentation: pale-blue spark, short freeze, small thump.
           this._hitStop = 0.05 * this.feel.hitstop;
@@ -1049,6 +1087,7 @@ export class Game {
           audio.ko(); audio.grunt(defender.isPlayer ? 1.1 : 0.85); voice.play(defender.char && defender.char.id, 'ko');
           this.arena.shake(0.6 * this.feel.shake, 0.45 * this.feel.shake);
           this._hitStop = 0.18 * this.feel.hitstop;
+          this._koSlowMo = KO_SLOWMO.duration; // Tekken KO slow-mo beat (Dec 28)
           this.hitfx.spawn('ko', hb.x, hb.y, hb.z, { charId: attacker.char && attacker.char.id, dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
           // main: rage / xray / stage-break KO hooks (kept; _spawnImpact dropped —
           // it is now a shim over hitfx.spawn and would double-spawn the KO burst).

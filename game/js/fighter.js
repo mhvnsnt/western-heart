@@ -74,6 +74,7 @@ import { FE_AIR_BLEND_WEIGHT, beginAirCatch, sampleAirBlend } from './air-reacti
 import { soulStates } from './full-movelist.js';
 import { t3ConditionHolds } from './t3-conditions.js';
 import { btGuardFor } from './bt-guard.js';
+import { wakeupForStick } from './tekken-fight-feel.js'; // Dec 28: tech/wakeup options
 
 // ---- Frame data: REAL Tekken 3 data (teardown/tekken3/movesets/moveset_king.json, moveset_jin.json)
 // NOTE (owner canon 2026-10-19): Tekken's Jin = DEMONIO in Western Heart. The 'jin' moveset family is now 'demonio'.
@@ -4943,6 +4944,21 @@ export class Fighter {
           : (this._kdFaceDown ? ['FDFT', 'FUFT'] : ['FUFT', 'FDFT']);
         const gs = order.find((g) => this._hasGroundMoves(g));
         if (gs) { this.stance = gs; this.stanceT = 0.6; }
+        // Tekken tech/wakeup (Dec 28): no ground-stance moves for this
+        // fall -> the stick held as the knockdown ends picks the rise:
+        // hold b = back roll, u/d = side roll, neutral = stand. Rolls
+        // carry strike invuln while rolling; a buffered limb press
+        // still fires as the rising attack through the normal buffer.
+        if (!gs && !this.brawler) {
+          const w = wakeupForStick(this._stickDir);
+          this._wakeupOption = w.option;
+          if (w.option !== 'stand') {
+            this.vx = this.facing * w.dx * 5.5; // ground friction decays this to ~0.65 m of roll travel
+            this.vz = w.dz * 5.5;
+            this.invuln = Math.max(this.invuln, w.invulnSec);
+            this._techCount = (this._techCount || 0) + 1;
+          }
+        }
         this._kdHeadTowards = false; this._kdFaceDown = false;
       } break;
       // GAP-FILL LANE 1: wall splat sticks the victim to the
