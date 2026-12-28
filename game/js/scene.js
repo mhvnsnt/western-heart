@@ -102,6 +102,8 @@ export class Arena {
         if (this._stage.skyTex) this._stage.skyTex.dispose();
       }
       this._stage = built;
+      if (this._roundEvolution && built.setRoundEvolution)
+        built.setRoundEvolution(this._roundEvolution);
       this._nearClipOn = false;
       this._occluders = [];
       this._cageWalls = [];
@@ -139,6 +141,14 @@ export class Arena {
   }
 
   get stageDef() { return this._stage ? this._stage.def : getStage('shrine'); }
+
+  /* Round evolution (arena-evolution.js): Game._startRound calls this
+     every round; stored so a stage swap mid-match re-applies it. */
+  setRoundEvolution(round) {
+    this._roundEvolution = round;
+    return this._stage && this._stage.setRoundEvolution
+      ? this._stage.setRoundEvolution(round) : null;
+  }
 
   shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag * shakeScale(this.shakeLevel || 'low')); this._shakeT = Math.max(this._shakeT, dur); }
 

@@ -447,6 +447,7 @@ export class Game {
     if (this.soulurge) this.soulurge.resetRound();
     if (this.xray) this.xray.cancel();
     if (this.stageBreaks) this.stageBreaks.syncRound();
+    if (this.arena && this.arena.setRoundEvolution) this.arena.setRoundEvolution(this.round);
     // LAG FIX (owner 2026-11-11): compile, in the round intro, every shader the first hit would otherwise compile
     // mid-fight (measured: hit-effect sprites, the fighters' swing trails, the stage-break overlays), for the
     // composer target the fight is drawn into (scene.js compileFor). A failure only skips the optimisation.
