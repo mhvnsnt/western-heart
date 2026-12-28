@@ -30,7 +30,8 @@ import { audio } from './audio.js';
 import { feedT7GraphInput } from './t7-graph-input.js'; // its tekkenDirOf is this file's _tekkenDir (same body, test-checked)
 import { voice } from './voice.js';
 import { announcer } from './announcer.js'; // owner announcer pack 2026-12-21 (CvS2 model)
-import { WrestlingMatch, poseForKind } from './wrestling-systems.js'; // owner item 4: pin/submission/rope-break + cover/lock poses + count-out (2026-12-21)
+import { WrestlingMatch, poseForKind } from './wrestling-systems.js';
+import { fieldEnabled, WEAPON_ANNOUNCER_SLOTS } from './weapons-inferno-field.js'; // weapons/Inferno fielded Dec 27: real props, Tekken 1/2/3/4 // owner item 4: pin/submission/rope-break + cover/lock poses + count-out (2026-12-21)
 import { music } from './music.js';
 import { getStage } from './stages.js';
 import { applyFighterProfile } from './customization-consumer.js';
@@ -357,6 +358,17 @@ export class Game {
     // Stage content streams in (Tekken retro OBJs fetch async); the fight
     // intro runs on the base arena while the shell loads.
     this.arena.setStage(stage.id);
+    // Weapons/Inferno fielded (Dec 27): opt-in match types only —
+    // wrestling rules, Inferno arena, ?weapons=1 / ?inferno=1.
+    // Normal Tekken match untouched; Tekken intro/crowd unchanged.
+    this._whField = null;
+    { const en = fieldEnabled({ opts, stageId: stage.id, wrestlingRules: this.wrestlingRules,
+        search: typeof location !== 'undefined' ? location.search : '' });
+      if (en.weapons) { try {
+        const { fieldWeaponsInferno } = await import('./weapons-inferno-field.js');
+        this._whField = await fieldWeaponsInferno(THREE, this.arena.scene,
+          { half: Math.min(3.95, stage.dims.wallDistance), inferno: en.inferno, base: '' });
+      } catch (e) { console.warn('[WH] weapons/Inferno field failed:', e?.message || e); } } }
     // FIGHTER DEPTH (2026-10-22, worker 34): ki charge, tag relay, cloth/hair,
     // combo trials, ghost AI, replay analysis, stage intros/variants, versus
     // banter, movelist UI, special style, punishment training. Dynamic import
@@ -725,6 +737,7 @@ export class Game {
             if (act === '2+3' && this.p1._urgeOn && !this.p1.systemRowOn('2+3', 'taunt') && this._spiritCheck(this.p1, this.p2)) { rec('spirit'); continue; }
             // SOUL-SYSTEMS: 霊放 Reihou on 1+4 only while the foe is raging.
             if (act === '1+4' && this.soul && this.soul.tryReihou(this.p1, this.p2)) { rec('reihou'); continue; }
+            if (this._whField && this._whField.claimInput(this.p1, this.p2, act, stick)) { rec('weapon'); continue; }
             if (this.p1.tryAttack(act)) { audio.whiff(); rec(act); }
             // A rejected grab shows nothing (owner 2026-11-11: no debug text in fights; the old
             // rejected-grab reason note is gone).
@@ -808,6 +821,13 @@ export class Game {
       // --- Combat resolution ---
       this._resolveCombat(this.p1, this.p2);
       this._resolveCombat(this.p2, this.p1);
+      if (this._whField) for (const ev of this._whField.update(dt, [this.p1, this.p2], performance.now() / 1000)) {
+        const slot = { 'weapon-hit': WEAPON_ANNOUNCER_SLOTS.swingHit, 'table-slam': WEAPON_ANNOUNCER_SLOTS.tableSlam,
+          'thumbtack-slam': WEAPON_ANNOUNCER_SLOTS.thumbtacks, 'inferno-ko': WEAPON_ANNOUNCER_SLOTS.infernoKo,
+          'weapon-break': WEAPON_ANNOUNCER_SLOTS.weaponBreak }[ev.kind];
+        if (slot) announcer.trigger(slot, { priority: ev.kind === 'inferno-ko' ? 100 : 60 });
+        if (ev.damage) { this.ui.updateHP(this.p1, this.p2); audio.grunt(0.9); }
+      }
       if (this.rage) { this.rage.update(this.p1); this.rage.update(this.p2); }
       // MUSIC (2026-10-24): low-HP intensity lift, edge-triggered so the
       // ramp is not re-scheduled every frame (Tekken final-stretch lift).
