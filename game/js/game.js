@@ -363,16 +363,20 @@ export class Game {
     // Stage content streams in (Tekken retro OBJs fetch async); the fight
     // intro runs on the base arena while the shell loads.
     this.arena.setStage(stage.id);
-    // Weapons/Inferno fielded (Dec 27): opt-in match types only —
-    // wrestling rules, Inferno arena, ?weapons=1 / ?inferno=1.
-    // Normal Tekken match untouched; Tekken intro/crowd unchanged.
+    // Weapons core Tekken territory, stage-based availability
+    // (owner Dec 27): wrestling ring arenas (under-ring/apron),
+    // backstage brawl arenas (floor props), cage (selected inside
+    // + bring more in), Inferno specialty arena. Other arenas
+    // none yet. Core fighters/movesets/inputs untouched; Tekken
+    // intro/crowd unchanged.
     this._whField = null;
-    { const en = fieldEnabled({ opts, stageId: stage.id, wrestlingRules: this.wrestlingRules,
+    { const en = fieldEnabled({ opts, stage, stageId: stage.id, wrestlingRules: this.wrestlingRules,
         search: typeof location !== 'undefined' ? location.search : '' });
       if (en.weapons) { try {
         const { fieldWeaponsInferno } = await import('./weapons-inferno-field.js');
         this._whField = await fieldWeaponsInferno(THREE, this.arena.scene,
-          { half: Math.min(3.95, stage.dims.wallDistance), inferno: en.inferno, base: '' });
+          { half: stage.dims.wallDistance, inferno: en.inferno, base: '',
+            mode: en.mode, props: en.props, cageInside: en.cageInside });
       } catch (e) { console.warn('[WH] weapons/Inferno field failed:', e?.message || e); } } }
     // FIGHTER DEPTH (2026-10-22, worker 34): ki charge, tag relay, cloth/hair,
     // combo trials, ghost AI, replay analysis, stage intros/variants, versus
