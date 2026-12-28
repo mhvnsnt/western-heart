@@ -1,6 +1,6 @@
 import assert from 'node:assert';
-import { PROP_DEFS, PROP_IDS, fieldEnabled, createFieldState, fieldInput, stepField, infernoHeights, WEAPON_ANNOUNCER_SLOTS } from '../js/weapons-inferno-field.js';
-import { PRESENTATION_SCOPE } from '../js/tekken-presentation.js';
+import { PROP_DEFS, PROP_IDS, fieldEnabled, createFieldState, fieldInput, stepField, infernoHeights, WEAPON_ANNOUNCER_SLOTS } from '../game/js/weapons-inferno-field.js';
+import { PRESENTATION_SCOPE } from '../game/js/tekken-presentation.js';
 
 const F = (x, z = 0, facing = 1) => ({ root: { position: { x, y: 0, z } }, hp: 200, maxHp: 200, facing, state: 'idle', vx: 0 });
 assert.deepEqual([...PROP_IDS].sort(), ['bat', 'chair', 'kendo', 'ladder', 'sledgehammer', 'table', 'thumbtacks']);
