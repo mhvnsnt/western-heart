@@ -1,0 +1,886 @@
+{
+ "base_r6": {
+  "label": "r6-base",
+  "verts": 989472,
+  "tris": 1884535,
+  "joints": 53,
+  "anims": [
+   "Idle_r4_grounded",
+   "R4_limb_test",
+   "Stance_T7_Heihachi_He_sKAM00"
+  ],
+  "materials": 1,
+  "weights": {
+   "sum_min": 1.0,
+   "sum_max": 1.0,
+   "sum_dev_gt_1e-3": 0,
+   "zero_weight_slots": 746668,
+   "tiny_lt_0.01_nonzero": 500351,
+   "verts_tiny": 346699,
+   "max_weight_lt_0.5": 275080,
+   "dup_joint_in_vert": 0,
+   "joint_idx_oob": 0
+  },
+  "weight_bleed_gt15pct": {
+   "arm-head_gt15pct": 225,
+   "arm-torso_gt15pct": 52113,
+   "arm-finger_gt15pct": 13108,
+   "leg-torso_gt15pct": 382422,
+   "leg-tail_gt15pct": 354,
+   "head-torso_gt15pct": 53764,
+   "tail-torso_gt15pct": 16342
+  },
+  "topology": {
+   "degenerate_area_lt_1e-10": 10575,
+   "area_p1": 2.953734111035358e-07,
+   "boundary_edges": 92955,
+   "nonmanifold_edges_gt2": 0,
+   "edges": 2873280,
+   "isolated_verts": 0,
+   "normal_len_dev_gt_1e-3": 0,
+   "uv_outside_0_1": 0,
+   "nan_pos": 0
+  },
+  "seams_coincident": {
+   "dup_groups": 49381,
+   "dup_verts": 101131,
+   "groups_weight_L1_gt_0.1": 8248,
+   "gt_0.5": 474,
+   "max_L1": 1.02
+  },
+  "channels": {
+   "Idle_r4_grounded": {
+    "max_frame_step_deg": 2.645,
+    "joint": "LeftHandMiddle2",
+    "frame": 17,
+    "quat_norm_bad": 0
+   },
+   "R4_limb_test": {
+    "max_frame_step_deg": 55.0,
+    "joint": "LeftArm",
+    "frame": 0,
+    "quat_norm_bad": 0
+   },
+   "Stance_T7_Heihachi_He_sKAM00": {
+    "max_frame_step_deg": 3.058,
+    "joint": "LeftForeArm",
+    "frame": 81,
+    "quat_norm_bad": 0
+   }
+  },
+  "capsule_radii": {
+   "torso": 0.168,
+   "arm": 0.0546,
+   "head": 0.1092,
+   "thigh": 0.084
+  },
+  "capsule_clearance_worst_m": {
+   "Leftupper-torso": [
+    0.0286,
+    84
+   ],
+   "Leftfore-torso": [
+    0.154,
+    86
+   ],
+   "LeftHand-head": [
+    0.4962,
+    88
+   ],
+   "Rightupper-torso": [
+    -0.0422,
+    86
+   ],
+   "Rightfore-torso": [
+    0.0259,
+    83
+   ],
+   "RightHand-head": [
+    0.3391,
+    88
+   ],
+   "thigh-thigh": [
+    0.0276,
+    0
+   ]
+  },
+  "clips": {
+   "Stance_T7_Heihachi_He_sKAM00": {
+    "frames": 90,
+    "mid": 45,
+    "strain_mid": {
+     "all": {
+      "p95": 1.4466,
+      "p99": 2.969,
+      "frac_gt_1p5": 0.0456,
+      "frac_gt_2": 0.0238
+     },
+     "hair": {
+      "p95": 1.4312,
+      "p99": 3.028,
+      "frac_gt_1p5": 0.0448,
+      "frac_gt_2": 0.0243
+     },
+     "hair_boundary": {
+      "p95": 1.555,
+      "p99": 3.332,
+      "frac_gt_1p5": 0.0547,
+      "frac_gt_2": 0.0286
+     },
+     "nonhair": {
+      "p95": 1.4432,
+      "p99": 2.925,
+      "frac_gt_1p5": 0.0452,
+      "frac_gt_2": 0.0234
+     }
+    },
+    "ymin_mid": -0.0001,
+    "hair_ymin_mid": 0.0052,
+    "ymin_sampled_range": [
+     -0.0004,
+     -0.0
+    ],
+    "hair_ymin_sampled_min": -0.0004,
+    "bbox_mid": [
+     [
+      -0.689,
+      -0.0,
+      -0.578
+     ],
+     [
+      0.706,
+      1.581,
+      0.408
+     ]
+    ],
+    "joints_mid": {
+     "Hips": [
+      0.011,
+      0.884,
+      -0.002
+     ],
+     "Spine2": [
+      -0.026,
+      1.213,
+      -0.034
+     ],
+     "Head": [
+      -0.033,
+      1.389,
+      -0.035
+     ],
+     "LeftArm": [
+      0.153,
+      1.012,
+      -0.15
+     ],
+     "LeftForeArm": [
+      0.279,
+      0.935,
+      -0.3
+     ],
+     "LeftHand": [
+      0.478,
+      0.993,
+      -0.334
+     ],
+     "RightArm": [
+      -0.15,
+      0.996,
+      0.104
+     ],
+     "RightForeArm": [
+      -0.025,
+      0.938,
+      0.263
+     ],
+     "RightHand": [
+      0.179,
+      0.963,
+      0.219
+     ],
+     "LeftFoot": [
+      0.506,
+      0.13,
+      -0.166
+     ],
+     "RightFoot": [
+      -0.4,
+      0.142,
+      0.042
+     ]
+    },
+    "head_fwd": [
+     0.031,
+     -0.06,
+     -0.998
+    ],
+    "head_yaw_deg_from_+Z": 178.2,
+    "head_pitch_deg": -3.4,
+    "hand_heights_m": [
+     0.993,
+     0.963
+    ],
+    "hand_fwd_m": [
+     0.467,
+     0.168
+    ],
+    "foot_stagger_x_m": 0.906,
+    "mesh_clearance_vs_torso_f45": {
+     "RightUpper": {
+      "verts": 11329,
+      "min_m": 0.0005,
+      "p1_m": 0.0028,
+      "frac_lt_5mm": 0.0286
+     },
+     "RightFore": {
+      "verts": 7418,
+      "min_m": 0.0775,
+      "p1_m": 0.0794,
+      "frac_lt_5mm": 0.0
+     },
+     "RightHand": {
+      "verts": 8165,
+      "min_m": 0.1216,
+      "p1_m": 0.1251,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftUpper": {
+      "verts": 11203,
+      "min_m": 0.04,
+      "p1_m": 0.046,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftFore": {
+      "verts": 6827,
+      "min_m": 0.1528,
+      "p1_m": 0.1653,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftHand": {
+      "verts": 8356,
+      "min_m": 0.33,
+      "p1_m": 0.3407,
+      "frac_lt_5mm": 0.0
+     }
+    },
+    "mesh_clearance_vs_torso_f86": {
+     "RightUpper": {
+      "verts": 11329,
+      "min_m": 0.0005,
+      "p1_m": 0.0023,
+      "frac_lt_5mm": 0.0312
+     },
+     "RightFore": {
+      "verts": 7418,
+      "min_m": 0.079,
+      "p1_m": 0.082,
+      "frac_lt_5mm": 0.0
+     },
+     "RightHand": {
+      "verts": 8165,
+      "min_m": 0.0885,
+      "p1_m": 0.0909,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftUpper": {
+      "verts": 11203,
+      "min_m": 0.0069,
+      "p1_m": 0.0174,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftFore": {
+      "verts": 6827,
+      "min_m": 0.0806,
+      "p1_m": 0.0922,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftHand": {
+      "verts": 8356,
+      "min_m": 0.2786,
+      "p1_m": 0.2977,
+      "frac_lt_5mm": 0.0
+     }
+    }
+   },
+   "Idle_r4_grounded": {
+    "frames": 48,
+    "mid": 24,
+    "strain_mid": {
+     "all": {
+      "p95": 1.3458,
+      "p99": 2.566,
+      "frac_gt_1p5": 0.0372,
+      "frac_gt_2": 0.0187
+     },
+     "hair": {
+      "p95": 1.3471,
+      "p99": 2.712,
+      "frac_gt_1p5": 0.0392,
+      "frac_gt_2": 0.0213
+     },
+     "hair_boundary": {
+      "p95": 1.4066,
+      "p99": 3.089,
+      "frac_gt_1p5": 0.0437,
+      "frac_gt_2": 0.026
+     },
+     "nonhair": {
+      "p95": 1.3423,
+      "p99": 2.489,
+      "frac_gt_1p5": 0.0362,
+      "frac_gt_2": 0.0175
+     }
+    },
+    "ymin_mid": 0.0001,
+    "hair_ymin_mid": 0.1484,
+    "ymin_sampled_range": [
+     -0.0004,
+     0.0004
+    ],
+    "hair_ymin_sampled_min": 0.1485,
+    "bbox_mid": [
+     [
+      -0.694,
+      0.0,
+      -0.656
+     ],
+     [
+      0.578,
+      1.697,
+      0.389
+     ]
+    ]
+   },
+   "R4_limb_test": {
+    "frames": 2,
+    "mid": 1,
+    "strain_mid": {
+     "all": {
+      "p95": 1.1578,
+      "p99": 2.104,
+      "frac_gt_1p5": 0.0219,
+      "frac_gt_2": 0.0112
+     },
+     "hair": {
+      "p95": 1.0907,
+      "p99": 2.572,
+      "frac_gt_1p5": 0.026,
+      "frac_gt_2": 0.0159
+     },
+     "hair_boundary": {
+      "p95": 1.192,
+      "p99": 3.208,
+      "frac_gt_1p5": 0.0336,
+      "frac_gt_2": 0.0216
+     },
+     "nonhair": {
+      "p95": 1.166,
+      "p99": 1.929,
+      "frac_gt_1p5": 0.0199,
+      "frac_gt_2": 0.0091
+     }
+    },
+    "ymin_mid": -0.0034,
+    "hair_ymin_mid": 0.2396,
+    "ymin_sampled_range": [
+     -0.0031,
+     -0.0
+    ],
+    "hair_ymin_sampled_min": 0.2138,
+    "bbox_mid": [
+     [
+      -0.457,
+      -0.003,
+      -0.679
+     ],
+     [
+      0.453,
+      1.75,
+      0.658
+     ]
+    ]
+   }
+  },
+  "hair": {
+   "verts": 225538
+  }
+ },
+ "combined": {
+  "label": "clean80",
+  "verts": 989472,
+  "tris": 1884535,
+  "joints": 53,
+  "anims": [
+   "Idle_r4_grounded",
+   "R4_limb_test",
+   "Stance_T7_Heihachi_He_sKAM00"
+  ],
+  "materials": 1,
+  "weights": {
+   "sum_min": 1.0,
+   "sum_max": 1.0,
+   "sum_dev_gt_1e-3": 0,
+   "zero_weight_slots": 716655,
+   "tiny_lt_0.01_nonzero": 529021,
+   "verts_tiny": 357719,
+   "max_weight_lt_0.5": 275219,
+   "dup_joint_in_vert": 0,
+   "joint_idx_oob": 0
+  },
+  "weight_bleed_gt15pct": {
+   "arm-head_gt15pct": 196,
+   "arm-torso_gt15pct": 51823,
+   "arm-finger_gt15pct": 13108,
+   "leg-torso_gt15pct": 382474,
+   "leg-tail_gt15pct": 354,
+   "head-torso_gt15pct": 53800,
+   "tail-torso_gt15pct": 16342
+  },
+  "topology": {
+   "degenerate_area_lt_1e-10": 10575,
+   "area_p1": 2.953734111035358e-07,
+   "boundary_edges": 92955,
+   "nonmanifold_edges_gt2": 0,
+   "edges": 2873280,
+   "isolated_verts": 0,
+   "normal_len_dev_gt_1e-3": 0,
+   "uv_outside_0_1": 0,
+   "nan_pos": 0
+  },
+  "seams_coincident": {
+   "dup_groups": 49381,
+   "dup_verts": 101131,
+   "groups_weight_L1_gt_0.1": 8343,
+   "gt_0.5": 476,
+   "max_L1": 1.0253
+  },
+  "channels": {
+   "Idle_r4_grounded": {
+    "max_frame_step_deg": 2.645,
+    "joint": "LeftHandMiddle2",
+    "frame": 17,
+    "quat_norm_bad": 0
+   },
+   "R4_limb_test": {
+    "max_frame_step_deg": 55.0,
+    "joint": "LeftArm",
+    "frame": 0,
+    "quat_norm_bad": 0
+   },
+   "Stance_T7_Heihachi_He_sKAM00": {
+    "max_frame_step_deg": 2.964,
+    "joint": "LeftForeArm",
+    "frame": 81,
+    "quat_norm_bad": 0
+   }
+  },
+  "capsule_radii": {
+   "torso": 0.168,
+   "arm": 0.0546,
+   "head": 0.1092,
+   "thigh": 0.084
+  },
+  "capsule_clearance_worst_m": {
+   "Leftupper-torso": [
+    0.035,
+    85
+   ],
+   "Leftfore-torso": [
+    0.1703,
+    85
+   ],
+   "LeftHand-head": [
+    0.3822,
+    89
+   ],
+   "Rightupper-torso": [
+    -0.0391,
+    86
+   ],
+   "Rightfore-torso": [
+    0.0324,
+    84
+   ],
+   "RightHand-head": [
+    0.3431,
+    88
+   ],
+   "thigh-thigh": [
+    0.0276,
+    0
+   ]
+  },
+  "clips": {
+   "Stance_T7_Heihachi_He_sKAM00": {
+    "frames": 90,
+    "mid": 45,
+    "strain_mid": {
+     "all": {
+      "p95": 1.4448,
+      "p99": 2.948,
+      "frac_gt_1p5": 0.0454,
+      "frac_gt_2": 0.0236
+     },
+     "hair": {
+      "p95": 1.4166,
+      "p99": 2.918,
+      "frac_gt_1p5": 0.0433,
+      "frac_gt_2": 0.023
+     },
+     "hair_boundary": {
+      "p95": 1.557,
+      "p99": 3.347,
+      "frac_gt_1p5": 0.0547,
+      "frac_gt_2": 0.0288
+     },
+     "nonhair": {
+      "p95": 1.4451,
+      "p99": 2.93,
+      "frac_gt_1p5": 0.0453,
+      "frac_gt_2": 0.0235
+     }
+    },
+    "ymin_mid": -0.0001,
+    "hair_ymin_mid": 0.0052,
+    "ymin_sampled_range": [
+     -0.0004,
+     -0.0
+    ],
+    "hair_ymin_sampled_min": -0.0004,
+    "bbox_mid": [
+     [
+      -0.689,
+      -0.0,
+      -0.578
+     ],
+     [
+      0.706,
+      1.576,
+      0.408
+     ]
+    ],
+    "joints_mid": {
+     "Hips": [
+      0.011,
+      0.884,
+      -0.002
+     ],
+     "Spine2": [
+      -0.026,
+      1.213,
+      -0.034
+     ],
+     "Head": [
+      -0.033,
+      1.389,
+      -0.035
+     ],
+     "LeftArm": [
+      0.153,
+      1.012,
+      -0.15
+     ],
+     "LeftForeArm": [
+      0.303,
+      0.995,
+      -0.297
+     ],
+     "LeftHand": [
+      0.456,
+      1.137,
+      -0.271
+     ],
+     "RightArm": [
+      -0.15,
+      0.996,
+      0.104
+     ],
+     "RightForeArm": [
+      -0.031,
+      0.943,
+      0.27
+     ],
+     "RightHand": [
+      0.174,
+      0.962,
+      0.231
+     ],
+     "LeftFoot": [
+      0.506,
+      0.13,
+      -0.166
+     ],
+     "RightFoot": [
+      -0.4,
+      0.142,
+      0.042
+     ]
+    },
+    "head_fwd": [
+     0.999,
+     -0.031,
+     0.044
+    ],
+    "head_yaw_deg_from_+Z": 87.5,
+    "head_pitch_deg": -1.8,
+    "hand_heights_m": [
+     1.137,
+     0.962
+    ],
+    "hand_fwd_m": [
+     0.444,
+     0.163
+    ],
+    "foot_stagger_x_m": 0.906,
+    "mesh_clearance_vs_torso_f45": {
+     "RightUpper": {
+      "verts": 11329,
+      "min_m": 0.0003,
+      "p1_m": 0.0025,
+      "frac_lt_5mm": 0.0289
+     },
+     "RightFore": {
+      "verts": 7418,
+      "min_m": 0.0846,
+      "p1_m": 0.0866,
+      "frac_lt_5mm": 0.0
+     },
+     "RightHand": {
+      "verts": 8165,
+      "min_m": 0.1268,
+      "p1_m": 0.129,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftUpper": {
+      "verts": 11203,
+      "min_m": 0.0476,
+      "p1_m": 0.0542,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftFore": {
+      "verts": 6827,
+      "min_m": 0.1901,
+      "p1_m": 0.194,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftHand": {
+      "verts": 8356,
+      "min_m": 0.2888,
+      "p1_m": 0.2975,
+      "frac_lt_5mm": 0.0
+     }
+    },
+    "mesh_clearance_vs_torso_f86": {
+     "RightUpper": {
+      "verts": 11329,
+      "min_m": 0.0006,
+      "p1_m": 0.0025,
+      "frac_lt_5mm": 0.0279
+     },
+     "RightFore": {
+      "verts": 7418,
+      "min_m": 0.0834,
+      "p1_m": 0.0865,
+      "frac_lt_5mm": 0.0
+     },
+     "RightHand": {
+      "verts": 8165,
+      "min_m": 0.0898,
+      "p1_m": 0.092,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftUpper": {
+      "verts": 11203,
+      "min_m": 0.0317,
+      "p1_m": 0.0363,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftFore": {
+      "verts": 6827,
+      "min_m": 0.1493,
+      "p1_m": 0.1587,
+      "frac_lt_5mm": 0.0
+     },
+     "LeftHand": {
+      "verts": 8356,
+      "min_m": 0.2649,
+      "p1_m": 0.2736,
+      "frac_lt_5mm": 0.0
+     }
+    }
+   },
+   "Idle_r4_grounded": {
+    "frames": 48,
+    "mid": 24,
+    "strain_mid": {
+     "all": {
+      "p95": 1.3447,
+      "p99": 2.53,
+      "frac_gt_1p5": 0.037,
+      "frac_gt_2": 0.0183
+     },
+     "hair": {
+      "p95": 1.3408,
+      "p99": 2.545,
+      "frac_gt_1p5": 0.0381,
+      "frac_gt_2": 0.0191
+     },
+     "hair_boundary": {
+      "p95": 1.4066,
+      "p99": 3.089,
+      "frac_gt_1p5": 0.0437,
+      "frac_gt_2": 0.026
+     },
+     "nonhair": {
+      "p95": 1.3423,
+      "p99": 2.489,
+      "frac_gt_1p5": 0.0362,
+      "frac_gt_2": 0.0175
+     }
+    },
+    "ymin_mid": 0.0001,
+    "hair_ymin_mid": 0.1484,
+    "ymin_sampled_range": [
+     -0.0004,
+     0.0004
+    ],
+    "hair_ymin_sampled_min": 0.1485,
+    "bbox_mid": [
+     [
+      -0.694,
+      0.0,
+      -0.655
+     ],
+     [
+      0.578,
+      1.697,
+      0.389
+     ]
+    ]
+   },
+   "R4_limb_test": {
+    "frames": 2,
+    "mid": 1,
+    "strain_mid": {
+     "all": {
+      "p95": 1.1589,
+      "p99": 2.1,
+      "frac_gt_1p5": 0.0219,
+      "frac_gt_2": 0.0112
+     },
+     "hair": {
+      "p95": 1.102,
+      "p99": 2.513,
+      "frac_gt_1p5": 0.0262,
+      "frac_gt_2": 0.0158
+     },
+     "hair_boundary": {
+      "p95": 1.192,
+      "p99": 3.208,
+      "frac_gt_1p5": 0.0336,
+      "frac_gt_2": 0.0216
+     },
+     "nonhair": {
+      "p95": 1.166,
+      "p99": 1.929,
+      "frac_gt_1p5": 0.0199,
+      "frac_gt_2": 0.0091
+     }
+    },
+    "ymin_mid": -0.0034,
+    "hair_ymin_mid": 0.2396,
+    "ymin_sampled_range": [
+     -0.0031,
+     -0.0
+    ],
+    "hair_ymin_sampled_min": 0.2138,
+    "bbox_mid": [
+     [
+      -0.457,
+      -0.003,
+      -0.679
+     ],
+     [
+      0.453,
+      1.75,
+      0.658
+     ]
+    ]
+   }
+  },
+  "hair": {
+   "verts": 225538
+  }
+ },
+ "build": {
+  "plain": "/home/hatch/workspace/western-heart/diablo-clean80/work/diablo-clean80.plain.glb",
+  "sha256": "52b9f002598471028f74647be499ca657c1c7cb14f8e5d45ab72d8f7ad695303",
+  "bytes": 169578164,
+  "guard_delta_deg": {
+   "LeftArm": 17.85,
+   "LeftForeArm": 14.37,
+   "RightArm": 3.13,
+   "RightForeArm": 0.99
+  },
+  "head_delta_deg": 9.62,
+  "targets": {
+   "LeftHand": [
+    0.46,
+    1.141,
+    -0.27
+   ],
+   "LeftForeArm": [
+    0.3,
+    0.99,
+    -0.3
+   ],
+   "RightHand": [
+    0.18,
+    0.963,
+    0.23
+   ],
+   "RightForeArm": [
+    -0.01,
+    0.93,
+    0.31
+   ]
+  },
+  "clearance_final": {
+   "Leftupper-torso": [
+    0.035,
+    85
+   ],
+   "Leftfore-torso": [
+    0.1703,
+    85
+   ],
+   "LeftHand-head": [
+    0.3822,
+    89
+   ],
+   "Rightupper-torso": [
+    -0.0391,
+    86
+   ],
+   "Rightfore-torso": [
+    0.0324,
+    84
+   ],
+   "RightHand-head": [
+    0.3431,
+    88
+   ],
+   "thigh-thigh": [
+    0.0276,
+    0
+   ]
+  }
+ },
+ "rejected_measured": {
+  "seam_harmonisation_L1_gt_0.1": "stance strain p95 1.443->1.546 (hair strand contacts, not UV seams)",
+  "tiny_weight_prune_lt_0.01": "stance p95 ->1.460",
+  "full_ccd_resolve": "lead hand 1.137->1.037m"
+ },
+ "signed": "\u2014 Muse Cape"
+}

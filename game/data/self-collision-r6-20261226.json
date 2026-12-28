@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-26",
+ "method": "capsule self-collision (torso/head/arm/thigh radii from bind shoulder width) + CCD guard-target/elbow-pole IK baked into stance clip channels; arm<->leg skin-weight bleed cleanup; geometry/topology/UV/texture untouched",
+ "fighters": {
+  "diablo": {
+   "clip": "Stance_T7_Heihachi_He_sKAM00",
+   "frames": 90,
+   "clearance_before_m": {
+    "Rightupper-torso": -0.0597,
+    "Rightfore-torso": -0.0843
+   },
+   "clearance_after_m": {
+    "Rightfore-torso": 0.0259,
+    "Leftfore-torso": 0.154,
+    "Rightupper-torso_worst_frame86": -0.0422
+   },
+   "rear_hand_mid": {
+    "fwd_m_before": 0.061,
+    "fwd_m_after": 0.168,
+    "height_m_before": 0.804,
+    "height_m_after": 0.963
+   },
+   "bleed_verts_cleaned": 0,
+   "glb_bytes": 27178072,
+   "glb_sha256": "b51925fb1a9190d21e946b91817126b3e8ef127198907d795ca0baaafb0d8b57"
+  },
+  "charger": {
+   "clip": "Stance_T7_Bryan_Bx_sKAM00",
+   "frames": 80,
+   "clearance_before_m": {
+    "Rightfore-torso": -0.0404
+   },
+   "clearance_after_m": {
+    "Rightfore-torso": 0.1549,
+    "Rightupper-torso": 0.0471,
+    "Leftupper-torso": 0.071
+   },
+   "rear_hand_mid": {
+    "fwd_m_before": 0.04,
+    "fwd_m_after": 0.165,
+    "height_m_before": 0.945,
+    "height_m_after": 1.015
+   },
+   "bleed_verts_cleaned": 0,
+   "glb_bytes": 37040456,
+   "glb_sha256": "6a3aeca6d3e5ea224afd58da6b59aef08f1c4f8c153612b99f3810c1bd4c16ce"
+  },
+  "dorowani": {
+   "clip": "CMU135_04_boxing_r5_delta_retarget",
+   "frames": 72,
+   "clearance_before_m": {
+    "Leftfore-torso": 0.002,
+    "Leftupper-torso": 0.024
+   },
+   "clearance_after_m": {
+    "Leftfore-torso": 0.0768,
+    "Leftupper-torso": 0.0813,
+    "Rightupper-torso": 0.0856
+   },
+   "bleed_verts_cleaned": 525,
+   "glb_bytes": 40682128,
+   "glb_sha256": "219be64fd2d117ef06b9f1bd650e05abdabac22d90267748ea298225835693a6"
+  }
+ },
+ "honest": "Blender Cycles software proof, not in-engine; dynamic-clean stays 19/83; Diablo worst-frame upper-arm capsule -0.042m is proximal shoulder segment inside torso radius, visually outside body in f86 proof; owner eye verdict + in-engine capture owed"
+}

@@ -1,0 +1,60 @@
+
+diablo r2 verts=989472 joints=53 IBMspread=9.46e-08 wsumerr=1.56e-07 zeromass=0 coreZero=[]
+  idx=7050836fb726 uv=d072127c970c pos=73228969522b normal=745e0f22ddba tangent=False mats=1 imgs=3 anims=['Idle_r2_segment_retarget', 'R2_limb_test']
+  hairBack x<-0.14,y>0.7 n=147204: Hips 86.7%, Spine2 5.0%, Spine 4.5%, Head 1.5%, LeftArm 0.7%, RightArm 0.6%
+  shoulderL n=3780: LeftShoulder 83.1%, Spine2 7.8%, Spine 6.5%, LeftArm 2.6%
+  armL n=24773: LeftArm 39.0%, LeftHand 33.4%, LeftForeArm 27.6%
+  pantsR n=265221: Hips 71.0%, RightLeg 28.4%, RightFoot 0.4%, RightToeBase 0.3%
+  feet n=55488: RightFoot 33.4%, LeftFoot 32.8%, RightToeBase 17.2%, LeftToeBase 16.6%
+  sideBleed armL->Right=0.0000 pantsR->Left=0.0000
+  grounding footYmin per-frame: min=0.069 median=0.071 max=0.073 f0=0.073
+  anim f0 Hips[ 0.01  1.06 -0.  ] LHand[ 0.16  0.89 -0.3 ] RHand[-0.22  0.91  0.26] LFoot[ 0.31  0.2  -0.08] RFoot[-0.28  0.19  0.07] Head[ 0.05  1.56 -0.01]
+  anim f24 Hips[ 0.01  1.06 -0.  ] LHand[ 0.17  0.91 -0.31] RHand[-0.21  0.91  0.26] LFoot[ 0.3   0.2  -0.08] RFoot[-0.29  0.19  0.07] Head[ 0.04  1.56 -0.01]
+  anim f47 Hips[ 0.01  1.06 -0.  ] LHand[ 0.16  0.89 -0.3 ] RHand[-0.22  0.91  0.26] LFoot[ 0.31  0.2  -0.08] RFoot[-0.28  0.19  0.07] Head[ 0.05  1.56 -0.01]
+  strain midframe median=0.991 p95=1.345 p99=4.768 frac>1.5=0.0388 posedYmin=0.070 NaN=0
+
+diablo r3 verts=989472 joints=53 IBMspread=9.46e-08 wsumerr=1.46e-07 zeromass=0 coreZero=[]
+  idx=7050836fb726 uv=d072127c970c pos=73228969522b normal=745e0f22ddba tangent=False mats=1 imgs=3 anims=['Idle_r3_grounded', 'R3_limb_test']
+  hairBack x<-0.14,y>0.7 n=147204: Hips 69.6%, Spine 13.6%, Spine2 7.1%, Spine1 5.9%, LeftUpLeg 1.9%, RightUpLeg 1.8%
+  shoulderL n=3780: Spine2 100.0%
+  armL n=24773: LeftArm 39.0%, LeftHand 33.4%, LeftForeArm 27.6%
+  pantsR n=265221: Hips 45.6%, RightLeg 34.6%, RightUpLeg 19.0%, RightFoot 0.4%, RightToeBase 0.3%
+  feet n=55488: RightFoot 33.4%, LeftFoot 32.8%, RightToeBase 17.2%, LeftToeBase 16.6%
+  sideBleed armL->Right=0.0000 pantsR->Left=0.0000
+  grounding footYmin per-frame: min=-0.000 median=-0.000 max=0.000 f0=0.000
+  anim f0 Hips[ 0.01  0.99 -0.  ] LHand[ 0.16  0.82 -0.3 ] RHand[-0.22  0.84  0.26] LFoot[ 0.31  0.13 -0.08] RFoot[-0.28  0.12  0.07] Head[ 0.05  1.49 -0.01]
+  anim f24 Hips[ 0.01  0.99 -0.  ] LHand[ 0.17  0.84 -0.31] RHand[-0.21  0.84  0.26] LFoot[ 0.3   0.13 -0.08] RFoot[-0.29  0.12  0.07] Head[ 0.04  1.49 -0.01]
+  anim f47 Hips[ 0.01  0.99 -0.  ] LHand[ 0.16  0.82 -0.3 ] RHand[-0.22  0.84  0.26] LFoot[ 0.31  0.13 -0.08] RFoot[-0.28  0.12  0.07] Head[ 0.05  1.49 -0.01]
+  strain midframe median=0.993 p95=1.506 p99=5.262 frac>1.5=0.0504 posedYmin=0.000 NaN=0
+
+dorowani r2 verts=1623482 joints=73 IBMspread=5.55e-08 wsumerr=1.56e-07 zeromass=28 coreZero=[]
+  idx=d5336fa59b77 uv=65503170a499 pos=d15be2e5d06e normal=de4013c2ee02 tangent=False mats=1 imgs=3 anims=['CMU135_04_boxing_r2_segment_retarget', 'R2_limb_test']
+  head y>0.92,|x|<0.3 n=658504: Head 56.0%, HeadTop 33.4%, Spine1 3.9%, Spine2 3.0%, RightShoulder 1.8%, LeftShoulder 1.8%
+  fin y>1.15 n=422591: HeadTop 52.1%, Head 47.9%
+  belly n=20584: Hips 97.1%, Spine 1.6%, LeftUpLeg 0.6%, RightUpLeg 0.5%, Spine1 0.2%
+  armL n=76329: LeftForeArm 49.3%, LeftArm 23.6%, LeftHand 23.1%, Spine2 3.2%, LeftHandPalm1 0.5%, LeftHandIndex1 0.3%
+  handL n=36916: LeftForeArm 50.6%, LeftHand 47.7%, LeftHandPalm1 1.1%, LeftHandIndex1 0.6%
+  legL n=114262: LeftUpLeg 39.0%, LeftLeg 35.6%, LeftFoot 24.8%, Hips 0.3%, LeftToeBase 0.2%
+  feet n=138074: RightLeg 24.2%, LeftLeg 23.8%, LeftFoot 20.5%, RightFoot 20.2%, Hips 11.1%, LeftToeBase 0.2%
+  sideBleed armL->Right=0.0000 legL->Right=0.0000
+  grounding footYmin per-frame: min=0.012 median=0.067 max=0.125 f0=0.045
+  anim f0 Hips[ 0.    0.56 -0.14] LHand[ 0.08  0.8  -0.14] RHand[-0.08  0.62  0.16] LFoot[ 0.2   0.29 -0.15] RFoot[-0.28  0.17  0.01] Head[-0.06  1.06 -0.27]
+  anim f36 Hips[ 0.    0.56 -0.14] LHand[-0.01  0.78  0.  ] RHand[-0.07  0.56  0.  ] LFoot[ 0.31  0.18 -0.08] RFoot[-0.24  0.55 -0.19] Head[-0.13  1.06 -0.08]
+  anim f71 Hips[ 0.    0.56 -0.14] LHand[ 0.04  0.85 -0.09] RHand[ 0.07  0.5  -0.02] LFoot[0.28 0.2  0.07] RFoot[-0.21  0.28 -0.13] Head[-0.13  1.05 -0.24]
+  strain midframe median=0.956 p95=1.677 p99=8.442 frac>1.5=0.0694 posedYmin=0.046 NaN=0
+
+dorowani r3 verts=1623482 joints=73 IBMspread=5.55e-08 wsumerr=1.56e-07 zeromass=28 coreZero=[]
+  idx=d5336fa59b77 uv=65503170a499 pos=d15be2e5d06e normal=176651f42093 tangent=True mats=1 imgs=3 anims=['CMU135_04_boxing_r3_delta_retarget', 'R3_limb_test']
+  head y>0.92,|x|<0.3 n=658504: Head 77.2%, HeadTop 22.6%, LeftShoulder 0.1%, RightShoulder 0.1%
+  fin y>1.15 n=422591: Head 64.8%, HeadTop 35.2%
+  belly n=20584: Hips 57.1%, Spine 39.6%, Spine1 3.3%
+  armL n=76329: LeftForeArm 46.4%, LeftHand 25.5%, LeftArm 23.7%, LeftShoulder 2.5%, Head 0.8%, LeftHandPalm1 0.7%
+  handL n=36916: LeftHand 52.7%, LeftForeArm 45.1%, LeftHandPalm1 1.4%, LeftHandIndex1 0.8%
+  legL n=114262: LeftLeg 35.7%, LeftUpLeg 31.9%, LeftFoot 24.0%, Hips 7.9%, LeftToeBase 0.5%
+  feet n=138074: RightLeg 24.6%, LeftLeg 24.3%, LeftFoot 19.8%, RightFoot 19.8%, Hips 4.8%, LeftUpLeg 3.2%
+  sideBleed armL->Right=0.0000 legL->Right=0.0000
+  grounding footYmin per-frame: min=-0.017 median=0.003 max=0.025 f0=0.001
+  anim f0 Hips[ 0.    0.48 -0.14] LHand[0.27 0.45 0.31] RHand[-0.4   0.49  0.1 ] LFoot[0.09 0.16 0.17] RFoot[-0.17  0.14 -0.29] Head[-0.02  0.99  0.12]
+  anim f36 Hips[ 0.    0.49 -0.14] LHand[0.42 0.58 0.06] RHand[-0.26  0.71  0.19] LFoot[ 0.15  0.12 -0.18] RFoot[-0.07  0.6   0.16] Head[ 0.1   1.02 -0.05]
+  anim f71 Hips[ 0.    0.51 -0.14] LHand[0.36 0.58 0.09] RHand[-0.19  0.57  0.43] LFoot[ 0.17  0.13 -0.34] RFoot[-0.1   0.2   0.15] Head[0.13 1.01 0.11]
+  strain midframe median=1.000 p95=1.300 p99=5.217 frac>1.5=0.0335 posedYmin=-0.008 NaN=0

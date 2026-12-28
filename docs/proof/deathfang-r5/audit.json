@@ -1,0 +1,39 @@
+{
+ "r4": {
+  "radius": 0.01452,
+  "center_z": 0.07,
+  "front_z": 0.0845,
+  "lid_plane_z": 0.067,
+  "proud_mm": 17.5,
+  "iris_dia_mm": 15
+ },
+ "r5": {
+  "radius": 0.0115,
+  "center_z": 0.0585,
+  "front_z": 0.07,
+  "lid_plane_z": 0.067,
+  "proud_mm": 3.0,
+  "iris_dia_mm": 11,
+  "almond_w_mm": 28,
+  "almond_h_mm": 9.6
+ },
+ "RightEye": {
+  "center": [
+   -0.032,
+   1.628,
+   0.0585
+  ],
+  "tris": 6912
+ },
+ "LeftEye": {
+  "center": [
+   0.032,
+   1.628,
+   0.0585
+  ],
+  "tris": 6912
+ },
+ "lid_verts": 512,
+ "blink_max_delta_mm": 9.599999999999831,
+ "out_sha256": "dee3a7565abd71ee8d1c904be58b014a6ceb32aa1163f41b0a0604a8cf1c6595"
+}

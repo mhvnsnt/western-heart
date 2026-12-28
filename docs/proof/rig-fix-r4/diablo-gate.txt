@@ -1,0 +1,88 @@
+
+r3 verts=989472 joints=53 IBMspread=9.46e-08 wsumerr=2.38e-07 zeromass=0 coreZero=[]
+ idx=7050836fb726 uv=d072127c970c pos=73228969522b normal=745e0f22ddba mats=1 imgs=3 anims=['Idle_r3_grounded', 'R3_limb_test']
+ pivots {'LeftArm': [0.0, 1.34, -0.21], 'LeftForeArm': [0.0, 1.17, -0.42], 'LeftLeg': [0.015, 0.575, -0.099], 'LeftFoot': [-0.028, 0.132, -0.098], 'LeftToeBase': [0.1, 0.035, -0.11], 'LeftShoulder': [-0.058, 1.511, -0.068]}
+ mass {'Hips': 350238, 'Spine': 59974, 'Spine1': 53524, 'Spine2': 91126, 'Neck': 6649, 'Head': 15027, 'LeftShoulder': 1595, 'RightShoulder': 2132, 'LeftArm': 17219, 'RightArm': 17384, 'LeftUpLeg': 53817, 'RightUpLeg': 60676, 'LeftLeg': 71343, 'RightLeg': 85037, 'LeftFoot': 19695, 'RightFoot': 19988, 'Tail1': 4336}
+ hairBack n=147204: Hips 69.6%, Spine 13.6%, Spine2 7.1%, Spine1 5.9%, LeftUpLeg 1.9%
+ shoulderL n=3780: Spine2 100.0%
+ pantsR n=265221: Hips 45.6%, RightLeg 34.6%, RightUpLeg 19.0%, RightFoot 0.4%, RightToeBase 0.3%
+ feet n=55488: RightFoot 33.4%, LeftFoot 32.8%, RightToeBase 17.2%, LeftToeBase 16.6%
+ sideBleed armL->Right=0.0000 pantsR->Left=0.0000 hairLimb=0.0775
+ wgrad med=0.003 p95=0.037 p99=0.157 frac>0.1=0.0199
+ grounding footYmin min=-0.000 median=-0.000 max=0.000
+ strain idle-mid med=0.993 p95=1.506 p99=5.262 frac>1.5=0.0504 frac<0.67=0.0142 posedYmin=0.000 NaN=0
+  hairUpper p95=2.281 frac>1.5=0.0950
+  hairLow p95=1.369 frac>1.5=0.0375
+  shoulderBand p95=1.507 frac>1.5=0.0504
+  arm p95=1.283 frac>1.5=0.0331
+  torso p95=1.262 frac>1.5=0.0393
+  hakama p95=1.456 frac>1.5=0.0472
+  hakamaLower p95=1.637 frac>1.5=0.0587
+  feet p95=2.422 frac>1.5=0.1161
+  head p95=1.274 frac>1.5=0.0322
+  posed Hips [ 0.011  0.992 -0.002]
+  posed Head [ 0.039  1.493 -0.013]
+  posed LeftHand [ 0.174  0.84  -0.315]
+  posed RightHand [-0.215  0.842  0.26 ]
+  posed LeftFoot [ 0.3    0.127 -0.075]
+  posed RightFoot [-0.294  0.119  0.069]
+ strain limb-end med=1.000 p95=1.307 p99=3.904 frac>1.5=0.0381 frac<0.67=0.0029 posedYmin=-0.005 NaN=0
+  hairUpper p95=1.235 frac>1.5=0.0406
+  hairLow p95=1.094 frac>1.5=0.0254
+  shoulderBand p95=2.025 frac>1.5=0.1296
+  arm p95=1.141 frac>1.5=0.0133
+  torso p95=1.307 frac>1.5=0.0351
+  hakama p95=1.164 frac>1.5=0.0320
+  hakamaLower p95=1.329 frac>1.5=0.0417
+  feet p95=1.830 frac>1.5=0.0636
+  head p95=1.000 frac>1.5=0.0110
+  posed Hips [ 0.011  1.061 -0.002]
+  posed Head [-0.055  1.569  0.   ]
+  posed LeftHand [ 0.     1.625 -0.48 ]
+  posed RightHand [0.    1.625 0.48 ]
+  posed LeftFoot [ 0.221  0.187 -0.098]
+  posed RightFoot [-0.209  0.154  0.098]
+
+r4 verts=989472 joints=53 IBMspread=9.46e-08 wsumerr=2.38e-07 zeromass=0 coreZero=[]
+ idx=7050836fb726 uv=d072127c970c pos=73228969522b normal=745e0f22ddba mats=1 imgs=3 anims=['Idle_r4_grounded', 'R4_limb_test']
+ pivots {'LeftArm': [0.0, 1.19, -0.21], 'LeftForeArm': [0.0, 1.17, -0.42], 'LeftLeg': [0.01, 0.575, -0.14], 'LeftFoot': [-0.01, 0.13, -0.18], 'LeftToeBase': [0.1, 0.04, -0.2], 'LeftShoulder': [-0.058, 1.511, -0.068]}
+ mass {'Hips': 402415, 'Spine': 67311, 'Spine1': 38598, 'Spine2': 76262, 'Neck': 6379, 'Head': 15098, 'LeftShoulder': 5038, 'RightShoulder': 5515, 'LeftArm': 16990, 'RightArm': 16993, 'LeftUpLeg': 40949, 'RightUpLeg': 47930, 'LeftLeg': 66701, 'RightLeg': 79159, 'LeftFoot': 19942, 'RightFoot': 20222, 'Tail1': 4339}
+ hairBack n=147204: Hips 72.3%, Spine 14.4%, Spine2 7.3%, Spine1 5.8%, Head 0.1%
+ shoulderL n=3780: Spine2 100.0%
+ pantsR n=265221: Hips 50.1%, RightLeg 32.7%, RightUpLeg 16.4%, RightFoot 0.5%, RightToeBase 0.3%
+ feet n=55488: RightFoot 33.3%, LeftFoot 32.7%, RightToeBase 17.2%, LeftToeBase 16.7%, Hips 0.0%
+ sideBleed armL->Right=0.0000 pantsR->Left=0.0000 hairLimb=0.0000
+ wgrad med=0.002 p95=0.026 p99=0.060 frac>0.1=0.0045
+ grounding footYmin min=-0.000 median=-0.000 max=0.000
+ strain idle-mid med=1.000 p95=1.343 p99=2.562 frac>1.5=0.0371 frac<0.67=0.0085 posedYmin=0.000 NaN=0
+  hairUpper p95=1.534 frac>1.5=0.0536
+  hairLow p95=1.302 frac>1.5=0.0377
+  shoulderBand p95=1.260 frac>1.5=0.0245
+  arm p95=1.190 frac>1.5=0.0128
+  torso p95=1.280 frac>1.5=0.0347
+  hakama p95=1.296 frac>1.5=0.0329
+  hakamaLower p95=1.450 frac>1.5=0.0452
+  feet p95=1.875 frac>1.5=0.0869
+  head p95=1.137 frac>1.5=0.0130
+  posed Hips [ 0.011  0.99  -0.002]
+  posed Head [ 0.039  1.491 -0.013]
+  posed LeftHand [ 0.157  0.828 -0.389]
+  posed RightHand [-0.249  0.826  0.312]
+  posed LeftFoot [ 0.362  0.132 -0.125]
+  posed RightFoot [-0.362  0.13   0.121]
+ strain limb-end med=1.000 p95=1.157 p99=2.114 frac>1.5=0.0220 frac<0.67=0.0044 posedYmin=-0.003 NaN=0
+  hairUpper p95=1.000 frac>1.5=0.0009
+  hairLow p95=1.218 frac>1.5=0.0353
+  shoulderBand p95=1.199 frac>1.5=0.0162
+  arm p95=1.093 frac>1.5=0.0008
+  torso p95=1.075 frac>1.5=0.0148
+  hakama p95=1.161 frac>1.5=0.0235
+  hakamaLower p95=1.263 frac>1.5=0.0296
+  feet p95=1.540 frac>1.5=0.0529
+  head p95=1.000 frac>1.5=0.0093
+  posed Hips [ 0.011  1.061 -0.002]
+  posed Head [-0.055  1.569  0.   ]
+  posed LeftHand [ 0.     1.561 -0.357]
+  posed RightHand [0.    1.561 0.357]
+  posed LeftFoot [ 0.239  0.185 -0.18 ]
+  posed RightFoot [-0.192  0.151  0.18 ]

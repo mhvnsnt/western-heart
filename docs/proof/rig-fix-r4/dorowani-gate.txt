@@ -1,0 +1,21 @@
+
+r3 verts=1623482 tris=1955752 joints=73 IBMspread=5.55e-08 wsumerr=2.38e-07 zeromass=28
+ idx=d5336fa59b77 uv=65503170a499 pos=d15be2e5d06e normal=176651f42093 tangent=14ee2b105c0b mats=1 imgs=3 anims=['CMU135_04_boxing_r3_delta_retarget', 'R3_limb_test']
+ mass top: Head=591597, Hips=155705, HeadTop=126800, LeftUpLeg=83718, RightUpLeg=82281, Spine=77482, RightLeg=53856, Spine1=53335, LeftLeg=53107, RightArm=37210
+ seamWeightDist dup med=0.0006 p99=0.0363 frac>0.05=0.0076
+ f0 strain med=1.000 p90=1.126 p95=1.316 p99=5.623 >1.5=0.0359 >2=0.0222 minP5=0.750 seamSepMed=0.00mm p99=4.04mm frac>2mm=0.0167 Ymin=0.001 NaN=0
+ f30 strain med=1.000 p90=1.203 p95=1.470 p99=7.417 >1.5=0.0472 >2=0.0262 minP5=0.660 seamSepMed=0.00mm p99=5.22mm frac>2mm=0.0218 Ymin=-0.010 NaN=0
+ f36 strain med=1.000 p90=1.223 p95=1.554 p99=8.174 >1.5=0.0547 >2=0.0291 minP5=0.601 seamSepMed=0.00mm p99=5.22mm frac>2mm=0.0220 Ymin=-0.008 NaN=0
+ f71 strain med=1.000 p90=1.166 p95=1.410 p99=6.919 >1.5=0.0413 >2=0.0224 minP5=0.725 seamSepMed=0.00mm p99=4.24mm frac>2mm=0.0172 Ymin=-0.002 NaN=0
+ grounding footYmin min=-0.017 median=0.003 max=0.025 f0=0.001
+
+r4 verts=1623482 tris=1955752 joints=73 IBMspread=5.55e-08 wsumerr=1.79e-07 zeromass=28
+ idx=d5336fa59b77 uv=65503170a499 pos=d15be2e5d06e normal=176651f42093 tangent=14ee2b105c0b mats=1 imgs=3 anims=['CMU135_04_boxing_r4_delta_retarget', 'R4_limb_test']
+ mass top: Head=516431, Hips=170144, HeadTop=126799, Spine=84625, LeftUpLeg=76505, RightUpLeg=74760, Spine2=71186, Spine1=70094, RightLeg=55836, LeftLeg=54868
+ seamWeightDist dup med=0.0000 p99=0.0000 frac>0.05=0.0000
+ f0 strain med=1.000 p90=1.205 p95=1.450 p99=3.898 >1.5=0.0457 >2=0.0255 minP5=0.715 seamSepMed=0.00mm p99=0.00mm frac>2mm=0.0000 Ymin=0.000 NaN=0
+ f30 strain med=1.000 p90=1.312 p95=1.668 p99=4.836 >1.5=0.0664 >2=0.0336 minP5=0.649 seamSepMed=0.00mm p99=0.00mm frac>2mm=0.0000 Ymin=-0.001 NaN=0
+ f36 strain med=1.000 p90=1.343 p95=1.726 p99=5.579 >1.5=0.0717 >2=0.0371 minP5=0.622 seamSepMed=0.00mm p99=0.00mm frac>2mm=0.0000 Ymin=-0.003 NaN=0
+ f71 strain med=1.000 p90=1.247 p95=1.546 p99=4.158 >1.5=0.0542 >2=0.0295 minP5=0.710 seamSepMed=0.00mm p99=0.00mm frac>2mm=0.0000 Ymin=-0.001 NaN=0
+ grounding footYmin min=-0.003 median=0.000 max=0.003 f0=0.000
+DONE
