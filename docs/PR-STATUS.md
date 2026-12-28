@@ -4,7 +4,7 @@
 
 **144 open PRs — 🟢 ready to merge: 1 · 🔴 failing: 90 · ⏳ running: 2 · ⚔️ conflicted: 48** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 7 of 144 are drafts)
 
-_Generated 2026-12-28 05:33 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-28 05:34 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -33,7 +33,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2245](https://github.com/mhvnsnt/western-heart/pull/2245) Weapons surface sensing + setup/climb + stage-based availability [skip netlify] — Muse Fri | ready | mhvnsnt / `lane/weapons-surface-setup-dec27` | `be2b881` | `main` | ✅ | ✅ | ⏳ | ❌ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-28 05:31 UTC |
+| 🔴 failing | [#2245](https://github.com/mhvnsnt/western-heart/pull/2245) Weapons surface sensing + setup/climb + stage-based availability [skip netlify] — Muse Fri | ready | mhvnsnt / `lane/weapons-surface-setup-dec27` | `be2b881` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-28 05:31 UTC |
 | 🔴 failing | [#2244](https://github.com/mhvnsnt/western-heart/pull/2244) Models round3: 5 still-failing bf weights fixed, bannon rejected measured, clean stays 19/ | ready | mhvnsnt / `models-round3-20261227` | `2481126` | `lane-a-round2-20261227` (on #2242) | · | · | ✅ | ❌ | 6✅ 1⏳ | mergeable (unstable) | 2026-12-28 05:13 UTC |
 | 🔴 failing | [#2242](https://github.com/mhvnsnt/western-heart/pull/2242) Lane A round2: 5 remaining candidates weights-fixed, clean stays 19/84 [skip netlify] — Mu | ready | mhvnsnt / `lane-a-round2-20261227` | `a8903ae` | `keep-fixing-all-models-20261227` (on #2238) | · | · | ✅ | ❌ | 7✅ | mergeable (unstable) | 2026-12-28 03:56 UTC |
 | 🔴 failing | [#2240](https://github.com/mhvnsnt/western-heart/pull/2240) Lane D modes/gameplay: match-type, rematch x12, opening lock wiring [skip netlify] — Muse  | ready | mhvnsnt / `lane-d-modes-gameplay-20261227` | `e2c4b45` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-28 03:49 UTC |
