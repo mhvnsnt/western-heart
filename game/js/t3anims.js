@@ -210,6 +210,16 @@ export const T3_BANKS = {
   // UNMAPPED explicit until baked — no shared/generic stance substituted.
   michelle:   'assets/anim/t3/michelle/',
   bruce:      'assets/anim/t3/bruce/',
+  // 2026-12-27 lane C (missing stance/walk/light, failed-unchanged): own T7 graph
+  // slot bakes for the fighters with no TTT2 bank — stance = own T7 kamae
+  // (t7/<code>/stance.json), walkFwd = own graph sWALKF clip, light = own graph
+  // lp00 jab, frames verbatim from graph-clips shards (provenance in each file's
+  // source_note; t7_bob light / akuma bank precedent). t7_dra is Slice's own-slot
+  // layer only (stance+walk over his dragunov bank, whose light he keeps).
+  t7_mut:     'assets/anim/t3/t7_mut/', // Waterfall = Josie Rizal
+  t7_arb:     'assets/anim/t3/t7_arb/', // Scimitar = Shaheen
+  t7_ltn:     'assets/anim/t3/t7_ltn/', // Michiko = Katarina Alves
+  t7_dra:     'assets/anim/t3/t7_dra/', // Slice own slots = Dragunov T7 stance/walk
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -244,6 +254,12 @@ export const SOURCE_TO_BANK = {
   dural: 'dural',
   jinpachi: 'jinpachi', unknown: 'unknown', // 2026-12-27 lane A: Titan/Hollow own banks
   michelle: 'michelle', bruce: 'bruce', // 2026-12-27 lane B owner picks (Tyneshia/Kobra)
+  // 2026-12-27 lane C: own TTT2 banks already on disk (Fill 3) for Kinpo/Cyborg X/
+  // Bruno/Slice, and the lane-C T7 graph slot banks above. Without these entries
+  // bankIdFor returned null (moveset t3_source names the base, no bank mapped),
+  // so stance/walkFwd/light were all missing in the Dec 22 gate.
+  asuka: 'asuka', alisa: 'alisa', miguel: 'miguel', dragunov: 'dragunov',
+  josie: 't7_mut', shaheen: 't7_arb', katarina: 't7_ltn',
 };
 
 /**
@@ -552,6 +568,10 @@ function standingIdle(actionData, skel) {
       `its slot-3 clip drops ${drop.toFixed(2)} m, a fall, not a stance (t3anims.js standingIdle)` };
 }
 
+export const BANK_ROW_SLOTS = {
+  miguel: { light: 1573 },
+  roger: { light: 1508 },
+};
 export async function loadT3Clips(THREE, bankId = 'king') {
   if (!bankId || !T3_BANKS[bankId]) return null;
   if (_t3clipCache[bankId]) return _t3clipCache[bankId];
@@ -697,6 +717,15 @@ export async function loadT3Clips(THREE, bankId = 'king') {
       const h = clip.userData.move_row != null ? hitRows[String(clip.userData.move_row)] : null;
       if (h) clip.userData.hit = h;
     }
+    // BANK ROW SLOTS (2026-12-27 lane C): a bank whose t3_<slot>.json was never
+    // baked but whose own jab row IS in rows.pack.json fills the slot from that
+    // exact row clip — the same clip the bake would have copied (asuka t3_light
+    // is move_row 1521, its lp00 row). Gap-fill only; a baked slot file wins.
+    //   miguel light = row 1573 Mt_lp00 (koma_lp) — Bruno
+    //   roger  light = row 1508 Ak_lp00 (harg_lp01_10f, i10 jab) — Menajerii
+    for (const [slot, row] of Object.entries(BANK_ROW_SLOTS[bankId] || {})) {
+      if (!clips[slot] && clips['row:' + row]) clips[slot] = clips['row:' + row];
+    }
     _t3hitRows[bankId] = hitRows;
     console.log(`[WH-T3] bank '${bankId}': ${n} move-row clips`);
     console.log(`[WH-T3] bank '${bankId}': loaded ${Object.keys(clips).length} real T3 clips`);
@@ -793,21 +822,21 @@ export const T7_REST_POSES = {
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
   samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
-  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
-  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  kinpo: { bank: 'asuka', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 't7_mut', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
-  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
-  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  scimitar: { bank: 't7_arb', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'alisa', dir: 'assets/anim/t7/asa/' },
   // Burger keeps his Bob stance (T7_STANCES bob/); bob-graph is captured only as the rest pose of his Bob T7 move pack
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
   // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
   // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
   // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
-  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  michiko: { bank: 't7_ltn', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
-  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
-  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  bruno: { bank: 'miguel', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'dragunov', dir: 'assets/anim/t7/dra/' },
   'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
   rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
   'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
@@ -935,15 +964,15 @@ export const T7_MOVES = {
   star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
   // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
   burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
-  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
-  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  kinpo: { bank: 'asuka', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 't7_mut', dir: 'assets/anim/t7/mut/' },
   awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
-  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
-  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
-  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  scimitar: { bank: 't7_arb', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'alisa', dir: 'assets/anim/t7/asa/' },
+  michiko: { bank: 't7_ltn', dir: 'assets/anim/t7/ltn/' },
   torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
-  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
-  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  bruno: { bank: 'miguel', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'dragunov', dir: 'assets/anim/t7/dra/' },
   'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
   rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
   'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
@@ -3508,7 +3537,11 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
   // RETARGET_PROFILES[model].legFrameCorr so approved fighters
   // (Pantera/Purple Rain/Negativo/Burger) keep their exact transfer.
   let legCorr = cached ? cached.legCorr : undefined;
-  if (legCorr === undefined && _layerOn('leg') && !layerActive && profile && profile.legFrameCorr &&
+  // 't7:' / T7-data skeletons are EXEMPT, same as the arm layer: the T7 transfer
+  // is exact, and the twist measure reads a real rig's rest-frame rolls as error
+  // (2026-12-27 lane C — a legFrameCorr profile must never roll a fighter's own
+  // T7 stance/moves, only the T3/TTT2 bank clips it was measured on).
+  if (legCorr === undefined && _layerOn('leg') && !layerActive && !t7data && profile && profile.legFrameCorr &&
       t3Clips.stance && (names.includes('stance') || (cached && cached.out.stance))) {
     const probe = buildClip('stance', armCorr || null, spineCorr || 0);
     if (probe) {
