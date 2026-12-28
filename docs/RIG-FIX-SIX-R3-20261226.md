@@ -1,3 +1,5 @@
+PARTIAL — proof/verification record; remaining defects named in this doc, owner eye verdict owed.
+
 # Rig fix six — ROUND 3 (2026-12-26)
 
 Owner R2 verdict: Slice perfect (bake/lock, do not mess up); Dio fucked up in

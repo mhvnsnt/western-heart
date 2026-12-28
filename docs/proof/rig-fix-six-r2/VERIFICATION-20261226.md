@@ -1,3 +1,5 @@
+PARTIAL — proof/verification record; remaining defects named in this doc, owner eye verdict owed.
+
 # Rig-fix-six r2 verification sidecar — 2026-12-26
 
 Verification record naming the r2 proof deliverables in this folder
