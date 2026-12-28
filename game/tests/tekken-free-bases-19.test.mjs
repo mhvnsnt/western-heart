@@ -1,0 +1,17 @@
+import assert from "node:assert";
+import fs from "node:fs";
+const d = JSON.parse(fs.readFileSync(new URL("../data/tekken-free-bases-19-20261226.json", import.meta.url), "utf8"));
+assert.equal(d.need_count, 19);
+assert.equal(d.need_movesets.length, 19);
+assert.ok(!d.need_movesets.includes("Onyx"), "Onyx took Eliza");
+assert.equal(d.tier1_t7_held_full_banks_free.length, 7);
+assert.equal(d.tier2_t8_only_frame_only_free.length, 5);
+assert.ok(d.tier2_t8_only_frame_only_free.includes("Miary Zo"));
+assert.equal(d.tier3_legacy_distinct_held_t3_bank_free.length, 5);
+const total = d.tier1_t7_held_full_banks_free.length + d.tier2_t8_only_frame_only_free.length + d.tier3_legacy_distinct_held_t3_bank_free.length;
+assert.equal(total, d.distinct_tekken_total);
+assert.equal(d.need_count - total, d.shortfall_vs_19);
+assert.equal(d.tier4_clone_variant_held_not_recommended.length, 7);
+assert.equal(d.assignment_locked_by_this_audit, false);
+assert.ok(d.signature.includes("Muse Cape"));
+console.log(`tekken-free-bases-19 PASS need=19 t7=7 t8=5 legacy=5 distinct=${total} shortfall=${d.shortfall_vs_19}`);
