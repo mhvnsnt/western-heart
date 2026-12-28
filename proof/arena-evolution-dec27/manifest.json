@@ -1,0 +1,1961 @@
+{
+ "denominator": 51,
+ "withRoundEvolution": 51,
+ "withPbrDressing": 9,
+ "procedural": 0,
+ "clean": 0,
+ "tekken8Quality": 0,
+ "ownerEyeOwed": 51,
+ "sparkingMap006": {
+  "categoriesIdentified": 9,
+  "categoriesHeld": 0,
+  "bytesHeld": 0
+ },
+ "rows": [
+  {
+   "id": "shrine",
+   "name": "SHRINE OF THE BLADE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "concrete",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "shrine",
+    "floorKind": "stone"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "floor"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "floor-below-0-0"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "tong-nou",
+   "name": "TONG-NOU",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "concrete",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "tongnou",
+    "floorKind": "stone"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "tree-of-life",
+   "name": "TREE OF LIFE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "sand",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "treelife",
+    "floorKind": "sand"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "plains-of-chi-u",
+   "name": "PLAINS OF CHI-U",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "rock",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "chiu",
+    "floorKind": "scorched"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "floor"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "floor-below-2.5-0.5"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "octagonal-shrine",
+   "name": "OCTAGONAL SHRINE PAR-FANG",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "concrete",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "parfang",
+    "floorKind": "stone"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "helix-palace",
+   "name": "HELIX PALACE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "metal",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "balcony"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "balcony-below-5.5"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "palace-of-dreaming",
+   "name": "PALACE OF DREAMING",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "marble",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "dreaming",
+    "floorKind": "dream"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "phantom-marketplace",
+   "name": "PHANTOM MARKETPLACE",
+   "tier": "CANON LANDS",
+   "assetClass": "real-pano",
+   "pbrFloorSet": "concrete",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "marketplace",
+    "floorKind": "stone"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "cape-jones-arena",
+   "name": "CAPE JONES ARENA",
+   "tier": "CAPE JONES",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "wood",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "cape-jones-halloween-beach",
+   "name": "HALLOWEEN BEACH",
+   "tier": "CAPE JONES",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "sand",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "capebeach",
+    "floorKind": "sand"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-a",
+   "name": "T3 RETRO: PAUL / BRYAN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-b",
+   "name": "T3 RETRO: LAW / KUMA / PANDA",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-c",
+   "name": "T3 RETRO: YOSHIMITSU / MOKUJIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-d",
+   "name": "T3 RETRO: XIAOYU",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-e",
+   "name": "T3 RETRO: HWOARANG",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "rock",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-f",
+   "name": "T3 RETRO: LEI",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-g",
+   "name": "T3 RETRO: OGRE",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-i",
+   "name": "T3 RETRO: JIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-j",
+   "name": "T3 RETRO: NINA / ANNA / GUN JACK",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-k",
+   "name": "T3 RETRO: EDDY / TIGER",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "sand",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-l",
+   "name": "T3 RETRO: KING",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-m",
+   "name": "T3 RETRO: JULIA / HEIHACHI",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-n",
+   "name": "T3 RETRO: XIAOYU / JIN",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-t",
+   "name": "T3 RETRO: GON",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "t3-u",
+   "name": "T3 RETRO: DOCTOR B.",
+   "tier": "TEKKEN RETRO",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "metal",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage003",
+   "name": "UR Arena 003",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage004",
+   "name": "UR Arena 004",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage028",
+   "name": "UR Arena 028",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage029",
+   "name": "UR Arena 029",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage030",
+   "name": "UR Arena 030",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "ur-stage031",
+   "name": "UR Arena 031",
+   "tier": "URBAN REIGN",
+   "assetClass": "real-obj-atlas",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "sunra",
+   "name": "SUN RĀ — THE STARING SKY",
+   "tier": "BOSS STAGES",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": {
+    "kind": "pbr-perimeter-curb",
+    "builder": "sunra",
+    "floorKind": "dark"
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-raw",
+   "name": "RAW IS WAR",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-smackdown",
+   "name": "SMACKDOWN",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-royal-rumble",
+   "name": "ROYAL RUMBLE",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-wrestlemania",
+   "name": "WRESTLEMANIA",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-king-of-the-ring",
+   "name": "KING OF THE RING",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-summerslam",
+   "name": "SUMMERSLAM",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-survivor-series",
+   "name": "SURVIVOR SERIES",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-backlash",
+   "name": "BACKLASH",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-armageddon",
+   "name": "ARMAGEDDON",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-no-mercy",
+   "name": "NO MERCY",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-cage",
+   "name": "STEEL CAGE",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-bar",
+   "name": "BACKSTAGE: BAR",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-boiler-room",
+   "name": "BACKSTAGE: BOILER ROOM",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-hallway",
+   "name": "BACKSTAGE: HALLWAY",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-locker-room",
+   "name": "BACKSTAGE: LOCKER ROOM",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-parking-lot",
+   "name": "BACKSTAGE: PARKING LOT",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "nm-lobby-glb",
+   "name": "LOBBY",
+   "tier": "WWF NO MERCY",
+   "assetClass": "real-glB",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.35,
+     1.7
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "void-grid",
+   "name": "VOID GRID",
+   "tier": "PRACTICE",
+   "assetClass": "practice-grid",
+   "pbrFloorSet": "asphalt",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": true,
+    "runtime": true,
+    "phases": [
+     "practice-locked",
+     "practice-locked",
+     "practice-locked"
+    ],
+    "rimScales": [
+     1,
+     1,
+     1
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": null
+  },
+  {
+   "id": "liminal-chamber",
+   "name": "LIMINAL CHAMBER",
+   "tier": "RIN STORY",
+   "assetClass": "real-glB-interim-ccby",
+   "pbrFloorSet": "concrete",
+   "dressing": null,
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": [
+     {
+      "round": 1,
+      "door": "closed"
+     },
+     {
+      "round": 2,
+      "door": "ajar"
+     },
+     {
+      "round": 3,
+      "door": "open-light"
+     }
+    ],
+    "practice": false,
+    "runtime": true,
+    "phases": [
+     "opening",
+     "escalation",
+     "deciding"
+    ],
+    "rimScales": [
+     1,
+     1.15,
+     1.3
+    ]
+   },
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   },
+   "credit": "Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY; china-dragon dome reskin owner 2026-12-25. See assets/stages/liminal-chamber/CREDIT.md"
+  }
+ ]
+}

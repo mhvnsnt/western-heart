@@ -1,0 +1,3394 @@
+{
+ "generated": "2026-12-27",
+ "by": "Muse Cape lane C",
+ "note": "Rows derived from shipped STAGES defs via arena-registry.js; clean/T8 0/51 owner eye owed; Map006 0/9 0 bytes.",
+ "summary": {
+  "total": 51,
+  "withCollision": 51,
+  "withSpawn": 51,
+  "withCamera": 51,
+  "withLighting": 51,
+  "withPbrFloor": 51,
+  "withRoundEvolution": 51,
+  "procedural": 0,
+  "groundCircles": [
+   "liminal-chamber"
+  ],
+  "denominator": {
+   "publicTotal": 51,
+   "composition": {
+    "explicit": 13,
+    "tekkenRetro": 15,
+    "urbanReign": 6,
+    "noMercy": 17
+   },
+   "wiredThisLane": [
+    "liminal-chamber",
+    "void-grid"
+   ],
+   "privateExtra": [
+    "t7-mishima-dojo"
+   ],
+   "rinStoryUnmerged": [
+    "rin-atlantis",
+    "rin-amazon",
+    "rin-pirate-kraken",
+    "rin-jellybean-hell",
+    "rin-inferno",
+    "rin-central-mountain"
+   ],
+   "last5NoMercyRooms": [
+    "nm-boiler-room",
+    "nm-hallway",
+    "nm-locker-room",
+    "nm-parking-lot",
+    "nm-lobby-glb"
+   ],
+   "tekken8ArenasHeld": 0,
+   "clean": 0,
+   "tekken8Quality": 0,
+   "ownerEyeOwed": 51,
+   "sparkingMap006": {
+    "categoriesIdentified": 9,
+    "categoriesHeld": 0,
+    "bytesHeld": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "shrine",
+   "name": "SHRINE OF THE BLADE",
+   "tier": "CANON LANDS",
+   "builder": "shrine",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 1
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "floor"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "floor-below-0-0"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "tong-nou",
+   "name": "TONG-NOU",
+   "tier": "CANON LANDS",
+   "builder": "tongnou",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "tree-of-life",
+   "name": "TREE OF LIFE",
+   "tier": "CANON LANDS",
+   "builder": "treelife",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "sand",
+   "floorKind": "sand",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "plains-of-chi-u",
+   "name": "PLAINS OF CHI-U",
+   "tier": "CANON LANDS",
+   "builder": "chiu",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "rock",
+   "floorKind": "scorched",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 1
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "floor"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "floor-below-2.5-0.5"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "octagonal-shrine",
+   "name": "OCTAGONAL SHRINE PAR-FANG",
+   "tier": "CANON LANDS",
+   "builder": "parfang",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "helix-palace",
+   "name": "HELIX PALACE",
+   "tier": "CANON LANDS",
+   "builder": "helix",
+   "assetClass": "real-glB",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "metal",
+   "floorKind": "metal",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 1
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [
+     "balcony"
+    ],
+    "levels": [
+     "upper",
+     "wall-broken",
+     "balcony-below-5.5"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "palace-of-dreaming",
+   "name": "PALACE OF DREAMING",
+   "tier": "CANON LANDS",
+   "builder": "dreaming",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "marble",
+   "floorKind": "dream",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "phantom-marketplace",
+   "name": "PHANTOM MARKETPLACE",
+   "tier": "CANON LANDS",
+   "builder": "marketplace",
+   "assetClass": "real-pano",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "cape-jones-arena",
+   "name": "CAPE JONES ARENA",
+   "tier": "CAPE JONES",
+   "builder": "capehouse",
+   "assetClass": "real-glB",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "wood",
+   "floorKind": "wood",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 10.5,
+    "camHeight": 3.2,
+    "camLookY": 1,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "cape-jones-halloween-beach",
+   "name": "HALLOWEEN BEACH",
+   "tier": "CAPE JONES",
+   "builder": "capebeach",
+   "assetClass": "real-glB",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "sand",
+   "floorKind": "sand",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-a",
+   "name": "T3 RETRO: PAUL / BRYAN",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-b",
+   "name": "T3 RETRO: LAW / KUMA / PANDA",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-c",
+   "name": "T3 RETRO: YOSHIMITSU / MOKUJIN",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-d",
+   "name": "T3 RETRO: XIAOYU",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-e",
+   "name": "T3 RETRO: HWOARANG",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "rock",
+   "floorKind": "scorched",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-f",
+   "name": "T3 RETRO: LEI",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-g",
+   "name": "T3 RETRO: OGRE",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-i",
+   "name": "T3 RETRO: JIN",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-j",
+   "name": "T3 RETRO: NINA / ANNA / GUN JACK",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-k",
+   "name": "T3 RETRO: EDDY / TIGER",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "sand",
+   "floorKind": "sand",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-l",
+   "name": "T3 RETRO: KING",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-m",
+   "name": "T3 RETRO: JULIA / HEIHACHI",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-n",
+   "name": "T3 RETRO: XIAOYU / JIN",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-t",
+   "name": "T3 RETRO: GON",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "t3-u",
+   "name": "T3 RETRO: DOCTOR B.",
+   "tier": "TEKKEN RETRO",
+   "builder": "t3retro",
+   "assetClass": "real-obj-atlas",
+   "pbr": "real-tmd-atlas-shell+pbr-floor-graded-interim-floor-tim-owed",
+   "pbrFloorSet": "metal",
+   "floorKind": "metal",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage003",
+   "name": "UR Arena 003",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage004",
+   "name": "UR Arena 004",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage028",
+   "name": "UR Arena 028",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage029",
+   "name": "UR Arena 029",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage030",
+   "name": "UR Arena 030",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "ur-stage031",
+   "name": "UR Arena 031",
+   "tier": "URBAN REIGN",
+   "builder": "urstage",
+   "assetClass": "real-obj-atlas",
+   "pbr": "decoded-ppk-gs-atlas+pbr-floor",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "sunra",
+   "name": "SUN RĀ — THE STARING SKY",
+   "tier": "BOSS STAGES",
+   "builder": "sunra",
+   "assetClass": "real-glB",
+   "pbr": "real-asset-builder+pbr-floor",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": false,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-raw",
+   "name": "RAW IS WAR",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-smackdown",
+   "name": "SMACKDOWN",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-royal-rumble",
+   "name": "ROYAL RUMBLE",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-wrestlemania",
+   "name": "WRESTLEMANIA",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-king-of-the-ring",
+   "name": "KING OF THE RING",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-summerslam",
+   "name": "SUMMERSLAM",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-survivor-series",
+   "name": "SURVIVOR SERIES",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-backlash",
+   "name": "BACKLASH",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-armageddon",
+   "name": "ARMAGEDDON",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-no-mercy",
+   "name": "NO MERCY",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5.2,
+    "width": 14,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.8,
+    "p2": 2.8
+   },
+   "spawnMargin": 2.4000000000000004,
+   "camera": {
+    "profile": "ring-broadcast",
+    "camDist": 9.6,
+    "camHeight": 3.6,
+    "camLookY": 0.65,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-cage",
+   "name": "STEEL CAGE",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 4.6,
+    "width": 12,
+    "depth": 12,
+    "halfDepth": 6,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.5,
+    "p2": 2.5
+   },
+   "spawnMargin": 2.0999999999999996,
+   "camera": {
+    "profile": "cage-broadcast-outside-above",
+    "camDist": 10.4,
+    "camHeight": 5.2,
+    "camLookY": 0.8,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-bar",
+   "name": "BACKSTAGE: BAR",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 2.8,
+    "width": 6,
+    "depth": 8,
+    "halfDepth": 4,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2,
+    "p2": 2
+   },
+   "spawnMargin": 0.7999999999999998,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 7.5,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": [
+     3.4,
+     2.3,
+     5
+    ],
+    "camTgt": [
+     0,
+     0.6,
+     -0.5
+    ],
+    "interior": true,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-boiler-room",
+   "name": "BACKSTAGE: BOILER ROOM",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 4.5,
+    "width": 10,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.5,
+    "p2": 2.5
+   },
+   "spawnMargin": 2,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 8.5,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": [
+     4.4,
+     2.7,
+     5.8
+    ],
+    "camTgt": [
+     0,
+     0.5,
+     0
+    ],
+    "interior": true,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-hallway",
+   "name": "BACKSTAGE: HALLWAY",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 2.2,
+    "width": 5,
+    "depth": 15,
+    "halfDepth": 7.5,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2,
+    "p2": 2
+   },
+   "spawnMargin": 0.20000000000000018,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 7.5,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": [
+     0,
+     1.9,
+     6.4
+    ],
+    "camTgt": [
+     0,
+     1,
+     -3
+    ],
+    "interior": true,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-locker-room",
+   "name": "BACKSTAGE: LOCKER ROOM",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 4.5,
+    "width": 10,
+    "depth": 7,
+    "halfDepth": 3.5,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -2.5,
+    "p2": 2.5
+   },
+   "spawnMargin": 2,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 8.5,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": [
+     4.4,
+     2.5,
+     5.6
+    ],
+    "camTgt": [
+     0,
+     0.5,
+     0
+    ],
+    "interior": true,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-parking-lot",
+   "name": "BACKSTAGE: PARKING LOT",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 6.5,
+    "width": 15,
+    "depth": 14,
+    "halfDepth": 7,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3,
+    "p2": 3
+   },
+   "spawnMargin": 3.5,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 32,
+    "camPos": [
+     9,
+     5,
+     11
+    ],
+    "camTgt": [
+     0,
+     0.4,
+     0
+    ],
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "nm-lobby-glb",
+   "name": "LOBBY",
+   "tier": "WWF NO MERCY",
+   "builder": "nomercy",
+   "assetClass": "real-glB",
+   "pbr": "named-group-pbr-detail-over-vertex-bake",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 5,
+    "width": 11,
+    "depth": 11,
+    "halfDepth": 5.5,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3,
+    "p2": 3
+   },
+   "spawnMargin": 2,
+   "camera": {
+    "profile": "explicit-interior-pose",
+    "camDist": 8.5,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 28,
+    "camPos": [
+     -5.2,
+     3.2,
+     6.2
+    ],
+    "camTgt": [
+     0.5,
+     0.5,
+     0
+    ],
+    "interior": true,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": false
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "void-grid",
+   "name": "VOID GRID",
+   "tier": "PRACTICE",
+   "builder": "voidgrid",
+   "assetClass": "practice-grid",
+   "pbr": "practice-grid-no-pbr-claim",
+   "pbrFloorSet": "asphalt",
+   "floorKind": "dark",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": false
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "practice-default",
+    "camDist": 7,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": false
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": null,
+    "practice": true
+   },
+   "groundCircle": false,
+   "credit": null,
+   "interim": false,
+   "practice": true,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  },
+  {
+   "id": "liminal-chamber",
+   "name": "LIMINAL CHAMBER",
+   "tier": "RIN STORY",
+   "builder": "glbstage",
+   "assetClass": "real-glB-interim-ccby",
+   "pbr": "interim-glb-embedded-textures-ccby-china-reskin",
+   "pbrFloorSet": "concrete",
+   "floorKind": "stone",
+   "lighting": {
+    "sky": true,
+    "fog": true,
+    "hemi": true,
+    "sun": true,
+    "rim": true,
+    "fill": true,
+    "grade": true,
+    "rig": true
+   },
+   "collision": {
+    "wallDistance": 8.4,
+    "width": 16.8,
+    "depth": 6,
+    "halfDepth": 3,
+    "breakables": 0
+   },
+   "spawn": {
+    "p1": -3.5,
+    "p2": 3.5
+   },
+   "spawnMargin": 4.9,
+   "camera": {
+    "profile": "fight-default",
+    "camDist": 9,
+    "camHeight": 1.8,
+    "camLookY": null,
+    "camAngle": 0,
+    "camPos": null,
+    "camTgt": null,
+    "interior": false,
+    "explicit": true
+   },
+   "roundEvolution": {
+    "wallBreak": true,
+    "breakables": [],
+    "levels": [
+     "upper",
+     "wall-broken"
+    ],
+    "persistsWholeMatch": true,
+    "resetOnNewMatch": true,
+    "doorStates": [
+     {
+      "round": 1,
+      "door": "closed"
+     },
+     {
+      "round": 2,
+      "door": "ajar"
+     },
+     {
+      "round": 3,
+      "door": "open-light"
+     }
+    ],
+    "practice": false
+   },
+   "groundCircle": true,
+   "credit": "Hyperbolic Time Chamber (Dragon Ball Z) by Daisie on Sketchfab, CC-BY; china-dragon dome reskin owner 2026-12-25. See assets/stages/liminal-chamber/CREDIT.md",
+   "interim": true,
+   "practice": false,
+   "quality": {
+    "clean": false,
+    "tekken8": false,
+    "ownerEyeOwed": true
+   }
+  }
+ ]
+}
