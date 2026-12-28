@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-27",
+ "lane": "A round2",
+ "stackedOn": "PR #2238 keep-fixing-all-models-20261227",
+ "denominator": 84,
+ "provenCleanBefore": 19,
+ "provenCleanAfter": 19,
+ "candidates": 20,
+ "ceiling": 39,
+ "failedUnchanged": 45,
+ "coveredBy2238": 65,
+ "fixedGlbs": [
+  "bf-cody",
+  "bf-stick-up",
+  "bf-finxsse",
+  "bf-titan",
+  "bf-jager"
+ ],
+ "fighters": {
+  "bf-cody": {
+   "plan": {
+    "kind": "prune",
+    "maxD": 0.1,
+    "alpha": 0.7,
+    "iters": 6
+   },
+   "verts": 12054,
+   "bytesBefore": 558548,
+   "bytesAfter": 594856,
+   "shaBefore": "f49117422344618837f2100221273b06b306508cdf1c5eccf1a4ff4fb80d17aa",
+   "shaAfter": "ec198751fb250bb7d2041c7a9583d3a86c9959432201c9509d850b323e81e53b",
+   "meanCrushBefore": 0.03351851851851852,
+   "meanCrushAfter": 0.02248148148148148,
+   "posesAfter": {
+    "stance": 0.004222222222222222,
+    "walk": 0.013703703703703704,
+    "light": 0.02837037037037037,
+    "deep": 0.04362962962962963
+   },
+   "bindMaxDiff": 3.2782554626464844e-07
+  },
+  "bf-stick-up": {
+   "plan": {
+    "kind": "prune",
+    "maxD": 0.1,
+    "alpha": 0.7,
+    "iters": 6
+   },
+   "verts": 12633,
+   "bytesBefore": 494672,
+   "bytesAfter": 524372,
+   "shaBefore": "d8f96ee3998f67fa2ab91704d68ad2cb3f2c5a7b21fa2c993f3b8899d0b3038e",
+   "shaAfter": "1ca1d3ce227280260770de17ae8ccd43768234e6d55ff26c46c57564839da1f5",
+   "meanCrushBefore": 0.022907407407407408,
+   "meanCrushAfter": 0.007944444444444445,
+   "posesAfter": {
+    "stance": 0.00044444444444444447,
+    "walk": 0.003777777777777778,
+    "light": 0.00874074074074074,
+    "deep": 0.018814814814814815
+   },
+   "bindMaxDiff": 2.2578751668334007e-07
+  },
+  "bf-finxsse": {
+   "plan": {
+    "kind": "prune",
+    "maxD": 0.1,
+    "alpha": 0.7,
+    "iters": 6
+   },
+   "verts": 12453,
+   "bytesBefore": 575388,
+   "bytesAfter": 592508,
+   "shaBefore": "be2f29a85c844106e2ad4ec0542c9cfbf1f8d9ed6d8506ee7fa341087e38a127",
+   "shaAfter": "d4326dc6b4436202df80e4b33720835431d536ff8c3b3553f94c38b5c532d1a3",
+   "meanCrushBefore": 0.029703703703703704,
+   "meanCrushAfter": 0.016481481481481482,
+   "posesAfter": {
+    "stance": 0.005037037037037037,
+    "walk": 0.013407407407407408,
+    "light": 0.01711111111111111,
+    "deep": 0.03037037037037037
+   },
+   "bindMaxDiff": 3.2782554626464844e-07
+  },
+  "bf-titan": {
+   "plan": {
+    "kind": "prune",
+    "maxD": 99,
+    "alpha": 0.5,
+    "iters": 6
+   },
+   "verts": 11469,
+   "bytesBefore": 621800,
+   "bytesAfter": 642580,
+   "shaBefore": "2aaded98b1f87c9f35b80e870ff91ed59a7901c45411eb5c322e128b76b44718",
+   "shaAfter": "69f76ca02b65c6680f10c5766fecdc84be73e5e1c2fb74201433dba79c5112fc",
+   "meanCrushBefore": 0.024333333333333332,
+   "meanCrushAfter": 0.015018518518518518,
+   "posesAfter": {
+    "stance": 0.0028148148148148147,
+    "walk": 0.0077777777777777776,
+    "light": 0.018074074074074076,
+    "deep": 0.031407407407407405
+   },
+   "bindMaxDiff": 2.384185791015625e-07
+  },
+  "bf-jager": {
+   "plan": {
+    "kind": "segment",
+    "maxD": 0.1,
+    "alpha": 0.5,
+    "iters": 3
+   },
+   "verts": 33917,
+   "bytesBefore": 4809028,
+   "bytesAfter": 4809028,
+   "shaBefore": "6973b9c5baf4928aa239742bf90c163b89b8315b18dd34a2902c1244873b8f67",
+   "shaAfter": "2a6dd03da6e064581ad4059252b7a215c194d86e323d5437621fc4f364944a95",
+   "meanCrushBefore": 0.13100759561739597,
+   "meanCrushAfter": 0.030063184781878066,
+   "posesAfter": {
+    "stance": 0.01593063117564025,
+    "walk": 0.022988505747126436,
+    "light": 0.03239900517577469,
+    "deep": 0.04893459702897089
+   },
+   "bindMaxDiff": 2.4437904357910156e-06
+  }
+ },
+ "untouchedLocks": [
+  "slice",
+  "dio",
+  "cipher",
+  "deathfang-eye",
+  "charger",
+  "diablo",
+  "dorowani",
+  "rin",
+  "bf-onyx",
+  "bf-maime"
+ ],
+ "onyxOrder": {
+  "attire1": "spiked main",
+  "attire2": "corset main",
+  "attire3": "straightjacket main",
+  "attire4": "street UNUSED",
+  "base": "Eliza"
+ },
+ "blockers": [
+  "game-clip gate + owner eye to move 19/84",
+  "PR2238 game-unit-tests fail: waterfall 3 no clip; 560 rows not baked",
+  "Rin approved base restore",
+  "Onyx merge PR2206/2210"
+ ]
+}
