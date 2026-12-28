@@ -33,6 +33,7 @@ export const ANNOUNCER_COOLDOWN_MS = {
   'grapple-lock': 0, 'count-out': 0, 'tap-out': 0,
   menu: 60000, intro: 120000, 'groove-select': 30000, 'next-battle': 0, 'time-up': 0,
   // To-record slots (wired 2026-12-21 lane A; silent until owner records):
+  'weapon-pickup': 8000, 'weapon-thumbtacks': 0, 'weapon-break': 8000, // weapons/Inferno to-record slots Dec 27 (silent until recorded)
   'game-over': 0, champion: 0, 'character-select': 30000, 'stage-select': 30000,
   versus: 0, 'match-point': 0,
 };
