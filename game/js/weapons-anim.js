@@ -11,7 +11,7 @@
    game.js only routes claimInput + _whField.update (announcer).
 
    SOURCE CLIPS, EXACT (Dec 28 evening, owner: hand-tooled interim
-   rejected, get it from WWE 2K26 code/files): the Bannon decoded
+   rejected, get it from K26 code/files): the Bannon decoded
    bank holds 6,405 clips; 588 beyond the old catalog include 126
    weapon-motion clips (15030 chair x34, 15038 running chair x34,
    15042 chair-downed x38, 15085 kendo x18, 15812 sledgehammer,
@@ -162,7 +162,7 @@ export function carriedSeat(fighter, propId) {
            z: fighter.root.position.z, gripY: g.y, under: g.under };
 }
 
-/* ---- Real WWE 2K26 source clips (Dec 28 evening) ----
+/* ---- Real K26 source clips (Dec 28 evening) ----
    Decoded AnimIT clips from the owner Bannon bank, FK-retargeted to
    Mixamo wh-anim/1 (docs/WEAPONS-SOURCE-CLIPS-2026-12-28.md).
    Bind directly; never double-retarget through retargetT3Clips.
@@ -218,7 +218,7 @@ export function ensureWeaponSourceAction(fighter, name, THREE, fetchJson) {
         `${b === 'Chest' ? 'Spine2' : b}.quaternion`, times, values));
     }
     const clip = new THREE.AnimationClip(key, n / (data.fps || 60), tracks);
-    clip.userData = { source: 'REAL WWE 2K26 decoded clip', motion: def.motion, hash: def.hash, window: def.window, fps: def.fps };
+    clip.userData = { source: 'REAL K26 decoded clip', motion: def.motion, hash: def.hash, window: def.window, fps: def.fps };
     fighter.t3actions = fighter.t3actions || {};
     fighter.t3actions[key] = fighter.mixer.clipAction(clip);
     _sourceReady.add(name);
