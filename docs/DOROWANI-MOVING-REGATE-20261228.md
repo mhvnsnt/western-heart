@@ -48,7 +48,7 @@ test rig excluded. Every model file was hash-verified against its main
 blob before measuring. Full per-fighter JSON:
 `docs/proof/roster-regate-20261228/roster-dynamic-gate-60hz.json`;
 registry `game/data/roster-regate-actual-20261228.json`; gate test
-`game/tests/roster-regate-actual-20261228.test.mjs`; panel alongside.
+`game/tests/roster-regate-actual-20261228.test.mjs`; panel `docs/proof/roster-regate-20261228/regate-panel.png` sha256 `a2b0d51bbce55be67404af42dc9fbcbe014228c99651c3eec4c5007be0a4c39f`.
 
 - Measured: **84/84**. Proven dynamic-clean: **20/84**. Failed: **64/84**.
   Perfected: **0/84** (owner eye + in-engine still owed for everyone).
