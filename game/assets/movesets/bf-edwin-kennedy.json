@@ -181,11 +181,11 @@
    "on_hit": "KND",
    "on_ch": "KND",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:313",
    "t7": {
     "notation": "1, 1, 2",
     "id": "kaz_4",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -204,14 +204,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "1, 1, 2"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "1,1,2~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_313",
+    "shard": 4,
+    "frames": 60,
+    "input": "1,1,2",
+    "motbin_move": "Kz_rp1",
+    "damage": 12,
+    "active_frames": [
+     13,
+     13
+    ],
+    "first_active": 13,
+    "source": "string walk, cancel row 0 of Kz_lpf"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1, 1, 2",
+    "joined_input": "1,1,2",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_313",
+    "shard": 4,
+    "motbin_move": "Kz_rp1",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['1,1,2~t7.kaz'] (string walk, cancel row 0 of Kz_lpf)"
+   }
   },
   "1, 2": {
    "name": "Twin Pistons",
@@ -285,11 +311,11 @@
    "on_hit": "+4",
    "on_ch": "+4",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:316",
    "t7": {
     "notation": "1, 2, 2",
     "id": "kaz_6",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -308,14 +334,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "1, 2, 2"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "1,2,2~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_316",
+    "shard": 4,
+    "frames": 60,
+    "input": "1,2,2",
+    "motbin_move": "Kz_rprp01",
+    "damage": 12,
+    "active_frames": [
+     17,
+     17
+    ],
+    "first_active": 17,
+    "source": "string walk, cancel row 0 of Kz_lprpF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1, 2, 2",
+    "joined_input": "1,2,2",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_316",
+    "shard": 4,
+    "motbin_move": "Kz_rprp01",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['1,2,2~t7.kaz'] (string walk, cancel row 0 of Kz_lprpF)"
+   }
   },
   "1, 2, 4": {
    "name": "1, 2, 4",
@@ -330,11 +382,11 @@
    "on_hit": "-3",
    "on_ch": "0 OC",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:318",
    "t7": {
     "notation": "1, 2, 4",
     "id": "kaz_7",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -351,14 +403,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "1, 2, 4"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "1,2,4~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_318",
+    "shard": 4,
+    "frames": 67,
+    "input": "1,2,4",
+    "motbin_move": "Kz_rprkcom",
+    "damage": 18,
+    "active_frames": [
+     23,
+     24
+    ],
+    "first_active": 23,
+    "source": "string walk, cancel row 1 of Kz_lprpF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1, 2, 4",
+    "joined_input": "1,2,4",
+    "terminal_damage": 18,
+    "motbin_damage": 18,
+    "clip": "rotsm_318",
+    "shard": 4,
+    "motbin_move": "Kz_rprkcom",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['1,2,4~t7.kaz'] (string walk, cancel row 1 of Kz_lprpF)"
+   }
   },
   "1, 2, 4, 3": {
    "name": "Twin Fang Double Kick",
@@ -373,11 +451,11 @@
    "on_hit": "KND",
    "on_ch": "CS",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:319",
    "t7": {
     "notation": "1, 2, 4, 3",
     "id": "kaz_8",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -395,14 +473,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "1, 2, 4, 3"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "1,2,4,3~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_319",
+    "shard": 5,
+    "frames": 66,
+    "input": "1,2,4,3",
+    "motbin_move": "Kz_rprklk",
+    "damage": 25,
+    "active_frames": [
+     32,
+     32
+    ],
+    "first_active": 32,
+    "source": "string walk, cancel row 0 of Kz_rprkcom"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1, 2, 4, 3",
+    "joined_input": "1,2,4,3",
+    "terminal_damage": 25,
+    "motbin_damage": 25,
+    "clip": "rotsm_319",
+    "shard": 5,
+    "motbin_move": "Kz_rprklk",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['1,2,4,3~t7.kaz'] (string walk, cancel row 0 of Kz_rprkcom)"
+   }
   },
   "2": {
    "name": "Devil Twister",
@@ -1953,11 +2057,11 @@
    "on_hit": "+4",
    "on_ch": "+4",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:359",
    "t7": {
     "notation": "b+2",
     "id": "kaz_38",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -1975,14 +2079,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "b+2"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "b+2~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_359",
+    "shard": 1,
+    "frames": 57,
+    "input": "b+2",
+    "motbin_move": "Kz_hizicom1",
+    "damage": 12,
+    "active_frames": [
+     14,
+     15
+    ],
+    "first_active": 14,
+    "source": "neutral stance cancel row 542"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+2",
+    "joined_input": "b+2",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_359",
+    "shard": 1,
+    "motbin_move": "Kz_hizicom1",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['b+2~t7.kaz'] (neutral stance cancel row 542)"
+   }
   },
   "b+2, 4": {
    "name": "b+2, 4",
@@ -1997,11 +2127,11 @@
    "on_hit": "+8",
    "on_ch": "+8",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:360",
    "t7": {
     "notation": "b+2, 4",
     "id": "kaz_39",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -2018,14 +2148,40 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "b+2, 4"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "b+2,4~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_360",
+    "shard": 4,
+    "frames": 73,
+    "input": "b+2,4",
+    "motbin_move": "Kz_hizicom2",
+    "damage": 12,
+    "active_frames": [
+     22,
+     22
+    ],
+    "first_active": 22,
+    "source": "string walk, cancel row 7 of Kz_hizicom1"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+2, 4",
+    "joined_input": "b+2,4",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_360",
+    "shard": 4,
+    "motbin_move": "Kz_hizicom2",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['b+2,4~t7.kaz'] (string walk, cancel row 7 of Kz_hizicom1)"
+   }
   },
   "b+2, 4, 1": {
    "name": "Rampaging Demon",
@@ -2695,11 +2851,11 @@
    "on_hit": "KND",
    "on_ch": "KND",
    "notes": null,
-   "anim_ref": null,
+   "anim_ref": "t7:kaz:0x4000:301",
    "t7": {
     "notation": "u/f+4, 4",
     "id": "kaz_52",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -2715,14 +2871,40 @@
    "heavy": true,
    "knock": 4.2,
    "soulGain": 8,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "input_slots": [
     "u/f+4, 4"
    ],
    "move_class": "strike",
    "set": "FIGHT",
-   "base": "Kazuya Mishima"
+   "base": "Kazuya Mishima",
+   "alt_bank_key": "u/f+4,4~t7.kaz",
+   "alt_bank_clip": {
+    "clip": "rotsm_301",
+    "shard": 4,
+    "frames": 86,
+    "input": "u/f+4,4",
+    "motbin_move": "Kz_sjk01",
+    "damage": 12,
+    "active_frames": [
+     47,
+     47
+    ],
+    "first_active": 47,
+    "source": "string walk, cancel row 2 of Kz_jprk00F"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "u/f+4, 4",
+    "joined_input": "u/f+4,4",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_301",
+    "shard": 4,
+    "motbin_move": "Kz_sjk01",
+    "source": "game/assets/anim/t7/kaz/alt-bank.json moves['u/f+4,4~t7.kaz'] (string walk, cancel row 2 of Kz_jprk00F)"
+   }
   },
   "u/f+4, 4, 4": {
    "name": "u/f+4, 4, 4",
@@ -6774,8 +6956,8 @@
  ],
  "denominators": {
   "rows": 125,
-  "anim_wired": 55,
-  "unmapped_explicit": 70,
+  "anim_wired": 62,
+  "unmapped_explicit": 63,
   "input_mapped": 125,
   "signature_stub": 11,
   "perfected": 0

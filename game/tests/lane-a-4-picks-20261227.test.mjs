@@ -6,7 +6,7 @@ const t3 = fs.readFileSync(new URL('../js/t3anims.js', import.meta.url), 'utf8')
 const fighter = fs.readFileSync(new URL('../js/fighter.js', import.meta.url), 'utf8');
 const roster = fs.readFileSync(new URL('../js/roster-full.js', import.meta.url), 'utf8');
 const expect = {
-  'bf-edwin-kennedy': { base: 'Kazuya Mishima', rows: 125, wired: 55, unmapped: 70, inputs: 125 },
+  'bf-edwin-kennedy': { base: 'Kazuya Mishima', rows: 125, wired: 62, unmapped: 63, inputs: 125 },
   'bf-titan': { base: 'Jinpachi Mishima', rows: 322, wired: 304, unmapped: 18, inputs: 0 },
   'bf-brutus': { base: 'Fahkumram', rows: 137, wired: 0, unmapped: 137, inputs: 137 },
   'bf-hollow': { base: 'Unknown', rows: 175, wired: 159, unmapped: 16, inputs: 0 },
@@ -36,4 +36,4 @@ checks.push(
   !t3.includes("'bf-brutus': { bank:"),
 );
 if (checks.some(c => !c)) { console.error('lane-a-4-picks FAIL', checks); process.exit(1); }
-console.log('lane-a-4-picks PASS edwin=125/55/70 titan=322/304/18 brutus=137/0/137 hollow=175/159/16 stance=edwin+titan+hollow brutus-stance=UNMAPPED');
+console.log('lane-a-4-picks PASS edwin=125/62/63 titan=322/304/18 brutus=137/0/137 hollow=175/159/16 stance=edwin+titan+hollow brutus-stance=UNMAPPED');
