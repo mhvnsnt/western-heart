@@ -281,9 +281,35 @@
      "id": "marduk_3"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_306:shard3",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_306",
+    "shard": 3,
+    "frames": 42,
+    "input": "1,2",
+    "motbin_move": "Va_lprp00",
+    "damage": 12,
+    "active_frames": [
+     12,
+     12
+    ],
+    "first_active": 12,
+    "source": "string walk, cancel row 2 of Va_lp00F"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), 2",
+    "joined_input": "1,2",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_306",
+    "shard": 3,
+    "motbin_move": "Va_lprp00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2~t7.mar'] (string walk, cancel row 2 of Va_lp00F)"
+   }
   },
   "1, 2, 3": {
    "name": "1, 2, 3",
@@ -456,9 +482,35 @@
      "id": "marduk_5"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_369:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_369",
+    "shard": 4,
+    "frames": 60,
+    "input": "1,2,3",
+    "motbin_move": "Va_rplk00",
+    "damage": 12,
+    "active_frames": [
+     20,
+     20
+    ],
+    "first_active": 20,
+    "source": "string walk, cancel row 2 of Va_lprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), 2, 3",
+    "joined_input": "1,2,3",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_369",
+    "shard": 4,
+    "motbin_move": "Va_rplk00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,3~t7.mar'] (string walk, cancel row 2 of Va_lprp00)"
+   }
   },
   "(1), (2), 3": {
    "name": "(1), (2), 3",
@@ -536,9 +588,35 @@
      "id": "marduk_6"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_369:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_369",
+    "shard": 4,
+    "frames": 60,
+    "input": "1,2,3",
+    "motbin_move": "Va_rplk00",
+    "damage": 12,
+    "active_frames": [
+     20,
+     20
+    ],
+    "first_active": 20,
+    "source": "string walk, cancel row 2 of Va_lprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), (2), 3",
+    "joined_input": "1,2,3",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_369",
+    "shard": 4,
+    "motbin_move": "Va_rplk00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,3~t7.mar'] (string walk, cancel row 2 of Va_lprp00)"
+   }
   },
   "1, 2, 3, 1+2": {
    "name": "Left Right to Gut Check",
@@ -711,9 +789,35 @@
      "id": "marduk_8"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_377:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,3,1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_377",
+    "shard": 4,
+    "frames": 76,
+    "input": "1,2,3,1+2",
+    "motbin_move": "Va_lkHead2",
+    "damage": 28,
+    "active_frames": [
+     29,
+     30
+    ],
+    "first_active": 29,
+    "source": "string walk, cancel row 0 of Va_rplk00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), 2, 3, 1+2",
+    "joined_input": "1,2,3,1+2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "rotsm_377",
+    "shard": 4,
+    "motbin_move": "Va_lkHead2",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,3,1+2~t7.mar'] (string walk, cancel row 0 of Va_rplk00)"
+   }
   },
   "(1), (2), 3, 1+2": {
    "name": "(1), (2), 3, 1+2",
@@ -791,9 +895,35 @@
      "id": "marduk_9"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_377:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,3,1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_377",
+    "shard": 4,
+    "frames": 76,
+    "input": "1,2,3,1+2",
+    "motbin_move": "Va_lkHead2",
+    "damage": 28,
+    "active_frames": [
+     29,
+     30
+    ],
+    "first_active": 29,
+    "source": "string walk, cancel row 0 of Va_rplk00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), (2), 3, 1+2",
+    "joined_input": "1,2,3,1+2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "rotsm_377",
+    "shard": 4,
+    "motbin_move": "Va_lkHead2",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,3,1+2~t7.mar'] (string walk, cancel row 0 of Va_rplk00)"
+   }
   },
   "(1), (2), (3), 1+2": {
    "name": "(1), (2), (3), 1+2",
@@ -871,9 +1001,35 @@
      "id": "marduk_10"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_377:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,3,1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_377",
+    "shard": 4,
+    "frames": 76,
+    "input": "1,2,3,1+2",
+    "motbin_move": "Va_lkHead2",
+    "damage": 28,
+    "active_frames": [
+     29,
+     30
+    ],
+    "first_active": 29,
+    "source": "string walk, cancel row 0 of Va_rplk00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), (2), (3), 1+2",
+    "joined_input": "1,2,3,1+2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "rotsm_377",
+    "shard": 4,
+    "motbin_move": "Va_lkHead2",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,3,1+2~t7.mar'] (string walk, cancel row 0 of Va_rplk00)"
+   }
   },
   "1, 2, f+1": {
    "name": "Left Right to Power Elbow Combo",
@@ -1046,9 +1202,35 @@
      "id": "marduk_12"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_370:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,f+1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_370",
+    "shard": 4,
+    "frames": 56,
+    "input": "1,2,f+1",
+    "motbin_move": "Va_rprhi00",
+    "damage": 21,
+    "active_frames": [
+     23,
+     23
+    ],
+    "first_active": 23,
+    "source": "string walk, cancel row 1 of Va_lprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), 2, f+1",
+    "joined_input": "1,2,f+1",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "rotsm_370",
+    "shard": 4,
+    "motbin_move": "Va_rprhi00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,f+1~t7.mar'] (string walk, cancel row 1 of Va_lprp00)"
+   }
   },
   "(1), (2), f+1": {
    "name": "(1), (2), f+1",
@@ -1126,9 +1308,35 @@
      "id": "marduk_13"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_370:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1,2,f+1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_370",
+    "shard": 4,
+    "frames": 56,
+    "input": "1,2,f+1",
+    "motbin_move": "Va_rprhi00",
+    "damage": 21,
+    "active_frames": [
+     23,
+     23
+    ],
+    "first_active": 23,
+    "source": "string walk, cancel row 1 of Va_lprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(1), (2), f+1",
+    "joined_input": "1,2,f+1",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "rotsm_370",
+    "shard": 4,
+    "motbin_move": "Va_rprhi00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['1,2,f+1~t7.mar'] (string walk, cancel row 1 of Va_lprp00)"
+   }
   },
   "1, d+2": {
    "name": "Jab Body Combo",
@@ -1461,9 +1669,35 @@
      "id": "marduk_17"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_421:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "2,1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_421",
+    "shard": 4,
+    "frames": 56,
+    "input": "2,1",
+    "motbin_move": "SPVaA_02",
+    "damage": 12,
+    "active_frames": [
+     23,
+     23
+    ],
+    "first_active": 23,
+    "source": "string walk, cancel row 1 of Va_rp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(2), 1",
+    "joined_input": "2,1",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_421",
+    "shard": 4,
+    "motbin_move": "SPVaA_02",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['2,1~t7.mar'] (string walk, cancel row 1 of Va_rp00)"
+   }
   },
   "2, d+1+2": {
    "name": "Catapult Tackle Combo",
@@ -1636,9 +1870,35 @@
      "id": "marduk_19"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_382:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "2,d+1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_382",
+    "shard": 4,
+    "frames": 81,
+    "input": "2,d+1+2",
+    "motbin_move": "Va_rpst00",
+    "damage": 22,
+    "active_frames": [
+     26,
+     26
+    ],
+    "first_active": 26,
+    "source": "string walk, cancel row 0 of Va_rp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(2), d+1+2",
+    "joined_input": "2,d+1+2",
+    "terminal_damage": 22,
+    "motbin_damage": 22,
+    "clip": "rotsm_382",
+    "shard": 4,
+    "motbin_move": "Va_rpst00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['2,d+1+2~t7.mar'] (string walk, cancel row 0 of Va_rp00)"
+   }
   },
   "1+2": {
    "name": "Shove",
@@ -3291,9 +3551,35 @@
      "id": "marduk_38"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_349:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+2,1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_349",
+    "shard": 4,
+    "frames": 58,
+    "input": "d/f+2,1",
+    "motbin_move": "Va_fsrplp",
+    "damage": 21,
+    "active_frames": [
+     17,
+     19
+    ],
+    "first_active": 17,
+    "source": "string walk, cancel row 0 of Va_t_srpF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+2), 1",
+    "joined_input": "d/f+2,1",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "rotsm_349",
+    "shard": 4,
+    "motbin_move": "Va_fsrplp",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+2,1~t7.mar'] (string walk, cancel row 0 of Va_t_srpF)"
+   }
   },
   "d/f+3": {
    "name": "Gut Kick",
@@ -3561,9 +3847,35 @@
      "id": "marduk_41"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_303:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_303",
+    "shard": 4,
+    "frames": 48,
+    "input": "d/f+3,1",
+    "motbin_move": "Va_lklp00",
+    "damage": 7,
+    "active_frames": [
+     19,
+     19
+    ],
+    "first_active": 19,
+    "source": "string walk, cancel row 2 of Va_t_slkF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), 1",
+    "joined_input": "d/f+3,1",
+    "terminal_damage": 7,
+    "motbin_damage": 7,
+    "clip": "rotsm_303",
+    "shard": 4,
+    "motbin_move": "Va_lklp00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1~t7.mar'] (string walk, cancel row 2 of Va_t_slkF)"
+   }
   },
   "d/f+3, 1, 2": {
    "name": "d/f+3, 1, 2",
@@ -3736,9 +4048,35 @@
      "id": "marduk_43"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_306:shard3",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_306",
+    "shard": 3,
+    "frames": 42,
+    "input": "d/f+3,1,2",
+    "motbin_move": "Va_lklprp00",
+    "damage": 10,
+    "active_frames": [
+     12,
+     12
+    ],
+    "first_active": 12,
+    "source": "string walk, cancel row 1 of Va_lklp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), 1, 2",
+    "joined_input": "d/f+3,1,2",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_306",
+    "shard": 3,
+    "motbin_move": "Va_lklprp00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2~t7.mar'] (string walk, cancel row 1 of Va_lklp00)"
+   }
   },
   "(d/f+3), (1), 2": {
    "name": "(d/f+3), (1), 2",
@@ -3816,9 +4154,35 @@
      "id": "marduk_44"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_306:shard3",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_306",
+    "shard": 3,
+    "frames": 42,
+    "input": "d/f+3,1,2",
+    "motbin_move": "Va_lklprp00",
+    "damage": 10,
+    "active_frames": [
+     12,
+     12
+    ],
+    "first_active": 12,
+    "source": "string walk, cancel row 1 of Va_lklp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (1), 2",
+    "joined_input": "d/f+3,1,2",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_306",
+    "shard": 3,
+    "motbin_move": "Va_lklprp00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2~t7.mar'] (string walk, cancel row 1 of Va_lklp00)"
+   }
   },
   "d/f+3, 1, 2, 3": {
    "name": "d/f+3, 1, 2, 3",
@@ -3991,9 +4355,35 @@
      "id": "marduk_46"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_369:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2,3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_369",
+    "shard": 4,
+    "frames": 60,
+    "input": "d/f+3,1,2,3",
+    "motbin_move": "Va_rplk00",
+    "damage": 12,
+    "active_frames": [
+     20,
+     20
+    ],
+    "first_active": 20,
+    "source": "string walk, cancel row 2 of Va_lklprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), 1, 2, 3",
+    "joined_input": "d/f+3,1,2,3",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_369",
+    "shard": 4,
+    "motbin_move": "Va_rplk00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2,3~t7.mar'] (string walk, cancel row 2 of Va_lklprp00)"
+   }
   },
   "(d/f+3), (1), 2, 3": {
    "name": "(d/f+3), (1), 2, 3",
@@ -4071,9 +4461,35 @@
      "id": "marduk_47"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_369:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2,3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_369",
+    "shard": 4,
+    "frames": 60,
+    "input": "d/f+3,1,2,3",
+    "motbin_move": "Va_rplk00",
+    "damage": 12,
+    "active_frames": [
+     20,
+     20
+    ],
+    "first_active": 20,
+    "source": "string walk, cancel row 2 of Va_lklprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (1), 2, 3",
+    "joined_input": "d/f+3,1,2,3",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_369",
+    "shard": 4,
+    "motbin_move": "Va_rplk00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2,3~t7.mar'] (string walk, cancel row 2 of Va_lklprp00)"
+   }
   },
   "(d/f+3), (1), (2), 3": {
    "name": "(d/f+3), (1), (2), 3",
@@ -4151,9 +4567,35 @@
      "id": "marduk_48"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_369:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2,3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_369",
+    "shard": 4,
+    "frames": 60,
+    "input": "d/f+3,1,2,3",
+    "motbin_move": "Va_rplk00",
+    "damage": 12,
+    "active_frames": [
+     20,
+     20
+    ],
+    "first_active": 20,
+    "source": "string walk, cancel row 2 of Va_lklprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (1), (2), 3",
+    "joined_input": "d/f+3,1,2,3",
+    "terminal_damage": 12,
+    "motbin_damage": 12,
+    "clip": "rotsm_369",
+    "shard": 4,
+    "motbin_move": "Va_rplk00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2,3~t7.mar'] (string walk, cancel row 2 of Va_lklprp00)"
+   }
   },
   "d/f+3, 1, 2, 3, 1+2": {
    "name": "Raging Beast Headbutt",
@@ -4326,9 +4768,35 @@
      "id": "marduk_50"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_377:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2,3,1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_377",
+    "shard": 4,
+    "frames": 76,
+    "input": "d/f+3,1,2,3,1+2",
+    "motbin_move": "Va_lkHead2",
+    "damage": 28,
+    "active_frames": [
+     29,
+     30
+    ],
+    "first_active": 29,
+    "source": "string walk, cancel row 0 of Va_rplk00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (1), (2), (3), 1+2",
+    "joined_input": "d/f+3,1,2,3,1+2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "rotsm_377",
+    "shard": 4,
+    "motbin_move": "Va_lkHead2",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2,3,1+2~t7.mar'] (string walk, cancel row 0 of Va_rplk00)"
+   }
   },
   "d/f+3, 1, 2, f+1": {
    "name": "Raging Beast Sting",
@@ -4501,9 +4969,35 @@
      "id": "marduk_52"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_370:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1,2,f+1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_370",
+    "shard": 4,
+    "frames": 56,
+    "input": "d/f+3,1,2,f+1",
+    "motbin_move": "Va_rprhi00",
+    "damage": 21,
+    "active_frames": [
+     23,
+     23
+    ],
+    "first_active": 23,
+    "source": "string walk, cancel row 1 of Va_lklprp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (1), (2), f+1",
+    "joined_input": "d/f+3,1,2,f+1",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "rotsm_370",
+    "shard": 4,
+    "motbin_move": "Va_rprhi00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1,2,f+1~t7.mar'] (string walk, cancel row 1 of Va_lklprp00)"
+   }
   },
   "d/f+3, 1, d+2": {
    "name": "Raging Beast Body Blow",
@@ -4996,9 +5490,35 @@
      "id": "marduk_58"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:motbin_165:shard5",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,d/f+1,2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "motbin_165",
+    "shard": 5,
+    "frames": 68,
+    "input": "d/f+3,d/f+1,2",
+    "motbin_move": "Va_3lk3lprp",
+    "damage": 28,
+    "active_frames": [
+     22,
+     23
+    ],
+    "first_active": 22,
+    "source": "string walk, cancel row 0 of Va_lkup00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), (d/f+1), 2*",
+    "joined_input": "d/f+3,d/f+1,2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "motbin_165",
+    "shard": 5,
+    "motbin_move": "Va_3lk3lprp",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,d/f+1,2~t7.mar'] (string walk, cancel row 0 of Va_lkup00)"
+   }
   },
   "d/f+3, 1+2": {
    "name": "Gut Kick Combo",
@@ -5171,9 +5691,35 @@
      "id": "marduk_60"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_377:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,1+2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_377",
+    "shard": 4,
+    "frames": 76,
+    "input": "d/f+3,1+2",
+    "motbin_move": "Va_lkHead",
+    "damage": 28,
+    "active_frames": [
+     29,
+     30
+    ],
+    "first_active": 29,
+    "source": "string walk, cancel row 0 of Va_t_slkF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), 1+2",
+    "joined_input": "d/f+3,1+2",
+    "terminal_damage": 28,
+    "motbin_damage": 28,
+    "clip": "rotsm_377",
+    "shard": 4,
+    "motbin_move": "Va_lkHead",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,1+2~t7.mar'] (string walk, cancel row 0 of Va_t_slkF)"
+   }
   },
   "d/f+3, d/f+1": {
    "name": "d/f+3, d/f+1",
@@ -5346,9 +5892,35 @@
      "id": "marduk_62"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_345:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+3,d/f+1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_345",
+    "shard": 4,
+    "frames": 68,
+    "input": "d/f+3,d/f+1",
+    "motbin_move": "Va_lkup00",
+    "damage": 10,
+    "active_frames": [
+     27,
+     27
+    ],
+    "first_active": 27,
+    "source": "string walk, cancel row 1 of Va_t_slkF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+3), d/f+1",
+    "joined_input": "d/f+3,d/f+1",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_345",
+    "shard": 4,
+    "motbin_move": "Va_lkup00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+3,d/f+1~t7.mar'] (string walk, cancel row 1 of Va_t_slkF)"
+   }
   },
   "d/f+3, d/f+1, 2~marrow62": {
    "name": "Gorilla Rush",
@@ -5871,9 +6443,35 @@
      "id": "marduk_68"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:motbin_167:shard3",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/f+4,2~t7.mar",
+   "alt_bank_clip": {
+    "clip": "motbin_167",
+    "shard": 3,
+    "frames": 66,
+    "input": "d/f+4,2",
+    "motbin_move": "Va_Rkfswing",
+    "damage": 25,
+    "active_frames": [
+     25,
+     26
+    ],
+    "first_active": 25,
+    "source": "string walk, cancel row 4 of Va_t_srkF"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/f+4), 2",
+    "joined_input": "d/f+4,2",
+    "terminal_damage": 25,
+    "motbin_damage": 25,
+    "clip": "motbin_167",
+    "shard": 3,
+    "motbin_move": "Va_Rkfswing",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/f+4,2~t7.mar'] (string walk, cancel row 4 of Va_t_srkF)"
+   }
   },
   "d/f+1+2": {
    "name": "Cannonball",
@@ -6331,9 +6929,35 @@
      "id": "marduk_73"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_340:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d+2,4~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_340",
+    "shard": 4,
+    "frames": 50,
+    "input": "d+2,4",
+    "motbin_move": "Va_Hiza00",
+    "damage": 21,
+    "active_frames": [
+     17,
+     17
+    ],
+    "first_active": 17,
+    "source": "string walk, cancel row 1 of Va_t_srp00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d+2), 4",
+    "joined_input": "d+2,4",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "rotsm_340",
+    "shard": 4,
+    "motbin_move": "Va_Hiza00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d+2,4~t7.mar'] (string walk, cancel row 1 of Va_t_srp00)"
+   }
   },
   "d+3": {
    "name": "Low Kick",
@@ -6981,9 +7605,35 @@
      "id": "marduk_80"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:motbin_169:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/b+3,1~t7.mar",
+   "alt_bank_clip": {
+    "clip": "motbin_169",
+    "shard": 4,
+    "frames": 64,
+    "input": "d/b+3,1",
+    "motbin_move": "Va_bhand",
+    "damage": 16,
+    "active_frames": [
+     25,
+     26
+    ],
+    "first_active": 25,
+    "source": "string walk, cancel row 0 of Va_t_slk00B"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/b+3), 1",
+    "joined_input": "d/b+3,1",
+    "terminal_damage": 16,
+    "motbin_damage": 16,
+    "clip": "motbin_169",
+    "shard": 4,
+    "motbin_move": "Va_bhand",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/b+3,1~t7.mar'] (string walk, cancel row 0 of Va_t_slk00B)"
+   }
   },
   "d/b+3, 1, 1": {
    "name": "Revolving Hammer",
@@ -7396,9 +8046,35 @@
      "id": "marduk_85"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:motbin_170:shard4",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/b+3,4~t7.mar",
+   "alt_bank_clip": {
+    "clip": "motbin_170",
+    "shard": 4,
+    "frames": 63,
+    "input": "d/b+3,4",
+    "motbin_move": "Va_kneelkrk",
+    "damage": 16,
+    "active_frames": [
+     26,
+     26
+    ],
+    "first_active": 26,
+    "source": "string walk, cancel row 1 of Va_t_slk00B"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "(d/b+3), 4",
+    "joined_input": "d/b+3,4",
+    "terminal_damage": 16,
+    "motbin_damage": 16,
+    "clip": "motbin_170",
+    "shard": 4,
+    "motbin_move": "Va_kneelkrk",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['d/b+3,4~t7.mar'] (string walk, cancel row 1 of Va_t_slk00B)"
+   }
   },
   "d/b+4": {
    "name": "Crab Leg",
@@ -15606,9 +16282,35 @@
      "id": "marduk_185"
     }
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:mar:rotsm_334:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "b+2+3~t7.mar",
+   "alt_bank_clip": {
+    "clip": "rotsm_334",
+    "shard": 1,
+    "frames": 126,
+    "input": "b+2+3",
+    "motbin_move": "Va_hrp00",
+    "damage": 70,
+    "active_frames": [
+     80,
+     81
+    ],
+    "first_active": 80,
+    "source": "neutral stance cancel row 433"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+2+3 (b, b to cancel)",
+    "joined_input": "b+2+3",
+    "terminal_damage": 70,
+    "motbin_damage": 70,
+    "clip": "rotsm_334",
+    "shard": 1,
+    "motbin_move": "Va_hrp00",
+    "source": "game/assets/anim/t7/mar/alt-bank.json moves['b+2+3~t7.mar'] (neutral stance cancel row 433)"
+   }
   },
   "f+3+4": {
    "name": "Shoulder Bash",
@@ -18946,8 +19648,8 @@
  ],
  "denominators": {
   "rows": 210,
-  "anim_wired": 54,
-  "unmapped_explicit": 156,
+  "anim_wired": 81,
+  "unmapped_explicit": 129,
   "alt_bank_moves_wired": 96,
   "alt_bank_clips_referenced": 64,
   "signature_stub": 11,
