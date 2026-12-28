@@ -32,6 +32,10 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 // Stage GLBs load through the same candidate order as fighters
 // (remote base first, jsDelivr fallback) — see asset-config.js.
 import { loadGlbCandidates, resolveAssetCandidates } from './asset-config.js';
+// Lane C Dec 27: arena systems registry (was dead code) — every def
+// gets def.systems (collision/spawn/camera/lighting/PBR/round
+// evolution) and the public 51 pass assertArenaRegistry at load.
+import { arenaRegistryRow, assertArenaRegistry } from './arena-registry.js';
 
 /* ---------------- minimal OBJ loader ----------------
    Tekken 3 panoramas use v / vt / f (triangles, 1-indexed, faces as
@@ -1161,6 +1165,15 @@ for (const s of STAGES) {
   if (!c) throw new Error(`stage completion unclassified: ${s.id}`);
   s.assetClass = c[0]; s.crowd = c[1];
 }
+// Lane C Dec 27 arena systems gate: attach the systems row the fight
+// flow/HUD/gates read, then fail loud at load if any of the public 51
+// lacks collision, in-wall spawns, a resolved camera, sky/fog/hemi/sun
+// lighting, a real PBR floor set, round evolution, or a real-asset
+// class (no procedural flat ships). Private T7 extra is rowed too but
+// stays outside the 51 denominator. — Muse Cape
+for (const s of STAGES) s.systems = arenaRegistryRow(s);
+export const ARENA_SYSTEMS = assertArenaRegistry(
+  STAGES.filter((s) => s.tier !== 'TEKKEN 7'));
 export function stageCensus() {
   const pub = STAGES.filter((s) => s.tier !== 'TEKKEN 7');
   const by = (k) => pub.filter((s) => s.assetClass === k).length;
