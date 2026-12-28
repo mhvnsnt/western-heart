@@ -4,7 +4,7 @@
 
 **142 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 90 · ⏳ running: 0 · ⚔️ conflicted: 48** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 1; 8 of 142 are drafts)
 
-_Generated 2026-12-28 18:07 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-28 18:08 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -30,7 +30,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2247](https://github.com/mhvnsnt/western-heart/pull/2247) Clips fetch audit: 183 relevant rows, 13 verified in hand [skip netlify] — Muse Fringe | ready | mhvnsnt / `lane/clips-fetch-dec28` | `c03109c` | `main` | ⏳ | ⏳ | ✅ | ❌ | 5✅ 7⏳ | mergeable (blocked) | 2026-12-28 18:06 UTC |
+| 🔴 failing | [#2247](https://github.com/mhvnsnt/western-heart/pull/2247) Clips fetch audit: 183 relevant rows, 13 verified in hand [skip netlify] — Muse Fringe | ready | mhvnsnt / `lane/clips-fetch-dec28` | `263b476` | `main` | ✅ | ⏳ | ✅ | ⏳ | 4✅ 1❌ 7⏳ | mergeable (blocked) | 2026-12-28 18:08 UTC |
 | 🔴 failing | [#2246](https://github.com/mhvnsnt/western-heart/pull/2246) Lane B: Dorowani moving proof + 84 re-gate actual models, clean 20/84 [skip netlify] — Mus | ready | mhvnsnt / `lane-b-dorowani-regate-20261228` | `cf5b203` | `main` | ✅ | ✅ | ✅ | ❌ | 9✅ 4⏳ | mergeable (unstable) | 2026-12-28 17:51 UTC |
 | 🔴 failing | [#2244](https://github.com/mhvnsnt/western-heart/pull/2244) Models round3: 5 still-failing bf weights fixed, bannon rejected measured, clean stays 19/ | ready | mhvnsnt / `models-round3-20261227` | `2481126` | `lane-a-round2-20261227` (on #2242) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 05:13 UTC |
 | 🔴 failing | [#2242](https://github.com/mhvnsnt/western-heart/pull/2242) Lane A round2: 5 remaining candidates weights-fixed, clean stays 19/84 [skip netlify] — Mu | ready | mhvnsnt / `lane-a-round2-20261227` | `a8903ae` | `keep-fixing-all-models-20261227` (on #2238) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 16:57 UTC |
