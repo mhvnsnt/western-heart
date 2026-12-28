@@ -182,13 +182,13 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:321",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "1, 2, B",
     "id": "leo_4",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -200,7 +200,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "1,2~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_321",
+    "shard": 3,
+    "frames": 42,
+    "input": "1,2",
+    "motbin_move": "Un_lprp",
+    "damage": 10,
+    "active_frames": [
+     12,
+     12
+    ],
+    "first_active": 12,
+    "source": "string walk, cancel row 1 of Un_lp00F"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1, 2, B",
+    "joined_input": "1,2",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_321",
+    "shard": 3,
+    "motbin_move": "Un_lprp",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['1,2~t7.leo'] (string walk, cancel row 1 of Un_lp00F)"
+   }
   },
   "1, 2, 1": {
    "name": "Un_lprplp",
@@ -788,13 +814,13 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:332",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "3, 2, D",
     "id": "leo_15",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -806,7 +832,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "3,2~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_332",
+    "shard": 3,
+    "frames": 53,
+    "input": "3,2",
+    "motbin_move": "Un_LKRP",
+    "damage": 10,
+    "active_frames": [
+     19,
+     19
+    ],
+    "first_active": 19,
+    "source": "string walk, cancel row 2 of Un_lk00"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "3, 2, D",
+    "joined_input": "3,2",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_332",
+    "shard": 3,
+    "motbin_move": "Un_LKRP",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['3,2~t7.leo'] (string walk, cancel row 2 of Un_lk00)"
+   }
   },
   "3, 2, 3": {
    "name": "Wu Dang Xuan Feng Jiao",
@@ -1249,13 +1301,13 @@
    "heavy": true,
    "knock": 4.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:472",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "f+3, D",
     "id": "leo_24",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -1267,7 +1319,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "f+3~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_472",
+    "shard": 1,
+    "frames": 58,
+    "input": "f+3",
+    "motbin_move": "Un_lk00F",
+    "damage": 23,
+    "active_frames": [
+     20,
+     21
+    ],
+    "first_active": 20,
+    "source": "neutral stance cancel row 446"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "f+3, D",
+    "joined_input": "f+3",
+    "terminal_damage": 23,
+    "motbin_damage": 23,
+    "clip": "rotsm_472",
+    "shard": 1,
+    "motbin_move": "Un_lk00F",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['f+3~t7.leo'] (neutral stance cancel row 446)"
+   }
   },
   "f+1+2": {
    "name": "Bei Zhe Kao",
@@ -1727,13 +1805,13 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:356",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "d+1, D",
     "id": "leo_33",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -1745,7 +1823,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "d+1~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_356",
+    "shard": 1,
+    "frames": 55,
+    "input": "d+1",
+    "motbin_move": "Un_t_slp00",
+    "damage": 18,
+    "active_frames": [
+     18,
+     19
+    ],
+    "first_active": 18,
+    "source": "neutral stance cancel row 430"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "d+1, D",
+    "joined_input": "d+1",
+    "terminal_damage": 18,
+    "motbin_damage": 18,
+    "clip": "rotsm_356",
+    "shard": 1,
+    "motbin_move": "Un_t_slp00",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['d+1~t7.leo'] (neutral stance cancel row 430)"
+   }
   },
   "d+2": {
    "name": "Pi Zhong",
@@ -2345,13 +2449,13 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:453",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "d/b+1+2, D",
     "id": "leo_45",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -2363,7 +2467,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "d/b+1+2~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_453",
+    "shard": 1,
+    "frames": 60,
+    "input": "d/b+1+2",
+    "motbin_move": "Un_daisekkou",
+    "damage": 17,
+    "active_frames": [
+     21,
+     23
+    ],
+    "first_active": 21,
+    "source": "neutral stance cancel row 418"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "d/b+1+2, D",
+    "joined_input": "d/b+1+2",
+    "terminal_damage": 17,
+    "motbin_damage": 17,
+    "clip": "rotsm_453",
+    "shard": 1,
+    "motbin_move": "Un_daisekkou",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['d/b+1+2~t7.leo'] (neutral stance cancel row 418)"
+   }
   },
   "b+1": {
    "name": "Un_lp00B",
@@ -2982,13 +3112,13 @@
    "heavy": false,
    "knock": 4.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "anim_ref": "t7:leo:0x4000:406",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "b+1+4 (First hit only)",
     "id": "leo_58",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -3004,7 +3134,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "b+1+4~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_406",
+    "shard": 1,
+    "frames": 60,
+    "input": "b+1+4",
+    "motbin_move": "Un_hakuro",
+    "damage": 10,
+    "active_frames": [
+     19,
+     19
+    ],
+    "first_active": 19,
+    "source": "neutral stance cancel row 412"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+1+4 (First hit only)",
+    "joined_input": "b+1+4",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "rotsm_406",
+    "shard": 1,
+    "motbin_move": "Un_hakuro",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['b+1+4~t7.leo'] (neutral stance cancel row 412)"
+   }
   },
   "b+1+4 (Second hit only)": {
    "name": "b+1+4 (Second hit only)",
@@ -7343,13 +7499,13 @@
    "heavy": false,
    "knock": 2.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-no-terminal",
+   "anim_ref": "t7:leo:0x4000:272",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "u/f+2",
     "id": "leo_158",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -7361,7 +7517,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Leo Kliesen",
-   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained"
+   "reskin": "Leo Bajiquan stance-switch reskinned to Cipher agile-disruptor identity; name/frame provenance retained",
+   "alt_bank_key": "u/f+2~t7.leo",
+   "alt_bank_clip": {
+    "clip": "rotsm_272",
+    "shard": 1,
+    "frames": 61,
+    "input": "u/f+2",
+    "motbin_move": "Un_marioP",
+    "damage": 15,
+    "active_frames": [
+     18,
+     21
+    ],
+    "first_active": 18,
+    "source": "neutral stance cancel row 385"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "u/f+2",
+    "joined_input": "u/f+2",
+    "terminal_damage": 15,
+    "motbin_damage": 15,
+    "clip": "rotsm_272",
+    "shard": 1,
+    "motbin_move": "Un_marioP",
+    "source": "game/assets/anim/t7/leo/alt-bank.json moves['u/f+2~t7.leo'] (neutral stance cancel row 385)"
+   }
   },
   "u/b+3": {
    "name": "Co_jplk00B",
@@ -8789,11 +8971,11 @@
  ],
  "denominators": {
   "rows": 167,
-  "anim_wired": 79,
-  "unmapped_explicit": 88,
+  "anim_wired": 86,
+  "unmapped_explicit": 81,
   "unmapped_reasons": {
-   "walk-no-terminal": 50,
-   "walk-multi-terminal": 20,
+   "walk-no-terminal": 44,
+   "walk-multi-terminal": 19,
    "walk-dies": 18
   },
   "alt_bank_moves_wired": 107,

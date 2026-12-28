@@ -1493,9 +1493,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_174:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1+2~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_174",
+    "shard": 1,
+    "frames": 105,
+    "input": "1+2",
+    "motbin_move": "Nd_lrp",
+    "damage": 30,
+    "active_frames": [
+     65,
+     65
+    ],
+    "first_active": 65,
+    "source": "neutral stance cancel row 432"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1+2* (hold)",
+    "joined_input": "1+2",
+    "terminal_damage": 30,
+    "motbin_damage": 30,
+    "clip": "motbin_174",
+    "shard": 1,
+    "motbin_move": "Nd_lrp",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['1+2~t7.nsd'] (neutral stance cancel row 432)"
+   }
   },
   "1+2** (max hold)": {
    "name": "1+2** (max hold)",
@@ -1547,9 +1573,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_174:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "1+2~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_174",
+    "shard": 1,
+    "frames": 105,
+    "input": "1+2",
+    "motbin_move": "Nd_lrp",
+    "damage": 30,
+    "active_frames": [
+     65,
+     65
+    ],
+    "first_active": 65,
+    "source": "neutral stance cancel row 432"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "1+2** (max hold)",
+    "joined_input": "1+2",
+    "terminal_damage": 30,
+    "motbin_damage": 30,
+    "clip": "motbin_174",
+    "shard": 1,
+    "motbin_move": "Nd_lrp",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['1+2~t7.nsd'] (neutral stance cancel row 432)"
+   }
   },
   "1+2*, f (cancel)": {
    "name": "1+2*, f (cancel)",
@@ -4073,9 +4125,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_293:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/b+3~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_293",
+    "shard": 1,
+    "frames": 57,
+    "input": "d/b+3",
+    "motbin_move": "Nd_1lk",
+    "damage": 10,
+    "active_frames": [
+     16,
+     16
+    ],
+    "first_active": 16,
+    "source": "neutral stance cancel row 417"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "d/b+3 (far)",
+    "joined_input": "d/b+3",
+    "terminal_damage": 10,
+    "motbin_damage": 10,
+    "clip": "motbin_293",
+    "shard": 1,
+    "motbin_move": "Nd_1lk",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['d/b+3~t7.nsd'] (neutral stance cancel row 417)"
+   }
   },
   "d/b+3 (clean)": {
    "name": "d/b+3 (clean)",
@@ -4373,9 +4451,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_199:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "d/b+3+4~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_199",
+    "shard": 1,
+    "frames": 56,
+    "input": "d/b+3+4",
+    "motbin_move": "Nd_1lrk",
+    "damage": 21,
+    "active_frames": [
+     22,
+     22
+    ],
+    "first_active": 22,
+    "source": "neutral stance cancel row 408"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "d/b+3+4 (parries low attack)",
+    "joined_input": "d/b+3+4",
+    "terminal_damage": 21,
+    "motbin_damage": 21,
+    "clip": "motbin_199",
+    "shard": 1,
+    "motbin_move": "Nd_1lrk",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['d/b+3+4~t7.nsd'] (neutral stance cancel row 408)"
+   }
   },
   "d/b+3+4 (on parry) 1": {
    "name": "d/b+3+4 (on parry) 1",
@@ -5279,9 +5383,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_238:shard3",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "b+4,4~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_238",
+    "shard": 3,
+    "frames": 58,
+    "input": "b+4,4",
+    "motbin_move": "Nd_4rkrk",
+    "damage": 7,
+    "active_frames": [
+     24,
+     25
+    ],
+    "first_active": 24,
+    "source": "string walk, cancel row 3 of Nd_rk00B"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+4, 4 (clean)",
+    "joined_input": "b+4,4",
+    "terminal_damage": 7,
+    "motbin_damage": 7,
+    "clip": "motbin_238",
+    "shard": 3,
+    "motbin_move": "Nd_4rkrk",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['b+4,4~t7.nsd'] (string walk, cancel row 3 of Nd_rk00B)"
+   }
   },
   "b+4, 4, 4": {
    "name": "b+4, 4, 4",
@@ -5471,9 +5601,35 @@
     "is_throw": false,
     "damage_source": "TekkenDocs sheet (NOT MOD) — TheBigTuna has no DLC rows, so no MOD damage exists for these 9 fighters; do NOT relabel sheet damage as MOD."
    },
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "no-exact-input-clip-join-in-held-alt-bank"
+   "anim_ref": "t7:nsd:motbin_334:shard1",
+   "clip_status": "wired",
+   "unmapped_reason": null,
+   "alt_bank_key": "b+1+4~t7.nsd",
+   "alt_bank_clip": {
+    "clip": "motbin_334",
+    "shard": 1,
+    "frames": 110,
+    "input": "b+1+4",
+    "motbin_move": "Nd_ohgawara",
+    "damage": 35,
+    "active_frames": [
+     60,
+     60
+    ],
+    "first_active": 60,
+    "source": "neutral stance cancel row 425"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "b+1+4 (parries h/m punch)",
+    "joined_input": "b+1+4",
+    "terminal_damage": 35,
+    "motbin_damage": 35,
+    "clip": "motbin_334",
+    "shard": 1,
+    "motbin_move": "Nd_ohgawara",
+    "source": "game/assets/anim/t7/nsd/alt-bank.json moves['b+1+4~t7.nsd'] (neutral stance cancel row 425)"
+   }
   },
   "u/b+1": {
    "name": "u/b+1",
@@ -10345,8 +10501,8 @@
  ],
  "denominators": {
   "rows": 157,
-  "anim_wired": 61,
-  "unmapped_explicit": 96,
+  "anim_wired": 67,
+  "unmapped_explicit": 90,
   "alt_bank_moves_wired": 111,
   "alt_bank_clips_referenced": 77,
   "signature_stub": 11,

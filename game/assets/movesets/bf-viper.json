@@ -2049,13 +2049,13 @@
    "heavy": true,
    "knock": 4.2,
    "soulGain": 8,
-   "anim_ref": null,
-   "clip_status": "UNMAPPED",
-   "unmapped_reason": "walk-multi-terminal",
+   "anim_ref": "t7:kzm:0x4000:262",
+   "clip_status": "wired",
+   "unmapped_reason": null,
    "t7": {
     "notation": "u/f+3",
     "id": "kzm_38",
-    "wired": false,
+    "wired": true,
     "mod_source": "FILL 2 (2026-11-06): WH frame table x MVL x motbin group-walk"
    },
    "fill2": {
@@ -2071,7 +2071,33 @@
    "move_class": "strike",
    "set": "FIGHT",
    "base": "Kazumi Mishima",
-   "reskin": "Kazumi tiger-summon/precision reskinned to Viper assassin identity; name/frame provenance retained"
+   "reskin": "Kazumi tiger-summon/precision reskinned to Viper assassin identity; name/frame provenance retained",
+   "alt_bank_key": "u/f+3~t7.kzm",
+   "alt_bank_clip": {
+    "clip": "rotsm_262",
+    "shard": 0,
+    "frames": 72,
+    "input": "u/f+3",
+    "motbin_move": "Ka_9lk",
+    "damage": 20,
+    "active_frames": [
+     28,
+     29
+    ],
+    "first_active": 28,
+    "source": "neutral stance cancel row 384"
+   },
+   "exact_join_20261227": {
+    "rule": "input sequence exact after removing parenthesised prior hits / stance-transition suffix / condition note / hold mark, AND frame-row terminal damage == held motbin damage",
+    "frame_input": "u/f+3",
+    "joined_input": "u/f+3",
+    "terminal_damage": 20,
+    "motbin_damage": 20,
+    "clip": "rotsm_262",
+    "shard": 0,
+    "motbin_move": "Ka_9lk",
+    "source": "game/assets/anim/t7/kzm/alt-bank.json moves['u/f+3~t7.kzm'] (neutral stance cancel row 384)"
+   }
   },
   "u/f+3, 4": {
    "name": "Ka_9lk2",
@@ -5540,11 +5566,11 @@
  ],
  "denominators": {
   "rows": 101,
-  "anim_wired": 55,
-  "unmapped_explicit": 46,
+  "anim_wired": 56,
+  "unmapped_explicit": 45,
   "unmapped_reasons": {
    "walk-no-terminal": 29,
-   "walk-multi-terminal": 14,
+   "walk-multi-terminal": 13,
    "walk-dies": 3
   },
   "alt_bank_moves_wired": 83,

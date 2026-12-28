@@ -39,4 +39,4 @@ for (const f of reg.fighters) {
 }
 assert.ok(fighter.includes("'bf-stick-up': 'forestlaw'"), "stick-up own forestlaw bank");
 assert.ok(!t3.includes("kzm: { host: 'megami'"), "kazumi alternate on megami retired");
-console.log("lane-c-approved-picks PASS cipher=167/79/88 stick-up=102/102/0 viper=101/55/46 triple-xxx=98/44/54 stances=own");
+console.log("lane-c-approved-picks PASS cipher=167/86/81 stick-up=102/102/0 viper=101/56/45 triple-xxx=98/44/54 stances=own");
