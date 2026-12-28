@@ -21,3 +21,8 @@ PARTIAL: in-engine proof + test pass; owner eye + device owed.
   standing, climb/dive. Labels in this doc only, none burned in.
 
 — Muse Fringe
+
+- Panel file: `proof/weapons-surface-setup-dec27-panel.jpg`
+- Video file: `proof/weapons-surface-setup-dec27.mp4`
+- Panel SHA-256: `34f59b2150e6fe8074ea8f5891cfe87e3e31128e37c14728926a75bad0beade5`
+- Video SHA-256: `eb5054c4d50cdb6cc2c920224acc8a2e4349c0c1294ecaa0978a96fafd7014f2`
