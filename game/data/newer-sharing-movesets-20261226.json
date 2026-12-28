@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-26",
+ "format": "wh-newer-sharing-movesets/1",
+ "main_audited": "6ac3f8f978c4255ebafdb648b36a184f11baace3",
+ "source": "game/js/roster-full.js BF pull-in comments (2026-11-08) + unassigned-movesets audit PR #2209",
+ "denominator": {
+  "fighter_denominator": 83,
+  "newer_bf_cohort": 26,
+  "stub_11_move_sharing": 23,
+  "no_unique_primary": 20,
+  "assigned_but_stub": 3,
+  "assigned_small_not_stub": 3
+ },
+ "shared_bank_groups": {
+  "king": [
+   "bf-aaron-ruben",
+   "bf-brutus",
+   "bf-hall-nighter",
+   "bf-titan",
+   "bf-wreck-patterson"
+  ],
+  "bryan": [
+   "bf-jager",
+   "bf-kobra",
+   "bf-onyx",
+   "bf-static",
+   "bf-viper"
+  ],
+  "xiaoyu": [
+   "bf-cipher",
+   "bf-echo",
+   "bf-finxsse",
+   "bf-stick-up"
+  ],
+  "jin": [
+   "bf-cody",
+   "bf-maime",
+   "bf-stan-combs",
+   "bf-tyneshia"
+  ],
+  "yoshimitsu": [
+   "bf-hollow",
+   "bf-tarzanian-devil",
+   "bf-triple-xxx"
+  ],
+  "heihachi": [
+   "bf-edwin-kennedy",
+   "bf-master-sensei"
+  ]
+ },
+ "fighters": [
+  {
+   "id": "bf-aaron-ruben",
+   "name": "Aaron Ruben",
+   "shared_bank_code": "king",
+   "donor": "ur-char002",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-brutus",
+   "name": "Brutus",
+   "shared_bank_code": "king",
+   "donor": "ur-char032",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-hall-nighter",
+   "name": "Hall Nighter",
+   "shared_bank_code": "king",
+   "donor": "ur-char058",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-titan",
+   "name": "Titan",
+   "shared_bank_code": "king",
+   "donor": "ur-char001",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-wreck-patterson",
+   "name": "Wreck Patterson",
+   "shared_bank_code": "king",
+   "donor": "ur-char031",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-jager",
+   "name": "Jager",
+   "shared_bank_code": "bryan",
+   "donor": "ur-char044",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-kobra",
+   "name": "Kobra",
+   "shared_bank_code": "bryan",
+   "donor": "ur-char043",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-onyx",
+   "name": "Onyx",
+   "shared_bank_code": "bryan",
+   "donor": "ur-char056",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-static",
+   "name": "Static",
+   "shared_bank_code": "bryan",
+   "donor": "ur-char054",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-viper",
+   "name": "Viper",
+   "shared_bank_code": "bryan",
+   "donor": "ur-char021",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-cipher",
+   "name": "Cipher",
+   "shared_bank_code": "xiaoyu",
+   "donor": "ur-char045",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-echo",
+   "name": "Echo",
+   "shared_bank_code": "xiaoyu",
+   "donor": "ur-char046",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-finxsse",
+   "name": "Finxsse",
+   "shared_bank_code": "xiaoyu",
+   "donor": "ur-char060",
+   "rows": 11,
+   "state": "Lei-Fei assigned, kit connection/completion owed"
+  },
+  {
+   "id": "bf-stick-up",
+   "name": "Stick-Up",
+   "shared_bank_code": "xiaoyu",
+   "donor": "ur-char059",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-cody",
+   "name": "Cody",
+   "shared_bank_code": "jin",
+   "donor": "ur-char022",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-maime",
+   "name": "Maime",
+   "shared_bank_code": "jin",
+   "donor": "ur-char020",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-stan-combs",
+   "name": "Stan Combs",
+   "shared_bank_code": "jin",
+   "donor": "ur-char055",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-tyneshia",
+   "name": "Tyneshia",
+   "shared_bank_code": "jin",
+   "donor": "ur-char057",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-hollow",
+   "name": "Hollow",
+   "shared_bank_code": "yoshimitsu",
+   "donor": "ur-char063",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-tarzanian-devil",
+   "name": "Tarzanian Devil",
+   "shared_bank_code": "yoshimitsu",
+   "donor": "ur-char041",
+   "rows": 11,
+   "state": "owner decision owed: keep donor kit or different/full base; Phantom is Yoshimitsu primary"
+  },
+  {
+   "id": "bf-triple-xxx",
+   "name": "Triple XXX",
+   "shared_bank_code": "yoshimitsu",
+   "donor": "ur-char062",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-edwin-kennedy",
+   "name": "Edwin Kennedy",
+   "shared_bank_code": "heihachi",
+   "donor": "ur-char061",
+   "rows": 11,
+   "state": "no unique primary assigned; assignment + connection owed"
+  },
+  {
+   "id": "bf-master-sensei",
+   "name": "Master Sensei",
+   "shared_bank_code": "heihachi",
+   "donor": "ur-char016",
+   "rows": 11,
+   "state": "Leroy Smith blend assigned, frame/kit completion owed"
+  }
+ ],
+ "assigned_small_not_counted_as_stub": [
+  {
+   "id": "bf-bannon",
+   "name": "Bannon",
+   "rows": 27
+  },
+  {
+   "id": "bf-el-toro-de-oro",
+   "name": "El Toro de Oro",
+   "rows": 29
+  },
+  {
+   "id": "bf-pablo",
+   "name": "Pablo",
+   "rows": 36
+  }
+ ],
+ "law": "Shared bank/donor stub is not a unique connected moveset. No assignment invented or locked by this audit.",
+ "signature": "\u2014 Muse Cape"
+}
