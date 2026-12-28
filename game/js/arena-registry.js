@@ -15,6 +15,7 @@
    (docs/ARENA-EYE-DEC27.md). — Muse Cape */
 import { LIMINAL_CHAMBER } from './arenas-void-grid-liminal.js';
 import { resolveStageLevels } from './stage-levels.js';
+import { evolutionStateFor, dressingFor } from './arena-evolution.js';
 
 export const ARENA_DENOMINATOR = {
   publicTotal: 51,
@@ -96,6 +97,9 @@ export function roundEvolutionFor(def) {
     doorStates: def.id === 'liminal-chamber'
       ? LIMINAL_CHAMBER.roundStates.map((r) => ({ ...r })) : null,
     practice: !!def.practice,
+    runtime: true,
+    phases: [1, 2, 3].map((r) => evolutionStateFor(def, r).phase),
+    rimScales: [1, 2, 3].map((r) => evolutionStateFor(def, r).rimScale),
   };
 }
 
@@ -126,6 +130,7 @@ export function arenaRegistryRow(def) {
     camera: cameraFor(def),
     roundEvolution: roundEvolutionFor(def),
     groundCircle: !!def.groundCircle,
+    dressing: dressingFor(def),
     credit: def.credit || null,
     interim: !!def.interim, practice: !!def.practice,
     quality: { clean: false, tekken8: false, ownerEyeOwed: true },
@@ -142,7 +147,8 @@ export function buildArenaRegistry(stageDefs) {
     withCamera: n((r) => r.camera.camDist > 0 && r.camera.profile),
     withLighting: n((r) => r.lighting.sky && r.lighting.fog && r.lighting.hemi && r.lighting.sun),
     withPbrFloor: n((r) => r.pbrFloorSet),
-    withRoundEvolution: n((r) => r.roundEvolution.levels.length > 0),
+    withRoundEvolution: n((r) => r.roundEvolution.levels.length > 0 && r.roundEvolution.runtime),
+    withPbrDressing: n((r) => r.dressing),
     procedural: n((r) => r.assetClass === 'procedural' || r.assetClass === 'partial'),
     groundCircles: rows.filter((r) => r.groundCircle).map((r) => r.id),
     denominator: ARENA_DENOMINATOR,

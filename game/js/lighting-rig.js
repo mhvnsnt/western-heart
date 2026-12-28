@@ -131,7 +131,7 @@ export function buildStageLightRig(g, def, api) {
   const motes = buildMotes(rig.motes, api.isMobile);
   if (motes) { g.add(motes.points); updaters.push(motes.update); }
 
-  return { updaters, rig };
+  return { updaters, rig, lights: { sun, rim, fill } };
 }
 
 /* Floating dust/soul-motes/cinders. Additive points drifting upward. */

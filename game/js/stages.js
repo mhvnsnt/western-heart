@@ -36,6 +36,7 @@ import { loadGlbCandidates, resolveAssetCandidates } from './asset-config.js';
 // gets def.systems (collision/spawn/camera/lighting/PBR/round
 // evolution) and the public 51 pass assertArenaRegistry at load.
 import { arenaRegistryRow, assertArenaRegistry } from './arena-registry.js';
+import { evolutionStateFor, dressingFor } from './arena-evolution.js';
 
 /* ---------------- minimal OBJ loader ----------------
    Tekken 3 panoramas use v / vt / f (triangles, 1-indexed, faces as
@@ -188,7 +189,8 @@ function loadPbrTexture(path, srgb, repeat) {
   return t;
 }
 export function pbrMaterial(set, { detail = false, repeat = 1, tint = '#ffffff',
-    tintLift = 0, roughness = 1, metalness = 0, vertexColors = false } = {}) {
+    tintLift = 0, roughness = 1, metalness = 0, vertexColors = false,
+    normalScale = 0.9 } = {}) {
   const base = `assets/stages/pbr/${set}`;
   let color = new THREE.Color(tint);
   if (tintLift) color = color.lerp(new THREE.Color(0xffffff), tintLift);
@@ -197,6 +199,7 @@ export function pbrMaterial(set, { detail = false, repeat = 1, tint = '#ffffff',
     normalMap: loadPbrTexture(`${base}-normal.jpg`, false, repeat),
     roughnessMap: loadPbrTexture(`${base}-rough.jpg`, false, repeat),
     color, roughness, metalness, vertexColors, fog: true,
+    normalScale: new THREE.Vector2(normalScale, normalScale),
   });
 }
 // Floor/platform for all 49 arenas: real PBR set per floor kind. The
@@ -1252,11 +1255,58 @@ function buildBase(g, def, api) {
     plat.position.y = -0.25; plat.rotation.y = Math.PI / 8;
     plat.receiveShadow = true; g.add(plat);
   }
+  // Real PBR perimeter dressing (Dec 27 arena lane): segmented curb
+  // blocks outside the fight depth on open-air explicit arenas, wearing
+  // the arena's own CC0 PBR floor set (diffuse/normal/rough) at a darker
+  // grade — geometry that catches rim light and shadow, not a flat
+  // tint or a ground circle. Interiors/rings/T3/UR/Void Grid excluded
+  // by dressingFor(); their held geometry owns the perimeter.
+  if (dressingFor(def)) {
+    const curbMat = makeFloorTexture(def.floor.kind, def.floor.tint, 2);
+    const wall = def.dims.wallDistance, z = -(def.dims.depth / 2 + 0.55);
+    const seg = new THREE.BoxGeometry(1.28, 0.22, 0.42);
+    for (let x = -wall + 0.7; x <= wall - 0.6; x += 1.4) {
+      const b = new THREE.Mesh(seg, curbMat);
+      b.position.set(x, 0.11, z); b.castShadow = true; b.receiveShadow = true;
+      b.userData.arenaDressing = 'pbr-perimeter-curb'; g.add(b);
+    }
+    for (const sx of [-1, 1]) for (let zz = z + 0.7; zz <= -0.7; zz += 1.4) {
+      const b = new THREE.Mesh(seg, curbMat);
+      b.rotation.y = Math.PI / 2;
+      b.position.set(sx * (wall + 0.55), 0.11, zz);
+      b.castShadow = true; b.receiveShadow = true;
+      b.userData.arenaDressing = 'pbr-perimeter-curb'; g.add(b);
+    }
+  }
   // lights — unified rig (T7 light/lightstatic split: hemi+sky+fog is the
   // baked-ambient half; key/rim/fill + accent points are the dynamic half).
   // Also adds atmosphere motes (bible: "darkness is a material").
-  const { updaters: rigUpdaters } = buildStageLightRig(g, def, api);
+  const { updaters: rigUpdaters, lights } = buildStageLightRig(g, def, api);
   updaters.push(...rigUpdaters);
+  // Round evolution runtime (arena-evolution.js): rim/fill pressure
+  // rises opening -> escalation -> deciding, lerped in the updater so
+  // the change reads as the arena waking up, not a pop. Liminal's door
+  // light is the one added light (closed 0 / ajar / open-light).
+  const evo = { state: evolutionStateFor(def, 1),
+    rimBase: lights.rim.intensity, fillBase: lights.fill.intensity,
+    doorLight: null };
+  if (def.id === 'liminal-chamber') {
+    evo.doorLight = new THREE.PointLight(0xffffff, 0, 30, 2);
+    evo.doorLight.position.set(0, 3.4, -8.5); g.add(evo.doorLight);
+  }
+  g.userData.arenaEvolution = evo.state;
+  g.userData.setRoundEvolution = (round) => {
+    evo.state = evolutionStateFor(def, round);
+    g.userData.arenaEvolution = evo.state;
+    return evo.state;
+  };
+  updaters.push((dt) => {
+    const k = Math.min(1, dt * 1.6);
+    lights.rim.intensity += (evo.rimBase * evo.state.rimScale - lights.rim.intensity) * k;
+    lights.fill.intensity += (evo.fillBase * evo.state.fillScale - lights.fill.intensity) * k;
+    if (evo.doorLight)
+      evo.doorLight.intensity += (evo.state.doorLight - evo.doorLight.intensity) * k;
+  });
   return { updaters, skyTex, fog: new THREE.Fog(_hex(L.fog[0]), L.fog[1], L.fog[2]) };
 }
 
@@ -2400,6 +2450,10 @@ export async function buildStage(def, api) {
   const { updaters, skyTex, fog } = await builder(g, def, api);
   return {
     group: g, def, skyTex, fog,
+    setRoundEvolution(round) {
+      return g.userData.setRoundEvolution
+        ? g.userData.setRoundEvolution(round) : null;
+    },
     update(dt, t, fA, fB) { for (const u of updaters) u(dt, t, fA, fB); },
   };
 }
