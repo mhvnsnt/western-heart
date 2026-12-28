@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "main_audited": "090a6663",
   "main_at_land": "7b5ae114",
   "items": [
@@ -51,8 +51,16 @@
     {
       "id": "weapons-inferno-fielded",
       "now": [
+        7,
+        7
+      ],
+      "body_posed": [
+        10,
+        10
+      ],
+      "source_carry_setup_climb_verified": [
         0,
-        1
+        183
       ]
     },
     {
@@ -104,6 +112,7 @@
     "2026-12-27 distinct-base picks 8/12->12/12 #2230 rows 913 wired/881 UNMAPPED/1794",
     "2026-12-27 triage merged gate-green #2205 #2225 #2227 [skip netlify], open PRs 141->138",
     "2026-12-27 left-open seven #2226 reds fixed CI pending 0/7 locked",
-    "2026-12-27 late left-open seven #2226 merged gate-green main 090a6663 locked 0/7, open PRs 138->137, roster re-gate not run execution-risk stop clean 19/84 unmoved"
+    "2026-12-27 late left-open seven #2226 merged gate-green main 090a6663 locked 0/7, open PRs 138->137, roster re-gate not run execution-risk stop clean 19/84 unmoved",
+    "2026-12-28 weapons-anim body posed 0/10->10/10 held-bank interim+IK grip, source carry/setup/climb 0/183, fielded 7/7"
   ]
 }

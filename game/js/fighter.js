@@ -1167,6 +1167,7 @@ export class Fighter {
     // Mid-cinematic: rooted, cannot act (but still vulnerable — damage
     // applies separately). Owner spec: vulnerable during transform.
     if (this._cinematic && !this._cinematic.done) return false;
+    if (this._whBusy || this._whOnLadder) return false; // weapon setup/climb owns the body (Dec 28)
     return !this.dead && this.stun <= 0 &&
       (this.state === 'idle' || this.state === 'walk' || this.state === 'jump' || this.state === 'crouch');
   }
@@ -3013,6 +3014,7 @@ export class Fighter {
     return 'throw';
   }
   tryAttack(name) {
+    if (this._whBusy || this._whOnLadder) return false; // weapon inputs claimed in game.js first (Dec 28)
     // KOF XV system rows (guard cancel from blockstun only; throw escape only while thrown).
     if (/^[1234](\+[1234])*$/.test(name)) { const r = this._systemPress(name); if (r !== undefined) return r; }
     // KOF run / backstep: a button during the dash row is the dash move (f,f+2), so the press
@@ -4611,6 +4613,7 @@ export class Fighter {
       if (this.state === 'block') pose = 'open';
       else if (this.state === 'victory') pose = 'point';
       else if (this.state === 'attack' && this.attack && this.attack.system === 'taunt') pose = 'point';
+      else if (this._whPose) pose = 'grip'; // hands on the prop (Dec 28 weapons-anim)
       else if (this.state === 'attack' && this.attackName && /grab|throw/i.test(this.attackName)) pose = 'grip';
       this._hands.setPose(pose);
       this._hands.update(this.bones, dt);
@@ -5454,7 +5457,8 @@ export class Fighter {
     // lacks walkFwd but the model bakes an embedded Walk (MegamiWalk,
     // aliased in assets.js), let that baked So Real walk own forward
     // walk; stance/idle, walkBack and every attack stay the bank's.
-    const _embeddedWalkOwns = this.state === 'walk' && dirSign > 0
+    if (this._whPose && this._whPose.clip) t3Wanted = this._whPose.clip; // weapons-anim held-bank slot (Dec 28)
+    const _embeddedWalkOwns = !this._whPose && this.state === 'walk' && dirSign > 0
       && !this.t3actions.walkFwd && this.actions && this.actions.Walk;
     if (_embeddedWalkOwns) t3Wanted = null;
     else if (t3Wanted && !this.t3actions[t3Wanted] && this.t3actions.stance) t3Wanted = 'stance';
@@ -5487,6 +5491,16 @@ export class Fighter {
     // the move clock first, so its hit frame lands on the move's active frames (lane D).
     this._applyAttackWarp();
     this._applyT7GraphPose();
+    // Weapons-anim scrub (Dec 28): one-shot bank clip phase-locked to
+    // the setup/pickup action BEFORE the mixer samples, timeScale 0,
+    // so it can never clamp into the statue the owner filmed.
+    if (this._whPose && this._whPose.clip && this.t3actions[this._whPose.clip]
+        && !['hitstun','knockdown','ko','thrown','thrownExec'].includes(this.state)) {
+      this._playT3(this._whPose.clip, { loop: true, fade: 0.10 });
+      const wa = this.t3actions[this._whPose.clip];
+      if (this._whPose.scrub != null) { wa.timeScale = 0; wa.time = this._whPose.scrub * wa.getClip().duration; this._whScrubAction = wa; }
+      else if (this._whScrubAction === wa) { wa.timeScale = 1; this._whScrubAction = null; }
+    } else if (this._whScrubAction) { this._whScrubAction.timeScale = 1; this._whScrubAction = null; }
     this.mixer.update(dt);
     // 4a) LAYER2 second contact (Chatur Phase 2): after the mixer has
     // posed this frame, an authored two-hit composite can land its
@@ -5515,7 +5529,18 @@ export class Fighter {
     this._leanT.x = 0; this._leanT.z = 0;
     this.trail.visible = false;
     // REAL T3 clips per state (falls back to procedural if unavailable)
-    switch (this.state) {
+    if (this._whPose && !['hitstun','knockdown','ko','thrown','thrownExec'].includes(this.state)) {
+      // Weapon carry/setup/climb (Dec 28): real held bank clip (scrubbed
+      // above) + wrestlingCover/Lock two-bone IK, hands/feet ON prop.
+      const wp = this._whPose;
+      this._leanT.x = wp.lean || 0;
+      if (!this.t3actions[wp.clip] && this.t3actions.stance) this._playT3('stance', { loop: true, fade: 0.10 });
+      if (this.bones && wp.handR) { _v2.set(...wp.handR); this._ik(['RightArm','RightForeArm'],'RightHand',_v2,0.95); }
+      if (this.bones && wp.handL) { _v2.set(...wp.handL); this._ik(['LeftArm','LeftForeArm'],'LeftHand',_v2,0.95); }
+      if (this.bones && wp.footR) { _v2.set(...wp.footR); this._ik(['RightUpLeg','RightLeg'],'RightFoot',_v2,0.90); }
+      if (this.bones && wp.footL) { _v2.set(...wp.footL); this._ik(['LeftUpLeg','LeftLeg'],'LeftFoot',_v2,0.90); }
+      if (this._hands) this._hands.setPose('grip');
+    } else switch (this.state) {
       case 'idle':
       case 'walk': {
         // T7 round intro (playIntroPose): owns the body until it ends or FIGHT! is called (endShow).
