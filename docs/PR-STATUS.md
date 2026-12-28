@@ -4,7 +4,7 @@
 
 **140 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 88 · ⏳ running: 0 · ⚔️ conflicted: 48** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 1; 8 of 140 are drafts)
 
-_Generated 2026-12-28 17:25 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-28 17:45 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -166,4 +166,4 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | ⚔️ conflicted | [#713](https://github.com/mhvnsnt/western-heart/pull/713) VF5 motion pipeline: Dural stance for Zen (worker 60) | ready | mhvnsnt / `vf5/motion-pipeline-20261022` | `9fdcfe0` | `main` | ✅ | ✅ | ✅ | ✅ | 9✅ 1❌ | conflicting (dirty) | 2026-11-22 19:47 UTC |
 | ⚔️ conflicted | [#706](https://github.com/mhvnsnt/western-heart/pull/706) w59: Ashlane->DOA claimed-map lock + DOA4/KOF3D federation sources + Vain Abel 200-entry w | ready | mhvnsnt / `w59-doa4-kof-movesets` | `7394ffe` | `main` | ✅ | ✅ | ✅ | ❌ | 2✅ | conflicting (dirty) | 2026-10-27 00:15 UTC |
 | ⚔️ conflicted | [#182](https://github.com/mhvnsnt/western-heart/pull/182) RESEARCH (do not merge): rig auto-fix survey — teardown rules + OSS tooling | draft | mhvnsnt / `research/rig-autofix-survey` | `20aa273` | `main` | · | · | · | · | — | conflicting (dirty) | 2026-10-15 17:15 UTC |
-| 📝 draft | [#2187](https://github.com/mhvnsnt/western-heart/pull/2187) Rig fix six: Diablo Dio Dorowani Charger Deathfang Slice | draft | mhvnsnt / `rig-fix-six-20261226` | `5fc85ac` | `main` | ✅ | ✅ | ✅ | ✅ | 13✅ | mergeable (unstable) | 2026-12-28 17:24 UTC |
+| 📝 draft | [#2187](https://github.com/mhvnsnt/western-heart/pull/2187) Rig fix six: Diablo Dio Dorowani Charger Deathfang Slice | draft | mhvnsnt / `rig-fix-six-20261226` | `5fc85ac` | `main` | ✅ | ✅ | ✅ | ✅ | 13✅ | mergeable (clean) | 2026-12-28 17:24 UTC |
