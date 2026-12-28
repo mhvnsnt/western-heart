@@ -4,7 +4,7 @@
 
 **138 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 86 · ⏳ running: 1 · ⚔️ conflicted: 48** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 7 of 138 are drafts)
 
-_Generated 2026-12-28 02:00 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-28 02:39 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,12 +26,12 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2235](https://github.com/mhvnsnt/western-heart/pull/2235) Weapons/Inferno fielded in match: real held props, Tekken 1/2/3/4, PR2232 fire [skip netli | ready | mhvnsnt / `lane/weapons-inferno-field-dec27` | `df05b8e` | `main` | ✅ | ⏳ | ✅ | ✅ | 5✅ 8⏳ | mergeable (blocked) | 2026-12-28 01:59 UTC |
+| ⏳ running | [#2235](https://github.com/mhvnsnt/western-heart/pull/2235) Weapons/Inferno fielded in match: real held props, Tekken 1/2/3/4, PR2232 fire [skip netli | ready | mhvnsnt / `lane/weapons-inferno-field-dec27` | `1410787` | `main` | ⏳ | ✅ | ✅ | ✅ | 4✅ 9⏳ | mergeable (blocked) | 2026-12-28 02:38 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2237](https://github.com/mhvnsnt/western-heart/pull/2237) Clean recount from actual data/models: proven 19/84, ceiling 39/84 — Muse Cape | ready | mhvnsnt / `clean-recount-actual-20261227` | `f0c9ac6` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-28 01:57 UTC |
-| 🔴 failing | [#2236](https://github.com/mhvnsnt/western-heart/pull/2236) All characters status: not all fixed/wired — clean 19/84, perfected 0/84 [skip netlify] —  | ready | mhvnsnt / `cape/all-characters-status-20261227` | `3618016` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 4⏳ | mergeable (blocked) | 2026-12-28 01:52 UTC |
+| 🔴 failing | [#2237](https://github.com/mhvnsnt/western-heart/pull/2237) Clean recount from actual data/models: proven 19/84, ceiling 39/84 — Muse Cape | ready | mhvnsnt / `clean-recount-actual-20261227` | `f0c9ac6` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ 1❌ | mergeable (blocked) | 2026-12-28 01:57 UTC |
+| 🔴 failing | [#2236](https://github.com/mhvnsnt/western-heart/pull/2236) All characters status: not all fixed/wired — clean 19/84, perfected 0/84 [skip netlify] —  | ready | mhvnsnt / `cape/all-characters-status-20261227` | `3618016` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-28 01:52 UTC |
 | 🔴 failing | [#2216](https://github.com/mhvnsnt/western-heart/pull/2216) Onyx attires close-final audit — R6 current best, candidates rejected measured | ready | mhvnsnt / `onyx-attires-close-final-20261226` | `240863d` | `onyx-other-attires-20261226` (on #2206) | · | · | ✅ | ❌ | 6✅ 1❌ | mergeable (unstable) | 2026-12-27 01:57 UTC |
 | 🔴 failing | [#2209](https://github.com/mhvnsnt/western-heart/pull/2209) Unassigned fighters + unassigned Tekken/other-game moveset bases denominator [skip netlify | ready | mhvnsnt / `unassigned-movesets-20261226` | `3e2de49` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1❌ | mergeable (blocked) | 2026-12-27 01:24 UTC |
 | 🔴 failing | [#2208](https://github.com/mhvnsnt/western-heart/pull/2208) Onyx moves base: Bryan label, Urban Reign proxy 11/11 | ready | mhvnsnt / `onyx-moves-base-20261226` | `65c5536` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (blocked) | 2026-12-27 01:21 UTC |
