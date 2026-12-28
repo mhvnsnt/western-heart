@@ -4,7 +4,7 @@
 
 **143 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 89 · ⏳ running: 2 · ⚔️ conflicted: 48** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 1; 8 of 143 are drafts)
 
-_Generated 2026-12-28 20:23 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-28 20:25 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -27,8 +27,8 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2252](https://github.com/mhvnsnt/western-heart/pull/2252) Dorowani weights clean: shell/bottom/crotch/tail bleed removed + moving proof [skip netlif | ready | mhvnsnt / `dorowani-weights-clean-20261228` | `590d309` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 1✅ 12⏳ | mergeable (blocked) | 2026-12-28 20:23 UTC |
-| ⏳ running | [#2251](https://github.com/mhvnsnt/western-heart/pull/2251) Weapons animations grip fix: hands on table/ladder, no floating statue [skip netlify] — Mu | ready | mhvnsnt / `lane/weapons-anim-dec28` | `02ce0cc` | `main` | ✅ | ✅ | ✅ | ⊘ | 12✅ 1⏳ | mergeable (blocked) | 2026-12-28 19:47 UTC |
+| ⏳ running | [#2252](https://github.com/mhvnsnt/western-heart/pull/2252) Dorowani weights clean: shell/bottom/crotch/tail bleed removed + moving proof [skip netlif | ready | mhvnsnt / `dorowani-weights-clean-20261228` | `590d309` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 7⏳ | mergeable (unstable) | 2026-12-28 20:23 UTC |
+| ⏳ running | [#2251](https://github.com/mhvnsnt/western-heart/pull/2251) Weapons animations grip fix: hands on table/ladder, no floating statue [skip netlify] — Mu | ready | mhvnsnt / `lane/weapons-anim-dec28` | `50e9446` | `main` | ✅ | ✅ | ⏳ | ✅ | 3✅ 10⏳ | mergeable (blocked) | 2026-12-28 20:25 UTC |
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
