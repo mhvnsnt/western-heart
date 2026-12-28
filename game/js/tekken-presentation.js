@@ -103,6 +103,47 @@ export function replayTarget(fighters = []) {
   return visible.reduce((best, f) => ((f.lastImpactAt ?? -1) > (best.lastImpactAt ?? -1) ? f : best), visible[0]);
 }
 
+/* ---------- Opening universal timing/camera LOCK ----------
+   Exact lock from the Opening Fight Scene proof (PR #2141 stack,
+   consumed by PR #2176 story/opening runtime): 14.0s of beats;
+   166-frame/12fps proof = 13.833s. No silent timing/camera change
+   in game or proof — owner instruction only, update lock+gate then.
+   Universal stance-idle opening 83/83 (84 roster minus Madelyn
+   test rig); bespoke DONE 2/83 (Rin, Zui), next batch REGISTERED
+   13, bespoke owed after that batch 68/83. Rin story: 25 fight
+   slots, 22 cutscene slots, built 1/22. Voice owed, never TTS:
+   no line in this plan is spoken until a real recording exists. */
+export const OPENING_TIMING_CAMERA_LOCK = Object.freeze({
+  locked: true, ownerInstructionRequired: true, beatsTotalSeconds: 14.0,
+  proofFrames: 166, proofFps: 12, proofSeconds: 166 / 12,
+  beats: Object.freeze([
+    [2.4, 'establishing', 'otsP1'], [2.6, 'otsP1', 'cuP2'],
+    [3.0, 'otsP2', 'cuP1'], [2.0, 'lowAngle', 'orbit'],
+    [1.6, 'orbit', 'fight'], [1.2, 'fight', 'fight'], [1.2, 'fight', 'fight'],
+  ].map((b) => Object.freeze(b))),
+  interpolation: 'smoothstep',
+  stepIn: Object.freeze({ from: 10.0, to: 11.6, metres: 0.25 }),
+});
+export const OPENING_STORY_DENOMINATORS = Object.freeze({
+  fighters: 83, universalOpening: 83, bespokeDone: 2,
+  bespokeRegisteredNextBatch: 13, bespokeOwedAfterBatch: 68,
+  rinStoryFightSlots: 25, rinStoryCutsceneSlots: 22,
+  rinStoryCutscenesBuilt: 1, voiceOwed: true, neverTTS: true,
+});
+/* One opening plan attached to every mode fight (modes.js seam):
+   universal basis + locked timing/camera, skippable to round 1.
+   Bespoke staging/voice are NOT claimed here — registry lives in
+   the opening stack (PR #2176); this plan never fabricates either. */
+export function openingPlanForMode(mode, p1 = null, p2 = null) {
+  return {
+    mode: mode || null, p1, p2, basis: 'universal-stance-idle',
+    timingCameraLock: OPENING_TIMING_CAMERA_LOCK,
+    denominators: OPENING_STORY_DENOMINATORS,
+    skippable: true, skipTo: 'round-1', controlHandoff: true,
+    voiceOwed: true, neverTTS: true, bespokeClaimed: false,
+  };
+}
+
 /* ---------- Tekken fight start (no broadcast-wrestling entrances) ----------
    Tekken way: each fighter intro pose/line in the arena,
    special paired interaction for rival pairs (dialogue +
@@ -119,6 +160,8 @@ export function tekkenIntroPlan(a, b, specialPairs = []) {
       ? ['face-off', 'dialogue', 'brief-exchange', 'return-to-marks', 'round-call']
       : ['intro-pose-a', 'intro-pose-b', 'face-off', 'round-call'],
     roundStartMarks: true,
+    timingCameraLock: OPENING_TIMING_CAMERA_LOCK,
+    voiceOwed: true, neverTTS: true,
   };
 }
 

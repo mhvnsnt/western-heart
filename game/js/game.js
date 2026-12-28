@@ -252,6 +252,11 @@ export class Game {
           ropeX: _ringStage ? 3.95 : stage.dims.wallDistance,
           ringOutX: _ringStage ? 3.95 : Math.max(1, stage.dims.wallDistance - 0.6),
           ringOutZ: _ringStage ? 3.95 : Infinity,
+          // Match-type finish layer (match-rules.js via modes.js):
+          // pin-only / submission-only / cage & falls-anywhere
+          // (no count-out) must gate the real systems, not just menu.
+          pin: opts.pin, submission: opts.submission,
+          countOut: opts.countOut,
           onEvent: (ev) => this._onWrestlingEvent(ev),
         })
       : null;
@@ -384,8 +389,11 @@ export class Game {
     // applied after _startRound's full-heal so the carry is exact.
     if (opts.hpCarry != null && this.p1) {
       this.p1.hp = Math.max(1, Math.min(this.p1.maxHp, opts.hpCarry));
-      this.ui.updateHP(this.p1, this.p2);
     }
+    if (opts.hpCarryP2 != null && this.p2) {
+      this.p2.hp = Math.max(1, Math.min(this.p2.maxHp, opts.hpCarryP2));
+    }
+    if (opts.hpCarry != null || opts.hpCarryP2 != null) this.ui.updateHP(this.p1, this.p2);
   }
 
   /* Fully reset all fight state. Called at the start of every match AND
