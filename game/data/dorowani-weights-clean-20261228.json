@@ -1,0 +1,157 @@
+{
+  "id": "dorowani",
+  "date": "2026-12-28",
+  "status": "WEIGHTS-CLEANED-VERDICT-OWED",
+  "signed": "\u2014 Muse Cape",
+  "ownerVerdict": "2026-12-28: moving good, make cleaner; skin weight issues shell, bottom/crotch, tail, other places; automated computed industry standard",
+  "base": {
+    "source": "PR #2187 head 5fc85acf Dorowani stance/card model (the model in merged moving proof PR #2246)",
+    "path": "roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb",
+    "bytes": 40640684,
+    "sha256": "848203a7a7b58c9957a5940c191ce844473732ce3bafada8eef307b188e792cf",
+    "plainSha256": "366db28ccd4ed0bbc1c9a97ce67c34521515a377dd70714d0d72d79edc15a82a"
+  },
+  "glb": {
+    "path": "roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb",
+    "bytes": 40593372,
+    "sha256": "f1cb5bb814761a0ea509dc69cccb8c72194f487ce8a59876e2b84fbf96676c63",
+    "plainSha256": "4c569f1c034fefc57b295ab678a43194dd82b65ad0a61c635ed3ffd27e97a2e0",
+    "verts": 1623202,
+    "tris": 1951038,
+    "joints": 73,
+    "clips": [
+      "CMU135_04_boxing_r5_delta_retarget",
+      "R5_limb_test",
+      "Stance_T3_Gon_t3_neutral"
+    ]
+  },
+  "method": "Computed region masks from bind-skinned geometry + base-colour (gold shell / blue tail / bottom-crotch band); forbidden-group bleed removed with smooth distance/height falloffs and redistributed to legitimate bones; tail Spine damped to pelvis; bottom Spine1/Spine2 removed and Spine damped; global non-local kills (head below jaw, arms low, legs high, low shoulders, opposite-side); prune <1% influences; weight sharpen gamma 1.35; ground-contact tail/shell tip fade preserves stance grounding. Weights/joints attributes only: geometry/UV/normals/indices/textures/skeleton/bind/clips byte-identical in plain GLB; meshopt ship encode decode-verified.",
+  "regionMeanWeightsBefore": {
+    "shell": {
+      "hips": 0.2589,
+      "spine": 0.4524,
+      "head": 0.0438,
+      "armL": 0.0346,
+      "armR": 0.0333,
+      "legL": 0.094,
+      "legR": 0.083
+    },
+    "tail": {
+      "hips": 0.5164,
+      "spine": 0.2218,
+      "head": 0.0087,
+      "legL": 0.1219,
+      "legR": 0.1312
+    },
+    "bottom": {
+      "hips": 0.3444,
+      "spine": 0.1317,
+      "legL": 0.2662,
+      "legR": 0.2577
+    },
+    "crotch": {
+      "hips": 0.5293,
+      "spine": 0.4041,
+      "legL": 0.0338,
+      "legR": 0.0328
+    }
+  },
+  "regionMeanWeightsAfter": {
+    "shell": {
+      "hips": 0.4694,
+      "spine": 0.5266,
+      "head": 0.0,
+      "armL": 0.0,
+      "armR": 0.0,
+      "legL": 0.0023,
+      "legR": 0.0017
+    },
+    "tail": {
+      "hips": 0.8695,
+      "spine": 0.0874,
+      "head": 0.0,
+      "legL": 0.0221,
+      "legR": 0.021
+    },
+    "bottom": {
+      "hips": 0.5063,
+      "spine": 0.0371,
+      "legL": 0.2287,
+      "legR": 0.2278
+    },
+    "crotch": {
+      "hips": 0.837,
+      "spine": 0.0961,
+      "legL": 0.0338,
+      "legR": 0.033
+    }
+  },
+  "romDragP95Mm": {
+    "headNod35_shell": [
+      58.49,
+      0.0
+    ],
+    "headNod35_tail": [
+      47.69,
+      0.0
+    ],
+    "leftLegFlex60_shell": [
+      123.31,
+      0.0
+    ],
+    "leftLegFlex60_tail": [
+      174.14,
+      90.17
+    ],
+    "armsRaise60_shell": [
+      40.15,
+      0.0
+    ],
+    "spineBend25_tail": [
+      73.01,
+      15.7
+    ],
+    "spineBend25_crotch": [
+      46.81,
+      9.88
+    ],
+    "spineBend25_bottom": [
+      44.56,
+      9.01
+    ]
+  },
+  "clipStrainSampled200kTris": {
+    "stance_p95": [
+      1.1961,
+      1.214
+    ],
+    "stance_fracGt1p5": [
+      0.0202,
+      0.0227
+    ],
+    "stance_yminM": [
+      0.0,
+      0.0027
+    ],
+    "boxing_p95": [
+      1.3506,
+      1.3332
+    ],
+    "boxing_fracGt1p5": [
+      0.0365,
+      0.0361
+    ],
+    "limbTest_p95": [
+      0.9715,
+      0.9416
+    ]
+  },
+  "proof": [
+    "docs/proof/dorowani-weights-clean-20261228/dorowani-weights-moving.mp4",
+    "docs/proof/dorowani-weights-clean-20261228/dorowani-weights-contact.png",
+    "docs/proof/dorowani-weights-clean-20261228/metrics.json",
+    "docs/proof/dorowani-weights-clean-20261228/dorowani-weights-stance.png",
+    "docs/proof/dorowani-weights-clean-20261228/dorowani-weights-boxing.png"
+  ],
+  "honest": "Software proof only, not in-engine; owner eye verdict owed. Dynamic-clean/perfected counts unchanged by this lane (20/84 clean, 0/84 perfected from PR #2246 re-gate) until re-gated on merged main. Tail ground-contact tip keeps a small leg blend by design for stance grounding. Charger/Diablo/Slice/Dio/Deathfang-eye locks untouched (not in diff)."
+}

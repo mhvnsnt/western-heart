@@ -12,6 +12,7 @@
 import { getRules, setRules, ROUND_COUNTS, ROUND_TIMES, fmtRoundTime } from './rules.js';
 import { MATCH_TYPES } from './menu-flow-data.js';
 import { audio } from './audio.js';
+import { buildCageWeaponSelect, sanitizeCageWeapons } from './cage-weapon-select.js';
 
 const $ = (id) => document.getElementById(id);
 const click = () => { try { audio.uiClick && audio.uiClick(); } catch { /* no audio yet */ } };
@@ -94,6 +95,16 @@ function buildRows() {
   const stageSub = (v) => v === 'random'
     ? 'A random arena is picked for you'
     : 'Pick your arena on the next screen, after choosing fighters';
+  // Steel cage weapons (owner Dec 27 stage rule): STEEL CAGE match
+  // type forces nm-cage and skips arena select, so the inside /
+  // outside pick must live here as well as on CHOOSE YOUR ARENA.
+  // modes.js passes it as opts.cageWeapons; unpicked weapons wait
+  // outside the cage wall to be brought in during the fight.
+  const cagePick = buildCageWeaponSelect({
+    value: sanitizeCageWeapons(r.cageWeapons),
+    onChange: (ids) => { click(); setRules({ cageWeapons: ids }); },
+  });
+  if (cagePick) wrap.appendChild(cagePick.el);
   wrap.appendChild(segRow(
     'STAGE', stageSub(r.stageMode),
     [['select', 'SELECT'], ['random', 'RANDOM']],

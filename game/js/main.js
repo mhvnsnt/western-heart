@@ -34,6 +34,8 @@ import { stageVisible, CORE_STAGES, CORE_FIGHTERS, quickFightParams } from './co
 // small next to the deferred modules. Stage THUMBS are the real cost there
 // (see the thumb atlas, assets/stages/thumbs/atlas.png + thumbs.json).
 import { initMenus, keepLoading, pauseGame } from './menus.js';
+import { getRules, setRules } from './rules.js';
+import { buildCageWeaponSelect, sanitizeCageWeapons } from './cage-weapon-select.js';
 import { openMovesetEditor, closeMovesetEditor } from './moveset-editor-ui.js';
 // Moveset editor skeleton (2026-11-20): static import so the editor's
 // runtime-created section exists before the screens map below is built
@@ -700,6 +702,33 @@ function updateStagePreview(s) {
   if (ds) ds.textContent = s.description || '';
   const hint = document.getElementById('stage-hint');
   if (hint) hint.textContent = s.name;
+  syncCageWeaponSelect(s);
+}
+/* Steel cage weapon pick on CHOOSE YOUR ARENA: only the cage arena
+   splits weapons inside/outside (ring = full set, backstage =
+   floor subset, other arenas none yet — weapons-inferno-field.js).
+   The pick persists in rules and rides pendingFight opts into
+   startMatch as opts.cageWeapons. */
+let _cageWeaponPanel = null;
+function syncCageWeaponSelect(s) {
+  const mount = document.getElementById('cage-weapon-select');
+  if (!mount) return;
+  const isCage = !!(s && (s.cage || s.id === 'nm-cage'));
+  mount.hidden = !isCage;
+  if (!isCage) return;
+  if (!_cageWeaponPanel) {
+    _cageWeaponPanel = buildCageWeaponSelect({
+      value: sanitizeCageWeapons(getRules().cageWeapons),
+      onChange: (ids) => {
+        audio.uiClick();
+        setRules({ cageWeapons: ids });
+        if (pendingFight) pendingFight.opts = { ...pendingFight.opts, cageWeapons: ids };
+      },
+    });
+    if (_cageWeaponPanel) mount.appendChild(_cageWeaponPanel.el);
+  } else {
+    _cageWeaponPanel.setValue(sanitizeCageWeapons(getRules().cageWeapons));
+  }
 }
 function selectStageCard(card, s) {
   audio.uiClick();
@@ -1127,7 +1156,8 @@ function confirmStageFromSelect() {
   const hint = document.getElementById('stage-hint');
   if (btn) btn.disabled = true;
   if (hint) hint.textContent = 'Entering the arena…';
-  startFight(p1, p2, { ...opts, stage: selectedStage }).then(
+  startFight(p1, p2, { ...opts, stage: selectedStage,
+    cageWeapons: sanitizeCageWeapons(opts.cageWeapons ?? getRules().cageWeapons) }).then(
     (started) => {
       if (started) { pendingFight = null; return; }
       // startFight reported the failure on the hints already.

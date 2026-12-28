@@ -31,6 +31,7 @@ import { announcer } from './announcer.js';
 
 import { playCutscene, EM_CUTSCENES } from './cutscenes.js';
 import { matchTypeOpts } from './match-rules.js';
+import { sanitizeCageWeapons } from './cage-weapon-select.js';
 import { openingPlanForMode } from './tekken-presentation.js';
 
 /* Eastern Mind face-assembly art for the reincarnation screen:
@@ -710,6 +711,9 @@ export class ModeController {
       roundTime: r.roundTime,
       guardDamage: r.guardDamage,
       ...matchTypeOpts(r.matchType),
+      // Cage split picked in VERSUS SETUP / arena select: selected
+      // weapons inside, rest outside to bring in (game.js field).
+      cageWeapons: sanitizeCageWeapons(r.cageWeapons),
     };
     if (opts.stage) opts.skipStage = true; // cage forces its arena
     if (r.stageMode === 'random') {
@@ -798,7 +802,8 @@ export class ModeController {
     this._lastWrestling = [p1id, p2id];
     this._badge(`WRESTLING · ${p1.name} VS ${p2.name}`);
     this.game.onMatchEnd = (won, result) => this._wrestlingEnd(won, result);
-    const opts = { mode: 'wrestling', wrestling: true, roundsToWin: 1 };
+    const opts = { mode: 'wrestling', wrestling: true, roundsToWin: 1,
+      cageWeapons: sanitizeCageWeapons(getRules().cageWeapons) };
     if (resume && resume.stage) { opts.stage = resume.stage; opts.skipStage = true; }
     this.startFight(p1id, p2id, opts);
   }
