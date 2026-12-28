@@ -11,7 +11,7 @@ assert.deepEqual(reg.held_exact.relevant_by_status,
 assert.deepEqual(reg.held_exact.relevant_verified_distinct_motions,
   [154, 155, 843]);
 assert.equal(reg.held_exact.relevant_file_known_banks.length, 20);
-assert.equal(reg.held_exact.wwe2k26_decoded_clips_in_bannon_bank, 5277);
+assert.equal(reg.held_exact.k26_decoded_clips_in_bannon_bank, 5277);
 assert.equal(reg.held_exact.tekken8_clip_mesh_arena_bytes, '0/43');
 assert.equal(reg.held_exact.sf6_clip_mesh_bytes, 0);
 for (const r of reg.rows.filter((x) => x.clip_status === 'verified')) {
