@@ -127,6 +127,8 @@ export class WrestlingMatch {
     this.countInterval = opts.countInterval ?? 1.0;
     this.ringHalf = opts.ringHalf ?? this.ringOutX; // Lane E: outside-ring line for tickCountOut
     this.countOutEnabled = opts.countOut !== false; // Lane E: cage/backstage match types disable
+    this.pinEnabled = opts.pin !== false; // pin-only match type
+    this.submissionEnabled = opts.submission !== false; // submission-only
     this.onEvent = opts.onEvent || null;
     this.grapple = opts.grapple || new ChronoGrapple();
     this.events = [];          // every beat, in order (proof/gate)
@@ -191,6 +193,8 @@ export class WrestlingMatch {
     if (this.active || this.state === 'over') return { ok: false, reason: 'already-active' };
     if (this.immunityT > 0) return { ok: false, reason: 'break-immunity' };
     if (!attacker || !defender || attacker === defender) return { ok: false, reason: 'no-pair' };
+    if (kind === 'pin' && !this.pinEnabled) return { ok: false, reason: 'pin-disabled' };
+    if (kind === 'submission' && !this.submissionEnabled) return { ok: false, reason: 'submission-disabled' };
     if (kind === 'submission' && !CHAINS[chain]) return { ok: false, reason: 'unknown-chain' };
     const a = posOf(attacker), d = posOf(defender);
     const dist = Math.hypot(a.x - d.x, a.z - d.z);
@@ -317,7 +321,7 @@ export class WrestlingMatch {
 
   tickRingOut(dt, fighters) {
     const fired = [];
-    if (this.state === 'over' || this.active || !fighters) return fired;
+    if (!this.countOutEnabled || this.state === 'over' || this.active || !fighters) return fired;
     const push = (ev) => { fired.push(ev); return ev; };
     const countedOut = [];
     for (const f of fighters) {
