@@ -8,7 +8,7 @@
    ring / apron retrieval), backstage brawl arenas (props on the
    floor), cage (selected weapons inside at start, or exit/reach
    out and bring more in), Inferno specialty arena (weapons +
-   impact-scaled fire). Other arenas have none yet. Other WWE
+   impact-scaled fire). Other arenas have none yet. Other source
    material only in certain spots (lighting, rope/cage handling);
    no entrances, crowd Tekken-minimal.
 
@@ -33,7 +33,7 @@
    weapons; dropped/broken props cool down before re-pickup.
 
    Held/missing exact: prop GLBs are the held 2K26 source meshes
-   (Bannon-game pull). WWE 2K26 interaction animation clips
+   (Bannon-game pull). 2K26 interaction animation clips
    (weapons.clips / climb.clips) are NOT held decoded — they need
    a readable PC copy's .cak archives (CakeTools/Aurora Forge);
    no purchase made. Setup/climb motion here is timed root motion
@@ -310,7 +310,7 @@ export function fieldInput(state, fighter, foe, act, dir = 'n') {
   }
   /* table/ladder on the ground: 1+2 picks up and carries; held
      1+2 sets it up (or leans the table in the corner) where the
-     fighter stands — carry into the ring first, like WWE. */
+     fighter stands — carry into the ring first, like the source game. */
   if (p.id === 'ladder' && p.state === 'setup') {
     fighter._whOnLadder = p;
     fighter.root.position.x = p.x - face * 0.42; fighter.root.position.z = p.z;
@@ -556,7 +556,7 @@ export async function fieldWeaponsInferno(THREE, scene, { half = 3.95, inferno =
     let rotX = 0;
     if (p.id === 'ladder' && p.setup) rotX = -Math.PI / 2 + 0.16;
     else if (p.lean) rotX = -1.05;
-    else if (p.state === 'carried') rotX = p.id === 'ladder' ? -0.9 : 1.15; // edge-on against the body, WWE carry
+    else if (p.state === 'carried') rotX = p.id === 'ladder' ? -0.9 : 1.15; // edge-on against the body, source carry
     else if (p.action && (p.action.kind === 'setup-ladder')) rotX = -Math.PI / 2 * (p.unfold || 0) + 0.16 * (p.unfold || 0);
     else if (p.action && p.action.kind === 'lean-table') rotX = -1.05 * Math.min(1, p.action.t / p.action.dur);
     m.rotation.set(rotX, p.rotY || 0, p.state === 'thrown' ? (p.spin || 0) : 0);
