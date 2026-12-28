@@ -17,7 +17,7 @@ Relevant weapon/table/ladder/climb/pickup/setup rows audited:
 **56 file-known** (exact MotionArea bank named, 20 banks, bytes
 not yet pulled), **114 unlinked** (motion 65535, no clip file
 linked in CAM data). Registry:
-`game/data/weapons/wwe2k26-interaction-clips-registry.json`,
+`game/data/weapons/k26-interaction-clips-registry.json`,
 all 183 rows with status/file/hashes, test-gated.
 
 ## Exact still missing, and the lawful route for each
