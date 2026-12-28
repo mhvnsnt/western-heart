@@ -1,0 +1,807 @@
+{
+ "date": "2026-12-27",
+ "lane": "models round3",
+ "stackedOn": "PR #2242 lane-a-round2-20261227 (a8903ae), stacked on PR #2238",
+ "denominator": 84,
+ "provenCleanBefore": 19,
+ "provenCleanAfter": 19,
+ "candidates": 20,
+ "ceiling": 39,
+ "failedUnchanged": 45,
+ "coveredBy2238": 65,
+ "fixedGlbs": [
+  "bf-jager",
+  "bf-cody",
+  "bf-finxsse",
+  "bf-titan",
+  "bf-hollow"
+ ],
+ "rejected": [
+  {
+   "id": "bf-bannon",
+   "reason": "second cleanup measured mixed/marginal: score 1533.5->1511.3 but guard tris>1.5x 174->179, stance 178->189; not shipped"
+  }
+ ],
+ "fighters": {
+  "bf-jager": {
+   "repoPath": "roster/bf-jager/attires/attire1/model-rigged-realigned.glb",
+   "variant": "stage123+cleanup2",
+   "handPreservedVerts": 86,
+   "handZone": null,
+   "verts": 33917,
+   "tris": 34708,
+   "joints": 58,
+   "bytesBefore": 4809788,
+   "bytesAfter": 4809788,
+   "shaBefore": "91feb1d48c3d3c43629b66bf726d4e50e361fa5f228aa56b414f5407256b4d30",
+   "shaAfter": "2bc5db84e7252af6c0599035376685dac28331971fe8af8b84bddecc976e7ba5",
+   "scoreBefore": 11237.5,
+   "scoreAfter": 2709.2,
+   "guardTris15Before": 1191,
+   "guardTris15After": 198,
+   "stanceTris15Before": 2077,
+   "stanceTris15After": 340,
+   "crushSumPctBefore": 8.095,
+   "bleedBefore": 2392.0,
+   "bleedAfter": 0.0,
+   "seamOver1cmSumBefore": 526,
+   "before": {
+    "guard": {
+     "strainP95": 1.25,
+     "tris15": 1191,
+     "tris3": 590,
+     "crushEdgePct": 1.215,
+     "seamMeanMm": 3.09,
+     "seamOver1cm": 79
+    },
+    "stance": {
+     "strainP95": 1.655,
+     "tris15": 2077,
+     "tris3": 818,
+     "crushEdgePct": 1.678,
+     "seamMeanMm": 3.34,
+     "seamOver1cm": 80
+    },
+    "extreme": {
+     "strainP95": 1.327,
+     "tris15": 1322,
+     "tris3": 601,
+     "crushEdgePct": 1.237,
+     "seamMeanMm": 2.47,
+     "seamOver1cm": 78
+    },
+    "arms-up": {
+     "strainP95": 1.195,
+     "tris15": 1185,
+     "tris3": 667,
+     "crushEdgePct": 1.402,
+     "seamMeanMm": 3.84,
+     "seamOver1cm": 80
+    },
+    "elbow": {
+     "strainP95": 1.005,
+     "tris15": 595,
+     "tris3": 336,
+     "crushEdgePct": 0.639,
+     "seamMeanMm": 2.46,
+     "seamOver1cm": 78
+    },
+    "leg": {
+     "strainP95": 1.294,
+     "tris15": 1198,
+     "tris3": 353,
+     "crushEdgePct": 0.692,
+     "seamMeanMm": 0.45,
+     "seamOver1cm": 60
+    },
+    "kick": {
+     "strainP95": 1.443,
+     "tris15": 1619,
+     "tris3": 607,
+     "crushEdgePct": 1.232,
+     "seamMeanMm": 0.81,
+     "seamOver1cm": 71
+    },
+    "islandStretchGuard": {
+     "p95": 1.683,
+     "max": 6.156,
+     "over1.3": 12
+    }
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.066,
+     "tris15": 198,
+     "tris3": 17,
+     "crushEdgePct": 0.04,
+     "seamMeanMm": 11.32,
+     "seamOver1cm": 325
+    },
+    "stance": {
+     "strainP95": 1.125,
+     "tris15": 340,
+     "tris3": 37,
+     "crushEdgePct": 0.075,
+     "seamMeanMm": 20.08,
+     "seamOver1cm": 1218
+    },
+    "extreme": {
+     "strainP95": 1.042,
+     "tris15": 190,
+     "tris3": 57,
+     "crushEdgePct": 0.11,
+     "seamMeanMm": 10.2,
+     "seamOver1cm": 438
+    },
+    "arms-up": {
+     "strainP95": 1.05,
+     "tris15": 252,
+     "tris3": 22,
+     "crushEdgePct": 0.043,
+     "seamMeanMm": 13.73,
+     "seamOver1cm": 301
+    },
+    "elbow": {
+     "strainP95": 1.015,
+     "tris15": 276,
+     "tris3": 18,
+     "crushEdgePct": 0.048,
+     "seamMeanMm": 9.14,
+     "seamOver1cm": 324
+    },
+    "leg": {
+     "strainP95": 1.002,
+     "tris15": 81,
+     "tris3": 13,
+     "crushEdgePct": 0.02,
+     "seamMeanMm": 11.34,
+     "seamOver1cm": 738
+    },
+    "kick": {
+     "strainP95": 1.032,
+     "tris15": 227,
+     "tris3": 56,
+     "crushEdgePct": 0.089,
+     "seamMeanMm": 10.79,
+     "seamOver1cm": 897
+    },
+    "islandStretchGuard": {
+     "p95": 1.048,
+     "max": 1.142,
+     "over1.3": 0
+    }
+   }
+  },
+  "bf-cody": {
+   "repoPath": "roster/bf-cody/attires/attire1/model-rigged.glb",
+   "variant": "stage123+cleanup2",
+   "handPreservedVerts": 152,
+   "handZone": {
+    "rOut": 0.16,
+    "rIn": 0.05
+   },
+   "verts": 12054,
+   "tris": 18000,
+   "joints": 58,
+   "bytesBefore": 594856,
+   "bytesAfter": 581156,
+   "shaBefore": "ec198751fb250bb7d2041c7a9583d3a86c9959432201c9509d850b323e81e53b",
+   "shaAfter": "04c3fa81b66e70dccbc3b6fc817f16519bf9cd64f2ff9a9fe4fe290c7efee3a6",
+   "scoreBefore": 9052.6,
+   "scoreAfter": 1857.2,
+   "guardTris15Before": 1088,
+   "guardTris15After": 113,
+   "stanceTris15Before": 1679,
+   "stanceTris15After": 122,
+   "crushSumPctBefore": 6.537,
+   "bleedBefore": 1643.8,
+   "bleedAfter": 0.0,
+   "seamOver1cmSumBefore": 2621,
+   "before": {
+    "guard": {
+     "strainP95": 1.723,
+     "tris15": 1088,
+     "tris3": 364,
+     "crushEdgePct": 1.213,
+     "seamMeanMm": 12.69,
+     "seamOver1cm": 228
+    },
+    "stance": {
+     "strainP95": 2.135,
+     "tris15": 1679,
+     "tris3": 481,
+     "crushEdgePct": 1.657,
+     "seamMeanMm": 20.22,
+     "seamOver1cm": 664
+    },
+    "extreme": {
+     "strainP95": 1.649,
+     "tris15": 1052,
+     "tris3": 301,
+     "crushEdgePct": 0.972,
+     "seamMeanMm": 11.29,
+     "seamOver1cm": 262
+    },
+    "arms-up": {
+     "strainP95": 1.712,
+     "tris15": 1078,
+     "tris3": 402,
+     "crushEdgePct": 1.304,
+     "seamMeanMm": 16.0,
+     "seamOver1cm": 251
+    },
+    "elbow": {
+     "strainP95": 1.28,
+     "tris15": 631,
+     "tris3": 133,
+     "crushEdgePct": 0.487,
+     "seamMeanMm": 9.42,
+     "seamOver1cm": 191
+    },
+    "leg": {
+     "strainP95": 1.317,
+     "tris15": 549,
+     "tris3": 96,
+     "crushEdgePct": 0.356,
+     "seamMeanMm": 7.35,
+     "seamOver1cm": 404
+    },
+    "kick": {
+     "strainP95": 1.455,
+     "tris15": 813,
+     "tris3": 158,
+     "crushEdgePct": 0.548,
+     "seamMeanMm": 11.82,
+     "seamOver1cm": 621
+    },
+    "islandStretchGuard": {
+     "p95": 1.319,
+     "max": 1.879,
+     "over1.3": 8
+    }
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.031,
+     "tris15": 113,
+     "tris3": 26,
+     "crushEdgePct": 0.107,
+     "seamMeanMm": 24.27,
+     "seamOver1cm": 408
+    },
+    "stance": {
+     "strainP95": 1.045,
+     "tris15": 122,
+     "tris3": 37,
+     "crushEdgePct": 0.128,
+     "seamMeanMm": 45.05,
+     "seamOver1cm": 1343
+    },
+    "extreme": {
+     "strainP95": 1.008,
+     "tris15": 103,
+     "tris3": 20,
+     "crushEdgePct": 0.069,
+     "seamMeanMm": 22.2,
+     "seamOver1cm": 563
+    },
+    "arms-up": {
+     "strainP95": 1.012,
+     "tris15": 113,
+     "tris3": 40,
+     "crushEdgePct": 0.15,
+     "seamMeanMm": 30.08,
+     "seamOver1cm": 429
+    },
+    "elbow": {
+     "strainP95": 1.025,
+     "tris15": 110,
+     "tris3": 14,
+     "crushEdgePct": 0.054,
+     "seamMeanMm": 17.14,
+     "seamOver1cm": 341
+    },
+    "leg": {
+     "strainP95": 1.0,
+     "tris15": 3,
+     "tris3": 0,
+     "crushEdgePct": 0.0,
+     "seamMeanMm": 24.25,
+     "seamOver1cm": 613
+    },
+    "kick": {
+     "strainP95": 1.01,
+     "tris15": 43,
+     "tris3": 2,
+     "crushEdgePct": 0.007,
+     "seamMeanMm": 25.84,
+     "seamOver1cm": 892
+    },
+    "islandStretchGuard": {
+     "p95": 1.13,
+     "max": 1.158,
+     "over1.3": 0
+    }
+   }
+  },
+  "bf-finxsse": {
+   "repoPath": "roster/bf-finxsse/attires/attire1/model-rigged.glb",
+   "variant": "stage123+cleanup2",
+   "handPreservedVerts": 71,
+   "handZone": {
+    "rOut": 0.2,
+    "rIn": 0.08
+   },
+   "verts": 12453,
+   "tris": 18000,
+   "joints": 58,
+   "bytesBefore": 592508,
+   "bytesAfter": 575640,
+   "shaBefore": "d4326dc6b4436202df80e4b33720835431d536ff8c3b3553f94c38b5c532d1a3",
+   "shaAfter": "55c7f9848a89313acd65618f422cd7870684d15c273c64efb7a0088a228f057a",
+   "scoreBefore": 7103.4,
+   "scoreAfter": 1194.0,
+   "guardTris15Before": 977,
+   "guardTris15After": 79,
+   "stanceTris15Before": 1289,
+   "stanceTris15After": 83,
+   "crushSumPctBefore": 4.653,
+   "bleedBefore": 1279.2,
+   "bleedAfter": 0.0,
+   "seamOver1cmSumBefore": 1815,
+   "before": {
+    "guard": {
+     "strainP95": 1.571,
+     "tris15": 977,
+     "tris3": 328,
+     "crushEdgePct": 0.959,
+     "seamMeanMm": 2.61,
+     "seamOver1cm": 218
+    },
+    "stance": {
+     "strainP95": 1.758,
+     "tris15": 1289,
+     "tris3": 371,
+     "crushEdgePct": 1.113,
+     "seamMeanMm": 5.2,
+     "seamOver1cm": 445
+    },
+    "extreme": {
+     "strainP95": 1.492,
+     "tris15": 893,
+     "tris3": 278,
+     "crushEdgePct": 0.789,
+     "seamMeanMm": 2.88,
+     "seamOver1cm": 262
+    },
+    "arms-up": {
+     "strainP95": 1.423,
+     "tris15": 835,
+     "tris3": 330,
+     "crushEdgePct": 0.987,
+     "seamMeanMm": 2.97,
+     "seamOver1cm": 234
+    },
+    "elbow": {
+     "strainP95": 1.307,
+     "tris15": 660,
+     "tris3": 165,
+     "crushEdgePct": 0.531,
+     "seamMeanMm": 1.68,
+     "seamOver1cm": 174
+    },
+    "leg": {
+     "strainP95": 1.26,
+     "tris15": 497,
+     "tris3": 18,
+     "crushEdgePct": 0.098,
+     "seamMeanMm": 2.64,
+     "seamOver1cm": 219
+    },
+    "kick": {
+     "strainP95": 1.268,
+     "tris15": 418,
+     "tris3": 40,
+     "crushEdgePct": 0.176,
+     "seamMeanMm": 3.53,
+     "seamOver1cm": 263
+    },
+    "islandStretchGuard": {
+     "p95": 1.135,
+     "max": 2.741,
+     "over1.3": 6
+    }
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.059,
+     "tris15": 79,
+     "tris3": 15,
+     "crushEdgePct": 0.046,
+     "seamMeanMm": 16.79,
+     "seamOver1cm": 323
+    },
+    "stance": {
+     "strainP95": 1.067,
+     "tris15": 83,
+     "tris3": 20,
+     "crushEdgePct": 0.056,
+     "seamMeanMm": 27.49,
+     "seamOver1cm": 873
+    },
+    "extreme": {
+     "strainP95": 1.012,
+     "tris15": 66,
+     "tris3": 12,
+     "crushEdgePct": 0.035,
+     "seamMeanMm": 14.2,
+     "seamOver1cm": 363
+    },
+    "arms-up": {
+     "strainP95": 1.005,
+     "tris15": 94,
+     "tris3": 30,
+     "crushEdgePct": 0.091,
+     "seamMeanMm": 20.69,
+     "seamOver1cm": 328
+    },
+    "elbow": {
+     "strainP95": 1.017,
+     "tris15": 54,
+     "tris3": 4,
+     "crushEdgePct": 0.019,
+     "seamMeanMm": 14.3,
+     "seamOver1cm": 226
+    },
+    "leg": {
+     "strainP95": 1.0,
+     "tris15": 6,
+     "tris3": 1,
+     "crushEdgePct": 0.002,
+     "seamMeanMm": 13.88,
+     "seamOver1cm": 405
+    },
+    "kick": {
+     "strainP95": 1.011,
+     "tris15": 10,
+     "tris3": 0,
+     "crushEdgePct": 0.0,
+     "seamMeanMm": 14.36,
+     "seamOver1cm": 491
+    },
+    "islandStretchGuard": {
+     "p95": 1.051,
+     "max": 1.184,
+     "over1.3": 0
+    }
+   }
+  },
+  "bf-titan": {
+   "repoPath": "roster/bf-titan/attires/attire1/model-rigged.glb",
+   "variant": "cleanup2",
+   "handPreservedVerts": 358,
+   "handZone": null,
+   "verts": 11469,
+   "tris": 18000,
+   "joints": 58,
+   "bytesBefore": 642580,
+   "bytesAfter": 622344,
+   "shaBefore": "69f76ca02b65c6680f10c5766fecdc84be73e5e1c2fb74201433dba79c5112fc",
+   "shaAfter": "b3a6e3419154440560995f0571b3968fac3d46e02775d7dccd473310e668ed2b",
+   "scoreBefore": 7008.7,
+   "scoreAfter": 1840.0,
+   "guardTris15Before": 961,
+   "guardTris15After": 39,
+   "stanceTris15Before": 1132,
+   "stanceTris15After": 122,
+   "crushSumPctBefore": 4.011,
+   "bleedBefore": 719.8,
+   "bleedAfter": 0.0,
+   "seamOver1cmSumBefore": 2030,
+   "before": {
+    "guard": {
+     "strainP95": 1.55,
+     "tris15": 961,
+     "tris3": 207,
+     "crushEdgePct": 0.794,
+     "seamMeanMm": 6.48,
+     "seamOver1cm": 294
+    },
+    "stance": {
+     "strainP95": 1.673,
+     "tris15": 1132,
+     "tris3": 261,
+     "crushEdgePct": 0.978,
+     "seamMeanMm": 8.49,
+     "seamOver1cm": 440
+    },
+    "extreme": {
+     "strainP95": 1.507,
+     "tris15": 917,
+     "tris3": 148,
+     "crushEdgePct": 0.604,
+     "seamMeanMm": 6.29,
+     "seamOver1cm": 368
+    },
+    "arms-up": {
+     "strainP95": 1.763,
+     "tris15": 1369,
+     "tris3": 287,
+     "crushEdgePct": 0.933,
+     "seamMeanMm": 8.06,
+     "seamOver1cm": 356
+    },
+    "elbow": {
+     "strainP95": 1.364,
+     "tris15": 698,
+     "tris3": 109,
+     "crushEdgePct": 0.444,
+     "seamMeanMm": 4.19,
+     "seamOver1cm": 195
+    },
+    "leg": {
+     "strainP95": 1.141,
+     "tris15": 206,
+     "tris3": 9,
+     "crushEdgePct": 0.091,
+     "seamMeanMm": 1.93,
+     "seamOver1cm": 149
+    },
+    "kick": {
+     "strainP95": 1.229,
+     "tris15": 366,
+     "tris3": 27,
+     "crushEdgePct": 0.167,
+     "seamMeanMm": 3.57,
+     "seamOver1cm": 228
+    },
+    "islandStretchGuard": {
+     "p95": 1.165,
+     "max": 1.411,
+     "over1.3": 2
+    }
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.038,
+     "tris15": 39,
+     "tris3": 1,
+     "crushEdgePct": 0.067,
+     "seamMeanMm": 27.54,
+     "seamOver1cm": 421
+    },
+    "stance": {
+     "strainP95": 1.146,
+     "tris15": 122,
+     "tris3": 3,
+     "crushEdgePct": 0.091,
+     "seamMeanMm": 32.84,
+     "seamOver1cm": 577
+    },
+    "extreme": {
+     "strainP95": 1.05,
+     "tris15": 42,
+     "tris3": 3,
+     "crushEdgePct": 0.052,
+     "seamMeanMm": 24.87,
+     "seamOver1cm": 464
+    },
+    "arms-up": {
+     "strainP95": 1.311,
+     "tris15": 490,
+     "tris3": 20,
+     "crushEdgePct": 0.076,
+     "seamMeanMm": 33.82,
+     "seamOver1cm": 398
+    },
+    "elbow": {
+     "strainP95": 1.082,
+     "tris15": 159,
+     "tris3": 13,
+     "crushEdgePct": 0.057,
+     "seamMeanMm": 19.81,
+     "seamOver1cm": 258
+    },
+    "leg": {
+     "strainP95": 1.077,
+     "tris15": 94,
+     "tris3": 13,
+     "crushEdgePct": 0.057,
+     "seamMeanMm": 4.53,
+     "seamOver1cm": 205
+    },
+    "kick": {
+     "strainP95": 1.103,
+     "tris15": 127,
+     "tris3": 12,
+     "crushEdgePct": 0.059,
+     "seamMeanMm": 9.9,
+     "seamOver1cm": 378
+    },
+    "islandStretchGuard": {
+     "p95": 1.024,
+     "max": 1.057,
+     "over1.3": 0
+    }
+   }
+  },
+  "bf-hollow": {
+   "repoPath": "roster/bf-hollow/attires/attire1/model-rigged.glb",
+   "variant": "stage123+cleanup",
+   "handPreservedVerts": 135,
+   "handZone": null,
+   "verts": 12580,
+   "tris": 18000,
+   "joints": 58,
+   "bytesBefore": 550432,
+   "bytesAfter": 556212,
+   "shaBefore": "e10bd214265bf99d918468365f1bb7309869bd13d09dca3c54df40551fdc924f",
+   "shaAfter": "2f4c0185f962f7d4f9da3e10452df5a1622ac6eb68332715459a35c07e212547",
+   "scoreBefore": 7717.8,
+   "scoreAfter": 1501.3,
+   "guardTris15Before": 924,
+   "guardTris15After": 92,
+   "stanceTris15Before": 1344,
+   "stanceTris15After": 101,
+   "crushSumPctBefore": 5.745,
+   "bleedBefore": 1003.1,
+   "bleedAfter": 0.0,
+   "seamOver1cmSumBefore": 1403,
+   "before": {
+    "guard": {
+     "strainP95": 1.53,
+     "tris15": 924,
+     "tris3": 282,
+     "crushEdgePct": 1.072,
+     "seamMeanMm": 5.24,
+     "seamOver1cm": 219
+    },
+    "stance": {
+     "strainP95": 1.81,
+     "tris15": 1344,
+     "tris3": 378,
+     "crushEdgePct": 1.38,
+     "seamMeanMm": 6.11,
+     "seamOver1cm": 253
+    },
+    "extreme": {
+     "strainP95": 1.536,
+     "tris15": 955,
+     "tris3": 257,
+     "crushEdgePct": 0.911,
+     "seamMeanMm": 5.4,
+     "seamOver1cm": 327
+    },
+    "arms-up": {
+     "strainP95": 1.8,
+     "tris15": 1232,
+     "tris3": 421,
+     "crushEdgePct": 1.448,
+     "seamMeanMm": 6.94,
+     "seamOver1cm": 325
+    },
+    "elbow": {
+     "strainP95": 1.134,
+     "tris15": 349,
+     "tris3": 57,
+     "crushEdgePct": 0.23,
+     "seamMeanMm": 2.22,
+     "seamOver1cm": 99
+    },
+    "leg": {
+     "strainP95": 1.246,
+     "tris15": 511,
+     "tris3": 85,
+     "crushEdgePct": 0.302,
+     "seamMeanMm": 0.68,
+     "seamOver1cm": 57
+    },
+    "kick": {
+     "strainP95": 1.346,
+     "tris15": 628,
+     "tris3": 95,
+     "crushEdgePct": 0.402,
+     "seamMeanMm": 1.91,
+     "seamOver1cm": 123
+    },
+    "islandStretchGuard": {
+     "p95": 1.325,
+     "max": 2.371,
+     "over1.3": 11
+    }
+   },
+   "after": {
+    "guard": {
+     "strainP95": 1.011,
+     "tris15": 92,
+     "tris3": 53,
+     "crushEdgePct": 0.154,
+     "seamMeanMm": 3.1,
+     "seamOver1cm": 297
+    },
+    "stance": {
+     "strainP95": 1.032,
+     "tris15": 101,
+     "tris3": 57,
+     "crushEdgePct": 0.157,
+     "seamMeanMm": 10.68,
+     "seamOver1cm": 922
+    },
+    "extreme": {
+     "strainP95": 1.011,
+     "tris15": 84,
+     "tris3": 48,
+     "crushEdgePct": 0.13,
+     "seamMeanMm": 5.41,
+     "seamOver1cm": 476
+    },
+    "arms-up": {
+     "strainP95": 1.082,
+     "tris15": 135,
+     "tris3": 62,
+     "crushEdgePct": 0.207,
+     "seamMeanMm": 3.62,
+     "seamOver1cm": 314
+    },
+    "elbow": {
+     "strainP95": 1.015,
+     "tris15": 103,
+     "tris3": 21,
+     "crushEdgePct": 0.065,
+     "seamMeanMm": 1.45,
+     "seamOver1cm": 226
+    },
+    "leg": {
+     "strainP95": 1.0,
+     "tris15": 8,
+     "tris3": 0,
+     "crushEdgePct": 0.0,
+     "seamMeanMm": 7.59,
+     "seamOver1cm": 383
+    },
+    "kick": {
+     "strainP95": 1.013,
+     "tris15": 45,
+     "tris3": 8,
+     "crushEdgePct": 0.02,
+     "seamMeanMm": 6.65,
+     "seamOver1cm": 529
+    },
+    "islandStretchGuard": {
+     "p95": 1.02,
+     "max": 1.182,
+     "over1.3": 0
+    }
+   }
+  }
+ },
+ "untouchedLocks": [
+  "slice",
+  "dio",
+  "cipher",
+  "deathfang-eye",
+  "charger",
+  "diablo",
+  "dorowani",
+  "rin",
+  "bf-onyx",
+  "bf-maime"
+ ],
+ "onyxOrder": {
+  "attire1": "spiked main",
+  "attire2": "corset main",
+  "attire3": "straightjacket main",
+  "attire4": "street UNUSED",
+  "base": "Eliza"
+ },
+ "method": "Lane-B stage123+cleanup weights-only (segment-distance field + anatomical gates + harmonic diffusion + region cleanup), variant chosen by measured score, hand/finger-dominant verts preserved exact, hand-zone reassignment for bf-cody/bf-finxsse only (measured). Byte-patched original GLBs: only JOINTS_0/WEIGHTS_0 payloads replaced; POSITION/NORMAL/TEXCOORD_0/indices/nodes/skins/images hash-identical after decode; bind max diff <=6.9e-7.",
+ "blockers": [
+  "game-clip gate + owner eye to move 19/84",
+  "PR #2238 game-unit-tests fail (waterfall clip, 560 rows)",
+  "Rin approved-base restore",
+  "Onyx attire merge #2206/#2210",
+  "lane-D six (cainelias/rave/dxmmii/samura1/thor/byou) retarget/ankle lanes",
+  "zen/vainabel UNMAPPED"
+ ],
+ "signed": "\u2014 Muse Cape"
+}
