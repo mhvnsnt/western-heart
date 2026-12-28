@@ -67,7 +67,9 @@ const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akum
   kaz: 'Kazuya kamae, alt-bank bake (lane A Dec 27)',
   // mar/nsd — lane B 2026-12-27 owner picks (Aaron Ruben=Marduk, Maime=Lidia): alt-bank stance bakes,
   // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
-  mar: 'Marduk kamae, alt-bank bake (lane B Dec 27)', nsd: 'Lidia kamae, alt-bank bake (lane B Dec 27)' };
+  mar: 'Marduk kamae, alt-bank bake (lane B Dec 27)', nsd: 'Lidia kamae, alt-bank bake (lane B Dec 27)',
+  // nsc — lane B 2026-12-27 owner pick (Brutus=Fahkumram): held alt-bank stance bake, FK-exact 0.0.
+  nsc: 'Fahkumram kamae, alt-bank bake (lane B Dec 27)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
@@ -92,7 +94,7 @@ const WIRED = {
   // 2026-12-27 lane A owner pick: Edwin Kennedy=Kazuya (bound bank = match key)
   'bf-edwin-kennedy': ['heihachi', 'kaz'],
   // 2026-12-27 lane B owner picks: Aaron Ruben=Marduk, Maime=Lidia (bound bank = match key)
-  'bf-aaron-ruben': ['king', 'mar'], 'bf-maime': ['jin', 'nsd'],
+  'bf-aaron-ruben': ['king', 'mar'], 'bf-maime': ['jin', 'nsd'], 'bf-brutus': ['king', 'nsc'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
