@@ -767,7 +767,10 @@ export const T7_STANCES = {
   demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
   // 2026-12-27 lane A owner pick: Edwin Kennedy = Kazuya. Kazuya's own T7 kamae
   // (kaz/stance.json, 88f) swaps over the bound heihachi locomotion bank (Onyx pattern).
-  // Brutus = Fahkumram has NO held stance clip: explicit UNMAPPED, no entry here, no generic.
+  // 2026-12-27 correction: Brutus = Fahkumram bank IS held as nsc (alt-bank 106 moves,
+  // stance.json 58f Fahkumram kamae); lane-A 'no bank held' note was wrong. Own kamae
+  // swaps over the bound king locomotion bank (match key only, Onyx pattern).
+  'bf-brutus': { bank: 'king', dir: 'assets/anim/t7/nsc/' },
   'bf-edwin-kennedy': { bank: 'heihachi', dir: 'assets/anim/t7/kaz/' },
   // 2026-12-27 owner-approved lane C picks: own T7 kamae swaps over bound locomotion bank
   // (bank is the bound-bank match key only, Onyx/Thor pattern; shared stub labels retired).
@@ -1028,7 +1031,7 @@ export const T7_ALT_BANKS = {
   ita: { host: 'bf-triple-xxx', kind: 'primary', dir: 'assets/anim/t7/ita/' }, // owner approved Claudio -> Triple XXX 2026-12-27
   dvj: { host: 'demonio', kind: 'alternate', dir: 'assets/anim/t7/dvj/' },
   elz: { host: 't7-elz', kind: 'standalone-template', dir: 'assets/anim/t7/elz/' },
-  nsc: { host: 't7-nsc', kind: 'standalone-template', dir: 'assets/anim/t7/nsc/' },
+  nsc: { host: 'bf-brutus', kind: 'primary', dir: 'assets/anim/t7/nsc/' }, // owner approved Fahkumram -> Brutus 2026-12-27
   fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
   mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
   crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
