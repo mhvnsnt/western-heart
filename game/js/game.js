@@ -792,6 +792,7 @@ export class Game {
       }
 
       // --- Advance fighters ---
+      if (this._whField && this._whField.poseStep) this._whField.poseStep([this.p1, this.p2]); // weapons-anim pose before body update (Dec 28)
       this.p1.update(dt, this.p2);
       this.p2.update(dt, this.p1);
       // TTT2: red-health regen, rage watch, CPU auto-tag, tag-assault timer.

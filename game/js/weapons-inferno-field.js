@@ -41,6 +41,7 @@
    source clips slot into the same action states when extracted.
    Pure state helpers exported for Node tests; THREE passed in. */
 import { weaponAction, hazardDamage, PRESENTATION_SCOPE } from './tekken-presentation.js';
+import { weaponPoseFor, carriedSeat } from './weapons-anim.js';
 import { createInfernoState, infernoImpact, infernoStep, infernoOutcome, segmentFlameHeight } from './inferno-fire.js';
 
 /* Measured source bounds (metres, glTF accessor min/max, Dec 27):
@@ -222,7 +223,7 @@ const near = (f, p, r = 1.25) => Math.hypot(f.root.position.x - p.x, f.root.posi
 const ACTION_TIME = { pickup: 0.45, retrieve: 0.9, 'setup-table': 1.1, 'setup-ladder': 1.0,
   'lean-table': 0.9, 'open-chair': 0.5, pour: 0.8, 'cage-retrieve': 1.1 };
 function startAction(state, p, fighter, kind, to) {
-  p.action = { kind, t: 0, dur: ACTION_TIME[kind] || 0.6, fighter,
+  p.action = { kind, t: 0, dur: ACTION_TIME[kind] || 0.6, fighter, prop: p,
     from: { x: p.x, z: p.z, rotY: p.rotY || 0 }, to, hpAtStart: fighter.hp };
   fighter._whBusy = p.action;
   state.events.push({ kind, by: fighter, prop: p.id, phase: 'start' });
@@ -394,9 +395,9 @@ export function stepField(state, dt, fighters) {
     }
     if (p.holder) {
       const f = p.holder;
-      if (p.state === 'carried') { // table/ladder carried in front, sensed clear of floor
-        p.x = f.root.position.x + (f.facing || 1) * 0.85; p.z = f.root.position.z;
-        p.y = surfaceAt(p.x, p.z, { ring: state.ring }).y + 0.95; p.rotY = (f.facing || 1) > 0 ? Math.PI / 2 : -Math.PI / 2;
+      if (p.state === 'carried') { // seated at the hands (was floating x+facing*0.85, statue defect Dec 28)
+        const seat = carriedSeat(f, p.id); p.x = seat.x; p.z = seat.z;
+        p.y = surfaceAt(p.x, p.z, { ring: state.ring }).y + seat.under; p.rotY = (f.facing || 1) > 0 ? Math.PI / 2 : -Math.PI / 2;
       } else { p.x = f.root.position.x; p.z = f.root.position.z; p.y = 1.05; }
     }
   }
@@ -589,6 +590,16 @@ export async function fieldWeaponsInferno(THREE, scene, { half = 3.95, inferno =
   return {
     state, group, meshes, fire,
     claimInput(fighter, foe, act, dir) { return fieldInput(state, fighter, foe, act, dir); },
+    /* Pose step (Dec 28 weapons-anim): run BEFORE fighter.update so
+       _animate plays the held-bank weapon clip + IK hands on the
+       prop this frame. Busy/climb fighters rooted (vulnerable,
+       anti-spam interrupt kept). */
+    poseStep(fighters) {
+      for (const f of fighters) {
+        f._whPose = weaponPoseFor(state, f);
+        if (f._whBusy || f._whOnLadder) { f.vx = 0; f.vz = 0; }
+      }
+    },
     update(dt, fighters, t = 0) {
       const events = stepField(state, dt, fighters);
       for (const p of state.props) syncMesh(p);
