@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "main_audited": "7b5ae114",
+  "main_audited": "090a6663",
   "main_at_land": "7b5ae114",
   "items": [
     {
@@ -84,13 +84,13 @@
         7
       ],
       "pr": 2226,
-      "state": "reds fixed, CI pending, not merged"
+      "state": "proposal merged gate-green #2226 main 090a6663, 0/7 locked owner lock owed"
     },
     {
       "id": "open-prs",
       "now": [
-        138,
-        138
+        137,
+        137
       ],
       "main_based": 101
     }
@@ -103,6 +103,7 @@
     "2026-12-27 distinct-base picks 0/12->8/12 #2228 #2229",
     "2026-12-27 distinct-base picks 8/12->12/12 #2230 rows 913 wired/881 UNMAPPED/1794",
     "2026-12-27 triage merged gate-green #2205 #2225 #2227 [skip netlify], open PRs 141->138",
-    "2026-12-27 left-open seven #2226 reds fixed CI pending 0/7 locked"
+    "2026-12-27 left-open seven #2226 reds fixed CI pending 0/7 locked",
+    "2026-12-27 late left-open seven #2226 merged gate-green main 090a6663 locked 0/7, open PRs 138->137, roster re-gate not run execution-risk stop clean 19/84 unmoved"
   ]
 }
