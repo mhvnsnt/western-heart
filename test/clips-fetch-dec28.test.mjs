@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 
 const reg = JSON.parse(readFileSync(new URL(
-  '../game/data/weapons/wwe2k26-interaction-clips-registry.json',
+  '../game/data/weapons/k26-interaction-clips-registry.json',
   import.meta.url), 'utf8'));
 
 assert.equal(reg.rows.length, 183);
