@@ -75,6 +75,7 @@ import { soulStates } from './full-movelist.js';
 import { t3ConditionHolds } from './t3-conditions.js';
 import { btGuardFor } from './bt-guard.js';
 import { wakeupForStick } from './tekken-fight-feel.js'; // Dec 28: tech/wakeup options
+import { ensureWeaponSourceAction, WEAPON_SOURCE_CLIPS } from './weapons-anim.js'; // Dec 28: real 2K26 source weapon clips
 
 // ---- Frame data: REAL Tekken 3 data (teardown/tekken3/movesets/moveset_king.json, moveset_jin.json)
 // NOTE (owner canon 2026-10-19): Tekken's Jin = DEMONIO in Western Heart. The 'jin' moveset family is now 'demonio'.
@@ -5494,11 +5495,18 @@ export class Fighter {
     // Weapons-anim scrub (Dec 28): one-shot bank clip phase-locked to
     // the setup/pickup action BEFORE the mixer samples, timeScale 0,
     // so it can never clamp into the statue the owner filmed.
+    if (this._whPose && this._whPose.sourceClip)
+      ensureWeaponSourceAction(this, this._whPose.sourceClip, THREE);
     if (this._whPose && this._whPose.clip && this.t3actions[this._whPose.clip]
         && !['hitstun','knockdown','ko','thrown','thrownExec'].includes(this.state)) {
       this._playT3(this._whPose.clip, { loop: true, fade: 0.10 });
       const wa = this.t3actions[this._whPose.clip];
-      if (this._whPose.scrub != null) { wa.timeScale = 0; wa.time = this._whPose.scrub * wa.getClip().duration; this._whScrubAction = wa; }
+      if (this._whPose.scrub != null) { wa.timeScale = 0;
+        const def = this._whPose.sourceClip && WEAPON_SOURCE_CLIPS[this._whPose.sourceClip];
+        wa.time = def && this._whPose.clip.startsWith('k26:')
+          ? (def.window[0] + this._whPose.scrub * (def.window[1] - def.window[0])) / def.fps
+          : this._whPose.scrub * wa.getClip().duration;
+        this._whScrubAction = wa; }
       else if (this._whScrubAction === wa) { wa.timeScale = 1; this._whScrubAction = null; }
     } else if (this._whScrubAction) { this._whScrubAction.timeScale = 1; this._whScrubAction = null; }
     this.mixer.update(dt);

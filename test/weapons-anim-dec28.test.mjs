@@ -15,7 +15,7 @@ for (const k of ['pickup','retrieve','carry','setup-table','lean-table',
   assert.ok(WEAPON_ANIM_SLOTS[k], `slot ${k}`);
 // 154/155 rope climb is verified but NOT ladder climb; 843 not setup.
 // Verified carry/setup/climb source rows: 0/183, slots stay empty.
-assert.equal(WEAPON_ANIM_SLOTS['climb-rope'].source.status, 'verified');
+assert.equal(WEAPON_ANIM_SLOTS['climb-rope'].source.status, 'verified-decoded');
 assert.equal(WEAPON_ANIM_SLOTS['climb-ladder'].source.motion, null);
 assert.equal(WEAPON_ANIM_SLOTS['setup-ladder'].source.motion, null);
 assert.equal(WEAPON_ANIM_SLOTS['lean-table'].source.status,
@@ -75,4 +75,4 @@ for (const [kind, clip] of [['pickup','crouch'],['open-chair','crouch'],
 
 // No weapon = no pose (Tekken core untouched).
 assert.equal(weaponPoseFor(state(), fighter()), null);
-console.log('weapons-anim-dec28: PASS (slots honest 0/183 carry/setup/climb, scrub, hands on prop, carry seat, climb rungs, lean direction)');
+console.log('weapons-anim-dec28: PASS (slots honest system 0/9, swing source decoded, scrub, hands on prop, carry seat, climb rungs, lean direction)');
