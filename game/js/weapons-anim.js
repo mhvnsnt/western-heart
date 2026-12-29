@@ -10,14 +10,21 @@
    idle stance / walk while the prop floats in front untouched.
    game.js only routes claimInput + _whField.update (announcer).
 
-   SOURCE CLIPS, EXACT (registry PR #2247, 183 relevant rows):
-   verified 13 rows / 3 motions (154/155 ROPE climb, 843 Drag to
-   Table Lean/on Fire), file-known 56 rows / 20 MotionArea banks,
-   unlinked 114 rows. Verified carry/setup/ladder-climb rows: 0/183.
-   154/155 must NOT be slotted as ladder climb; 843 is dragging the
-   opponent to a leaning table, not setting the table up. Those
-   slots stay EMPTY below until the named banks are pulled/decoded
-   (56 rows) or a readable owned PC copy resolves the 114 unlinked.
+   SOURCE CLIPS, EXACT (Dec 28 evening, owner: hand-tooled interim
+   rejected, get it from K26 code/files): the Bannon decoded
+   bank holds 6,405 clips; 588 beyond the old catalog include 126
+   weapon-motion clips (15030 chair x34, 15038 running chair x34,
+   15042 chair-downed x38, 15085 kendo x18, 15812 sledgehammer,
+   15960 ladder-bridge). Primary clips retargeted FK->Mixamo into
+   game/assets/anim/k26-weapons/ (WEAPON_SOURCE_CLIPS below) and
+   swing/drag/rope slots now play SOURCE motion. The 9 SYSTEM
+   interactions (pickup/retrieve/carry-loco/setup-table/lean/
+   setup-ladder/climb-ladder/open-chair/pour) are NOT CAM motions:
+   no motion IDs exist; they live in general-purpose animbanks
+   (climb/carry/nav/scripted/ring_nav/repos/new_ingame_folders
+   .clips, ~32MB, catalogued both CAKs) not yet in hand — decoded
+   system clips 0/9 actions. 154/155 rope climb is never ladder
+   climb; 843 drag is never table setup.
 
    INTERIM, LABELLED AS SUCH: no procedural substitute body, no
    invented clip. The body is driven every frame by REAL held bank
@@ -31,41 +38,44 @@
    Signed Muse Fringe. */
 
 export const WEAPON_ANIM_SLOTS = Object.freeze({
-  pickup:            { source: { status: 'file-known-nearest', motion: 60455, name: 'HIAC - Pickup',
+  pickup:            { source: { status: 'general-purpose-bank-missing', nearestMotion: 60455, name: 'HIAC - Pickup',
                                  bank: 'Animation/Acts/Basic/MotionArea_60375_60470.clips' },
                        interim: { clip: 'crouch', scrub: true, lean: 0.45 } },
-  retrieve:          { source: { status: 'none-in-183', motion: null },
+  retrieve:          { source: { status: 'general-purpose-bank-missing', motion: null },
                        interim: { clip: 'crouchHold', scrub: false, lean: 0.55 } },
-  'cage-retrieve':   { source: { status: 'none-in-183', motion: null },
+  'cage-retrieve':   { source: { status: 'general-purpose-bank-missing', motion: null },
                        interim: { clip: 'crouchHold', scrub: false, lean: 0.55 } },
-  carry:             { source: { status: 'none-in-183', motion: null,
+  carry:             { source: { status: 'general-purpose-bank-missing', motion: null,
                                  nearest: '24096 Carry Reposition: Cradle to Ladder Bridge (Left), bank-named, not carry locomotion' },
                        interim: { clip: 'walkFwd', idleClip: 'stance', scrub: false, lean: 0.12 } },
-  'setup-table':     { source: { status: 'file-known-nearest', motion: 28450, name: 'SETUP - Announce Table OMG',
+  'setup-table':     { source: { status: 'general-purpose-bank-missing', nearestMotion: 28450, name: 'SETUP - Announce Table OMG',
                                  bank: 'Animation/Acts/Basic/MotionArea_28450_28470.clips' },
                        interim: { clip: 'grab', scrub: true, lean: 0.35 } },
   'lean-table':      { source: { status: 'verified-paired-not-setup', motion: 843, name: 'Drag to Table Lean',
                                  bank: 'Animation/Acts/Basic/MotionArea_00760_00975.clips',
                                  hashes: ['3ea676198867cbd7', '4632c95d34f92258', '91e807456d6d36eb'] },
                        interim: { clip: 'grab', scrub: true, lean: 0.30 } },
-  'setup-ladder':    { source: { status: 'none-in-183', motion: null },
+  'setup-ladder':    { source: { status: 'general-purpose-bank-missing', motion: null },
                        interim: { clip: 'grab', scrub: true, lean: 0.25 } },
-  'climb-ladder':    { source: { status: 'none-in-183', motion: null,
+  'climb-ladder':    { source: { status: 'general-purpose-bank-missing', motion: null,
                                  note: '154/155 are rope climb, never ladder climb' },
                        interim: { clip: 'stance', scrub: false, lean: 0.18 } },
-  'climb-rope':      { source: { status: 'verified', motions: [154, 155],
+  'climb-rope':      { source: { status: 'verified-decoded', motions: [154, 155],
+                                 clips: ['rope_climb'],
                                  banks: ['Animation/Acts/Basic/MotionArea_00154_00155.clips',
                                          'Animation/Acts/Basic/MotionArea_00155_00158.clips'] },
                        interim: null },
-  'drag-to-table':   { source: { status: 'verified', motion: 843,
+  'drag-to-table':   { source: { status: 'verified-decoded', motion: 843,
+                                 clips: ['drag_to_table_lean'],
                                  bank: 'Animation/Acts/Basic/MotionArea_00760_00975.clips' },
                        interim: null },
-  'open-chair':      { source: { status: 'none-in-183', motion: null },
+  'open-chair':      { source: { status: 'general-purpose-bank-missing', motion: null },
                        interim: { clip: 'crouch', scrub: true, lean: 0.40 } },
-  pour:              { source: { status: 'none-in-183', motion: null },
+  pour:              { source: { status: 'general-purpose-bank-missing', motion: null },
                        interim: { clip: 'crouch', scrub: true, lean: 0.45 } },
-  swing:             { source: { status: 'file-known', motions: [15030, 15032, 15038, 15085],
-                                 note: 'chair/ladder/sledge strike rows bank-named; bytes not pulled' },
+  swing:             { source: { status: 'verified-decoded', motions: [15030, 15038, 15042, 15085, 15812],
+                                 clips: ['chair_swing_standing','chair_running','chair_downed','kendo_yes_lock','sledgehammer_top_rope'],
+                                 note: '126 decoded weapon-motion clips in bank; primaries retargeted k26-weapons/; ladder strike 15032 not decoded, kendo 15085 is Yes Lock OMG not standing swing' },
                        interim: { clip: 'light', scrub: true, lean: -0.10 } },
 });
 
@@ -134,8 +144,11 @@ export function weaponPoseFor(state, fighter) {
   }
   if (held && held.state === 'held' && fighter._whSwing) {
     const k = clamp01(1 - fighter._whSwing.t / 0.16);
-    return { kind: 'swing', prop: held.id, clip: 'light', scrub: k, lean: -0.10,
-      handR: null, handL: null }; // prop already hand-parented; body swings
+    const src = sourceClipForSwing(held.id);
+    return { kind: 'swing', prop: held.id,
+      clip: src && _sourceReady.has(src) ? `k26:${src}` : 'light',
+      sourceClip: src, scrub: k, lean: -0.10,
+      handR: null, handL: null }; // prop already hand-parented; body swings SOURCE clip when loaded
   }
   return null;
 }
@@ -148,3 +161,75 @@ export function carriedSeat(fighter, propId) {
   return { x: fighter.root.position.x + face * (g.reach + 0.08),
            z: fighter.root.position.z, gripY: g.y, under: g.under };
 }
+
+/* ---- Real K26 source clips (Dec 28 evening) ----
+   Decoded AnimIT clips from the owner Bannon bank, FK-retargeted to
+   Mixamo wh-anim/1 (docs/WEAPONS-SOURCE-CLIPS-2026-12-28.md).
+   Bind directly; never double-retarget through retargetT3Clips.
+   window = [startFrame,endFrame] at 60fps the swing scrub maps to. */
+export const WEAPON_SOURCE_CLIPS = Object.freeze({
+  chair_swing_standing: { file: 'chair_swing_standing.json', motion: 15030, hash: 'FDC40D01801F8F7A', name: 'Chair Strike vs Standing', frames: 391, fps: 60, window: [15, 215] },
+  chair_running: { file: 'chair_running.json', motion: 15038, hash: '4F60E43F402C1F52', name: 'Running Chair Strike', frames: 136, fps: 60, window: [0, 135] },
+  chair_downed: { file: 'chair_downed.json', motion: 15042, hash: 'D09E0EF6B8FB497B', name: 'Chair Strike vs Downed', frames: 361, fps: 60, window: [0, 360] },
+  kendo_yes_lock: { file: 'kendo_yes_lock.json', motion: 15085, hash: '203D3382FAFCF36A', name: 'Kendo Yes Lock OMG', frames: 619, fps: 60, window: [0, 618], note: 'paired lock, not a standing swing; never slotted as swing' },
+  sledgehammer_top_rope: { file: 'sledgehammer_top_rope.json', motion: 15812, hash: 'C3A45ABB6B97E819', name: 'Sledgehammer Strike vs Top Rope', frames: 123, fps: 60, window: [0, 122] },
+  drag_to_table_lean: { file: 'drag_to_table_lean.json', motion: 843, hash: '4632C95D34F92258', name: 'Drag to Table Lean', frames: 143, fps: 60, window: [0, 143] },
+  rope_climb: { file: 'rope_climb.json', motion: 154, hash: 'ACD3D07531176494', name: 'IYO SKY Rope Climb 2', frames: 130, fps: 60, window: [0, 130], note: 'rope climb, never ladder climb' },
+});
+/* Exact candidate banks for the 9 system interactions (0/9 decoded). */
+export const WEAPON_SYSTEM_BANKS = Object.freeze([
+  'Animation/animbanks/ingame/general_purpose/climb.clips',
+  'Animation/animbanks/ingame/general_purpose/carry.clips',
+  'Animation/animbanks/ingame/general_purpose/nav.clips',
+  'Animation/animbanks/ingame/general_purpose/scripted.clips',
+  'Animation/animbanks/ingame/general_purpose/ring_nav.clips',
+  'Animation/animbanks/ingame/general_purpose/repos.clips',
+  'Animation/animbanks/ingame/general_purpose/new_ingame_folders.clips',
+]);
+export function sourceClipForSwing(propId) {
+  if (propId === 'chair') return 'chair_swing_standing';
+  if (propId === 'sledgehammer') return 'sledgehammer_top_rope';
+  return null; // ladder/table/kendo/bat: no standing-swing source clip decoded; interim labelled, never faked
+}
+const _sourceReady = new Set();
+const _sourceLoading = new Map();
+const _sourceData = new Map();
+/* Register a source clip as fighter.t3actions['k26:<name>'] once its
+   JSON loads (fetch relative to game page, same base as T3 banks).
+   Returns the action key when ready, else null (interim plays). */
+export function ensureWeaponSourceAction(fighter, name, THREE, fetchJson) {
+  const def = WEAPON_SOURCE_CLIPS[name];
+  if (!def || !fighter || !fighter.mixer || !THREE) return null;
+  const key = `k26:${name}`;
+  if (fighter.t3actions && fighter.t3actions[key]) return key;
+  const build = (data) => {
+    const tracks = [], bones = data.bones || [];
+    let n = 0;
+    for (const b of bones) n = Math.max(n, (data.rot_xyzw[b] || []).length);
+    if (!n) return;
+    const times = new Float32Array(n);
+    for (let i = 0; i < n; i++) times[i] = i / (data.fps || 60);
+    for (const b of bones) {
+      const quats = data.rot_xyzw[b]; if (!quats || !quats.length) continue;
+      const values = new Float32Array(n * 4);
+      for (let i = 0; i < n; i++) { const q = quats[Math.min(i, quats.length - 1)];
+        values.set(q, i * 4); }
+      tracks.push(new THREE.QuaternionKeyframeTrack(
+        `${b === 'Chest' ? 'Spine2' : b}.quaternion`, times, values));
+    }
+    const clip = new THREE.AnimationClip(key, n / (data.fps || 60), tracks);
+    clip.userData = { source: 'REAL K26 decoded clip', motion: def.motion, hash: def.hash, window: def.window, fps: def.fps };
+    fighter.t3actions = fighter.t3actions || {};
+    fighter.t3actions[key] = fighter.mixer.clipAction(clip);
+    _sourceReady.add(name);
+  };
+  if (_sourceData.has(name)) { build(_sourceData.get(name)); return key; }
+  if (!_sourceLoading.has(name)) {
+    const get = fetchJson || ((u) => fetch(u).then((r) => r.json()));
+    _sourceLoading.set(name, get(`assets/anim/k26-weapons/${def.file}`)
+      .then((d) => { _sourceData.set(name, d); })
+      .catch(() => { _sourceLoading.delete(name); }));
+  }
+  return null;
+}
+export function weaponSourceReady(name) { return _sourceReady.has(name); }
