@@ -8,3 +8,7 @@ chair in hands, feet plant mat/top rope. In-game swing wiring landed
 same PR; owner eye/device + full-match capture owed. Rope climb is
 never ladder climb; drag is never table setup; system clips 0/9.
 Signed Muse Fringe.
+
+Files: `proof/weapons-source-dec28.mp4`, `proof/weapons-source-dec28-panel.jpg`
+dc79b05a322b50b76e1c0b1a99a939a4a8cbf07d9ba269e0cebc5a0168bbac5d  proof/weapons-source-dec28.mp4
+80cf5bf5816d88a13d2258c8362785f6167d7c48c57bf7a8f851571d0a8ee8ac  proof/weapons-source-dec28-panel.jpg
