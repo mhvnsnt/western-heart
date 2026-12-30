@@ -14,7 +14,8 @@ for (const c of reg.category_map) { assert.ok(c.wh_held && c.t8 && c.unreal && c
 const bust = reg.t8_native_reference.pheonix_dynamic_bone.params_bust;
 assert.equal(bust.airResistance, 9000); assert.equal(bust.goalStrength, 700);
 assert.equal(bust.gravityScale, 0.5); assert.equal(bust.horizontalVelocityLimit, 60);
-assert.ok(reg.existing_systems.some(s => s.path.includes('jiggle.js') && /NO/.test(s.wired)), 'GAP-1 must stay named until wired');
+assert.ok(reg.existing_systems.some(s => s.path.includes('jiggle.js') && /YES Dec30/.test(s.wired)), 'GAP-1 closed Dec 30 wiring');
+assert.match(reg.wired_dec30.chain_inventory, /41\/84/);
 assert.ok(reg.held_vs_missing.missing.some(m => /0/.test(m)), 'missing bytes must stay named');
 assert.equal(reg.closest_done_queue_gaps.length, 5);
 console.log('jiggle-secondary registry OK:', cats.length, 'categories,', reg.existing_systems.length, 'systems audited');

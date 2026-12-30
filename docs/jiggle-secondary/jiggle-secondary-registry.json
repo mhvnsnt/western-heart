@@ -105,7 +105,7 @@
     {
       "path": "game/js/jiggle.js + tools/jiggle/jiggle_chains.json (wh-jiggle-chains-v2)",
       "role": "SFV-pattern soft-tissue spring bones Breast_L/R(+.001)/Butt_L/R/Belly/ThighFat_L/R/Pelvic_L/R(Torch A3 only), intensity natural1.0/doa1.5/omg2.2, MAX_OFFSET 0.06m, Wiggle2 bake path breast stiff_root1400 decay0.88 damp1.1 / glute 1100 decay0.85 damp1.3",
-      "wired": "NO - header states NOT wired into game loop yet; integration.js does not import it. GAP-1.",
+      "wired": "YES Dec30 - integration.js per-fighter JiggleRig auto discovery + squeeze; see WIRED-2026-12-30.md",
       "runtime_params": {
         "breast": {
           "stiffness": 0.45,
@@ -302,5 +302,15 @@
     "4. Squeeze-equivalent design from PR2257 SqueezeBoneAssets class shape (Polaris-Project), fitted to WH XPBD/springbones colliders",
     "5. On PC-copy money word: decode DYB_CH_female_bust + one CL_ + one Squeeze asset exact, calibration table replaces research params",
     "6. Proof video per fighter, owner eye, only then any board move"
-  ]
+  ],
+  "wired_dec30": {
+    "doc": "docs/jiggle-secondary/WIRED-2026-12-30.md",
+    "gap1_jiggle_unwired": "CLOSED - integration.js attaches JiggleRig per fighter root after pose, updates limb->jiggle->springbones, single-driver exclusion",
+    "gap2_softbody": "OPEN named - separate torso system, own lane",
+    "chain_inventory": "game/data/jiggle-chain-inventory-20261230.json 84/84 measured; any secondary 41/84, soft 37/84, hair 8/84, tail 3/84, accessory 4/84, cloth 2/84, no secondary bones 43/84 named",
+    "pattern_tokens": "tail/ear/scarf/earring/hair-variants added to springbones classifyChainBone; soft-tissue patterns in jiggle classifySoftTissueBone",
+    "squeeze": "WH-authored interim squeeze anti-clip in jiggle.js (limb capsules pull travel in); T8 Squeeze bytes 0/7",
+    "t8_content_bytes_held": "0/7",
+    "roster_clean": "20/84 unchanged, owner eye owed"
+  }
 }

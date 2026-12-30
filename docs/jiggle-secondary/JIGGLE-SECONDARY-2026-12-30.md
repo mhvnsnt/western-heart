@@ -20,7 +20,7 @@ Test: `game/tests/jiggle-secondary-registry.test.mjs` (CI executes).
 | `game/js/springbones.js` verlet chains | YES, integration.js autoDiscover+update | chain stiff 0.9/drag 0.35/grav 0.6/hitR 0.06; hair 0.92→0.3, drag 0.3, grav 0.45, substeps 3; cloth 0.95→0.5, drag 0.35, grav 0.6 |
 | `game/js/hair-spring.js` | YES, fighter-depth.js | stiff 0.55, drag 0.28, gravityPower 1.0, wind, substeps 2, head collider r 0.115 |
 | `game/js/cloth-hair.js` + `fx/cloth.js` XPBD | YES, autoAttachCloth whCloth extras | fabrics silk/cotton/denim/leather/cape/hair compliance+damping; LOD sleep 14 m; 900-particle budget |
-| `game/js/jiggle.js` + `tools/jiggle/jiggle_chains.json` | **NO — header says not wired yet (GAP-1)** | breast 0.45/0.35/0.6, butt 0.50/0.40/0.6, belly 0.50/0.45/0.6, thigh 0.60/0.50/0.7, pelvic 0.55/0.40/0.5; intensity 1.0/1.5/2.2; MAX_OFFSET 0.06 m |
+| `game/js/jiggle.js` + `tools/jiggle/jiggle_chains.json` | **WIRED Dec 30 (GAP-1 closed, see WIRED-2026-12-30.md)** | breast 0.45/0.35/0.6, butt 0.50/0.40/0.6, belly 0.50/0.45/0.6, thigh 0.60/0.50/0.7, pelvic 0.55/0.40/0.5; intensity 1.0/1.5/2.2; MAX_OFFSET 0.06 m |
 | `game/js/cape-cloth.js` | tuning only | stiff 0.95→0.50, drag 0.25→0.50 |
 | `game/js/softbody.js` Jolt XPBD torso | **NO import in fight loop (GAP-2)** | volume dent+wobble, after jiggle per its contract |
 | creation-suite `secondary.js` + jiggle-schema | suite only | fat-mass-driven per-area amplitude/frequency/damping/stiffness |
@@ -63,7 +63,7 @@ the decoded `DYB_` asset or side-by-side eye test.
   chain inventory for 84 not in repo.
 - **Bust/soft tissue where rigged**: WH jiggle.js params held, unwired → T8
   `DYB_CH_female_bust` exact params above → AnimDynamics 1–2 joints/side,
-  tight angular limits. Gap: GAP-1 wiring + calibration.
+  tight angular limits. Gap: calibration only (wiring closed Dec 30).
 - **Cloth/skirt/cape**: WH XPBD wired → T8 `CL_` + Squeeze → RigidBody/
   PhysicsAsset. Gap: whCloth tagging coverage unknown; squeeze missing.
 - **Tails/accessories**: WH generic chains only if names match → T8 `DYB_`
@@ -95,3 +95,5 @@ the decoded `DYB_` asset or side-by-side eye test.
 6. Proof video per fighter + owner eye before any board move.
 
 — Muse Fringe
+
+Update Dec 30 wired lane: GAP-1 closed, 84/84 chain inventory landed, tail/accessory tokens + squeeze anti-clip in, proof in proof/jiggle-secondary-dec30/. See WIRED-2026-12-30.md. Clean stays 20/84, T8 bytes 0/7. — Muse Fringe

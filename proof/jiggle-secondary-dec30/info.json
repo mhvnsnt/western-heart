@@ -1,0 +1,133 @@
+[
+ {
+  "id": "star",
+  "soft": [
+   "LeftBreast",
+   "RightBreast",
+   "Belly"
+  ],
+  "families": {
+   "breast": 2,
+   "belly": 1
+  },
+  "springChains": 0,
+  "spring": []
+ },
+ {
+  "id": "tobi",
+  "soft": [
+   "ButtL",
+   "Butt2L",
+   "ButtR",
+   "Butt2R",
+   "BreastL",
+   "Breast2L",
+   "Breast3L",
+   "Breast4L",
+   "BreastR",
+   "Breast2R",
+   "Breast3R",
+   "Breast4R"
+  ],
+  "families": {
+   "butt": 4,
+   "breast": 8
+  },
+  "springChains": 6,
+  "spring": [
+   {
+    "family": "tail",
+    "root": "AC_tail_A",
+    "joints": 1
+   },
+   {
+    "family": "hair",
+    "root": "AC_CB_hair_A",
+    "joints": 4
+   },
+   {
+    "family": "hair",
+    "root": "AC_hair_AL",
+    "joints": 4
+   },
+   {
+    "family": "hair",
+    "root": "AC_hair_AR",
+    "joints": 4
+   },
+   {
+    "family": "accessory",
+    "root": "AC_L_ear_A",
+    "joints": 3
+   },
+   {
+    "family": "accessory",
+    "root": "AC_R_ear_A",
+    "joints": 3
+   }
+  ]
+ },
+ {
+  "id": "mariposa",
+  "soft": [],
+  "families": {},
+  "springChains": 11,
+  "spring": [
+   {
+    "family": "cloth",
+    "root": "sleeve_right_1",
+    "joints": 1
+   },
+   {
+    "family": "cloth",
+    "root": "sleeve_left_3",
+    "joints": 1
+   },
+   {
+    "family": "cloth",
+    "root": "sleeve_left_1",
+    "joints": 2
+   },
+   {
+    "family": "cloth",
+    "root": "scarf_right_1",
+    "joints": 10
+   },
+   {
+    "family": "cloth",
+    "root": "scarf_left_1",
+    "joints": 10
+   },
+   {
+    "family": "accessory",
+    "root": "head_earring_left",
+    "joints": 1
+   },
+   {
+    "family": "accessory",
+    "root": "head_earring_right",
+    "joints": 1
+   },
+   {
+    "family": "hair",
+    "root": "hair_ponytail",
+    "joints": 7
+   },
+   {
+    "family": "hair",
+    "root": "hair_ponytail_2a",
+    "joints": 5
+   },
+   {
+    "family": "hair",
+    "root": "hair_ponytail_3a",
+    "joints": 5
+   },
+   {
+    "family": "hair",
+    "root": "hair_front_right_1",
+    "joints": 2
+   }
+  ]
+ }
+]

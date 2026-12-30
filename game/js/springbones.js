@@ -16,13 +16,43 @@ import * as THREE from 'three';
 
 /* Name patterns that identify jiggle chains on WH rigs.
    GameRig/Blender names first, then common variants. */
+/* Dec 30 2026 (owner: secondary motion everywhere): soft-tissue bones are
+   owned by jiggle.js (single-driver; integration.js passes its claimed set
+   as autoDiscover's exclude). These patterns remain as the fallback when
+   jiggle.js is absent, and now also cover the real authored chain names
+   from the 84-model inventory: hair back/front/root, backhair/sidehair,
+   Tail1-6 / AC_tail_A, ear.L / AC_L_ear_A, scarf, earring. Control bones
+   (MCH-/ORG-/IK/twk/helper) and ForeArm/elbow/finger false positives
+   (the 'ear' inside ForeArm) are never claimed. */
+const CONTROL_BONE = /(^|[-_ ])(mch|org|ik|twk|ctrl|control|helper)([-_ .]|$)|_ik($|[-_ .])|\.twk($|\.)|forearm|elbow|finger|buttcrack/i;
 const CHAIN_PATTERNS = [
-  /breast/i, /bust/i, /mammary/i,
+  /breast/i, /bust/i, /mammary/i, /pectoral/i,
   /butt/i, /glute/i, /hip_jiggle/i,
   /belly/i, /stomach_jiggle/i,
-  /thigh_jiggle/i, /ponytail/i, /hair_jiggle/i,
+  /thigh_jiggle/i, /ponytail/i, /hair/i, /braid/i, /dread/i,
+  /(^|[-_ ])tail\d*($|[-_ .])|_tail_/i,
+  /(^|[-_ ])ear($|[-_ .])|_ear_/i, /earring/i,
+  /scarf/i, /cape/i, /cloak/i, /robe/i, /coat/i, /skirt/i,
+  /strap/i, /tassel/i, /ribbon/i, /sleeve/i,
+  /wing($|[-_ .])/i, /horn/i, /antenna/i, /tentacle/i, /pendant/i, /necklace/i,
   /jiggle/i,
 ];
+
+/** Secondary-motion family for a bone name, or null. Exported for the
+    chain inventory + tests (one source of truth for discovery). */
+export function classifyChainBone(name) {
+  if (!name || CONTROL_BONE.test(name)) return null;
+  const n = name.toLowerCase();
+  if (/breast|bust|mammary|pectoral/.test(n)) return 'mammary';
+  if (/butt|glute/.test(n) && !/root/.test(n)) return 'glutes';
+  if (/belly|stomach/.test(n)) return 'belly';
+  if (/hair|ponytail|braid|dread/.test(n)) return 'hair';
+  if (/(^|[-_ ])tail\d*($|[-_ .])|_tail_/.test(n)) return 'tail';
+  if (/scarf|cape|cloak|robe|coat|skirt|strap|tassel|ribbon|sleeve/.test(n)) return 'cloth';
+  if (/(^|[-_ ])ear($|[-_ .])|_ear_|ear[lr]$|earring|wing($|[-_ .])|horn|antenna|tentacle|pendant|necklace/.test(n)) return 'accessory';
+  if (/jiggle/.test(n)) return 'generic';
+  return null;
+}
 
 export class SpringChain {
   constructor(bones, opts = {}) {
@@ -186,6 +216,8 @@ export class SpringChain {
 const FAMILY = {
   hair: { stiffness: 0.92, stiffnessTip: 0.3, dragForce: 0.3, gravityPower: 0.45, hitRadius: 0.012, substeps: 3 },
   cloth: { stiffness: 0.95, stiffnessTip: 0.5, dragForce: 0.35, gravityPower: 0.6, hitRadius: 0.02, substeps: 3 },
+  tail: { stiffness: 0.85, stiffnessTip: 0.35, dragForce: 0.3, gravityPower: 0.5, hitRadius: 0.015, substeps: 3 },
+  accessory: { stiffness: 0.88, stiffnessTip: 0.4, dragForce: 0.3, gravityPower: 0.5, hitRadius: 0.012, substeps: 3 },
 };
 
 const _bone = (root, n) => {
@@ -227,18 +259,20 @@ export class WHSpringBones {
       Returns the number of chains found. */
   autoDiscover(root, opts = {}) {
     let colliders = null;
+    const exclude = opts.exclude || null;   // Set of bones owned by jiggle.js
     const bones = [];
-    root.traverse((o) => { if (o.isBone) bones.push(o); });
+    root.traverse((o) => { if (o.isBone && !(exclude && exclude.has(o))) bones.push(o); });
     const byName = new Map(bones.map((b) => [b.name, b]));
     const used = new Set();
     let found = 0;
     for (const b of bones) {
       if (used.has(b.name)) continue;
-      if (!CHAIN_PATTERNS.some((re) => re.test(b.name))) continue;
+      if (!classifyChainBone(b.name)) continue;
       // Walk up to the chain root: highest ancestor that also matches.
       let chainRoot = b;
       while (chainRoot.parent && chainRoot.parent.isBone &&
-             CHAIN_PATTERNS.some((re) => re.test(chainRoot.parent.name)) &&
+             classifyChainBone(chainRoot.parent.name) &&
+             !(exclude && exclude.has(chainRoot.parent)) &&
              !used.has(chainRoot.parent.name)) {
         chainRoot = chainRoot.parent;
       }
@@ -249,7 +283,8 @@ export class WHSpringBones {
       for (;;) {
         const kids = cur.children.filter(
           (c) => c.isBone && !used.has(c.name) &&
-                 CHAIN_PATTERNS.some((re) => re.test(c.name)));
+                 !(exclude && exclude.has(c)) &&
+                 classifyChainBone(c.name));
         if (!kids.length) break;
         // Prefer the child whose name continues the chain (e.g. .01, _mid).
         kids.sort((a, c2) => a.name.length - c2.name.length);
@@ -258,23 +293,23 @@ export class WHSpringBones {
         used.add(cur.name);
       }
       if (chain.length >= 1) {
-        const fam = /breast|bust|mammary/i.test(chainRoot.name) ? 'mammary'
-          : /butt|glute/i.test(chainRoot.name) ? 'glutes'
-          : /belly|stomach/i.test(chainRoot.name) ? 'belly'
-          : /hair|ponytail/i.test(chainRoot.name) ? 'hair'
-          : /cape|cloak|robe|coat|skirt|strap|tassel/i.test(chainRoot.name) ? 'cloth' : 'generic';
+        const fam = classifyChainBone(chainRoot.name) || 'generic';
         const preset = Object.assign({}, FAMILY[fam] || {}, (opts.presets && opts.presets[fam]) || {});
-        const body = (fam === 'hair' || fam === 'cloth') ? (colliders || (colliders = bodyColliders(root))) : [];
-        this.chains.push(new SpringChain(chain, {
+        const collideFams = ['hair', 'cloth', 'tail', 'accessory'];
+        const body = collideFams.includes(fam) ? (colliders || (colliders = bodyColliders(root))) : [];
+        const solver = new SpringChain(chain, {
           stiffness: preset.stiffness ?? 0.9,
           stiffnessTip: preset.stiffnessTip,
           dragForce: preset.dragForce ?? 0.35,
           gravityPower: preset.gravityPower ?? (fam === 'hair' ? 0.35 : 0.6),
           hitRadius: preset.hitRadius ?? 0.06,
           substeps: preset.substeps,
-          colliders: fam === 'cloth' ? body : body.filter((c) => !c.leg),
+          colliders: (fam === 'cloth' || fam === 'tail') ? body : body.filter((c) => !c.leg),
           scale: (opts.scale ?? 1) * this.globalScale,
-        }));
+        });
+        solver.root = root;
+        solver.family = fam;
+        this.chains.push(solver);
         found++;
       }
     }
@@ -288,6 +323,14 @@ export class WHSpringBones {
     const chain = new SpringChain(bones, opts);
     this.chains.push(chain);
     return chain;
+  }
+
+  /** Drop every chain attached under a fighter root (swap/dispose,
+      so chains never accumulate across respawns). Returns count. */
+  removeChainsForRoot(root) {
+    const before = this.chains.length;
+    this.chains = this.chains.filter((c) => c.root !== root);
+    return before - this.chains.length;
   }
 
   update(dt, time) {
