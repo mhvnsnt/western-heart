@@ -34,6 +34,8 @@ Note: `docs/team/TASKBOARD.md` already exists in this repo. This root `BOARD.md`
 
 | 2026-12-22 | Muse lane 2 wall-break + menu-touch (owner yes 10:23 CST) | `game/js/{fight-camera-math,scene,game,stagebreaks,main,menu-flow-t7}.js`, `test/wall-break-occlusion.test.mjs`, `test/e2e/menu-touch.e2e.mjs`, smooth proof re-capture, board items 2/5/6, `AGENT_COMMS.md` | Wall-break debris occlusion fix + menu-touch flow/rematch timeouts fix, tests green, smooth proof past the break | Done: PR #1975 merged main 0f9687d9 + follow-up PR #1977 (occlusion fade, proof, board/comms); menu-touch PASS, smooth proof past breach; 0 deletions |
 
+| 2026-12-30 | Muse Fringe (jiggle/secondary lane A) | `game/js/{jiggle,springbones,integration}.js`, `game/data/jiggle-chain-inventory-20261230.json`, `tools/jiggle/chain-inventory.mjs`, `test/jiggle-secondary-wire.test.mjs`, `docs/jiggle-secondary/`, `proof/jiggle-secondary-dec30/`, board/comms | Wire jiggle/secondary everywhere (single-driver, squeeze, tail/accessory tokens, 84-model inventory) on PR #2259 stack | See PR; clean 20/84 unmoved, T8 bytes 0/7, owner eye owed |
+
 ## Standing ownership (from `HANDOFF.md`, until triage says otherwise)
 
 | Area | Owner / state | Note |

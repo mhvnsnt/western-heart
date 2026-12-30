@@ -1,0 +1,316 @@
+{
+  "schema": "wh-jiggle-secondary-registry-v1",
+  "signed": "Muse Fringe",
+  "date": "2026-12-30",
+  "repo": "mhvnsnt/western-heart",
+  "audited_main": "8f484cd250617e4c45210f624121f44cf523317b",
+  "audit_method": "GitHub API plain-text contents + recursive tree only; no checkout code executed locally (execution-risk gate); CI is execution proof",
+  "owner_order_dec30": "Unreal jiggle physics solved route + Tekken 8 jiggle physics pulled/wired to models everywhere, correct industry-standard mod tools, no rush/shortcuts, models perfected, animations everything done",
+  "roster_clean": "20/84 (unchanged by this lane; moves only on re-gate + owner eye)",
+  "t8_content_bytes_held": "0/7 classes (PR #2257 registry: meshes/clips/arenas/audio/physics/anim/niagara = 0); readable owned PC T8 copy is the single door, owner money word owed",
+  "existing_systems": [
+    {
+      "path": "game/js/springbones.js",
+      "role": "verlet spring chains, VRM-compatible params, CHAIN_PATTERNS breast/bust/mammary/butt/glute/hip_jiggle/belly/thigh_jiggle/ponytail/hair_jiggle/jiggle",
+      "wired": "YES - game/js/integration.js lazy-loads WHSpringBones, autoDiscover(root) per spawned fighter, update(dt) in loop",
+      "defaults": {
+        "chain": {
+          "stiffness": 0.9,
+          "dragForce": 0.35,
+          "gravityPower": 0.6,
+          "hitRadius": 0.06
+        },
+        "hair_preset": {
+          "stiffness": 0.92,
+          "stiffnessTip": 0.3,
+          "dragForce": 0.3,
+          "gravityPower": 0.45,
+          "hitRadius": 0.012,
+          "substeps": 3
+        },
+        "cloth_preset": {
+          "stiffness": 0.95,
+          "stiffnessTip": 0.5,
+          "dragForce": 0.35,
+          "gravityPower": 0.6,
+          "hitRadius": 0.02,
+          "substeps": 3
+        },
+        "colliders": "analytic body spheres/capsules for hair/cloth families"
+      }
+    },
+    {
+      "path": "game/js/hair-spring.js",
+      "role": "generic spring-bone hair driver, discovery by name (hair/SWG_/DAZ sections) or weighted-under-head evidence, face blocklist",
+      "wired": "YES - game/js/fighter-depth.js attachHairPhysics per fighter",
+      "defaults": {
+        "stiffness": 0.55,
+        "drag": 0.28,
+        "gravityPower": 1.0,
+        "gravity": [
+          0,
+          -9.8,
+          0
+        ],
+        "windScale": 1.0,
+        "substeps": 2,
+        "head_collider_radius": 0.115
+      }
+    },
+    {
+      "path": "game/js/cloth-hair.js + game/js/fx/cloth.js",
+      "role": "XPBD cloth/hair sheets+chains, compliance fabrics, graph-colored Gauss-Seidel, analytic colliders, LOD sleep 14m",
+      "wired": "YES - fighter-depth.js autoAttachCloth(p1/p2) via glTF extras whCloth",
+      "defaults": {
+        "fabrics": {
+          "silk": {
+            "bendCompliance": 0.6,
+            "damping": 0.995,
+            "density": 0.1
+          },
+          "cotton": {
+            "bendCompliance": 0.3,
+            "damping": 0.99,
+            "density": 0.15
+          },
+          "denim": {
+            "bendCompliance": 0.12,
+            "damping": 0.985,
+            "density": 0.3
+          },
+          "leather": {
+            "bendCompliance": 0.04,
+            "damping": 0.98,
+            "density": 0.6
+          },
+          "cape": {
+            "bendCompliance": 0.18,
+            "damping": 0.99,
+            "density": 0.2
+          },
+          "hair": {
+            "bendCompliance": 0.02,
+            "damping": 0.985,
+            "density": 0.05
+          }
+        },
+        "quality_substeps": {
+          "low": 4,
+          "medium": 8,
+          "high": 12
+        },
+        "particle_budget_per_system": 900
+      }
+    },
+    {
+      "path": "game/js/jiggle.js + tools/jiggle/jiggle_chains.json (wh-jiggle-chains-v2)",
+      "role": "SFV-pattern soft-tissue spring bones Breast_L/R(+.001)/Butt_L/R/Belly/ThighFat_L/R/Pelvic_L/R(Torch A3 only), intensity natural1.0/doa1.5/omg2.2, MAX_OFFSET 0.06m, Wiggle2 bake path breast stiff_root1400 decay0.88 damp1.1 / glute 1100 decay0.85 damp1.3",
+      "wired": "YES Dec30 - integration.js per-fighter JiggleRig auto discovery + squeeze; see WIRED-2026-12-30.md",
+      "runtime_params": {
+        "breast": {
+          "stiffness": 0.45,
+          "damping": 0.35,
+          "gravityScale": 0.6
+        },
+        "butt": {
+          "stiffness": 0.5,
+          "damping": 0.4,
+          "gravityScale": 0.6
+        },
+        "belly": {
+          "stiffness": 0.5,
+          "damping": 0.45,
+          "gravityScale": 0.6
+        },
+        "thigh": {
+          "stiffness": 0.6,
+          "damping": 0.5,
+          "gravityScale": 0.7
+        },
+        "pelvic": {
+          "stiffness": 0.55,
+          "damping": 0.4,
+          "gravityScale": 0.5
+        }
+      },
+      "stale_note": "jiggle_chains.json calls Tekken the negative example (no jiggle bones) - SUPERSEDED Dec30: T8 native PheonixDynamicBone DYB_ exists (below); update that note when wiring, do not delete history"
+    },
+    {
+      "path": "game/js/cape-cloth.js",
+      "role": "cape chain tuning stiffness 0.95->0.50 root->hem, drag 0.25->0.50, gravityPower0.6, hitRadius0.06, torso sphere",
+      "wired": "PARTIAL - tuning consumed via springbones cloth preset values; module itself not imported by integration/fighter-depth (plain-text grep)"
+    },
+    {
+      "path": "game/js/softbody.js",
+      "role": "Jolt XPBD volumetric torso/belly soft body, hit dent+wobble, local space, no collision",
+      "wired": "NO import found in integration.js/fighter-depth.js plain-text grep. GAP-2 (wire after jiggle.js, per its own contract order)"
+    },
+    {
+      "path": "packages/creation-suite/src/secondary.js + customization/creation-suite-ui/data/jiggle-schema.json (wh-jiggle-profile-v1)",
+      "role": "creation-suite generated cs_jiggle_* spring bones from measured girth, fat-mass-driven amplitude/frequency/damping/stiffness per area (hips/glutes/thighs/pecs/mammary/belly/arms/calves)",
+      "wired": "Creation suite only, not fight loop; schema note says real spring-bone params filled by jiggle lane - this registry is that fill map"
+    },
+    {
+      "path": "game/js/hair-strands.js, game/tests/cloth-xpbd.test.mjs, game/js/hair-spring.test.mjs, game/js/hair-strands.test.mjs",
+      "role": "strand layer + existing tests (names from tree; not executed locally)"
+    }
+  ],
+  "t8_native_reference": {
+    "source": "Dec30 research + PR #2257 predone registry (polaris-project, customization-ip systems)",
+    "pheonix_dynamic_bone": {
+      "asset_prefix": "DYB_",
+      "example": "DYB_CH_female_bust",
+      "bones": [
+        "SWG_L_Bust",
+        "SWG_R_Bust"
+      ],
+      "params_bust": {
+        "airResistance": 9000,
+        "goalStrength": 700,
+        "gravityScale": 0.5,
+        "fakeFrictionRateBust": 0.4,
+        "goalStrengthCoefBust": 0.2,
+        "horizontalVelocityLimit": 60,
+        "angle_limits": "per-asset, exact values only from decoded DYB_ asset - 0 bytes held"
+      },
+      "spelling_note": "Pheonix is Bandai Namco's own spelling in asset/class names; keep exact for search"
+    },
+    "catwalk_cloth": {
+      "asset_prefix": "CL_",
+      "role": "cloth collision/sim for skirts/cape/coat items, in Content/Character/Item/Base_Character_Item/cf0/ (female common) per PR2257"
+    },
+    "squeeze_bone_assets": {
+      "role": "anti-clip: squeeze bones pull garment/soft vertices in when limbs/body would penetrate; Polaris Project carries the class stock UE lacks"
+    },
+    "modder_workaround": {
+      "route": "RigidBody/AnimDynamics in Polaris Project ABP via CopyPoseFromMesh/SetLeaderPoseComponent, cloth first",
+      "when": "custom item bones not covered by native DYB_/CL_ assets"
+    },
+    "tools": {
+      "extract": "retoc v0.1.5 / repak v0.2.3 (pinned PR2257)",
+      "explore": "FModel + CUE4Parse + T8_mapping_01_28_2026.usmap",
+      "edit": "UAssetGUI/UAssetAPI v1.1.0 JSON round-trip",
+      "project": "peek6/koenjicode Polaris-Project (open fallback); ModdingZaibatsu custom UE5 Discord/Drive-gated"
+    }
+  },
+  "unreal_solved_reference": {
+    "anim_dynamics": {
+      "use": "cheap chains (hair, tails, accessories, bust where no true collision needed)",
+      "facts": [
+        "box approximation per joint",
+        "chain setup root->tip",
+        "local joint offset REQUIRED or chain collapses/jitters",
+        "angular limits per joint",
+        "spherical/planar pseudo-collision only",
+        "NO true mesh collision"
+      ]
+    },
+    "rigid_body_physics_asset": {
+      "use": "collision chains (skirt/cape vs legs, hair vs shoulders where contact must read)",
+      "facts": [
+        "PhysicsAsset bodies+constraints, angular limits, real collision vs body capsules",
+        "heavier; budget per fighter, LOD/sleep at distance like WH cloth LOD 14m"
+      ]
+    },
+    "spring_controller": {
+      "verdict": "AVOID - inverted/jittery in solved-route research; WH verlet springbones already cover this role better"
+    }
+  },
+  "category_map": [
+    {
+      "category": "hair_long_ponytail_bangs",
+      "wh_held": "hair-spring.js (wired) + springbones hair preset + XPBD hair fabric",
+      "t8": "DYB_ hair swing bones (SWG_ chains) + SqueezeBoneAssets anti-clip vs shoulders/chest",
+      "unreal": "AnimDynamics chain, local joint offset, angular limits, spherical pseudo-colliders head/shoulders; RigidBody only for hero long hair contact shots",
+      "gap": "per-model chain inventory (which of 84 carry hair chains vs rigid hair) not in repo registry - inventory from GLB skeletons owed, no model claimed"
+    },
+    {
+      "category": "bust_soft_tissue_where_rigged",
+      "wh_held": "jiggle.js breast/butt/belly/thigh/pelvic params + creation-suite schema/secondary.js; springbones patterns catch breast/butt/belly chains if present on rig",
+      "t8": "DYB_CH_female_bust SWG_L/R_Bust exact params above; goalStrengthCoefBust/fakeFrictionRateBust are bust-specific, not generic",
+      "unreal": "AnimDynamics 1-2 joint chain per side, tight angular limits, planar pseudo-collision chest; never Spring Controller",
+      "gap": "GAP-1 jiggle.js unwired in fight loop; WH 0-1 params are NOT unit-equivalent to DYB airResistance9000/goalStrength700 - calibration table owed from decoded DYB_ (0 bytes) or side-by-side eye test, never invented conversion"
+    },
+    {
+      "category": "cloth_skirt_cape_coat",
+      "wh_held": "XPBD cloth-hair/fx-cloth (wired, whCloth extras) + cape-cloth tuning + springbones cloth preset",
+      "t8": "CatwalkCloth CL_ collision + SqueezeBoneAssets anti-clip (skirt vs thighs is the canonical squeeze case)",
+      "unreal": "RigidBody+PhysicsAsset for skirt/cape collision chains; AnimDynamics only for straps/ties",
+      "gap": "whCloth tagging coverage per attire unknown from plain text; squeeze-equivalent (garment pull-in on limb penetration) has no WH module - named missing system"
+    },
+    {
+      "category": "tails_accessories_straps",
+      "wh_held": "springbones generic chains if bone names match patterns; no tail/accessory pattern in CHAIN_PATTERNS",
+      "t8": "DYB_ accessory swing bones; modder RigidBody/AnimDynamics ABP workaround for custom items",
+      "unreal": "AnimDynamics chain, box approx, angular limits",
+      "gap": "CHAIN_PATTERNS lacks tail/ear/strap/accessory tokens - pattern extension + per-model inventory owed before any claim"
+    }
+  ],
+  "closest_done_queue_gaps": [
+    {
+      "fighter": "Ryusan",
+      "state": "sole fail knee-back gate guard fixed PR2258, model owner-approved perfect untouched",
+      "secondary_gap": "inventory his rig chains (hair/cloth/accessory) read-only; male family = butt chain only in jiggle.js; do not touch approved model, secondary wiring only after re-gate + owner eye"
+    },
+    {
+      "fighter": "Rin",
+      "state": "clip binding fixed PR2258; gate model rin-body-v2 owner-rejected, approved combined base chunked/unwired",
+      "secondary_gap": "Blender lowercase bone names will not match CHAIN_PATTERNS/hair discovery reliably; secondary inventory must run on approved base once wired, not on rejected gate model"
+    },
+    {
+      "fighter": "Burger",
+      "state": "crush 3.6-4.1% + ankle + shin real source-rig defect",
+      "secondary_gap": "source-rig fix FIRST; secondary motion on a compressed/twisted shin would mask defect - no jiggle work until rig clean"
+    },
+    {
+      "fighter": "Megami",
+      "state": "walkFwd gate fix PR2258, stance/light leg fails remain",
+      "secondary_gap": "female chains breast/butt/belly + hair expected; verify bones exist on her rig (inventory), wire jiggle.js family female, eye-check vs DYB bust reference params"
+    },
+    {
+      "fighter": "14 ankle near-miss (tou,gyou,chatur,baek-master-white,bannon,bf-hall-nighter,bf-pablo,bf-wreck-patterson,kai,zui,kingtyrant,awapop,star,silvertongue)",
+      "state": "twist/roll decomposition PR2258, candidates only",
+      "secondary_gap": "secondary motion does not move ankle gate; run chain inventory alongside re-gate so each fighter's hair/cloth/soft-tissue status is named in same pass, no percentage claim from secondary"
+    }
+  ],
+  "held_vs_missing": {
+    "held": [
+      "WH verlet springbones wired",
+      "hair-spring wired",
+      "XPBD cloth wired",
+      "jiggle.js+chains params (unwired)",
+      "creation-suite secondary+schema",
+      "cape tuning",
+      "softbody module (unwired)",
+      "T8 tools pinned PR2257 (retoc/repak/FModel/usmap/UAssetGUI/Polaris-Project route)"
+    ],
+    "missing": [
+      "T8 DYB_/CL_/SqueezeBoneAsset decoded bytes: 0 (PC copy money word)",
+      "jiggle.js fight-loop wiring",
+      "softbody fight-loop wiring",
+      "squeeze anti-clip equivalent module",
+      "tail/accessory chain patterns",
+      "per-model (84) secondary chain inventory",
+      "WH<->DYB param calibration (needs decoded asset or eye test)",
+      "owner eye on any secondary-motion proof video"
+    ]
+  },
+  "next_in_order": [
+    "1. Wire jiggle.js into integration.js after animation pose, before springbones update (its own contract), family from rig spec, intensity natural default",
+    "2. Per-model chain inventory script output for closest queue first (Ryusan,Rin approved base,Megami,14 ankle,Burger after rig fix) - names only, no model edits",
+    "3. CHAIN_PATTERNS tail/accessory tokens + tests",
+    "4. Squeeze-equivalent design from PR2257 SqueezeBoneAssets class shape (Polaris-Project), fitted to WH XPBD/springbones colliders",
+    "5. On PC-copy money word: decode DYB_CH_female_bust + one CL_ + one Squeeze asset exact, calibration table replaces research params",
+    "6. Proof video per fighter, owner eye, only then any board move"
+  ],
+  "wired_dec30": {
+    "doc": "docs/jiggle-secondary/WIRED-2026-12-30.md",
+    "gap1_jiggle_unwired": "CLOSED - integration.js attaches JiggleRig per fighter root after pose, updates limb->jiggle->springbones, single-driver exclusion",
+    "gap2_softbody": "OPEN named - separate torso system, own lane",
+    "chain_inventory": "game/data/jiggle-chain-inventory-20261230.json 84/84 measured; any secondary 41/84, soft 37/84, hair 8/84, tail 3/84, accessory 4/84, cloth 2/84, no secondary bones 43/84 named",
+    "pattern_tokens": "tail/ear/scarf/earring/hair-variants added to springbones classifyChainBone; soft-tissue patterns in jiggle classifySoftTissueBone",
+    "squeeze": "WH-authored interim squeeze anti-clip in jiggle.js (limb capsules pull travel in); T8 Squeeze bytes 0/7",
+    "t8_content_bytes_held": "0/7",
+    "roster_clean": "20/84 unchanged, owner eye owed"
+  }
+}

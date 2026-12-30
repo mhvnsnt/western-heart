@@ -1,55 +1,58 @@
 /* ============================================================
-   WESTERN HEART — Jiggle (runtime spring-bone solver)
+   WESTERN HEART — Jiggle (runtime soft-tissue spring solver)
 
-   Implements the SFV spring-bone pattern per the DOA/SF/Tekken teardown
-   research (~/workspace/jiggle-face-hands-teardown.md):
-     - extra jiggle joints in the game skeleton (Breast_L/R, Butt_L/R,
-       Belly, optional ThighFat_L/R), parented to Spine2/Hips/Spine1
-     - per-frame spring integration on those joints (stiffness, damping,
-       gravity scale), tuned per region
-     - user-tunable intensity presets (DOA5's Natural/DOA/OMG idea)
+   WIRED 2026-12-30 (owner order: jiggle/secondary everywhere,
+   industry-standard, no shortcuts) — game/js/integration.js
+   attaches one JiggleRig per spawned fighter after the pose is
+   applied and updates it every frame BEFORE springbones.js, so
+   hair/cloth/tail chains collide against the settled body.
+   Single-driver ownership (Unreal AnimDynamics / Tekken 8
+   PheonixDynamicBone DYB_ shape): this module owns soft-tissue
+   bones (breast/bust, butt/glute, belly, thigh-fat, pelvic);
+   springbones.js owns hair/cloth/tail/accessory chains and is
+   handed the claimed-bone set so no bone is ever double-driven.
 
-   Canonical data lives in tools/jiggle/jiggle_chains.json (schema
-   wh-jiggle-chains-v2): CHAIN_DEFAULTS below mirrors its runtime_params
-   per chain; regenerate from the JSON if the standard changes.
-   Families: female -> [breast, butt, belly]; male -> [butt];
-   male_fat -> [butt, belly]. Camel-toe (Pelvic_L/R) is per-character
-   (Torch A3 reference piece) — pass explicit chains to enable it.
+   Discovery is by bone-name pattern, not one exact name list:
+   the Dec 30 roster inventory (game/data/
+   jiggle-chain-inventory-20261230.json, 84/84 default models
+   measured from GLB skeleton headers) found the authored names
+   are LeftBreast/RightBreast, Breast.L/R (+Breast2-4 chains),
+   lBreast/rBreast, DEF-breast.*, Butt.L/R, DEF-butt.*, Belly,
+   DEF-belly — the old exact list (Breast_L, Butt_L, ...) matched
+   2/84 models (Belly only) and would have wired a no-op.
+   Control bones (MCH-/ORG-/IK/twk/helper/root anchors) are
+   never claimed. Pectoral satellites are claimed only when the
+   rig has no breast bone (Megami lBreast + pectoral.L would
+   otherwise double-drive one mass).
 
-   INTEGRATION CONTRACT (for the game lane — this module is NOT wired
-   into the game loop yet):
-     1. After loading a fighter's SkinnedMesh: 
-          const jig = JiggleRig.fromMesh(skinnedMesh, 'female');
-        (family from the character's rig spec; intensity via
-         jig.setIntensity('natural' | 'doa' | 'omg'))
-     2. Every frame, AFTER the animation/moveset pose is applied and
-        BEFORE render:
-          jig.update(dt);
-     3. On fighter swap / dispose: jig.dispose() restores rest pose.
+   Squeeze anti-clip (Tekken 8 SqueezeBoneAssets equivalent,
+   WH-authored interim — T8 content bytes held 0/7, exact DYB/
+   Squeeze decode waits on the readable PC copy): when a limb
+   capsule (upper arm / forearm / thigh of the same fighter)
+   penetrates the soft-tissue travel volume, the spring offset
+   is pulled in toward the body instead of clipping through the
+   limb. Pull-in only ever shrinks travel; it never pushes out.
 
-   Solver: per chain root, a spring on the offset vector in the parent's
-   local space, excited by parent acceleration (the standard spring-bone
-   formulation: acc = -k*offset - c*vel + parentAccel*coupling - g*scale).
-   The offset becomes a small rotation of the jiggle bone around its rest
-   direction. Stable for any dt via substeps (max 1/30 s each).
+   Canonical params mirror tools/jiggle/jiggle_chains.json
+   runtime_params. WH 0-1 params are NOT unit-equivalent to T8
+   DYB airResistance/goalStrength; no invented conversion —
+   calibration comes from the decoded DYB_ asset or owner eye.
+   Intensity presets natural/doa/omg (DOA5 idea), natural default.
    ============================================================ */
 import * as THREE from 'three';
 
 // Mirrors tools/jiggle/jiggle_chains.json runtime_params + intensity_presets.
-// [stiffness, damping, gravityScale] per chain id.
 const CHAIN_DEFAULTS = {
-  breast: { bones: ['Breast_L', 'Breast_L.001', 'Breast_R', 'Breast_R.001'],
-            stiffness: 0.45, damping: 0.35, gravityScale: 0.6 },
-  butt:   { bones: ['Butt_L', 'Butt_R'],
-            stiffness: 0.50, damping: 0.40, gravityScale: 0.6 },
-  belly:  { bones: ['Belly'],
-            stiffness: 0.50, damping: 0.45, gravityScale: 0.6 },
-  thigh:  { bones: ['ThighFat_L', 'ThighFat_R'],
-            stiffness: 0.60, damping: 0.50, gravityScale: 0.7 },
-  pelvic: { bones: ['Pelvic_L', 'Pelvic_R'],   // Torch A3 only
-            stiffness: 0.55, damping: 0.40, gravityScale: 0.5 },
+  breast: { stiffness: 0.45, damping: 0.35, gravityScale: 0.6 },
+  butt:   { stiffness: 0.50, damping: 0.40, gravityScale: 0.6 },
+  belly:  { stiffness: 0.50, damping: 0.45, gravityScale: 0.6 },
+  thigh:  { stiffness: 0.60, damping: 0.50, gravityScale: 0.7 },
+  pelvic: { stiffness: 0.55, damping: 0.40, gravityScale: 0.5 },
 };
 const FAMILIES = {
+  // 'auto' (default): every soft-tissue chain the rig actually has.
+  // Pelvic stays opt-in per character (Torch A3 reference piece).
+  auto:     ['breast', 'butt', 'belly', 'thigh'],
   female:   ['breast', 'butt', 'belly'],
   male:     ['butt'],
   male_fat: ['butt', 'belly'],
@@ -57,31 +60,88 @@ const FAMILIES = {
 const INTENSITY = { natural: 1.0, doa: 1.5, omg: 2.2 };
 const MAX_OFFSET = 0.06;   // meters — hard clamp on spring travel
 
+const CONTROL_BONE = /(^|[-_ ])(mch|org|ik|twk|ctrl|control|helper)([-_ .]|$)|_ik($|[-_ .])|\.twk($|\.)|buttcrack|forearm|\(drv\)/i;
+
+/** Soft-tissue family for a bone name, or null. Exported for the
+    chain inventory + tests so discovery has one source of truth. */
+export function classifySoftTissueBone(name) {
+  if (!name || CONTROL_BONE.test(name)) return null;
+  const n = name.toLowerCase();
+  if (/breast|bust|mammary/.test(n)) return 'breast';
+  if (/pectoral/.test(n)) return 'pectoral';
+  if (/(butt|glute)/.test(n) && !/root/.test(n)) return 'butt';
+  if (/belly|stomach/.test(n)) return 'belly';
+  if (/thigh_?fat|thigh jiggle/.test(n)) return 'thigh';
+  if (/pelvic/.test(n)) return 'pelvic';
+  return null;
+}
+
+/** Squeeze pull-in factor in [0,1]: 1 = full travel, 0 = fully
+    pulled in. tip = world position the soft tissue wants to
+    occupy; capsules = [{a, b, r}] world limb capsules. Penetration
+    depth is measured against capsule radius + tissue radius. */
+export function squeezeFactor(tip, capsules, tissueRadius = 0.03) {
+  let factor = 1;
+  for (const c of capsules) {
+    const ab = c.b.clone().sub(c.a);
+    const L = ab.lengthSq();
+    const u = L > 1e-12 ? Math.min(1, Math.max(0, tip.clone().sub(c.a).dot(ab) / L)) : 0;
+    const q = c.a.clone().addScaledVector(ab, u);
+    const dist = tip.distanceTo(q);
+    const min = c.r + tissueRadius;
+    if (dist < min) factor = Math.min(factor, Math.max(0, dist / min));
+  }
+  return factor;
+}
+
+/** Limb capsules of the same fighter for squeeze anti-clip,
+    sized by skeleton height (Hips->Head x 2.9, same convention
+    as springbones bodyColliders). */
+export function limbCapsules(root) {
+  const byName = new Map();
+  root.traverse((o) => { if (o.isBone) byName.set(o.name.split(':').pop(), o); });
+  const hips = byName.get('Hips'), head = byName.get('Head');
+  if (!hips || !head) return [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
+  hips.getWorldPosition(a); head.getWorldPosition(b);
+  const H = a.distanceTo(b) * 2.9;
+  const out = [];
+  const add = (from, to, radius) => {
+    const f = byName.get(from), t = byName.get(to);
+    if (f && t) out.push({ from: f, to: t, radius });
+  };
+  for (const s of ['Left', 'Right']) {
+    add(s + 'Arm', s + 'ForeArm', 0.040 * H);
+    add(s + 'ForeArm', s + 'Hand', 0.032 * H);
+    add(s + 'UpLeg', s + 'Leg', 0.060 * H);
+  }
+  return out;
+}
+
 class SpringChain {
-  constructor(bone, params) {
+  constructor(bone, family, params) {
     this.bone = bone;
+    this.family = family;
     this.params = params;
-    this.restDir = new THREE.Vector3();
-    bone.getWorldPosition(this.restDir);          // filled on first update
     this.offset = new THREE.Vector3();            // parent-local offset
     this.vel = new THREE.Vector3();
     this.prevParentPos = new THREE.Vector3();
     this.parentVel = new THREE.Vector3();
     this.parentAccel = new THREE.Vector3();
     this.init = false;
-    // rest orientation, so dispose() can restore exactly
+    this.squeeze = 1;                              // last squeeze factor (proof/tests)
     this.restQuat = bone.quaternion.clone();
     this.restPos = bone.position.clone();
   }
-  update(dt, intensity) {
+  update(dt, intensity, capsules) {
     const bone = this.bone;
     const parent = bone.parent;
+    if (!parent) return;
     const p = this.params;
-    const k = p.stiffness * 90.0;                 // -> rad/s^2-ish spring
+    const k = p.stiffness * 90.0;
     const c = p.damping * 6.0;
     const g = p.gravityScale * 2.2 * intensity;
 
-    // parent world position -> accel (finite difference)
     const pw = new THREE.Vector3();
     parent.getWorldPosition(pw);
     if (!this.init) { this.prevParentPos.copy(pw); this.init = true; }
@@ -89,23 +149,43 @@ class SpringChain {
     const pa = pv.clone().sub(this.parentVel).divideScalar(Math.max(dt, 1e-4));
     this.parentVel.copy(pv);
     this.prevParentPos.copy(pw);
-    // smooth the accel so mocap jitter doesn't inject noise
     this.parentAccel.lerp(pa, 0.35);
 
-    // spring in parent-local space; excitation = -parentAccel (inertia)
-    const local = parent.worldToLocal(pa.clone().negate());
+    // excitation = -parentAccel (inertia), rotated into parent-local
+    // space with the parent world quaternion (a direction transform;
+    // worldToLocal would wrongly include translation).
+    const pq = new THREE.Quaternion();
+    parent.getWorldQuaternion(pq);
+    const local = this.parentAccel.clone().negate()
+      .applyQuaternion(pq.invert());
     const acc = this.offset.clone().multiplyScalar(-k)
       .addScaledVector(this.vel, -c)
       .addScaledVector(local, 0.9 * intensity);
-    acc.y -= g * dt * 60 * 0.016;                // gravity bias, frame-rate-ish
+    acc.y -= g * dt * 60 * 0.016;
     this.vel.addScaledVector(acc, dt);
     this.offset.addScaledVector(this.vel, dt);
     if (this.offset.length() > MAX_OFFSET)
       this.offset.setLength(MAX_OFFSET);
 
-    // offset -> small rotation about rest direction
-    const restDirLocal = new THREE.Vector3(0, 1, 0); // bones point +Y locally
-    const target = restDirLocal.clone().add(this.offset.clone()
+    // Squeeze anti-clip: pull travel in when a limb capsule
+    // penetrates the tissue volume. Applied to the applied
+    // offset only — spring state keeps integrating so release
+    // is smooth when the limb moves away.
+    let applied = this.offset;
+    this.squeeze = 1;
+    if (capsules && capsules.length) {
+      const tip = new THREE.Vector3();
+      bone.getWorldPosition(tip);
+      const worldOff = this.offset.clone()
+        .applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(
+          new THREE.Matrix4().extractRotation(parent.matrixWorld)));
+      tip.add(worldOff);
+      this.squeeze = squeezeFactor(tip, capsules);
+      if (this.squeeze < 1) applied = this.offset.clone().multiplyScalar(this.squeeze);
+    }
+
+    const restDirLocal = new THREE.Vector3(0, 1, 0);
+    const target = restDirLocal.clone().add(applied.clone()
       .divideScalar(Math.max(bone.position.length(), 0.02)));
     const q = new THREE.Quaternion()
       .setFromUnitVectors(restDirLocal, target.normalize());
@@ -120,38 +200,62 @@ class SpringChain {
 export class JiggleRig {
   constructor() {
     this.chains = [];
+    this.capsuleBones = [];
     this.intensity = INTENSITY.natural;
   }
-  static fromMesh(skinnedMesh, family = 'female', chainIds = null) {
+  /** Attach to a fighter root (Group or SkinnedMesh). family:
+      'auto' default = all soft-tissue chains present on the rig;
+      legacy female/male/male_fat filters still honoured; explicit
+      chainIds (e.g. ['pelvic'] for Torch) wins over family. */
+  static fromMesh(root, family = 'auto', chainIds = null) {
     const rig = new JiggleRig();
-    const ids = chainIds || FAMILIES[family] || FAMILIES.female;
-    const bones = {};
-    skinnedMesh.traverse(o => { if (o.isBone) bones[o.name] = o; });
-    for (const id of ids) {
-      const def = CHAIN_DEFAULTS[id];
-      if (!def) continue;
-      for (const bn of def.bones) {
-        const bone = bones[bn];
-        if (bone) rig.chains.push(new SpringChain(bone, def));
-      }
+    const ids = chainIds || FAMILIES[family] || FAMILIES.auto;
+    const bones = [];
+    root.traverse((o) => { if (o.isBone) bones.push(o); });
+    const classified = bones
+      .map((bone) => ({ bone, family: classifySoftTissueBone(bone.name) }))
+      .filter((x) => x.family);
+    const hasBreast = classified.some((x) => x.family === 'breast');
+    for (const { bone, family: fam } of classified) {
+      const id = fam === 'pectoral' ? 'breast' : fam;
+      if (fam === 'pectoral' && hasBreast) continue;   // satellite of a driven mass
+      if (!ids.includes(id)) continue;
+      rig.chains.push(new SpringChain(bone, id, CHAIN_DEFAULTS[id]));
     }
+    rig.capsuleBones = limbCapsules(root);
     return rig;
   }
   setIntensity(preset) {
     if (preset in INTENSITY) this.intensity = INTENSITY[preset];
   }
+  _capsuleShapes() {
+    return this.capsuleBones.map((c) => {
+      const a = new THREE.Vector3(), b = new THREE.Vector3();
+      c.from.getWorldPosition(a); c.to.getWorldPosition(b);
+      return { a, b, r: c.radius };
+    });
+  }
   update(dt) {
-    // substep for stability on hitches
+    const capsules = this.chains.length ? this._capsuleShapes() : [];
     let remaining = Math.min(dt, 0.1);
     while (remaining > 1e-4) {
       const h = Math.min(remaining, 1 / 30);
-      for (const ch of this.chains) ch.update(h, this.intensity);
+      for (const ch of this.chains) ch.update(h, this.intensity, capsules);
       remaining -= h;
     }
   }
   dispose() {
     for (const ch of this.chains) ch.restore();
     this.chains.length = 0;
+    this.capsuleBones.length = 0;
   }
-  get activeBones() { return this.chains.map(c => c.bone.name); }
+  get activeBones() { return this.chains.map((c) => c.bone.name); }
+  /** Bones this rig drives — handed to springbones autoDiscover
+      as the exclusion set (single-driver ownership). */
+  get claimedBones() { return new Set(this.chains.map((c) => c.bone)); }
+  get families() {
+    const out = {};
+    for (const c of this.chains) out[c.family] = (out[c.family] || 0) + 1;
+    return out;
+  }
 }
