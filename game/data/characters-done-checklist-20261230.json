@@ -1,9 +1,15 @@
 {
   "id": "characters-done-checklist-20261230",
   "date": "2026-12-30",
-  "mainAudited": "12a8193c4",
+  "generatedBy": "game/js/checklist-update.mjs from actual registries (see header); do not hand-edit numbers",
+  "sources": {
+    "clean": "game/data/roster-regate-actual-20261228.json",
+    "assigned": "game/assets/movesets/index.json minus game/data/left-open-seven-20261227.json (locked:true removes a fighter from not-locked)",
+    "rows12": "game/data/lane-a-4-picks-20261227.json + lane-b-4picks + lane-c-approved-picks, bf-brutus overridden by game/data/brutus-fahkumram-nsc-20261227.json",
+    "proofEye": "game/data/characters-proof-eye-registry.json (absent entry = proof and eye both false; staged acceptance is a note, never eye-final)"
+  },
   "signed": "— Muse Cape",
-  "definitionFullyDone": "Selectable + actual model dynamic-clean + distinct primary moveset every row clip-wired/no UNMAPPED + in-engine every-input proof + owner eye/device final. Partial stages count separately and must move when merged proof lands.",
+  "definitionFullyDone": "Selectable + actual model dynamic-clean + distinct primary moveset every row clip-wired/no UNMAPPED + in-engine every-input proof + owner eye/device final. Partial stages count separately and must move when merged proof lands. Rows are only measured for the 12 distinct-base picks so far; unmeasured rows never count as done.",
   "summary": {
     "fighters": 84,
     "selectableIncludingMadelynTestRig": 85,
@@ -48,6 +54,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -66,6 +82,16 @@
         "L ankle twisted 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -82,6 +108,16 @@
         "R ankle twisted 58°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -99,6 +135,16 @@
         "L ankle twisted 57°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -113,6 +159,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -131,6 +187,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -147,6 +213,16 @@
         "R ankle twisted 59°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -161,6 +237,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -179,6 +265,16 @@
         "L ankle twisted 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -193,6 +289,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -215,6 +321,16 @@
         "R ankle twisted 71°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -229,6 +345,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -249,6 +375,16 @@
         "L ankle twisted 51°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -263,6 +399,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -280,6 +426,16 @@
         "L ankle twisted 51°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -294,6 +450,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -312,6 +478,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -330,6 +506,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -347,6 +533,16 @@
         "L ankle twisted 55°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -369,6 +565,16 @@
         "L shin twisted 162°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -386,6 +592,16 @@
         "R ankle twisted 58°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -404,6 +620,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -418,6 +644,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -432,6 +668,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -456,6 +702,16 @@
         "R knee bends backward 69°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -474,6 +730,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -492,6 +758,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -509,6 +785,16 @@
         "L ankle twisted 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -527,6 +813,16 @@
         "R ankle twisted 51°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -545,6 +841,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -559,6 +865,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -578,6 +894,16 @@
         "R ankle twisted 51°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -592,6 +918,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -610,6 +946,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -628,6 +974,16 @@
         "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -644,6 +1000,16 @@
         "R ankle twisted 64°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -658,6 +1024,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -677,6 +1053,16 @@
         "L ankle twisted 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -696,6 +1082,16 @@
         "crush/stretch 6.0% sampled edges outside 0.35-2.6x bind"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -714,6 +1110,16 @@
         "L ankle twisted 58°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -730,6 +1136,16 @@
         "R ankle twisted 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -744,6 +1160,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -760,6 +1186,16 @@
         "R knee bends backward 56°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -774,6 +1210,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -802,6 +1248,16 @@
         "L toes point backward (dot -0.87)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -825,6 +1281,16 @@
         "R toes point backward (dot -0.52)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -839,6 +1305,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -853,6 +1329,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -867,6 +1353,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -888,6 +1384,16 @@
         "R ankle twisted 65°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -908,6 +1414,16 @@
         "R toes point backward (dot -0.67)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -922,6 +1438,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -940,6 +1466,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -958,6 +1494,16 @@
         "crush/stretch 5.2% sampled edges outside 0.35-2.6x bind"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -972,6 +1518,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -986,6 +1542,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1000,6 +1566,16 @@
       "missingClips": [],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": true,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1017,6 +1593,16 @@
         "R ankle twisted 60°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1035,6 +1621,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 81,
+        "rowsTotal": 210,
+        "rowsUnmapped": 129,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1051,6 +1647,16 @@
         "L ankle twisted 50°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1069,6 +1675,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 51,
+        "rowsTotal": 137,
+        "rowsUnmapped": 86,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1087,6 +1703,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 86,
+        "rowsTotal": 167,
+        "rowsUnmapped": 81,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1107,7 +1733,17 @@
         "L ankle twisted 58°",
         "R ankle twisted 55°"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Jacky Bryant proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1128,7 +1764,17 @@
         "R ankle twisted 56°",
         "L ankle twisted 52°"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Azucena Milagros Ortiz Castillo proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1147,6 +1793,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 62,
+        "rowsTotal": 125,
+        "rowsUnmapped": 63,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1166,6 +1822,16 @@
         "L ankle twisted 50°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1187,6 +1853,16 @@
         "L ankle twisted 52°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1202,7 +1878,17 @@
       "gateFails": [
         "L ankle twisted 50°"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Bayman proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1232,6 +1918,16 @@
         "R toes point backward (dot -0.91)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 159,
+        "rowsTotal": 175,
+        "rowsUnmapped": 16,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1249,7 +1945,17 @@
         "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind",
         "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Vanessa Lewis proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1274,6 +1980,16 @@
         "R ankle twisted 50°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 0,
+        "rowsTotal": 98,
+        "rowsUnmapped": 98,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1292,6 +2008,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 67,
+        "rowsTotal": 157,
+        "rowsUnmapped": 90,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1310,6 +2036,16 @@
         "crush/stretch 3.4% sampled edges outside 0.35-2.6x bind"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1328,6 +2064,16 @@
         "crush/stretch 7.4% sampled edges outside 0.35-2.6x bind"
       ],
       "primaryMoveset": "owner-locked Eliza, wiring PR #2210 open/conflicting, not main",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1344,6 +2090,16 @@
         "L ankle twisted 50°"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1364,7 +2120,17 @@
         "L ankle twisted 58°",
         "R ankle twisted 55°"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Victor Chevalier proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1381,7 +2147,17 @@
         "crush/stretch 2.6% sampled edges outside 0.35-2.6x bind",
         "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Reina Mishima proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1402,7 +2178,17 @@
         "R ankle twisted 50°"
       ],
       "primaryMoveset": "owner-locked/assigned",
-      "everyInputClipWiredProven": false,
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 102,
+        "rowsTotal": 102,
+        "rowsUnmapped": 0,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
+      "everyInputClipWiredProven": true,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
       "fullyDone": false,
@@ -1423,6 +2209,16 @@
         "R toes point backward (dot -1.00)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1450,6 +2246,16 @@
         "R toes point backward (dot -0.72)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 304,
+        "rowsTotal": 322,
+        "rowsUnmapped": 18,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1468,6 +2274,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 44,
+        "rowsTotal": 98,
+        "rowsUnmapped": 54,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1493,6 +2309,16 @@
         "L toes point backward (dot -0.74)"
       ],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 0,
+        "rowsTotal": 102,
+        "rowsUnmapped": 102,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1511,6 +2337,16 @@
       ],
       "gateFails": [],
       "primaryMoveset": "owner-locked/assigned",
+      "stages": {
+        "clean": false,
+        "assigned": true,
+        "rowsWired": 56,
+        "rowsTotal": 101,
+        "rowsUnmapped": 45,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
@@ -1526,7 +2362,17 @@
       "gateFails": [
         "L ankle twisted 50°"
       ],
-      "primaryMoveset": "not locked",
+      "primaryMoveset": "not locked (Clive Rosfield proposal)",
+      "stages": {
+        "clean": false,
+        "assigned": false,
+        "rowsWired": null,
+        "rowsTotal": null,
+        "rowsUnmapped": null,
+        "proof": false,
+        "eye": false,
+        "fullyDone": false
+      },
       "everyInputClipWiredProven": false,
       "inEngineEveryInputProof": false,
       "ownerEyeDeviceFinal": false,
