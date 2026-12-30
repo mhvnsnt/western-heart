@@ -1977,6 +1977,18 @@ export function canonBoneName(name) {
   m = n.match(/^(L|R)_([A-Za-z]+)$/);           // T7-style: L_ForeArm
   if (m && LR_STYLE[m[2]]) return (m[1] === 'L' ? 'Left' : 'Right') + LR_STYLE[m[2]];
   if (n === 'Hip' || n === 'Pelvis') return 'Hips';
+  // Blender lowercase side-suffix rigs (Rin rin-body-v2, tools/rin/build_rin_v2.py
+  // J=[root,pelvis,spine,chest,neck,head,shoulder.L,upperarm.L,forearm.L,hand.L,
+  // thigh.L,shin.L,foot.L, ...R]): GLTFLoader sanitizes '.' away, so the loaded
+  // names are upperarmL/handL/thighL/shinL/footL and every RIG_REQUIRED entry
+  // canonicalized to null -> analyzeRig null -> retargetT3Clips null -> no bank
+  // clips bound at all (stance/walkFwd/light all missing in the roster gate).
+  const BLENDER_CORE = { pelvis: 'Hips', spine: 'Spine', chest: 'Chest', neck: 'Neck', head: 'Head' };
+  if (BLENDER_CORE[n]) return BLENDER_CORE[n];
+  const BLENDER_LIMB = { shoulder: 'Shoulder', upperarm: 'Arm', forearm: 'ForeArm', hand: 'Hand',
+    thigh: 'UpLeg', shin: 'Leg', foot: 'Foot' };
+  m = n.match(/^(shoulder|upperarm|forearm|hand|thigh|shin|foot)[._]?(L|R)$/);
+  if (m) return (m[2] === 'L' ? 'Left' : 'Right') + BLENDER_LIMB[m[1]];
   return null;
 }
 
