@@ -274,6 +274,15 @@ export function bankIdFor(charId, movesetId) {
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
     // retires the 'kuma' stand-in above; megami was previously unbanked (no entry at all).
     megami: 'jun',
+    // Rin: roster base is Yoshimitsu (roster-full.js; owner: Rin must NOT get
+    // Jin, Demonio sole Jin). Without this, bankIdFor fell through to the
+    // moveset index anim_bank 'jin'. Yoshimitsu T3 bank holds neutral/
+    // walk_fwd/light; knm (Kunimitsu) stays Rin's ALTERNATE bank
+    // (T7_ALT_BANKS knm host rin kind alternate), never primary.
+    // NOTE: T7_MOVES.rin / T7_REST_POSES.rin still name the jin pack/dir;
+    // t7MoveClip/applyT7Stance bank-match guards make that pack inert under
+    // yoshimitsu until a yos pack is built (owed, docs/RIN-TRUTH-MODEL-20261222.md).
+    rin: 'yoshimitsu',
     // 2026-12-23 roster lane: Okashii Gyoza = Feng Wei (owner canon), TTT2 feng bank + T7 fen stance/moves.
     'okashii-gyoza': 't7_fen',
     // 2026-10-23 (landing wave 3): the bear-bank successors + Silvertongue.
