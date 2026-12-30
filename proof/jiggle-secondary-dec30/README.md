@@ -1,5 +1,6 @@
 # Jiggle/secondary proof — Dec 30, 2026 — Muse Fringe
 
+PARTIAL: CPU-skinned proof labelled; in-engine capture + owner eye owed.
 - `jiggle-secondary-dec30.mp4` (6 s, 24 fps): Star (breast+belly,
   3 soft bones) → Tobi (12 soft bones + 6 spring chains: hair x3,
   ears x2, tail) → Mariposa (11 spring chains: scarf x2, sleeves,
