@@ -4,7 +4,7 @@
 
 **144 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 92 · ⏳ running: 0 · ⚔️ conflicted: 50** (also 🟠 blocked: 1 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 144 are drafts)
 
-_Generated 2026-12-30 22:18 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-30 22:19 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -31,7 +31,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
 | 🔴 failing | [#2261](https://github.com/mhvnsnt/western-heart/pull/2261) Tekken 8 everything checklist: 30/30 systems, held modules wired, gate [skip netlify] — Mu | ready | mhvnsnt / `wh-t8-everything-checklist-dec30` | `b95da85` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 2⏳ | mergeable (unstable) | 2026-12-30 21:52 UTC |
 | 🔴 failing | [#2260](https://github.com/mhvnsnt/western-heart/pull/2260) Lane B receiver/paired animations audit + prepared ordering fix Dec30 [skip netlify] | ready | mhvnsnt / `lane-b-receiver-pairing-dec30` | `dd50c8f` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (clean) | 2026-12-30 21:52 UTC |
-| 🔴 failing | [#2259](https://github.com/mhvnsnt/western-heart/pull/2259) Jiggle/secondary WIRED everywhere: soft-tissue+squeeze, tail/accessory chains, 84-model in | ready | mhvnsnt / `wh-jiggle-secondary-dec30` | `05416c8` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-30 22:17 UTC |
+| 🔴 failing | [#2259](https://github.com/mhvnsnt/western-heart/pull/2259) Jiggle/secondary WIRED everywhere: soft-tissue+squeeze, tail/accessory chains, 84-model in | ready | mhvnsnt / `wh-jiggle-secondary-dec30` | `05416c8` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 7⏳ | mergeable (blocked) | 2026-12-30 22:18 UTC |
 | 🔴 failing | [#2255](https://github.com/mhvnsnt/western-heart/pull/2255) Every-input proof harness + draft sheets (in-engine proof-pass 0/84, owner eye owed) | ready | mhvnsnt / `proof/every-input-dec30` | `8ded218` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1❌ | mergeable (unstable) | 2026-12-30 09:41 UTC |
 | 🔴 failing | [#2244](https://github.com/mhvnsnt/western-heart/pull/2244) Models round3: 5 still-failing bf weights fixed, bannon rejected measured, clean stays 19/ | ready | mhvnsnt / `models-round3-20261227` | `2481126` | `lane-a-round2-20261227` (on #2242) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 05:13 UTC |
 | 🔴 failing | [#2242](https://github.com/mhvnsnt/western-heart/pull/2242) Lane A round2: 5 remaining candidates weights-fixed, clean stays 19/84 [skip netlify] — Mu | ready | mhvnsnt / `lane-a-round2-20261227` | `a8903ae` | `keep-fixing-all-models-20261227` (on #2238) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 16:57 UTC |
