@@ -234,7 +234,8 @@ const outputs = [
   [checklistPath, JSON.stringify(checklist, null, 2) + '\n'],
   [boardPath, JSON.stringify(board, null, 2) + '\n'],
 ];
-if (exists('docs')) outputs.push(['docs/CHARACTERS-DONE-CHECKLIST-20261230.md', md]);
+// Sparse CI checkouts carry a partial docs/; only compare the MD when present.
+if (exists('docs/CHARACTERS-DONE-CHECKLIST-20261230.md') || !check) outputs.push(['docs/CHARACTERS-DONE-CHECKLIST-20261230.md', md]);
 // Board doc: only the checklist-owned numbers move; prose stays human-owned.
 const boardMdPath = 'docs/BOARD-100-2026-12-27.md';
 if (exists(boardMdPath)) {
