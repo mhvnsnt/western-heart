@@ -4,7 +4,7 @@
 
 **144 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 92 · ⏳ running: 0 · ⚔️ conflicted: 49** (also 🟠 blocked: 2 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 144 are drafts)
 
-_Generated 2026-12-30 20:32 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-30 20:33 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -30,7 +30,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🟠 blocked | [#2012](https://github.com/mhvnsnt/western-heart/pull/2012) Rig fix-all: Charger/Dio/Burger + roster gate [skip netlify] | ready | mhvnsnt / `lane/rig-fixall-20261223` | `4822eaf` | `main` | ✅ | ✅ | ⊘ | ⊘ | 8✅ | mergeable (blocked) | 2026-12-23 20:36 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2258](https://github.com/mhvnsnt/western-heart/pull/2258) Roster closest-done: Ryusan gate guard, Rin clip binding, Megami gate walk, ankle twist/ro | ready | mhvnsnt / `lane/roster-closest-done-dec30` | `9fdf778` | `main` | ⏳ | ✅ | ✅ | ❌ | 6✅ 6⏳ | mergeable (blocked) | 2026-12-30 20:31 UTC |
+| 🔴 failing | [#2258](https://github.com/mhvnsnt/western-heart/pull/2258) Roster closest-done: Ryusan gate guard, Rin clip binding, Megami gate walk, ankle twist/ro | ready | mhvnsnt / `lane/roster-closest-done-dec30` | `9fdf778` | `main` | ✅ | ✅ | ✅ | ❌ | 6✅ 6⏳ | mergeable (blocked) | 2026-12-30 20:32 UTC |
 | 🔴 failing | [#2257](https://github.com/mhvnsnt/western-heart/pull/2257) Tekken 8 pre-done mods pull: 13/13 systems pinned, WH hook map [skip netlify] | ready | mhvnsnt / `wh-t8-predone-mods-dec30` | `6f87165` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 3⏳ | mergeable (blocked) | 2026-12-30 20:16 UTC |
 | 🔴 failing | [#2256](https://github.com/mhvnsnt/western-heart/pull/2256) Freer Tekken north star + situational setups/calls registry [skip netlify] | ready | mhvnsnt / `lane/freer-tekken-dec30` | `8631973` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ | mergeable (blocked) | 2026-12-30 20:04 UTC |
 | 🔴 failing | [#2255](https://github.com/mhvnsnt/western-heart/pull/2255) Every-input proof harness + draft sheets (in-engine proof-pass 0/84, owner eye owed) | ready | mhvnsnt / `proof/every-input-dec30` | `8ded218` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1❌ | mergeable (unstable) | 2026-12-30 09:41 UTC |
