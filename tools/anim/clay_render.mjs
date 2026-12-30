@@ -6,7 +6,7 @@
    software rasterizer, so every rig / bank / clip change can be LOOKED AT from any box:
      - model: the fighter's own GLB from MODEL_URLS (game/js/assets.js), built with assets.createInstance (the same
        instance path a fight uses; textures are not decoded in Node, so the render is flat clay, not materials)
-     - motion: bankIdFor -> loadT3Clips -> retargetT3Clips -> layerOwnSlots -> applyT7Stance -> createT3Actions,
+     - motion: bankIdFor -> loadT3Clips -> retargetT3Clips -> layerOwnSlots -> applyT7Stance -> applyEmbeddedSlots -> createT3Actions,
        the order Fighter._bindT3 uses (game/js/fighter.js), sampled on the fighter's own AnimationMixer
      - skinning: three.js SkinnedMesh math (bindMatrix, skeleton.boneMatrices, bindMatrixInverse), per vertex
    It is NOT the game's renderer (no lighting, materials or post effects) and says so in its output; it proves the
@@ -57,6 +57,14 @@ export async function buildFighter(id, { modelKey = null } = {}) {
   loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await quiet(() => loader.parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), ''))();
   A.assets.gltfs[key] = gltf;
+  // Embedded clips: clay bypasses assets._ingest (which fills assets.clips[id]
+  // from gltf.animations), so applyEmbeddedSlots below would see an empty map
+  // and Megami's baked MegamiWalk could never gap-fill walkFwd in the gate
+  // path even though Fighter._bindT3 fills it in a fight. Mirror _ingest's
+  // naming exactly (clip.name -> clip); no Hips pinning needed here because
+  // the gate samples the clip as bound, same as bank clips.
+  A.assets.clips[key] = {};
+  for (const clip of gltf.animations || []) A.assets.clips[key][clip.name] = clip;
   // TEXTURES (owner 2026-12-14: "why is she made of gray with no texture?"): tag every material with its glTF index
   // (Material.clone keeps userData, so createInstance's clones keep it), decode the base-colour textures from the GLB,
   // and take a donor model's maps where material-status.js says the game does (material-runtime.js resolve step).
@@ -98,6 +106,9 @@ export async function buildFighter(id, { modelKey = null } = {}) {
     if (clips) {
       await quiet(async () => F.layerOwnSlots(id, clips, inst.model, THREE, key))();
       await quiet(async () => T.applyT7Stance(id, bank, clips, inst.model, THREE, key))();
+      // Fighter._bindT3 order (fighter.js): baked GLB clip fills a missing
+      // bank slot (MegamiWalk -> walkFwd; Jun bank has no t3_walk_fwd.json).
+      T.applyEmbeddedSlots(key, clips, A.assets.clips[key]);
     }
   }
   // fighter.js 4b CANON SIZING: the root (here a wrapper group) scales so the posed stance is canon height.
