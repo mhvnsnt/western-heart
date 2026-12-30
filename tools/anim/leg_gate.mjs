@@ -8,8 +8,13 @@
    What it measures, per leg, per frame, through the GAME'S OWN animation path (tools/anim/clay_render.mjs buildFighter):
      - shin twist: the knee cap direction (shin bone's bind-pose forward carried by its current rotation) against the
        thigh's forward, around the shin axis. A real knee is a hinge, so this stays small.
-     - ankle twist: the foot direction (foot -> toe) against the knee cap direction, around the shin axis, minus the same
-       angle in the bind pose (natural toe-out is kept).
+     - ankle twist / roll: the foot's flex axis (bind-pose left carried by the foot bone) decomposed against the shin's
+       flex axis: twist = signed angle around the shin axis (toe turn-in/out relative to the shin, mirroring shin twist),
+       roll = signed tilt of the flex axis toward/away from the shin axis (inversion/eversion). Pure dorsiflexion /
+       plantarflexion pitch rotates ABOUT the flex axis, so it moves neither component. The old single number was the
+       total angle between the two flex axes, which conflates twist with roll (and with pitch applied about a
+       misaligned retarget axis); it is still reported as ankleTotal for comparison, but no longer judged.
+       Lane A analysis 2026-12-30, Muse Fringe: workspace wh-roster-seq-dec30/laneA/REPORT.md.
      - knee hinge: a bent knee must bend toward its knee cap; a knee whose bend points backward of the knee cap fails.
      - toes backward: foot direction against the hips' forward, flat on the floor plane.
    Limits are in LIMITS below; every number it prints is MEASURED from the posed skeleton.
@@ -27,11 +32,11 @@ const CR = await import(join(ROOT, 'tools/anim/clay_render.mjs'));
 const THREE = await import('three');
 const T = await import(join(ROOT, 'game/js/t3anims.js'));
 
-export const LIMITS = { shinTwistDeg: 35, ankleTwistDeg: 50, kneeBackDeg: 20, toesBackDot: -0.3 };
+export const LIMITS = { shinTwistDeg: 35, ankleTwistDeg: 50, ankleRollDeg: 50, kneeBackDeg: 20, toesBackDot: -0.3 };
 
 const SIDES = {
-  L: [/^(mixamorig[:_]?)?Left(Up)?Leg$|^LeftUpLeg$|L_?Thigh|Thigh_?L|thigh_l|l_thigh/i, /^(mixamorig[:_]?)?LeftLeg$|L_?Calf|Calf_?L|calf_l|l_calf|LeftShin|L_?Knee/i, /^(mixamorig[:_]?)?LeftFoot$|L_?Foot|Foot_?L|foot_l|l_foot/i, /LeftToe(Base)?$|L_?Toe|Toe_?L|ball_l|toe_l|l_toe/i],
-  R: [/^(mixamorig[:_]?)?Right(Up)?Leg$|^RightUpLeg$|R_?Thigh|Thigh_?R|thigh_r|r_thigh/i, /^(mixamorig[:_]?)?RightLeg$|R_?Calf|Calf_?R|calf_r|r_calf|RightShin|R_?Knee/i, /^(mixamorig[:_]?)?RightFoot$|R_?Foot|Foot_?R|foot_r|r_foot/i, /RightToe(Base)?$|R_?Toe|Toe_?R|ball_r|toe_r|r_toe/i],
+  L: [/^(mixamorig[:_]?)?Left(Up)?Leg$|^LeftUpLeg$|L_?Thigh|Thigh_?L|thigh_l|l_thigh/i, /^(mixamorig[:_]?)?LeftLeg$|L_?Calf|Calf_?L|calf_l|l_calf|LeftShin|L_?Knee|^shin[._]?L$/i, /^(mixamorig[:_]?)?LeftFoot$|L_?Foot|Foot_?L|foot_l|l_foot/i, /LeftToe(Base)?$|L_?Toe|Toe_?L|ball_l|toe_l|l_toe/i],
+  R: [/^(mixamorig[:_]?)?Right(Up)?Leg$|^RightUpLeg$|R_?Thigh|Thigh_?R|thigh_r|r_thigh/i, /^(mixamorig[:_]?)?RightLeg$|R_?Calf|Calf_?R|calf_r|r_calf|RightShin|R_?Knee|^shin[._]?R$/i, /^(mixamorig[:_]?)?RightFoot$|R_?Foot|Foot_?R|foot_r|r_foot/i, /RightToe(Base)?$|R_?Toe|Toe_?R|ball_r|toe_r|r_toe/i],
 };
 
 export function findLegs(model) {
@@ -172,13 +177,37 @@ export function measure(model, L, ref) {
     const footLeft = r.footLeft.clone().applyQuaternion(wq(g.foot));
     // knee: twist = the shin's hinge axis turned away from the thigh's, around the shin
     const shinTwist = sAngle(perp(thighLeft, shinAxis), perp(shinLeft, shinAxis), shinAxis);
-    // ankle: the foot's flex axis turned away from the shin's (any direction: roll or turn of the foot)
-    const ankle = deg(footLeft, shinLeft);
+    // ankle: decompose the foot flex axis against the shin flex axis.
+    // twist = component around the shin axis (mirrors shinTwist above);
+    // roll = flex-axis tilt toward the shin axis. Pitch about the flex
+    // axis itself changes neither. ankleTotal keeps the old total-angle
+    // number as a diagnostic only. A footLeft parallel to shinAxis has a
+    // degenerate projection: twist reads 0 there, but roll reads ~90 and
+    // still fails, so the decomposition has no blind spot at that pole.
+    const ankleTotal = deg(footLeft, shinLeft);
+    const proj = (v) => { const q = v.clone().sub(shinAxis.clone().multiplyScalar(v.dot(shinAxis))); return q.lengthSq() > 1e-10 ? q.normalize() : null; };
+    const shinProj = proj(shinLeft), footProj = proj(footLeft);
+    const ankle = shinProj && footProj ? sAngle(shinProj, footProj, shinAxis) : 0;
+    const clamp1 = (x) => Math.max(-1, Math.min(1, x));
+    const ankleRoll = (Math.asin(clamp1(footLeft.dot(shinAxis))) - Math.asin(clamp1(shinLeft.dot(shinAxis)))) * 180 / Math.PI;
     const bend = deg(thighAxis, shinAxis);
     // knee bends backward: flexion must run along the hinge's own axis (thigh x shin along the bind-pose left, which
     // comes from the feet, not from bone names). Measured from bone rotations and positions only.
-    const flexSign = thighAxis.clone().cross(shinAxis).dot(thighLeft);
-    const kneeBack = bend > 25 && flexSign < -0.25 * Math.sin(bend * Math.PI / 180) ? bend : 0;
+    // Guard (lane A 2026-12-30): require the bend to read backward against BOTH segments' hinge axes. thighLeft comes
+    // from the up-leg bone's rotation; if that bone is an undriven control bone (or its clip track is missing) its
+    // rotation stays at bind while the joint positions and the driven shin rotate with the body, and a normal flex
+    // then reads backward once the body yaws past ~104.5 deg from bind (Ryusan R 56 sole-fail pattern). In a real
+    // backward bend both hinge axes agree (they differ only by shin twist), so agreement does not mask it: a
+    // Megami-like 71 deg backward bend still fails with shinLeft deviating up to ~75 deg from thighLeft. Only a
+    // borderline bend axis combined with near-limit shin twist can be masked, and that fighter already fails /
+    // borders the shin-twist limit. flexSignThigh/flexSignShin/hingeDev are reported so a re-gate shows which
+    // reference disagreed instead of silently passing.
+    const flexCross = thighAxis.clone().cross(shinAxis);
+    const flexSignThigh = flexCross.dot(thighLeft);
+    const flexSignShin = flexCross.dot(shinLeft);
+    const hingeDev = deg(thighLeft, shinLeft);
+    const flexThresh = -0.25 * Math.sin(bend * Math.PI / 180);
+    const kneeBack = bend > 25 && flexSignThigh < flexThresh && flexSignShin < flexThresh ? bend : 0;
     // toes backward: only judged on a planted, FLAT foot (shin within
     // 30 deg of vertical and foot pitch within ~15 deg of horizontal),
     // against the hips' forward. A toe-off foot points down-back by
@@ -188,7 +217,7 @@ export function measure(model, L, ref) {
     const planted = Math.abs(shinAxis.y) > Math.cos(30 * Math.PI / 180);
     const flatFoot = Math.abs(footFwd.y) < 0.26;
     const toes = planted && flatFoot ? flat(footFwd).dot(fwd) : 1;
-    res[s] = { shinTwist, ankle, kneeBack, bend, toes };
+    res[s] = { shinTwist, ankle, ankleRoll, ankleTotal, kneeBack, bend, toes, flexSignThigh, flexSignShin, hingeDev };
   }
   return res;
 }
@@ -199,6 +228,7 @@ export function judge(m) {
     const v = m[s];
     if (Math.abs(v.shinTwist) > LIMITS.shinTwistDeg) fails.push(`${s} shin twisted ${v.shinTwist.toFixed(0)}°`);
     if (Math.abs(v.ankle) > LIMITS.ankleTwistDeg) fails.push(`${s} ankle twisted ${v.ankle.toFixed(0)}°`);
+    if (Math.abs(v.ankleRoll) > LIMITS.ankleRollDeg) fails.push(`${s} ankle rolled ${v.ankleRoll.toFixed(0)}°`);
     if (v.kneeBack > LIMITS.kneeBackDeg) fails.push(`${s} knee bends backward ${v.kneeBack.toFixed(0)}°`);
     if (v.toes < LIMITS.toesBackDot) fails.push(`${s} toes point backward (dot ${v.toes.toFixed(2)})`);
   }
@@ -229,7 +259,7 @@ export async function gateFighter(fx, clipNames, { fps = 10, secs = 1.5, id } = 
       const fails = judge(m);
       frames.push({ f, fails });
       for (const s of Object.keys(m)) {
-        const sc = Math.max(Math.abs(m[s].shinTwist) / LIMITS.shinTwistDeg, Math.abs(m[s].ankle) / LIMITS.ankleTwistDeg);
+        const sc = Math.max(Math.abs(m[s].shinTwist) / LIMITS.shinTwistDeg, Math.abs(m[s].ankle) / LIMITS.ankleTwistDeg, Math.abs(m[s].ankleRoll) / LIMITS.ankleRollDeg);
         if (!worst || sc > worst.score) worst = { f, side: s, score: sc, ...m[s] };
       }
     }
@@ -260,7 +290,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (r.error) { console.log(`${id}: ERROR ${r.error}`); continue; }
     const bf = judge(r.bind);
     const parts = Object.entries(r.clips).map(([n, c]) => c.missing ? `${n}: no clip` : `${n}: ${c.failFrames}/${c.frames} bad` +
-      (c.worst ? ` (worst ${c.worst.side} shin ${c.worst.shinTwist.toFixed(0)}° ankle ${c.worst.ankle.toFixed(0)}° toes ${c.worst.toes.toFixed(2)})` : ''));
+      (c.worst ? ` (worst ${c.worst.side} shin ${c.worst.shinTwist.toFixed(0)}° ankleTwist ${c.worst.ankle.toFixed(0)}° ankleRoll ${c.worst.ankleRoll.toFixed(0)}° ankleTotal ${c.worst.ankleTotal.toFixed(0)}° toes ${c.worst.toes.toFixed(2)})` : ''));
     const failed = bf.length || Object.values(r.clips).some((c) => c.failFrames);
     if (failed) anyFail = true;
     console.log(`${failed ? 'FAIL' : 'ok  '} ${id}${bf.length ? ' [bind: ' + bf.join('; ') + ']' : ''} | ${parts.join(' | ')}`);
