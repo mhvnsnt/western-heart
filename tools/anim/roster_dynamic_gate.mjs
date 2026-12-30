@@ -202,7 +202,7 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
   }
   const hipsFwd = () => hipsFwdLocal.clone()
     .applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
-  const wristL = findBone(model, /LeftHand$/i), wristR = findBone(model, /RightHand$/i);
+  const wristL = findBone(model, /LeftHand$|^hand[._]?L$/i), wristR = findBone(model, /RightHand$|^hand[._]?R$/i); // handL/handR: Rin Blender rig
   const out = { id, sampledTris: samples.length, clips: {} };
   for (const name of ['stance', 'walkFwd', 'light']) {
     const clip = fx.clips && fx.clips[name];
