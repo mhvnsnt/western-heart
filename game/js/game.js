@@ -12,6 +12,7 @@ import { inReach, moveReach, attackPhase } from './combat-core.js';
 import { testSweptHit } from './hitbox.js';
 import { reactionFor, feelFor, emit as emitCombat } from './combat-systems.js';
 import { lateralTolerance, pushbackFor, KO_SLOWMO, whiffRecovery } from './tekken-fight-feel.js'; // Dec 28: tracking/homing, wall pushback transfer, KO slow-mo, whiff marking
+import { T8_CHECKLIST_SUMMARY, WIRED_HELD_MODULES } from './t8-systems-checklist.js'; // Dec 30 lane C: T8 everything checklist 30/30; wires t8-systems/limb-collision/character-systems-registry held modules
 import * as THREE from 'three';
 import { Arena } from './scene.js';
 // LOADSPEED (2026-10-22): fighter.js (rigs, T3 wiring, movesets) is fight-only —
@@ -209,6 +210,8 @@ export class Game {
        here; Game._update fires them. Was never initialized — recorder
        attach threw 'reading push' in-engine Dec 26 2026 (Muse Fringe). */
     this._tickHooks = [];
+    this.t8Checklist = T8_CHECKLIST_SUMMARY; // 30/30 systems registry summary (game/data/t8-systems-checklist.json)
+    this.t8HeldModules = WIRED_HELD_MODULES; // reference core + limb solver + character registry, integration named owed in checklist rows
 
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
