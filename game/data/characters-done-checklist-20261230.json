@@ -1,0 +1,1537 @@
+{
+  "id": "characters-done-checklist-20261230",
+  "date": "2026-12-30",
+  "mainAudited": "12a8193c4",
+  "signed": "— Muse Cape",
+  "definitionFullyDone": "Selectable + actual model dynamic-clean + distinct primary moveset every row clip-wired/no UNMAPPED + in-engine every-input proof + owner eye/device final. Partial stages count separately and must move when merged proof lands.",
+  "summary": {
+    "fighters": 84,
+    "selectableIncludingMadelynTestRig": 85,
+    "actualModelsMeasured": 84,
+    "dynamicClean": 20,
+    "dynamicFailed": 64,
+    "primaryMovesetOwnerLockedOrAssigned": 77,
+    "primaryMovesetNotLocked": 7,
+    "distinctBase12RowsWired": 1012,
+    "distinctBase12RowsUnmapped": 782,
+    "distinctBase12RowsTotal": 1794,
+    "onyxElizaRows": 87,
+    "onyxElizaAnimWiredInOpenPR": 35,
+    "onyxElizaUnmappedInOpenPR": 52,
+    "everyInputInEngineOwnerEye": 0,
+    "fullyDone": 0
+  },
+  "whyChecklistLookedStuck": [
+    "Final fully-done bar is all-or-nothing, so partial wins did not move 0/84.",
+    "Living board was stale: roster still 19/84 and distinct-base rows still 913/881 after Dec 28 merges proved 20/84 and 1012/782.",
+    "Approvals and fixes in open PRs were not fed back into the main checklist; open-PR work does not count as main until merged green.",
+    "No automatic movement-log update ran on merge, so agents repeated old board numbers."
+  ],
+  "movementSinceStaleBoard": [
+    "2026-12-28 #2246 roster dynamic clean 19/84 -> 20/84 (Okashii first pass; 19 candidates failed measured)",
+    "2026-12-28 #2239 distinct-base rows 913 wired/881 UNMAPPED -> 961/833",
+    "2026-12-28 #2243 distinct-base rows 961/833 -> 1012/782 (Brutus Fahkumram bank held, 51 joins)",
+    "2026-12-28 #2249 cage weapon-select UI merged; in-engine cage video still owed",
+    "2026-12-28 #2252 Dorowani shell/crotch/tail weights cleaned merged; owner staged acceptance, not lock/perfect",
+    "2026-12-29 #2250 fight-list complete 0/21, proof visible 7/partial 3/none 11, owner eye/device 0/21"
+  ],
+  "fighters": [
+    {
+      "id": "rin",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "byou",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.5% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 50°",
+        "L ankle twisted 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "tou",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 58°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "kai",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 54°",
+        "L ankle twisted 57°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "retsu",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "zen",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "gyou",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 59°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "pantera",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "demonio",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.4% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 50°",
+        "L ankle twisted 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "phantom",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "diablo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.3% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 80°",
+        "crush/stretch 2.4% sampled edges outside 0.35-2.6x bind",
+        "handcuff arms behind back in 20 stance/walk frames",
+        "R ankle twisted 78°",
+        "crush/stretch 2.3% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 71°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "skull",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "samura1",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 50°",
+        "crush/stretch 2.3% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 57°",
+        "L ankle twisted 51°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "sakura",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "zui",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 52°",
+        "L ankle twisted 51°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "okashii-gyoza",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "kinpo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "waterfall",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "kingtyrant",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 53°",
+        "L ankle twisted 55°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "burger",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 58°",
+        "crush/stretch 4.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 77°",
+        "crush/stretch 4.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 69°",
+        "L shin twisted 162°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "awapop",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 53°",
+        "R ankle twisted 58°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "scimitar",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "purplerain",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "nightwolf",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "dio",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.8% sampled edges outside 0.35-2.6x bind",
+        "L knee bends backward 65°",
+        "R knee bends backward 41°",
+        "crush/stretch 2.2% sampled edges outside 0.35-2.6x bind",
+        "L knee bends backward 69°",
+        "R knee bends backward 45°",
+        "crush/stretch 5.4% sampled edges outside 0.35-2.6x bind",
+        "L knee bends backward 88°",
+        "R knee bends backward 69°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "cyborgx",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "michiko",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "star",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 57°",
+        "L ankle twisted 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "torch",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L toes point backward (dot -0.36)",
+        "L ankle twisted 67°",
+        "R ankle twisted 51°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bruno",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "negativo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "thor",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.6% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.7% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.2% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 51°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "yukihyo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "slice",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "docfrank",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.0% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.9% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "baek-master-white",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 64°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "mariposa-monarch",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "dxmmii-patchwork",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.9% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 51°",
+        "L ankle twisted 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "charger",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 4.7% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.5% sampled edges outside 0.35-2.6x bind",
+        "handcuff arms behind back in 20 stance/walk frames",
+        "crush/stretch 6.0% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "dorowani",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 4.0% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.3% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 58°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Weights cleaned merged #2252; owner staged acceptance Dec 29: a lot cleaner, improvements going forward, not a lock/perfect"
+    },
+    {
+      "id": "chatur",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R ankle twisted 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "pond",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "ryusan",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "R knee bends backward 56°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "tobi",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "megami",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "walkFwd"
+      ],
+      "gateFails": [
+        "L ankle twisted 98°",
+        "R shin twisted -54°",
+        "R ankle twisted 100°",
+        "R toes point backward (dot -0.34)",
+        "R knee bends backward 71°",
+        "L ankle twisted 79°",
+        "R ankle twisted 78°",
+        "R shin twisted -36°",
+        "R toes point backward (dot -0.49)",
+        "R knee bends backward 70°",
+        "L toes point backward (dot -0.87)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "menajerii",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "light"
+      ],
+      "gateFails": [
+        "R ankle twisted 105°",
+        "R toes point backward (dot -0.48)",
+        "L ankle twisted 71°",
+        "R ankle twisted 102°",
+        "R knee bends backward 44°",
+        "R toes point backward (dot -0.52)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "kronos",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "deathfang",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "ryuji-rock",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "koreshi",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 4.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 73°",
+        "crush/stretch 4.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 70°",
+        "crush/stretch 4.3% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 65°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "rave",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 5.9% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.9% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 57°",
+        "R toes point backward (dot -0.67)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "buffalo-bill",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "vainabel",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "cainelias",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 7.6% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 7.0% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.2% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "chordz",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "gashadokuro",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "aotsuki",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": true,
+      "missingClips": [],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "silvertongue",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 63°",
+        "R ankle twisted 60°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-aaron-ruben",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bannon",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 50°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-brutus",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-cipher",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-cody",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.9% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 51°",
+        "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 4.5% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 58°",
+        "R ankle twisted 55°"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Jacky Bryant proposal, not locked"
+    },
+    {
+      "id": "bf-echo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.2% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 50°",
+        "crush/stretch 3.8% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.4% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 56°",
+        "L ankle twisted 52°"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Azucena proposal, not locked"
+    },
+    {
+      "id": "bf-edwin-kennedy",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-el-toro-de-oro",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.4% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.5% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.5% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 50°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-finxsse",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 3.9% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 50°",
+        "crush/stretch 4.5% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 4.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 56°",
+        "L ankle twisted 52°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-hall-nighter",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 50°"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Bayman proposal, not locked"
+    },
+    {
+      "id": "bf-hollow",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 6.0% sampled edges outside 0.35-2.6x bind",
+        "handcuff arms behind back in 2 stance/walk frames",
+        "R ankle twisted 64°",
+        "L ankle twisted 63°",
+        "L toes point backward (dot -0.83)",
+        "R toes point backward (dot -0.31)",
+        "crush/stretch 6.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 96°",
+        "L ankle twisted 55°",
+        "crush/stretch 5.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 105°",
+        "L ankle twisted 52°",
+        "L toes point backward (dot -0.56)",
+        "R toes point backward (dot -0.91)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-jager",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.7% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.6% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Vanessa Lewis proposal, not locked"
+    },
+    {
+      "id": "bf-kobra",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance"
+      ],
+      "gateFails": [
+        "crush/stretch 3.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 60°",
+        "L ankle twisted 54°",
+        "crush/stretch 4.6% sampled edges outside 0.35-2.6x bind",
+        "R toes point backward (dot -0.65)",
+        "L ankle twisted 59°",
+        "R ankle twisted 50°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-maime",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-master-sensei",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.4% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.4% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.4% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-onyx",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 6.0% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 7.2% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 7.4% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "owner-locked Eliza, wiring PR #2210 open/conflicting, not main",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "87 rows, 35 anim-wired, 52 UNMAPPED in PR #2210"
+    },
+    {
+      "id": "bf-pablo",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 50°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-stan-combs",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.3% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 51°",
+        "crush/stretch 2.9% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.5% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 58°",
+        "R ankle twisted 55°"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Victor proposal, not locked"
+    },
+    {
+      "id": "bf-static",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.6% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Reina proposal, not locked"
+    },
+    {
+      "id": "bf-stick-up",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 2.2% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 2.8% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 3.0% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 60°",
+        "R ankle twisted 50°"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-tarzanian-devil",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 4.0% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 5.4% sampled edges outside 0.35-2.6x bind",
+        "crush/stretch 6.9% sampled edges outside 0.35-2.6x bind",
+        "L ankle twisted 52°",
+        "L toes point backward (dot -0.43)",
+        "R toes point backward (dot -1.00)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-titan",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 6.9% sampled edges outside 0.35-2.6x bind",
+        "handcuff arms behind back in 2 stance/walk frames",
+        "R ankle twisted 64°",
+        "L ankle twisted 63°",
+        "L toes point backward (dot -0.83)",
+        "R toes point backward (dot -0.31)",
+        "crush/stretch 6.7% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 83°",
+        "crush/stretch 7.1% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 105°",
+        "L ankle twisted 51°",
+        "R toes point backward (dot -0.72)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-triple-xxx",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-tyneshia",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "crush/stretch 4.2% sampled edges outside 0.35-2.6x bind",
+        "handcuff arms behind back in 1 stance/walk frames",
+        "R ankle twisted 52°",
+        "crush/stretch 4.8% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 75°",
+        "L ankle twisted 55°",
+        "crush/stretch 4.3% sampled edges outside 0.35-2.6x bind",
+        "R ankle twisted 75°",
+        "L ankle twisted 53°",
+        "L toes point backward (dot -0.74)"
+      ],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-viper",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [
+        "stance",
+        "walkFwd",
+        "light"
+      ],
+      "gateFails": [],
+      "primaryMoveset": "owner-locked/assigned",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": ""
+    },
+    {
+      "id": "bf-wreck-patterson",
+      "selectable": true,
+      "actualModelMeasured": true,
+      "dynamicClean": false,
+      "missingClips": [],
+      "gateFails": [
+        "L ankle twisted 50°"
+      ],
+      "primaryMoveset": "not locked",
+      "everyInputClipWiredProven": false,
+      "inEngineEveryInputProof": false,
+      "ownerEyeDeviceFinal": false,
+      "fullyDone": false,
+      "note": "Clive proposal, not locked"
+    }
+  ]
+}

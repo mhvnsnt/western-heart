@@ -1,120 +1,149 @@
 {
- "date": "2026-12-28",
- "main_audited": "090a6663",
- "main_at_land": "7b5ae114",
- "items": [
-  {
-   "id": "roster-dynamic-clean",
-   "now": [
-    19,
-    84
-   ],
-   "candidates_ceiling": [
-    24,
-    84
-   ]
-  },
-  {
-   "id": "distinct-base-picks",
-   "now": [
-    12,
-    12
-   ],
-   "rows_wired": 913,
-   "rows_unmapped": 881,
-   "rows_total": 1794,
-   "lane_a_rows": [
-    759,
-    518,
-    241
-   ]
-  },
-  {
-   "id": "arenas-clean",
-   "now": [
-    0,
-    51
-   ],
-   "load": [
-    51,
-    51
-   ],
-   "t8_quality": [
-    0,
-    51
-   ],
-   "t3_backdrops": [
-    15,
-    15
-   ]
-  },
-  {
-   "id": "weapons-inferno-fielded",
-   "now": [
-    7,
-    7
-   ],
-   "body_posed": [
-    10,
-    10
-   ],
-   "source_clips_landed": 7,
-   "source_system_actions": [
-    0,
-    9
-   ]
-  },
-  {
-   "id": "customization-indexed",
-   "now": [
-    7791,
-    25784
-   ],
-   "equippable": [
-    2869,
-    7791
-   ]
-  },
-  {
-   "id": "t8-bytes",
-   "now": [
-    0,
-    43
-   ],
-   "frame": [
-    43,
-    43
-   ]
-  },
-  {
-   "id": "left-open-seven-locked",
-   "now": [
-    0,
-    7
-   ],
-   "pr": 2226,
-   "state": "proposal merged gate-green #2226 main 090a6663, 0/7 locked owner lock owed"
-  },
-  {
-   "id": "open-prs",
-   "now": [
-    137,
-    137
-   ],
-   "main_based": 101
-  }
- ],
- "movement_log": [
-  "2026-12-26 tekken-wired 36/50->50/50 #2181",
-  "2026-12-26 selectable 84->85 #2182",
-  "2026-12-27 t3-backdrops 0/15->15/15 #2217",
-  "2026-12-27 roster denominator 83->84 clean 19/84 #2220",
-  "2026-12-27 distinct-base picks 0/12->8/12 #2228 #2229",
-  "2026-12-27 distinct-base picks 8/12->12/12 #2230 rows 913 wired/881 UNMAPPED/1794",
-  "2026-12-27 triage merged gate-green #2205 #2225 #2227 [skip netlify], open PRs 141->138",
-  "2026-12-27 left-open seven #2226 reds fixed CI pending 0/7 locked",
-  "2026-12-27 late left-open seven #2226 merged gate-green main 090a6663 locked 0/7, open PRs 138->137, roster re-gate not run execution-risk stop clean 19/84 unmoved",
-  "2026-12-28 weapons-anim body posed 0/10->10/10 held-bank interim+IK grip, source carry/setup/climb 0/183, fielded 7/7",
-  "2026-12-28 evening weapons source clips 0->7 landed/wired swing/drag/rope; system interactions 0/9 general-purpose banks missing money word"
- ]
+  "date": "2026-12-30",
+  "main_audited": "12a8193c4",
+  "main_at_land": "12a8193c4",
+  "items": [
+    {
+      "id": "roster-dynamic-clean",
+      "now": [
+        20,
+        84
+      ],
+      "fully_done": [
+        0,
+        84
+      ],
+      "proof": "#2246 actual-model re-gate"
+    },
+    {
+      "id": "distinct-base-picks",
+      "now": [
+        12,
+        12
+      ],
+      "rows_wired": 1012,
+      "rows_unmapped": 782,
+      "rows_total": 1794,
+      "lane_a_rows": [
+        759,
+        518,
+        241
+      ]
+    },
+    {
+      "id": "arenas-clean",
+      "now": [
+        0,
+        51
+      ],
+      "load": [
+        51,
+        51
+      ],
+      "t8_quality": [
+        0,
+        51
+      ],
+      "t3_backdrops": [
+        15,
+        15
+      ]
+    },
+    {
+      "id": "weapons-inferno-fielded",
+      "now": [
+        7,
+        7
+      ],
+      "body_posed": [
+        10,
+        10
+      ],
+      "source_clips_landed": 7,
+      "source_system_actions": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "customization-indexed",
+      "now": [
+        7791,
+        25784
+      ],
+      "equippable": [
+        2869,
+        7791
+      ]
+    },
+    {
+      "id": "t8-bytes",
+      "now": [
+        0,
+        43
+      ],
+      "frame": [
+        43,
+        43
+      ]
+    },
+    {
+      "id": "left-open-seven-locked",
+      "now": [
+        0,
+        7
+      ],
+      "pr": 2226,
+      "state": "proposal merged gate-green #2226 main 090a6663, 0/7 locked owner lock owed"
+    },
+    {
+      "id": "open-prs",
+      "now": [
+        137,
+        137
+      ],
+      "main_based": 101
+    },
+    {
+      "id": "characters-fully-done",
+      "now": [
+        0,
+        84
+      ],
+      "dynamic_clean": [
+        20,
+        84
+      ],
+      "primary_locked_or_assigned": [
+        77,
+        84
+      ],
+      "primary_not_locked": [
+        7,
+        84
+      ],
+      "every_input_in_engine_owner_eye": [
+        0,
+        84
+      ]
+    }
+  ],
+  "movement_log": [
+    "2026-12-26 tekken-wired 36/50->50/50 #2181",
+    "2026-12-26 selectable 84->85 #2182",
+    "2026-12-27 t3-backdrops 0/15->15/15 #2217",
+    "2026-12-27 roster denominator 83->84 clean 19/84 #2220",
+    "2026-12-27 distinct-base picks 0/12->8/12 #2228 #2229",
+    "2026-12-27 distinct-base picks 8/12->12/12 #2230 rows 913 wired/881 UNMAPPED/1794",
+    "2026-12-27 triage merged gate-green #2205 #2225 #2227 [skip netlify], open PRs 141->138",
+    "2026-12-27 left-open seven #2226 reds fixed CI pending 0/7 locked",
+    "2026-12-27 late left-open seven #2226 merged gate-green main 090a6663 locked 0/7, open PRs 138->137, roster re-gate not run execution-risk stop clean 19/84 unmoved",
+    "2026-12-28 weapons-anim body posed 0/10->10/10 held-bank interim+IK grip, source carry/setup/climb 0/183, fielded 7/7",
+    "2026-12-28 evening weapons source clips 0->7 landed/wired swing/drag/rope; system interactions 0/9 general-purpose banks missing money word",
+    "2026-12-28 roster dynamic clean 19/84->20/84 #2246",
+    "2026-12-28 distinct-base rows 913/881->961/833 #2239 ->1012/782 #2243",
+    "2026-12-28 cage weapon-select UI merged #2249, in-engine video owed",
+    "2026-12-28 Dorowani weights cleaned merged #2252, owner staged acceptance not lock",
+    "2026-12-30 checklist correction fully done 0/84, partial stages tracked"
+  ]
 }

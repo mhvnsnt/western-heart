@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const r=JSON.parse(fs.readFileSync(new URL('../data/characters-done-checklist-20261230.json',import.meta.url),'utf8'));
+assert.equal(r.summary.fighters,84);
+assert.equal(r.fighters.length,84);
+assert.equal(r.fighters.filter(f=>f.dynamicClean).length,20);
+assert.equal(r.fighters.filter(f=>f.fullyDone).length,0);
+assert.equal(r.summary.distinctBase12RowsWired+r.summary.distinctBase12RowsUnmapped,1794);
+assert.equal(r.summary.primaryMovesetOwnerLockedOrAssigned+r.summary.primaryMovesetNotLocked,84);
+console.log('characters-done-checklist PASS fighters=84 clean=20/84 fullyDone=0/84 rows=1012/782');
