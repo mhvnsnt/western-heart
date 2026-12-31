@@ -34,6 +34,26 @@ import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
 // line in asset-config.js moves the base — no per-model changes.
 import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
 
+
+/* Stale-remote guard (Ryusan white-glow, 2026-12-31): a candidate GLB
+   whose every mesh material has NO base-colour map (and no vertex
+   colours) is a textureless stale build when another candidate
+   remains — reject it and fall through instead of rendering a pale
+   flat silhouette. The last candidate is always accepted (a genuinely
+   flat-authored model still loads; the material gate in _ingest
+   remains the verdict). */
+export function isTexturelessCandidate(gltf) {
+  let meshes = 0, textured = 0;
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    meshes++;
+    for (const m of [].concat(o.material)) {
+      if (m && (m.map || (m.vertexColors && o.geometry && o.geometry.attributes.color))) textured++;
+    }
+  });
+  return meshes > 0 && textured === 0;
+}
+
 export const MODEL_URLS = {
   'okashii-gyoza': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
   'okashii-gyoza-attire1': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
@@ -1528,7 +1548,10 @@ class AssetManager {
           if (cached && !signal.aborted && looksLikeModel(cached)) {
             if (onProgress) onProgress(1, cached.byteLength, cached.byteLength, id);
             try {
-              return await _sharedGLTFLoader().parseAsync(cached, cand);
+              const g = await _sharedGLTFLoader().parseAsync(cached, cand);
+              if (isTexturelessCandidate(g) && cand !== candidates[candidates.length - 1]) {
+                console.warn(`[WH] ${id}: textureless stale candidate ${cand} — falling through`);
+              } else return g;
             } catch (e) {
               if (e && e.name === 'AbortError') throw e;
             }
@@ -1588,7 +1611,13 @@ class AssetManager {
         // texture references resolve against the host that served the GLB.
         // A parse failure moves on to the next candidate instead of failing the whole load.
         try {
-          return await _sharedGLTFLoader().parseAsync(buf, cand);
+          const g = await _sharedGLTFLoader().parseAsync(buf, cand);
+          if (isTexturelessCandidate(g) && cand !== candidates[candidates.length - 1]) {
+            lastErr = new Error(`textureless stale candidate loading ${id} from ${cand}`);
+            if (!firstErr) firstErr = lastErr;
+            continue;
+          }
+          return g;
         } catch (e) {
           if (e && e.name === 'AbortError') throw e;
           lastErr = e;
