@@ -18,11 +18,20 @@ same real inputs, no harness/clay/panel substitute, no burned-in
 labels (scenario names live in `meta.json` and here only).
 
 ## Capture (actual game, hosted CI)
-- `.github/workflows/receiver-ryusan-proof.yml` — sparse checkout
-  mirroring `menu-touch-e2e` (game + test + creation-suite +
-  roster/pantera) plus Ryusan's model dir
-  `roster/mina-ashido/attires/attire1`; Playwright Chromium;
-  artifact `receiver-ryusan-proof` (clean frames + `meta.json`).
+- Interim route (this PR): the existing `menu-touch-e2e` CI job
+  runs the capture via a marker-gated hook
+  (`test/e2e/.receiver-ryusan-proof-on`), frames + `meta.json`
+  into the `menu-touch-shots` artifact under `receiver-ryusan/`.
+  Ryusan's model (outside the sparse checkout) is fetched by the
+  capture script as the exact repo file at the CI commit.
+- Dedicated workflow: `docs/receiver-ryusan-proof.workflow.yml`
+  is the finished workflow file. It cannot land in
+  `.github/workflows/` from this agent: the GitHub token lacks
+  the `workflow` scope (API PUT returns 404). Exact blocker,
+  plain: owner or Cape (workflow-scope token) moves that one
+  file to `.github/workflows/receiver-ryusan-proof.yml`; until
+  then the marker hook is the capture route and the marker +
+  hook come back out before this PR merges.
 - `test/e2e/receiver-ryusan-proof.e2e.mjs` — `__startFight(
   'ryusan','pantera')`, AI off, RAF stopped, `Game._update`
   stepped at exactly 60 Hz, real keyboard inputs (the proven
