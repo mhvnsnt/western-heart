@@ -561,6 +561,7 @@ export function getRealMove(charId, moveType, opts) {
           hurtbox: mv.hurtbox ?? (mv.t7 && mv.t7.hurtbox) ?? (mv.t8 && mv.t8.hurtbox) ?? null,
           // T8 frame tables (wavu.wiki CC0): block/hit/CH advantage + throw break.
           t8: t8Frame(ms, tekken),
+          universal: mv.universal || null, // T8 universal transfer state/donor/receiver per press (Dec 31)
           throw_break: mv.throw_break || (t8Frame(ms, tekken) || {}).brk || undefined,
           t7_throw: mv.t7_throw || undefined, // T7 throw pair provenance (t7_throw_slot_fix.py --throws): fires t7-throw-clips.js
         };
