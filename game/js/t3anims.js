@@ -790,7 +790,13 @@ export const T7_STANCES = {
    skeleton rest pose that t7MoveClip needs; applyT7Stance never swaps it in. Kept apart from T7_STANCES, which is the
    owner's stance wiring. */
 export const T7_REST_POSES = {
-  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // Rin candidate-22 fix (2026-12-31): Rin's bound bank is yoshimitsu
+  // (fighter.js FIGHTER_BANK; owner: Jin belongs to Demonio sole), so
+  // the jin rest pose never loaded (loader requires def.bank ===
+  // bound bank) and her T7 pack was inert. Rest pose now captures
+  // from Yoshimitsu's own T7 stance dir; she keeps the T3 yoshimitsu
+  // bank stance (restOnly), same as Phantom's stance source.
+  rin: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
@@ -929,7 +935,15 @@ export const T7_MOVES = {
   // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
   dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
   // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
-  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.rin.pack.json' },
+  // Rin candidate-22 fix (2026-12-31): was the Jin pack (73 moves /
+  // 52 clips, moves.rin.pack.json) — inert under the yoshimitsu bank
+  // guard in t7MoveClip, and Jin is Demonio's. Now Yoshimitsu's own
+  // T7 pack (21 moves / 21 clips, shared source dir with Phantom;
+  // 19 strike inputs exact, d/f+1+2 + u/f+1+2 are throws in Rin's
+  // moveset and keep the throw path). A fuller Rin-specific
+  // Yoshimitsu pack build is still owed; this wires the held exact
+  // clips instead of leaving every move on match/generic tiers.
+  rin: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
   zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
   tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
   kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },

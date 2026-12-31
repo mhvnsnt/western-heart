@@ -32,8 +32,9 @@ test('the model loader checks the bytes before caching or parsing, and a parse f
   assert.match(src, /if \(cached && !signal\.aborted && looksLikeModel\(cached\)\)/, 'cached HTML is skipped');
   const net = src.slice(src.indexOf('if (!looksLikeModel(buf)) {'));
   assert.ok(net.indexOf('if (!looksLikeModel(buf)) {') === 0, 'network bytes are checked');
-  assert.ok(net.indexOf('putCachedBuffer(cand, buf)') > 0, 'the check comes before the cache write');
-  // Ryusan white-glow (2026-12-31): parse result is texture-checked
-  // before acceptance; a textureless stale candidate falls through.
-  assert.match(net.slice(0, 2000), /try \{\s*const g = await _sharedGLTFLoader\(\)\.parseAsync\(buf, cand\);[\s\S]{0,400}isTexturelessCandidate\(g\)[\s\S]{0,300}continue;[\s\S]{0,200}return g;\s*\} catch \(e\) \{[\s\S]{0,200}continue;/);
+  assert.ok(net.indexOf('putCachedBuffer(cand, buf)') > net.indexOf('verdictCandidate'), 'cache write only after texture verdict');
+  // Permanent texture gate (2026-12-31): parse result is verdict-checked
+  // before acceptance AND before caching; stale candidates fall through.
+  assert.match(net.slice(0, 3000), /verdictCandidate\(expectation, g, id\)/);
+  assert.doesNotMatch(src, /cand !== candidates\[candidates\.length - 1\]/, 'no last-candidate pass');
 });
