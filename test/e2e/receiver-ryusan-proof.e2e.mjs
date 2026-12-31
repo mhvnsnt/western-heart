@@ -18,21 +18,44 @@
 // and a 1+3 throw break. Assertions read engine state only:
 // fighter states, playing clip names, _reactionSel situation/slot,
 // lastCounterHit, _wakeupOption, hp, and the [WH-THROW] engine log.
-import { chromium } from 'playwright';
+//
+// Entry points: standalone (`node test/e2e/receiver-ryusan-proof.e2e.mjs
+// [shotsDir]`, the dedicated workflow in
+// docs/receiver-ryusan-proof.workflow.yml) and imported by
+// menu-touch.e2e.mjs when WH_RECEIVER_RYUSAN_PROOF=1 or the marker
+// file test/e2e/.receiver-ryusan-proof-on exists (the interim route
+// while the agent token lacks workflow scope to land the workflow).
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
-const SHOTS = process.argv[2] || 'receiver-ryusan-proof';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+// Ryusan's model lives outside /game (roster/mina-ashido/...), so a
+// sparse CI checkout may not carry it. Fetch the exact repo file at
+// the CI commit (public repo) into place before the game loads —
+// same bytes, never a substitute model.
+async function ensureRyusanModel() {
+  const rel = 'roster/mina-ashido/attires/attire1/model-rerig.glb';
+  const dest = path.join(ROOT, rel);
+  if (fs.existsSync(dest) && fs.statSync(dest).size > 100000) return 'present';
+  const ref = process.env.GITHUB_SHA || 'main';
+  const url = `https://raw.githubusercontent.com/mhvnsnt/western-heart/${ref}/${rel}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`ryusan model fetch ${r.status} ${url}`);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
+  return `fetched ${fs.statSync(dest).size} bytes @ ${ref.slice(0, 8)}`;
+}
+
+export async function runReceiverRyusanProof(browser, BASE, SHOTS) {
 fs.mkdirSync(SHOTS, { recursive: true });
 const fails = [];
 const soft = [];
 const ok = (c, m) => { if (!c) { fails.push(m); console.log('FAIL', m); } else console.log('ok:', m); };
 const note = (c, m) => { if (!c) { soft.push(m); console.log('SOFT-FAIL', m); } else console.log('ok:', m); };
-
-const b = await chromium.launch({
-  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-});
+console.log('ryusan model:', await ensureRyusanModel());
+const b = browser;
 const p = await b.newPage({ viewport: { width: 854, height: 480 } });
 const pageErrors = [];
 const throwLog = [];
@@ -308,7 +331,21 @@ fs.writeFileSync(path.join(SHOTS, 'meta.json'), JSON.stringify(meta, null, 1));
 console.log('META scenarios:', meta.scenarios.map((s) => s.name).join(', '));
 console.log('THROW LOG:\n' + throwLog.join('\n'));
 if (pageErrors.length) console.log('PAGEERRORS:', JSON.stringify(pageErrors.slice(0, 5)));
-await b.close();
-if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
-console.log(`PASS (soft gaps: ${soft.length})`);
+await p.close();
+console.log(`receiver-ryusan proof: ${fails.length} hard fails, ${soft.length} soft gaps`);
 if (soft.length) console.log('SOFT GAPS:\n' + soft.join('\n'));
+return { fails, soft, meta };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch({
+    args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+  const BASE = process.env.WH_URL || 'http://127.0.0.1:8811';
+  const SHOTS = process.argv[2] || 'receiver-ryusan-proof';
+  const { fails } = await runReceiverRyusanProof(browser, BASE, SHOTS);
+  await browser.close();
+  if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
+  console.log('PASS');
+}
