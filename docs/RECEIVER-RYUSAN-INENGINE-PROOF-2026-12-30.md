@@ -68,3 +68,34 @@ labels (scenario names live in `meta.json` and here only).
 4. Same per-fighter throw wiring for the next held `throws/` base.
 
 — Muse Fringe
+
+## Capture results (hosted CI, actual game, real inputs)
+Run 52908570460 (menu-touch-e2e PASS, artifact menu-touch-shots
+15,490,809 bytes): 15/15 scenarios, 0 hard fails, 0 soft gaps.
+- Receiver: hit front slot t7r:common_1299 (hp 180->174), block
+  slot t7r:common_396 (chip to 179), counter-from-side counter
+  slot wins over side geometry (lastCounterHit true, hp 172),
+  launch u/f+4 knockdown/wallsplat yMax 1.1, wall u/b+4
+  wallsplat, ground knockdown then rise to idle.
+- Ryusan throws front: 1+3 / 2+4 / f+1+3 / f+2+4 all
+  throwExec+thrownExec pair, exact 35 damage (hp 145), receiver
+  clips t7throw_ryusan_rotsm_459 / _463; d/f+1+2 pair, 0 damage
+  position swap (hp 180); 1+3 break escape pair, escaped true.
+Run 52917728993 (side/back exact-damage assert added):
+- 1+3 back: exact back pair rotsm_470, 50 damage (hp 130). PASS.
+- 1+3 right: connected but resolved FRONT pair (35, hp 145) —
+  receiver facing snapped before connect; right situation not
+  yet proven in-engine.
+- 1+3 left: ENGINE BUG — TypeError firstElem.toArray is not a
+  function during the left-side throw, scenario aborted. Named
+  plain, not hidden: left situation pair is wired + unit-tested
+  (20/20 situations) but crashes in-engine; fix lane owed.
+Frames eye-checked (throw pair mid-exec, receiver hit/block/
+counter, back throw knockdown): fighters visible, paired, clean,
+no burned labels. Ryusan renders white-glowing during strikes/
+throws (engine flash effect) — owner eye owed on that look.
+Clean assembled video from the artifact frames (6 fps stepped,
+40.7 s, no labels) held in the lane workspace; scenario names in
+meta.json only.
+
+— Muse Fringe
