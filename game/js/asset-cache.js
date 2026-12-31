@@ -35,7 +35,13 @@
    "do we already have these bytes?".
    ============================================================ */
 
-export const ASSET_CACHE_NAME = 'wh-assets-v1';
+/* v2 (2026-12-31, texture gate): v1 entries were written BEFORE any
+ * texture verdict, so a stale textureless bucket copy (Ryusan) could be
+ * served from cache for 48 h. Bumping the name orphans every poisoned
+ * entry; _open() deletes v1 so it cannot be resurrected. Callers now
+ * cache ONLY bytes that passed texture-gate.js, and evict on reject. */
+export const ASSET_CACHE_NAME = 'wh-assets-v2';
+const LEGACY_CACHE_NAMES = ['wh-assets-v1'];
 export const ASSET_CACHE_MAX_BYTES = 100 * 1024 * 1024;
 /* Freshness bound for every entry (see header): 48 h of
    network-free repeat sessions, and a replaced model reaches a
@@ -63,7 +69,21 @@ export function isFreshCacheStamp(stampMs, nowMs) {
 
 async function _open() {
   if (typeof caches === 'undefined') return null;
-  try { return await caches.open(ASSET_CACHE_NAME); } catch { return null; }
+  try {
+    for (const legacy of LEGACY_CACHE_NAMES) {
+      try { await caches.delete(legacy); } catch { /* already gone */ }
+    }
+    return await caches.open(ASSET_CACHE_NAME);
+  } catch { return null; }
+}
+
+/* Evict one entry (texture-gate rejection of a cached candidate).
+ * Never throws; a failed eviction still leaves the verdict in force. */
+export async function deleteCachedBuffer(url) {
+  if (!isCacheableUrl(url)) return;
+  const cache = await _open();
+  if (!cache) return;
+  try { await cache.delete(url); } catch { /* verdict stands regardless */ }
 }
 
 /* Stored bytes for a URL, or null on any miss / stale / error. */
