@@ -88,6 +88,16 @@ if (process.env.WH_SMOOTH_CAPTURE === '1') {
     await runSmoothCapture(b, BASE, SHOTS);
   } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
 }
+// Universal visual proof capture (Dec 31, Muse Fringe): marker-gated,
+// actual-game frames + meta into SHOTS/universal-visual. Marker comes out
+// before merge once frames are eye-checked.
+if (process.env.WH_UNIVERSAL_VISUAL === '1' || fs.existsSync(new URL('./.universal-visual-on', import.meta.url))) {
+  try {
+    const { runUniversalVisualProof } = await import('./universal-visual-proof.e2e.mjs');
+    const r = await runUniversalVisualProof(b, BASE, `${SHOTS}/universal-visual`);
+    for (const f of r.fails) fails.push('universal-visual: ' + f);
+  } catch (e) { fails.push('universal-visual capture: ' + e.message.split('\n')[0]); }
+}
 let p = await page(false);
 await hitCheck(p, '01-menu');
 const scr = () => p.evaluate(() => ['screen-menu', 'screen-select', 'screen-stage', 'hud'].filter(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }));
