@@ -164,7 +164,18 @@ const meta = { pairing: ids, fpsStepped: 60, frameEverySteps: 10, scenarios: [] 
 
 // Run one scenario: optional in-page setup, press a real input,
 // step + capture clean frames, return every stepped snapshot.
-async function scenario(name, { place = null, setup = null, press = null, steps = 150, staged = null, every = 10 } = {}) {
+async function scenario(name, opts = {}) {
+  try { return await scenarioInner(name, opts); }
+  catch (e) {
+    console.log(`scenario ${name} ERROR:`, String(e && e.message || e).slice(0, 400));
+    fails.push(`${name}: ${String(e && e.message || e).split('\n')[0]}`);
+    return { name, press: opts.press || null, staged: opts.staged || null, framesCaptured: 0,
+      p1States: [], p2States: [], p1Clips: [], p2Clips: [], p2Sel: null,
+      p2Counter: false, p2Wake: null, p2Escaped: false, p2HpMin: 999, p2YMax: 0,
+      p2XRange: [0, 0], final: null, error: String(e && e.message || e).slice(0, 400) };
+  }
+}
+async function scenarioInner(name, { place = null, setup = null, press = null, steps = 150, staged = null, every = 10 } = {}) {
   const dir = path.join(SHOTS, name);
   fs.mkdirSync(dir, { recursive: true });
   await p.evaluate((pl) => window.__reset(pl), place);
