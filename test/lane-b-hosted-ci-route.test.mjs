@@ -10,10 +10,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WF = join(ROOT, '.github/workflows/lane-b-regate-jiggle-hosted.yml');
+const WF = [join(ROOT, '.github/workflows/lane-b-regate-jiggle-hosted.yml'),
+  join(ROOT, 'docs/jiggle-secondary/lane-b-regate-jiggle-hosted.workflow.yml')].find(existsSync);
 
 test('hosted re-gate + jiggle capture route shape', (t) => {
-  if (!existsSync(WF)) return t.skip('sparse checkout without .github');
+  if (!WF) return t.skip('sparse checkout without workflow/template');
   const y = readFileSync(WF, 'utf8');
   assert.match(y, /workflow_dispatch/);
   assert.doesNotMatch(y, /pull_request:/);
