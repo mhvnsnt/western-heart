@@ -34,6 +34,11 @@ is removed. Inputs the table has but the moveset has no slot for get a slot. --k
 canon extra and must not move (owner, 2026-12-04: Honest Hold on 1+4 / P+K stays; King T7 has no throw there).
 
     python3 tools/moveset-merge/t7_throw_slot_fix.py --throws --only pantera [--inputs '1+3;2+4'] --write
+
+--throws throw dirs (2026-12-30, Ryusan): a fighter's throw table does not always sit under its
+T7_MOVES pack dir (Ryusan's pack is luckychloe/, her throw pairs are dnc/throws/pairs.json, the
+same split game/js/t7-throw-clips.js T7_THROW_DIRS and dnc/wire.json record), so T7_THROW_DIRS
+below maps fighter -> base dir for the table + row name; fighters not listed keep their pack dir.
 """
 import argparse
 import json
@@ -148,6 +153,13 @@ def num(x):
     return int(x) if float(x).is_integer() else x
 
 
+# fighter -> (T7 base dir under game/, row-name label); default is the T7_MOVES pack dir.
+T7_THROW_DIRS = {
+    'pantera': ('assets/anim/t7/king/', 'KING'),
+    'ryusan': ('assets/anim/t7/dnc/', 'LUCKY CHLOE'),
+}
+
+
 def t7_throw_fighters():
     s = open(os.path.join(REPO, 'game/js/fighter.js'), encoding='utf-8').read()
     return set(re.findall(r"'([a-z0-9_-]+)'", re.search(r'export const T7_THROW_FIGHTERS = new Set\(\[([^\]]*)\]\)', s).group(1)))
@@ -177,7 +189,7 @@ def throw_findings(fid, t7dir, inputs=None, keep=()):
             continue  # no front, crouching or air pair: reported, never slotted
         at, fr = e['attempt'], e['situations'][rep]
         key = inp + '~t7.throw'
-        row = {'name': 'KING T7 %s (%s)' % (fr['motion']['name'], at['name']), 'input': inp,
+        row = {'name': '%s T7 %s (%s)' % (T7_THROW_DIRS.get(fid, (None, 'T7'))[1], fr['motion']['name'], at['name']), 'input': inp,
                'startup': round(at['first_active'] / 60, 4), 'active': round((at['last_active'] - at['first_active'] + 1) / 60, 4),
                'recovery': round(max(0, at['frames'] - at['last_active']) / 60, 4),
                'damage': num(fr['damage']['total']), 'limb': 'both', 'heavy': True, 'knock': 0, 'soulGain': 13,
@@ -203,7 +215,7 @@ def throw_rewrite(msf, raw, ms, changes):
         ms.setdefault('slots', {})[c['slot']] = c['to']
     block = ms.setdefault('t7_throw_slot_fix', {})
     block.setdefault('passes', []).append({
-        'date': '2026-12-04', 'reason': 't7_throw_pair',
+        'date': '2026-12-30', 'reason': 't7_throw_pair',
         'why': "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker "
                'throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json',
         'reslotted': [{k: c[k] for k in ('slot', 'from', 'from_name', 'to')} for c in changes]})
@@ -226,7 +238,7 @@ def main():
         for fid, (d, pk) in sorted(t7_moves_table().items()):
             if fid not in tf or (only and fid not in only):
                 continue
-            ctx, out = throw_findings(fid, d, inputs, keep)
+            ctx, out = throw_findings(fid, T7_THROW_DIRS.get(fid, (d,))[0], inputs, keep)
             for c in out:
                 total += 1
                 print('%-10s slot %-18s %s (%s) -> %s (%s, dmg %s, break %s)' % (fid, c['slot'], c['from'], c['from_name'],

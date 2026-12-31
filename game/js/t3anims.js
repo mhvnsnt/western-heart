@@ -1137,6 +1137,15 @@ export const T7_GRAPHS = {
   // community chara-ID table (TekkenMovesetExtractor additionalReqDetails.py); Pantera runs King's own moveset.
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/', charId: 2 },
 };
+/* T7 THROW BASES (2026-12-30, Ryusan exact throw pairs): the T7 base dir whose skeleton +
+   throws/ pair table a fighter's throw clips retarget from. Separate from T7_GRAPHS so wiring
+   Ryusan's Lucky Chloe (dnc) throws does not switch on the full-graph development driver for
+   her (its charId/requirement behaviour is Pantera/King-proven only). */
+export const T7_THROW_BASES = {
+  pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
+  ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/dnc/' },
+};
+function t7ThrowBaseDef(fid) { return T7_THROW_BASES[fid] || T7_GRAPHS[fid] || null; }
 const _t7graphs = {}; const _t7graphLoading = {};
 export function ensureT7Graph(fid, THREE, { fetchJson = fetchT7Json } = {}) {
   const def = T7_GRAPHS[fid];
@@ -1183,7 +1192,7 @@ export function t7GraphRetarget(fid, key, model, THREE, instanceKey = null) {
   return retargetT3Clips({ [name]: clip }, b.skelId, model, THREE, instanceKey, [name]);
 }
 /** Retarget ONE standalone T7 throw clip (game/assets/anim/t7/king/throws/<key>.json, wh-anim/1) onto
-    `model` as action 't7throw:<key>', or null. Lane 3 (2026-11-20, pantera-throwwire): the throw path
+    `model` as action 't7throw:<fid>:<key>', or null. Lane 3 (2026-11-20, pantera-throwwire): the throw path
     must not load the whole 57 MB graph bank (ensureT7Graph), so the clip record is handed in directly.
     Mirrors ensureDwMoves: the T7 king skeleton is fetched once into _t3skelCache under the same
     't7:assets/anim/t7/king/' id the graph bank uses, then jsonToClip + retargetT3Clips (which analyzes
@@ -1191,7 +1200,7 @@ export function t7GraphRetarget(fid, key, model, THREE, instanceKey = null) {
     returns null (T3 fallback). */
 const _t7throwSkelLoading = {};
 export async function t7ThrowClipRetarget(fid, key, record, model, THREE, { fetchJson = fetchT7Json } = {}) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def || !record || !model) return null;
   const skelId = 't7:' + def.dir;
   if (!_t3skelCache[skelId]) {
@@ -1201,12 +1210,12 @@ export async function t7ThrowClipRetarget(fid, key, record, model, THREE, { fetc
   }
   const clip = jsonToClip(`t7throw_${fid}_${key}`, record, THREE);
   if (!clip) return null;
-  const name = 't7throw:' + key;
+  const name = 't7throw:' + fid + ':' + key;
   return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
 }
 /** Warm the T7 king skeleton cache for the throw path (Lane 5, 2026-11-20): the skeleton fetch is the only async step inside t7ThrowClipRetarget, so preloading it at fighter bind lets the sync twin below retarget immediately. Fire-and-forget — returns the loading promise; a failure resolves null and the throws keep the T3 pair. Same skelId ('t7:' + dir) and same fetch (fetchT7Json: page, then jsDelivr) as t7ThrowClipRetarget / ensureT7Graph, so all three share one cache entry. */
 export function ensureT7ThrowSkeleton(fid) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def) return Promise.resolve(null);
   const skelId = 't7:' + def.dir;
   if (_t3skelCache[skelId]) return Promise.resolve(_t3skelCache[skelId]);
@@ -1218,18 +1227,18 @@ export function ensureT7ThrowSkeleton(fid) {
 }
 /** The cached T7 king skeleton for fighter fid's throw path (wh-anim-skel/1), or null — sync read, never fetches (t7-fbik.js full-body pair solve). */
 export function getT7ThrowSkeleton(fid) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   return def ? (_t3skelCache['t7:' + def.dir] || null) : null;
 }
-/** Synchronous twin of t7ThrowClipRetarget for the throw bind path (fighter.js _bindThrowPair is sync — the DW swap precedent: packs preload at bind, the swap reads the cache). Same clip naming ('t7throw:<key>'), same jsonToClip + retargetT3Clips, so the two can never drift apart in output. Returns the retargeted clips or null: null when the T7 king skeleton is not cached yet (the skeleton load is kicked off for the next throw and the caller keeps the T3 pair), when the record/model is missing, or when the clip fails to build. */
+/** Synchronous twin of t7ThrowClipRetarget for the throw bind path (fighter.js _bindThrowPair is sync — the DW swap precedent: packs preload at bind, the swap reads the cache). Same clip naming ('t7throw:<fid>:<key>'), same jsonToClip + retargetT3Clips, so the two can never drift apart in output. Returns the retargeted clips or null: null when the T7 king skeleton is not cached yet (the skeleton load is kicked off for the next throw and the caller keeps the T3 pair), when the record/model is missing, or when the clip fails to build. */
 export function t7ThrowClipRetargetSync(fid, key, record, model, THREE) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def || !record || !model) return null;
   const skelId = 't7:' + def.dir;
   if (!_t3skelCache[skelId]) { ensureT7ThrowSkeleton(fid).catch(() => {}); return null; }
   const clip = jsonToClip(`t7throw_${fid}_${key}`, record, THREE);
   if (!clip) return null;
-  const name = 't7throw:' + key;
+  const name = 't7throw:' + fid + ':' + key;
   return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
 }
 /* REAL T7 HIT REACTIONS (2026-12-14, owner: "hit reactions for 81% of the moves"). Each T7-pack move's own
