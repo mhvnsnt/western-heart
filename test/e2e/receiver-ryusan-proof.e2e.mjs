@@ -270,16 +270,16 @@ await throwScenario('ryusan-throw-df1plus2-front', 'd/f+1+2');
 // throw window), attacker placed at the receiver's left/right/back
 // diagonal inside grab lateral range; the grab press is real.
 // Exact situation damage: left/right 40 (hp 140), back 50 (hp 130).
-const sideSetup = (dz) => [(dz) => {
+const sideSetup = (dz) => `(() => {
   const g = window.__game;
-  g.p1.root.position.set(-0.1, window.__gy || 0, dz);
+  g.p1.root.position.set(-0.1, window.__gy || 0, ${dz});
   g.p2.root.position.set(0.5, window.__gy || 0, 0);
   g.p1.facing = 1; g.p2.facing = -1;
   if (typeof g.p2._faceYaw === 'number') g.p2._faceYaw = -Math.PI / 2;
   g.p2._enter('attack'); g.p2.attackName = '1';
   g.p2.attack = { damage: 10, startup: 0.1, active: 0.05, recovery: 2.0 };
   g.p2._attackPhase = 'recovery'; g.p2.stateT = 0;
-}, dz];
+})()`;
 await throwScenario('ryusan-throw-1plus3-left', '1+3', null,
   'attacker at receiver left diagonal, receiver in recovery', sideSetup(0.75), 140);
 await throwScenario('ryusan-throw-1plus3-right', '1+3', null,
