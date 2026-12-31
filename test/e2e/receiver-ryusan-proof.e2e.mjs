@@ -56,7 +56,7 @@ const ok = (c, m) => { if (!c) { fails.push(m); console.log('FAIL', m); } else c
 const note = (c, m) => { if (!c) { soft.push(m); console.log('SOFT-FAIL', m); } else console.log('ok:', m); };
 console.log('ryusan model:', await ensureRyusanModel());
 const b = browser;
-const p = await b.newPage({ viewport: { width: 854, height: 480 } });
+const p = await b.newPage({ viewport: { width: 640, height: 360 } });
 const pageErrors = [];
 const throwLog = [];
 p.on('pageerror', (e) => pageErrors.push(String(e).slice(0, 300)));
@@ -154,7 +154,7 @@ const knocker = moves.filter((m) => simple(m) && (m.knockdown || (m.knock || 0) 
   .sort((a, c) => (c.knock || 0) - (a.knock || 0))[0];
 console.log('launcher input:', launcher && launcher.input, 'knock input:', knocker && knocker.input);
 
-const meta = { pairing: ids, fpsStepped: 60, frameEverySteps: 4, scenarios: [] };
+const meta = { pairing: ids, fpsStepped: 60, frameEverySteps: 10, scenarios: [] };
 
 // Run one scenario: optional in-page setup, press a real input,
 // step + capture clean frames, return every stepped snapshot.
@@ -167,7 +167,7 @@ async function scenario(name, { place = null, setup = null, press = null, steps 
   let shot = 0;
   const capture = async () => {
     await p.evaluate(() => window.__renderProof());
-    await p.screenshot({ path: path.join(dir, `f${String(shot).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 72 });
+    await p.screenshot({ path: path.join(dir, `f${String(shot).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 65 });
     shot++;
   };
   await capture();
@@ -183,13 +183,14 @@ async function scenario(name, { place = null, setup = null, press = null, steps 
     frames.push(...await p.evaluate(() => window.__step(1)));
     await p.evaluate(([bb, dd]) => { window.__key(bb, 'keyup'); window.__key(dd, 'keyup'); }, [btns, dirs]);
   }
-  for (let done = 0; done < steps; done += 4) {
-    frames.push(...await p.evaluate(() => window.__step(4)));
+  for (let done = 0; done < steps; done += 10) {
+    frames.push(...await p.evaluate(() => window.__step(10)));
     await capture();
   }
   const entry = {
     name, press, staged, framesCaptured: shot,
     p1States: [...new Set(frames.map((f) => f.p1.st))],
+    p1Attacks: [...new Set(frames.map((f) => f.p1.an).filter(Boolean))],
     p2States: [...new Set(frames.map((f) => f.p2.st))],
     p1Clips: [...new Set(frames.map((f) => f.p1.clip).filter(Boolean))],
     p2Clips: [...new Set(frames.map((f) => f.p2.clip).filter(Boolean))],
@@ -260,7 +261,7 @@ if (knocker) {
 // ---- Ryusan exact T7 throw pairs (front inputs) ----
 async function throwScenario(name, press, place = null, staged = null) {
   const before = throwLog.length;
-  const e = await scenario(name, { press, place, staged, steps: 260 });
+  const e = await scenario(name, { press, place: place || { p1x: -0.5, p2x: 0.5 }, staged, steps: 260 });
   e.throwLog = throwLog.slice(before);
   const exec = e.p1States.includes('throwExec') && e.p2States.includes('thrownExec');
   ok(exec, `${name} (${press}): throwExec/thrownExec pair in-engine (p1 ${e.p1States}, p2 ${e.p2States})`);
@@ -276,11 +277,11 @@ await throwScenario('ryusan-throw-df1plus2-front', 'd/f+1+2');
 // Side/back situations of 1+3: attacker placed at the receiver's
 // left / right / back (receiver faces -x); the grab press is real.
 await throwScenario('ryusan-throw-1plus3-left', '1+3',
-  { p1x: 0.6, p1z: 1.0, p2x: 0.6, p2z: 0 }, 'attacker placed at receiver left');
+  { p1x: 0.5, p1z: 1.0, p2x: 0.5, p2z: 0 }, 'attacker placed at receiver left');
 await throwScenario('ryusan-throw-1plus3-right', '1+3',
-  { p1x: 0.6, p1z: -1.0, p2x: 0.6, p2z: 0 }, 'attacker placed at receiver right');
+  { p1x: 0.5, p1z: -1.0, p2x: 0.5, p2z: 0 }, 'attacker placed at receiver right');
 await throwScenario('ryusan-throw-1plus3-back', '1+3',
-  { p1x: 1.7, p2x: 0.6 }, 'attacker placed behind receiver');
+  { p1x: 1.5, p2x: 0.5 }, 'attacker placed behind receiver');
 
 // Throw break: real 1+3, then the receiver's break input inside
 // the table window via the engine's own tryThrowBreak.
@@ -288,7 +289,7 @@ await throwScenario('ryusan-throw-1plus3-back', '1+3',
   const name = 'ryusan-throw-1plus3-break';
   const dir = path.join(SHOTS, name);
   fs.mkdirSync(dir, { recursive: true });
-  await p.evaluate(() => window.__reset(null));
+  await p.evaluate(() => window.__reset({ p1x: -0.5, p2x: 0.5 }));
   await p.evaluate(() => { window.__key(['1', '3']); });
   const frames = [...await p.evaluate(() => window.__step(1))];
   await p.evaluate(() => window.__key(['1', '3'], 'keyup'));
@@ -304,10 +305,10 @@ await throwScenario('ryusan-throw-1plus3-back', '1+3',
     });
   }
   let shot = 0;
-  for (let done = 0; done < 200; done += 4) {
-    frames.push(...await p.evaluate(() => window.__step(4)));
+  for (let done = 0; done < 200; done += 10) {
+    frames.push(...await p.evaluate(() => window.__step(10)));
     await p.evaluate(() => window.__renderProof());
-    await p.screenshot({ path: path.join(dir, `f${String(shot++).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 72 });
+    await p.screenshot({ path: path.join(dir, `f${String(shot++).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 65 });
   }
   const entry = {
     name, press: '1+3 then receiver break 1', staged: 'break via engine tryThrowBreak inside table window',
