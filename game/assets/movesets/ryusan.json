@@ -52969,6 +52969,191 @@
    "soulGain": 12,
    "move_class": "strike",
    "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+  },
+  "1+3~t7.throw": {
+   "name": "LUCKY CHLOE T7 Dc_lpk_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/dnc/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Dc_lpk_n",
+    "front_receiver": "Dc_lpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "LUCKY CHLOE T7 Dc_rpk_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_457",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/dnc/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_457",
+    "requires": [],
+    "front_motion": "Dc_rpk_n",
+    "front_receiver": "Dc_rpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/f+1+2~t7.throw": {
+   "name": "LUCKY CHLOE T7 Dc_monkey_n2 (Thrmv_B1_10)",
+   "input": "d/f+1+2",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 0,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_195",
+   "input_slots": [
+    "d/f+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/dnc/throws/pairs.json",
+    "attempt": "Thrmv_B1_10",
+    "attempt_key": "rotsm_195",
+    "requires": [],
+    "front_motion": "Dc_monkey_n2",
+    "front_receiver": "Dc_monkey_y2",
+    "front_damage": 0,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+1+3~t7.throw": {
+   "name": "LUCKY CHLOE T7 Dc_lpk_n (ThrmvLB2_00F)",
+   "input": "f+1+3",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_710",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/dnc/throws/pairs.json",
+    "attempt": "ThrmvLB2_00F",
+    "attempt_key": "common_710",
+    "requires": [],
+    "front_motion": "Dc_lpk_n",
+    "front_receiver": "Dc_lpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+2+4~t7.throw": {
+   "name": "LUCKY CHLOE T7 Dc_rpk_n (ThrmvRB2_00F)",
+   "input": "f+2+4",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.6333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_20",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/dnc/throws/pairs.json",
+    "attempt": "ThrmvRB2_00F",
+    "attempt_key": "common_20",
+    "requires": [],
+    "front_motion": "Dc_rpk_n",
+    "front_receiver": "Dc_rpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "slots": {
@@ -53145,11 +53330,11 @@
   "(During Rage) d/f+3+4:1+2": "(During Rage) d/f+3+4:1+2",
   "(During Rage) FC d/f+3+4:1+2": "(During Rage) FC d/f+3+4:1+2",
   "u/b+4": "u/b+4",
-  "1+3": "1+3",
-  "2+4": "2+4",
-  "f+1+3": "f+1+3",
-  "f+2+4": "f+2+4",
-  "d/f+1+2": "d/f+1+2",
+  "1+3": "1+3~t7.throw",
+  "2+4": "2+4~t7.throw",
+  "f+1+3": "f+1+3~t7.throw",
+  "f+2+4": "f+2+4~t7.throw",
+  "d/f+1+2": "d/f+1+2~t7.throw",
   "1+3 (left side)": "1+3 (left side)",
   "1+3 (right side)": "1+3 (right side)",
   "1+3 (back)": "1+3 (back)",
@@ -54355,5 +54540,47 @@
   "note": "Additive canon wiring for the Move List Creator. canon_moves entries are NEW entries; no Tekken moves entry was replaced or overwritten. Existing entries gained only an anim_ref field where one was missing. wh: refs are placeholders for animations not yet authored (see canon file header); made: refs are wiring labels pending the sibling animation lane clips. NOT play-verified.",
   "editor": "packages/creation-suite/src/movelist-editor.js (canon_moves + canon properties support)",
   "source_doc": "docs/canon-movelist-wiring-2026-10-24.md"
+ },
+ "t7_throw_slot_fix": {
+  "passes": [
+   {
+    "date": "2026-12-30",
+    "reason": "t7_throw_pair",
+    "why": "the throw input fires the fighter's T7 base throw: attempt clip, then the T7 throw pair (attacker throw motion + opponent ReactionList receiver), T7 damage and escapes, from throws/pairs.json",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3",
+      "from_name": "RYUSAN 1+3",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4",
+      "from_name": "RYUSAN 2+4",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "d/f+1+2",
+      "from": "d/f+1+2",
+      "from_name": "RYUSAN d/f+1+2",
+      "to": "d/f+1+2~t7.throw"
+     },
+     {
+      "slot": "f+1+3",
+      "from": "f+1+3",
+      "from_name": "RYUSAN f+1+3",
+      "to": "f+1+3~t7.throw"
+     },
+     {
+      "slot": "f+2+4",
+      "from": "f+2+4",
+      "from_name": "RYUSAN f+2+4",
+      "to": "f+2+4~t7.throw"
+     }
+    ]
+   }
+  ],
+  "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
  }
 }
