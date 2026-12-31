@@ -1,0 +1,148 @@
+# INACTIVE TEMPLATE: move to .github/workflows/lane-b-regate-jiggle-hosted.yml to activate.
+# Landed here because the agent token (repo scope, no workflow scope) cannot write .github/workflows via API (404, Dec 30). Muse Fringe
+name: lane-b-regate-jiggle-hosted
+# Lane B Dec 30: hosted-CI route for (1) roster dynamic re-gate and
+# (2) solid in-engine jiggle capture, because the self-hosted
+# oracle-gpu dynamic job has 0 runners (run 52868116536 cancelled,
+# dynamic job never picked up) and the local checkout is
+# execution-risk blocked pending the owner's plain yes.
+# - Re-gate runs tools/anim/roster_dynamic_gate.mjs (CPU skinning math
+#   through the game's own buildFighter path; this is NOT the WebGL
+#   telemetry gate in roster-arena-gate.yml, which stays oracle-gpu).
+# - Capture runs the actual game (game/index.html) in headless
+#   Chromium/SwiftShader via tools/proof-harness/fight.mjs, the same
+#   hosted pattern menu-touch-e2e already proves on ubuntu-latest.
+#   Solid models only, no burned-in labels, frames + console.log are
+#   uploaded as artifacts; numbers move only after artifact + owner eye.
+# Dispatch only: never slows PRs, never re-shows old proof.
+on:
+  workflow_dispatch:
+    inputs:
+      fighters:
+        description: "Comma ids for re-gate, or all (84, madelyn test rig excluded by the gate)"
+        default: "ryusan,rin,megami,tobi,star"
+        required: true
+      mode:
+        description: "both | regate | capture"
+        default: "both"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: lane-b-regate-jiggle-hosted
+  cancel-in-progress: false
+jobs:
+  regate:
+    if: ${{ inputs.mode == 'both' || inputs.mode == 'regate' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            game/js
+            game/data
+            game/netplay
+            game/index.html
+            game/assets/movesets
+            game/assets/anim/t3
+            game/assets/anim/t7
+            game/vendor
+            tools/anim
+            test/jiggle-secondary-wire.test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Expand sparse checkout to the measured fighters' model GLBs
+        env:
+          FIGHTERS: ${{ inputs.fighters }}
+        run: |
+          set -euo pipefail
+          if [ "$FIGHTERS" = "all" ]; then
+            node tools/anim/ci_sparse_models.mjs > /tmp/models.txt
+          else
+            node tools/anim/ci_sparse_models.mjs $(echo "$FIGHTERS" | tr ',' ' ') > /tmp/models.txt
+          fi
+          wc -l /tmp/models.txt
+          git sparse-checkout add --no-cone $(cat /tmp/models.txt)
+      - name: Roster dynamic re-gate (measured, never sampled-as-roster)
+        env:
+          FIGHTERS: ${{ inputs.fighters }}
+        run: |
+          set +e
+          mkdir -p proof-hosted-regate
+          if [ "$FIGHTERS" = "all" ]; then
+            node tools/anim/roster_dynamic_gate.mjs --all --json proof-hosted-regate/regate.json 2>&1 | tee proof-hosted-regate/regate.log
+          else
+            node tools/anim/roster_dynamic_gate.mjs --fighter "$FIGHTERS" --json proof-hosted-regate/regate.json 2>&1 | tee proof-hosted-regate/regate.log
+          fi
+          echo "${PIPESTATUS[0]}" > proof-hosted-regate/exit-code.txt
+          cat proof-hosted-regate/exit-code.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lane-b-regate-proof
+          path: proof-hosted-regate/
+          if-no-files-found: warn
+      - name: Gate verdict (red means measured fails, artifact above is the record)
+        run: |
+          code=$(cat proof-hosted-regate/exit-code.txt)
+          echo "roster_dynamic_gate exit=$code"
+          exit "$code"
+  jiggle-capture:
+    if: ${{ inputs.mode == 'both' || inputs.mode == 'capture' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /game
+            !/game/assets/music
+            /packages/creation-suite
+            /roster/pantera
+            /roster/phantom/attires/attire1
+            /tools/proof-harness
+            /tools/anim/node_game_env.mjs
+            /test/jiggle-secondary-wire.test.mjs
+            /test/e2e
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Jiggle wiring test (in module, main)
+        run: node --test test/jiggle-secondary-wire.test.mjs
+      - name: Install Playwright Chromium (menu-touch-e2e pattern)
+        run: |
+          cd test/e2e && npm init -y >/dev/null && npm i playwright@1.64.1 && npx playwright install --with-deps chromium
+      - name: Solid in-engine capture, Megami vs Tobi (both jiggle-driven 41/84 set)
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 >/tmp/srv.log 2>&1 &
+          sleep 2
+          export PLAYWRIGHT_MODULE="$PWD/test/e2e/node_modules/playwright/index.mjs"
+          export CHROMIUM_PATH=$(node -e "import('$PLAYWRIGHT_MODULE').then(m=>console.log(m.chromium.executablePath()))")
+          echo "chromium=$CHROMIUM_PATH"
+          PORT=8765 node tools/proof-harness/fight.mjs proof-hosted-jiggle megami tobi demo=1 12 500
+          ls -la proof-hosted-jiggle
+          cat proof-hosted-jiggle/console.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lane-b-jiggle-inengine-proof
+          path: proof-hosted-jiggle/
+          if-no-files-found: warn
+      - name: Fail on page errors or missing frames (no fake green)
+        run: |
+          set -euo pipefail
+          test -f proof-hosted-jiggle/f0.png
+          if grep -q '^pageerror' proof-hosted-jiggle/console.log; then
+            echo "page errors in capture, see console.log artifact"
+            exit 1
+          fi
+          grep -q '^STATE ' proof-hosted-jiggle/console.log
