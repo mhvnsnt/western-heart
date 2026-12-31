@@ -310,6 +310,15 @@ export function applyUniversalTransfer(fighterId, data) {
       mv.universal.canonRef = mv.anim_ref || null; // placeholder preserved, donor plays
       mv.anim_ref = f.donor;
     }
+    // Runtime clip binding is anim_t3 {bank,row} / t3_row (fighter.js
+    // getRealMove), not anim_ref: a generic row with no playable bank row
+    // copies its same-fighter donor's, labelled, so the donor actually
+    // plays in a fight instead of only existing in the registry.
+    if (f.after === 'generic' && f.donorKey && !mv.anim_t3 && mv.t3_row == null) {
+      const donor = data.moves[f.donorKey];
+      if (donor && donor.anim_t3) { mv.anim_t3 = donor.anim_t3; mv.universal.donorAnimT3 = donor.anim_t3; }
+      else if (donor && donor.t3_row != null) { mv.t3_row = donor.t3_row; mv.t3_source = mv.t3_source || donor.t3_source || data.t3_source; mv.universal.donorT3Row = donor.t3_row; }
+    }
   }
   const counts = countStates(filled);
   data._universal = { fighter: fighterId, ...counts };
