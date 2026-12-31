@@ -26,7 +26,11 @@ artifact is eye-checked by the owner. Clean stays 20/84, jiggle driven
 
 ## The hosted route (this PR)
 
-`.github/workflows/lane-b-regate-jiggle-hosted.yml`, dispatch only,
+`docs/jiggle-secondary/lane-b-regate-jiggle-hosted.workflow.yml`
+(template; activation = move to `.github/workflows/` — the agent
+token has `repo` scope but no `workflow` scope, API PUT to
+`.github/workflows/` returned 404 on Dec 30, so this lane cannot
+activate it itself), dispatch only,
 ubuntu-latest, sparse blob:none checkout (repo is ~30 GB, full
 checkout is not viable hosted):
 
