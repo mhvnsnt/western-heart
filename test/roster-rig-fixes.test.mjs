@@ -184,3 +184,109 @@ test('rig/texture fix wave: skin cleanup, texture transform, leg helpers', async
   assert.equal(L.legs.L.foot.name, 'LeftFoot');
   assert.equal(L.legs.R.toe.name, 'RightToeBase');
 });
+
+test('owner 2026-12-22 verdict: pose() rest, frame fix, facing entries', () => {
+  // Pantera/Purple Rain/Negativo good; Charger/Dio/Burger broken.
+  // Root cause 1: skeleton.pose() destroyed authored rest in the
+  // cleanup/gate path. It must not come back.
+  for (const f of ['game/js/skin-cleanup.js', 'tools/anim/roster_dynamic_gate.mjs', 'tools/anim/clay_render.mjs']) {
+    const src = readFileSync(join(ROOT, f), 'utf8');
+    assert.ok(!/\.skeleton\.pose\(\)/.test(src), `${f} must not call skeleton.pose()`);
+  }
+  const assets = readFileSync(join(ROOT, 'game/js/assets.js'), 'utf8');
+  assert.match(assets, /fixRigFrames\(model\)/, 'frame fix runs at instance creation');
+  assert.match(assets, /repairSkeleton\(model\)/, 'skeleton repair runs at instance creation');
+  assert.match(assets, /reweightDefectiveSkin\(model\)/, 'reweight runs at instance creation');
+  const facing = JSON.parse(readFileSync(join(ROOT, 'game/assets/models/model-facing.json'), 'utf8')).models;
+  assert.equal(facing.burger, '-Z', 'burger skeleton facing named after frame fix');
+  assert.equal(facing.charger, '-Z', 'charger skeleton facing named after frame fix');
+  // Gate shape family catches shatter by width growth vs own rest,
+  // not by absolute width (wide stance is not shatter).
+  const gate = readFileSync(join(ROOT, 'tools/anim/roster_dynamic_gate.mjs'), 'utf8');
+  assert.match(gate, /widthHeightExcess/, 'gate judges width growth vs rest span');
+  assert.match(gate, /shardEdgeFrac/, 'gate has shard/streak family');
+  // Star material 4 "metal" -> image "metal" is a legitimate diffuse.
+  assert.ok(!/rough\|metal\)/.test(gate), 'bare metal diffuse is not wrong-slot');
+});
+
+function buildCoreRig(rightArmDown) {
+  const model = new THREE.Group();
+  const bones = [];
+  const B = (name, parent, x, y, z) => {
+    const b = new THREE.Bone(); b.name = name; b.position.set(x, y, z);
+    (parent || model).add(b); bones.push(b); return b;
+  };
+  const hips = B('Hips', null, 0, 1.0, 0);
+  const spine = B('Spine', hips, 0, 0.12, 0);
+  const spine1 = B('Spine1', spine, 0, 0.12, 0);
+  const spine2 = B('Spine2', spine1, 0, 0.12, 0);
+  const neck = B('Neck', spine2, 0, 0.12, 0);
+  B('Head', neck, 0, 0.14, 0);
+  for (const s of ['Left', 'Right']) {
+    const d = s === 'Left' ? 1 : -1;
+    const sh = B(s + 'Shoulder', spine2, d * 0.08, 0.04, 0);
+    const arm = B(s + 'Arm', sh, d * 0.14, 0, 0);
+    if (rightArmDown && s === 'Right') {
+      const fore = B(s + 'ForeArm', arm, 0, -0.68, 0);
+      B(s + 'Hand', fore, 0, -0.60, 0);
+    } else {
+      const fore = B(s + 'ForeArm', arm, d * 0.26, 0, 0);
+      B(s + 'Hand', fore, d * 0.24, 0, 0);
+    }
+    const up = B(s + 'UpLeg', hips, d * 0.10, -0.04, 0);
+    const leg = B(s + 'Leg', up, 0, -0.44, 0);
+    const foot = B(s + 'Foot', leg, 0, -0.44, 0.03);
+    B(s + 'ToeBase', foot, 0, -0.05, 0.12);
+  }
+  const n = 6000;
+  const verts = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+  const idx = new Uint32Array(n);
+  for (let i = 0; i < n; i++) {
+    verts[i * 3] = (i % 60) / 60 * 1.6 - 0.8; verts[i * 3 + 1] = (i % 97) / 97 * 1.7; verts[i * 3 + 2] = 0;
+    si[i * 4] = bones.findIndex((b) => b.name === 'LeftArm'); sw[i * 4] = 1; idx[i] = i;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+  geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4));
+  geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  const mesh = new THREE.SkinnedMesh(geo, new THREE.MeshBasicMaterial());
+  model.add(mesh);
+  model.updateMatrixWorld(true);
+  mesh.bind(new THREE.Skeleton(bones));
+  model.updateMatrixWorld(true);
+  return { model, mesh, bones };
+}
+
+test('skeleton repair mirrors a ground-hanging arm chain, rest preserved', async () => {
+  const { repairSkeleton } = await import(join(ROOT, 'game/js/skeleton-repair.js'));
+  const { model, mesh, bones } = buildCoreRig(true);
+  const before = bones.map((b, i) => b.matrixWorld.clone().multiply(mesh.skeleton.boneInverses[i]));
+  const out = repairSkeleton(model);
+  assert.ok(out.repaired >= 2, `repaired ${out.repaired} bones`);
+  const pos = (name) => bones.find((b) => b.name === name)
+    .getWorldPosition(new THREE.Vector3());
+  assert.ok(Math.abs(pos('RightHand').y - pos('LeftHand').y) < 0.01, 'right hand mirrored to left height');
+  assert.ok(pos('RightHand').x < -0.6, 'right hand out on the right side');
+  bones.forEach((b, i) => {
+    const after = b.matrixWorld.clone().multiply(mesh.skeleton.boneInverses[i]);
+    after.elements.forEach((v, k) => assert.ok(Math.abs(v - before[i].elements[k]) < 1e-6,
+      'boneWorld*inverseBind preserved (rest mesh unchanged)'));
+  });
+  // Symmetric rig untouched.
+  const clean = buildCoreRig(false);
+  assert.equal(repairSkeleton(clean.model).repaired, 0, 'symmetric rig not repaired');
+});
+
+test('skin reweight rebuilds missing limb bones on defect signature', async () => {
+  const { reweightDefectiveSkin } = await import(join(ROOT, 'game/js/skin-reweight.js'));
+  const { model, mesh, bones } = buildCoreRig(false);
+  const out = reweightDefectiveSkin(model);
+  assert.equal(out.reweighted, 1, 'single-bone defect signature reweighted');
+  const si = mesh.geometry.attributes.skinIndex, sw = mesh.geometry.attributes.skinWeight;
+  const used = new Set();
+  for (let i = 0; i < si.count; i += 13) for (let k = 0; k < 4; k++)
+    if (sw.getComponent(i, k) > 0.01) used.add(bones[si.getComponent(i, k)].name);
+  for (const name of ['LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand', 'LeftLeg', 'RightLeg'])
+    assert.ok(used.has(name), `${name} populated after reweight`);
+});

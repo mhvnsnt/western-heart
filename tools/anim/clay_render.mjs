@@ -85,6 +85,11 @@ export async function buildFighter(id, { modelKey = null } = {}) {
   A.assets.facingYaw[key] = rec === '+X' ? -Math.PI / 2 : rec === '-X' ? Math.PI / 2 : 0;
   A.assets.facing[key] = rec === '-Z' ? -1 : 1;
   const inst = await quiet(async () => A.assets.createInstance(key, (c.colors && c.colors.suit) || 0x888888, (c.colors && c.colors.trim) || 0xcccccc, c.tintStrength || 0))();
+  // Authored rest snapshot (2026-12-22): skeleton.pose() is NOT the
+  // rest pose on armature-transformed / quantized rigs (Burger/
+  // Charger lying sideways, purplerain 16383 units wide), so every
+  // bind reference must restore these locals instead.
+  const rest = captureRest(inst.model);
   await quiet(M.loadFighterMovesets)();
   await quiet(M.ensureMovesets)([id]);
   const movesetId = M.getMovesetInfo && M.getMovesetInfo(id) ? id : (c.moveset || id);
@@ -110,7 +115,21 @@ export async function buildFighter(id, { modelKey = null } = {}) {
     if (cs) { root.scale.set(cs.w, cs.h, cs.w); size = cs; }
     inst.mixer.stopAllAction();
   } catch (e) { /* sizing is cosmetic */ }
-  return { c, key, inst, root, size, bank, t3, clips, texs };
+  return { c, key, inst, root, size, bank, t3, clips, texs, rest };
+}
+
+/* Authored-rest bone locals: capture right after createInstance
+   (fresh clone at rest), restore for any bind-pose measurement.
+   Never skeleton.pose() — see buildFighter note. */
+export function captureRest(model) {
+  const bones = [];
+  model.traverse((o) => { if (o.isBone) bones.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });
+  return bones;
+}
+export function restoreRest(rest) {
+  if (!rest) return false;
+  for (const [b, p, q, s] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); }
+  return true;
 }
 
 /* ---- software rasterizer ---- */
@@ -358,7 +377,7 @@ async function cliMain() {
   const meshes = collectMeshes(fx.root, flag('--clay') ? null : fx.texs);
   const LG = await import(join(ROOT, 'tools/anim/leg_gate.mjs'));
   const legs = LG.findLegs(inst.model);
-  const legRef = legs.legs.L && legs.legs.R ? LG.captureBind(inst.model, legs.legs) : null;
+  const legRef = legs.legs.L && legs.legs.R ? LG.captureBind(inst.model, legs.legs, fx.rest) : null;
   const tg = textureGate(meshes);
   const gates = { fighter: id, model: key, texture: tg, legs: legRef ? {} : { error: 'leg bones not found' } };
   console.log(`[gate] texture ${tg.ok ? 'PASS' : 'FAIL'}: ${tg.textured}/${tg.total} tris textured, ${tg.flat} authored flat colour` +

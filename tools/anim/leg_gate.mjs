@@ -88,9 +88,14 @@ function bodyFrame(L, hips) {
 /* Capture the bind pose reference: the body's LEFT vector (the knee and ankle hinge axis at rest) in each leg bone's
    local space. A knee is a hinge: carried by the thigh and by the shin, that vector must stay (nearly) the same; the
    ankle's flex axis likewise follows the shin. This stays well defined at any bend, unlike a forward vector. */
-export function captureBind(model, L) {
+export function captureBind(model, L, rest = null) {
   const meshes = []; model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) meshes.push(o); });
-  for (const m of meshes) m.skeleton.pose();
+  // Authored rest, not skeleton.pose() (2026-12-22: pose() lies
+  // Burger/Charger sideways and un-quantizes purplerain/negativo/
+  // dio to 16383-unit space; ankle/toes references measured there
+  // are garbage). Callers with a buildFighter result pass fx.rest.
+  if (rest) { for (const [b, p, q, s] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); } }
+  else for (const m of meshes) m.skeleton.pose();
   model.updateMatrixWorld(true);
   _frameRef = null;
   let { left, fwd } = bodyFrame(L);
@@ -218,7 +223,7 @@ export async function gateFighter(fx, clipNames, { fps = 10, secs = 1.5, id } = 
   const { inst } = fx;
   const L = findLegs(inst.model);
   if (!L.legs.L || !L.legs.R) return { id, error: 'leg bones not found', clips: {} };
-  const ref = captureBind(inst.model, L.legs);
+  const ref = captureBind(inst.model, L.legs, fx.rest);
   const bind = measure(inst.model, L.legs, ref);
   const out = { id, bones: Object.fromEntries(['L', 'R'].map((s) => [s, ['up', 'leg', 'foot', 'toe'].map((k) => L.legs[s][k] && L.legs[s][k].name)])), bind, clips: {} };
   for (const name of clipNames) {

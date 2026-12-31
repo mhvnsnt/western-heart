@@ -26,6 +26,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+if (process.env.WH_RETARGET_ANKLE_HINGE === '1')
+  globalThis.__WH_RETARGET_LAYERS = { ...(globalThis.__WH_RETARGET_LAYERS || {}), ankleHinge: true };
+if (process.env.WH_RETARGET_ANKLE_ROLL === '0')
+  globalThis.__WH_RETARGET_LAYERS = { ...(globalThis.__WH_RETARGET_LAYERS || {}), ankleRoll: false };
 const CR = await import(join(ROOT, 'tools/anim/clay_render.mjs'));
 const LG = await import(join(ROOT, 'tools/anim/leg_gate.mjs'));
 const THREE = await import('three');
@@ -33,9 +37,15 @@ const THREE = await import('three');
 export const LIMITS = {
   crushRatioLo: 0.35, crushRatioHi: 2.6, crushP99FailFrac: 0.02,
   holeFrac: 0.01, handcuffDist: 0.35, facingVelocityDot: 0.2,
+  // Shape/shard family (2026-12-22 owner verdict: Charger clean +
+  // Burger crush-fixed by this gate while both rendered shattered;
+  // rigid shards keep edge ratios ~1, so crush cannot see them).
+  shardEdgeFrac: 0.004, widthHeight: 1.45, widthHeightExcess: 1.28,
+  heightRatioLo: 0.5,
+  headAboveHips: 0.12,
 };
 
-export function judgeDynamic(m) {
+export function judgeDynamic(m, clipName = 'stance') {
   const fails = [];
   if (m.crushBadFrac > LIMITS.crushP99FailFrac)
     fails.push(`crush/stretch ${(m.crushBadFrac * 100).toFixed(1)}% sampled edges outside ${LIMITS.crushRatioLo}-${LIMITS.crushRatioHi}x bind`);
@@ -46,10 +56,29 @@ export function judgeDynamic(m) {
   if (m.facingVelocityDot != null && m.facingVelocityDot < LIMITS.facingVelocityDot)
     fails.push(`facing!=velocity dot ${m.facingVelocityDot.toFixed(2)} (walking backward)`);
   for (const f of m.legFails || []) fails.push(f);
+  // Shape/shard judged on stance/walk only: attack clips legitimately
+  // flip/crouch/extend (jin-bank light: head below hips, width/height
+  // 2.22 at the fall frame on rin/byou — a real fall, not shatter).
+  // The owner-seen shatter was in stance. Crush/leg judge every clip.
+  const shapeClip = clipName === 'stance' || clipName === 'walkFwd';
+  if (shapeClip && m.shardEdgeFrac != null && m.shardEdgeFrac > LIMITS.shardEdgeFrac)
+    fails.push(`shards/streaks ${(m.shardEdgeFrac * 100).toFixed(2)}% sampled edges longer than 0.3x body height (rigid shards crush metrics miss)`);
+  if (shapeClip && m.widthHeight != null && m.widthHeight > LIMITS.widthHeight)
+    fails.push(`shape: posed width/height ${m.widthHeight.toFixed(2)} (lying/shattered, not a standing fighter)`);
+  // Wide fighters in a wide stance legitimately exceed the old
+  // absolute 1.12 (burger rest span/height is already 1.14 and his
+  // repaired stance renders coherent at 1.26); shatter is width
+  // growth against the fighter's own rest span (dio 0.81 -> 1.34).
+  if (shapeClip && m.widthHeightExcess != null && m.widthHeightExcess > LIMITS.widthHeightExcess)
+    fails.push(`shape: posed width/height ${m.widthHeight.toFixed(2)} is ${m.widthHeightExcess.toFixed(2)}x rest span/height (shattered, not a standing fighter)`);
+  if (shapeClip && m.heightRatio != null && m.heightRatio < LIMITS.heightRatioLo)
+    fails.push(`shape: posed height ${(m.heightRatio * 100).toFixed(0)}% of rest height (collapsed/lying)`);
+  if (shapeClip && m.headAboveHips != null && m.headAboveHips < LIMITS.headAboveHips)
+    fails.push(`shape: head only ${(m.headAboveHips * 100).toFixed(0)}% of body height above hips (head not on top)`);
   return fails;
 }
 
-function skinnedSamples(model, maxTris = 2500) {
+function skinnedSamples(model, maxTris = 5000) {
   const samples = [];
   model.traverse((o) => {
     if (!o.isSkinnedMesh || !o.skeleton) return;
@@ -231,21 +260,24 @@ export function textureFails(fx) {
       const bc = m.pbrMetallicRoughness && m.pbrMetallicRoughness.baseColorTexture;
       if (!bc) return;
       const nm = imgName(bc.index);
-      if (/^(normal|orm|rough|metal)/i.test(nm) || /normalgl/i.test(nm))
+      // Bare "metal" is a legitimate diffuse for a metal part
+      // (star material 4 "metal" -> image "metal", measured);
+      // metallic-roughness maps are the wrong-slot defect.
+      if (/^(normal|orm|rough|metallic)/i.test(nm) || /normalgl/i.test(nm))
         fails.push(`texture: material ${mi} base colour points at "${nm}" (wrong slot)`);
     });
   }
   return fails;
 }
 
-export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) { // 60 Hz frame audit (owner 2026-12-22)
+export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id, clips = ['stance', 'walkFwd', 'light'] } = {}) { // 60 Hz frame audit (owner 2026-12-22)
   const { inst } = fx;
   const model = inst.model;
   const L = LG.findLegs(model);
-  const ref = (L.legs.L && L.legs.R) ? LG.captureBind(model, L.legs) : null;
+  const ref = (L.legs.L && L.legs.R) ? LG.captureBind(model, L.legs, fx.rest) : null;
   const samples = skinnedSamples(model);
   if (!samples.length) return { id, error: 'no skinned triangles sampled', clips: {} };
-  model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.pose(); });
+  CR.restoreRest(fx.rest); // authored rest; pose() shatters armature/quantized rigs (2026-12-22)
   fx.root.updateMatrixWorld(true);
   const sampler = makeSampler(samples);
   // Bind reference = skinned pose() bind. (2026-12-22 A/B: source
@@ -272,8 +304,18 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
   const hipsFwd = () => hipsFwdLocal.clone()
     .applyQuaternion(hips.getWorldQuaternion(new THREE.Quaternion()));
   const wristL = findBone(model, /LeftHand$/i), wristR = findBone(model, /RightHand$/i);
+  const head = findBone(model, /^(mixamorig[:_]?)?Head$/i);
+  let bindY0 = Infinity, bindY1 = -Infinity;
+  let bindX0 = Infinity, bindX1 = -Infinity, bindZ0 = Infinity, bindZ1 = -Infinity;
+  for (let i = 0; i < bindPos.length; i += 3) {
+    bindY0 = Math.min(bindY0, bindPos[i + 1]); bindY1 = Math.max(bindY1, bindPos[i + 1]);
+    bindX0 = Math.min(bindX0, bindPos[i]); bindX1 = Math.max(bindX1, bindPos[i]);
+    bindZ0 = Math.min(bindZ0, bindPos[i + 2]); bindZ1 = Math.max(bindZ1, bindPos[i + 2]);
+  }
+  const restH = Math.max(1e-6, bindY1 - bindY0);
+  const restWidthHeight = Math.max(bindX1 - bindX0, bindZ1 - bindZ0) / restH;
   const out = { id, sampledTris: samples.length, clips: {} };
-  for (const name of ['stance', 'walkFwd', 'light']) {
+  for (const name of clips) {
     const clip = fx.clips && fx.clips[name];
     if (!clip) { out.clips[name] = { missing: true }; continue; }
     inst.mixer.stopAllAction();
@@ -281,6 +323,7 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
     a.reset(); a.setLoop(THREE.LoopRepeat, Infinity); a.setEffectiveWeight(1); a.play();
     const nF = Math.max(1, Math.round(Math.min(secs, clip.duration || secs) * fps));
     let crushBad = 0, crushTotal = 0, holes = 0, holeTotal = 0, handcuffFrames = 0;
+    let shardBad = 0, shardTotal = 0, widthHeight = 0, heightRatio = Infinity, headAboveHips = Infinity;
     const legFails = new Set();
     let hipsStart = null, hipsEnd = null, fwdSum = new THREE.Vector3();
     for (let f = 0; f < nF; f++) {
@@ -293,6 +336,24 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
         crushTotal++;
         const r = edges[i] / bindEdges[i];
         if (r < LIMITS.crushRatioLo || r > LIMITS.crushRatioHi) crushBad++;
+      }
+      // Shape/shard metrics on the same sampled triangles.
+      {
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+        for (let i = 0; i < tris.length; i += 3) {
+          x0 = Math.min(x0, tris[i]); x1 = Math.max(x1, tris[i]);
+          y0 = Math.min(y0, tris[i + 1]); y1 = Math.max(y1, tris[i + 1]);
+          z0 = Math.min(z0, tris[i + 2]); z1 = Math.max(z1, tris[i + 2]);
+        }
+        const ph = Math.max(1e-6, y1 - y0);
+        widthHeight = Math.max(widthHeight, Math.max(x1 - x0, z1 - z0) / ph);
+        heightRatio = Math.min(heightRatio, ph / restH);
+        for (let i = 0; i < edges.length; i++) { shardTotal++; if (edges[i] > 0.3 * restH) shardBad++; }
+        if (head && hips) {
+          const hy = head.getWorldPosition(new THREE.Vector3()).y;
+          const py = hips.getWorldPosition(new THREE.Vector3()).y;
+          headAboveHips = Math.min(headAboveHips, (hy - py) / restH);
+        }
       }
       const areas = triAreasArr(tris, samples.length);
       for (let i = 0; i < areas.length; i++) {
@@ -330,9 +391,13 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
       crushBadFrac: crushTotal ? crushBad / crushTotal : 0,
       holeFrac: holeTotal ? holes / holeTotal : 0,
       handcuffFrames, facingVelocityDot,
+      shardEdgeFrac: shardTotal ? shardBad / shardTotal : 0,
+      widthHeight, widthHeightExcess: restWidthHeight > 0 ? widthHeight / restWidthHeight : null,
+      heightRatio: heightRatio === Infinity ? null : heightRatio,
+      headAboveHips: headAboveHips === Infinity ? null : headAboveHips,
       legFails: [...legFails],
     };
-    m.fails = judgeDynamic(m);
+    m.fails = judgeDynamic(m, name);
     out.clips[name] = m;
   }
   inst.mixer.stopAllAction();
@@ -383,8 +448,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     let r;
     try {
       const l = console.log, w = console.warn; console.log = console.warn = () => {};
+      const statMark = ['__WH_RIG_FRAME_STATS', '__WH_SKELETON_REPAIR_STATS',
+        '__WH_SKIN_REWEIGHT_METRICS', '__WH_SKIN_STATS']
+        .map((k) => (globalThis[k] || []).length);
       let fx; try { fx = await CR.buildFighter(id); } finally { console.log = l; console.warn = w; }
       r = await gateFighterDynamic(fx, { id });
+      r.rigFixStats = Object.fromEntries(
+        ['__WH_RIG_FRAME_STATS', '__WH_SKELETON_REPAIR_STATS',
+          '__WH_SKIN_REWEIGHT_METRICS', '__WH_SKIN_STATS']
+          .map((k, i) => [k.replace(/^__WH_|_STATS$|_METRICS$/g, '').toLowerCase(),
+            (globalThis[k] || []).slice(statMark[i])]));
     } catch (e) { r = { id, error: String(e && e.message || e) }; }
     report.push(r);
     if (r.error) { console.log(`${id}: ERROR ${r.error}`); continue; }

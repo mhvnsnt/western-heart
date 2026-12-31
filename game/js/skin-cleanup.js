@@ -52,8 +52,19 @@ export function cleanSkinWeights(model) {
     const si = geo.attributes.skinIndex;
     const sw = geo.attributes.skinWeight;
     if (!pos || !si || !sw) { cleaned.add(geo); continue; }
-    // True bind pose, so vertex and bone positions share one frame.
-    mesh.skeleton.pose();
+    // Measure at the AUTHORED rest pose (bones as loaded), never
+    // skeleton.pose(): pose() writes inverse-bind matrices back as
+    // LOCAL bone transforms, which is only the rest pose when the
+    // armature chain carries no transform. Measured 2026-12-22
+    // (owner: Charger/Dio/Burger "really broken all types ways",
+    // Pantera/Purple Rain/Negativo good): Burger/Charger carry a
+    // -90deg X "Character" armature node, so pose() left the rig
+    // lying sideways (Hips z=-1.10, head z=-1.62) and the retarget
+    // then built every clip on a lying rest — shattered stance,
+    // leg slabs. Quantized rigs (purplerain/negativo/dio) pose()
+    // to raw quantized units (bbox 16383 wide). Authored rest is
+    // upright metres for all of them; createInstance clones are
+    // always at rest when this first runs per geometry.
     model.updateMatrixWorld(true);
     mesh.skeleton.update();
     const bones = mesh.skeleton.bones;
