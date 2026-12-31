@@ -100,9 +100,47 @@ async function boot() {
     return h;
   });
 
-  // 3. Runtime jiggle (spring bones).
+  // 3. Runtime secondary motion (owner Dec 30: jiggle everywhere,
+  // industry-standard single-driver ownership). jiggle.js owns
+  // soft-tissue bones (breast/butt/belly/thigh-fat) with squeeze
+  // anti-clip; springbones.js owns hair/cloth/tail/accessory
+  // chains and excludes jiggle-claimed bones. Per frame, after the
+  // pose: limb collision -> jiggle -> springbones -> render.
   const springs = await tryInit('springbones', './springbones.js', async (m) => {
     return new m.WHSpringBones();
+  });
+  const jiggleMod = await tryInit('jiggle', './jiggle.js', async (m) => {
+    const rigs = new Map();   // slot key -> { root, rig, springChains }
+    return {
+      rigs,
+      attach(key, root) {
+        const prev = rigs.get(key);
+        if (prev && prev.root === root) return prev;
+        if (prev) {
+          prev.rig.dispose();
+          if (springs) springs.removeChainsForRoot(prev.root);
+        }
+        const rig = m.JiggleRig.fromMesh(root, 'auto');
+        rig.setIntensity('natural');
+        const springChains = springs
+          ? springs.autoDiscover(root, { exclude: rig.claimedBones }) : 0;
+        const entry = { root, rig, springChains };
+        rigs.set(key, entry);
+        return entry;
+      },
+      update(dt) { for (const e of rigs.values()) e.rig.update(dt); },
+      info() {
+        const out = {};
+        for (const [key, e] of rigs) {
+          out[key] = {
+            softTissueBones: e.rig.activeBones,
+            families: e.rig.families,
+            springChains: e.springChains,
+          };
+        }
+        return out;
+      },
+    };
   });
 
   // 3b. Universal limb self-collision (owner Dec 23-24: Chatur arms
@@ -279,7 +317,7 @@ async function boot() {
 
   // ---- per-frame updates (own rAF; never touches the combat step) ----
   let last = performance.now();
-  const seenFighters = new WeakSet();
+  const seenFighters = new Map();   // slot key -> fighter root attached
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -301,12 +339,19 @@ async function boot() {
       if (S.efx) S.efx.tick(dt);
       if (S.hits) S.hits.update(dt);
       if (S.surgefx) S.surgefx.update(dt);
-      // Attach spring chains + nameplates to newly spawned fighters.
+      // Attach secondary motion + nameplates to spawned fighters.
+      // Root identity is the key: a fighter/attire swap re-attaches
+      // (old jiggle rig disposed, old spring chains dropped).
       for (const key of ['p1', 'p2']) {
         const f = game[key];
-        if (f && f.root && !seenFighters.has(f)) {
-          seenFighters.add(f);
-          if (S.springbones && springs) {
+        if (f && f.root && seenFighters.get(key) !== f.root) {
+          seenFighters.set(key, f.root);
+          if (S.jiggle && jiggleMod) {
+            const e = S.jiggle.attach(key, f.root);
+            console.info(`[WHIntegration] secondary on ${f.char && f.char.id}: ` +
+              `${e.rig.activeBones.length} soft-tissue bone(s) ${JSON.stringify(e.rig.families)}, ` +
+              `${e.springChains} spring chain(s)`);
+          } else if (S.springbones && springs) {
             const n = S.springbones.autoDiscover(f.root);
             if (n) console.info(`[WHIntegration] ${n} spring chain(s) on ${f.char && f.char.id}`);
           }
@@ -320,6 +365,7 @@ async function boot() {
         }
       }
       if (S.limbcollision) S.limbcollision.update([game.p1, game.p2]);
+      if (S.jiggle) S.jiggle.update(dt);
       if (S.springbones) S.springbones.update(dt, now / 1000);
       if (S.labels) S.labels.update(dt, camera);
       if (S.camdirector) S.camdirector.update(dt);

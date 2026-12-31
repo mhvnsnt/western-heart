@@ -1,0 +1,1551 @@
+{
+ "schema": "wh-jiggle-chain-inventory-v1",
+ "date": "2026-12-30",
+ "signed": "Muse Fringe",
+ "sourceSha": "8f484cd250617e4c45210f624121f44cf523317b",
+ "method": "FULL_ROSTER model -> MODEL_URLS default GLB; skeleton joints from GLB JSON chunk (range fetch); classified by runtime classifiers in game/js/jiggle.js + game/js/springbones.js. Attires beyond default not measured.",
+ "summary": {
+  "fighters": 84,
+  "measured": 84,
+  "withSoftTissue": 37,
+  "withBreast": 36,
+  "withButt": 6,
+  "withBelly": 3,
+  "withHairChain": 8,
+  "withTailChain": 3,
+  "withAccessoryChain": 4,
+  "withClothChain": 2,
+  "withAnySecondary": 41,
+  "withNoSecondaryBones": 43
+ },
+ "fighters": {
+  "bf-static": {
+   "model": "bf-static",
+   "path": "roster/bf-static/attires/attire1/model-rigged.glb",
+   "bytes": 626396,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "rin": {
+   "model": "rin-body",
+   "path": "game/assets/models/rin-body-v2.glb",
+   "bytes": 6051764,
+   "jointCount": 20,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-tyneshia": {
+   "model": "bf-tyneshia",
+   "path": "roster/bf-tyneshia/attires/attire1/model-rigged.glb",
+   "bytes": 696852,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-edwin-kennedy": {
+   "model": "bf-edwin-kennedy",
+   "path": "roster/bf-edwin-kennedy/attires/attire1/model-rigged.glb",
+   "bytes": 476892,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-cody": {
+   "model": "bf-cody",
+   "path": "roster/bf-cody/attires/attire1/model-rigged.glb",
+   "bytes": 558548,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-finxsse": {
+   "model": "bf-finxsse",
+   "path": "roster/bf-finxsse/attires/attire1/model-rigged.glb",
+   "bytes": 558980,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "koreshi": {
+   "model": "koreshi",
+   "path": "roster/koreshi/attires/attire1/model-rigged.glb",
+   "bytes": 24664409,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "tou": {
+   "model": "tou-body",
+   "path": "game/assets/models/tou-soul-tex.glb",
+   "bytes": 1616136,
+   "jointCount": 22,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-wreck-patterson": {
+   "model": "bf-wreck-patterson",
+   "path": "roster/bf-wreck-patterson/attires/attire1/model-rigged.glb",
+   "bytes": 537932,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "deathfang": {
+   "model": "deathfang",
+   "path": "roster/deathfang/attires/attire1/model.glb",
+   "bytes": 16333308,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-jager": {
+   "model": "bf-jager",
+   "path": "roster/bf-jager/attires/attire1/model-rigged-realigned.glb",
+   "bytes": 4809788,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bannon": {
+   "model": "bf-bannon",
+   "path": "roster/bf-bannon/attires/attire1/model-rigged.glb",
+   "bytes": 4203544,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "pond": {
+   "model": "pond",
+   "path": "roster/tsuyu-asui/attires/attire1/model-rigged-textured.glb",
+   "bytes": 7726484,
+   "jointCount": 224,
+   "soft": {
+    "breast": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "butt": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "glutes": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ],
+    "hair": [
+     "backhair_0",
+     "backhair_1",
+     "backhair_2",
+     "sidehair_L",
+     "sidehair_R"
+    ]
+   },
+   "drivenSoftBones": 12
+  },
+  "vainabel": {
+   "model": "vainabel",
+   "path": "roster/vainabel/attires/attire1/model-rigged.glb",
+   "bytes": 30311777,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-pablo": {
+   "model": "bf-pablo",
+   "path": "roster/bf-pablo/attires/attire1/model-rigged.glb",
+   "bytes": 671872,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "gyou": {
+   "model": "gyou-attire1",
+   "path": "roster/gyou/spirit-body/model-gamerig-cdn.glb",
+   "bytes": 19829004,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "ryusan": {
+   "model": "ryusan",
+   "path": "roster/mina-ashido/attires/attire1/model-rerig.glb",
+   "bytes": 3268096,
+   "jointCount": 521,
+   "soft": {
+    "breast": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "butt": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "glutes": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ]
+   },
+   "drivenSoftBones": 12
+  },
+  "bf-echo": {
+   "model": "bf-echo",
+   "path": "roster/bf-echo/attires/attire1/model-rigged.glb",
+   "bytes": 661668,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bruno": {
+   "model": "bruno-attire2",
+   "path": "roster/bruno/attires/attire2/source/bruno-a2-sail-the-sea-rigged.glb",
+   "bytes": 31560275,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-triple-xxx": {
+   "model": "bf-triple-xxx",
+   "path": "roster/bf-triple-xxx/attires/attire1/model-rigged.glb",
+   "bytes": 526004,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "chatur": {
+   "model": "chatur",
+   "path": "roster/rahkasa/attires/attire1/model-rigged-textured.glb",
+   "bytes": 4807104,
+   "jointCount": 264,
+   "soft": {
+    "belly": [
+     "DEF-belly"
+    ],
+    "breast": [
+     "DEF-breast.B.L",
+     "DEF-breast.B.R",
+     "DEF-breast.Inn.L",
+     "DEF-breast.Inn.R",
+     "DEF-breast.L",
+     "DEF-breast.L.001",
+     "DEF-breast.L.002",
+     "DEF-breast.Out.L",
+     "DEF-breast.Out.R",
+     "DEF-breast.R",
+     "DEF-breast.R.001",
+     "DEF-breast.R.002",
+     "DEF-breast.T.L",
+     "DEF-breast.T.R"
+    ],
+    "butt": [
+     "DEF-butt.B.L",
+     "DEF-butt.B.R",
+     "DEF-butt.Inn.L",
+     "DEF-butt.Inn.R",
+     "DEF-butt.L",
+     "DEF-butt.L.001",
+     "DEF-butt.Out.L",
+     "DEF-butt.Out.R",
+     "DEF-butt.R",
+     "DEF-butt.R.001",
+     "DEF-butt.T.L",
+     "DEF-butt.T.R"
+    ]
+   },
+   "chains": {
+    "belly": [
+     "DEF-belly"
+    ],
+    "mammary": [
+     "DEF-breast.B.L",
+     "DEF-breast.B.R",
+     "DEF-breast.Inn.L",
+     "DEF-breast.Inn.R",
+     "DEF-breast.L",
+     "DEF-breast.L.001",
+     "DEF-breast.L.002",
+     "DEF-breast.Out.L",
+     "DEF-breast.Out.R",
+     "DEF-breast.R",
+     "DEF-breast.R.001",
+     "DEF-breast.R.002",
+     "DEF-breast.T.L",
+     "DEF-breast.T.R"
+    ],
+    "glutes": [
+     "DEF-butt.B.L",
+     "DEF-butt.B.R",
+     "DEF-butt.Inn.L",
+     "DEF-butt.Inn.R",
+     "DEF-butt.L",
+     "DEF-butt.L.001",
+     "DEF-butt.Out.L",
+     "DEF-butt.Out.R",
+     "DEF-butt.R",
+     "DEF-butt.R.001",
+     "DEF-butt.T.L",
+     "DEF-butt.T.R"
+    ],
+    "hair": [
+     "hair01_",
+     "hair01_.001",
+     "hair01_.002",
+     "hair01_.003",
+     "hair02_",
+     "hair02_.001",
+     "hair02_.002",
+     "hair03_",
+     "hair03_.001",
+     "hair03_.002",
+     "hair03_.003",
+     "hair04_",
+     "hair04_.001",
+     "hair04_.002",
+     "hair04_.003",
+     "hair05_",
+     "hair05_.001",
+     "hair05_.002",
+     "hair05_.003",
+     "hair05_.004",
+     "hair05_.005",
+     "hair05_.006",
+     "hair06_",
+     "hair06_.001",
+     "hair06_.002",
+     "hair06_.003"
+    ]
+   },
+   "drivenSoftBones": 27
+  },
+  "bf-titan": {
+   "model": "bf-titan",
+   "path": "roster/bf-titan/attires/attire1/model-rigged.glb",
+   "bytes": 604564,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "kai": {
+   "model": "kai-body",
+   "path": "game/assets/models/kai-soul-tex.glb",
+   "bytes": 1835832,
+   "jointCount": 22,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "kingtyrant": {
+   "model": "king-tyrant-attire1",
+   "path": "roster/king-tyrant/attires/attire1/model-rigged-cdn.glb",
+   "bytes": 15083972,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "buffalo-bill": {
+   "model": "buffalo-bill",
+   "path": "roster/buffalo-bill/attires/attire3/model-rigged.glb",
+   "bytes": 30775310,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "purplerain": {
+   "model": "purple-rain",
+   "path": "roster/purplerain/attires/attire1/model-rerig.glb",
+   "bytes": 21833172,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "scimitar": {
+   "model": "scimitar",
+   "path": "roster/scimitar/attires/attire1/source/scimitar-a1-rigged.glb",
+   "bytes": 23206904,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-hall-nighter": {
+   "model": "bf-hall-nighter",
+   "path": "roster/bf-hall-nighter/attires/attire1/model-rigged.glb",
+   "bytes": 645464,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "gashadokuro": {
+   "model": "gashadokuro",
+   "path": "roster/kuma/attires/attire1/source/gashadokuro-a1-rigged-cdn.glb",
+   "bytes": 18600856,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-onyx": {
+   "model": "bf-onyx",
+   "path": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+   "bytes": 658416,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-hollow": {
+   "model": "bf-hollow",
+   "path": "roster/bf-hollow/attires/attire1/model-rigged.glb",
+   "bytes": 535552,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "zui": {
+   "model": "zui-attire1",
+   "path": "roster/zui/attires/attire1/model-rigged.glb",
+   "bytes": 31721680,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-tarzanian-devil": {
+   "model": "bf-tarzanian-devil",
+   "path": "roster/bf-tarzanian-devil/attires/attire1/model-rigged-realigned.glb",
+   "bytes": 780428,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "dio": {
+   "model": "dio-attire1",
+   "path": "roster/dio/attires/attire1/source/dio-a1-jade-god-rigged-refit.glb",
+   "bytes": 18790200,
+   "jointCount": 66,
+   "soft": {},
+   "chains": {
+    "hair": [
+     "hair_jiggle_0_0",
+     "hair_jiggle_0_1",
+     "hair_jiggle_0_2",
+     "hair_jiggle_0_3",
+     "hair_jiggle_1_0",
+     "hair_jiggle_1_1",
+     "hair_jiggle_1_2",
+     "hair_jiggle_1_3",
+     "hair_jiggle_2_0",
+     "hair_jiggle_2_1",
+     "hair_jiggle_2_2",
+     "hair_jiggle_2_3",
+     "hair_jiggle_3_0",
+     "hair_jiggle_3_1",
+     "hair_jiggle_3_2",
+     "hair_jiggle_3_3"
+    ]
+   },
+   "drivenSoftBones": 0
+  },
+  "bf-aaron-ruben": {
+   "model": "bf-aaron-ruben",
+   "path": "roster/bf-aaron-ruben/attires/attire1/model-rigged.glb",
+   "bytes": 483820,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "nightwolf": {
+   "model": "nightwolf-attire1",
+   "path": "roster/nightwolf/attires/attire1/model-rigged.glb",
+   "bytes": 28745068,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {
+    "hair": [
+     "hair_jiggle_0_0",
+     "hair_jiggle_0_1",
+     "hair_jiggle_0_2",
+     "hair_jiggle_0_3",
+     "hair_jiggle_1_0",
+     "hair_jiggle_1_1",
+     "hair_jiggle_1_2",
+     "hair_jiggle_1_3"
+    ]
+   },
+   "drivenSoftBones": 0
+  },
+  "bf-master-sensei": {
+   "model": "bf-master-sensei",
+   "path": "roster/bf-master-sensei/attires/attire1/model-rigged.glb",
+   "bytes": 592608,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "yukihyo": {
+   "model": "yukihyo-attire1",
+   "path": "roster/yukihyo/attires/attire1/source/yukihyo-a1-rigged.glb",
+   "bytes": 33125910,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "samura1": {
+   "model": "sam-ur-a1",
+   "path": "roster/sam-ur-a1/attires/attire1/model-rerig.glb",
+   "bytes": 30639936,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "rave": {
+   "model": "kiko-tanaka",
+   "path": "game/assets/models/kiko-tanaka.glb",
+   "bytes": 23670744,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-el-toro-de-oro": {
+   "model": "bf-el-toro-de-oro",
+   "path": "roster/bf-el-toro-de-oro/attires/attire1/model-rigged.glb",
+   "bytes": 660764,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-maime": {
+   "model": "bf-maime",
+   "path": "roster/bf-maime/attires/attire1/model-ashlane.glb",
+   "bytes": 3010128,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "docfrank": {
+   "model": "doc-frank-big",
+   "path": "roster/doc-frank/attires/attire1/post-transform/model-rigged.glb",
+   "bytes": 25251728,
+   "jointCount": 178,
+   "soft": {
+    "butt": [
+     "leg left butt",
+     "leg right butt"
+    ]
+   },
+   "chains": {
+    "cloth": [
+     "coat back left 1a",
+     "coat back left 1b",
+     "coat back left 1c",
+     "coat back left 1d",
+     "coat back left 2a",
+     "coat back left 2b",
+     "coat back left 2c",
+     "coat back left 2d",
+     "coat back right 1a",
+     "coat back right 1b",
+     "coat back right 1c",
+     "coat back right 1d",
+     "coat back right 2a",
+     "coat back right 2b",
+     "coat back right 2c",
+     "coat back right 2d",
+     "coat front left 1a",
+     "coat front left 1b",
+     "coat front left 1c",
+     "coat front left 1d",
+     "coat front right 1a",
+     "coat front right 1b",
+     "coat front right 1c",
+     "coat front right 1d",
+     "coat side left 1a",
+     "coat side left 1b",
+     "coat side left 1c",
+     "coat side left 1d",
+     "coat side left 2a",
+     "coat side left 2b",
+     "coat side left 2c",
+     "coat side left 2d",
+     "coat side right 1a",
+     "coat side right 1b",
+     "coat side right 1c",
+     "coat side right 1d",
+     "coat side right 2a",
+     "coat side right 2b",
+     "coat side right 2c",
+     "coat side right 2d"
+    ],
+    "hair": [
+     "hair back",
+     "hair left",
+     "hair right"
+    ],
+    "glutes": [
+     "leg left butt",
+     "leg right butt"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-brutus": {
+   "model": "bf-brutus",
+   "path": "roster/bf-brutus/attires/attire1/model-rigged.glb",
+   "bytes": 623224,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "dorowani": {
+   "model": "dorowani",
+   "path": "roster/dorowani/attires/attire1/source/dorowani-a1-crimson-cheeks-rigged.glb",
+   "bytes": 40593372,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "negativo": {
+   "model": "negativo-attire1",
+   "path": "roster/negativo/attires/attire1/source/negativo-a1-refit.glb",
+   "bytes": 18737322,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "demonio": {
+   "model": "demonio-a1",
+   "path": "roster/demonio/attires/attire1/model.glb",
+   "bytes": 28717950,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "star": {
+   "model": "star",
+   "path": "game/assets/models/star-house49.glb",
+   "bytes": 4550552,
+   "jointCount": 53,
+   "soft": {
+    "belly": [
+     "Belly"
+    ],
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "belly": [
+     "Belly"
+    ],
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 3
+  },
+  "bf-kobra": {
+   "model": "bf-kobra",
+   "path": "roster/bf-kobra/attires/attire1/model-rigged.glb",
+   "bytes": 587912,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "retsu": {
+   "model": "retsu-body",
+   "path": "game/assets/models/retsu-body.glb",
+   "bytes": 472476,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "michiko": {
+   "model": "michiko",
+   "path": "game/assets/models/michiko.glb",
+   "bytes": 21824640,
+   "jointCount": 33,
+   "soft": {
+    "belly": [
+     "Belly"
+    ],
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "belly": [
+     "Belly"
+    ],
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 3
+  },
+  "bf-cipher": {
+   "model": "bf-cipher",
+   "path": "roster/bf-cipher/attires/attire1/model-rigged.glb",
+   "bytes": 493572,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "bf-stick-up": {
+   "model": "bf-stick-up",
+   "path": "roster/bf-stick-up/attires/attire1/model-rigged.glb",
+   "bytes": 494672,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "diablo": {
+   "model": "diablo",
+   "path": "roster/diablo/attires/attire1/model-rigged.glb",
+   "bytes": 22100148,
+   "jointCount": 53,
+   "soft": {},
+   "chains": {
+    "tail": [
+     "Tail1",
+     "Tail2",
+     "Tail3",
+     "Tail4"
+    ]
+   },
+   "drivenSoftBones": 0
+  },
+  "bf-viper": {
+   "model": "bf-viper",
+   "path": "roster/bf-viper/attires/attire1/model-rigged.glb",
+   "bytes": 563404,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "waterfall": {
+   "model": "waterfall",
+   "path": "roster/waterfall/attires/attire1/model-rigged.glb",
+   "bytes": 17289566,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "skull": {
+   "model": "skull",
+   "path": "roster/skull/attires/attire1/model-rerig.glb",
+   "bytes": 33376187,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "kinpo": {
+   "model": "kinpo",
+   "path": "roster/kinpo/attires/attire1/model-intake.glb",
+   "bytes": 29930144,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "bf-stan-combs": {
+   "model": "bf-stan-combs",
+   "path": "roster/bf-stan-combs/attires/attire1/model-rigged.glb",
+   "bytes": 488448,
+   "jointCount": 58,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "pantera": {
+   "model": "pantera-leoman",
+   "path": "roster/pantera/attires/leomon/model.glb",
+   "bytes": 4414284,
+   "jointCount": 22,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "baek-master-white": {
+   "model": "kevin-tripo",
+   "path": "roster/baek/attires/attire1/model-rigged.glb",
+   "bytes": 23796696,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "cainelias": {
+   "model": "cain-elias",
+   "path": "roster/cain-elias/attires/attire1/model-rigged-cdn.glb",
+   "bytes": 16373968,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "dxmmii-patchwork": {
+   "model": "dxmmii-tripo",
+   "path": "roster/dxmmii/attires/attire1/model-rigged-cdn.glb",
+   "bytes": 17741924,
+   "jointCount": 81,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "chordz": {
+   "model": "chordz",
+   "path": "roster/chordz/attires/attire1/model-rigged.glb",
+   "bytes": 28753929,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "sakura": {
+   "model": "saku-ra",
+   "path": "roster/sakura/attires/attire1/model-rerig.glb",
+   "bytes": 28324374,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "kronos": {
+   "model": "kronos",
+   "path": "roster/kronos/attires/attire1/model-rerig.glb",
+   "bytes": 29321920,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "tobi": {
+   "model": "tobi",
+   "path": "roster/miruko/attires/attire1/model-rerig-textured.glb",
+   "bytes": 2495616,
+   "jointCount": 255,
+   "soft": {
+    "breast": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "butt": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ]
+   },
+   "chains": {
+    "hair": [
+     "AC_CB_hair_A",
+     "AC_CB_hair_B",
+     "AC_CB_hair_C",
+     "AC_CB_hair_D",
+     "AC_hair_A.L",
+     "AC_hair_A.R",
+     "AC_hair_B.L",
+     "AC_hair_B.R",
+     "AC_hair_C.L",
+     "AC_hair_C.R",
+     "AC_hair_D.L",
+     "AC_hair_D.R"
+    ],
+    "accessory": [
+     "AC_L_ear_A",
+     "AC_L_ear_B",
+     "AC_L_ear_C",
+     "AC_R_ear_A",
+     "AC_R_ear_B",
+     "AC_R_ear_C"
+    ],
+    "tail": [
+     "AC_tail_A"
+    ],
+    "mammary": [
+     "Breast.L",
+     "Breast.R",
+     "Breast2.L",
+     "Breast2.R",
+     "Breast3.L",
+     "Breast3.R",
+     "Breast4.L",
+     "Breast4.R"
+    ],
+    "glutes": [
+     "Butt.L",
+     "Butt.R",
+     "Butt2.L",
+     "Butt2.R"
+    ]
+   },
+   "drivenSoftBones": 12
+  },
+  "cyborgx": {
+   "model": "cyborg-x",
+   "path": "game/assets/models/cyborg-x-cdn.glb",
+   "bytes": 8343724,
+   "jointCount": 160,
+   "soft": {
+    "butt": [
+     "Butt.L",
+     "Butt.R"
+    ],
+    "pectoral": [
+     "lPectoral",
+     "lPectoral_Root",
+     "rPectoral",
+     "rPectoral_Root"
+    ]
+   },
+   "chains": {
+    "glutes": [
+     "Butt.L",
+     "Butt.R"
+    ],
+    "hair": [
+     "hair back left 1",
+     "hair back middle 1",
+     "hair back right 1",
+     "hair front left a 1",
+     "hair front left a 2",
+     "hair front left a 3",
+     "hair front left b 1",
+     "hair front left b 2",
+     "hair front left b 3",
+     "hair front right a 1",
+     "hair front right b 1",
+     "hair root back left",
+     "hair root back middle",
+     "hair root back right",
+     "hair root front left a",
+     "hair root front left b",
+     "hair root front right a",
+     "hair root front right b"
+    ],
+    "mammary": [
+     "lPectoral",
+     "lPectoral_Root",
+     "rPectoral",
+     "rPectoral_Root"
+    ]
+   },
+   "drivenSoftBones": 6
+  },
+  "mariposa-monarch": {
+   "model": "mariposa-butterfly-default",
+   "path": "roster/zafina/attires/butterfly-default/mariposa-butterfly-default.glb",
+   "bytes": 5840076,
+   "jointCount": 246,
+   "soft": {},
+   "chains": {
+    "hair": [
+     "hair front right 1",
+     "hair front right 2",
+     "hair ponytail",
+     "hair ponytail 1",
+     "hair ponytail 1a",
+     "hair ponytail 1b",
+     "hair ponytail 1c",
+     "hair ponytail 1d",
+     "hair ponytail 1e",
+     "hair ponytail 2a",
+     "hair ponytail 2b",
+     "hair ponytail 2c",
+     "hair ponytail 2d",
+     "hair ponytail 2e",
+     "hair ponytail 3a",
+     "hair ponytail 3b",
+     "hair ponytail 3c",
+     "hair ponytail 3d",
+     "hair ponytail 3e"
+    ],
+    "accessory": [
+     "head earring left",
+     "head earring right"
+    ],
+    "cloth": [
+     "scarf left 1",
+     "scarf left 10",
+     "scarf left 2",
+     "scarf left 3",
+     "scarf left 4",
+     "scarf left 5",
+     "scarf left 6",
+     "scarf left 7",
+     "scarf left 8",
+     "scarf left 9",
+     "scarf right 1",
+     "scarf right 10",
+     "scarf right 2",
+     "scarf right 3",
+     "scarf right 4",
+     "scarf right 5",
+     "scarf right 6",
+     "scarf right 7",
+     "scarf right 8",
+     "scarf right 9",
+     "sleeve left 1",
+     "sleeve left 2",
+     "sleeve left 3",
+     "sleeve right 1"
+    ]
+   },
+   "drivenSoftBones": 0
+  },
+  "thor": {
+   "model": "thor",
+   "path": "roster/thor/attires/attire1/model-pelvisfix-cdn.glb",
+   "bytes": 19386208,
+   "jointCount": 50,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "silvertongue": {
+   "model": "silvertongue",
+   "path": "roster/silvertongue/attires/attire1/model-rigged.glb",
+   "bytes": 33173232,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "torch": {
+   "model": "torch-tripo-a1",
+   "path": "game/assets/models/torch-tripo-a1.glb",
+   "bytes": 29706298,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "slice": {
+   "model": "slice",
+   "path": "roster/slice/attires/attire1/model-rigged.glb",
+   "bytes": 29226321,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "awapop": {
+   "model": "awa-pop-attire2",
+   "path": "roster/awa-pop/attires/attire2/model-rigged.glb",
+   "bytes": 30118392,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "okashii-gyoza": {
+   "model": "okashii-gyoza",
+   "path": "roster/okashii-gyoza/attires/attire1/model-rigged.glb",
+   "bytes": 38119188,
+   "jointCount": 54,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "zen": {
+   "model": "zen",
+   "path": "roster/zen/attires/attire1/model-rigged.glb",
+   "bytes": 29218356,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "phantom": {
+   "model": "phantom",
+   "path": "roster/phantom/attires/attire1/model-rerig.glb",
+   "bytes": 29279462,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "aotsuki": {
+   "model": "aotsuki",
+   "path": "roster/panda/attires/attire1/source/aotsuki-a1-rigged.glb",
+   "bytes": 28391464,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "ryuji-rock": {
+   "model": "ryuji-rock",
+   "path": "roster/ryuji-rock/attires/attire1/model-rigged.glb",
+   "bytes": 29112759,
+   "jointCount": 73,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "megami": {
+   "model": "megami",
+   "path": "roster/parvati/attires/attire1/model-soreal-default-a2-flora.glb",
+   "bytes": 20018592,
+   "jointCount": 473,
+   "soft": {
+    "breast": [
+     "lBreast",
+     "rBreast"
+    ],
+    "pectoral": [
+     "pectoral.L",
+     "pectoral.R"
+    ]
+   },
+   "chains": {
+    "accessory": [
+     "ear.L",
+     "ear.R"
+    ],
+    "mammary": [
+     "lBreast",
+     "lPectoral(drv)",
+     "pectoral.L",
+     "pectoral.R",
+     "rBreast",
+     "rPectoral(drv)"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "charger": {
+   "model": "charger",
+   "path": "roster/charger/attires/attire1/model-rigged.glb",
+   "bytes": 17390041,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "byou": {
+   "model": "byou",
+   "path": "roster/byou/attires/attire1/model.glb",
+   "bytes": 25878588,
+   "jointCount": 79,
+   "soft": {
+    "breast": [
+     "LeftBreast",
+     "RightBreast"
+    ]
+   },
+   "chains": {
+    "mammary": [
+     "LeftBreast",
+     "RightBreast"
+    ],
+    "tail": [
+     "Tail1",
+     "Tail2",
+     "Tail3",
+     "Tail4",
+     "Tail5",
+     "Tail6"
+    ]
+   },
+   "drivenSoftBones": 2
+  },
+  "burger": {
+   "model": "burger",
+   "path": "roster/burger/attires/attire1/model-rigged.glb",
+   "bytes": 19830597,
+   "jointCount": 49,
+   "soft": {},
+   "chains": {},
+   "drivenSoftBones": 0
+  },
+  "menajerii": {
+   "model": "menajerii",
+   "path": "roster/vixen/attires/attire1/model-rigged-noplane-cdn.glb",
+   "bytes": 13659760,
+   "jointCount": 450,
+   "soft": {
+    "breast": [
+     "lBreast",
+     "rBreast"
+    ],
+    "pectoral": [
+     "pectoral.L",
+     "pectoral.R"
+    ]
+   },
+   "chains": {
+    "accessory": [
+     "ear.L",
+     "ear.R"
+    ],
+    "mammary": [
+     "lBreast",
+     "lPectoral(drv)",
+     "pectoral.L",
+     "pectoral.R",
+     "rBreast",
+     "rPectoral(drv)"
+    ]
+   },
+   "drivenSoftBones": 2
+  }
+ }
+}
