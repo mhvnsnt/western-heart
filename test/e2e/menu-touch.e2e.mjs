@@ -88,22 +88,6 @@ if (process.env.WH_SMOOTH_CAPTURE === '1') {
     await runSmoothCapture(b, BASE, SHOTS);
   } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
 }
-// Receiver + Ryusan in-engine proof capture (Dec 30, 2026 — Muse
-// Fringe): actual-game receiver hit/block/counter/launch/wall/ground
-// + Ryusan exact T7 throw pairs, clean frames + meta.json into
-// SHOTS/receiver-ryusan (uploaded with the shots artifact). Runs
-// when WH_RECEIVER_RYUSAN_PROOF=1 or the marker file
-// test/e2e/.receiver-ryusan-proof-on exists — interim route until
-// the dedicated workflow (docs/receiver-ryusan-proof.workflow.yml)
-// lands in .github/workflows (agent token lacks workflow scope).
-if (process.env.WH_RECEIVER_RYUSAN_PROOF === '1' ||
-    fs.existsSync(new URL('./.receiver-ryusan-proof-on', import.meta.url))) {
-  try {
-    const { runReceiverRyusanProof } = await import('./receiver-ryusan-proof.e2e.mjs');
-    const r = await runReceiverRyusanProof(b, BASE, `${SHOTS}/receiver-ryusan`);
-    for (const f of r.fails) fails.push('receiver-ryusan proof: ' + f);
-  } catch (e) { console.log('receiver-ryusan proof ERROR:', e.message); fails.push('receiver-ryusan proof: ' + e.message.split('\n')[0]); }
-}
 let p = await page(false);
 await hitCheck(p, '01-menu');
 const scr = () => p.evaluate(() => ['screen-menu', 'screen-select', 'screen-stage', 'hud'].filter(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }));
