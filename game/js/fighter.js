@@ -75,6 +75,7 @@ import { soulStates } from './full-movelist.js';
 import { t3ConditionHolds } from './t3-conditions.js';
 import { btGuardFor } from './bt-guard.js';
 import { wakeupForStick } from './tekken-fight-feel.js'; // Dec 28: tech/wakeup options
+import { t7ReceiverTries } from './receiver-situation.js'; // Dec 30: T7 receiver situation ordering
 import { ensureWeaponSourceAction, WEAPON_SOURCE_CLIPS } from './weapons-anim.js'; // Dec 28: real 2K26 source weapon clips
 
 // ---- Frame data: REAL Tekken 3 data (teardown/tekken3/movesets/moveset_king.json, moveset_jin.json)
@@ -4153,7 +4154,7 @@ export class Fighter {
       } catch (e) {}
     }
     this._reactionSel = this._pickReaction(move, attacker, { guarded, counter,
-      crouch: _wasCrouch, airborne: _wasAirborne, down: _wasDown,
+      crouch: _wasCrouch, airborne: _wasAirborne, down: _wasDown, wallSplat: _wasWallSplat,
       forState: this.state === 'knockdown' ? 'knockdown' : 'hitstun' });
     return counter ? 'counter' : 'hit';
   }
@@ -4238,15 +4239,10 @@ export class Fighter {
     const dx = attacker.root.position.x - this.root.position.x;
     const dz = attacker.root.position.z - this.root.position.z;
     const f = this.facing || 1;
-    let side = 'front';
-    if (o.guarded) side = 'block';
-    else if (Math.abs(dz) > Math.abs(dx)) side = dz * f > 0 ? 'right' : 'left';
-    else if (dx * f < 0) side = 'back';
-    else if (o.counter) side = 'counter';
-    const tries = [];
-    if (o.crouch) tries.push('crouch_' + side);
-    tries.push(side);
-    if (side !== 'block' && side !== 'front') { if (o.crouch) tries.push('crouch'); tries.push('front'); }
+    // Dec 30: ordering in receiver-situation.js (guard > air/down/wall
+    // UNMAPPED -> no T7 pick > counter > back/side > front). Counter
+    // now wins over side/back geometry; see that module's header.
+    const tries = t7ReceiverTries({ ...o, dx, dz, facing: f });
     for (const s of tries) {
       const chain = t7HitReactionChain(attacker.char.id, key, s);
       if (chain && chain.length) {
