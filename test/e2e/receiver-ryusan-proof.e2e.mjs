@@ -121,8 +121,13 @@ await p.evaluate(() => {
       if (f.setStick) f.setStick('n'); else f._stickDir = 'n';
     }
     const P = place || {};
-    g.p1.root.position.set(P.p1x ?? -0.6, 0, P.p1z ?? 0);
-    g.p2.root.position.set(P.p2x ?? 0.6, 0, P.p2z ?? 0);
+    // Stage-break lowers the floor (groundY -6 after a break): reset
+    // ON the current floor or both fighters fall through the stage
+    // during the scenario (grabs whiff an airborne receiver).
+    const gy = (g.stageBreaks && typeof g.stageBreaks.groundY === 'number') ? g.stageBreaks.groundY : 0;
+    window.__gy = gy;
+    g.p1.root.position.set(P.p1x ?? -0.6, gy, P.p1z ?? 0);
+    g.p2.root.position.set(P.p2x ?? 0.6, gy, P.p2z ?? 0);
     g.p1.facing = P.p1face ?? 1; g.p2.facing = P.p2face ?? -1;
     if (typeof g.p1._faceYaw === 'number') g.p1._faceYaw = g.p1.facing * Math.PI / 2;
     if (typeof g.p2._faceYaw === 'number') g.p2._faceYaw = g.p2.facing * Math.PI / 2;
@@ -136,8 +141,9 @@ await p.evaluate(() => {
     const m = (g.p1.root.position.x + g.p2.root.position.x) / 2;
     const mz = (g.p1.root.position.z + g.p2.root.position.z) / 2;
     if (a.setFreeCamera) a.setFreeCamera(true);
-    a.camera.position.set(m, 2.6, mz + 4.6);
-    a.camera.lookAt(m, 0.9, mz);
+    const gy = window.__gy || 0;
+    a.camera.position.set(m, gy + 2.6, mz + 4.6);
+    a.camera.lookAt(m, gy + 0.9, mz);
     a.camera.updateMatrixWorld();
     if (a.render) a.render();
   };
@@ -158,7 +164,7 @@ const meta = { pairing: ids, fpsStepped: 60, frameEverySteps: 10, scenarios: [] 
 
 // Run one scenario: optional in-page setup, press a real input,
 // step + capture clean frames, return every stepped snapshot.
-async function scenario(name, { place = null, setup = null, press = null, steps = 150, staged = null } = {}) {
+async function scenario(name, { place = null, setup = null, press = null, steps = 150, staged = null, every = 10 } = {}) {
   const dir = path.join(SHOTS, name);
   fs.mkdirSync(dir, { recursive: true });
   await p.evaluate((pl) => window.__reset(pl), place);
@@ -183,8 +189,8 @@ async function scenario(name, { place = null, setup = null, press = null, steps 
     frames.push(...await p.evaluate(() => window.__step(1)));
     await p.evaluate(([bb, dd]) => { window.__key(bb, 'keyup'); window.__key(dd, 'keyup'); }, [btns, dirs]);
   }
-  for (let done = 0; done < steps; done += 10) {
-    frames.push(...await p.evaluate(() => window.__step(10)));
+  for (let done = 0; done < steps; done += every) {
+    frames.push(...await p.evaluate((n) => window.__step(n), every));
     await capture();
   }
   const entry = {
@@ -239,29 +245,10 @@ note(counter.p2Counter, `receiver counter-side: lastCounterHit in-engine (sel ${
 note(!counter.p2Sel || counter.p2Sel.situation !== 'left' && counter.p2Sel.situation !== 'right',
   `receiver counter-side: counter slot wins over side geometry (sel ${JSON.stringify(counter.p2Sel)})`);
 
-if (launcher) {
-  const launch = await scenario('receiver-launch', { press: launcher.input, steps: 180 });
-  note(launch.p2States.includes('knockdown') || launch.p2YMax > 0.3,
-    `receiver launch (${launcher.input}): airborne/knockdown (states ${launch.p2States}, yMax ${launch.p2YMax})`);
-} else soft.push('receiver launch: no simple launcher input in ryusan moveset');
-
-if (knocker) {
-  const wall = await scenario('receiver-wall', {
-    press: knocker.input, steps: 180,
-    place: { p1x: 6.6, p2x: 7.8 },
-    staged: 'receiver placed near the +x arena wall before a real knockback strike',
-  });
-  note(wall.p2States.includes('wallsplat'),
-    `receiver wall (${knocker.input}): wallsplat state (states ${wall.p2States}, x ${wall.p2XRange})`);
-  const ground = await scenario('receiver-ground-wakeup', { press: knocker.input, steps: 360 });
-  note(ground.p2States.includes('knockdown') && ground.final.p2.st === 'idle',
-    `receiver ground/wakeup (${knocker.input}): knockdown then rise to idle (states ${ground.p2States}, wake ${ground.p2Wake})`);
-} else soft.push('receiver wall/ground: no simple knockdown input in ryusan moveset');
-
 // ---- Ryusan exact T7 throw pairs (front inputs) ----
 async function throwScenario(name, press, place = null, staged = null) {
   const before = throwLog.length;
-  const e = await scenario(name, { press, place: place || { p1x: -0.5, p2x: 0.5 }, staged, steps: 260 });
+  const e = await scenario(name, { press, place: place || { p1x: -0.5, p2x: 0.5 }, staged, steps: 240, every: 15 });
   e.throwLog = throwLog.slice(before);
   const exec = e.p1States.includes('throwExec') && e.p2States.includes('thrownExec');
   ok(exec, `${name} (${press}): throwExec/thrownExec pair in-engine (p1 ${e.p1States}, p2 ${e.p2States})`);
@@ -323,6 +310,26 @@ await throwScenario('ryusan-throw-1plus3-back', '1+3',
   note(!!(entry.broke && (entry.broke.tried || entry.p2Escaped)),
     `ryusan throw break: escape pair/escaped in-engine (broke ${JSON.stringify(entry.broke)})`);
 }
+
+if (launcher) {
+  const launch = await scenario('receiver-launch', { press: launcher.input, steps: 180 });
+  note(launch.p2States.includes('knockdown') || launch.p2YMax > 0.3,
+    `receiver launch (${launcher.input}): airborne/knockdown (states ${launch.p2States}, yMax ${launch.p2YMax})`);
+} else soft.push('receiver launch: no simple launcher input in ryusan moveset');
+
+if (knocker) {
+  const wall = await scenario('receiver-wall', {
+    press: knocker.input, steps: 180,
+    place: { p1x: 6.6, p2x: 7.8 },
+    staged: 'receiver placed near the +x arena wall before a real knockback strike',
+  });
+  note(wall.p2States.includes('wallsplat'),
+    `receiver wall (${knocker.input}): wallsplat state (states ${wall.p2States}, x ${wall.p2XRange})`);
+  const ground = await scenario('receiver-ground-wakeup', { press: knocker.input, steps: 360 });
+  note(ground.p2States.includes('knockdown') && ground.final.p2.st === 'idle',
+    `receiver ground/wakeup (${knocker.input}): knockdown then rise to idle (states ${ground.p2States}, wake ${ground.p2Wake})`);
+} else soft.push('receiver wall/ground: no simple knockdown input in ryusan moveset');
+
 
 meta.throwLog = throwLog;
 meta.pageErrors = pageErrors;
