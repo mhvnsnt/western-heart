@@ -176,6 +176,68 @@ function findBone(model, re) {
   return hit;
 }
 
+/* Texture family (2026-12-22 rig/texture fix wave): the dynamic
+   gate called purplerain/negativo clean while their textures
+   rendered broken (quantized UVs + KHR_texture_transform dropped
+   by the proof renderer). A fighter is not clean unless every
+   material's base-colour texture is present, decoded, on the
+   right slot (not a normal/ORM map), the mesh carries UVs, and
+   any texture transform actually compensates the UV range
+   (transformed UVs must cover ~the full texture, not a corner). */
+export function textureFails(fx) {
+  const fails = [];
+  const texs = fx.texs && fx.texs.materials;
+  if (!texs) return ['texture: no material texture data'];
+  let uvMin = [Infinity, Infinity], uvMax = [-Infinity, -Infinity], hasUv = false;
+  fx.inst.model.traverse((o) => {
+    if (!o.isMesh || !o.geometry) return;
+    const uv = o.geometry.attributes.uv;
+    if (!uv) return;
+    hasUv = true;
+    const step = Math.max(1, Math.floor(uv.count / 20000));
+    for (let i = 0; i < uv.count; i += step) {
+      uvMin[0] = Math.min(uvMin[0], uv.getX(i)); uvMax[0] = Math.max(uvMax[0], uv.getX(i));
+      uvMin[1] = Math.min(uvMin[1], uv.getY(i)); uvMax[1] = Math.max(uvMax[1], uv.getY(i));
+    }
+  });
+  for (const [mi, t] of texs) {
+    if (t.texRef && !t.tex) fails.push(`texture: material ${mi} "${t.name}" base texture not decoded`);
+    if (t.tex && !hasUv) fails.push(`texture: material ${mi} "${t.name}" textured but mesh has no UVs`);
+    if (t.tex && hasUv) {
+      const tr = t.transform;
+      const sx = tr ? tr.scale[0] : 1, sy = tr ? tr.scale[1] : 1;
+      const covX = (uvMax[0] - uvMin[0]) * Math.abs(sx);
+      const covY = (uvMax[1] - uvMin[1]) * Math.abs(sy);
+      // Full-body Tripo/DAZ atlases cover most of the texture; a
+      // corner-sampled export covers <10% on an axis. Multi-material
+      // atlases legitimately cover less per material, so only the
+      // single-material case is judged on coverage.
+      if (texs.size === 1 && (covX < 0.35 || covY < 0.35))
+        fails.push(`texture: material ${mi} "${t.name}" UV coverage ${covX.toFixed(2)}x${covY.toFixed(2)} after transform (corner-sampled export)`);
+      if (texs.size === 1 && (covX > 2.5 || covY > 2.5))
+        fails.push(`texture: material ${mi} "${t.name}" UV coverage ${covX.toFixed(2)}x${covY.toFixed(2)} after transform (tiled export)`);
+    }
+  }
+  // Wrong-slot check from the GLB JSON: base colour must not point
+  // at a normal/ORM/roughness image.
+  const json = fx.texs && fx.texs.json;
+  if (json && json.materials) {
+    const imgName = (ti) => {
+      const t = (json.textures || [])[ti];
+      const im = t && (json.images || [])[t.source];
+      return (im && im.name) || '';
+    };
+    json.materials.forEach((m, mi) => {
+      const bc = m.pbrMetallicRoughness && m.pbrMetallicRoughness.baseColorTexture;
+      if (!bc) return;
+      const nm = imgName(bc.index);
+      if (/^(normal|orm|rough|metal)/i.test(nm) || /normalgl/i.test(nm))
+        fails.push(`texture: material ${mi} base colour points at "${nm}" (wrong slot)`);
+    });
+  }
+  return fails;
+}
+
 export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) { // 60 Hz frame audit (owner 2026-12-22)
   const { inst } = fx;
   const model = inst.model;
@@ -186,6 +248,13 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
   model.traverse((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.pose(); });
   fx.root.updateMatrixWorld(true);
   const sampler = makeSampler(samples);
+  // Bind reference = skinned pose() bind. (2026-12-22 A/B: source
+  // geometry edges as bind regressed retsu clean -> crush 3.0% —
+  // authored geometry pose is not the skeleton bind shape on
+  // plain rigs, so pose() bind stays the deformation reference.
+  // Quantized exports measure ~1% higher against geometry bind;
+  // both references agree dio/cainelias-class crush is real
+  // joint-blend deformation, named in the fix-wave report.)
   const bindPos = sampler.sample().slice();
   const bindEdges = edgeLensArr(bindPos, samples.length);
   const bindAreas = triAreasArr(bindPos, samples.length);
@@ -267,7 +336,8 @@ export async function gateFighterDynamic(fx, { fps = 60, secs = 1.5, id } = {}) 
     out.clips[name] = m;
   }
   inst.mixer.stopAllAction();
-  out.fails = Object.values(out.clips).flatMap((c) => c.fails || []);
+  out.textureFails = textureFails(fx);
+  out.fails = [...Object.values(out.clips).flatMap((c) => c.fails || []), ...out.textureFails];
   out.missingClips = Object.entries(out.clips).filter(([, c]) => c.missing).map(([n]) => n);
   return out;
 }

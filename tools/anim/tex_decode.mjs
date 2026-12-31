@@ -6,6 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
 const jpegDecode = require('./vendor/jpeg-js/decoder.cjs');
 
@@ -51,6 +52,16 @@ export function decodePNG(buf) {
 
 export function decodeImage(buf, mime = '') {
   try {
+    // WebP (24 bf-* roster models, EXT_texture_webp): browsers
+    // decode it in game, Node cannot; the proof/gate path used to
+    // report those textures missing and render grey. Decode via
+    // ffmpeg to PNG, then the PNG decoder above. Tools-only path.
+    if (/webp/.test(mime) || buf.toString('ascii', 0, 4) === 'RIFF') {
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-f', 'image2pipe', '-vcodec', 'png', 'pipe:1'],
+        { input: buf, maxBuffer: 256 * 1024 * 1024 });
+      if (r.status === 0 && r.stdout && r.stdout.length) return decodePNG(r.stdout);
+      return null;
+    }
     if (/png/.test(mime) || buf.readUInt32BE(0) === 0x89504e47) return decodePNG(buf);
     if (/jpe?g/.test(mime) || (buf[0] === 0xff && buf[1] === 0xd8)) {
       const j = jpegDecode(buf, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024, maxResolutionInMP: 200 });
@@ -82,7 +93,17 @@ export function glbBaseColorTextures(glb, baseDir = null) {
         tex = cache.get(src);
       }
     }
+    // KHR_texture_transform (2026-12-22 texture fix wave): quantized
+    // exports (purplerain model-rerig, negativo refit, cainelias /
+    // dxmmii / kingtyrant / dio / thor / scimitar / kiko-tanaka ...)
+    // store UVs scaled down ~16x and compensate with this transform.
+    // Dropping it sampled only the texture corner (owner: Purple
+    // Rain / Negativo textures broken through export). Carry it to
+    // the rasterizer, which applies offset/rotation/scale per spec.
+    const tr = pbr.baseColorTexture && pbr.baseColorTexture.extensions
+      && pbr.baseColorTexture.extensions.KHR_texture_transform;
     out.set(mi, { tex, texRef: ti != null, factor, name: m.name || `material ${mi}`,
+      transform: tr ? { offset: tr.offset || [0, 0], scale: tr.scale || [1, 1], rotation: tr.rotation || 0 } : null,
       alphaMode: m.alphaMode || 'OPAQUE', alphaCutoff: m.alphaCutoff != null ? m.alphaCutoff : 0.5, doubleSided: !!m.doubleSided });
   });
   return { materials: out, json };

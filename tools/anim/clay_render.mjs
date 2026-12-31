@@ -121,10 +121,10 @@ function matInfo(mat, texs) {
   return { mat, name: (mat && mat.name) || (t && t.name) || '', tex: t ? t.tex : null, texRef: t ? t.texRef : !!(mat && mat.map),
     factor: t ? t.factor : null, donor: t ? t.donor || null : null, color: c,
     alphaMode: t ? t.alphaMode : (mat && mat.alphaTest > 0 ? 'MASK' : mat && mat.transparent ? 'BLEND' : 'OPAQUE'),
-    alphaCutoff: t ? t.alphaCutoff : (mat && mat.alphaTest) || 0.5, opacity: mat && mat.opacity != null ? mat.opacity : 1,
+    alphaCutoff: t ? t.alphaCutoff : (mat && mat.alphaTest) || 0.5, opacity: mat && mat.opacity != null ? mat.opacity : 1, transform: t ? t.transform || null : null,
     vertexColors: !!(mat && mat.vertexColors), visible: !(mat && mat.visible === false) };
 }
-function collectMeshes(root, texs = null) {
+export function collectMeshes(root, texs = null) {
   const out = [];
   root.updateMatrixWorld(true);
   root.traverse((o) => {
@@ -158,7 +158,7 @@ function collectMeshes(root, texs = null) {
   return out;
 }
 const _m = new THREE.Matrix4(), _t = new THREE.Matrix4();
-function skin(meshes) {
+export function skinMeshes(meshes) {
   for (const m of meshes) {
     const o = m.o, P = m.pos, W = m.world;
     if (m.si && o.skeleton) {
@@ -196,7 +196,7 @@ function skin(meshes) {
   }
 }
 /* view: 'front' looks down -Z (camera on +Z), 'side' looks down -X (camera on +X). Orthographic, fixed framing. */
-function raster(meshes, W, H, view, frame, tint = [0.78, 0.74, 0.70], clay = false) {
+export function raster(meshes, W, H, view, frame, tint = [0.78, 0.74, 0.70], clay = false) {
   const img = new Uint8Array(W * H * 3);
   const zb = new Float32Array(W * H).fill(-Infinity);
   for (let i = 0; i < W * H; i++) { const v = 34 + Math.floor(18 * (i / W) / H); img[i * 3] = v; img[i * 3 + 1] = v; img[i * 3 + 2] = v + 6; }
@@ -238,6 +238,14 @@ function raster(meshes, W, H, view, frame, tint = [0.78, 0.74, 0.70], clay = fal
         let r = base[0], g = base[1], bl = base[2];
         if (useUV) {
           let u = w0 * UV[ia * 2] + w1 * UV[ib * 2] + w2 * UV[ic * 2], v = w0 * UV[ia * 2 + 1] + w1 * UV[ib * 2 + 1] + w2 * UV[ic * 2 + 1];
+          // KHR_texture_transform: uv' = offset + R(rotation) * (scale * uv)
+          const tr = mi.transform;
+          if (tr) {
+            const su = u * tr.scale[0], sv = v * tr.scale[1];
+            const c = Math.cos(tr.rotation || 0), sn = Math.sin(tr.rotation || 0);
+            u = tr.offset[0] + c * su - sn * sv;
+            v = tr.offset[1] + sn * su + c * sv;
+          }
           u -= Math.floor(u); v -= Math.floor(v);
           const tx = Math.min(tex.w - 1, Math.floor(u * tex.w)), ty = Math.min(tex.h - 1, Math.floor(v * tex.h)), q = (ty * tex.w + tx) * 4;
           const al = tex.rgba[q + 3] / 255 * ((mi.factor && mi.factor[3] != null) ? mi.factor[3] : 1);
@@ -311,7 +319,7 @@ function redBorder(img, W, H, t = 4) {
     const p = (y * W + x) * 3; img[p] = 230; img[p + 1] = 30; img[p + 2] = 30;
   }
 }
-function sideBySide(imgs, W, H) {
+export function sideBySide(imgs, W, H) {
   const n = imgs.length, out = new Uint8Array(W * n * H * 3);
   for (let k = 0; k < n; k++) for (let y = 0; y < H; y++) out.set(imgs[k].subarray(y * W * 3, (y + 1) * W * 3), (y * W * n + k * W) * 3);
   return out;
@@ -322,8 +330,15 @@ export function frameFor(meshes, W, H) {
     const x = m.world[i * 3], y = m.world[i * 3 + 1], z = m.world[i * 3 + 2];
     if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
   }
+  // Framing fix (2026-12-22): fit BOTH axes with margin and centre
+  // the bounds vertically. The old scale used height*1.25 with the
+  // floor pinned 14px from the bottom, so wide/low poses (and the
+  // purplerain/negativo sheets) cropped low / clipped the head.
   const h = Math.max(0.5, y1 - Math.min(0, y0));
-  return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, ymin: Math.min(0, y0), scale: (H - 40) / (h * 1.25), height: y1 - y0 };
+  const wdt = Math.max(0.5, x1 - x0, z1 - z0);
+  const scale = Math.min((H - 48) / h, (W - 32) / wdt);
+  const ymin = Math.min(0, y0) - ((H - 28) / scale - h) / 2;
+  return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, ymin, scale, height: y1 - y0 };
 }
 
 /* CLI. Runs after this module has finished loading (setImmediate), so it can import leg_gate.mjs, which imports this
@@ -352,7 +367,7 @@ async function cliMain() {
   console.log(`[clay] ${id}: model '${key}', ${meshes.length} meshes, ${meshes.reduce((s, m) => s + m.idx.length / 3, 0)} tris, bank '${bank}', ` +
     `${fx.clips ? Object.keys(fx.clips).length : 0} bound actions. Flat clay render of the game's own animation path (not the game renderer).`);
   // framing from the rest pose
-  skin(meshes);
+  skinMeshes(meshes);
   const frame = frameFor(meshes, W, H);
   const clipNames = opt('--clips', 'stance').split(opt('--clips', 'stance').includes('|') ? '|' : ',');
   for (const name of clipNames) {
@@ -390,7 +405,7 @@ async function cliMain() {
     for (let f = 0; f < nF; f++) {
       inst.mixer.update(f === 0 ? 0 : 1 / fps);
       fx.root.updateMatrixWorld(true);
-      skin(meshes);
+      skinMeshes(meshes);
       if (bones.Hips) { const v = bones.Hips.getWorldPosition(new THREE.Vector3()); hipsMin = Math.min(hipsMin, v.y); hipsMax = Math.max(hipsMax, v.y); }
       if (bones.Head) { const v = bones.Head.getWorldPosition(new THREE.Vector3()); headMin = Math.min(headMin, v.y); }
       let legFails = [];
