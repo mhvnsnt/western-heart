@@ -4,7 +4,7 @@
 
 **143 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 90 · ⏳ running: 1 · ⚔️ conflicted: 50** (also 🟠 blocked: 1 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 9 of 143 are drafts)
 
-_Generated 2026-12-31 00:47 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2026-12-31 01:20 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -27,10 +27,10 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2263](https://github.com/mhvnsnt/western-heart/pull/2263) Receiver pairing wired: counter wins over side/back, air/down/wall UNMAPPED [skip netlify] | draft | mhvnsnt / `receiver-wiring-dec30` | `b5609c6` | `main` | ⏳ | ⏳ | ⏳ | ⏳ | 2✅ 10⏳ | mergeable (blocked) | 2026-12-31 00:47 UTC |
+| ⏳ running | [#2263](https://github.com/mhvnsnt/western-heart/pull/2263) Receiver pairing wired: counter wins over side/back, air/down/wall UNMAPPED [skip netlify] | draft | mhvnsnt / `receiver-wiring-dec30` | `b5609c6` | `main` | ✅ | ✅ | ✅ | ✅ | 11✅ 1⏳ | mergeable (unstable) | 2026-12-31 00:47 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
-| 🔴 failing | [#2262](https://github.com/mhvnsnt/western-heart/pull/2262) Ryusan exact audit: 132/301 exact, 132x12 paired receiver, throws 0/10 [skip netlify] | ready | mhvnsnt / `ryusan-exact-audit-dec30` | `9a45e59` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 1⏳ | mergeable (blocked) | 2026-12-31 00:23 UTC |
+| 🔴 failing | [#2262](https://github.com/mhvnsnt/western-heart/pull/2262) Ryusan exact audit: 132/301 exact, 132x12 paired receiver, throws 0/10 [skip netlify] | ready | mhvnsnt / `ryusan-exact-audit-dec30` | `9a45e59` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (blocked) | 2026-12-31 01:19 UTC |
 | 🔴 failing | [#2255](https://github.com/mhvnsnt/western-heart/pull/2255) Every-input proof harness + draft sheets (in-engine proof-pass 0/84, owner eye owed) | ready | mhvnsnt / `proof/every-input-dec30` | `8ded218` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ 1❌ | mergeable (unstable) | 2026-12-30 09:41 UTC |
 | 🔴 failing | [#2244](https://github.com/mhvnsnt/western-heart/pull/2244) Models round3: 5 still-failing bf weights fixed, bannon rejected measured, clean stays 19/ | ready | mhvnsnt / `models-round3-20261227` | `2481126` | `lane-a-round2-20261227` (on #2242) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 05:13 UTC |
 | 🔴 failing | [#2242](https://github.com/mhvnsnt/western-heart/pull/2242) Lane A round2: 5 remaining candidates weights-fixed, clean stays 19/84 [skip netlify] — Mu | ready | mhvnsnt / `lane-a-round2-20261227` | `a8903ae` | `keep-fixing-all-models-20261227` (on #2238) | · | · | ✅ | ❌ | 7✅ | mergeable (clean) | 2026-12-28 16:57 UTC |
