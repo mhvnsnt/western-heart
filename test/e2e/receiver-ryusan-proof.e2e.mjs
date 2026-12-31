@@ -246,13 +246,15 @@ note(!counter.p2Sel || counter.p2Sel.situation !== 'left' && counter.p2Sel.situa
   `receiver counter-side: counter slot wins over side geometry (sel ${JSON.stringify(counter.p2Sel)})`);
 
 // ---- Ryusan exact T7 throw pairs (front inputs) ----
-async function throwScenario(name, press, place = null, staged = null) {
+async function throwScenario(name, press, place = null, staged = null, setup = null, expectHp = null) {
   const before = throwLog.length;
-  const e = await scenario(name, { press, place: place || { p1x: -0.5, p2x: 0.5 }, staged, steps: 240, every: 15 });
+  const e = await scenario(name, { press, place: place || { p1x: -0.5, p2x: 0.5 }, staged, setup, steps: 240, every: 15 });
   e.throwLog = throwLog.slice(before);
   const exec = e.p1States.includes('throwExec') && e.p2States.includes('thrownExec');
   ok(exec, `${name} (${press}): throwExec/thrownExec pair in-engine (p1 ${e.p1States}, p2 ${e.p2States})`);
   ok(e.p2Clips.length > 0, `${name}: receiver clip playing (${JSON.stringify(e.p2Clips.slice(0, 4))})`);
+  if (expectHp != null) note(e.p2HpMin === expectHp,
+    `${name}: situation damage exact (hpMin ${e.p2HpMin}, want ${expectHp})`);
   console.log(`  ${name} log:`, JSON.stringify(e.throwLog));
   return e;
 }
@@ -263,12 +265,34 @@ await throwScenario('ryusan-throw-f2plus4-front', 'f+2+4');
 await throwScenario('ryusan-throw-df1plus2-front', 'd/f+1+2');
 // Side/back situations of 1+3: attacker placed at the receiver's
 // left / right / back (receiver faces -x); the grab press is real.
-await throwScenario('ryusan-throw-1plus3-left', '1+3',
-  { p1x: 0.5, p1z: 1.0, p2x: 0.5, p2z: 0 }, 'attacker placed at receiver left');
-await throwScenario('ryusan-throw-1plus3-right', '1+3',
-  { p1x: 0.5, p1z: -1.0, p2x: 0.5, p2z: 0 }, 'attacker placed at receiver right');
-await throwScenario('ryusan-throw-1plus3-back', '1+3',
-  { p1x: 1.5, p2x: 0.5 }, 'attacker placed behind receiver');
+// Side/back: receiver staged in attack recovery (canAct false, so
+// facing does not snap to the attacker — the real Tekken side/back
+// throw window), attacker placed at the receiver's left/right/back
+// diagonal inside grab lateral range; the grab press is real.
+// Exact situation damage: left/right 40 (hp 140), back 50 (hp 130).
+const sideSetup = (dz) => () => {
+  const g = window.__game;
+  g.p1.root.position.set(-0.1, window.__gy || 0, dz);
+  g.p2.root.position.set(0.5, window.__gy || 0, 0);
+  g.p1.facing = 1; g.p2.facing = -1;
+  if (typeof g.p2._faceYaw === 'number') g.p2._faceYaw = -Math.PI / 2;
+  g.p2._enter('attack'); g.p2.attackName = '1';
+  g.p2.attack = { damage: 10, startup: 0.1, active: 0.05, recovery: 2.0 };
+  g.p2._attackPhase = 'recovery'; g.p2.stateT = 0;
+};
+await throwScenario('ryusan-throw-1plus3-left', '1+3', null,
+  'attacker at receiver left diagonal, receiver in recovery', sideSetup(0.75), 140);
+await throwScenario('ryusan-throw-1plus3-right', '1+3', null,
+  'attacker at receiver right diagonal, receiver in recovery', sideSetup(-0.75), 140);
+await throwScenario('ryusan-throw-1plus3-back', '1+3', null,
+  'attacker behind back-turned receiver', () => {
+    const g = window.__game;
+    g.p1.root.position.set(1.5, window.__gy || 0, 0);
+    g.p2.root.position.set(0.5, window.__gy || 0, 0);
+    g.p1.facing = -1; g.p2.facing = -1; g.p2._bt = true;
+    if (typeof g.p1._faceYaw === 'number') g.p1._faceYaw = -Math.PI / 2;
+    if (typeof g.p2._faceYaw === 'number') g.p2._faceYaw = -Math.PI / 2;
+  }, 130);
 
 // Throw break: real 1+3, then the receiver's break input inside
 // the table window via the engine's own tryThrowBreak.
