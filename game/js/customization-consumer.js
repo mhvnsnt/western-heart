@@ -139,7 +139,11 @@ async function loadPartScene(glbPath) {
   if (_sceneCache.has(glbPath)) return _sceneCache.get(glbPath);
   // Split hosting: try the remote asset base first, then jsDelivr;
   // relative candidates resolve against the repo root exactly as before.
-  const gltf = await loadGlbCandidates(gltfLoader(), glbPath, ROOT);
+  // TEXTURE GATE: loadGlbCandidates verdicts every candidate against
+  // the registry expectation for this part path — a textureless stale
+  // part is rejected, never attached white. Only accepted scenes cache.
+  const gltf = await loadGlbCandidates(gltfLoader(), glbPath, ROOT,
+    { label: `part ${glbPath}` });
   _sceneCache.set(glbPath, gltf.scene);
   return gltf.scene;
 }
@@ -228,7 +232,7 @@ async function findProfile(fighter) {
  * forget: resolves to a small status object, never rejects.
  */
 export async function applyFighterProfile(fighter) {
-  const status = { char: fighter?.char?.id || '?', applied: [], skipped: [] };
+  const status = { char: fighter?.char?.id || '?', applied: [], skipped: [], failed: [] };
   try {
     const model = fighter?.model;
     const charId = fighter?.char?.id;
@@ -302,7 +306,11 @@ export async function applyFighterProfile(fighter) {
           status.skipped.push(label + ` (part_class ${entry.part_class || 'none'} not applicable live)`);
         }
       } catch (e) {
-        console.warn(`[WH-CS] ${charId} part FAILED ${label}:`, e.message || e);
+        // Fail loud per part: a texture-gate rejection is a labelled
+        // failure in status.failed + console.error, never a silently
+        // attached white part and never a silent skip.
+        console.error(`[WH-CS] ${charId} part FAILED ${label}:`, e.message || e);
+        status.failed.push(`${label}: ${e.message || e}`);
         status.skipped.push(label);
       }
     }

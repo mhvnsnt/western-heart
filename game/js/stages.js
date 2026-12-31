@@ -96,8 +96,10 @@ export async function fetchStageOBJ(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`stage OBJ missing: ${path}`);
   const buf = await res.arrayBuffer();
-  putCachedBuffer(path, buf);
+  // Parse BEFORE caching (texture-gate lane): unchecked bytes in the
+  // persistent cache are how a stale copy outlives its fix.
   const geo = parseStageOBJ(new TextDecoder().decode(buf));
+  putCachedBuffer(path, buf);
   _objCache[path] = geo;
   return geo.clone();
 }
@@ -124,14 +126,19 @@ export async function preloadStage(stageId) {
       try { await fn(); warmed.push(kind); }
       catch (e) { failed.push(kind); console.error(`[WH][STAGE-ASSET-ERROR] preload stage=${def.id} kind=${kind} :: ${e.message || e}`); }
     };
-    const warmFetch = async (url) => {
+    const warmFetch = async (url, cacheBytes = true) => {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      putCachedBuffer(url, await res.arrayBuffer());
+      const buf = await res.arrayBuffer();
+      // GLB preload must NOT write unchecked bytes to the persistent
+      // cache: the builder's loadGlbCandidates() texture-gates every
+      // candidate, and a pre-poisoned cache entry would be the stale
+      // copy it has to reject. Warming still fills the HTTP cache.
+      if (cacheBytes) putCachedBuffer(url, buf);
     };
     await Promise.all([
       def.obj ? warm('obj', () => fetchStageOBJ(def.obj)) : Promise.resolve(),
-      def.glb ? warm('glb', () => warmFetch(resolveAssetCandidates(def.glb)[0])) : Promise.resolve(),
+      def.glb ? warm('glb', () => warmFetch(resolveAssetCandidates(def.glb)[0], false)) : Promise.resolve(),
       def.map ? warm('map', () => warmFetch(def.map)) : Promise.resolve(),
       def.pano ? warm('pano', () => warmFetch(def.pano)) : Promise.resolve(),
     ]);

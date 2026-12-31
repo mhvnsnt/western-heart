@@ -43,6 +43,7 @@
 import { weaponAction, hazardDamage, PRESENTATION_SCOPE } from './tekken-presentation.js';
 import { weaponPoseFor, carriedSeat } from './weapons-anim.js';
 import { createInfernoState, infernoImpact, infernoStep, infernoOutcome, segmentFlameHeight } from './inferno-fire.js';
+import { loadGlbCandidates } from './asset-config.js';
 
 /* Measured source bounds (metres, glTF accessor min/max, Dec 27):
    every prop's long axis is +Z, thickness Y, origin near centre.
@@ -507,7 +508,13 @@ export async function fieldWeaponsInferno(THREE, scene, { half = 3.95, inferno =
   const loader = new GLTFLoader();
   const meshes = {};
   await Promise.all(state.props.map(async (p) => {
-    const gltf = await loader.loadAsync(base + PROP_DEFS[p.id].file);
+    // TEXTURE GATE: props were the last direct loader.loadAsync() path
+    // — local-only, no candidate fallback, no texture verdict. They now
+    // go through loadGlbCandidates like every other model: bucket /
+    // local / jsDelivr candidates, each texture-gated, all-bad throws.
+    const gltf = await loadGlbCandidates(loader, PROP_DEFS[p.id].file,
+      base ? new URL(base, typeof location !== 'undefined' ? location.href : undefined) : undefined,
+      { label: `weapon ${p.id}` });
     const m = gltf.scene; m.name = `prop-${p.id}`;
     m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     group.add(m); meshes[p.id] = m;

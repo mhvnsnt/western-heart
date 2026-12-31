@@ -382,7 +382,15 @@ export class Game {
         this._whField = await fieldWeaponsInferno(THREE, this.arena.scene,
           { half: stage.dims.wallDistance, inferno: en.inferno, base: '',
             mode: en.mode, props: en.props, cageInside: en.cageInside });
-      } catch (e) { console.warn('[WH] weapons/Inferno field failed:', e?.message || e); } } }
+      } catch (e) {
+        // Texture-gate failures are labelled loud, never a white prop:
+        // the field is omitted and the error is surfaced for proof/UI.
+        console.error('[WH][TEXTURE-GATE] weapons/Inferno field failed:', e?.message || e);
+        if (typeof window !== 'undefined') {
+          window.__whTextureGateErrors = window.__whTextureGateErrors || [];
+          window.__whTextureGateErrors.push(String(e?.message || e));
+        }
+      } } }
     // FIGHTER DEPTH (2026-10-22, worker 34): ki charge, tag relay, cloth/hair,
     // combo trials, ghost AI, replay analysis, stage intros/variants, versus
     // banter, movelist UI, special style, punishment training. Dynamic import

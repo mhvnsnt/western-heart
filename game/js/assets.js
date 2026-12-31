@@ -26,32 +26,31 @@ import { resolveModelMaterials, assertModelUsable } from './material-runtime.js'
 // Lane 5: persistent Cache API for model bytes (see asset-cache.js).
 // A cache hit skips the network entirely; a miss stores the bytes
 // after a successful download. Never changes parse/ingest behavior.
-import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
+import { getCachedBuffer, putCachedBuffer, deleteCachedBuffer } from './asset-cache.js';
 // Split hosting (owner decision 2026-10-26: Pages shell + GLBs on R2).
 // resolveAssetCandidates maps one MODEL_URLS entry to its fetch order:
 // bundled models stay local; everything else tries the remote asset
 // base first (R2 once the bucket exists), then jsDelivr. One config
 // line in asset-config.js moves the base — no per-model changes.
-import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
+import { resolveAssetCandidates, looksLikeModel, repoPathForModelUrl, candidateKind } from './asset-config.js';
+import { verdictCandidate, allCandidatesFailed, sceneTextureStats } from './texture-gate.js';
+import { expectationForRepoPath } from './model-texture-expectations.js';
 
 
-/* Stale-remote guard (Ryusan white-glow, 2026-12-31): a candidate GLB
-   whose every mesh material has NO base-colour map (and no vertex
-   colours) is a textureless stale build when another candidate
-   remains — reject it and fall through instead of rendering a pale
-   flat silhouette. The last candidate is always accepted (a genuinely
-   flat-authored model still loads; the material gate in _ingest
-   remains the verdict). */
+/* PERMANENT texture gate (2026-12-31, owner: all models, never again).
+   PR #2268's isTexturelessCandidate() rejected only an ALL-textureless
+   candidate when another candidate remained and always accepted the
+   last one — a trimmed build, a partial strip, or a poisoned cache
+   could still render white. Acceptance is now verdictCandidate()
+   (texture-gate.js) against the generated registry expectation for
+   this model's repo path: texture / vertex-color / authored-flat /
+   authored-silhouette / runtime-tinted / donor-texture / quarantined.
+   No colour guessing, no last-candidate pass, all-bad throws
+   TextureGateError. isTexturelessCandidate stays as a stats helper
+   for old proof scripts ONLY — never as an acceptance verdict. */
 export function isTexturelessCandidate(gltf) {
-  let meshes = 0, textured = 0;
-  gltf.scene.traverse((o) => {
-    if (!o.isMesh) return;
-    meshes++;
-    for (const m of [].concat(o.material)) {
-      if (m && (m.map || (m.vertexColors && o.geometry && o.geometry.attributes.color))) textured++;
-    }
-  });
-  return meshes > 0 && textured === 0;
+  const s = sceneTextureStats(gltf);
+  return s.meshes > 0 && s.textured === 0 && s.vertexColor === 0;
 }
 
 export const MODEL_URLS = {
@@ -1530,9 +1529,12 @@ class AssetManager {
         disarmStall();
       }
     };
+    const expectation = expectationForRepoPath(repoPathForModelUrl(url));
     const attemptBody = async (signal, armStall) => {
       let firstErr = null;
       let lastErr = null;
+      const attempts = [];
+      let textureRejected = false;
       for (const cand of candidates) {
         // Lane 5: persistent-cache hit — report full byte progress once
         // (the bar must move on real bytes, not stall), then parse the
@@ -1549,9 +1551,18 @@ class AssetManager {
             if (onProgress) onProgress(1, cached.byteLength, cached.byteLength, id);
             try {
               const g = await _sharedGLTFLoader().parseAsync(cached, cand);
-              if (isTexturelessCandidate(g) && cand !== candidates[candidates.length - 1]) {
-                console.warn(`[WH] ${id}: textureless stale candidate ${cand} — falling through`);
-              } else return g;
+              const verdict = verdictCandidate(expectation, g, id);
+              if (!verdict.accept) {
+                // Poisoned/stale cache entry: evict it and try the NEXT
+                // candidate. (The old code fell into a refetch of the
+                // same candidate and kept the bad bytes cached.)
+                console.warn(`[WH][TEXTURE-GATE] ${verdict.reason} [cache ${cand}] — evicting, falling through`);
+                attempts.push({ candidate: cand, reason: verdict.reason });
+                textureRejected = true;
+                await deleteCachedBuffer(cand);
+                continue;
+              }
+              return g;
             } catch (e) {
               if (e && e.name === 'AbortError') throw e;
             }
@@ -1603,20 +1614,28 @@ class AssetManager {
           if (!firstErr) firstErr = lastErr;
           continue;
         }
-        // Lane 5: persist the downloaded bytes for the next session.
-        // Fire-and-forget (never blocks the parse); a failed store is
-        // a silent no-op inside putCachedBuffer.
-        putCachedBuffer(cand, buf);
         // The candidate URL string is the parse base, so external .bin /
         // texture references resolve against the host that served the GLB.
         // A parse failure moves on to the next candidate instead of failing the whole load.
+        // TEXTURE GATE: bytes are cached ONLY after the verdict accepts
+        // them — caching first poisoned the persistent cache with the
+        // stale textureless copy for 48 h (Ryusan).
         try {
           const g = await _sharedGLTFLoader().parseAsync(buf, cand);
-          if (isTexturelessCandidate(g) && cand !== candidates[candidates.length - 1]) {
-            lastErr = new Error(`textureless stale candidate loading ${id} from ${cand}`);
+          const verdict = verdictCandidate(expectation, g, id);
+          if (!verdict.accept) {
+            lastErr = new Error(`${verdict.reason} [${candidateKind(cand)} ${cand}]`);
             if (!firstErr) firstErr = lastErr;
+            attempts.push({ candidate: cand, reason: lastErr.message });
+            textureRejected = true;
+            console.warn(`[WH][TEXTURE-GATE] rejected ${lastErr.message}`);
             continue;
           }
+          if (expectation && expectation.bytes && buf.byteLength !== expectation.bytes) {
+            console.warn(`[WH][TEXTURE-GATE] ${id}: divergent ${candidateKind(cand)} copy ` +
+              `${buf.byteLength} B vs repo ${expectation.bytes} B (texture verdict: ${verdict.code})`);
+          }
+          putCachedBuffer(cand, buf);
           return g;
         } catch (e) {
           if (e && e.name === 'AbortError') throw e;
@@ -1625,6 +1644,10 @@ class AssetManager {
           continue;
         }
       }
+      // Texture gate: if any candidate was rejected as textureless/
+      // stale and none accepted, fail LOUD with every candidate named.
+      // Never render the white model, never silently substitute.
+      if (textureRejected) throw allCandidatesFailed(id, attempts);
       // Name the FIRST (primary/local) failure, not only the last
       // fallback's: a local 404 followed by an unreachable CDN used to
       // surface as a bare "Failed to fetch", hiding the asset that is
@@ -1645,7 +1668,7 @@ class AssetManager {
         // retry. Any other AbortError came from our own stall watchdog or
         // the network stack (the old code rethrew those instantly, which
         // is what turned one slow model into a bounced fight).
-        if (ctrl.signal.aborted) throw e1;
+        if (ctrl.signal.aborted || (e1 && e1.textureGate)) throw e1;
         console.warn(`[WH] ${id} load failed, retrying:`, e1.message || e1);
         gltf = await attempt(); // throws to caller on second failure
       }
@@ -1670,6 +1693,16 @@ class AssetManager {
       await this.loadModels([d], null, { lane: 'user' }); return this.gltfs[d];
     });
     if (!this.materialReport[id].usable) throw new Error(`model ${id} blocked by material gate`);
+    // Donor-texture models are accepted textureless at candidate time
+    // ONLY because donor maps resolve here. Prove they actually did:
+    // a donor that failed to resolve must not instance white.
+    if (this.materialReport[id].resolvedFrom) {
+      const s = sceneTextureStats(gltf);
+      if (s.textured === 0) {
+        throw new Error(`TEXTURE GATE: ${id} donor ${this.materialReport[id].resolvedFrom} ` +
+          `did not resolve any base-colour map — refusing white model`);
+      }
+    }
     this.gltfs[id] = gltf;
     this.clips[id] = {};
     // Bind-pose Hips position (Z-up skeleton): animations must return
