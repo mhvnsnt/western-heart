@@ -116,6 +116,13 @@ export const SHELL_BUNDLED_MODELS = [
   'roster/pantera/attires/snow-leopard/pantera-snow-leopard.glb',
   'roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged.glb',
   'roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged.glb',
+  // Ryusan white-glow fix (2026-12-31): the remote bucket copy of her
+  // model is a stale textureless build (2,121,260 B, 0 images, 2 flat
+  // pale materials) while the repo file is textured (3,268,096 B,
+  // 7 images). Remote-first loading served the stale copy and she
+  // rendered as a glowing white silhouette in-engine. Bundling her
+  // (3.3 MB) makes the repo copy load local-first like Pantera.
+  'roster/mina-ashido/attires/attire1/model-rerig.glb',
 ];
 
 export function isRemoteReady() {
