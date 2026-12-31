@@ -102,7 +102,7 @@ if (process.env.WH_RECEIVER_RYUSAN_PROOF === '1' ||
     const { runReceiverRyusanProof } = await import('./receiver-ryusan-proof.e2e.mjs');
     const r = await runReceiverRyusanProof(b, BASE, `${SHOTS}/receiver-ryusan`);
     for (const f of r.fails) fails.push('receiver-ryusan proof: ' + f);
-  } catch (e) { fails.push('receiver-ryusan proof: ' + e.message.split('\n')[0]); }
+  } catch (e) { console.log('receiver-ryusan proof ERROR:', e.message); fails.push('receiver-ryusan proof: ' + e.message.split('\n')[0]); }
 }
 let p = await page(false);
 await hitCheck(p, '01-menu');
