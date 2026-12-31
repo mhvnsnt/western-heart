@@ -988,6 +988,11 @@ document.addEventListener('click', (e) => {
         .then(() => show('moveset-editor'))
         .catch(() => menuFail('Could not load MOVESET EDITOR — tap again'));
     }
+    else if (a === 'mode-deep-custom') {
+      // Deep customization: two separate editors + effects picker.
+      audio.uiClick();
+      window.location.href = 'deep-customization.html';
+    }
     else if (a === 'howto') { show('howto'); }
     else if (a === 'replays') { showReplays(); }
     else if (a === 'close-movelist') { toggleMovelist(false); }

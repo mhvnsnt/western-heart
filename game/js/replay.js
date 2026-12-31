@@ -96,7 +96,7 @@ export class ReplayRecorder {
     this.stopped = false;
     this._last = { p1: {}, p2: {} };
     this._tick = () => this._onTick();
-    game._tickHooks.push(this._tick);
+    (game._tickHooks ??= []).push(this._tick);
     this._patch(game.p1, 'p1');
     this._patch(game.p2, 'p2');
     console.log('[WH] replay recorder attached');
@@ -168,7 +168,7 @@ export class ReplayRecorder {
       for (const [m, orig] of Object.entries(f._replayOrig)) f[m] = orig;
       delete f._replayOrig;
     }
-    const ix = this.game._tickHooks.indexOf(this._tick);
+    const ix = (this.game._tickHooks || []).indexOf(this._tick);
     if (ix >= 0) this.game._tickHooks.splice(ix, 1);
   }
 
