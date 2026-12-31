@@ -93,7 +93,7 @@ Interim scrub+IK stays labelled interim, never source, never faked.
 - Roster dynamic clean **20/84 → 84/84** is next knock-list item:
   re-gate per fighter, number moves 21,22,23… only on proof each.
 - Arena clean/T8 **0/51**, individual recapture/eye owed.
-- Burn 881 UNMAPPED, left-open seven 0/7 locked.
+- Burn 782 UNMAPPED of 1,794 rows (1,012 wired; corrected Dec 30 board-accuracy pass, was stale 881), left-open seven 0/7 locked.
 No percentage moved by this doc alone. Honesty is the board working.
 
 — Muse Fringe
