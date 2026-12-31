@@ -4,9 +4,10 @@
    time, so node can test it headlessly (same discipline as
    t3-throw.js).
 
-   SOURCE: game/assets/anim/t7/king/throws/pairs.json
-   (wh-t7-throw-pairs/1), written by
-   tools/anim/t7_throw_pairs_export.py from King's own motbin:
+   SOURCE: game/assets/anim/t7/<base>/throws/pairs.json
+   (wh-t7-throw-pairs/1; Pantera <- king, Ryusan <- dnc /
+   Lucky Chloe, 2026-12-30), written by
+   tools/anim/t7_throw_pairs_export.py from the base's own motbin:
    graph.json + graph.commands.json (which input reaches which
    throw attempt) + graph.reactions.json (tools/anim/
    t7_graph_import.py --reactions: throw motion HitCondition ->
@@ -38,9 +39,17 @@
    'Throw Hit Left Side' = attacker on the receiver's left.
    ============================================================ */
 
-/** Asset dir for the throw clips + pair table (page-relative). */
-export const T7_THROW_CLIP_DIR = 'assets/anim/t7/king/throws/';
+/** Asset dirs for the throw clips + pair tables (page-relative), per WH fighter.
+    Clip keys collide across bases (common_709 is a different clip in king/ and dnc/),
+    so every table/clip/contact cache below is keyed by fighter id; the no-fighter
+    default stays 'pantera' for the original King call sites and tests. */
+export const T7_THROW_DIRS = {
+  pantera: 'assets/anim/t7/king/throws/',
+  ryusan: 'assets/anim/t7/dnc/throws/',
+};
+export const T7_THROW_CLIP_DIR = T7_THROW_DIRS.pantera;
 export const T7_THROW_TABLE = T7_THROW_CLIP_DIR + 'pairs.json';
+export function t7ThrowDir(fid = 'pantera') { return T7_THROW_DIRS[fid] || null; }
 export const T7_THROW_FPS = 60;
 
 /** Standing throw situations the table carries. */
@@ -51,28 +60,34 @@ export const T7_THROW_BONES = ['Hips', 'Spine', 'Chest', 'Neck', 'Head',
   'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase',
   'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand', 'RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase'];
 
-/* ---- table ---- */
-let _table = null, _tableP = null;
-/** The loaded pair table (sync), or null. */
-export function getT7ThrowTable() { return _table; }
-/** Set the table directly (tests / tools). */
-export function setT7ThrowTable(t) { _table = t || null; _tableP = t ? Promise.resolve(t) : null; return _table; }
-/** Load pairs.json once (cached); resolves null on any failure. Never throws. */
-export function loadT7ThrowTable(fetchFn) {
-  if (_tableP) return _tableP;
-  _tableP = (async () => {
+/* ---- tables, one per fighter ---- */
+const _tables = {}, _tablePs = {};
+/** The loaded pair table for `fid` (sync), or null. */
+export function getT7ThrowTable(fid = 'pantera') { return _tables[fid] || null; }
+/** Set a fighter's table directly (tests / tools). */
+export function setT7ThrowTable(t, fid = 'pantera') {
+  _tables[fid] = t || null; _tablePs[fid] = t ? Promise.resolve(t) : null; return _tables[fid];
+}
+/** Load one fighter's pairs.json once (cached); resolves null on any failure. Never throws.
+    A function first argument is the old pantera-only call shape: loadT7ThrowTable(fetchFn). */
+export function loadT7ThrowTable(fid = 'pantera', fetchFn = null) {
+  if (typeof fid === 'function') { fetchFn = fid; fid = 'pantera'; }
+  const dir = t7ThrowDir(fid);
+  if (!dir) return Promise.resolve(null);
+  if (_tablePs[fid]) return _tablePs[fid];
+  _tablePs[fid] = (async () => {
     try {
       const f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
       if (!f) return null;
-      const res = await f(T7_THROW_TABLE);
+      const res = await f(dir + 'pairs.json');
       if (!res.ok) return null;
       const t = await res.json();
       if (!t || t.format !== 'wh-t7-throw-pairs/1' || !t.inputs) return null;
-      _table = t; return t;
+      _tables[fid] = t; return t;
     } catch (e) { return null; }
   })();
-  _tableP.then((t) => { if (!t) _tableP = null; }).catch(() => { _tableP = null; });
-  return _tableP;
+  _tablePs[fid].then((t) => { if (!t) _tablePs[fid] = null; }).catch(() => { _tablePs[fid] = null; });
+  return _tablePs[fid];
 }
 
 /** Input notation in the table's spelling: 'df+2+3' / 'D/F+2+3' -> 'd/f+2+3'; '*+1+3' -> '1+3'. */
@@ -87,8 +102,8 @@ export function t7ThrowNorm(input) {
  * An entry fires only when every requirement it carries holds; among those, the most specific
  * (most requirements) wins — e.g. 1+3 back-turned (ThrmvBB2_L0) over the plain 1+3 (ThrmvLB2_00).
  */
-export function t7ThrowEntry(table, input, ctx = {}) {
-  const t = table || _table;
+export function t7ThrowEntry(table, input, ctx = {}, fid = 'pantera') {
+  const t = table || _tables[fid];
   // exact spelling first: a throw reached through a non-neutral move keeps the moveset's command spelling
   // ('f,n,d,D/F+1+4': King's crouch dash, D/F held), which the plain normaliser would fold to 'd/f'
   const list = t && t.inputs && (t.inputs[String(input || '')] || t.inputs[t7ThrowNorm(input)]);
@@ -118,8 +133,8 @@ export function t7ThrowSituation(receiverPos, receiverFacing, attackerPos) {
 }
 
 /** Resolve one throw: { input, entry, attempt, situation, sit } or null (no entry / no such situation). */
-export function resolveT7Throw(input, situation = 'front', ctx = {}, table = null) {
-  const entry = t7ThrowEntry(table, input, ctx);
+export function resolveT7Throw(input, situation = 'front', ctx = {}, table = null, fid = 'pantera') {
+  const entry = t7ThrowEntry(table, input, ctx, fid);
   if (!entry) return null;
   const sit = entry.situations[situation];
   if (!sit) return null;
@@ -184,8 +199,8 @@ export function t7EscapeFrame(escRt0, atkRt0, atkPos, escPos, fallback = null) {
 
 /* ---- chain throws (pairs.json 'chains', t7_throw_pairs_export.py --chain-roots) ---- */
 /** Chain links the attacker can take out of throw motion `motionId` (T7 motbin cancels), or []. */
-export function t7ChainLinks(motionId, table = null) {
-  const t = table || _table;
+export function t7ChainLinks(motionId, table = null, fid = 'pantera') {
+  const t = table || _tables[fid];
   const c = t && t.chains && t.chains[String(motionId)];
   return (c && c.links) || [];
 }
@@ -212,8 +227,8 @@ export function t7ChainEndLink(links) {
   return (links || []).find((l) => l.kind === 'end') || null;
 }
 /** Every clip key the chain links reachable in the table use (preload). */
-export function t7ChainKeys(table = null) {
-  const t = table || _table, ks = new Set();
+export function t7ChainKeys(table = null, fid = 'pantera') {
+  const t = table || _tables[fid], ks = new Set();
   for (const c of Object.values((t && t.chains) || {})) for (const l of c.links || []) {
     ks.add(l.motion.key); ks.add(l.receiver.key);
     for (const e of l.escapes || []) { ks.add(e.escaper.key); ks.add(e.thrower.key); }
@@ -221,9 +236,10 @@ export function t7ChainKeys(table = null) {
   return [...ks];
 }
 
-/** Asset path for one throw clip. */
-export function t7ThrowClipPath(key) {
-  return `${T7_THROW_CLIP_DIR}${key}.json`;
+/** Asset path for one throw clip of one fighter, or null (unknown fighter). */
+export function t7ThrowClipPath(key, fid = 'pantera') {
+  const dir = t7ThrowDir(fid);
+  return dir ? `${dir}${key}.json` : null;
 }
 
 /** Every clip key one entry can play (attempt, each situation's pair, each escape pair). */
@@ -275,7 +291,7 @@ export function validateT7ThrowClip(key, rec, table = null) {
     const t = rootT[f];
     if (!Array.isArray(t) || t.length !== 3 || t.some((v) => typeof v !== 'number' || !Number.isFinite(v))) { errors.push(`root_t[${f}] is not 3 finite numbers`); break; }
   }
-  const t = table || _table;
+  const t = table || _tables.pantera;
   const meta = t && t.clips && t.clips[key];
   if (meta && n !== meta.frames) errors.push(`frames ${n} != table ${meta.frames} for ${key}`);
   return errors.length ? { ok: false, errors } : { ok: true, errors: [] };
@@ -284,26 +300,29 @@ export function validateT7ThrowClip(key, rec, table = null) {
 /* ---- clip loaders (browser fetch; cached; never throw) ---- */
 const _clipCache = new Map();
 const _clipRecords = new Map();
+const _clipId = (fid, key) => fid + ':' + key;
 /** One clip record that already loaded, or null. Sync read only — never triggers a fetch. */
-export function getT7ThrowClipRecord(key) {
-  return _clipRecords.get(key) || null;
+export function getT7ThrowClipRecord(key, fid = 'pantera') {
+  return _clipRecords.get(_clipId(fid, key)) || null;
 }
 /** One standalone throw clip record, validated, or null (missing / fetch fails / invalid). */
-export async function loadT7ThrowClip(key, fetchFn) {
-  if (_clipCache.has(key)) return _clipCache.get(key);
+export async function loadT7ThrowClip(key, fetchFn = null, fid = 'pantera') {
+  const id = _clipId(fid, key), path = t7ThrowClipPath(key, fid);
+  if (!path) return null;
+  if (_clipCache.has(id)) return _clipCache.get(id);
   const p = (async () => {
     try {
       const f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
       if (!f) return null;
-      const res = await f(t7ThrowClipPath(key));
+      const res = await f(path);
       if (!res.ok) return null;
       const rec = await res.json();
-      if (!validateT7ThrowClip(key, rec).ok) return null;
+      if (!validateT7ThrowClip(key, rec, _tables[fid]).ok) return null;
       return rec;
     } catch (e) { return null; }
   })();
-  p.then((rec) => { if (rec) _clipRecords.set(key, rec); else _clipCache.delete(key); }).catch(() => { _clipCache.delete(key); });
-  _clipCache.set(key, p);
+  p.then((rec) => { if (rec) _clipRecords.set(id, rec); else _clipCache.delete(id); }).catch(() => { _clipCache.delete(id); });
+  _clipCache.set(id, p);
   return p;
 }
 /* ---- paired-animation warp (2026-12-04, throw pose fix) ----
@@ -316,21 +335,26 @@ export async function loadT7ThrowClip(key, fetchFn) {
       the receiver's own scale. Blended by t7LiftWeight (smoothstep over the first 0.15 m of T7 lift, no pop).
    2) thrower hands: on the T7 contact frames (throws/contacts.json, tools/anim/t7_throw_contacts.py) each hand is
       pulled toward receiver joint + its T7-relative offset, correction capped at T7_HAND_IK_MAX_M. */
-export const T7_THROW_CONTACTS = T7_THROW_CLIP_DIR + 'contacts.json';
+export const T7_THROW_CONTACTS = T7_THROW_CLIP_DIR + 'contacts.json'; // pantera path; per-fighter below
 export const T7_HAND_IK_MAX_M = 0.15;
-let _contacts = null, _contactsP = null;
-/** Loaded contact table (sync) or null. */
-export function getT7ThrowContacts() { return _contacts; }
-/** Set the contact table directly (tests / tools). */
-export function setT7ThrowContacts(t) { _contacts = t || null; _contactsP = t ? Promise.resolve(t) : null; return _contacts; }
-/** Load contacts.json once (cached); resolves null on failure. Never throws. */
-export function loadT7ThrowContacts(fetchFn) {
-  if (_contactsP) return _contactsP;
-  _contactsP = (async () => {
+const _contacts = {}, _contactsPs = {};
+/** Loaded contact table for `fid` (sync) or null. */
+export function getT7ThrowContacts(fid = 'pantera') { return _contacts[fid] || null; }
+/** Set a fighter's contact table directly (tests / tools). */
+export function setT7ThrowContacts(t, fid = 'pantera') {
+  _contacts[fid] = t || null; _contactsPs[fid] = t ? Promise.resolve(t) : null; return _contacts[fid];
+}
+/** Load one fighter's contacts.json once (cached); resolves null on failure. Never throws. */
+export function loadT7ThrowContacts(fid = 'pantera', fetchFn = null) {
+  if (typeof fid === 'function') { fetchFn = fid; fid = 'pantera'; }
+  const dir = t7ThrowDir(fid);
+  if (!dir) return Promise.resolve(null);
+  if (_contactsPs[fid]) return _contactsPs[fid];
+  _contactsPs[fid] = (async () => {
     try {
       const f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
       if (!f) return null;
-      const res = await f(T7_THROW_CONTACTS);
+      const res = await f(dir + 'contacts.json');
       if (!res.ok) return null;
       const t = await res.json();
       if (!t || t.format !== 'wh-t7-throw-contacts-1' || !t.pairs) return null;
@@ -338,16 +362,16 @@ export function loadT7ThrowContacts(fetchFn) {
       for (const hands of Object.values(t.pairs)) for (const h of Object.keys(hands)) {
         const m = new Map(); for (const r of hands[h]) m.set(r[0], r); hands[h] = m;
       }
-      _contacts = t; return t;
+      _contacts[fid] = t; return t;
     } catch (e) { return null; }
   })();
-  _contactsP.then((t) => { if (!t) _contactsP = null; }).catch(() => { _contactsP = null; });
-  return _contactsP;
+  _contactsPs[fid].then((t) => { if (!t) _contactsPs[fid] = null; }).catch(() => { _contactsPs[fid] = null; });
+  return _contactsPs[fid];
 }
 /** T7 contact row for one hand at T7 frame f of pair (motionKey, receiverKey): {joint, off:[fwd,up,lat], gap, w} or null.
     w ramps 1 -> 0 as the T7 gap goes 0.22 -> contact_max (so the IK fades in/out at contact edges). */
-export function t7ThrowContact(motionKey, receiverKey, hand, f, table = null) {
-  const t = table || _contacts;
+export function t7ThrowContact(motionKey, receiverKey, hand, f, table = null, fid = 'pantera') {
+  const t = table || _contacts[fid];
   const p = t && t.pairs && t.pairs[motionKey + '|' + receiverKey];
   const m = p && p[hand];
   if (!m) return null;
@@ -377,14 +401,16 @@ export function t7ClampVec(v, max = T7_HAND_IK_MAX_M) {
   if (l > max && l > 0) { const k = max / l; v.x *= k; v.y *= k; v.z *= k; }
   return v;
 }
-/** Load the table, then every clip of every entry (background preload at fighter bind). Resolves the table or null. */
-export async function preloadT7Throws(fetchFn) {
-  const t = await loadT7ThrowTable(fetchFn);
+/** Load one fighter's table, then every clip of every entry (background preload at fighter bind).
+    Resolves the table or null. A function first argument is the old pantera-only call shape. */
+export async function preloadT7Throws(fid = 'pantera', fetchFn = null) {
+  if (typeof fid === 'function') { fetchFn = fid; fid = 'pantera'; }
+  const t = await loadT7ThrowTable(fid, fetchFn);
   if (!t) return null;
   const keys = new Set();
   for (const list of Object.values(t.inputs)) for (const e of list) for (const k of t7ThrowEntryKeys(e)) keys.add(k);
-  loadT7ThrowContacts(fetchFn).catch(() => {});
-  for (const k of t7ChainKeys(t)) keys.add(k);
-  await Promise.all([...keys].map((k) => loadT7ThrowClip(k, fetchFn)));
+  loadT7ThrowContacts(fid, fetchFn).catch(() => {});
+  for (const k of t7ChainKeys(t, fid)) keys.add(k);
+  await Promise.all([...keys].map((k) => loadT7ThrowClip(k, fetchFn, fid)));
   return t;
 }
