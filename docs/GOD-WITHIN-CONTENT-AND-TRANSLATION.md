@@ -1,5 +1,7 @@
 # God Within — Content Inventory & Translation
 
+PARTIAL — design record: items marked not-yet / still-owed inside are open work, declared here per RIGHT_FIRST_TIME §6 (2027-01-01 forward-merge).
+
 Owner order 2026-11-29 ~10:32 CST: the full picture, in the repo. What Tekken 5's
 Devil Within brawler mode has, what we actually decoded from it, what is wired
 into our God Within mode now, how every piece translates to our stuff, the extra

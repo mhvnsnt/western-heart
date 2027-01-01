@@ -1,5 +1,7 @@
 # God Within — Expansion Design
 
+PARTIAL — design record: items marked not-yet / still-owed inside are open work, declared here per RIGHT_FIRST_TIME §6 (2027-01-01 forward-merge).
+
 Owner order 2026-11-29 ~10:42 CST (+ correction ~10:48 CST): the T5 base
 (5 stages, 6 enemy types, 5 bosses, 13 inputs, gauge, gems, 100,000 G per
 character, Jin-only, one straight story) is what we expand on. This doc
