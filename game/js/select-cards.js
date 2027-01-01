@@ -51,7 +51,11 @@ export function isModelReady(fighterId) {
    until the user customizes cards in the creation suite (Tekken-style card
    customization from teardown parts). */
 export const CARD_CONFIG = {
-  // e.g. 'pantera': { portrait: 'assets/portraits/pantera-alt.png', background: 'ember', frame: 'gold' },
+  // Owner 2026-12-26: Onyx head-tilt and Echo stretched-mouth cards approved
+  // keep; exact old cards saved as alternates in case body-fixed new cards
+  // drift too much. Alternates are byte-identical, never resampled.
+  'bf-onyx': { alternates: ['assets/portraits/bf-onyx-alt-old.png'] },
+  'bf-echo': { alternates: ['assets/portraits/bf-echo-alt-old.png'] },
 };
 
 export function getCardConfig(fighterId) {
@@ -61,6 +65,7 @@ export function getCardConfig(fighterId) {
     background: over.background ?? DEFAULT_CARD.background,
     frame: over.frame || DEFAULT_CARD.frame,
     status: modelStatus(fighterId),
+    alternates: over.alternates || [],
   };
 }
 
