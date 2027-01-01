@@ -20,7 +20,7 @@ export const FULL_ROSTER = [
   // Wang Jinrei (owner 2026-11-06) is his own byou.json, not Demonio's. Byou is the SOUL; Zui is his vessel.
   { id: 'byou', name: 'BYOU', title: 'The Sick Soul', base: 'Wang Jinrei', moveset: 'byou', model: 'byou', tintStrength: 0,
     colors: { suit: 0x4a5a1a, trim: 0x8a9a3a }, style: 'Xingyiquan', archetype: 'Trickster' },
-  { id: 'tou', name: 'TOU', title: 'The Fighting Soul', base: 'Paul Phoenix', moveset: 'heihachi', model: 'tou-body', tintStrength: 0.25,
+  { id: 'tou', name: 'TOU', title: 'The Fighting Soul', base: 'Geese Howard', moveset: 'tou', /* owner locked 2026-12-23 Tou=Geese; Gyou Paul sole */ model: 'tou-body', tintStrength: 0.25,
     colors: { suit: 0x8a1a1a, trim: 0xcc4400 }, style: 'Power Karate', archetype: 'Power' },
   // SHA card RETIRED 2026-11-20 (owner order: Saku Ra is ONE fighter).
   // SHA is the SOUL shared by three sisters (Saku Ra + Kinpo + Awa Pop),
