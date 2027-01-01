@@ -1,0 +1,23 @@
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { resolveHold, criticalStunStep, akiGrappleSlot, akiReversal, vfSignature } from '../js/doa-vf-wrestling-systems.js';
+assert.equal(resolveHold({attackKind:'strike',attackClass:'mid-kick',holdClass:'mid-kick'}).result,'hold-success');
+assert.equal(resolveHold({attackKind:'strike',attackClass:'mid-kick',holdClass:'mid-punch'}).result,'hold-whiff-wrong-class');
+assert.equal(resolveHold({attackKind:'throw',holdClass:'high'}).result,'throw-beats-hold');
+assert.equal(resolveHold({attackKind:'strike',attackClass:null,holdClass:'high'}).result,'unclassified-strike');
+assert.equal(criticalStunStep({hits:1},'stun-hit').canHold,true);
+assert.equal(criticalStunStep({hits:2},'stun-hit').thresholdBroken,true);
+assert.equal(akiGrappleSlot({heldFrames:2,direction:'up'}).slot,'frontWeakGrappleSlot2');
+assert.equal(akiGrappleSlot({heldFrames:20,direction:'down'}).slot,'frontStrongGrappleSlot3');
+assert.equal(akiGrappleSlot({heldFrames:20,spirit:0.9}).slot,'frontFinisherSlot');
+assert.equal(akiReversal({spirit:0.1}).canReverse,false);
+assert.equal(vfSignature('bf-pablo').rows,28);
+assert.equal(vfSignature('demonio'),null); // no generic fallback assignment
+const reg = JSON.parse(readFileSync(new URL('../data/doa-vf-wrestling-registry.json', import.meta.url)));
+assert.equal(reg.doa.bank_rows,146); assert.equal(reg.doa.hold_rows,23);
+assert.equal(reg.doa.hold_rows+reg.doa.strike_rows_classified+reg.doa.throw_rows+reg.doa.unclassified_rows,146);
+assert.equal(reg.doa6.clips_held,12816); assert.equal(reg.doa6.stance_mapped,18);
+assert.equal(reg.aki_no_mercy.bank_rows,4409);
+assert.equal(Object.values(reg.aki_no_mercy.grammar_families).reduce((a,b)=>a+b,0),4409);
+assert.equal(reg.wmxix.bank_rows,169);
+console.log('doa-vf-wrestling: all assertions passed');
