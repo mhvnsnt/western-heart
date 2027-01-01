@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "ownerDirection": "Cipher stretched mouth looks cool, old card saved exact (PR #2195/#2193); improve body/model only, preserve head/mouth/positioning/framing. Owner: show me the cipher fix.",
+  "oldCardAlternatePrs": [2195, 2193],
+  "fighters": {
+    "bf-cipher": {
+      "modelPath": "roster/bf-cipher/attires/attire1/model-rigged.glb",
+      "modelBeforeSha256": "3430cb83cf43ef4c07028b3f7621ce304002b2e157d90effac0890a69c368d0d",
+      "modelAfterSha256": "a2ea5a1bdd72458095e5c8733578c35fdb26ffd4e5dcbd1e7237d135e427f074",
+      "cardBeforeSha256": "64cc2952dc86f3a56be495e4d49f62e58dcf717e086c9ad560549630151df239",
+      "cardAfterSha256": "702df5e40da5bd7f9f949a12f51ef4705c015ceab7af344d7d97cf8c92aba9ae",
+      "frozenHeadVerts": 1428,
+      "verts": 11703,
+      "strainP95Before": 1.1467,
+      "strainP95After": 1.1059,
+      "edgesOver15Before": 640,
+      "edgesOver15After": 371,
+      "maxStrainBefore": 149.94,
+      "maxStrainAfter": 7.47,
+      "weightGradP95Before": 0.301,
+      "weightGradP95After": 0.092
+    }
+  },
+  "headWeightsMaxDiff": 0.0,
+  "zeroCoreMassAfter": 0,
+  "proof": "docs/proof/cipher-body-fix/",
+  "honestLimits": "Blender Cycles software proof, not in-engine capture; dynamic-clean denominator unchanged until in-engine proof + owner eye verdict. Left-hand island fragments still detach under extreme guard-pose test (127-island mesh). Finger-tip bones mostly zero-mass."
+}
