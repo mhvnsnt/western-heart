@@ -38,11 +38,17 @@ export class WHCamDirector {
     this.camera = camera;
     this.controls = new mod.default(camera, domElement);
     this.controls.smoothTime = 0.35;
-    // Opt-in means OFF until takeOver(): camera-controls defaults to
-    // enabled, and integration.js pumps update(dt) every frame, so an
-    // enabled-but-idle director rewrote the camera to its initial
-    // pose (0,1.8,7) after every fight-camera update — the fight
-    // camera never tracked the fighters (measured 2026-12-21 smooth
+    // DEFECT 3 CAMERA ROOT CAUSE (2026-11-29, run 46315924658): camera-
+    // controls defaults enabled=true, and nothing in the game ever calls
+    // takeOver()/release() — no cutscene uses this director — so the
+    // controls stayed enabled from boot and update(dt) (called every
+    // frame by WHIntegration's own rAF) re-positioned the arena camera
+    // from its spherical state (target 0,0,0 + pose captured at init)
+    // back to [0,1.8,7] every frame, fighting brawler._camera's lerps
+    // and pinning the camera off the player (NDC x -3.5..-4.3, player
+    // never visible). Dormant until takeOver() (cutscene/photo-mode)
+    // explicitly enables it; release() already disables it again.
+    // Main independently measured the same pin 2026-12-21 (smooth
     // capture: cam fixed at [0,1.8,7] while _camRig.centerX moved).
     this.controls.enabled = false;
     this.ready = true;

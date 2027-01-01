@@ -1,0 +1,3 @@
+# 2026-11-29 — God Within Industry Sources
+
+Industry sources survey delivered (LOCAL ONLY — branch HOLD in effect, do not push): `docs/GOD-WITHIN-INDUSTRY-SOURCES.md` — 41 verified-working families across minigames, progression/unlock, brawler combat/crowd, and RPG systems, plus rejected sources and gaps. Best finds: Mario Party 4 (100% decomp + playable ports), OpenBOR (the mob-loop engine), Bloodborne (death-penalty currency = shard economy), the rhythm family (YARG/OpenTaiko/StepMania), OpenMW/Daggerfall Unity (the RPG textbook). Canon calls owed: Collect Virus stays ON HOLD (Georama + soul-catching offered instead), arcade hall of other IPs' games, Bloodborne pull, Pikmin "Soul Sprouts" rework.

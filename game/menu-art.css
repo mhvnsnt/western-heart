@@ -1,0 +1,19 @@
+/* ============================================================
+   MAIN MENU ART — drafts (2026-11-29, owner direction:
+   models / movesets / animations come FIRST; menu art is drafts
+   only, staged in the repo as a usable option for him to look at
+   and confirm — nothing here is the forced default and nothing
+   merges on our say-so. Draft PR #1861, branch
+   godwithin/wiring-20261126. Art sources: the game's own stage
+   thumbs (game/assets/stages/thumbs/), character portraits
+   (game/assets/portraits/), the Banabana sea
+   (game/assets/godwithin/banabana-sea.png), and new key art under
+   game/assets/menu/ (generated where no repo art exists).
+   ============================================================ */
+
+/* ---------- Portrait thumbs ----------
+   Character portraits are square with the face at the top; the
+   16/7 card strip crops hard, so crop from the top — the face
+   survives, the torso goes. (Landscape thumbs keep the centred
+   crop from godwithin-art.css.) */
+.mm-card .mm-thumb.portrait { object-position: top; }

@@ -7,6 +7,8 @@
 
 Also read and follow `AGENTS.md` (all crew laws apply to you).
 
+> **Two newest owner laws (2026-11-29, in full in `AGENTS.md` + `docs/WORKING-LAWS.md`):** STUDY-REAL-GAMES-FIRST — study the real games before building anything, experience it like a human; REAL-LIKENESS — art shows actual likenesses of our fighters from the real models, never random AI people.
+
 ## Never strand work on your local disk (owner rule, 2026-10-23)
 Your session can hit its usage limit at any moment. Work that is only on your disk is
 work the owner and the other agents (Muse, Grok/MoneyManBusch, Repo Co Dev) cannot use.

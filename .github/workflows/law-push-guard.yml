@@ -1,0 +1,76 @@
+# Law push-guard — FAIL if any script passes a commit SHA as base_tree
+#
+# The bug that gutted branch godwithin/wiring-20261126 on 2026-11-29: a push
+# script passed the COMMIT sha as base_tree to GitHub's create-tree API.
+# GitHub accepts it silently and builds a tree holding ONLY the files that
+# call lists — the branch tip lost the whole game (42 top-level entries down
+# to 4, game/js/godwithin.js gone). Nothing was lost from history, but the
+# branch was unmergeable until a repair lane rebuilt the tree by hand.
+#
+# Rule: base_tree must be a TREE sha. This guard greps every shell/python
+# script in the change for the buggy idiom and fails the run with a plain-
+# language message. It runs on push and on pull requests.
+#
+# Scope: scripts in the repo (push helpers, lane scripts). The guard only
+# flags the exact pattern: a base_tree value fed from a commit/HEAD sha.
+# A legitimate base_tree (a tree sha resolved from a commit) passes.
+
+name: law-push-guard
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  push-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for commit-SHA-as-base_tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checking every .sh and .py file for the base_tree bug..."
+          echo "The bug: passing a COMMIT sha (HEAD / commit.sha) as base_tree"
+          echo "to GitHub's create-tree API. GitHub accepts it and builds a tree"
+          echo "holding only the files that call lists — the branch gets gutted."
+          echo "base_tree must be a TREE sha."
+          echo ""
+          FAIL=0
+          # Pattern 1: base_tree assigned directly from a commit/HEAD variable.
+          if grep -rn --include='*.sh' --include='*.py' -E "(base_tree['\"]?\s*[:=]\s*['\"]?[$]?(HEAD|COMMIT|COMMIT_SHA|HEAD_SHA)|['\"]base_tree['\"]?\s*:\s*[$]?(HEAD|COMMIT|COMMIT_SHA))" . --exclude-dir=.git; then
+            echo ""
+            echo "FAIL: a script above passes a commit SHA as base_tree."
+            FAIL=1
+          fi
+          # Pattern 2: the exact idiom from 2026-11-29 — base_tree fed with "$HEAD".
+          # [^#]* keeps a mere comment mention (e.g. "never pass $HEAD") from
+          # tripping the guard; the $HEAD must be in the code, not a comment.
+          if grep -rn --include='*.sh' --include='*.py' -E "base_tree['\"]?\s*[:=][^#]*\\\$HEAD" . --exclude-dir=.git; then
+            echo ""
+            echo "FAIL: a script above feeds \$HEAD into base_tree."
+            FAIL=1
+          fi
+          # Pattern 3: base_tree taken from a command-line argument (sys.argv).
+          # That is the shape the 2026-11-29 scripts used: the caller passed the
+          # commit sha as the argument. Resolve the TREE sha inside the script
+          # instead (see the fix below) — never take base_tree from argv.
+          if grep -rn --include='*.py' -E "base_tree['\"]?\s*[:=][^#]*sys\.argv" . --exclude-dir=.git; then
+            echo ""
+            echo "FAIL: a script above takes base_tree from sys.argv."
+            FAIL=1
+          fi
+          if [ "$FAIL" = "1" ]; then
+            echo ""
+            echo "FIX: resolve the TREE sha first (for example, from the commit:"
+            echo "  gh api repos/<owner>/<repo>/commits/<head> --jq '.commit.tree.sha')"
+            echo "and pass THAT as base_tree. Never pass a commit sha."
+            exit 1
+          fi
+          echo "PASS: no script passes a commit SHA as base_tree."

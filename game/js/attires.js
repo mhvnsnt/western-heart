@@ -350,9 +350,14 @@ export const ATTIRE_VARIANTS = {
   /* CORNERSTONE (2026-10-23 select-card audit; re-keyed 2026-11-29: the 'ryuji'
      ladder key was the stale pre-rename shell — there is no character named
      Ryuji. The owner's Cornerstone Tripo 'ryuji-rock' (20c1fd2e, rigged wave 2)
-     is his default and only body. The old shell's 'BASE · STEVE FOX' rung is gone: Cornerstone is
-     Ryuji Yamazaki x The Rock, never the Steve Fox starter body, and no ladder may borrow a shared
-     starter body (test/no-wrong-body.test.mjs, t183u). */
+     is his default and his ONLY body.
+     2026-11-29 correction fix: the 'steve-fox' rung is REMOVED — it was the stale
+     'ryuji' shell's fallback rider (2026-10-21 audit), not CORNERSTONE's body:
+     his base is Ryuji Yamazaki + The Rock, and Steve Fox is Zui's canon base.
+     The no-wrong-body gate (owner order 2026-10-23, issue #866) bans any ladder
+     rung borrowing a shared starter body, and steve-fox is owned by no fighter.
+     No rung invented in its place — one body, one rung
+     (test/no-wrong-body.test.mjs, t183u). */
   'ryuji-rock': [
     { model: 'ryuji-rock', label: 'ATTIRE 1 · CORNERSTONE (TRIPO)' },
   ],

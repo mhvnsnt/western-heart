@@ -1,0 +1,76 @@
+# LIAN — God Within unlockable
+
+> **STATUS: PROPOSED** — shown to the owner: no. Approved: no. Reskinned: no.
+> Unlocked in-game: no. Every name, bio, backstory and canon line on this
+> sheet is a PROPOSAL. The owner approves each character one by one; nothing
+> here is canon until he says so.
+
+
+| | |
+|---|---|
+| **WH name (proposed)** | LIAN |
+| **Source character** | Shun Ying Lee (Urban Reign (PS2, 2005)) |
+| **Source style** | Kung Fu (Baguazhang) + sword |
+| **Source rank** | ★★★★★ |
+| **Source unlock** | Available from the start (Chinatown leader) |
+| **Role in God Within** | Boss — Octagonal Shrine (rung 3) |
+| **Land / force** | Octagonal Shrine / Earth |
+| **Soul / life** | JIN — Life 2 of the eight (刃) |
+| **Canon verdict** | FITS |
+| **Unlock criteria** | Defeat as a boss + 25,000 shards (Tier 4 Boss) |
+
+## The soul — which life they belong to
+
+**JIN — Life 2 of the eight** (刃, the blade — precise, ritual, terrifying; vessel: Phantom).
+
+Unlocking LIAN unlocks JIN's story in God Within mode — and that
+story and canon carry into their story mode in the other modes: when you
+select LIAN there, or when you reincarnate as them, you are playing
+their story anyway. The mode is the way in; the other modes are the same
+story, continued. (Owner design 2026-11-29 ~11:02 CST — see the system doc
+§1. The eight lives are the playthrough/unlock order; RIN returns on the
+ninth life, when all eight are lived.)
+
+## What is pulled (behaviour / moveset)
+
+Shun Ying Lee's Kung Fu behaviour: baguazhang circular footwork, flowing palm strikes, and sword play. The body, name and story are WH-original.
+
+The body, name and canon are WH-original — built fresh to the roster bar.
+Nothing of the source character's look, name or story is cloned.
+
+## Bio (proposal)
+
+The head of Chinatown's fighting families and the finest sword in the city. She runs her quarter like a dojo: strict, fair, and utterly without mercy for anyone who brings trouble to her people's doors. Fighters cross the city to test themselves against her. Most of them limp home.
+
+## Backstory (proposal)
+
+Lian inherited the quarter from a line of baguazhang masters who taught that the circle is the strongest shape — you never meet force head-on, you walk around it until it falls over. When the shrine's road opened, she took the gate as her post: her people live in the shrine district now, and nobody passes the gate without going through her. Her younger brother wants her seat. She lets him want it.
+
+## Canon fit
+
+LIAN belongs to Octagonal Shrine, carrying the Earth force. They appear in God Within mode at Octagonal Shrine (rung 3) as a boss, and serve the mode's story as the keeper of the shrine's Chinatown quarter — the sword that guards the gate to the upper rungs.
+
+## The fight — what makes it different
+
+A sword boss — the only Urban Reign unlockable who fights with a blade in hand. Her baguazhang footwork circles constantly, so the player can never hold a static range; she punishes anyone who chases her in a straight line. The sword changes the spacing game entirely: her reach is longer than any fist in the mode, and her counters come off the circle, not the line.
+
+## Quality verdict
+
+- **Source model body: CANNOT PASS YET.** Urban Reign's extracted character OBJs are bone-local vertex soup — positions, normals and UVs only, zero triangle faces, every chunk in an unknown bone's local frame (bind matrices never found; `tools/ur_bone_hunt.py` is a documented negative result). No triangle count exists to judge, so the source body cannot pass yet. It unblocks only if binary RE finds face indices + bind matrices, or by mesh capture from the running Urban Reign recomp (playable v1.4.1).
+- **WH reskin body: PASS ON BUILD.** The reskin is built to the full-humanoid
+  floor of **16,000 triangles** (Pantera shell 16,683 is the lowest featured
+  fighter; see `docs/GOD-WITHIN-EXPANSION-DESIGN.md` §A). The shipped body is
+  measured on first build; if it does not clear 16,000 it does not ship.
+- **Never proposed as a FAIL:** the source mesh is reference only and is
+  never shipped as-is. The character only ever appears in the game on a
+  WH-built body that meets the bar.
+
+## What happens after approval
+
+1. The owner approves this character (one by one, in chat, from this sheet).
+2. A reskin lane builds the WH body to the 16,000-tri floor, wires the
+   pulled behaviour onto it, and measures the shipped body.
+3. The character appears in God Within mode as an enemy/boss at the stage
+   above, with the unlock criteria above.
+4. Once a player defeats them and buys them in the Phantom Marketplace,
+   they join the roster and appear in character select for ALL modes.
