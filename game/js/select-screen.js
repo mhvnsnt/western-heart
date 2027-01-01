@@ -171,6 +171,8 @@ export class PreviewPane {
         c.colorize ? (c.tintStrength ?? 0.3) : 0, // TINT FIX: own textures, no palette wash (real colors)
         attireEyeGlow(c, modelId)); // per-attire emissive eyes (owner 2026-10-22)
       this._clearModel();
+      this._fighterId = c.id;
+      this._bones = inst.bones || null;
       this.model = inst.model;
       this.model.rotation.y = this.baseRotY;
       this._bodyScale = c.bodyScale || 1;
@@ -350,14 +352,54 @@ export class PreviewPane {
     this.hasStance = false;
     this.aim = null;
     this.stanceSource = null;
+    this._fighterId = null;
+    this._bones = null;
   }
 
   clear() { this._token++; this._clearModel(); }
+
+  /* SCIMITAR right-hand untwist (owner 2026-12-23: right hand, picture
+     left, "twisted backwards like a candy wrapper" on the select card;
+     everything else perfect). Measured, not a guessed angle: after the
+     stance pose, read the right thumb-base -> pinky-base axis and roll
+     forearm+hand about the elbow->wrist axis until the thumb side faces
+     the body midline (anatomical guard), splitting the roll 50/50 so the
+     wrist skin does not pinch. No-op under 35deg, capped at 160deg.
+     Scimitar only; pose/framing/model untouched. */
+  applyHandUntwist() {
+    if (this._fighterId !== 'scimitar' || !this._bones || !this.model) return 0;
+    const B = this._bones;
+    const fore = B.RightForeArm, hand = B.RightHand;
+    const thumb = B.RightHandThumb1, pinky = B.RightHandPinky1, hips = B.Hips;
+    if (!fore || !hand || !thumb || !pinky || !hips) return 0;
+    this.model.updateWorldMatrix(true, true);
+    const wp = (b) => b.getWorldPosition(new THREE.Vector3());
+    const axis = wp(hand).sub(wp(fore));
+    if (axis.lengthSq() < 1e-10) return 0;
+    axis.normalize();
+    const perp = (v) => v.addScaledVector(axis, -v.dot(axis));
+    const w = perp(wp(thumb).sub(wp(pinky)));           // thumb side direction
+    const medial = perp(wp(hips).sub(wp(hand)));        // toward body midline
+    if (w.lengthSq() < 1e-10 || medial.lengthSq() < 1e-10) return 0;
+    w.normalize(); medial.normalize();
+    const ang = Math.atan2(new THREE.Vector3().crossVectors(w, medial).dot(axis), w.dot(medial));
+    const deg = THREE.MathUtils.radToDeg(ang);
+    if (Math.abs(deg) < 35) return 0;
+    const total = THREE.MathUtils.clamp(ang, THREE.MathUtils.degToRad(-160), THREE.MathUtils.degToRad(160));
+    for (const bone of [fore, hand]) {
+      const pq = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+      const localAxis = axis.clone().applyQuaternion(pq.clone().invert()).normalize();
+      bone.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(localAxis, total / 2));
+      bone.updateWorldMatrix(false, true);
+    }
+    return Math.round(THREE.MathUtils.radToDeg(total));
+  }
 
   update(dt) {
     if (!this.renderer || !this.scene || !this.camera) return;
     if (this.mixer) this.mixer.update(dt);
     if (this.aim) { this._aimT += dt; this.aim.apply(this._aimT); }
+    this.applyHandUntwist();
     // Unless a validated teardown-bank stance is playing, the model
     // presents on a slow turntable (the pre-existing preview
     // presentation) — live 3D, never a still image. The GLBs'
