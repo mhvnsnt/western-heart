@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-27",
+ "mainSha": "fa7b0eeb887ddc831386a5a0059698e2cc264bf7",
+ "denominator": 84,
+ "provenCleanBefore": 19,
+ "candidates": 20,
+ "failedUnchanged": 45,
+ "lanes": {
+  "A-candidates": {
+   "fighters": [
+    "rin",
+    "kai",
+    "okashii-gyoza",
+    "chatur",
+    "ryusan",
+    "megami",
+    "bf-brutus",
+    "bf-cipher",
+    "bf-cody",
+    "bf-echo",
+    "bf-finxsse",
+    "bf-hall-nighter",
+    "bf-hollow",
+    "bf-jager",
+    "bf-kobra",
+    "bf-maime",
+    "bf-onyx",
+    "bf-stick-up",
+    "bf-titan",
+    "bf-viper"
+   ],
+   "count": 20
+  },
+  "B-bf-unchanged": {
+   "fighters": [
+    "bf-aaron-ruben",
+    "bannon",
+    "bf-edwin-kennedy",
+    "bf-el-toro-de-oro",
+    "bf-master-sensei",
+    "bf-pablo",
+    "bf-stan-combs",
+    "bf-static",
+    "bf-tarzanian-devil",
+    "bf-triple-xxx",
+    "bf-tyneshia",
+    "bf-wreck-patterson"
+   ],
+   "count": 12
+  },
+  "C-clips-ankles": {
+   "fighters": [
+    "zen",
+    "tou",
+    "gyou",
+    "kinpo",
+    "waterfall",
+    "scimitar",
+    "cyborgx",
+    "michiko",
+    "bruno",
+    "slice",
+    "vainabel",
+    "burger",
+    "menajerii",
+    "zui",
+    "kingtyrant",
+    "awapop",
+    "star",
+    "torch",
+    "baek-master-white",
+    "silvertongue"
+   ],
+   "count": 20
+  },
+  "D-large-crush": {
+   "fighters": [
+    "byou",
+    "demonio",
+    "diablo",
+    "samura1",
+    "dio",
+    "docfrank",
+    "dxmmii-patchwork",
+    "charger",
+    "dorowani",
+    "koreshi",
+    "rave",
+    "cainelias",
+    "thor"
+   ],
+   "count": 13
+  }
+ },
+ "note": "Lane results integrated after child reports; clean count moves only on measured gate + proof.",
+ "provenCleanAfter": 19,
+ "fixedGlbs": 20,
+ "clipWiringFighters": 9,
+ "unmappedExplicit": [
+  "zen",
+  "vainabel"
+ ],
+ "laneResults": {
+  "A": "20 candidates stress-gated; 12/20 stress-pass (not clean); 8 bf GLBs weights-only fixed, mean crush improved 8/8",
+  "B": "12/12 bf GLBs weights-only fixed; stance tris>1.5x down 12/12; incompatible bleed mass to 0",
+  "C": "9 fighters own-bank stance/walk/light wired (kinpo,cyborgx,bruno,slice,waterfall,scimitar,michiko,menajerii light,burger light already on main); zen+vainabel UNMAPPED explicit; ankle gate A/B owed",
+  "D": "13 large: 4 fixed in PR2187, 1 candidate Koreshi, 2 local-staged Demonio/DocFrank, 6 truly broken; weights-only attempt measured worse, rejected"
+ },
+ "next": "Run tools/anim/roster_dynamic_gate.mjs --all on current main + this branch (owner plain yes Dec 26), owner eye per fighter, then clean count moves fighter by fighter."
+}

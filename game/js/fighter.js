@@ -315,6 +315,27 @@ export function bankIdFor(charId, movesetId) {
     // its OWN TTT2 bank (t3anims.js T3_BANKS michelle/bruce), retiring the shared jin/bryan stub bank.
     // Bruce stance clip not yet baked (no t3_neutral.json): UNMAPPED explicit, never a generic stance.
     'bf-tyneshia': 'michelle', 'bf-kobra': 'bruce',
+    // 2026-12-27 lane C (failed-unchanged missing stance/walk/light): bind each
+    // fighter to their OWN base's bank, already on disk — Kinpo = Asuka TTT2,
+    // Cyborg X = Alisa TTT2, Bruno = Miguel TTT2 (light fills from his own jab
+    // row, t3anims.js BANK_ROW_SLOTS), Slice = Dragunov TTT2 (light/medium;
+    // stance+walk layer from his own T7 graph slots, OWN_SLOT_BANKS t7_dra —
+    // Slice's model is owner-perfect/locked, only clip wiring changes).
+    // Waterfall/Scimitar/Michiko have no TTT2 bank: their own T7 graph slot
+    // banks (t7_mut/t7_arb/t7_ltn, baked verbatim from their graph clips).
+    // The Nov 7 forward-pitch judgement on the Fill 3 candidates predates the
+    // Dec 22-23 knee-hinge/ankle-roll/spine/arm normalization layers. Dynamic
+    // gate re-measure + owner eye on stance are still owed
+    // (docs/LANE-C-CLIPS-ANKLES-20261227.md).
+    kinpo: 'asuka', cyborgx: 'alisa', bruno: 'miguel', slice: 'dragunov',
+    waterfall: 't7_mut', scimitar: 't7_arb', michiko: 't7_ltn',
+    // vainabel: null = UNMAPPED explicit (2026-12-27 lane C). His base is DOA
+    // Bass Armstrong; the only Bass motion held is the DOA6 GTA-ped bank in a
+    // release asset (game/assets/anim/doa6/INDEX.json: numbered clips, no
+    // number->move mapping, no WH-rig retarget). No stance/walk/light bytes
+    // exist in-repo, so no generic/shared bank may bind. Zen stays null above
+    // for the same reason (private VF5 Dural bank only).
+    vainabel: null,
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
@@ -385,6 +406,10 @@ export const OWN_SLOT_BANKS = {
   thor: 't7_ganryu',
   // 2026-12-26 lane1: Okashii Gyoza on his canon base Feng Wei's own T7 states (baked eyes12 stack).
   'okashii-gyoza': 't7_fen',
+  // 2026-12-27 lane C: Slice's own T7 stance+walk (t7_dra slot bake) layer over
+  // his Dragunov TTT2 bank, which has no neutral/walk files; his light stays
+  // the bank's own Cn_lp00. Model untouched (owner-perfect lock).
+  slice: 't7_dra',
 };
 export function ownSlotBankFor(charId, { candidates = false } = {}) {
   const b = (candidates ? OWN_SLOT_CANDIDATES : OWN_SLOT_BANKS)[charId];

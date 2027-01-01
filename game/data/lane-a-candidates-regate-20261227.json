@@ -1,0 +1,1507 @@
+{
+ "date": "2026-12-27",
+ "lane": "A candidates",
+ "mainSha": "fa7b0eeb887ddc831386a5a0059698e2cc264bf7",
+ "denominator": 84,
+ "provenCleanUnchanged": 19,
+ "candidatesMeasured": 20,
+ "gameClipGateRun": false,
+ "gameClipGateBlocker": "Copied repo gate content failed execution-risk check in this lane; needs V plain yes to run that copied code. Own three.js stress gate run instead; no clean claim from it.",
+ "method": "Own Node/three.js (npm) skinning: bind + stance/walk/light/deep standardized joint stress poses, sampled tri edges outside 0.35-2.6x bind (same crush limits as roster gate), structural weight/seam/degenerate counts. Not game bank clips, no leg-twist/handcuff/facing checks.",
+ "fighters": {
+  "bf-brutus": {
+   "prims": 0,
+   "verts": 13508,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 108,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 4677,
+   "seamMismatch": 103,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.011333333333333334,
+     "bad": 153,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 29.00671363614025
+    },
+    "walk": {
+     "crushBadFrac": 0.014888888888888889,
+     "bad": 201,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 45.07386969908196
+    },
+    "light": {
+     "crushBadFrac": 0.016444444444444446,
+     "bad": 222,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 40.12122187423808
+    },
+    "deep": {
+     "crushBadFrac": 0.03155555555555556,
+     "bad": 426,
+     "total": 13500,
+     "holeFrac": 0.00022222222222222223,
+     "maxRatio": 67.48566661769566
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.878009282027814,
+   "bbox": {
+    "mn": [
+     -0.2498878903511281,
+     -0.9397074815018353,
+     -0.48127206743488393
+    ],
+    "mx": [
+     0.25032705068588257,
+     0.9383018005259788,
+     0.48279447409588383
+    ]
+   },
+   "worstCrush": 0.03155555555555556,
+   "meanCrush": 0.018555555555555558
+  },
+  "bf-cipher": {
+   "prims": 0,
+   "verts": 11703,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 139,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 2703,
+   "seamMismatch": 54,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.006888888888888889,
+     "bad": 93,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 30.91959911024111
+    },
+    "walk": {
+     "crushBadFrac": 0.00837037037037037,
+     "bad": 113,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 49.90200444230033
+    },
+    "light": {
+     "crushBadFrac": 0.008814814814814815,
+     "bad": 119,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 51.74415246167637
+    },
+    "deep": {
+     "crushBadFrac": 0.01785185185185185,
+     "bad": 241,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 70.94598936875353
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.849769454897992,
+   "bbox": {
+    "mn": [
+     -0.1766852301567332,
+     -0.9248559909389604,
+     -0.39660081481665105
+    ],
+    "mx": [
+     0.176195287297504,
+     0.9249134639590315,
+     0.3969760265813044
+    ]
+   },
+   "worstCrush": 0.01785185185185185,
+   "meanCrush": 0.01048148148148148
+  },
+  "bf-cody": {
+   "prims": 0,
+   "verts": 12054,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 145,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3051,
+   "seamMismatch": 93,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.021555555555555557,
+     "bad": 291,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 22.74910445330486
+    },
+    "walk": {
+     "crushBadFrac": 0.029185185185185186,
+     "bad": 394,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 35.00758768838437
+    },
+    "light": {
+     "crushBadFrac": 0.030518518518518518,
+     "bad": 412,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 56.472162382078615
+    },
+    "deep": {
+     "crushBadFrac": 0.04518518518518518,
+     "bad": 610,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 51.329344258946485
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8469390695344865,
+   "bbox": {
+    "mn": [
+     -0.1863659493291072,
+     -0.9249135936386377,
+     -0.350379490224592
+    ],
+    "mx": [
+     0.18375246226787567,
+     0.9220254758958488,
+     0.34873400750641215
+    ]
+   },
+   "worstCrush": 0.04518518518518518,
+   "meanCrush": 0.03161111111111111
+  },
+  "bf-echo": {
+   "prims": 0,
+   "verts": 12819,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 175,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3840,
+   "seamMismatch": 52,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.010518518518518519,
+     "bad": 142,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 53.92334878229588
+    },
+    "walk": {
+     "crushBadFrac": 0.011851851851851851,
+     "bad": 160,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 47.767824957480066
+    },
+    "light": {
+     "crushBadFrac": 0.01962962962962963,
+     "bad": 265,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 98.34922848706229
+    },
+    "deep": {
+     "crushBadFrac": 0.02688888888888889,
+     "bad": 363,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 70.82405772427718
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8498847170883654,
+   "bbox": {
+    "mn": [
+     -0.20084569240107872,
+     -0.9249136301310682,
+     -0.39065100167610145
+    ],
+    "mx": [
+     0.2007015705057715,
+     0.9249710869572972,
+     0.38445322640870927
+    ]
+   },
+   "worstCrush": 0.02688888888888889,
+   "meanCrush": 0.017222222222222222
+  },
+  "bf-finxsse": {
+   "prims": 0,
+   "verts": 12453,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 128,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3469,
+   "seamMismatch": 27,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.018962962962962963,
+     "bad": 256,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 69.7884271754427
+    },
+    "walk": {
+     "crushBadFrac": 0.027407407407407408,
+     "bad": 370,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 104.04272242387972
+    },
+    "light": {
+     "crushBadFrac": 0.029777777777777778,
+     "bad": 402,
+     "total": 13500,
+     "holeFrac": 0.0002222716159146477,
+     "maxRatio": 98.06695981479517
+    },
+    "deep": {
+     "crushBadFrac": 0.04340740740740741,
+     "bad": 586,
+     "total": 13500,
+     "holeFrac": 0.0002222716159146477,
+     "maxRatio": 154.91517026116563
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.7957459610832394,
+   "bbox": {
+    "mn": [
+     -0.16851385891708512,
+     -0.8999721237060425,
+     -0.32138219401850426
+    ],
+    "mx": [
+     0.16887768845531184,
+     0.895773837377197,
+     0.31992701955966474
+    ]
+   },
+   "worstCrush": 0.04340740740740741,
+   "meanCrush": 0.02988888888888889
+  },
+  "bf-hall-nighter": {
+   "prims": 0,
+   "verts": 12168,
+   "tris": 17998,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 172,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3215,
+   "seamMismatch": 10,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.00725925925925926,
+     "bad": 98,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 30.084804682040364
+    },
+    "walk": {
+     "crushBadFrac": 0.011481481481481481,
+     "bad": 155,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 31.63554063830915
+    },
+    "light": {
+     "crushBadFrac": 0.013703703703703704,
+     "bad": 185,
+     "total": 13500,
+     "holeFrac": 0.00022222222222222223,
+     "maxRatio": 69.15050592786122
+    },
+    "deep": {
+     "crushBadFrac": 0.022814814814814816,
+     "bad": 308,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 54.99064314910161
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8490786128628132,
+   "bbox": {
+    "mn": [
+     -0.1852533950908381,
+     -0.9251152433140595,
+     -0.37830964614970913
+    ],
+    "mx": [
+     0.18411606550216675,
+     0.9239633695487537,
+     0.37715777571530973
+    ]
+   },
+   "worstCrush": 0.022814814814814816,
+   "meanCrush": 0.013814814814814814
+  },
+  "bf-hollow": {
+   "prims": 0,
+   "verts": 12580,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 184,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3614,
+   "seamMismatch": 95,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.018518518518518517,
+     "bad": 250,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 35.887764584427316
+    },
+    "walk": {
+     "crushBadFrac": 0.020444444444444446,
+     "bad": 276,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 106.93341086395242
+    },
+    "light": {
+     "crushBadFrac": 0.024074074074074074,
+     "bad": 325,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 65.10974909149249
+    },
+    "deep": {
+     "crushBadFrac": 0.03962962962962963,
+     "bad": 535,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 141.1340142802162
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.7799445041646773,
+   "bbox": {
+    "mn": [
+     -0.1929087307166233,
+     -0.8900278760274445,
+     -0.6999775961712712
+    ],
+    "mx": [
+     0.19517054016121793,
+     0.8899166281372328,
+     0.6988119285106473
+    ]
+   },
+   "worstCrush": 0.03962962962962963,
+   "meanCrush": 0.025666666666666664
+  },
+  "bf-jager": {
+   "prims": 0,
+   "verts": 33917,
+   "tris": 34708,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 2688,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 16632,
+   "seamMismatch": 125,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.01175386033648306,
+     "bad": 153,
+     "total": 13017,
+     "holeFrac": 0,
+     "maxRatio": 53.18144529914365
+    },
+    "walk": {
+     "crushBadFrac": 0.020127525543520014,
+     "bad": 262,
+     "total": 13017,
+     "holeFrac": 0,
+     "maxRatio": 71.84192227217851
+    },
+    "light": {
+     "crushBadFrac": 0.019128831528001843,
+     "bad": 249,
+     "total": 13017,
+     "holeFrac": 0,
+     "maxRatio": 80.47601166894697
+    },
+    "deep": {
+     "crushBadFrac": 0.031958208496581396,
+     "bad": 416,
+     "total": 13017,
+     "holeFrac": 0,
+     "maxRatio": 109.26584309787046
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8977728606614772,
+   "bbox": {
+    "mn": [
+     -0.16632074219822668,
+     -0.9488225444381754,
+     -0.32251995980003034
+    ],
+    "mx": [
+     0.16109735976618084,
+     0.9489503162233018,
+     0.32207617648357123
+    ]
+   },
+   "worstCrush": 0.031958208496581396,
+   "meanCrush": 0.020742106476146577
+  },
+  "bf-kobra": {
+   "prims": 0,
+   "verts": 11816,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 124,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 2834,
+   "seamMismatch": 53,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.008296296296296296,
+     "bad": 112,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 39.05912477443725
+    },
+    "walk": {
+     "crushBadFrac": 0.01237037037037037,
+     "bad": 167,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 43.72571519503315
+    },
+    "light": {
+     "crushBadFrac": 0.013703703703703704,
+     "bad": 185,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 88.86003402940966
+    },
+    "deep": {
+     "crushBadFrac": 0.025185185185185185,
+     "bad": 340,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 69.34039861447043
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8188676281449845,
+   "bbox": {
+    "mn": [
+     -0.18042298077208138,
+     -0.9105381690429496,
+     -0.3892153498225829
+    ],
+    "mx": [
+     0.1804511861660869,
+     0.9083294591020349,
+     0.3888189063038466
+    ]
+   },
+   "worstCrush": 0.025185185185185185,
+   "meanCrush": 0.014888888888888889
+  },
+  "bf-maime": {
+   "prims": 0,
+   "verts": 13679,
+   "tris": 18108,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 369,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3381,
+   "seamMismatch": 57,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.013143362049922686,
+     "bad": 714,
+     "total": 54324,
+     "holeFrac": 5.52242102937928e-05,
+     "maxRatio": 26.065366115118014
+    },
+    "walk": {
+     "crushBadFrac": 0.01800309255577645,
+     "bad": 978,
+     "total": 54324,
+     "holeFrac": 0,
+     "maxRatio": 34.608920683099015
+    },
+    "light": {
+     "crushBadFrac": 0.016659303438627496,
+     "bad": 905,
+     "total": 54324,
+     "holeFrac": 0,
+     "maxRatio": 42.62370912518501
+    },
+    "deep": {
+     "crushBadFrac": 0.030962373904719828,
+     "bad": 1682,
+     "total": 54324,
+     "holeFrac": 0,
+     "maxRatio": 57.967319597661394
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 15,
+   "height": 1.879581806594373,
+   "bbox": {
+    "mn": [
+     -0.21902701924958384,
+     -0.9395819137273863,
+     -0.3558328559464875
+    ],
+    "mx": [
+     0.21902701258659363,
+     0.9399998928669868,
+     0.3560160955376882
+    ]
+   },
+   "worstCrush": 0.030962373904719828,
+   "meanCrush": 0.019692032987261614
+  },
+  "bf-onyx": {
+   "prims": 0,
+   "verts": 12567,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 148,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3604,
+   "seamMismatch": 87,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.03348148148148148,
+     "bad": 452,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 127.89826449753895
+    },
+    "walk": {
+     "crushBadFrac": 0.048,
+     "bad": 648,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 401.21893370909686
+    },
+    "light": {
+     "crushBadFrac": 0.045481481481481484,
+     "bad": 614,
+     "total": 13500,
+     "holeFrac": 0.0002222716159146477,
+     "maxRatio": 225.99262429218976
+    },
+    "deep": {
+     "crushBadFrac": 0.06785185185185186,
+     "bad": 916,
+     "total": 13500,
+     "holeFrac": 0.0002222716159146477,
+     "maxRatio": 444.72153227848975
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.8499424916389706,
+   "bbox": {
+    "mn": [
+     -0.37030547857284546,
+     -0.9248849077870035,
+     -0.35134209487240564
+    ],
+    "mx": [
+     0.37062251567840576,
+     0.9250575838519671,
+     0.34877705948154697
+    ]
+   },
+   "worstCrush": 0.06785185185185186,
+   "meanCrush": 0.04870370370370371
+  },
+  "bf-stick-up": {
+   "prims": 0,
+   "verts": 12633,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 135,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3685,
+   "seamMismatch": 25,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.012222222222222223,
+     "bad": 165,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 28.571763587497408
+    },
+    "walk": {
+     "crushBadFrac": 0.017407407407407406,
+     "bad": 235,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 40.96150807833149
+    },
+    "light": {
+     "crushBadFrac": 0.02074074074074074,
+     "bad": 280,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 45.86297317709161
+    },
+    "deep": {
+     "crushBadFrac": 0.030518518518518518,
+     "bad": 412,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 63.62467462987489
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.844469736195677,
+   "bbox": {
+    "mn": [
+     -0.15028766026455145,
+     -0.9244529982536852,
+     -0.2892258825636475
+    ],
+    "mx": [
+     0.15066197189124972,
+     0.9200167379419917,
+     0.2878147356263595
+    ]
+   },
+   "worstCrush": 0.030518518518518518,
+   "meanCrush": 0.02022222222222222
+  },
+  "bf-titan": {
+   "prims": 0,
+   "verts": 11469,
+   "tris": 18000,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 184,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 2470,
+   "seamMismatch": 73,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.02548148148148148,
+     "bad": 344,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 22.71114555763789
+    },
+    "walk": {
+     "crushBadFrac": 0.025407407407407406,
+     "bad": 343,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 36.035846614662994
+    },
+    "light": {
+     "crushBadFrac": 0.030222222222222223,
+     "bad": 408,
+     "total": 13500,
+     "holeFrac": 0.00022222222222222223,
+     "maxRatio": 57.39343542377732
+    },
+    "deep": {
+     "crushBadFrac": 0.047407407407407405,
+     "bad": 640,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 54.88071451994945
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.9992521313199654,
+   "bbox": {
+    "mn": [
+     -0.26599556646855765,
+     -0.9995327213195928,
+     -0.5764951600133039
+    ],
+    "mx": [
+     0.26640072457536285,
+     0.9997194100003725,
+     0.5765575384933473
+    ]
+   },
+   "worstCrush": 0.047407407407407405,
+   "meanCrush": 0.032129629629629626
+  },
+  "bf-viper": {
+   "prims": 0,
+   "verts": 12037,
+   "tris": 17998,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 172,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 3055,
+   "seamMismatch": 32,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.005037037037037037,
+     "bad": 68,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 21.07532108842681
+    },
+    "walk": {
+     "crushBadFrac": 0.009333333333333334,
+     "bad": 126,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 23.849519177635514
+    },
+    "light": {
+     "crushBadFrac": 0.011037037037037036,
+     "bad": 149,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 50.481193499076326
+    },
+    "deep": {
+     "crushBadFrac": 0.020148148148148148,
+     "bad": 272,
+     "total": 13500,
+     "holeFrac": 0,
+     "maxRatio": 35.16945325461221
+    }
+   },
+   "bones": 58,
+   "skinnedMeshes": 1,
+   "height": 1.7987668041076048,
+   "bbox": {
+    "mn": [
+     -0.16882533165575767,
+     -0.8999720670032177,
+     -0.3822989002590803
+    ],
+    "mx": [
+     0.1684188318301368,
+     0.8987947371043871,
+     0.38238285852387016
+    ]
+   },
+   "worstCrush": 0.020148148148148148,
+   "meanCrush": 0.01138888888888889
+  },
+  "chatur": {
+   "prims": 0,
+   "verts": 46943,
+   "tris": 78831,
+   "degBind": 10,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 2456,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 7239,
+   "seamMismatch": 198,
+   "distantInf": 1,
+   "distantVerts": 1,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.007335915691069226,
+     "bad": 339,
+     "total": 46211,
+     "holeFrac": 0,
+     "maxRatio": 100.69782577042342
+    },
+    "walk": {
+     "crushBadFrac": 0.00917530458116033,
+     "bad": 424,
+     "total": 46211,
+     "holeFrac": 0,
+     "maxRatio": 517.7041768124245
+    },
+    "light": {
+     "crushBadFrac": 0.011057973209841813,
+     "bad": 511,
+     "total": 46211,
+     "holeFrac": 0,
+     "maxRatio": 150.5450609743806
+    },
+    "deep": {
+     "crushBadFrac": 0.012572764060505075,
+     "bad": 581,
+     "total": 46211,
+     "holeFrac": 0,
+     "maxRatio": 394.6653984983094
+    }
+   },
+   "bones": 264,
+   "skinnedMeshes": 4,
+   "height": 1.9999634255970724,
+   "bbox": {
+    "mn": [
+     -0.7849436520650107,
+     -0.006477891852951778,
+     -0.3375714110411847
+    ],
+    "mx": [
+     0.7849436030335915,
+     1.9934855337441206,
+     0.37120509641961374
+    ]
+   },
+   "worstCrush": 0.012572764060505075,
+   "meanCrush": 0.010035489385644112
+  },
+  "kai": {
+   "prims": 0,
+   "verts": 26421,
+   "tris": 40592,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 0,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 5956,
+   "seamMismatch": 76,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0,
+     "bad": 0,
+     "total": 43953,
+     "holeFrac": 0,
+     "maxRatio": 1.1190733051310804
+    },
+    "walk": {
+     "crushBadFrac": 0,
+     "bad": 0,
+     "total": 43953,
+     "holeFrac": 0,
+     "maxRatio": 1.4578828585455896
+    },
+    "light": {
+     "crushBadFrac": 0,
+     "bad": 0,
+     "total": 43953,
+     "holeFrac": 0,
+     "maxRatio": 2.055901129659783
+    },
+    "deep": {
+     "crushBadFrac": 0,
+     "bad": 0,
+     "total": 43953,
+     "holeFrac": 0,
+     "maxRatio": 1.6632840999464564
+    }
+   },
+   "bones": 22,
+   "skinnedMeshes": 5,
+   "height": 2.1100467760044204,
+   "bbox": {
+    "mn": [
+     -0.8418122634818582,
+     -1.0795174527659971e-07,
+     -0.42034921050071716
+    ],
+    "mx": [
+     0.8418122634818582,
+     2.110046668052675,
+     0.19596756994724274
+    ]
+   },
+   "worstCrush": 0,
+   "meanCrush": 0
+  },
+  "megami": {
+   "prims": 0,
+   "verts": 258865,
+   "tris": 316254,
+   "degBind": 4812,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 45011,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 6580,
+   "seamMismatch": 290,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.0026924536687114174,
+     "bad": 830,
+     "total": 308269,
+     "holeFrac": 5.299023919793974e-05,
+     "maxRatio": 9.258021248016917
+    },
+    "walk": {
+     "crushBadFrac": 0.014318663245412287,
+     "bad": 4414,
+     "total": 308269,
+     "holeFrac": 6.358828703752769e-05,
+     "maxRatio": 26.4100117340072
+    },
+    "light": {
+     "crushBadFrac": 0.00611154543596664,
+     "bad": 1884,
+     "total": 308269,
+     "holeFrac": 0,
+     "maxRatio": 13.38423363517926
+    },
+    "deep": {
+     "crushBadFrac": 0.02338217595671313,
+     "bad": 7208,
+     "total": 308269,
+     "holeFrac": 6.358828703752769e-05,
+     "maxRatio": 40.29447790285841
+    }
+   },
+   "bones": 493,
+   "skinnedMeshes": 32,
+   "height": 1.6701817391276659,
+   "bbox": {
+    "mn": [
+     -0.4655075705408903,
+     -0.001160572988747414,
+     -0.23217867033318665
+    ],
+    "mx": [
+     0.46565851842888933,
+     1.6690211661389185,
+     0.23822566060903222
+    ]
+   },
+   "worstCrush": 0.02338217595671313,
+   "meanCrush": 0.01162620957670087
+  },
+  "okashii-gyoza": {
+   "prims": 0,
+   "verts": 187552,
+   "tris": 353410,
+   "degBind": 20,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 64376,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 16243,
+   "seamMismatch": 13,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.00023115099598885038,
+     "bad": 34,
+     "total": 147090,
+     "holeFrac": 0,
+     "maxRatio": 10.407401345144493
+    },
+    "walk": {
+     "crushBadFrac": 0.0005846760486776803,
+     "bad": 86,
+     "total": 147090,
+     "holeFrac": 0,
+     "maxRatio": 34.7683734732243
+    },
+    "light": {
+     "crushBadFrac": 0.0005234890203276905,
+     "bad": 77,
+     "total": 147090,
+     "holeFrac": 0,
+     "maxRatio": 18.74170098312462
+    },
+    "deep": {
+     "crushBadFrac": 0.0012509348018220137,
+     "bad": 184,
+     "total": 147090,
+     "holeFrac": 0,
+     "maxRatio": 44.544230471228204
+    }
+   },
+   "bones": 54,
+   "skinnedMeshes": 20,
+   "height": 1.7200000652387837,
+   "bbox": {
+    "mn": [
+     -0.8413648232403715,
+     1.518417558739359e-09,
+     -0.24183726907243297
+    ],
+    "mx": [
+     0.8413647982737379,
+     1.7200000667572013,
+     0.24183726538388453
+    ]
+   },
+   "worstCrush": 0.0012509348018220137,
+   "meanCrush": 0.0006475627167040587
+  },
+  "rin": {
+   "prims": 0,
+   "verts": 243159,
+   "tris": 151876,
+   "degBind": 10232,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 53925,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 27726,
+   "seamMismatch": 0,
+   "distantInf": 270,
+   "distantVerts": 270,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.03151215056606495,
+     "bad": 1311,
+     "total": 41603,
+     "holeFrac": 0,
+     "maxRatio": 147.04727944999172
+    },
+    "walk": {
+     "crushBadFrac": 0.02865177991971733,
+     "bad": 1192,
+     "total": 41603,
+     "holeFrac": 0,
+     "maxRatio": 154.52816951017726
+    },
+    "light": {
+     "crushBadFrac": 0.0374492224118453,
+     "bad": 1558,
+     "total": 41603,
+     "holeFrac": 0,
+     "maxRatio": 173.22678479369253
+    },
+    "deep": {
+     "crushBadFrac": 0.04086243780496599,
+     "bad": 1700,
+     "total": 41603,
+     "holeFrac": 7.61208799573723e-05,
+     "maxRatio": 197.40511586066935
+    }
+   },
+   "bones": 20,
+   "skinnedMeshes": 3,
+   "height": 1.7422521364361763,
+   "bbox": {
+    "mn": [
+     -0.7945938110351562,
+     -0.0039999715797609525,
+     -0.5083523468427709
+    ],
+    "mx": [
+     0.7952597141265869,
+     1.7382521648564153,
+     0.38999998569488525
+    ]
+   },
+   "worstCrush": 0.04086243780496599,
+   "meanCrush": 0.034618897675648394
+  },
+  "ryusan": {
+   "prims": 0,
+   "verts": 26764,
+   "tris": 47695,
+   "degBind": 0,
+   "wsumBad": 0,
+   "zeroW": 0,
+   "tinyInf": 987,
+   "dupJoint": 0,
+   "jointOOB": 0,
+   "nan": 0,
+   "seamGroups": 2519,
+   "seamMismatch": 0,
+   "distantInf": 0,
+   "distantVerts": 0,
+   "poses": {
+    "stance": {
+     "crushBadFrac": 0.0007934210385238079,
+     "bad": 74,
+     "total": 93267,
+     "holeFrac": 3.2171926776694654e-05,
+     "maxRatio": 9.412996933060365
+    },
+    "walk": {
+     "crushBadFrac": 0.001479623017787642,
+     "bad": 138,
+     "total": 93267,
+     "holeFrac": 3.2171926776694654e-05,
+     "maxRatio": 18.363776392579034
+    },
+    "light": {
+     "crushBadFrac": 0.005468172022258677,
+     "bad": 510,
+     "total": 93267,
+     "holeFrac": 0,
+     "maxRatio": 24.553694329724603
+    },
+    "deep": {
+     "crushBadFrac": 0.007998541820794064,
+     "bad": 746,
+     "total": 93267,
+     "holeFrac": 6.434385355338931e-05,
+     "maxRatio": 34.710036862254356
+    }
+   },
+   "bones": 521,
+   "skinnedMeshes": 10,
+   "height": 1.9956736622128946,
+   "bbox": {
+    "mn": [
+     -0.9506497119795575,
+     -0.003654988899488866,
+     -0.25765011552536843
+    ],
+    "mx": [
+     0.9506486572318715,
+     1.9920186733134058,
+     0.34323686384231555
+    ]
+   },
+   "worstCrush": 0.007998541820794064,
+   "meanCrush": 0.003934939474841048
+  }
+ },
+ "fixedWeightsOnly": {
+  "bf-brutus": {
+   "oldBytes": 623224,
+   "newBytes": 640292,
+   "oldSha": "7b90af161f6d6e65e385e602d07f02e31444c8ea6779c42bbd7d5d10e5ec7cda",
+   "newSha": "7bf2d6505e01e4fb98951fe36b9d391f5e88f606573d63efb6da1aac00977eee",
+   "bindMaxDiff": 2.407540651769291e-07,
+   "before": {
+    "mean": 0.018555555555555558,
+    "poses": {
+     "stance": 0.011333333333333334,
+     "walk": 0.014888888888888889,
+     "light": 0.016444444444444446,
+     "deep": 0.03155555555555556
+    }
+   },
+   "after": {
+    "mean": 0.010333333333333333,
+    "poses": {
+     "stance": 0.005111111111111111,
+     "walk": 0.008222222222222223,
+     "light": 0.010962962962962963,
+     "deep": 0.017037037037037038
+    },
+    "seamMismatch": 3989,
+    "tiny": 3653,
+    "verts": 13508,
+    "tris": 18000
+   }
+  },
+  "bf-echo": {
+   "oldBytes": 661668,
+   "newBytes": 678120,
+   "oldSha": "3993da643726880e6d3886fe9dc9a6b182f514416f149eb55e56271156b9e3d0",
+   "newSha": "d98b441358350a9140a0fd92d61117823ae6f2c744084ef2bbe2945d777feadb",
+   "bindMaxDiff": 4.3046514974776073e-07,
+   "before": {
+    "mean": 0.017222222222222222,
+    "poses": {
+     "stance": 0.010518518518518519,
+     "walk": 0.011851851851851851,
+     "light": 0.01962962962962963,
+     "deep": 0.02688888888888889
+    }
+   },
+   "after": {
+    "mean": 0.012074074074074074,
+    "poses": {
+     "stance": 0.006518518518518518,
+     "walk": 0.008518518518518519,
+     "light": 0.01562962962962963,
+     "deep": 0.01762962962962963
+    },
+    "seamMismatch": 3587,
+    "tiny": 3659,
+    "verts": 12819,
+    "tris": 18000
+   }
+  },
+  "bf-hall-nighter": {
+   "oldBytes": 645464,
+   "newBytes": 658724,
+   "oldSha": "c80ab5fc2391fd159f107b4023deea4ee191130394d63bf445ed44ec29ed6d66",
+   "newSha": "f6355006986c4fb689bfabe4c25c66cafb677c5f6d18f9419cd8b0c167ffd801",
+   "bindMaxDiff": 1.7931015528968846e-07,
+   "before": {
+    "mean": 0.013814814814814814,
+    "poses": {
+     "stance": 0.00725925925925926,
+     "walk": 0.011481481481481481,
+     "light": 0.013703703703703704,
+     "deep": 0.022814814814814816
+    }
+   },
+   "after": {
+    "mean": 0.0075,
+    "poses": {
+     "stance": 0.0026666666666666666,
+     "walk": 0.006,
+     "light": 0.0077777777777777776,
+     "deep": 0.013555555555555555
+    },
+    "seamMismatch": 2914,
+    "tiny": 3215,
+    "verts": 12168,
+    "tris": 17998
+   }
+  },
+  "bf-hollow": {
+   "oldBytes": 535552,
+   "newBytes": 550432,
+   "oldSha": "f1c518511eb3de7067d438e12dc1df73fc913af0d54921a317e610aaff81a069",
+   "newSha": "e10bd214265bf99d918468365f1bb7309869bd13d09dca3c54df40551fdc924f",
+   "bindMaxDiff": 2.0898555023129116e-07,
+   "before": {
+    "mean": 0.025666666666666664,
+    "poses": {
+     "stance": 0.018518518518518517,
+     "walk": 0.020444444444444446,
+     "light": 0.024074074074074074,
+     "deep": 0.03962962962962963
+    }
+   },
+   "after": {
+    "mean": 0.016462962962962964,
+    "poses": {
+     "stance": 0.011481481481481481,
+     "walk": 0.011703703703703704,
+     "light": 0.017407407407407406,
+     "deep": 0.02525925925925926
+    },
+    "seamMismatch": 3313,
+    "tiny": 3350,
+    "verts": 12580,
+    "tris": 18000
+   }
+  },
+  "bf-kobra": {
+   "oldBytes": 587912,
+   "newBytes": 603020,
+   "oldSha": "506f3dea61eb9e3e70c2049d0eca1142d97470fdecb4b51fe28f984b16b357e5",
+   "newSha": "c6ba042287d70a6c88aaaa68bcecfd927ef7593acdaffe659348533b451526bf",
+   "bindMaxDiff": 2.5529751018771307e-07,
+   "before": {
+    "mean": 0.014888888888888889,
+    "poses": {
+     "stance": 0.008296296296296296,
+     "walk": 0.01237037037037037,
+     "light": 0.013703703703703704,
+     "deep": 0.025185185185185185
+    }
+   },
+   "after": {
+    "mean": 0.009555555555555555,
+    "poses": {
+     "stance": 0.005037037037037037,
+     "walk": 0.007703703703703704,
+     "light": 0.009851851851851851,
+     "deep": 0.01562962962962963
+    },
+    "seamMismatch": 2486,
+    "tiny": 3014,
+    "verts": 11816,
+    "tris": 18000
+   }
+  },
+  "bf-titan": {
+   "oldBytes": 604564,
+   "newBytes": 621800,
+   "oldSha": "f01110d216fd7928b3ff14ced45d809f88117db790bad7940ab33e2ceec14089",
+   "newSha": "2aaded98b1f87c9f35b80e870ff91ed59a7901c45411eb5c322e128b76b44718",
+   "bindMaxDiff": 1.4478092424941025e-07,
+   "before": {
+    "mean": 0.032129629629629626,
+    "poses": {
+     "stance": 0.02548148148148148,
+     "walk": 0.025407407407407406,
+     "light": 0.030222222222222223,
+     "deep": 0.047407407407407405
+    }
+   },
+   "after": {
+    "mean": 0.02107407407407407,
+    "poses": {
+     "stance": 0.012814814814814815,
+     "walk": 0.014666666666666666,
+     "light": 0.023777777777777776,
+     "deep": 0.03303703703703704
+    },
+    "seamMismatch": 2176,
+    "tiny": 3566,
+    "verts": 11469,
+    "tris": 18000
+   }
+  },
+  "bf-viper": {
+   "oldBytes": 563404,
+   "newBytes": 576476,
+   "oldSha": "ec674accb7d31c281601720cfc73300acf4ecbe0fbe137d151c0019d16375044",
+   "newSha": "1b3e3d3e1fb59f154839286339d364849812fc0c2305c0227c4a4a2e61974d90",
+   "bindMaxDiff": 1.4689629945774385e-07,
+   "before": {
+    "mean": 0.01138888888888889,
+    "poses": {
+     "stance": 0.005037037037037037,
+     "walk": 0.009333333333333334,
+     "light": 0.011037037037037036,
+     "deep": 0.020148148148148148
+    }
+   },
+   "after": {
+    "mean": 0.007925925925925927,
+    "poses": {
+     "stance": 0.00362962962962963,
+     "walk": 0.005333333333333333,
+     "light": 0.009555555555555555,
+     "deep": 0.013185185185185185
+    },
+    "seamMismatch": 2655,
+    "tiny": 3216,
+    "verts": 12037,
+    "tris": 17998
+   }
+  },
+  "bf-finxsse": {
+   "oldBytes": 558980,
+   "newBytes": 575388,
+   "oldSha": "f63f59dd9c86bbf07671a43fdfc8ce6810825b21b2a1f08646e9536c7789706e",
+   "newSha": "be2f29a85c844106e2ad4ec0542c9cfbf1f8d9ed6d8506ee7fa341087e38a127",
+   "bindMaxDiff": 2.4012378780626994e-07,
+   "before": {
+    "mean": 0.02988888888888889,
+    "poses": {
+     "stance": 0.018962962962962963,
+     "walk": 0.027407407407407408,
+     "light": 0.029777777777777778,
+     "deep": 0.04340740740740741
+    }
+   },
+   "after": {
+    "mean": 0.02488888888888889,
+    "poses": {
+     "stance": 0.011333333333333334,
+     "walk": 0.020296296296296295,
+     "light": 0.030814814814814816,
+     "deep": 0.03711111111111111
+    },
+    "seamMismatch": 3039,
+    "tiny": 3323,
+    "verts": 12453,
+    "tris": 18000
+   }
+  }
+ }
+}
