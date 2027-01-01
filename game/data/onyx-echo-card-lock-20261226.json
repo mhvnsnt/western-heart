@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-26",
+ "ownerInstruction": "The Onyx and Echo cards I kind of want to keep those like that. I kind of want to approve them but I kind of like how like Onyx has the head tilt going on and how Echo has like the stretch the stretched mouth. It goes with kind of how she's looking and the character cards kind of work with them.",
+ "cards": [
+  {
+   "name": "Onyx",
+   "trait": "head tilt",
+   "bytes": 127078,
+   "sha256": "e8925fbe4b500a3456d575ed68dbe4f8ad86de0f1bede66ce78cd68930fb5124",
+   "blob": "493f30ee3f6497d13fc52088b71ab5fcf8859a65",
+   "id": "bf-onyx",
+   "portrait": "game/assets/portraits/bf-onyx.png",
+   "status": "owner-approved-keep-locked",
+   "approvedDate": "2026-12-26"
+  },
+  {
+   "name": "Echo",
+   "trait": "stretched mouth",
+   "bytes": 133783,
+   "sha256": "b27cc0e939b67b641675eb85e0577a2b3d951db4c779b5879bd9a9468db43bb2",
+   "blob": "65bd8b0229ed1bab339a019ea111eb4115103ff6",
+   "id": "bf-echo",
+   "portrait": "game/assets/portraits/bf-echo.png",
+   "status": "owner-approved-keep-locked",
+   "approvedDate": "2026-12-26"
+  }
+ ],
+ "denominator": {
+  "ownerNamedBroken43": 43,
+  "dioFixedApprovedAwaitingMerge": 1,
+  "onyxEchoApprovedKeep": 2,
+  "remainingAfterDioMerge": 40
+ },
+ "law": "Do not recapture, replace, straighten Onyx head tilt, or fix Echo stretched mouth. Any byte change to either portrait fails gate; change only on explicit owner instruction.",
+ "signature": "\u2014 Muse Cape"
+}
