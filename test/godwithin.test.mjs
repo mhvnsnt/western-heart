@@ -28,9 +28,11 @@ import { FULL_ROSTER } from '../game/js/roster-full.js';
 const ROSTER_IDS = FULL_ROSTER.map((c) => c.id);
 const MODEL_PENDING = FULL_ROSTER.filter((c) => c.modelPending || !c.model).map((c) => c.id);
 
-test('roster fixture: 84 entries, exactly byou model-pending', () => {
-  assert.equal(FULL_ROSTER.length, 84);
-  assert.deepEqual(MODEL_PENDING.sort(), ['byou']);
+test('roster fixture: 85 entries, none model-pending', () => {
+  // 2027-01-01 forward-merge: byou's body landed 2026-12-14 and
+  // okashii-gyoza joined 2026-12-26 — 85 entries, zero pending.
+  assert.equal(FULL_ROSTER.length, 85);
+  assert.deepEqual(MODEL_PENDING.sort(), []);
 });
 
 test('anchors: 12, distributed 3+2+2+2+3 across the 5 chapters', () => {
@@ -65,13 +67,13 @@ test('rungs: 7 (5 chapters + Trader + final Shrine), forces in Trial order', () 
   assert.ok(M.GODWITHIN_RUNGS[6].boss);
 });
 
-test('vessel pool: 83 of 84 — byou excluded, dead ids excluded', () => {
+test('vessel pool: 85 of 85 — byou included since his body landed, dead ids excluded', () => {
   const pool = M.godwithinVesselPool(ROSTER_IDS, MODEL_PENDING);
-  assert.equal(pool.length, 83);
-  assert.ok(!pool.includes('byou'));
+  assert.equal(pool.length, 85);
+  assert.ok(pool.includes('byou'));
   assert.ok(pool.includes('ryuji-rock'), 'CORNERSTONE is in the pool');
   assert.ok(!pool.includes('jin_soul') && !pool.includes('sha'));
-  assert.ok(!M.godwithinIsPlayable('byou', MODEL_PENDING));
+  assert.ok(M.godwithinIsPlayable('byou', MODEL_PENDING), 'byou playable since 2026-12-14');
   assert.ok(M.godwithinIsPlayable('ryuji-rock', MODEL_PENDING), 'CORNERSTONE is playable');
   assert.ok(M.godwithinIsPlayable('rave', MODEL_PENDING));
 });
