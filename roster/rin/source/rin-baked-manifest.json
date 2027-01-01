@@ -1,0 +1,91 @@
+{
+  "character": "Rin",
+  "canonicalModel": "roster/rin/source/rin-tripo-baked.glb",
+  "storage": "split parts in this folder (GitHub blob limit); reassemble: cat rin-tripo-baked.glb.part* > rin-tripo-baked.glb",
+  "glbBytes": 43883228,
+  "glbSha256": "c8d7f368c9b9d70d75b26abcee102097892efc4251f6ae72ce4e66219b44e5fe",
+  "parts": [
+    {
+      "file": "rin-tripo-baked.glb.part00",
+      "bytes": 8000000,
+      "sha256": "02ce68fccbcf92597ad0fa592d6ae7dbe584e25e2253c7bd728e602c43802c93"
+    },
+    {
+      "file": "rin-tripo-baked.glb.part01",
+      "bytes": 8000000,
+      "sha256": "72872382945f8676e24b99c8bffac53b4f911bcd3cf12afdb50b94ef3398f94a"
+    },
+    {
+      "file": "rin-tripo-baked.glb.part02",
+      "bytes": 8000000,
+      "sha256": "8ec51a6414faeaf13d58f7557a350fc20ff5288ca577b607bd3cf17ca4116940"
+    },
+    {
+      "file": "rin-tripo-baked.glb.part03",
+      "bytes": 8000000,
+      "sha256": "e34bcbfb0e5aea1ac69e940c009c61a7cafb74e96264c33975db66832f0a7f37"
+    },
+    {
+      "file": "rin-tripo-baked.glb.part04",
+      "bytes": 8000000,
+      "sha256": "1b8f18438ef793992649d22fcc7c5a8d07f26b0a962219ae3208838397054798"
+    },
+    {
+      "file": "rin-tripo-baked.glb.part05",
+      "bytes": 3883228,
+      "sha256": "616f00beb3d641fe2a8da645d3e1247599cad225fb3eca9f00952177b309c4ec"
+    }
+  ],
+  "bakedPermanentlyIntoGlb": {
+    "aperture": "measured mouth-line faces cut from body mesh (existing teeth/gums kept)",
+    "meshes": [
+      "body_tripo_original_topology_existing_teeth_gums",
+      "gnm_mouth_sock_black_full_rear",
+      "oral_cavity_lining_black_sealed",
+      "gnm_tongue_black_gray_shiny",
+      "uvula_black",
+      "goo_black_ooze"
+    ],
+    "materials": [
+      "tripo_material_bdf070d7-6d78-404f-8c62-7c7a3a2ca46a",
+      "gnm_mouth_sock_black_full_rear_mat",
+      "oral_cavity_lining_black_sealed_mat",
+      "gnm_tongue_black_gray_shiny_mat",
+      "uvula_black_mat",
+      "goo_black_ooze_mat"
+    ],
+    "joints": [
+      "head",
+      "jaw",
+      "tongue",
+      "mouthCorner_L",
+      "mouthCorner_R",
+      "tongueTip"
+    ],
+    "animations": [
+      "mouth_open",
+      "talk",
+      "creepy_tongue",
+      "goo_ooze",
+      "grin_taunt",
+      "creepy_smile",
+      "tongue_wag",
+      "fight_stance",
+      "crouch"
+    ],
+    "extras": {
+      "source": "owner Tripo share 25221924-1e92-42ac-9300-f9b88ee4c1f6",
+      "preservation": "NO simplify/flat-shading/texture-clean: original pos/normal/tangent/uv/indices + 3 original PBR textures byte-identical; only aperture faces cut + rig weights + GNM mouth parts/goo added",
+      "originalVerts": 2523898,
+      "originalTris": 4979296,
+      "apertureFacesCut": 10293,
+      "apertureMethod": "v8 sealed mouth-bag: GNM mouth_sock enlarged full grin width/height deep to pharynx + black oral cavity lining shell sealing sides/top/bottom/rear (v7 shallow unsealed sock showed white inner head in back); aperture/teeth/tongue/uvula v7 unchanged",
+      "aura": "black aura engine after-effect only, not baked",
+      "goo": "goo_ooze clip + goo_black_ooze mesh"
+    }
+  },
+  "notBaked": "black aura (engine after-effect, owner-locked) and ooze simulation (liquid system); goo mesh/clip are in GLB",
+  "gate": "game/tests/rin-baked-mouth-gate.test.mjs \u2014 fails if parts/hash/meshes/joints/anims missing",
+  "rule": "Never replace this model with the raw Tripo statue or a simplified/flat-shaded rebuild. Any new Rin model must pass the gate and update this manifest sha256 in the same PR.",
+  "signed": "\u2014 Muse Cape"
+}
