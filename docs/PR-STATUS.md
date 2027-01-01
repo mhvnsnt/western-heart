@@ -4,7 +4,7 @@
 
 **139 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 88 · ⏳ running: 0 · ⚔️ conflicted: 49** (also 🟠 blocked: 1 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 139 are drafts)
 
-_Generated 2027-01-01 22:43 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2027-01-01 22:46 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -114,7 +114,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 | 🔴 failing | [#2019](https://github.com/mhvnsnt/western-heart/pull/2019) Wire-all: T8/Nioh/DOA source registry + duplicate split packs 481 rows [skip netlify] | ready | mhvnsnt / `wire-all-20261223` | `23155fe` | `main` | ✅ | ✅ | ✅ | ❌ | 10✅ 3❌ | mergeable (blocked) | 2026-12-23 16:10 UTC |
 | 🔴 failing | [#2018](https://github.com/mhvnsnt/western-heart/pull/2018) Source universe: all games/sources worth pulling/wiring, P0-P2 priority [skip netlify] | ready | mhvnsnt / `source-universe-20261223` | `8270adb` | `main` | ✅ | ✅ | ✅ | ❌ | 8✅ 1❌ | mergeable (blocked) | 2026-12-23 16:07 UTC |
 | 🔴 failing | [#1923](https://github.com/mhvnsnt/western-heart/pull/1923) Handoff 2026-12-20 state version next steps | ready | mhvnsnt / `mhvnsnt-patch-1` | `b08d3fc` | `main` | ⊘ | ✅ | ⊘ | ✅ | 4✅ 1❌ | mergeable (unstable) | 2026-12-20 17:20 UTC |
-| 🔴 failing | [#1861](https://github.com/mhvnsnt/western-heart/pull/1861) [DRAFT] God Within mode wiring — Devil Within / Urban Reign / Def Jam / Sato into WH canon | draft | mhvnsnt / `godwithin/wiring-20261126` | `58f9c0f` | `main` | ✅ | ✅ | ❌ | ✅ | 16✅ 1❌ | mergeable (blocked) | 2027-01-01 22:04 UTC |
+| 🔴 failing | [#1861](https://github.com/mhvnsnt/western-heart/pull/1861) [DRAFT] God Within mode wiring — Devil Within / Urban Reign / Def Jam / Sato into WH canon | draft | mhvnsnt / `godwithin/wiring-20261126` | `6ac9725` | `main` | ✅ | ✅ | ❌ | ⏳ | 4✅ 14⏳ | mergeable (blocked) | 2027-01-01 22:45 UTC |
 | 🔴 failing | [#377](https://github.com/mhvnsnt/western-heart/pull/377) [DO NOT MERGE - tool fails rig] Wire Keemap into anim-retarget + proof run: Keemap v0.0.9  | ready | mhvnsnt / `wireup/keemap-20261020` | `6814e78` | `research/pullins-2026-10-19` | · | · | ✅ | ✅ | 2✅ 2❌ | mergeable (unstable) | 2026-10-29 21:08 UTC |
 | ⚔️ conflicted | [#2224](https://github.com/mhvnsnt/western-heart/pull/2224) Best-fit picks: 12 held bases lined up for the 19 — proposal, V approves [skip netlify] —  | ready | mhvnsnt / `bestfit-12-held-20261227` | `76a075c` | `main` | · | · | · | · | — | conflicting (dirty) | 2026-12-27 19:05 UTC |
 | ⚔️ conflicted | [#2210](https://github.com/mhvnsnt/western-heart/pull/2210) Onyx Eliza owner-locked: 87 moves wired, stance + alt-bank primary, all attires — Muse Cap | ready | mhvnsnt / `onyx-best-fit-base-20261226` | `f043a89` | `main` | ✅ | ✅ | ✅ | ❌ | 12✅ 1❌ | conflicting (dirty) | 2026-12-28 05:13 UTC |
