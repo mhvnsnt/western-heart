@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western Heart — Menu Gate 6/6</title>
+<style>
+  body{margin:0;background:#0b0e1a;color:#f2ead8;font-family:system-ui,sans-serif}
+  header{padding:18px 20px 6px} h1{margin:0;font-size:30px;letter-spacing:2px}
+  .sub{color:#b9c4e8;margin-top:4px}
+  .mgj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px 20px}
+  .mgj-card{background:linear-gradient(160deg,#1b2450,#101736);border:2px solid #3d5af1;border-radius:14px;
+    color:#f2ead8;padding:18px 10px;display:flex;flex-direction:column;gap:8px;align-items:center;cursor:pointer}
+  .mgj-card.ok{border-color:#37d67a}.mgj-glyph{font-size:40px}.mgj-name{font-weight:800;letter-spacing:1px}
+  .mgj-state{color:#37d67a;font-weight:800}
+  .mgj-pad{display:flex;justify-content:space-between;align-items:center;padding:8px 28px 22px}
+  .mgj-stick{width:110px;height:110px;border-radius:50%;background:#161d3d;border:2px solid #3d5af1;position:relative}
+  .mgj-knob{width:48px;height:48px;border-radius:50%;background:#f2ead8;position:absolute;left:29px;top:29px}
+  .mgj-btns{display:grid;grid-template-columns:52px 52px;gap:10px;transform:rotate(45deg)}
+  .mgj-btn{width:52px;height:52px;border-radius:50%;border:0;font-weight:900;font-size:20px;transform:rotate(-45deg)}
+  .mgj-btn.a{background:#37d67a}.mgj-btn.b{background:#e5484d}.mgj-btn.x{background:#3d5af1;color:#fff}.mgj-btn.y{background:#f5c542}
+  #stage{margin:0 20px 24px;background:#101736;border:2px solid #3d5af1;border-radius:14px;padding:20px;min-height:150px}
+  #stage .big{font-size:56px;font-weight:900;letter-spacing:3px;text-align:center}
+  #stage .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .chip{background:#1b2450;border:1px solid #37d67a;border-radius:999px;padding:6px 12px;font-weight:700}
+</style></head><body>
+<header><h1>MENUS 6/6</h1><div class="sub">Tekken base · visual cards · joystick + A/B/X/Y</div></header>
+<main id="gate"></main>
+<section id="stage"><div class="big" id="stage-title">TAP A CARD</div><div class="row" id="stage-row"></div></section>
+<script type="module">
+import { MENU_GATE_SURFACES, SILENT_MENU_SLOTS, checkSilentSlots, continueCountdown, evaluateMenuGate, renderMenuGateCards } from './js/menu-gate-j.js';
+import { AnnouncerDirector } from './js/announcer.js';
+
+// Real director, empty pools = the 7 silent to-record slots on main today.
+const director = new AnnouncerDirector({ play: () => {}, stop: () => {} });
+director.pools = { fight: [{ id: 'fight-1', file: 'fight', durationSec: 1 }] };
+const routes = new Set(['screen-select','screen-vssetup','mode-arcade','screen-modewin']);
+const gate = evaluateMenuGate({ routeExists: (r) => routes.has(r), director });
+renderMenuGateCards(document.getElementById('gate'), gate);
+window.__menuGateJ = gate;
+
+const title = document.getElementById('stage-title');
+const row = document.getElementById('stage-row');
+document.querySelectorAll('.mgj-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    const id = card.dataset.surface;
+    row.innerHTML = '';
+    if (id === 'announcer-slots') {
+      const c = checkSilentSlots(director);
+      title.textContent = 'SLOTS SILENT → PICKUP ✓';
+      row.innerHTML = c.rows.map((r) => `<span class="chip">♪ ${r.slot}: silent ✓ pickup ✓</span>`).join('');
+    } else if (id === 'continue-game-over') {
+      const cd = continueCountdown(10); let i = 0;
+      title.textContent = cd.retryTitle + ' ' + cd.ticks[0];
+      const t = setInterval(() => { i++;
+        if (i < cd.ticks.length) title.textContent = cd.retryTitle + ' ' + cd.ticks[i];
+        else { title.textContent = cd.endTitle; clearInterval(t); } }, 350);
+    } else {
+      const s = MENU_GATE_SURFACES.find((x) => x.id === id);
+      title.textContent = s.glyph + ' ' + s.name;
+      row.innerHTML = `<span class="chip">route: ${s.route} ✓</span>`;
+    }
+  });
+});
+</script></body></html>

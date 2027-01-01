@@ -1,0 +1,16 @@
+# Step 4 batch notes (13:10 CST) — exporter inputs (wh-prb tools/anim/t7_throw_pairs_export.py)
+- RSSB d/f+2+4: stance -> Kg_hadoh02D, '*' f20 -> Thrmv_B2_06 -> Kgnewco_1_n  => add `--hop Kg_hadoh02D` (append) + chain root Kgnewco_1_n
+- Crouching starters n,d/f,n,d/f+1+3 / +2+4 already in pairs inputs -> chain roots KgnewcoL_1Bn,KgnewcoR_1Bn
+- Side starters chain roots Kg_cbL_n,Kg_cbR_n,Kg_cbB_n
+- Jaguar Step: Thrmv_B2_07 -> Kg_TTT1a_n, Thrmv_B2_08 -> Kg_TTT1b_n (req 2594, f12); need the JGS stance move whose 1+4/2+3 reaches Thrmv_B2_07/08 -> `--via <JGSmove>=...`; TTT tree rows are 'seq-mode' status (check runtime handles seq-mode links). chain roots Kg_TTT1a_n,Kg_TTT1b_n
+- Pile Driver n,d,d/f,f+1: in pairs inputs; Thrmv_B1_L0 '*' f11 -> Kg_tiger_n; chain root Kg_tiger_n (tigerEX AUTO -> tiger2)
+- Ultimate Tackle: tac02xk '*' f26 -> Ul_tacF_n (req 2363 unknown); Ul_tac* links are NOT in graph.reactions chains (100 links) -> exporter needs extension; flag
+- Air throw: chain root Kg_AirWaki_n (2 links); starter = ? (air/jump state) — find rows to AirWaki's Thrmv
+- Rope follow-ups: chain root Kg_rope_n (4 links)
+- Leg: Kg_leg4_n (1), akiresu_nxy (3)
+- 13:15 FOUND starters:
+  - Jaguar Step: Kg_fstep (+ fstep01/1E/2.., Kg_Bstep) '*+1+4' -> Thrmv_B2_07 (TTT1a), '*+2+3' -> Thrmv_B2_08 (TTT1b), window f1-27 => `--via 'Kg_fstep=*+1+4' --via 'Kg_fstep=*+2+3'` (input from pack = JGS 3+4 path)
+  - Air throw Double Heel Hold Kg_AirWaki_n = the req-2598 (opponent airborne, 'unknown') situation of ThrmvLOW_00/01 (d+1+3 / d+2+4, f12-13) and Kg_12ThrmvL/Kg_123ThrmvL (f27/28-30). Needs runtime airborne situation check.
+  - Ultimate Tackle: crouch/FC d/b|d+1+2 -> tac02xk, '*' f26 (req 2363 unknown = tackle connects) -> Ul_tacF_n; links Ul_tacF *+1+2 (req 96) -> Ul_tacUdeh (f1-55, fire 25) -> *+1+2 Ul_tacArml (f1-95); *+3+4 -> Ul_tacHiza -> *+1+2 (f68-70, fire 90) Ul_tacArmf. Not in graph.reactions chains -> exporter extension needed (button cancels with req 96).
+- dry run step4/out: d/f+2+4 RSSB input shipped, chains 51 (from 15), clips 277; all from bake cache (no rebake).
+- 13:17 out2 (with --via Kg_fstep): JGS inputs ship as '3+4+1+4' / '3+4+2+3' (+ BT.*): exporter joins pack input + '+' + press (line ~134); for a button-only pack input it must join with ',' -> '3+4,1+4'. Fix in exporter on the step-4 branch. d+1+3/d+2+4 situations {} -> AirWaki (req 2598) dropped: runtime + exporter need an 'air' situation.

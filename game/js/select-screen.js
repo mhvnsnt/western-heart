@@ -33,7 +33,7 @@ import * as THREE from 'three';
 import { assets } from './assets.js';
 import { loadGuardStance, createAimStance } from './stance-aim.js';
 import { attiresFor, selectableAttires, selectedAttireModel, setAttire, attireLabel, attireEyeGlow } from './attires.js';
-import { loadT3Clips, createT3Actions, retargetT3Clips, applyT7Stance } from './t3anims.js';
+import { loadT3Clips, createT3Actions, retargetT3Clips, applyT7Stance, applyEmbeddedSlots } from './t3anims.js';
 import { bankIdFor, ownSlotBankFor, layerOwnSlots } from './fighter.js';
 import { getMovesetInfo } from './movesets.js';
 import { warmSelect, warmFight } from './preload.js';
@@ -218,6 +218,7 @@ export class PreviewPane {
           const rc = retargetT3Clips(clips, bank, inst.model, THREE, modelId) || {};
           layerOwnSlots(c.id, rc, inst.model, THREE, modelId); // the fighter's OWN character's slots, same as the fight
           applyT7Stance(c.id, bank, rc, inst.model, THREE, modelId); // real T7 stance where baked, same as the fight
+          applyEmbeddedSlots(modelId, rc, assets.clips[modelId]); // baked GLB clip fills a missing bank slot (MegamiWalk), same as the fight
           const t3 = createT3Actions(inst.mixer, rc, THREE);
           if (t3.stance) {
             if (inst.actions && inst.actions.Idle) inst.actions.Idle.setEffectiveWeight(0);
@@ -486,11 +487,16 @@ export function createSelectScreen(deps) {
   // is rigged and wired ('gyou-attire1'), meeting the redesign's return
   // condition (a real body of his own). Batch C (same day): TOU comes off too —
   // his own Paul body was extracted from the held T7 pak and assembled
-  // ('tou-body'). byou stays: no own-body file exists for him, and the
-  // no-wrong-body gate (owner 2026-10-23, #866) forbids the only bodies
-  // holdings offer him.
+  // ('tou-body'). 2026-12-21 (lane 2): BYOU and ZEN come off too. BYOU's
+  // portrait was re-captured from his own Tripo lizard-spirit body
+  // (tools/portraits/capture.mjs path; manifest model 'byou', 79 bones,
+  // tekken-bank stance) replacing the steve-fox card — the exact return
+  // condition named here on 2026-12-14. ZEN's portrait already matched his
+  // attire-1 spirit body (manifest 'zen-attire1', stance applied) and his
+  // model loads (Worker 200, 29,237,496 B); no current blocker was recorded
+  // for him, and the redesign note above says Zen stays selectable.
   const SELECT_HIDDEN = new Set([
-    'byou', 'jin_soul', 'zen',
+    'jin_soul',
     'doc-frank-machine-shop',
 
   ]);

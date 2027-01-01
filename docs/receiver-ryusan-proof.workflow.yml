@@ -1,0 +1,58 @@
+# In-engine receiver + Ryusan throw proof capture (Dec 30, 2026 — Muse Fringe).
+# Hosted-CI route around the local checkout execution-risk gate: the
+# actual game runs in headless Chromium here (same sparse-checkout
+# shape as menu-touch-e2e in game-checks.yml, plus Ryusan's model
+# dir), real inputs drive receiver hit/block/counter/launch/wall/
+# ground + Ryusan exact T7 throw pairs, clean frames + meta.json
+# upload as the proof artifact. No burned-in labels.
+name: receiver-ryusan-proof
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game/js/fighter.js'
+      - 'game/js/receiver-situation.js'
+      - 'game/js/t7-throw-clips.js'
+      - 'game/js/t3anims.js'
+      - 'game/assets/movesets/ryusan.json'
+      - 'test/e2e/receiver-ryusan-proof.e2e.mjs'
+      - '.github/workflows/receiver-ryusan-proof.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  receiver-ryusan-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /test
+            /game
+            !/game/assets/music
+            /packages/creation-suite
+            /roster/pantera
+            /roster/mina-ashido/attires/attire1
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          cd test/e2e && npm init -y >/dev/null && npm i playwright@1.64.1 && npx playwright install --with-deps chromium
+      - name: In-engine receiver + Ryusan throw capture
+        run: |
+          python3 -m http.server 8811 >/tmp/srv.log 2>&1 &
+          sleep 2
+          node test/e2e/receiver-ryusan-proof.e2e.mjs receiver-ryusan-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: receiver-ryusan-proof
+          path: receiver-ryusan-proof

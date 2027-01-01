@@ -11,11 +11,15 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { getStage, buildStage, disposeStage } from './stages.js';
-import { fightCameraY, fightCameraDolly, fightCameraCenterX } from './fight-camera-math.js';
+import { fightCameraY, fightCameraDolly, fightCameraCenterX, fightCameraWallDistance, occlusionOpacityCap, pointSegmentDistance, cageWallOpacity, cageCameraCollisionZ } from './fight-camera-math.js';
 // Per-stage color grade (worker 27 lighting rig): tone-mapping exposure +
 // bloom strength from the stage's lighting.grade block. Serves the bible's
 // "luminous darkness" — each land gets its own grade.
 import { applyGrade } from './lighting-rig.js';
+// Tekken-style presentation (owner Dec 27): broadcast shot selection,
+// high-fall tracking, shake-low. broadcast-wrestling camera/presentation behaviour
+// only — style/gameplay/controls stay Tekken.
+import { selectBroadcastShot, highFallTrack, shakeScale } from './tekken-presentation.js';
 
 const NEAR_CLIP_M = 2.5; // floor rings closer than this in front of the camera are not drawn (see the constructor)
 
@@ -98,8 +102,17 @@ export class Arena {
         if (this._stage.skyTex) this._stage.skyTex.dispose();
       }
       this._stage = built;
+      if (this._roundEvolution && built.setRoundEvolution)
+        built.setRoundEvolution(this._roundEvolution);
       this._nearClipOn = false;
+      this._occluders = [];
+      this._cageWalls = [];
       built.group.traverse((o) => {
+        if (o.userData && o.userData.cageWall && o.material) this._cageWalls.push(o);
+        if (o.userData && o.userData.occluder && o.material) {
+          for (const m of [].concat(o.material)) { m.transparent = true; }
+          this._occluders.push(o);
+        }
         if (!o.userData || !o.userData.nearClip || !o.material) return;
         for (const m of [].concat(o.material)) m.clippingPlanes = [this._nearClip];
         this._nearClipOn = true;
@@ -107,6 +120,20 @@ export class Arena {
       this.scene.add(built.group);
       this.scene.background = built.skyTex;
       this.scene.fog = built.fog;
+      // Dec 26 wrestling lane: wire the per-stage grade (applyGrade was
+      // imported but never called, so exposure values were dead) and
+      // SNAP the camera to the stage's authored pose on switch. The
+      // old slow lerp from the previous stage's position left the
+      // camera outside the cage / inside backstage walls for seconds
+      // (cage mesh filled the Dec 26 capture frame).
+      applyGrade(this, def);
+      this._camRig = { centerX: 0, span: 5.0 };
+      const _ang = ((def.camAngle || 0) * Math.PI) / 180;
+      const _dist = def.camDist || 7;
+      if (def.camPos) this.camera.position.set(def.camPos[0], def.camPos[1], def.camPos[2]);
+      else this.camera.position.set(Math.sin(_ang) * _dist, def.camHeight || 1.8, Math.cos(_ang) * _dist);
+      this._lookY = def.camTgt ? def.camTgt[1] : (def.camLookY ?? 1.0);
+      this.camera.lookAt(def.camTgt ? def.camTgt[0] : 0, this._lookY, def.camTgt ? def.camTgt[2] : 0);
       console.log(`[WH] stage loaded: ${def.name} (${def.id})`);
     } catch (e) {
       console.error(`[WH] stage ${stageId} failed to build:`, e);
@@ -115,7 +142,22 @@ export class Arena {
 
   get stageDef() { return this._stage ? this._stage.def : getStage('shrine'); }
 
-  shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag); this._shakeT = Math.max(this._shakeT, dur); }
+  /* Round evolution (arena-evolution.js): Game._startRound calls this
+     every round; stored so a stage swap mid-match re-applies it. */
+  setRoundEvolution(round) {
+    this._roundEvolution = round;
+    return this._stage && this._stage.setRoundEvolution
+      ? this._stage.setRoundEvolution(round) : null;
+  }
+
+  shake(mag = 0.25, dur = 0.18) { this._shakeMag = Math.max(this._shakeMag, mag * shakeScale(this.shakeLevel || 'low')); this._shakeT = Math.max(this._shakeT, dur); }
+
+  /* Current fighter bound (stage wallDistance, extended past a broken
+     wall by stagebreaks). The fight camera clamps against THIS, not
+     only the authored wall — otherwise after a wall break the camera
+     stays behind the breach and debris covers the fighters
+     (2026-12-22 smooth-match defect; fightCameraWallDistance). */
+  setArenaLimit(v) { this._arenaLimit = Number.isFinite(v) && v > 0 ? v : null; }
 
   /* Free-camera gate (game/js/free-camera.js): while the user drives
      the camera, the authored fight camera must not overwrite it. */
@@ -163,11 +205,17 @@ export class Arena {
     const camScale = ((this._stage && this._stage.def.camDist) || 7) / 7;
     const camAng = (((this._stage && this._stage.def.camAngle) || 0) * Math.PI) / 180;
     let baseX = Math.sin(camAng) * 7 * camScale, baseZ = Math.cos(camAng) * 7 * camScale;
-    let baseY = 1.8, lookY = 1.0;
+    // Per-stage broadcast height/look (wrestling rings: raised so
+    // foreground ropes sit below fighter waist height in frame).
+    const _def0 = this._stage && this._stage.def;
+    let baseY = (_def0 && _def0.camHeight) || 1.8;
+    let lookY = (_def0 && _def0.camLookY) ?? 1.0;
     // Stage wall distance (fighters clamp at ±wallDistance; Tekken
     // standard 8.4 for a 16.8-wide arena). Hoisted here so the shaken
     // camera below can be re-clamped against the same wall (Bug 5).
-    const wallD = (this._stage && this._stage.def && this._stage.def.dims && this._stage.def.dims.wallDistance) || 8.4;
+    const wallD = fightCameraWallDistance(
+      (this._stage && this._stage.def && this._stage.def.dims && this._stage.def.dims.wallDistance) || 8.4,
+      this._arenaLimit);
     if (!this._camRig) this._camRig = { centerX: 0, span: 5.0 };
     if (fighterA && fighterB) {
       const p1x = fighterA.root.position.x, p2x = fighterB.root.position.x;
@@ -198,9 +246,17 @@ export class Arena {
       // Level-following vertical framing (owner 2026-10-25: camera stayed
       // up top after floor/balcony breaks): anchor to the current ground
       // and track only height above it — see fight-camera-math.js.
-      const _cy = fightCameraY(groundY, maxY);
-      baseY = _cy.baseY;
-      lookY = _cy.lookY;
+      const _cy = highFallTrack(groundY, maxY) || fightCameraY(groundY, maxY);
+      baseY = _cy.baseY + (((_def0 && _def0.camHeight) || 1.75) - 1.75);
+      lookY = _cy.lookY + (((_def0 && _def0.camLookY) ?? 1.0) - 1.0);
+      // Broadcast shot state for presentation/replay/cage handling.
+      // Tekken-wide is the default; cuts only on presentation events.
+      this._broadcastShot = selectBroadcastShot({
+        arenaKind: (_def0 && _def0.cage) ? 'cage'
+          : (_def0 && _def0.ropes) ? 'wrestling-ring' : 'tekken',
+        span: this._camRig.span,
+        airHeight: Math.max(0, maxY - groundY),
+      });
     }
     if (camAng) {  // orbit the camera around the target (cluttered stages)
       const rx = baseX * Math.cos(camAng) + baseZ * Math.sin(camAng);
@@ -244,6 +300,21 @@ export class Arena {
       this.camera.position.x = fightCameraCenterX(this.camera.position.x, wallD, 1.2);
       this.camera.position.y = Math.max(groundY + 0.5, this.camera.position.y);
     }
+    // Steel cage, broadcast-cage way (Dec 27): camera collision keeps the
+    // camera out of the fence plane (outside broadcast / inside close
+    // cut, never in the mesh); nearest chainlink eases to the 0.6
+    // floor, never removed/ghosted, frame opaque (not in _cageWalls).
+    if (this._cageWalls && this._cageWalls.length) {
+      const half = this._cageWalls[0].userData.cageHalf || 4.7;
+      this.camera.position.z = cageCameraCollisionZ(this.camera.position.z, half);
+      const k = 1 - Math.exp(-Math.max(dt, 0) * 8);
+      for (const w of this._cageWalls) {
+        const target = cageWallOpacity(
+          this.camera.position.x, this.camera.position.z, w.userData.cageWall, half);
+        w.material.opacity += (target - w.material.opacity) * k;
+        w.visible = true;
+      }
+    }
     if (this._stage && this._stage.def && this._stage.def.camTgt) {
       const t = this._stage.def.camTgt;
       this.camera.lookAt(t[0], this._lookY, t[2]);
@@ -251,6 +322,25 @@ export class Arena {
       this.camera.lookAt(this._camRig.centerX - ox, this._lookY, 0);
     } else {
       this.camera.lookAt(this.camera.position.x - ox, this._lookY, 0);
+    }
+    // Stage-prop occlusion fade: flagged props (shrine pillar ring)
+    // between camera and fight centre fade to a ghost instead of
+    // covering the fighters after a wall break moves the fight past
+    // the authored wall (2026-12-22 frames f01575/f01600).
+    if (this._occluders && this._occluders.length) {
+      // Also without fighters (stage preview/capture) on the authored
+      // sightline. NOTE: steel-cage walls are NOT occluders and never
+      // ghost (owner Dec 26 23:06); their near-wall ease to the 0.6
+      // floor is the cage block above. This is flagged props only.
+      const cx = this.camera.position.x, cz = this.camera.position.z;
+      const tx = (fighterA && fighterB && this._camRig) ? this._camRig.centerX : 0;
+      for (const o of this._occluders) {
+        const d = pointSegmentDistance(o.position.x, this._lookY, o.position.z,
+          cx, this._lookY, cz, tx, this._lookY, 0);
+        const cap = occlusionOpacityCap(d, 1.7);
+        for (const m of [].concat(o.material)) m.opacity = cap;
+        o.visible = cap > 0.13;
+      }
     }
   }
 

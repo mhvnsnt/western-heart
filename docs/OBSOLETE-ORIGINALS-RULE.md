@@ -67,7 +67,7 @@ only as scaffolding inside the successor's file:
 
 | Obsolete original | Base for (proprietary) |
 |---|---|
-| Xiaoyu | STAR (rig / animation bank) |
+| Xiaoyu | SAKU RA (owner correction 2026-12-14: "Zayu is supposed to go to Sakura") |
 | Christie | STAR (identity) |
 | Nina | AWA POP |
 | Asuka | KINPO |

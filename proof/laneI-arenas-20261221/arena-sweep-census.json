@@ -1,0 +1,260 @@
+{
+ "total": 49,
+ "shots": 49,
+ "counts": {
+  "clean": 16,
+  "unproven": 5,
+  "partial": 22,
+  "clean-textured": 6
+ },
+ "ur_textures": "6/6",
+ "ur_draws_unmapped": 0,
+ "method": "own software renderer replicating builder placement (no live browser in lane); every shot viewed",
+ "verdicts": {
+  "cape-jones-arena": {
+   "verdict": "unproven",
+   "note": "procedural canon set not replicated by sweep renderer; sky+platform only in shot; no held geometry/pano in repo for these (checked eastern-mind + cape-house dirs)",
+   "shot": "shots/cape-jones-arena.png"
+  },
+  "cape-jones-halloween-beach": {
+   "verdict": "unproven",
+   "note": "procedural canon set not replicated by sweep renderer; sky+platform only in shot; no held geometry/pano in repo for these (checked eastern-mind + cape-house dirs)",
+   "shot": "shots/cape-jones-halloween-beach.png"
+  },
+  "helix-palace": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/helix-palace.png"
+  },
+  "nm-armageddon": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-armageddon.png"
+  },
+  "nm-backlash": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-backlash.png"
+  },
+  "nm-bar": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-bar.png"
+  },
+  "nm-boiler-room": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-boiler-room.png"
+  },
+  "nm-cage": {
+   "verdict": "partial",
+   "note": "ring+mat+crowd clean; cage walls solid in sweep render (game uses chain-link alpha texture), cage geometry itself is builder panels",
+   "shot": "shots/nm-cage.png"
+  },
+  "nm-hallway": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-hallway.png"
+  },
+  "nm-king-of-the-ring": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-king-of-the-ring.png"
+  },
+  "nm-lobby-glb": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-lobby-glb.png"
+  },
+  "nm-locker-room": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-locker-room.png"
+  },
+  "nm-no-mercy": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-no-mercy.png"
+  },
+  "nm-parking-lot": {
+   "verdict": "partial",
+   "note": "real GLB geometry present; sweep camera outside room reads exploded/grey, interior clean look not proven",
+   "shot": "shots/nm-parking-lot.png"
+  },
+  "nm-raw": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-raw.png"
+  },
+  "nm-royal-rumble": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-royal-rumble.png"
+  },
+  "nm-smackdown": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-smackdown.png"
+  },
+  "nm-summerslam": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-summerslam.png"
+  },
+  "nm-survivor-series": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-survivor-series.png"
+  },
+  "nm-wrestlemania": {
+   "verdict": "clean",
+   "note": "assembled stage set behind crowd, clean mat, ropes/posts, seated crowd tiers, no shards/floating",
+   "shot": "shots/nm-wrestlemania.png"
+  },
+  "octagonal-shrine": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/octagonal-shrine.png"
+  },
+  "palace-of-dreaming": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/palace-of-dreaming.png"
+  },
+  "phantom-marketplace": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/phantom-marketplace.png"
+  },
+  "plains-of-chi-u": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/plains-of-chi-u.png"
+  },
+  "shrine": {
+   "verdict": "unproven",
+   "note": "procedural canon set not replicated by sweep renderer; sky+platform only in shot; no held geometry/pano in repo for these (checked eastern-mind + cape-house dirs)",
+   "shot": "shots/shrine.png"
+  },
+  "sunra": {
+   "verdict": "unproven",
+   "note": "procedural canon set not replicated by sweep renderer; sky+platform only in shot; no held geometry/pano in repo for these (checked eastern-mind + cape-house dirs)",
+   "shot": "shots/sunra.png"
+  },
+  "t3-a": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-a.png"
+  },
+  "t3-b": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-b.png"
+  },
+  "t3-c": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-c.png"
+  },
+  "t3-d": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-d.png"
+  },
+  "t3-e": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-e.png"
+  },
+  "t3-f": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-f.png"
+  },
+  "t3-g": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-g.png"
+  },
+  "t3-i": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-i.png"
+  },
+  "t3-j": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-j.png"
+  },
+  "t3-k": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-k.png"
+  },
+  "t3-l": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-l.png"
+  },
+  "t3-m": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-m.png"
+  },
+  "t3-n": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-n.png"
+  },
+  "t3-t": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-t.png"
+  },
+  "t3-u": {
+   "verdict": "partial",
+   "note": "real shell + decoded atlas rendered; patchwork read at fight camera, platform dominates foreground in sweep render",
+   "shot": "shots/t3-u.png"
+  },
+  "tong-nou": {
+   "verdict": "unproven",
+   "note": "procedural canon set not replicated by sweep renderer; sky+platform only in shot; no held geometry/pano in repo for these (checked eastern-mind + cape-house dirs)",
+   "shot": "shots/tong-nou.png"
+  },
+  "tree-of-life": {
+   "verdict": "clean",
+   "note": "real pano backdrop + platform rendered, no shards",
+   "shot": "shots/tree-of-life.png"
+  },
+  "ur-stage003": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage003.png"
+  },
+  "ur-stage004": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage004.png"
+  },
+  "ur-stage028": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage028.png"
+  },
+  "ur-stage029": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage029.png"
+  },
+  "ur-stage030": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage030.png"
+  },
+  "ur-stage031": {
+   "verdict": "clean-textured",
+   "note": "real GS textures decoded+wired, alpha cutout working; sweep camera faces boundary fence/wall",
+   "shot": "shots/ur-stage031.png"
+  }
+ }
+}

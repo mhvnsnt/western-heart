@@ -17,9 +17,9 @@ const T7_BAKE_TOOL = 'tools/anim/t7_c8_stance_bake.py';
 const t7Banks = Object.keys(T.T3_BANKS).filter((b) => b.startsWith('t7_'));
 const readJson = (rel) => JSON.parse(fs.readFileSync(join(ROOT, 'game', rel), 'utf8'));
 
-// 15 (2026-11-10): the 13 T7-stance bases + Ganryu for Thor + Paul for Gyou (tools/anim/t7_generic_slots/).
-test('15 T7 generic banks are registered, each a T7-baked bank with its generic slots', () => {
-  assert.equal(t7Banks.length, 15);
+// 16: the 13 T7-stance bases + Ganryu for Thor + Paul for Gyou + Feng for Okashii Gyoza (lane1 Dec 26).
+test('16 T7 generic banks are registered, each a T7-baked bank with its generic slots', () => {
+  assert.equal(t7Banks.length, 16);
   for (const b of t7Banks) {
     const dir = T.T3_BANKS[b];
     assert.equal(readJson(dir + 'skeleton.json').tool, T7_BAKE_TOOL, `${b}: baked on the T7 mannequin path`);
@@ -43,6 +43,27 @@ test('every T7 KO falls and STAYS down (not the Fall_sKAM knockdown-and-recover)
 test('each T7-stance fighter layers its OWN T7 stance base\'s generic bank', () => {
   for (const [fid, def] of Object.entries(T.T7_STANCES)) {
     if (fid === 'pond' || fid === 'ryusan') continue; // bound to their own T7 banks (raven / luckychloe) already
+    // dio is bound to his own T7 bank already ('akuma', built from Akuma's mrx graph, 2026-12-14). restOnly entries
+    // (2026-12-14 roster batch) keep their current stance and only capture the T7 rest pose so their T7 moves
+    // retarget, so they are not T7-stance fighters and layer no generic bank.
+    if (fid === 'dio' || def.restOnly) continue;
+    // yukihyo and demonio (2026-12-04 roster wiring, t7_fighter_wire.py) play their own base's T7 moves through
+    // T7_MOVES packs (aki / jin) but have no generic own-slot bank baked yet (t7_aki / t7_jin do not exist), and a
+    // fighter joins OWN_SLOT_BANKS only once its own clips pass by eye (fighter.js). Open gap, listed in
+    // docs/handoff/HANDOFF-2026-12-14-rig-anim-thread.md; remove this line when the banks land.
+    if (fid === 'yukihyo' || fid === 'demonio') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
+    // lane C 2026-12-27 (Cipher=Leo, Viper=Kazumi, Triple XXX=Claudio): own T7 stance + alt-bank primary wired,
+    // generic own-slot banks (t7_leo/t7_kzm/t7_ita) not baked yet — owed in docs/LANE-C-APPROVED-PICKS-20261227.md.
+    if (fid === 'bf-cipher' || fid === 'bf-viper' || fid === 'bf-triple-xxx') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
+    // lane A 2026-12-27 (Edwin Kennedy=Kazuya): own T7 stance + alt-bank primary wired,
+    // generic own-slot bank (t7_kaz) not baked yet — owed in docs/LANE-A-4-PICKS-20261227.md.
+    if (fid === 'bf-edwin-kennedy') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
+    // lane B 2026-12-27 (Aaron Ruben=Marduk, Maime=Lidia): own T7 stance + alt-bank primary wired,
+    // generic own-slot banks (t7_mar/t7_nsd) not baked yet — owed in docs/LANE-B-4PICKS-20261227.md.
+    if (fid === 'bf-aaron-ruben' || fid === 'bf-maime') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
+    // lane B 2026-12-27 (Brutus=Fahkumram): own T7 stance + alt-bank primary wired from held nsc bank,
+    // generic own-slot bank (t7_nsc) not baked yet — owed in docs/BRUTUS-FAHKUMRAM-NSC-20261227.md.
+    if (fid === 'bf-brutus') { assert.equal(F.OWN_SLOT_BANKS[fid], undefined, `${fid}: no own-slot bank yet`); continue; }
     const base = def.dir.replace(/\/$/, '').split('/').pop();
     assert.equal(F.OWN_SLOT_BANKS[fid], 't7_' + base, `${fid}: own-slot bank`);
     assert.equal(F.ownSlotBankFor(fid), 't7_' + base);

@@ -1,0 +1,158 @@
+{
+ "format": "wh-tekken7-moves-census/1",
+ "date": "2026-12-21",
+ "repo": "mhvnsnt/western-heart",
+ "main_audited": "e0034a1fd199b5ed8465845a8ee6f23ef3e70b42",
+ "owner_steam": "TEKKEN 7 owned on Steam (verified Dec 20-21 inventory, app 389730); no pirated download, no sign-in homework in this lane",
+ "denominator": {
+  "fighters_overlay_plus_reconciliation": 45,
+  "moves_overlay_plus_reconciliation": 6909,
+  "overlay_fighters": 36,
+  "overlay_moves": 5392,
+  "reconciliation_fighters": 9,
+  "reconciliation_moves": 1517,
+  "frame_data_character_dirs_in_repo": 50,
+  "missing_or_stub_named_in_repo": [
+   "anna",
+   "armor-king",
+   "julia",
+   "lei",
+   "marduk",
+   "kuma (0-move stub)"
+  ],
+  "source": "game/assets/movesets/t7/INDEX.json after{} + reconciliation_handoff; teardown/community/tekken7/framedata/rbnorway/csv/ (50 dirs, contents API 2026-12-21)"
+ },
+ "wired_working_evidence": {
+  "t7_moves_real_clips_fighters_status_2026_12_14": 42,
+  "source": "game/assets/anim/t7/INDEX.json status_2026_12_14: t3anims.js T7_MOVES plays real T7 per-move clips for 42 fighters",
+  "fighters_pct_of_45": 93.3,
+  "move_level_working_pct": "NOT CLAIMED - no current per-move playtest census in repo; 42/45 is fighter-level only",
+  "pantera_throw_parity_2026_12_04": "78/78 PASS on live build (BOARD.md recently closed)",
+  "clip_map_pool_2026_11_06": {
+   "pool": 781,
+   "clip_resolved": 547,
+   "unmapped": 234,
+   "source": "game/assets/anim/t7/INDEX.json fill2_20261106"
+  }
+ },
+ "pantera_king": {
+  "graph_moves_total": 2787,
+  "graph_reachable_any_requirement": 1196,
+  "graph_source": "game/assets/anim/t7/king/graph.coverage.json moves_total/reachable_any_requirement",
+  "throw_inputs": 25,
+  "throw_input_rows": 27,
+  "throw_situations": 106,
+  "situation_counts": {
+   "back": 23,
+   "front": 23,
+   "left": 23,
+   "right": 23,
+   "air_front_faceup": 10,
+   "front_crouch": 4
+  },
+  "escapes": 80,
+  "chain_parents": 42,
+  "chain_links": 74,
+  "unique_motion_receiver_pairs": 86,
+  "throw_clips_in_pairs": 267,
+  "throw_clip_files_in_dir": 270,
+  "contacts_gated_pairs": 16,
+  "unique_pairs_without_contacts": 70,
+  "skipped_rows": [
+   {
+    "input": "1+3",
+    "row": 221,
+    "to": "ThrmvBB2_L0i",
+    "why": [
+     "has item"
+    ]
+   },
+   {
+    "input": "1+3",
+    "row": 222,
+    "to": "ThrmvBB2_L0i",
+    "why": [
+     "has item"
+    ]
+   },
+   {
+    "input": "d/b+1+3",
+    "row": 225,
+    "to": "ThrmvDWN_00",
+    "why": [
+     "opponent downed"
+    ]
+   },
+   {
+    "input": "d/b+2+4",
+    "row": 226,
+    "to": "ThrmvDWN_01",
+    "why": [
+     "opponent downed"
+    ]
+   },
+   {
+    "input": "f+1+3",
+    "row": 257,
+    "to": "ThrmvLB2_00Fi",
+    "why": [
+     "has item"
+    ]
+   },
+   {
+    "input": "f+1+3",
+    "row": 258,
+    "to": "ThrmvLB2_00Fi",
+    "why": [
+     "has item"
+    ]
+   },
+   {
+    "input": "1+3",
+    "row": 266,
+    "to": "ThrmvLB2_00i",
+    "why": [
+     "has item"
+    ]
+   },
+   {
+    "input": "1+3",
+    "row": 267,
+    "to": "ThrmvLB2_00i",
+    "why": [
+     "has item"
+    ]
+   }
+  ],
+  "index_before": {
+   "clips_listed": 10,
+   "of_pairs_clips": 267
+  },
+  "index_after": {
+   "clips_listed": 267,
+   "of_pairs_clips": 267
+  }
+ },
+ "held_material": {
+  "western_heart_tools_anim_entries": 109,
+  "t7_anim_dirs": 61,
+  "generic_slot_fighters": 15,
+  "gre_rotsm_banks": "57 character banks + common.arc in mhvnsnt/game-reverse-engineering teardown/tkdata/mothead/mask (verified Dec 21 inventory)",
+  "cape_jones_banks": [
+   "kinrotsm.arc",
+   "common.arc",
+   "dncrotsm.arc"
+  ]
+ },
+ "item3_pct": {
+  "fighter_level_wired": 93.3,
+  "basis": "42/45 fighters with real T7 per-move clips (Dec 14 status) over overlay+reconciliation denominator",
+  "not_100_because": [
+   "3/45 fighters not in Dec 14 wired set",
+   "move-level working census not yet proof-based",
+   "70/86 Pantera unique throw pairs have no contacts.json gate",
+   "anna/armor-king/julia/lei/marduk/kuma missing-or-stub in overlay"
+  ]
+ },
+ "next_action_exact": "Run t7-fighter-parity for pantera on this PR (CI, real game), then extend contacts.json from 16 to all 86 unique Pantera pairs with tools/anim/t7_throw_contacts.py, then per-move playtest census for the 3 unwired fighters + 5 missing/stub overlays."
+}

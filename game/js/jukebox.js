@@ -131,7 +131,7 @@ export async function installJukebox() {
     }
     // Pre-#1030 music.js has no pickRotationTrack: playBattle uses
     // pickTrack, so wrap that too — battle mode only, menus untouched.
-    const prevPick = music.pickTrack;
+    const prevPick = origPick; // bound above; unbound prevPick threw on victory pick (this.library)
     music.pickTrack = (opts = {}) => {
       if (opts.mode && opts.mode !== 'battle') return prevPick(opts);
       if (!origRotation) {

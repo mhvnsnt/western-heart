@@ -6,7 +6,10 @@ Koenji's mannequin, FK self-check). Resumable + cached: one file per source clip
 whose file exists is never re-baked (re-running continues where it stopped). Failures are recorded, never substituted.
 usage: T7_EXE=<exe> python3 tools/anim/t7_graph_bake.py --graph game/assets/anim/t7/king/graph.json \
          --coverage game/assets/anim/t7/king/graph.coverage.json --mothead <mothead> --code kin \
-         --mannequin <blend> --helper <py> --blender <blender> --cache <dir> [--limit N]"""
+         --mannequin <blend> --helper <py> --blender <blender> --cache <dir> [--limit N] \
+         [--reactions game/assets/anim/t7/king/graph.reactions.json]
+--reactions (2026-12-04) also bakes every move graph.reactions.json lists in moves_to_bake (throw motions, receivers
+and escape pairs reached through ReactionLists, which the cancel graph never reaches). Same per-clip path and cache."""
 import argparse, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,13 +21,15 @@ def main():
     for k in ('--graph', '--coverage', '--mothead', '--code', '--mannequin', '--helper', '--blender', '--cache'):
         ap.add_argument(k, required=True)
     ap.add_argument('--character', default='King (Tekken 7)'); ap.add_argument('--fighter', default='pantera')
-    ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--limit', type=int, default=0); ap.add_argument('--reactions')
     a = ap.parse_args()
     g = json.load(open(a.graph)); cov = json.load(open(a.coverage))
     os.makedirs(a.cache, exist_ok=True)
     logp = os.path.join(a.cache, 'bake-log.jsonl')
     by_clip = {}
-    for mid in cov['reachable_moves']:
+    mids = list(cov['reachable_moves'])
+    if a.reactions: mids += json.load(open(a.reactions))['moves_to_bake']
+    for mid in mids:
         m = g['moves'][mid]; by_clip.setdefault((m['bank'], m['clip']), m)
     done = fail = skip = 0
     for (bank, clip), m in sorted(by_clip.items(), key=str):

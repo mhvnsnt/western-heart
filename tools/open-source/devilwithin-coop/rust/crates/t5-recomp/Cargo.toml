@@ -1,0 +1,75 @@
+[package]
+name = "t5-recomp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ee-core = { path = "../ee-core" }
+backtrace = "0.3"
+ps2-runtime = { path = "../ps2-runtime" }
+t5-devil-00 = { path = "../recomp/devil/part_00" }
+t5-devil-01 = { path = "../recomp/devil/part_01" }
+t5-devil-02 = { path = "../recomp/devil/part_02" }
+t5-devil-03 = { path = "../recomp/devil/part_03" }
+t5-devil-04 = { path = "../recomp/devil/part_04" }
+t5-devil-05 = { path = "../recomp/devil/part_05" }
+t5-devil-06 = { path = "../recomp/devil/part_06" }
+t5-devil-07 = { path = "../recomp/devil/part_07" }
+t5-devil-08 = { path = "../recomp/devil/part_08" }
+t5-devil-09 = { path = "../recomp/devil/part_09" }
+t5-devil-10 = { path = "../recomp/devil/part_10" }
+t5-devil-11 = { path = "../recomp/devil/part_11" }
+t5-devil-12 = { path = "../recomp/devil/part_12" }
+t5-iop-sound-device-library-d91c3f = { path = "../recomp_iop/sound_device_library_d91c3f" }
+t5-iop-nu-stream-module-f76dd9 = { path = "../recomp_iop/nu_stream_module_f76dd9" }
+t5-iop-nu-sound-fdc40d = { path = "../recomp_iop/nu_sound_fdc40d" }
+t5-iop-nu-file-manager-2fdaaa = { path = "../recomp_iop/nu_file_manager_2fdaaa" }
+t5-vu = { path = "../t5-vu" }
+t5-vu-00 = { path = "../t5-vu-00" }
+t5-vu-01 = { path = "../t5-vu-01" }
+t5-vu-02 = { path = "../t5-vu-02" }
+t5-vu-03 = { path = "../t5-vu-03" }
+t5-vu-04 = { path = "../t5-vu-04" }
+t5-vu-05 = { path = "../t5-vu-05" }
+t5-vu-06 = { path = "../t5-vu-06" }
+t5-vu-07 = { path = "../t5-vu-07" }
+t5-vu-08 = { path = "../t5-vu-08" }
+t5-vu-09 = { path = "../t5-vu-09" }
+t5-vu-10 = { path = "../t5-vu-10" }
+t5-vu-11 = { path = "../t5-vu-11" }
+t5-vu-12 = { path = "../t5-vu-12" }
+t5-vu-13 = { path = "../t5-vu-13" }
+t5-vu-14 = { path = "../t5-vu-14" }
+t5-vu-15 = { path = "../t5-vu-15" }
+t5-vu-16 = { path = "../t5-vu-16" }
+t5-vu-17 = { path = "../t5-vu-17" }
+t5-vu-18 = { path = "../t5-vu-18" }
+t5-vu-19 = { path = "../t5-vu-19" }
+t5-vu-20 = { path = "../t5-vu-20" }
+t5-vu-21 = { path = "../t5-vu-21" }
+t5-vu-22 = { path = "../t5-vu-22" }
+t5-vu-23 = { path = "../t5-vu-23" }
+t5-vu-24 = { path = "../t5-vu-24" }
+t5-vu-25 = { path = "../t5-vu-25" }
+t5-vu-26 = { path = "../t5-vu-26" }
+t5-vu-27 = { path = "../t5-vu-27" }
+t5-vu-28 = { path = "../t5-vu-28" }
+t5-vu-29 = { path = "../t5-vu-29" }
+t5-vu-30 = { path = "../t5-vu-30" }
+t5-vu-31 = { path = "../t5-vu-31" }
+t5-vu-32 = { path = "../t5-vu-32" }
+t5-vu-33 = { path = "../t5-vu-33" }
+t5-vu-34 = { path = "../t5-vu-34" }
+t5-vu-35 = { path = "../t5-vu-35" }
+t5-vu-36 = { path = "../t5-vu-36" }
+t5-vu-37 = { path = "../t5-vu-37" }
+t5-vu-38 = { path = "../t5-vu-38" }
+t5-vu-39 = { path = "../t5-vu-39" }
+t5-vu-40 = { path = "../t5-vu-40" }
+t5-vu-41 = { path = "../t5-vu-41" }
+t5-vu-42 = { path = "../t5-vu-42" }
+t5-vu-43 = { path = "../t5-vu-43" }
+t5-vu-44 = { path = "../t5-vu-44" }
+t5-vu-45 = { path = "../t5-vu-45" }
+t5-vu-46 = { path = "../t5-vu-46" }
+t5-vu-47 = { path = "../t5-vu-47" }

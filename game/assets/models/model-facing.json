@@ -19,7 +19,7 @@
   "pantera": "+Z",
   "steve-fox": "+Z",
   "demonio": "+Z",
-  "diablo": "+Z",
+  "diablo": "+X",
   "awa-pop": "+Z",
   "nightwolf": "+Z",
   "king-tyrant": "+Z",
@@ -54,7 +54,7 @@
   "kiko-tanaka": "-Z",
   "kiko-tanaka_alt1": "-Z",
   "purple-rain-main": "-Z",
-  "star": "+Z",
+  "star": "-Z",
   "torch": "+Z",
   "michiko": "+Z",
   "dio": "+Z",
@@ -70,9 +70,9 @@
   "iori": "+Z",
   "deathfang": "+Z",
   "dio-attire1": "-Z",
-  "slice-attire1": "+X",
+  "slice-attire1": "+Z",
   "waterfall": "+X",
-  "koreshi": "-Z",
+  "koreshi": "+X",
   "dorowani": "+Z",
   "demonio-a1": "+Z",
   "doc-frank-hood": "+Z",
@@ -131,7 +131,16 @@
   "bf-viper": "+X",
   "bf-wreck-patterson": "+X",
   "bf-jager": "+X",
-  "bf-tarzanian-devil": "+X"
+  "bf-maime": "+X",
+  "bf-tarzanian-devil": "+X",
+  "byou": "+X",
+  "cain-elias": "+Z",
+  "burger": "+X",
+  "burger-demon": "+X",
+  "michiko-attire1": "+Z",
+  "doc-frank-big": "+Z",
+  "slice": "+Z",
+  "mariposa-butterfly-default": "+Z"
  },
  "note_rigged": "Tripo statics rigged by tools/auto_rig/backends/gamerig_backend.py (--facing +X: every Tripo pull faces +X, read from rest renders docs/proof/claude-2026-10-20/rigging/statics_sheet_*.png) come out facing +Z.",
  "corrections": {
@@ -143,6 +152,7 @@
   "dorowani": "2026-11-06: unlisted -> +Z. The feet cue read -Z and turned him around: his select card showed his back and the four-angle probe (tools/portraits/facing_probe.mjs) put his face at 180 deg in his gon stance with the cue's -Z applied (assets.facing = -1, read back in the page). Proof: docs/proof/2026-11-06/cards-facing/. SUPERSEDED 2026-11-07 by owner order: -Z -> +Z. Owner, on the audit stance render: his body, toes and face are all oriented right, we just had him facing incorrectly and were blaming the model. The full-model audit re-measured the current attire1 GLB directly: skeleton +Z, mesh +Z, toes point +Z (phasec-results.json: facesNegZ false, toes tgt [0.05, 0, 1]). The -Z record made the engine rotate him 180 deg at instance creation (assets.js: facing<0 -> rotation.y = PI), so he presented his back at stance. Model untouched.",
   "dio-attire1": "2026-11-06: unlisted (feet cue read +Z) -> -Z. His select card showed the back of his head; the same four-angle probe puts his face at 180 deg in the bind pose and in his heihachi stance. Proof: docs/proof/2026-11-06/cards-facing/. SUPERSEDED 2026-11-07 by owner order: -Z -> +Z. Owner, on the audit stance render: his body, toes and face are all oriented right, we just had him facing incorrectly and were blaming the model. The full-model audit re-measured the current attire1 GLB directly: skeleton +Z, mesh +Z, toes point +Z (phasec-results.json: facesNegZ false, toes tgt [0.05, 0, 1]). The -Z record made the engine rotate him 180 deg at instance creation (assets.js: facing<0 -> rotation.y = PI), so he presented his back at stance. Model untouched.",
   "bf-aaron-ruben": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
+  "bf-maime": "2026-12-06: unlisted -> +X. AshLane build (model-ashlane.glb): tools/portraits/facing_probe.mjs rest renders show the face at camera yaw 90 and the back at 270, the same +X facing as the other Brutal Fist meshes.",
   "bf-bannon": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
   "bf-brutus": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
   "bf-cipher": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
@@ -166,6 +176,7 @@
   "bf-viper": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
   "bf-wreck-patterson": "2026-11-11: unlisted -> +X. Brutal Fist pull-in (2026-11-08): rest renders through tools/portraits/facing_probe.mjs's capture show the face at yaw 90 (camera on +X) and the back at yaw 270, so the mesh faces +X; the feet cue only tells +Z from -Z, so the instance was never turned: the select card showed a profile and the fighter stood side-on. Proof: docs/proof/2026-11-11/bf-facing/.",
   "bf-jager": "2026-11-11: unlisted -> +X. After tools/models/realign_mesh_to_skeleton.mjs --center-y (their meshes sat 0.949 m above the shared Brutal Fist skeleton), rest renders show the face at yaw 90 and the back at yaw 270, as for the other Brutal Fist models. Proof: docs/proof/2026-11-11/bf-facing/jager_tarzanian_realigned_rest_yaw90_yaw270.png.",
-  "bf-tarzanian-devil": "2026-11-11: unlisted -> +X. After tools/models/realign_mesh_to_skeleton.mjs --center-y (their meshes sat 0.949 m above the shared Brutal Fist skeleton), rest renders show the face at yaw 90 and the back at yaw 270, as for the other Brutal Fist models. Proof: docs/proof/2026-11-11/bf-facing/jager_tarzanian_realigned_rest_yaw90_yaw270.png."
+  "bf-tarzanian-devil": "2026-11-11: unlisted -> +X. After tools/models/realign_mesh_to_skeleton.mjs --center-y (their meshes sat 0.949 m above the shared Brutal Fist skeleton), rest renders show the face at yaw 90 and the back at yaw 270, as for the other Brutal Fist models. Proof: docs/proof/2026-11-11/bf-facing/jager_tarzanian_realigned_rest_yaw90_yaw270.png.",
+  "byou": "2026-12-14: new key, +X. Byou's own Tripo lizard body (release byou-model-20261129) faces +X per its rig MANIFEST ('Facing: +X'); confirmed by tools/anim/clay_render.mjs, whose front camera (+Z) showed his side and whose +X camera showed his face before this entry. Proof: docs/proof/2026-12-14/byou-wired/."
  }
 }

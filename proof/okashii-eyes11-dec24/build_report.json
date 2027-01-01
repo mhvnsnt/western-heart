@@ -1,0 +1,85 @@
+{
+ "sock": {
+  "verts_changed": 394,
+  "jaw_mean_before": 1.0,
+  "jaw_mean_after": 0.3575165918117098,
+  "upper_y1536plus_jaw_max": 0.0,
+  "lower_y1518minus_jaw_min": 1.0
+ },
+ "roll": {
+  "verts_changed": 184,
+  "corner_jaw_before": [
+   0.800000011920929,
+   0.75,
+   0.699999988079071,
+   0.6000000238418579
+  ],
+  "corner_jaw_after": [
+   0.20000000298023224,
+   0.1875,
+   0.17499999701976776,
+   0.15000000596046448
+  ],
+  "center_jaw_after": [
+   0.800000011920929,
+   0.75,
+   0.699999988079071,
+   0.6000000238418579
+  ]
+ },
+ "skin": {
+  "verts_changed": 332,
+  "affected_anchor_gt0.02": 343,
+  "upper_lip_jaw_max_after": 0.0
+ },
+ "GNM_TEETH_LOWER": {
+  "dz_mm": 6.0,
+  "front_z_before_mm": 50.656743347644806,
+  "front_z_after_mm": 56.656743347644806
+ },
+ "GNM_GUMS_LOWER": {
+  "dz_mm": -1.0,
+  "front_z_before_mm": 56.04461580514908,
+  "front_z_after_mm": 55.04461580514908
+ },
+ "GNM_TONGUE": {
+  "dz_mm": 4.0,
+  "front_z_before_mm": 49.880366772413254,
+  "front_z_after_mm": 53.880366772413254
+ },
+ "upper_teeth_front_z_mm": 61.90648302435875,
+ "roll_OO": {
+  "center_upper_dy_before_mm": -2.075754338875413,
+  "center_upper_dy_after_mm": -0.7265140186063944,
+  "center_upper_dz_before_mm": -0.6709985318593681,
+  "center_upper_dz_after_mm": 1.529001468140632,
+  "center_lower_dy_before_mm": -2.8653687331825495,
+  "center_lower_dy_after_mm": -0.8653687331825495
+ },
+ "skin_OO": {
+  "sparse_verts": 3490,
+  "band_verts": 727,
+  "band_covered": 727,
+  "dy_range_before_mm": [
+   -3.3433029893785715,
+   0.03414571983739734
+  ],
+  "dy_range_after_mm": [
+   -3.3433029893785715,
+   0.03414571983739734
+  ]
+ },
+ "aperture_flap": {
+  "tris_removed": 4,
+  "tri_indices": [
+   165610,
+   165616,
+   165617,
+   165619
+  ],
+  "area_mm2": 21.605011696684453,
+  "side": "+x only, left already open"
+ },
+ "model_sha256": "2d3191ab63f042cae74369d338a4fb5b524ac04fec5981f074ec57097c22d14a",
+ "model_bytes": 38125140
+}

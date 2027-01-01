@@ -19,6 +19,19 @@
  * animated with a different character's clips.
  */
 
+/* REAL T7 SHOW CLIPS (STEP6, 2026-12-09): a bank's own Tekken 7 round intros and win poses, copied frame for frame
+   from the game's own clips by tools/anim/t7_show_bank.py (Pantera = King T7: kg_s00..kg_s04 = kinrotsm clips
+   1131..1135, kg_w00 / kg_w01 = 1136 / 1137). Every file is "anim_set": "SHOW": the anim gate keeps them out of
+   FIGHT (createT3Actions), createT3ShowActions makes them INTRO_OUTRO actions (crossover.json show_to_fight slots
+   intro_t7 / win_t7), and fighter.js plays them only in the round-1 intro and the victory state. Only the banks
+   listed here fetch them. */
+export const T7_SHOW_CLIPS = Object.freeze({
+  t7_king: Object.freeze({
+    intro: ['show_kg_s00.json', 'show_kg_s01.json', 'show_kg_s02.json', 'show_kg_s03.json', 'show_kg_s04.json'],
+    win: ['show_kg_w00.json', 'show_kg_w01.json'],
+  }),
+});
+
 const T3_CLIP_DEFS = {
   // Game action -> T3 clip file + playback mode
   // Neutral standing stance = move-index slot 3 (n0madic/Tekken3Remake
@@ -36,7 +49,7 @@ const T3_CLIP_DEFS = {
   medium:  { file: 't3_medium.json',  loop: false },  // kick (K)
   heavy:   { file: 't3_heavy.json',   loop: false },  // heavy attack
   grab:    { file: 't3_grab.json',    loop: false },  // command grab (U)
-  block:   { file: 't3_block.json',   loop: true  },  // block hold
+  block:   { file: 't3_block.json',   loop: false, hold: true },  // stand-to-guard rise, played once and held (fighter.js _playT3)
   hit:     { file: 't3_hit.json',     loop: false },  // hitstun reaction
   launch:  { file: 't3_hit_launch.json', loop: false, noRise: true }, // launched (physics owns the arc)
   ko:      { file: 't3_ko.json',      loop: false },  // knocked out
@@ -78,7 +91,7 @@ const T3_BONES = ['Root','Hips','Spine','Chest','Neck','Head',
 // 2026-10-19): the game is served at the site root, so the previous
 // '../assets/anim/...' base resolved ABOVE the game and 404'd every
 // clip in production — the banks must live under game/assets/anim/.
-import { checkClip, CTX } from './anim-gate.js';
+import { checkClip, CTX, markShowClip } from './anim-gate.js';
 import { ASSET_CONFIG, repoPathForModelUrl } from './asset-config.js';
 export const T3_BANKS = {
   king:       'assets/anim/t3/king_on_pantera_leoman/',
@@ -130,6 +143,13 @@ export const T3_BANKS = {
   // (docs/anim/RAVEN-ANIM-GAP-20261023.md isolation doctrine). raven serves Pond, luckychloe serves Ryusan.
   raven:      'assets/anim/t3/raven/',
   luckychloe: 'assets/anim/t3/luckychloe/',
+  // 2026-12-23 roster lane: feng (TTT2 Feng Wei bank, already in repo) serves Okashii Gyoza.
+  feng: 'assets/anim/t3/feng/',
+  t7_fen: 'assets/anim/t3/t7_fen/',
+  // 2026-12-14: akuma serves Dio (owner 2026-10-22: Dio takes Akuma's slot, all of his moves, stance and animations).
+  // Akuma's OWN T7 state moves, copied out of game/assets/anim/t7/mrx/graph-clips by tools/anim/t7_bank_from_graph.py
+  // (the same converted frames the baker writes; slot picks match tools/anim/t7_generic_slots.py on mrx).
+  akuma:      'assets/anim/t3/akuma/',
   // T7 generic banks (2026-11-10, owner: "negativo should have only had t7 data from negan"): each T7-stance
   // fighter's base character's OWN walk / dash / crouch / jump / sidestep / guard / damage / KO states, named by its
   // own motbin stance cancel table (tools/anim/t7_generic_slots.py; plans in tools/anim/t7_generic_slots/<code>.json)
@@ -180,6 +200,16 @@ export const T3_BANKS = {
   bob_satsuma: 'assets/anim/t3/bob_satsuma/',
   zafina:     'assets/anim/t3/zafina/',
   emilie:     'assets/anim/t3/emilie/',
+  // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — their own TTT2 banks
+  // (rows.pack + t3_neutral own stance) bind as primary; shared proxy banks retired for both.
+  jinpachi:   'assets/anim/t3/jinpachi/',
+  unknown:    'assets/anim/t3/unknown/',
+  // 2026-12-27 lane B owner picks: Michelle Chang (Tyneshia) + Bruce Irvin (Kobra) own TTT2 banks,
+  // already on disk (rows.pack + hit_frames + state clips); registered so each binds its OWN bank.
+  // Bruce bank has no t3_neutral.json yet: his kamae (amba_kamae_500, join Ba_sKAM00_ i=1396) is
+  // UNMAPPED explicit until baked — no shared/generic stance substituted.
+  michelle:   'assets/anim/t3/michelle/',
+  bruce:      'assets/anim/t3/bruce/',
 };
 /* PRIVATE VF5 Dural bank (Zen, 2026-10-28). Decoded from VF5 (PS3 BLES00029)
    mot_DUR.bin in the private mhvnsnt/game-reverse-engineering repo
@@ -206,12 +236,14 @@ export const SOURCE_TO_BANK = {
   bosconovitch: 'bosconovitch', heihachi: 'heihachi',
   armorking: 'armorking', 'armor-king': 'armorking',
   ogre: 'ogre', kuma: 'kuma', panda: 'kuma', gon: 'gon', law: 'law', forestlaw: 'forestlaw',
-  raven: 'raven', luckychloe: 'luckychloe',
+  raven: 'raven', luckychloe: 'luckychloe', akuma: 'akuma',
   roger: 'roger', jun: 'jun',
   // VF5 Dural (Zen's 3D base, owner 2026-10-24/28): zen.json moves name t3_source 'dural'. The bank
   // itself only exists in private builds (T3_BANKS.dural, __WH_PRIVATE_ASSETS); bankIdFor keeps
   // public Zen UNMAPPED, so this entry only resolves Zen's own rows when the private bank is bound.
   dural: 'dural',
+  jinpachi: 'jinpachi', unknown: 'unknown', // 2026-12-27 lane A: Titan/Hollow own banks
+  michelle: 'michelle', bruce: 'bruce', // 2026-12-27 lane B owner picks (Tyneshia/Kobra)
 };
 
 /**
@@ -539,6 +571,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
     // Decoded frames first (all of them), then the facing check, then clips.
     const actionData = {};
     let rowData = {};
+    const showData = {};
     const jobs = Object.entries(T3_CLIP_DEFS).map(async ([action, def]) => {
       try {
         const res = await fetch(base + def.file);
@@ -552,6 +585,19 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         console.warn(`[WH-T3] failed to load ${bankId}/${def.file}:`, e.message || e);
       }
     });
+    // T7 show clips (T7_SHOW_CLIPS): keyed 'show:<kind>:<i>'; a missing file only drops that variant.
+    for (const [kind, files] of Object.entries(T7_SHOW_CLIPS[bankId] || {})) {
+      files.forEach((file, i) => jobs.push((async () => {
+        try {
+          const res = await fetch(base + file);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data.anim_set === 'SHOW') showData[`show:${kind}:${i}`] = data;
+        } catch (e) {
+          console.warn(`[WH-T3] ${bankId}/${file} (show) unavailable:`, e.message || e);
+        }
+      })()));
+    }
     // Every move row the fighters' movesets reference (rows.pack.json,
     // tools/anim/t3_row_bake.py): clips keyed 'row:<n>', played by the
     // move whose t3_row is n.
@@ -578,6 +624,10 @@ export async function loadT3Clips(THREE, bankId = 'king') {
     for (const [fid, def] of Object.entries(T7_STANCES)) {
       if (def.bank === bankId && !_t7stance[fid]) jobs.push(loadT7Stance(fid, def, THREE));
     }
+    // T7_REST_POSES: same load, rest pose only (the fighter keeps its bank stance).
+    for (const [fid, def] of Object.entries(T7_REST_POSES)) {
+      if (def.bank === bankId && !_t7stance[fid]) jobs.push(loadT7Stance(fid, { ...def, restOnly: true }, THREE));
+    }
     // Decoded active window of every attack row (tools/anim/t3_hit_frames.py, lane D 2026-10-24):
     // { row: [active_first, active_last, stream_frames, attack_word, throw] } — fighter.js times the
     // clip on it and never plays a throw row for a strike (or a strike row for a throw).
@@ -597,6 +647,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         turnSkeleton(skel);
         for (const d of Object.values(actionData)) turnData(d);
         for (const r of Object.values(rowData)) turnData(r.data);
+        for (const d of Object.values(showData)) turnData(d);
         console.log(`[WH-T3] bank '${bankId}': baked facing -Z (knees ${facing.kneeDeg.toFixed(1)}° from hips forward) — turned 180° to +Z, Left/Right relabelled`);
       }
       const flipped = alignRowHeadings(skel, actionData, rowData, await facingCondRows(base, bankId, rowData));
@@ -613,6 +664,7 @@ export async function loadT3Clips(THREE, bankId = 'king') {
       if (clip) {
         clip.userData.loop = def.loop;
         clip.userData.noRise = !!def.noRise;
+        if (def.hold) clip.userData.hold = true; // LoopOnce + clamp: held on its last frame, never restarted while current
         if (data.pingpong) clip.userData.pingpong = true;
         // SHOW-ANIMATION LOCK: bank clip JSONs carry "anim_set": "SHOW" for
         // intro/win clips. Tag the THREE clip so anim-gate.js (CTX.FIGHT)
@@ -620,6 +672,19 @@ export async function loadT3Clips(THREE, bankId = 'king') {
         if (data.anim_set === 'SHOW') clip.userData.animSet = 'show';
         clips[action] = clip;
       }
+    }
+    for (const [key, data] of Object.entries(showData)) {
+      const clip = jsonToClip(`t3_${bankId}_${key.replace(/:/g, '_')}`, data, THREE);
+      if (!clip) continue;
+      clip.userData.loop = false;
+      markShowClip(clip, data.show_slot || key.split(':')[1]);
+      clip.userData.showKind = key.split(':')[1];
+      clip.userData.showAnim = data.t7_show_anim || null;
+      // The clip's own horizontal root travel ([forward, lateral] per frame, bank frame): the retarget keeps only
+      // the hips height, so fighter.js _applyShowRoot carries the body along this path while the show clip plays.
+      clip.userData.showRoot = (data.root_t || []).map(t => [t[0], t[2]]);
+      clip.userData.showFps = data.fps;
+      clips[key] = clip;
     }
     let n = 0;
     for (const [row, { rec, data }] of Object.entries(rowData)) {
@@ -664,12 +729,14 @@ export function getT3Clips(bankId = 'king') { return _t3clipCache[bankId] || nul
    (jin / jin / bryan, from each moveset's t3_source), so they shared Demonio's / Skull's stance; each now stands in
    its own base's real T7 stance (owner 2026-10-23 for Chordz: "pull their animations ... and their stances and
    poses"). Every other action stays the bound bank's. */
+// 2026-12-22: burger/purplerain/negativo bank fields name their OWN T7 generic bank
+// (fighter.js own-bank bind), not the old proxy bank that never bound for them.
 export const T7_STANCES = {
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   diablo: { bank: 'heihachi', dir: 'assets/anim/t7/heihachi/' },
   skull: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
   retsu: { bank: 'bryan', dir: 'assets/anim/t7/bryan/' },
-  burger: { bank: 'bryan', dir: 'assets/anim/t7/bob/' },
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob/' },
   sakura: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   sha: { bank: 'xiaoyu', dir: 'assets/anim/t7/xiaoyu/' },
   phantom: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
@@ -680,9 +747,9 @@ export const T7_STANCES = {
   gashadokuro: { bank: 'kuma', dir: 'assets/anim/t7/kuma/' },
   aotsuki: { bank: 'kuma', dir: 'assets/anim/t7/panda/' },
   nightwolf: { bank: 'julia', dir: 'assets/anim/t7/julia/' },
-  purplerain: { bank: 'jin', dir: 'assets/anim/t7/lee/' },
+  purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
   chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
-  negativo: { bank: 'bryan', dir: 'assets/anim/t7/negan/' },
+  negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   // 2026-11-10: Thor (canon base Ganryu) stands in Ganryu's own T7 kamae (0xC8, ganrotsm clip 198), not the Tekken 3
   // Bryan stance his retarget could not reproduce (docs/proof/2026-11-09/refit-thor/: torso 12.6 / arms 11-12 deg off).
   thor: { bank: 'bryan', dir: 'assets/anim/t7/ganryu/' },
@@ -691,6 +758,69 @@ export const T7_STANCES = {
   // bound banks are their own T7-sourced banks (T3_BANKS raven / luckychloe above).
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  'okashii-gyoza': { bank: 't7_fen', dir: 'assets/anim/t7/fen/' },
+  // 2026-12-14: Dio stands in Akuma's own T7 kamae (mrx/stance.json, roster batch dir).
+  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): the fighter's own T7 base stance from the
+  // roster batch dir (TKMovesets2 native pose path, #1880), so its T7_MOVES clips retarget with that rest pose.
+  yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  // 2026-12-27 lane A owner pick: Edwin Kennedy = Kazuya. Kazuya's own T7 kamae
+  // (kaz/stance.json, 88f) swaps over the bound heihachi locomotion bank (Onyx pattern).
+  // 2026-12-27 correction: Brutus = Fahkumram bank IS held as nsc (alt-bank 106 moves,
+  // stance.json 58f Fahkumram kamae); lane-A 'no bank held' note was wrong. Own kamae
+  // swaps over the bound king locomotion bank (match key only, Onyx pattern).
+  'bf-brutus': { bank: 'king', dir: 'assets/anim/t7/nsc/' },
+  'bf-edwin-kennedy': { bank: 'heihachi', dir: 'assets/anim/t7/kaz/' },
+  // 2026-12-27 owner-approved lane C picks: own T7 kamae swaps over bound locomotion bank
+  // (bank is the bound-bank match key only, Onyx/Thor pattern; shared stub labels retired).
+  'bf-cipher': { bank: 'xiaoyu', dir: 'assets/anim/t7/leo/' }, // Leo Kliesen, 175f
+  'bf-viper': { bank: 'bryan', dir: 'assets/anim/t7/kzm/' }, // Kazumi Mishima, 118f; Skull sole Bryan moveset
+  'bf-triple-xxx': { bank: 'yoshimitsu', dir: 'assets/anim/t7/ita/' }, // Claudio Serafino, 107f
+  // 2026-12-27 lane B owner picks: Aaron Ruben = Craig Marduk, Maime = Lidia Sobieska. Own T7 kamae
+  // (mar/stance.json 80f vtkb_kamae; nsd/stance.json 100f ndto_kamae) swaps over the bound locomotion
+  // bank (bank: is the bound-bank match key only, same pattern as Onyx/Eliza PR #2210). Generic
+  // own-slot banks t7_mar/t7_nsd not baked yet — owed, docs/LANE-B-4PICKS-20261227.md.
+  'bf-aaron-ruben': { bank: 'king', dir: 'assets/anim/t7/mar/' },
+  'bf-maime': { bank: 'jin', dir: 'assets/anim/t7/nsd/' },
+};
+/* T7 REST POSES (2026-12-14 roster batch, tools/moveset-merge/t7_fighter_wire.py --graph --slot-free). These fighters
+   play their own T7 base's moves (T7_MOVES) but KEEP their current bank stance: the owner kept zui's and cyborgx's
+   stances, and the others were never switched. The base's T7 stance is loaded and retargeted only to capture the
+   skeleton rest pose that t7MoveClip needs; applyT7Stance never swaps it in. Kept apart from T7_STANCES, which is the
+   owner's stance wiring. */
+export const T7_REST_POSES = {
+  // Rin candidate-22 fix (2026-12-31): Rin's bound bank is yoshimitsu
+  // (fighter.js FIGHTER_BANK; owner: Jin belongs to Demonio sole), so
+  // the jin rest pose never loaded (loader requires def.bank ===
+  // bound bank) and her T7 pack was inert. Rest pose now captures
+  // from Yoshimitsu's own T7 stance dir; she keeps the T3 yoshimitsu
+  // bank stance (restOnly), same as Phantom's stance source.
+  rin: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
+  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/' },
+  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
+  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  // Burger keeps his Bob stance (T7_STANCES bob/); bob-graph is captured only as the rest pose of his Bob T7 move pack
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
+  // Star: Christie Monteiro. Owner correction 2026-12-14: "Zayu is supposed to go to Sakura... And then Christy goes
+  // to Star" (his 2026-10-20 Xiaoyu-to-Star line was a mistake). Christie is in no T7 data; her Tekken kit is the
+  // capoeira set she shares with Eddy, so her T7 moves come from Eddy's graph (tools/moveset-merge/bases.json).
+  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/' },
+  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
+  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
+  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
 };
 const _t7stance = {}; // fighterId -> { bank, skelId, clip }
 async function loadT7Stance(fid, def, THREE) {
@@ -707,7 +837,7 @@ async function loadT7Stance(fid, def, THREE) {
     clip.userData.loop = true;
     clip.userData.noRise = false;
     clip.userData.t7 = data.t7_source || true;
-    _t7stance[fid] = { bank: def.bank, skelId, clip };
+    _t7stance[fid] = { bank: def.bank, skelId, clip, restOnly: !!def.restOnly };
   } catch (e) {
     console.warn(`[WH-T7] ${fid}: real T7 stance unavailable, keeps the bank stance:`, e.message || e);
   }
@@ -718,7 +848,38 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
   const t7 = _t7stance[fighterId];
   if (!t7 || t7.bank !== bankId || !clips) return clips;
   const rc = retargetT3Clips({ stance: t7.clip }, t7.skelId, model, THREE, instanceKey, ['stance']);
-  if (rc && rc.stance) clips.stance = rc.stance;
+  // restOnly (2026-12-14, T7_REST_POSES): the T7 stance is retargeted only so its skeleton's rest pose is captured for this model
+  // (t7MoveClip needs it to play the fighter's real T7 moves); the fighter keeps its bank stance.
+  if (rc && rc.stance && !t7.restOnly) clips.stance = rc.stance;
+  return clips;
+}
+
+/* EMBEDDED SLOT CLIPS (owner Dec 26, 2026, Megami merge-clean): a model's
+   own baked GLB clip fills a bank slot the bank itself lacks. Megami's
+   Jun bank has no walk_fwd clip, so forward walk stance-slid; her So Real
+   default/alternate GLBs bake MegamiWalk (her So Real walking, hair and
+   finger channels included) on this exact rig, so it fills walkFwd with
+   no retarget. Her Jun fight stance, walkBack, crouch and every attack
+   stay the bank's; MegamiIdle stays the embedded Idle (assets.js alias),
+   never replacing the Jun fight stance. Gap-fill only: a slot the bank
+   already has is never overridden here. */
+export const EMBEDDED_SLOT_CLIPS = {
+  megami: { walkFwd: 'MegamiWalk' },
+  'megami-attire1': { walkFwd: 'MegamiWalk' },
+  'megami-attire2': { walkFwd: 'MegamiWalk' },
+};
+export function applyEmbeddedSlots(modelKey, clips, embeddedClips) {
+  const map = modelKey && EMBEDDED_SLOT_CLIPS[modelKey];
+  if (!map || !clips || !embeddedClips) return clips;
+  for (const [slot, clipName] of Object.entries(map)) {
+    if (clips[slot]) continue; // bank's own clip wins; gap-fill only
+    const src = embeddedClips[clipName];
+    if (!src) continue;
+    const clip = src.clone();
+    clip.name = slot;
+    clip.userData = { ...(src.userData || {}), loop: true, embeddedSlot: clipName };
+    clips[slot] = clip;
+  }
   return clips;
 }
 
@@ -737,9 +898,13 @@ export function applyT7Stance(fighterId, bankId, clips, model, THREE, instanceKe
    0xC8 values, then they take the same proven 0xC8 bake as every stance. Purple Rain and Chordz the same way
    (2026-11-01). */
 export const T7_MOVES = {
-  negativo: { bank: 'bryan', dir: 'assets/anim/t7/negan/' },
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py; <dir>wire.json): Yukihyo <- Armor King,
+  // Demonio <- Jin (shared code: own pack). Same loader, same retarget, same exact-damage path as Pantera.
+  yukihyo: { bank: 'armorking', dir: 'assets/anim/t7/aki/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/', pack: 'moves.demonio.pack.json' },
+  negativo: { bank: 't7_negan', dir: 'assets/anim/t7/negan/' },
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
-  purplerain: { bank: 'jin', dir: 'assets/anim/t7/lee/' },
+  purplerain: { bank: 't7_lee', dir: 'assets/anim/t7/lee/' },
   chordz: { bank: 'jin', dir: 'assets/anim/t7/lars/' },
   // 2026-11-01: the rest of the single-source fighters (same pipeline). Fighters sharing a base dir each have their
   // own pack (`pack`); every pack loads page first, then jsDelivr (fetchT7Json).
@@ -766,6 +931,40 @@ export const T7_MOVES = {
   // tools/anim/t7_move_resolve.py (cancel graph + exact frame data) and baked by tools/anim/t7_move_bake.py.
   pond: { bank: 'raven', dir: 'assets/anim/t7/raven/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/luckychloe/' },
+  'okashii-gyoza': { bank: 't7_fen', dir: 'assets/anim/t7/fen/' },
+  // 2026-12-14: Dio = Akuma (owner 2026-10-22). Pack built from Akuma's own graph (tools/moveset-merge/t7_fighter_wire.py --graph).
+  dio: { bank: 'akuma', dir: 'assets/anim/t7/mrx/' },  // 2026-12-14 roster wiring (tools/moveset-merge/t7_fighter_wire.py --graph --slot-free): each fighter's own T7 base
+  // moves from the roster batch graph-clips (TKMovesets2 native path), same loader and retarget as every pack above.
+  // Rin candidate-22 fix (2026-12-31): was the Jin pack (73 moves /
+  // 52 clips, moves.rin.pack.json) — inert under the yoshimitsu bank
+  // guard in t7MoveClip, and Jin is Demonio's. Now Yoshimitsu's own
+  // T7 pack (21 moves / 21 clips, shared source dir with Phantom;
+  // 19 strike inputs exact, d/f+1+2 + u/f+1+2 are throws in Rin's
+  // moveset and keep the throw path). A fuller Rin-specific
+  // Yoshimitsu pack build is still owed; this wires the held exact
+  // clips instead of leaving every move on match/generic tiers.
+  rin: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' },
+  zui: { bank: 'jin', dir: 'assets/anim/t7/ste/' },
+  tou: { bank: 'paul', dir: 'assets/anim/t7/pau/', pack: 'moves.tou.pack.json' },
+  kai: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kai.pack.json' },
+  kingtyrant: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.kingtyrant.pack.json' },
+  samura1: { bank: 'gunjack', dir: 'assets/anim/t7/jac/' },
+  star: { bank: 'eddy', dir: 'assets/anim/t7/edd/', pack: 'moves.star.pack.json' },  // Christie's capoeira kit (owner 2026-12-14)
+  // Burger: Bob base (CANON.md owner-locked). Wired 2026-12-14 from bobmot.bin with t7_fighter_wire.py --graph.
+  burger: { bank: 't7_bob', dir: 'assets/anim/t7/bob-graph/' },
+  kinpo: { bank: 'jin', dir: 'assets/anim/t7/ask/' },
+  waterfall: { bank: 'jin', dir: 'assets/anim/t7/mut/' },
+  awapop: { bank: 'nina', dir: 'assets/anim/t7/nin/' },
+  scimitar: { bank: 'jin', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'gunjack', dir: 'assets/anim/t7/asa/' },
+  michiko: { bank: 'jin', dir: 'assets/anim/t7/ltn/' },
+  torch: { bank: 'anna', dir: 'assets/anim/t7/ann/' },
+  bruno: { bank: 'bryan', dir: 'assets/anim/t7/mig/' },
+  slice: { bank: 'bryan', dir: 'assets/anim/t7/dra/' },
+  'mariposa-monarch': { bank: 'xiaoyu', dir: 'assets/anim/t7/zaf/' },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
+  silvertongue: { bank: 'xiaoyu', dir: 'assets/anim/t7/lil/' },
 };
 const _t7moves = {}; // fighterId -> { bank, skelId, clips: { name: clip }, moves: { moveKey: { clip, active, motbin } } }
 const _t7movesLoading = {};
@@ -831,6 +1030,115 @@ export function ensureT7Moves(fid, THREE) {
   })();
   return _t7movesLoading[fid];
 }
+/* T7 ALTERNATE / TEMPLATE BANKS (2026-12-23, owner yes Dec 23 13:04 CST).
+   The last 15 baked T7 bases wired: each base's own stance, damaging
+   stance-press moves + string walk (exact motbin damage/active frames,
+   tools/anim/t7_alt_bank_build.py) and throw table, referenced from its
+   own graph-clips shards (only shards holding wired clips are fetched).
+   Alternate banks never overwrite the host's canon base (demonio Jin,
+   diablo Heihachi, megami Jun stay default); standalone template banks
+   (t7-<code>) are selectable custom/template kits until the owner names
+   a permanent WH host — no fake canon identity. Host locks: fen ->
+   okashii-gyoza (PR #2005/#2009), crz -> retsu (PR #2031), knm -> rin
+   (PR #2026/#2035) supersede the Dec 23 registry candidates. */
+export const T7_ALT_BANKS = {
+  ita: { host: 'bf-triple-xxx', kind: 'primary', dir: 'assets/anim/t7/ita/' }, // owner approved Claudio -> Triple XXX 2026-12-27
+  dvj: { host: 'demonio', kind: 'alternate', dir: 'assets/anim/t7/dvj/' },
+  elz: { host: 't7-elz', kind: 'standalone-template', dir: 'assets/anim/t7/elz/' },
+  nsc: { host: 'bf-brutus', kind: 'primary', dir: 'assets/anim/t7/nsc/' }, // owner approved Fahkumram -> Brutus 2026-12-27
+  fen: { host: 'okashii-gyoza', kind: 'primary', dir: 'assets/anim/t7/fen/' },
+  mry: { host: 't7-mry', kind: 'standalone-template', dir: 'assets/anim/t7/mry/' },
+  crz: { host: 'retsu', kind: 'alternate', dir: 'assets/anim/t7/crz/' },
+  kaz: { host: 'bf-edwin-kennedy', kind: 'primary', dir: 'assets/anim/t7/kaz/' }, // owner 2026-12-27: Edwin = Kazuya primary; diablo keeps Heihachi primary, kaz alternate superseded
+  kzm: { host: 'bf-viper', kind: 'primary', dir: 'assets/anim/t7/kzm/' }, // owner approved Kazumi -> Viper 2026-12-27; Megami Jun primary unchanged
+  knm: { host: 'rin', kind: 'alternate', dir: 'assets/anim/t7/knm/' },
+  leo: { host: 'bf-cipher', kind: 'primary', dir: 'assets/anim/t7/leo/' }, // owner approved Leo -> Cipher 2026-12-27
+  nsb: { host: 't7-nsb', kind: 'standalone-template', dir: 'assets/anim/t7/nsb/' },
+  nsd: { host: 'bf-maime', kind: 'primary', dir: 'assets/anim/t7/nsd/' }, // owner approved Lidia -> Maime 2026-12-27
+  mar: { host: 'bf-aaron-ruben', kind: 'primary', dir: 'assets/anim/t7/mar/' }, // owner approved Marduk -> Aaron Ruben 2026-12-27 (was jotei template-host-claim)
+  mrz: { host: 't7-mrz', kind: 'standalone-template', dir: 'assets/anim/t7/mrz/' },
+};
+export function t7AltBanksForHost(host) {
+  return Object.entries(T7_ALT_BANKS).filter(([, d]) => d.host === host).map(([code]) => code);
+}
+const _t7alt = {}, _t7altLoading = {};
+export function ensureT7AltBank(code, THREE, { fetchJson = fetchT7Json } = {}) {
+  const def = T7_ALT_BANKS[code];
+  if (!def) return Promise.resolve(null);
+  if (_t7alt[code]) return Promise.resolve(_t7alt[code]);
+  if (_t7altLoading[code]) return _t7altLoading[code];
+  _t7altLoading[code] = (async () => {
+    try {
+      const wire = await fetchJson(def.dir + 'alt-bank.json');
+      if (!wire || wire.format !== 'wh-t7-alt-bank/1') throw new Error(`wire format ${wire && wire.format}`);
+      const skelId = 't7:' + def.dir;
+      if (!_t3skelCache[skelId]) _t3skelCache[skelId] = await fetchJson(def.dir + (wire.skeleton || 'skeleton.json'));
+      const stanceData = await fetchJson(def.dir + (wire.stance || 'stance.json'));
+      const stance = jsonToClip(`t7alt_${code}_stance`, stanceData, THREE);
+      if (stance) { stance.userData.loop = true; stance.userData.t7 = stanceData.t7_source || true; }
+      const clips = {}, moves = {}, byInput = {};
+      for (const [key, m] of Object.entries(wire.moves || {})) {
+        moves[key] = { clip: m.clip, shard: m.shard, input: m.input, active: m.active_frames,
+                       motbin: m.motbin_move, damage: m.damage };
+        const ni = t7NormInput(m.input) || t7NormString(m.input);
+        if (ni && !byInput[ni]) byInput[ni] = key;
+      }
+      _t7alt[code] = { code, host: def.host, kind: def.kind, dir: def.dir, skelId,
+                       wire, stance, clips, moves, byInput, throws: wire.throws || null };
+      console.log(`[WH-T7ALT] ${code} -> ${def.host}: ${Object.keys(moves).length} moves (clips lazy per shard)`);
+      return _t7alt[code];
+    } catch (e) {
+      console.warn(`[WH-T7ALT] ${code}: alt bank unavailable:`, e.message || e);
+      return null;
+    }
+  })();
+  return _t7altLoading[code];
+}
+
+/** Fetch + build one alt-bank move clip (only its graph-clips shard loads). */
+export async function ensureT7AltClip(code, moveKey, THREE, { fetchJson = fetchT7Json } = {}) {
+  const b = await ensureT7AltBank(code, THREE, { fetchJson });
+  if (!b) return null;
+  const key = b.moves[moveKey] ? moveKey
+    : b.byInput[t7NormInput(moveKey) || t7NormString(moveKey) || ''] || null;
+  const m = key ? b.moves[key] : null;
+  if (!m) return null;
+  if (!b.clips[m.clip]) {
+    const sh = await fetchJson(`${b.dir}graph-clips/clips.${String(m.shard).padStart(2, '0')}.json`);
+    const data = sh && sh.clips && sh.clips[m.clip];
+    if (!data || (data.anim_set && data.anim_set !== 'FIGHT')) return null;
+    const clip = jsonToClip(`t7alt_${code}_${m.clip}`, data, THREE);
+    if (!clip) return null;
+    clip.userData.loop = false;
+    clip.userData.t7 = data.t7_source || true;
+    clip.userData.rootMotionT = Array.isArray(data.root_motion_fwd_m)
+      ? data.root_motion_fwd_m.map((f) => [0, 0, f]) : null;
+    b.clips[m.clip] = clip;
+  }
+  return { key, move: m, clip: b.clips[m.clip] };
+}
+export function getT7AltBank(code) { return _t7alt[code] || null; }
+/** Retarget the alt bank's own stance onto `model` (captures the rest pose
+    its move clips retarget with, same skeleton id). */
+export function t7AltStanceRetarget(code, model, THREE, instanceKey = null) {
+  const b = _t7alt[code];
+  if (!b || !b.stance || !model) return null;
+  const name = 't7alt:' + code + ':stance';
+  return retargetT3Clips({ [name]: b.stance }, b.skelId, model, THREE, instanceKey, [name]);
+}
+/** Retarget one alt-bank move (by pack key or exact input) onto `model`. */
+export function t7AltMoveRetarget(code, moveKey, model, THREE, instanceKey = null) {
+  const b = _t7alt[code];
+  if (!b || !model) return null;
+  const key = b.moves[moveKey] ? moveKey
+    : b.byInput[t7NormInput(moveKey) || t7NormString(moveKey) || ''] || null;
+  const m = key ? b.moves[key] : null;
+  if (!m || !b.clips[m.clip]) return null;
+  const name = 't7alt:' + code + ':' + key;
+  const out = retargetT3Clips({ [name]: b.clips[m.clip] }, b.skelId, model, THREE, instanceKey, [name]);
+  return out ? { name, clip: out[name], move: m, key } : null;
+}
+
 /* T7 FULL GRAPH CLIP BANK (2026-11-10, owner t388u: import EVERY move from the complete source, not per-move picks).
    A fighter's imported motbin graph (graph.json, tools/anim/t7_graph_import.py) plus EVERY clip that graph reaches
    (graph-clips/, tools/anim/t7_graph_pack.py: deterministic shards of <= 6 MB, index.json with frames + sha256 per
@@ -843,6 +1151,15 @@ export const T7_GRAPHS = {
   // community chara-ID table (TekkenMovesetExtractor additionalReqDetails.py); Pantera runs King's own moveset.
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/', charId: 2 },
 };
+/* T7 THROW BASES (2026-12-30, Ryusan exact throw pairs): the T7 base dir whose skeleton +
+   throws/ pair table a fighter's throw clips retarget from. Separate from T7_GRAPHS so wiring
+   Ryusan's Lucky Chloe (dnc) throws does not switch on the full-graph development driver for
+   her (its charId/requirement behaviour is Pantera/King-proven only). */
+export const T7_THROW_BASES = {
+  pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
+  ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/dnc/' },
+};
+function t7ThrowBaseDef(fid) { return T7_THROW_BASES[fid] || T7_GRAPHS[fid] || null; }
 const _t7graphs = {}; const _t7graphLoading = {};
 export function ensureT7Graph(fid, THREE, { fetchJson = fetchT7Json } = {}) {
   const def = T7_GRAPHS[fid];
@@ -889,7 +1206,7 @@ export function t7GraphRetarget(fid, key, model, THREE, instanceKey = null) {
   return retargetT3Clips({ [name]: clip }, b.skelId, model, THREE, instanceKey, [name]);
 }
 /** Retarget ONE standalone T7 throw clip (game/assets/anim/t7/king/throws/<key>.json, wh-anim/1) onto
-    `model` as action 't7throw:<key>', or null. Lane 3 (2026-11-20, pantera-throwwire): the throw path
+    `model` as action 't7throw:<fid>:<key>', or null. Lane 3 (2026-11-20, pantera-throwwire): the throw path
     must not load the whole 57 MB graph bank (ensureT7Graph), so the clip record is handed in directly.
     Mirrors ensureDwMoves: the T7 king skeleton is fetched once into _t3skelCache under the same
     't7:assets/anim/t7/king/' id the graph bank uses, then jsonToClip + retargetT3Clips (which analyzes
@@ -897,7 +1214,7 @@ export function t7GraphRetarget(fid, key, model, THREE, instanceKey = null) {
     returns null (T3 fallback). */
 const _t7throwSkelLoading = {};
 export async function t7ThrowClipRetarget(fid, key, record, model, THREE, { fetchJson = fetchT7Json } = {}) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def || !record || !model) return null;
   const skelId = 't7:' + def.dir;
   if (!_t3skelCache[skelId]) {
@@ -907,12 +1224,12 @@ export async function t7ThrowClipRetarget(fid, key, record, model, THREE, { fetc
   }
   const clip = jsonToClip(`t7throw_${fid}_${key}`, record, THREE);
   if (!clip) return null;
-  const name = 't7throw:' + key;
+  const name = 't7throw:' + fid + ':' + key;
   return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
 }
 /** Warm the T7 king skeleton cache for the throw path (Lane 5, 2026-11-20): the skeleton fetch is the only async step inside t7ThrowClipRetarget, so preloading it at fighter bind lets the sync twin below retarget immediately. Fire-and-forget — returns the loading promise; a failure resolves null and the throws keep the T3 pair. Same skelId ('t7:' + dir) and same fetch (fetchT7Json: page, then jsDelivr) as t7ThrowClipRetarget / ensureT7Graph, so all three share one cache entry. */
 export function ensureT7ThrowSkeleton(fid) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def) return Promise.resolve(null);
   const skelId = 't7:' + def.dir;
   if (_t3skelCache[skelId]) return Promise.resolve(_t3skelCache[skelId]);
@@ -922,15 +1239,85 @@ export function ensureT7ThrowSkeleton(fid) {
   }
   return _t7throwSkelLoading[skelId];
 }
-/** Synchronous twin of t7ThrowClipRetarget for the throw bind path (fighter.js _bindThrowPair is sync — the DW swap precedent: packs preload at bind, the swap reads the cache). Same clip naming ('t7throw:<key>'), same jsonToClip + retargetT3Clips, so the two can never drift apart in output. Returns the retargeted clips or null: null when the T7 king skeleton is not cached yet (the skeleton load is kicked off for the next throw and the caller keeps the T3 pair), when the record/model is missing, or when the clip fails to build. */
+/** The cached T7 king skeleton for fighter fid's throw path (wh-anim-skel/1), or null — sync read, never fetches (t7-fbik.js full-body pair solve). */
+export function getT7ThrowSkeleton(fid) {
+  const def = t7ThrowBaseDef(fid);
+  return def ? (_t3skelCache['t7:' + def.dir] || null) : null;
+}
+/** Synchronous twin of t7ThrowClipRetarget for the throw bind path (fighter.js _bindThrowPair is sync — the DW swap precedent: packs preload at bind, the swap reads the cache). Same clip naming ('t7throw:<fid>:<key>'), same jsonToClip + retargetT3Clips, so the two can never drift apart in output. Returns the retargeted clips or null: null when the T7 king skeleton is not cached yet (the skeleton load is kicked off for the next throw and the caller keeps the T3 pair), when the record/model is missing, or when the clip fails to build. */
 export function t7ThrowClipRetargetSync(fid, key, record, model, THREE) {
-  const def = T7_GRAPHS[fid];
+  const def = t7ThrowBaseDef(fid);
   if (!def || !record || !model) return null;
   const skelId = 't7:' + def.dir;
   if (!_t3skelCache[skelId]) { ensureT7ThrowSkeleton(fid).catch(() => {}); return null; }
   const clip = jsonToClip(`t7throw_${fid}_${key}`, record, THREE);
   if (!clip) return null;
-  const name = 't7throw:' + key;
+  const name = 't7throw:' + fid + ':' + key;
+  return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
+}
+/* REAL T7 HIT REACTIONS (2026-12-14, owner: "hit reactions for 81% of the moves"). Each T7-pack move's own
+   reaction list, decoded from the attacker's motbin by tools/anim/t7_hit_reactions.py and packed with the clips
+   already baked in the repo by tools/anim/t7_hit_reaction_pack.py (game/assets/anim/t7/hit-reactions/). In Tekken 7
+   the victim plays its reaction out of the ATTACKER's move table, so the chain is looked up by attacker + move key.
+   Each clip retargets onto the victim with its own source dir's T7 skeleton (the throw-receiver path:
+   retargetT3Clips analyzes the rig on first use). A situation whose clip is not baked yet has no chain (the
+   caller keeps its current reaction; never a substitute clip). */
+const T7_HR_DIR = 'assets/anim/t7/hit-reactions/';
+export const T7_HR_SLOTS = ['front', 'crouch', 'counter', 'crouch_counter', 'left', 'crouch_left', 'right',
+  'crouch_right', 'back', 'crouch_back', 'block', 'crouch_block'];
+let _t7hr = null, _t7hrLoading = null;
+const _t7hrShards = {}, _t7hrShardLoading = {};
+export function ensureT7HitReactions({ fetchJson = fetchT7Json } = {}) {
+  if (_t7hr) return Promise.resolve(_t7hr);
+  if (!_t7hrLoading) {
+    _t7hrLoading = fetchJson(T7_HR_DIR + 'index.json').then((idx) => {
+      if (!idx || idx.format !== 'wh-t7-hit-reaction-pack/1') return null;
+      _t7hr = { ...idx, fetchJson };
+      return _t7hr;
+    }).catch(() => null);
+  }
+  return _t7hrLoading;
+}
+/** Test hook: hand the loader a parsed index (and shards) directly. */
+export function setT7HitReactions(idx, shards = null) {
+  _t7hr = idx ? { ...idx, fetchJson: idx.fetchJson || fetchT7Json } : null; _t7hrLoading = null;
+  for (const k of Object.keys(_t7hrShards)) delete _t7hrShards[k];
+  if (shards) Object.assign(_t7hrShards, shards);
+}
+/** The reaction chain (pack clip keys, played in order) for attacker `fid`'s T7 move `moveKey` in `situation`
+    (one of T7_HR_SLOTS), or null when the move has no baked reaction there. Sync; null until the index loaded. */
+export function t7HitReactionChain(fid, moveKey, situation) {
+  const T = _t7hr; if (!T || !T.table) return null;
+  const row = T.table[fid] && T.table[fid][moveKey];
+  const i = T7_HR_SLOTS.indexOf(situation);
+  const ci = row && i >= 0 ? row[i] : -1;
+  return ci >= 0 && T.chains[ci] ? T.chains[ci] : null;
+}
+/** Retarget one reaction clip onto `model` as action 't7r:<packKey>'. Sync: null while its shard or its source
+    skeleton is still loading (both loads are kicked off here, so a later frame gets it). */
+export function t7HitReactionRetargetSync(packKey, model, THREE) {
+  const T = _t7hr; const ent = T && T.clips && T.clips[packKey];
+  if (!ent || !model) return null;
+  const skelId = 't7:' + ent.dir;
+  if (!_t3skelCache[skelId]) {
+    if (!_t7throwSkelLoading[skelId]) {
+      _t7throwSkelLoading[skelId] = T.fetchJson(ent.dir + 'skeleton.json').catch(() => null);
+      _t7throwSkelLoading[skelId].then((s) => { if (s) _t3skelCache[skelId] = s; }).catch(() => {});
+    }
+    return null;
+  }
+  const sh = _t7hrShards[ent.shard];
+  if (!sh) {
+    if (!_t7hrShardLoading[ent.shard]) {
+      _t7hrShardLoading[ent.shard] = T.fetchJson(T7_HR_DIR + T.shards[ent.shard].file)
+        .then((d) => { if (d && d.clips) _t7hrShards[ent.shard] = d.clips; }).catch(() => {});
+    }
+    return null;
+  }
+  const rec = sh[packKey];
+  const clip = rec ? jsonToClip('t7r_' + packKey.replace(/\W/g, '_'), rec, THREE) : null;
+  if (!clip) return null;
+  const name = 't7r:' + packKey;
   return retargetT3Clips({ [name]: clip }, skelId, model, THREE, null, [name]);
 }
 /** The real T7 clip for one moveset row of this fighter on its bound bank, or null. With `model`, also null
@@ -1523,6 +1910,32 @@ export function createT3Actions(mixer, t3Clips, THREE) {
   return actions;
 }
 
+/**
+ * The bank's T7 show clips (keys 'show:<kind>:<i>', T7_SHOW_CLIPS) as INTRO_OUTRO actions: play-once, held on the
+ * last frame. Only clips the anim gate allows in INTRO_OUTRO (crossover.json show_to_fight) become actions.
+ * Returns { intro: [action...], win: [action...] }.
+ */
+export function createT3ShowActions(mixer, t3Clips, THREE) {
+  const out = {};
+  for (const [name, clip] of Object.entries(t3Clips || {})) {
+    if (!name.startsWith('show:') || !clip || !clip.userData || !clip.userData.showKind) continue;
+    if (!checkClip(name, clip, CTX.INTRO_OUTRO).ok) continue;
+    try {
+      const action = mixer.clipAction(clip);
+      action.setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.enabled = true;
+      action.setEffectiveWeight(0);
+      const i = Number(name.split(':')[2]) || 0;
+      (out[clip.userData.showKind] = out[clip.userData.showKind] || [])[i] = action;
+    } catch (e) {
+      console.warn(`[WH-T3] failed to create show action for ${name}:`, e.message || e);
+    }
+  }
+  for (const k of Object.keys(out)) out[k] = out[k].filter(Boolean);
+  return out;
+}
+
 /** Source skeleton (wh-anim-skel/1) of a loaded bank, or null. */
 export function getT3Skeleton(bankId) { return _t3skelCache[bankId] || null; }
 
@@ -1568,7 +1981,10 @@ const DESCRIPTIVE = { root_hips: 'Hips', spine_lower: 'Spine', spine_upper: 'Spi
 const DESCRIPTIVE_LIMB = { shoulder_1: 'Shoulder', shoulder_2: 'Arm', elbow: 'ForeArm', wrist: 'Hand',
   thigh: 'UpLeg', knee: 'Leg', ankle: 'Foot', toes: 'ToeBase' };
 export function canonBoneName(name) {
-  let n = String(name).replace(/^mixamorig[:_]?/i, '');
+  // Numbered Mixamo prefixes ('mixamorig1:Hips', sanitized 'mixamorig1Hips') are what Mixamo writes when a file
+  // holds more than one character or is re-uploaded; without \d* every bone canonicalized to null and the rig
+  // failed RIG_REQUIRED (no bank clips bound, fighter left on its embedded/procedural layer).
+  let n = String(name).replace(/^mixamorig\d*[:_]?/i, '');
   if (CANON_SET.has(n)) return n;
   if (DESCRIPTIVE[n]) return DESCRIPTIVE[n];
   const dm = n.match(/^(?:arm|leg)_(left|right)_(shoulder_[12]|elbow|wrist|thigh|knee|ankle|toes)$/);
@@ -1584,6 +2000,18 @@ export function canonBoneName(name) {
   m = n.match(/^(L|R)_([A-Za-z]+)$/);           // T7-style: L_ForeArm
   if (m && LR_STYLE[m[2]]) return (m[1] === 'L' ? 'Left' : 'Right') + LR_STYLE[m[2]];
   if (n === 'Hip' || n === 'Pelvis') return 'Hips';
+  // Blender lowercase side-suffix rigs (Rin rin-body-v2, tools/rin/build_rin_v2.py
+  // J=[root,pelvis,spine,chest,neck,head,shoulder.L,upperarm.L,forearm.L,hand.L,
+  // thigh.L,shin.L,foot.L, ...R]): GLTFLoader sanitizes '.' away, so the loaded
+  // names are upperarmL/handL/thighL/shinL/footL and every RIG_REQUIRED entry
+  // canonicalized to null -> analyzeRig null -> retargetT3Clips null -> no bank
+  // clips bound at all (stance/walkFwd/light all missing in the roster gate).
+  const BLENDER_CORE = { pelvis: 'Hips', spine: 'Spine', chest: 'Chest', neck: 'Neck', head: 'Head' };
+  if (BLENDER_CORE[n]) return BLENDER_CORE[n];
+  const BLENDER_LIMB = { shoulder: 'Shoulder', upperarm: 'Arm', forearm: 'ForeArm', hand: 'Hand',
+    thigh: 'UpLeg', shin: 'Leg', foot: 'Foot' };
+  m = n.match(/^(shoulder|upperarm|forearm|hand|thigh|shin|foot)[._]?(L|R)$/);
+  if (m) return (m[2] === 'L' ? 'Left' : 'Right') + BLENDER_LIMB[m[1]];
   return null;
 }
 
@@ -1683,13 +2111,44 @@ function analyzeRig(model, THREE, profile = null) {
     driver.set(b, { c });
   }
   driver.set(chest, { c: 'Chest' });
+  // SPLIT RIGS (2026-12-14, Ryusan's Rigify export): the limbs hang off a control chain (torso -> ORG-spine ->
+  // thighs; torso -> ... -> ORG-spine003 -> shoulders) that is NOT under the bone named Hips, which sits in a
+  // parallel deform chain (root -> Hips -> Spine -> ... -> Head). The leg/arm chains' common bone ancestor is that
+  // rig's real pelvis, so it takes the Hips driver and the spine walk stops there. Rigs whose Hips is an ancestor of
+  // both thighs (every other rig) skip this block and keep their drivers exactly as before.
+  const lcaOf = (nodes) => {
+    let anc = [];
+    for (let o = nodes[0]; o; o = o.parent) anc.push(o);
+    for (const n of nodes.slice(1)) anc = anc.filter(a => a === n || isAnc(a, n));
+    return anc[0] || null;
+  };
+  let bodyHips = by.Hips;
+  if (!isAnc(by.Hips, by.LeftUpLeg) || !isAnc(by.Hips, by.RightUpLeg)) {
+    const l = lcaOf([by.LeftUpLeg, by.RightUpLeg, chest]);
+    if (l && l.isBone && !driver.has(l)) { bodyHips = l; driver.set(l, { c: 'Hips' }); }
+  }
   const spine = [];
   for (let o = chest.parent; o && o !== model && o.isBone; o = o.parent) {
-    if (o === by.Hips || isAnc(o, by.Hips)) break;
+    if (o === by.Hips || isAnc(o, by.Hips) || o === bodyHips || isAnc(o, bodyHips)) break;
     spine.unshift(o);
   }
   spine.forEach((b, i) => driver.set(b, { slerp: 0.5 + 0.5 * i / spine.length }));
-  for (let o = by.Head.parent; o && o !== chest && o.isBone; o = o.parent) driver.set(o, { c: 'Chest' });
+  // Neck chain: the bones between chest and head take the chest rotation. On a split rig the head is not under the
+  // chest: its chain runs up the parallel deform spine to Hips. That walk used to climb past Hips to the rig root and
+  // overwrite the Hips driver with the chest's — on Ryusan the root then turned with every flip and carried the
+  // hips (and the Hips.position track, written in the root's REST space) 3 m under the floor. It now stops at the
+  // hips, never overwrites a driver, and gives the deform spine the same hips -> chest blend as the spine above.
+  const headChain = [];
+  for (let o = by.Head.parent; o && o !== chest && o.isBone; o = o.parent) {
+    if (o === by.Hips || isAnc(o, by.Hips) || o === bodyHips || isAnc(o, bodyHips)) break;
+    headChain.unshift(o);
+  }
+  const headUnderChest = isAnc(chest, by.Head);
+  const ci = headUnderChest ? -1 : headChain.findIndex(b => canonBoneName(b.name) === 'Chest');
+  headChain.forEach((b, i) => {
+    if (driver.has(b) && headUnderChest) return;
+    driver.set(b, i <= ci ? { slerp: 0.5 + 0.5 * (i + 1) / (ci + 1) } : { c: 'Chest' });
+  });
   // Facing: the instance space has the mesh facing +Z (assets.js), the
   // same as the canonical source rigs, so no facing flip is needed here.
   const facesNegZ = false;
@@ -1754,7 +2213,37 @@ function analyzeRig(model, THREE, profile = null) {
       secondary[chain.id] = { id: chain.id, side: chain.side, bones: resolved };
     }
   }
-  return { bones, by, chest, driver, rest, facesNegZ, swapLR, dirs, hipsY: rest(by.Hips).pos.y, contact, floorY,
+  // Root-motion node: the hips height track goes on the lowest common ancestor of every core bone — the Hips itself
+  // on a normal rig (unchanged). On a split rig (Ryusan, Tobi: arms/legs not under Hips) the Hips-only track moved
+  // part of the body and left the rest at standing height mid-jump, so the track goes on the common ancestor instead
+  // (a bone, or the armature node). It must lie under the model and carry no rotation track.
+  // On such a rig the node is the common ancestor of the core bones AND every skin-weighted bone (Tobi's tail
+  // AC_tail_A hangs off the armature node, beside Root: lifting only Root's subtree left the tail at standing height
+  // in a knockdown and stretched it into a pillar). A weighted top-level chain that starts at the pelvis (within
+  // 0.35 x hip height of the Hips) and holds no core bone also turns with the hips, so a tail swings with the body
+  // instead of hanging at its rest angle through a flip. Rigs whose core LCA is the Hips skip all of this.
+  let posNode = by.Hips;
+  const core = Object.values(by);
+  const coreLca = lcaOf(core);
+  if (coreLca && coreLca !== by.Hips) {
+    const weighted = new Set();
+    model.traverse((o) => {
+      if (!o.isSkinnedMesh || !o.skeleton || !o.geometry || !o.geometry.attributes.skinIndex) return;
+      const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+      for (let i = 0; i < si.count; i++) for (let k = 0; k < 4; k++) {
+        if (sw.getComponent(i, k) > 0.05) { const b = o.skeleton.bones[si.getComponent(i, k)]; if (b) weighted.add(b); }
+      }
+    });
+    const top = lcaOf([...core, ...weighted].filter(b => isAnc(model, b)));
+    if (top && top !== model && isAnc(model, top) && !driver.has(top)) posNode = top;
+    const hipsRestPos = rest(by.Hips).pos;
+    for (const b of weighted) {
+      if (b.parent && b.parent.isBone) continue;
+      if (driver.has(b) || core.some(c => c === b || isAnc(b, c))) continue;
+      if (rest(b).pos.distanceTo(hipsRestPos) < 0.35 * hipsRestPos.y) driver.set(b, { c: 'Hips' });
+    }
+  }
+  return { bones, by, chest, driver, rest, facesNegZ, swapLR, dirs, hipsY: rest(by.Hips).pos.y, contact, floorY, posNode,
     secondary, profile: profile || null,
     trackName: (b) => (nameCount[b.name] === 1 ? b.name : b.uuid), uniqueNames: bones.every(b => nameCount[b.name] === 1) };
 }
@@ -1853,6 +2342,22 @@ function targetPosed(rig, W, want) {
    rows with no layer2 entry keep this fill.
    ============================================================ */
 export const RETARGET_PROFILES = {
+  // LEG-FRAME opt-ins (2026-12-23 roster lane): Megami (Jun TTT2 bank:
+  // ankle local carries a ~90-140 deg frame constant vs 23-32 deg on
+  // T7 banks; gate ankle 101/84 deg, knee-back 64 deg in stance) and
+  // Ryusan (Lucky Chloe bank on the split Rigify rig; R ankle 50 deg /
+  // R knee-back 72 deg in light). Measured-constant leg roll, same
+  // estimator as the arm layer; every other fighter untouched.
+  megami: { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  'megami-attire1': { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  // Dec 26 merge-clean: Attire 2 (A1 + afro) is the same Parvati rig on the
+  // same Jun bank — it was missing this profile, so its legs/ankles/facing
+  // retargeted uncorrected while Attire 1 was corrected.
+  'megami-attire2': { legFrameCorr: true, bankYawDeg: -90, bankYawBanks: ['jun'], ankleFrameCorr: true },
+  ryusan: { legFrameCorr: true },
+  'okashii-gyoza': { bankYawDeg: -90, bankYawBanks: ['feng'] },
+  'okashii-gyoza-attire1': { bankYawDeg: -90, bankYawBanks: ['feng'] },
+  'ryusan-attire1': { legFrameCorr: true },
   chatur: {
     chestAnchor: 'Chest',
     secondaryChains: [
@@ -2050,7 +2555,50 @@ const ARM_CORR_SHOULDER_MIN_DEG = 25;
 const ARM_CORR_JOINTS = ['LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand',
   'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'];
 const ARM_CHAIN = ['Shoulder', 'Arm', 'ForeArm', 'Hand']; // top-down per side
-function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDeg) {
+const LEG_CORR_JOINTS = ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
+const LEG_CHAIN = ['UpLeg', 'Leg', 'Foot']; // top-down per side
+/* ANKLE-FRAME NORMALIZATION (2026-12-23 roster lane, profile opt-in):
+   Jun's TTT2 bank ankle local (Leg^-1 * Foot) carries a large frame
+   constant (stance rel mean 50 deg, per-frame 35-165 deg; T7 banks
+   13-17 deg mean) so Megami's feet landed twisted 101/84 deg in
+   stance. Same measured-constant pattern as the head layer: circular
+   mean of the stance ankle rel per side, counter-rotated out of every
+   clip in the shin frame; variation around it (the flex acting) is
+   preserved. Only where the profile opts in. */
+function estimateAnkleCorr(skel, stanceClip, THREE) {
+  const raw = stanceClip && stanceClip.userData && stanceClip.userData.raw;
+  if (!raw || !raw.rot) return undefined;
+  const src = sourceInfo(skel, THREE);
+  if (!src || !src.par) return null;
+  const out = {};
+  for (const side of ['Left', 'Right']) {
+    const G = {}; let sx = 0, sy = 0, sz = 0, sw = 0, samples = 0, ref = null;
+    let n = 0;
+    for (const j of src.order) if (raw.rot[j] && raw.rot[j].length > n) n = raw.rot[j].length;
+    for (let f = 0; f < n; f++) {
+      for (const j of src.order) {
+        const q = G[j] || (G[j] = new THREE.Quaternion());
+        const r = raw.rot[j];
+        if (r && r.length) { const v = r[Math.min(f, r.length - 1)]; q.set(v[0], v[1], v[2], v[3]); } else q.identity();
+        const pp = src.par[j];
+        if (pp && G[pp]) q.premultiply(G[pp]);
+      }
+      if (!G[side + 'Leg'] || !G[side + 'Foot']) continue;
+      const rel = G[side + 'Leg'].clone().invert().multiply(G[side + 'Foot']);
+      if (!ref) ref = rel;
+      const sgn = (rel.x * ref.x + rel.y * ref.y + rel.z * ref.z + rel.w * ref.w) < 0 ? -1 : 1;
+      sx += sgn * rel.x; sy += sgn * rel.y; sz += sgn * rel.z; sw += sgn * rel.w; samples++;
+    }
+    if (samples < 8) return undefined;
+    const len = Math.hypot(sx, sy, sz, sw);
+    if (!(len > 1e-9)) continue;
+    const off = new THREE.Quaternion(sx / len, sy / len, sz / len, sw / len);
+    const deg = 2 * Math.acos(Math.min(1, Math.abs(off.w))) * 180 / Math.PI;
+    if (deg >= 20) out[side] = off;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDeg, chain = ARM_CHAIN, joints = ARM_CORR_JOINTS) {
   // Returns undefined when the stance data needed is not in this
   // call (defer), null when the (bank, rig) pair measures clean,
   // else { jointName: thetaRad } for the joints over their gate.
@@ -2062,7 +2610,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   // Probe tracks by canonical joint name (tracks ARE the target
   // locals the real frame loop emitted for the stance).
   const trackOf = {};
-  for (const jn of ARM_CORR_JOINTS) {
+  for (const jn of joints) {
     const b = rig.by[jn];
     if (!b) continue;
     const tn = rig.trackName(b) + '.quaternion';
@@ -2073,11 +2621,11 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   // frame loop composes G.
   let n = 0;
   for (const j of src.order) if (raw.rot[j] && raw.rot[j].length > n) n = raw.rot[j].length;
-  for (const jn of ARM_CORR_JOINTS) if (trackOf[jn]) n = Math.min(n, trackOf[jn].length / 4);
+  for (const jn of joints) if (trackOf[jn]) n = Math.min(n, trackOf[jn].length / 4);
   if (n < 8) return undefined;
   const G = {};
   const srcLocal = {}; // joint -> [Quaternion per frame]
-  for (const jn of ARM_CORR_JOINTS) srcLocal[jn] = new Array(n);
+  for (const jn of joints) srcLocal[jn] = new Array(n);
   for (let f = 0; f < n; f++) {
     for (const j of src.order) {
       const q = G[j] || (G[j] = new THREE.Quaternion());
@@ -2086,7 +2634,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
       const p = src.par[j];
       if (p && G[p]) q.premultiply(G[p]);
     }
-    for (const jn of ARM_CORR_JOINTS) {
+    for (const jn of joints) {
       if (!G[jn]) continue;
       const p = src.par[jn];
       srcLocal[jn][f] = (p && G[p]) ? G[p].clone().invert().multiply(G[jn]) : G[jn].clone();
@@ -2106,7 +2654,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
   const out = {};
   const theta = {}; // solved (gated) thetas, radians, per joint name
   for (const side of ['Left', 'Right']) {
-    for (const role of ARM_CHAIN) {
+    for (const role of chain) {
       const jn = side + role;
       theta[jn] = 0;
       const vals = trackOf[jn], bone = rig.by[jn];
@@ -2117,9 +2665,9 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
       const srcDir = src.dirs[role === 'Hand' ? side + 'ForeArm' : jn];
       if (!srcDir || srcDir === 'leg' || !srcDir.lengthSq) continue;
       const axS = srcDir.clone().normalize();
-      const childJn = role === 'Hand' ? null : side + ARM_CHAIN[ARM_CHAIN.indexOf(role) + 1];
+      const childJn = (role === 'Hand' || role === 'Foot') ? null : side + chain[chain.indexOf(role) + 1];
       const segA = role === 'Hand' ? rig.by[side + 'ForeArm'] : bone;
-      const segB = role === 'Hand' ? bone : rig.by[childJn];
+      const segB = role === 'Hand' ? bone : role === 'Foot' ? rig.by[side + 'ToeBase'] : rig.by[childJn];
       if (!segA || !segB) continue;
       const dirT = rig.rest(segB).pos.clone().sub(rig.rest(segA).pos);
       if (dirT.lengthSq() < 1e-12) continue;
@@ -2135,7 +2683,7 @@ function estimateArmCorr(rig, skel, stanceClip, probeClip, THREE, shoulderGateDe
         : rig.rest(bone).quat.clone()).invert();
       // Parent correction factor: applies only when the chain
       // parent is this bone's actual parent in the rig.
-      const parJn = role === 'Shoulder' ? null : side + ARM_CHAIN[ARM_CHAIN.indexOf(role) - 1];
+      const parJn = (role === 'Shoulder' || role === 'UpLeg') ? null : side + chain[chain.indexOf(role) - 1];
       const parTheta = (parJn && rig.by[parJn] && bone.parent === rig.by[parJn]) ? (theta[parJn] || 0) : 0;
       let parOwnAx = null;
       if (parTheta && parJn) {
@@ -2375,6 +2923,62 @@ const _layerOn = (k) => { const L = globalThis.__WH_RETARGET_LAYERS; return !L |
  * `only`) can be retargeted lazily mid-fight. `instanceKey` only names
  * the clips.
  */
+/* Source knee hinge axes of a T3 bank (2026-12-18), in the bank's rest frame: the principal rotation axis of the
+   knee's local rotation (UpLeg^-1 * Leg, composed down the source hierarchy) over every frame of the bank's action
+   clips, weighted by angle, signed toward the body's left (+X; source rigs face +Z). Returned only where the knee is
+   a clean hinge (>= 40 bent frames, axis fit >= 0.95); cached on the skeleton. <Side>Ankle: the same for the ankle
+   (Leg^-1 * Foot), fit >= 0.7. Tool: tools/anim/probes/t3_hinge_axes.mjs. */
+function sourceKneeHinges(skel, t3Clips, THREE) {
+  if (skel._kneeHinge !== undefined) return skel._kneeHinge;
+  const par = {}; for (const j of skel.joints) par[j.name] = j.parent;
+  const G = (raw, name, f) => {
+    const chain = []; for (let c = name; c; c = par[c]) chain.unshift(c);
+    const g = new THREE.Quaternion();
+    for (const k of chain) { const a = raw.rot[k]; if (!a || !a.length) continue; const v = a[Math.min(f, a.length - 1)]; g.multiply(new THREE.Quaternion(v[0], v[1], v[2], v[3])); }
+    return g;
+  };
+  const axis = (pj, cj, minFit) => {
+    if (!par[cj] || par[cj] !== pj) return null;
+    const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], S = [];
+    for (const [nm, clip] of Object.entries(t3Clips || {})) {
+      const raw = clip && clip.userData && clip.userData.raw;
+      if (!raw || !raw.rot || nm.startsWith('row:')) continue;
+      let n = 0; for (const v of Object.values(raw.rot)) if (v && v.length > n) n = v.length;
+      for (let f = 0; f < n; f += 2) {
+        const R = G(raw, pj, f).invert().multiply(G(raw, cj, f));
+        if (R.w < 0) { R.x = -R.x; R.y = -R.y; R.z = -R.z; R.w = -R.w; }
+        const th = 2 * Math.acos(Math.min(1, R.w)); if (th < 0.17) continue;
+        const sn = Math.sin(th / 2), a = [R.x / sn, R.y / sn, R.z / sn];
+        for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) M[i][k] += th * a[i] * a[k];
+        S.push([a, th]);
+      }
+    }
+    if (S.length < 40) return null;
+    let v = [1, 0, 0];
+    for (let it = 0; it < 60; it++) { const nv = [0, 1, 2].map((i) => M[i][0] * v[0] + M[i][1] * v[1] + M[i][2] * v[2]); const l = Math.hypot(...nv) || 1; v = nv.map((x) => x / l); }
+    let tw = 0, tc = 0; for (const [a, w] of S) { tw += w; tc += w * Math.abs(a[0] * v[0] + a[1] * v[1] + a[2] * v[2]); }
+    if (tc / tw < minFit) return null;
+    if (v[0] < 0) v = v.map((x) => -x);
+    return new THREE.Vector3(...v);
+  };
+  const out = {};
+  for (const s of ['Left', 'Right']) {
+    const k = axis(s + 'UpLeg', s + 'Leg', 0.95); if (k) out[s] = k;
+    // ankle: a looser hinge (inversion rides along), used only to carry its flex axis onto the knee's
+    const a = k && axis(s + 'Leg', s + 'Foot', 0.7);
+    // Orient the ankle axis into the knee axis's hemisphere: axis()
+    // forces x>=0 per joint independently, so a bank whose ankle
+    // hinge naturally points -x beside a +x knee hinge measured
+    // 180-offset deg of ankle twist after the A(Foot) roll
+    // (kai/star R 111-131 deg, 2026-12-22 A/B). The hinge LINE is
+    // the same; only its direction sign was untargeted.
+    if (a && a.dot(k) < 0) a.negate();
+    if (a) out[s + 'Ankle'] = a;
+  }
+  skel._kneeHinge = (out.Left || out.Right) ? out : null;
+  return skel._kneeHinge;
+}
+
 export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = null, only = null, opts = null) {
   const skel = _t3skelCache[bankId];
   if (!t3Clips || !skel) return null;
@@ -2422,11 +3026,23 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     }
   }
   const headCorrInv = (skel._headCorr && _layerOn('head')) ? skel._headCorr.clone().invert() : null;
+  let ankleCorr = null;
+  if (profile && profile.ankleFrameCorr && _layerOn('ankle') && t3Clips.stance) {
+    if (skel._ankleCorr === undefined) skel._ankleCorr = estimateAnkleCorr(skel, t3Clips.stance, THREE);
+    ankleCorr = skel._ankleCorr || null;
+  }
   const rig = (cached && cached.rig) || analyzeRig(model, THREE, profile);
   if (!rig) { perModel.set(bankId, null); return null; }
   const src = sourceInfo(skel, THREE);
   const F = new THREE.Quaternion();
   if (rig.facesNegZ) F.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+  // BANK-YAW (2026-12-23 roster lane, profile opt-in): Jun's TTT2 bank
+  // was baked in the Tekken fight frame (forward +X) instead of the
+  // canonical +Z every other bank declares — FK of its stance/rows
+  // puts head/feet/hands along +X with the stagger on X, and rotating
+  // the FK by Ry(-90) centers the feet under the hips facing +Z.
+  // F carries that yaw through D/A/hinge-roll exactly as the -Z flip.
+  if (profile && profile.bankYawDeg && (!profile.bankYawBanks || profile.bankYawBanks.includes(bankId))) F.setFromAxisAngle(new THREE.Vector3(0, 1, 0), profile.bankYawDeg * Math.PI / 180);
   const Finv = F.clone().invert();
   // A(c): target rest dir -> source rest dir (source dir brought into the target frame by F).
   const A = {};
@@ -2437,8 +3053,95 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       A[c].setFromUnitVectors(dt.clone().normalize(), ds.clone().applyQuaternion(F).normalize());
     }
   }
+  // KNEE HINGE ROLL (2026-12-18, owner 2026-12-14: "Her shins and ankles and feet are turned and twisted the wrong
+  // way"). A(c) is a pure swing, so it matches the leg's DIRECTION but not which way the knee faces. A T3 bank's
+  // knees bend about their own hinge axis (measured from the bank's clips: a pure hinge, fit 1.00), and in many banks
+  // that axis is turned 20-40 deg from the body's left (eddy: left knee 41 deg, right 24 deg). Copied with a swing
+  // only, the target knee then bends about the SOURCE's axis while its mesh hinges about its own: the shin twists
+  // and the foot turns. Fix: roll A(UpLeg) and A(Leg) about the source bone direction so the target's own knee hinge
+  // (the body's left at rest) lands on the source hinge. The knee then faces where the source knee faces and bends
+  // in its own plane. T3 banks only (identity-rest rigs); T7-data banks keep their exact transfer.
+  let ankleQ = null, legRoll = null, ankleAxis = null;
+  // 2026-12-22 roster rig lane: the hinge roll also runs on T7-data
+  // banks. Exempting them left Diablo (t7_heihachi own slots + T7
+  // stance) with shin twist -38 deg and knee-back 64 deg in stance
+  // while the same rig on t7_bryan (Retsu) measured clean legs: the
+  // source hinge axis, not the mesh, was untargeted. The roll is
+  // measured from the bank's own clips (sourceKneeHinges) and is
+  // ~0 where the axis already lands on the body's left (Pantera /
+  // king + t7_king measured clean, ankle <=19.4 deg, shin <=3.4 deg
+  // at 60 Hz), so approved throws keep their exact transfer.
+  if (_layerOn('kneeHinge')) {
+    const hinge = sourceKneeHinges(skel, t3Clips, THREE);
+    for (const s of ['Left', 'Right']) {
+      if (!hinge || !hinge[s]) continue;
+      // ANKLE ROLL ON by default (2026-12-22 A/B at 60 Hz): roll
+      // A(Foot) so the target foot's left lands on the bank's KNEE
+      // hinge axis (the target rig's ankle hinge is knee-parallel).
+      // Rolling onto the bank's own ankle axis instead regressed
+      // skull/sakura clean -> 52/60 deg and left kai/star R at
+      // 68/69 deg; the knee-axis roll kept pantera/skull/sakura
+      // clean, fixed bannon R, and cut kai R 63 -> 54, star R
+      // 52 -> 57 with L unchanged (residual = source ankle flex
+      // rotating the knee axis about its own ankle axis).
+      // Opt out with __WH_RETARGET_LAYERS.ankleRoll = false.
+      // The ankle hinge REMAP (ankleQ below) stays opt-in: paired
+      // with the roll it regressed kai/star R back to 64 deg.
+      if (!(globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleRoll === false))
+        (ankleAxis = ankleAxis || {})[s] = hinge[s];
+      if (hinge[s + 'Ankle'] && globalThis.__WH_RETARGET_LAYERS && globalThis.__WH_RETARGET_LAYERS.ankleHinge === true)
+        (ankleQ = ankleQ || {})[s] = new THREE.Quaternion().setFromUnitVectors(hinge[s + 'Ankle'], hinge[s]);
+    }
+    const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
+    for (const s of ['Left', 'Right']) {
+      const h = hinge && hinge[s];
+      const ds = src.dirs[s + 'UpLeg'], dl = src.dirs[s + 'Leg'];
+      if (!h || !ds || !dl || ds === 'leg') continue;
+      const hS = h.clone().applyQuaternion(F);
+      for (const c of [s + 'UpLeg', s + 'Leg']) {
+        const d = src.dirs[c].clone().applyQuaternion(F).normalize();
+        const a = leftT.clone().applyQuaternion(A[c]); a.sub(d.clone().multiplyScalar(a.dot(d)));
+        const b = hS.clone().sub(d.clone().multiplyScalar(hS.dot(d)));
+        if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) continue;
+        a.normalize(); b.normalize();
+        const ang = Math.atan2(a.clone().cross(b).dot(d), a.dot(b));
+        const roll = new THREE.Quaternion().setFromAxisAngle(d, ang);
+        A[c].premultiply(roll);
+        if (c === s + 'Leg') (legRoll = legRoll || {})[s] = roll; // the foot rides the shin's roll (below)
+      }
+    }
+  }
   for (const s of ['Left', 'Right']) {
     if (rig.dirs[s + 'Foot'] === 'leg' || src.dirs[s + 'Foot'] === 'leg') A[s + 'Foot'] = A[s + 'Leg'];
+    // a swing-aligned foot takes its shin's knee roll, then swings back onto the source foot direction: it keeps
+    // pointing where the source foot points, and only its roll about that direction follows the shin
+    else if (legRoll && legRoll[s] && A[s + 'Foot'] && src.dirs[s + 'Foot'] && src.dirs[s + 'Foot'].lengthSq) {
+      const v = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();
+      const w = v.clone().applyQuaternion(legRoll[s]);
+      A[s + 'Foot'].premultiply(legRoll[s]).premultiply(new THREE.Quaternion().setFromUnitVectors(w, v));
+    }
+    // ANKLE HINGE ROLL (2026-12-22): A(Foot) is a swing onto the toe
+    // direction; its roll about that direction was unconstrained, so
+    // the target foot's left (its ankle hinge at rest) landed wherever
+    // the swing left it and the ankle measured twisted (46 fighters
+    // in the 2026-12-21 roster gate; Rin light L 52.6 deg at 60 Hz on
+    // the jin bank). Roll A(Foot) about the source toe direction so
+    // the target left lands on the bank's knee hinge axis, the same
+    // construction as the knee roll above. Toe direction is
+    // unchanged; only the foot's roll follows the hinge.
+    if (ankleAxis && ankleAxis[s] && A[s + 'Foot'] && src.dirs[s + 'Foot'] && src.dirs[s + 'Foot'].lengthSq
+        && rig.dirs[s + 'Foot'] !== 'leg' && src.dirs[s + 'Foot'] !== 'leg') {
+      const d = src.dirs[s + 'Foot'].clone().applyQuaternion(F).normalize();
+      const leftT = new THREE.Vector3(1, 0, 0).applyQuaternion(F);
+      const a = leftT.clone().applyQuaternion(A[s + 'Foot']); a.sub(d.clone().multiplyScalar(a.dot(d)));
+      const hS = ankleAxis[s].clone().applyQuaternion(F);
+      const b = hS.clone().sub(d.clone().multiplyScalar(hS.dot(d)));
+      if (a.lengthSq() > 1e-6 && b.lengthSq() > 1e-6) {
+        a.normalize(); b.normalize();
+        const ang = Math.atan2(a.clone().cross(b).dot(d), a.dot(b));
+        A[s + 'Foot'].premultiply(new THREE.Quaternion().setFromAxisAngle(d, ang));
+      }
+    }
     A[s + 'Hand'] = A[s + 'ForeArm']; A[s + 'ToeBase'] = A[s + 'Foot'];
   }
   // Secondary chains (profile rigs): their swing alignments map the
@@ -2471,10 +3174,12 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     }
   }
   // Hips position: parent space transform + hip-height scale.
-  const hips = rig.by.Hips;
+  // The height track goes on rig.posNode (the Hips, except on split rigs — see analyzeRig); dy is the same.
+  const hips = rig.posNode || rig.by.Hips;
   const hipsParentInv = hips.parent ? new THREE.Matrix4().copy(rig.rest(hips.parent).mat).invert() : null;
   const hipScale = src.rootY > 1e-3 ? rig.hipsY / src.rootY : 1;
   const hipsRest = rig.rest(hips).pos;
+  const hipsOff = rig.rest(rig.by.Hips).pos.y - hipsRest.y; // throw floor below is a HIPS height
   // Hierarchy order of the target bones (parents before children).
   const ordered = rig.bones;
   const driven = ordered.filter(b => rig.driver.has(b));
@@ -2551,7 +3256,7 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       // and bone directions unchanged, only the roll split
       // between adjacent locals moves (see estimateArmCorr).
       if (corr) {
-        for (const jn of ARM_CORR_JOINTS) {
+        for (const jn of [...ARM_CORR_JOINTS, ...LEG_CORR_JOINTS]) {
           const th = corr[jn];
           if (!th || !G[jn]) continue;
           const sd = src.dirs[jn.endsWith('Hand') ? jn.slice(0, -4) + 'ForeArm' : jn];
@@ -2559,6 +3264,49 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
           tmpV.copy(sd).normalize().applyQuaternion(G[jn]);
           tmpQ.setFromAxisAngle(tmpV, th);
           G[jn].premultiply(tmpQ);
+        }
+      }
+      // ANKLE-FRAME NORMALIZATION (profile opt-in, see
+      // estimateAnkleCorr): remove the bank's measured ankle frame
+      // constant in the shin frame, every clip.
+      if (ankleCorr) {
+        for (const s of ['Left', 'Right']) {
+          const off = ankleCorr[s], gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!off || !gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);
+          tmpQ.premultiply(tmpQ2.copy(off).invert());
+          gf.copy(gl).multiply(tmpQ);
+        }
+      }
+      // ANKLE HINGE-ONLY (2026-12-23 roster lane, profile opt-in
+      // ankleHingeOnly): TTT2 Jun/Feng bank ankle locals carry per-frame
+      // twist (spread 99 deg) no constant removes; keep only the hinge
+      // flex (rotation about the shin-left axis) from the source rel,
+      // foot-left stays aligned with shin-left. Flex acting preserved.
+      if (profile && profile.ankleHingeOnly && _layerOn('ankle')) {
+        for (const s of ['Left', 'Right']) {
+          const gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);
+          const flex = 2 * Math.atan2(tmpQ.z, tmpQ.w);
+          gf.copy(gl).multiply(tmpQ2.setFromAxisAngle(new THREE.Vector3(0, 0, 1), flex));
+        }
+      }
+      // ANKLE HINGE REMAP (2026-12-18, OFF by default; opt in with
+      // __WH_RETARGET_LAYERS.ankleHinge = true). 2026-12-22 A/B with
+      // the A(Foot) ankle roll regressed eddy/bryan-bank ankles
+      // (kai 63 -> 171 deg), so the pair stays opt-in only.
+      // The bank's ankle flexes about its own axis, up to ~36 deg off its knee
+      // axis (eddy); the target's ankle hinge runs parallel to its knee. The foot's local rotation (in the shin
+      // frame) is re-expressed about the knee-parallel axis: L' = Q L Q^-1, Q taking the ankle axis to the knee
+      // axis. Same angle every frame, only the axis moves; rest (L = I) is unchanged.
+      if (ankleQ) {
+        for (const s of ['Left', 'Right']) {
+          const q = ankleQ[s], gl = G[s + 'Leg'], gf = G[s + 'Foot'];
+          if (!q || !gl || !gf) continue;
+          tmpQ.copy(gl).invert().multiply(gf);              // L
+          tmpQ.premultiply(q).multiply(tmpQ2.copy(q).invert()); // Q L Q^-1
+          gf.copy(gl).multiply(tmpQ);
         }
       }
       // D: world deltas in the target frame.
@@ -2692,8 +3440,8 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
         // is touched — crouches, knockdowns and attacks keep their own
         // heights (their names never match this test). Floor 0.45 m is
         // a deep-crouch height: clearly off the floor, still low.
-        if ((action === 'grab' || (typeof action === 'string' && action.startsWith('throw:'))) && hipsRest.y + dy < 0.45) {
-          dy = 0.45 - hipsRest.y;
+        if ((action === 'grab' || (typeof action === 'string' && action.startsWith('throw:'))) && hipsRest.y + hipsOff + dy < 0.45) {
+          dy = 0.45 - hipsRest.y - hipsOff;
         }
         tmpV.set(hipsRest.x, hipsRest.y + dy, hipsRest.z).applyMatrix4(hipsParentInv);
         hipPos.set([tmpV.x, tmpV.y, tmpV.z], f * 3);
@@ -2714,6 +3462,11 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
     if (hipPos) tracks.push(new THREE.VectorKeyframeTrack(`${rig.trackName(hips)}.position`, times, hipPos));
     const rc = new THREE.AnimationClip(`${clip.name}@${instanceKey || 'rig'}`, n / raw.fps, tracks);
     rc.userData = { ...clip.userData, raw: undefined, retargeted: true, rigFacesNegZ: rig.facesNegZ, rigSwapLR: rig.swapLR };
+    // FULL-BODY POSE MATCH (STEP7, fighter.js _applyT7BodyFbik): T7-data clips keep a reference to their decoded source
+    // frames (no copy) and the skeleton id, so the solve can read the T7 pose of the frame the mixer is playing.
+    if (t7data) { rc.userData.fbikSrc = raw; rc.userData.fbikSkelId = bankId; }
+    // Paired-throw warp input (fighter.js _applyT7PairWarp): model-space metres per source metre of hips travel.
+    rc.userData.hipScale = hipScale; rc.userData.srcRootY = src.rootY;
     if (action === 'stance') {
       // Intrinsic clavicle swing of the SOURCE clip at the select fit
       // gate's sample time (0.05 s): each shoulder's world orientation
@@ -2783,13 +3536,37 @@ export function retargetT3Clips(t3Clips, bankId, model, THREE, instanceKey = nul
       }
     }
   }
+  // LEG-FRAME NORMALIZATION (2026-12-23 roster lane, profile opt-in
+  // only): same measured-constant roll estimator as the arm layer,
+  // over UpLeg/Leg/Foot. Megami's Jun TTT2 bank ankle local carries a
+  // ~90-140 deg frame constant (T7 banks: 23-32 deg) that the swing
+  // alignment cannot carry, so her feet landed twisted 101/84 deg
+  // with the knee bending backward in stance; Ryusan's split rig
+  // measures the same class on the right leg in light. Opt-in via
+  // RETARGET_PROFILES[model].legFrameCorr so approved fighters
+  // (Pantera/Purple Rain/Negativo/Burger) keep their exact transfer.
+  let legCorr = cached ? cached.legCorr : undefined;
+  if (legCorr === undefined && _layerOn('leg') && !layerActive && profile && profile.legFrameCorr &&
+      t3Clips.stance && (names.includes('stance') || (cached && cached.out.stance))) {
+    const probe = buildClip('stance', armCorr || null, spineCorr || 0);
+    if (probe) {
+      const est = estimateArmCorr(rig, skel, t3Clips.stance, probe, THREE, undefined, LEG_CHAIN, LEG_CORR_JOINTS);
+      if (est !== undefined) {
+        legCorr = est;
+        if (est) console.log(`[WH-T3] bank '${bankId}': leg-frame constants measured in its stance — normalized out of every clip (roster lane 2026-12-23): ` +
+          Object.entries(est).map(([j, th]) => `${j} ${(th * 180 / Math.PI).toFixed(1)}°`).join(', '));
+      }
+    }
+  }
+  const corrAll = (armCorr || legCorr) ? { ...(armCorr || {}), ...(legCorr || {}) } : null;
   for (const action of names) {
     if (cached && cached.out[storeKey(action)]) { out[storeKey(action)] = cached.out[storeKey(action)]; continue; }
-    const rc = buildClip(action, armCorr || null, spineCorr || 0);
+    const rc = buildClip(action, corrAll, spineCorr || 0);
     if (rc) out[storeKey(action)] = rc;
   }
   const c = cached || { rig, out: {} };
   if (armCorr !== undefined) c.armCorr = armCorr;
+  if (legCorr !== undefined) c.legCorr = legCorr;
   if (spineCorr !== undefined) c.spineCorr = spineCorr;
   Object.assign(c.out, out);
   perModel.set(bankId, c);

@@ -76,12 +76,15 @@ test('both arenas use standard WH fight bounds and spawns', () => {
   }
 });
 
-test('zero external-asset keys: no obj/glb/pano/map, so no arena-asset 404 is possible in v1', () => {
-  for (const id of [HOUSE, BEACH]) {
-    const block = defBlock(id);
-    for (const key of ['obj:', 'glb:', 'pano:', 'map:']) {
-      assert.ok(!block.includes(key), `${id} must not name a ${key} asset in v1`);
-    }
+test('exact asset state Dec 26: held GLBs wired, no pending claim', () => {
+  // Rest-19 closer (Muse Fringe): living-room GLB + beach prop GLBs
+  // were held in repo unwired; now wired fail-loud in the builders.
+  assert.match(defBlock(HOUSE), /glb: 'assets\/stages\/cape-house\/living-room\.glb'/,
+    'cape-jones-arena living-room GLB wired');
+  assert.ok(!stagesSrc.includes('glbPending'), 'no pending-GLB claim remains');
+  for (const key of ['obj:', 'pano:', 'map:']) {
+    assert.ok(!defBlock(HOUSE).includes(key), `${HOUSE} must not name a ${key} asset`);
+    assert.ok(!defBlock(BEACH).includes(key), `${BEACH} must not name a ${key} asset`);
   }
 });
 

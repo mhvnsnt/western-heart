@@ -34,7 +34,25 @@ async function page(breakModule) {
   // M1 core roster hides CI's checked-out light fighters; ?roster=all keeps
   // the same cards this test has always tapped (core-set.js).
   await p.goto(BASE + '/game/index.html?roster=all');
-  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 30000 });
+  // Tekken title flow (menu-flow-t7): PRESS START covers the menu until
+  // a tap/key. Tap it like a player, then the menu items are visible.
+  try {
+    await p.waitForSelector('#screen-title.active', { state: 'visible', timeout: 15000 });
+    await p.tap('#screen-title');
+    await p.waitForTimeout(500);
+  } catch { /* no title screen in this build */ }
+  try {
+    await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
+  } catch (e) {
+    const diag = await p.evaluate(() => ({
+      ready: document.readyState,
+      menu: (() => { const e = document.getElementById('screen-menu'); return e ? getComputedStyle(e).display + '/' + e.className : 'missing'; })(),
+      overlays: [...document.querySelectorAll('body > div')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.id || e.className).slice(0, 12),
+    })).catch(() => null);
+    console.log('BOOT FAIL diag:', JSON.stringify(diag));
+    await p.screenshot({ path: `${SHOTS}/00-boot-fail.png` }).catch(() => {});
+    throw e;
+  }
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   // Diagnostic: record every delegated data-action click so a dead tap can be
   // distinguished from a tap whose handler never ran.
@@ -61,11 +79,58 @@ async function hitCheck(p, tag) {
   console.log(`${tag}: ${items.length} items, ${items.filter(i => i.hit).length} tappable`);
   await p.screenshot({ path: `${SHOTS}/${tag}.png` });
 }
+// Smooth match proof capture (owner item 2): stepped 30fps frames +
+// meta.json into SHOTS/smooth, uploaded with the shots artifact.
+// Env-gated: WH_SMOOTH_CAPTURE=1 runs the full capture.
+if (process.env.WH_SMOOTH_CAPTURE === '1') {
+  try {
+    const { runSmoothCapture } = await import('./smooth-match-capture.mjs');
+    await runSmoothCapture(b, BASE, SHOTS);
+  } catch (e) { fails.push('smooth capture: ' + e.message.split('\n')[0]); }
+}
+// Universal visual proof capture (Dec 31, Muse Fringe): marker-gated,
+// actual-game frames + meta into SHOTS/universal-visual. Marker comes out
+// before merge once frames are eye-checked.
+if (process.env.WH_UNIVERSAL_VISUAL === '1' || fs.existsSync(new URL('./.universal-visual-on', import.meta.url))) {
+  try {
+    const { runUniversalVisualProof } = await import('./universal-visual-proof.e2e.mjs');
+    const r = await runUniversalVisualProof(b, BASE, `${SHOTS}/universal-visual`);
+    for (const f of r.fails) fails.push('universal-visual: ' + f);
+  } catch (e) { fails.push('universal-visual capture: ' + e.message.split('\n')[0]); }
+}
 let p = await page(false);
 await hitCheck(p, '01-menu');
 const scr = () => p.evaluate(() => ['screen-menu', 'screen-select', 'screen-stage', 'hud'].filter(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }));
+// Tap diagnostics (2026-12-22): a bare "page.tap: Timeout" hid WHICH
+// step died and why (intercepted vs unstable vs hidden) for many CI
+// runs. On failure log the full Playwright call log + what is
+// actually at the element's centre point, and name the selector.
+const tapDiag = async (page, sel) => page.evaluate((s) => {
+  const el = document.querySelector(s);
+  if (!el) return { sel: s, missing: true };
+  const r = el.getBoundingClientRect();
+  const cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+  const top = document.elementFromPoint(cx, cy);
+  const cs = getComputedStyle(el);
+  return {
+    sel: s, rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+    centre: [Math.round(cx), Math.round(cy)], viewport: [innerWidth, innerHeight],
+    top: top ? (top.id || top.className || top.tagName) : null,
+    hit: !!top && (top === el || el.contains(top)),
+    display: cs.display, visibility: cs.visibility, pointerEvents: cs.pointerEvents,
+    opacity: cs.opacity, animation: cs.animationName, disabled: !!el.disabled,
+    activeScreens: [...document.querySelectorAll('.screen.active,.t7f-screen.active')].map((e) => e.id),
+  };
+}, sel).catch((e) => ({ sel, diagErr: String(e).slice(0, 200) }));
 const step = async (sel, want, shot, waitMs = 60000) => {
-  await p.tap(sel, { timeout: 90000 }); await p.waitForTimeout(800);
+  try { await p.tap(sel, { timeout: 90000 }); }
+  catch (e) {
+    console.log(`TAP FAIL ${sel}:`, JSON.stringify(await tapDiag(p, sel)));
+    console.log('TAP CALL LOG:\n' + String(e.message).split('\n').slice(0, 25).join('\n'));
+    await p.screenshot({ path: `${SHOTS}/tap-fail.png` }).catch(() => {});
+    throw new Error(`tap ${sel}: ${e.message.split('\n')[0]}`);
+  }
+  await p.waitForTimeout(800);
   if (want) {
     try { await p.waitForFunction((id) => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }, want, { timeout: waitMs }); }
     catch { fails.push(`tap ${sel}: expected ${want}, on ${await scr()}`); }
@@ -170,7 +235,12 @@ try {
     if (!(await resultVisible())) fails.push('rematch: result screen never appeared after 2 KOs');
     else {
       await rp.screenshot({ path: `${SHOTS}/06-result.png` });
-      await rp.click('[data-action="rematch"]');
+      console.log('REMATCH DIAG:', JSON.stringify(await tapDiag(rp, '[data-action="rematch"]')));
+      try { await rp.click('[data-action="rematch"]', { timeout: 60000 }); }
+      catch (e) {
+        console.log('REMATCH CLICK CALL LOG:\n' + String(e.message).split('\n').slice(0, 25).join('\n'));
+        throw new Error(`click [data-action="rematch"]: ${e.message.split('\n')[0]}`);
+      }
       await rp.waitForFunction(() => { const g = window.__game; const h = document.getElementById('hud');
         return g && g.roundState === 'fight' && h && getComputedStyle(h).display !== 'none' && !h.classList.contains('hidden'); }, null, { timeout: 300000, polling: 500 });
       const second = await pair();

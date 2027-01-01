@@ -1,0 +1,122 @@
+{
+ "format": "wh-t8-pull-registry/1",
+ "date": "2026-12-22",
+ "base_main": "816a7769",
+ "ownership": {
+  "xbox": "TEKKEN 8 Standard edition bought 2026-12-21 (owner); pass/DLC not owned yet, do not plan pass content as owned",
+  "steam": "not owned (account record, docs/tech/STEAM-LIBRARY.md via T8 community pull doc)",
+  "readable_install_held": false,
+  "meshes_held": 0,
+  "animation_clips_held": 0,
+  "arenas_held": 0
+ },
+ "held_exact": {
+  "frame_data_t8_full": {
+   "location": "docs/t7t8-reference/frame-data-t8-full/",
+   "characters_before": 41,
+   "moves_before_measured": 6423,
+   "pulled_2026_12_22": [
+    {
+     "body": "Miary Zo",
+     "file": "miary_zo.json",
+     "moves": 122,
+     "sha256": "cf18aee83580fdeef5a9e2d7861acef02c246093892e18a02e0281f554b541d0"
+    },
+    {
+     "body": "Roger Jr.",
+     "file": "roger_jr.json",
+     "moves": 131,
+     "sha256": "a7e73f3d3da10295b3594de1ca0a03c0b455aa8958431174bb331956d5737b15"
+    }
+   ],
+   "characters_after": 43,
+   "moves_after": 6676,
+   "source": "wavu.wiki Cargo Move table, CC0-1.0",
+   "roster_note": "43 playable Dec 2026 (32 base + 11 DLC); Yujiro Hanma announced early 2027, not held"
+  },
+  "clip_maps": {
+   "location": "game/assets/anim/t8/clip-maps/",
+   "files": 8,
+   "fighters": [
+    "pantera",
+    "phantom",
+    "skull",
+    "burger",
+    "kinpo",
+    "demonio",
+    "diablo",
+    "scimitar"
+   ]
+  },
+  "community_pieces_gre_release": {
+   "repo": "mhvnsnt/game-reverse-engineering",
+   "release": "t8-community-pieces-v1",
+   "assets": 26,
+   "exports": [
+    "t8_KING_v2",
+    "t8_KING_DLC",
+    "t8_JIN",
+    "t8_BRYAN",
+    "t8_HEIHACHI",
+    "t8_SHAHEEN",
+    "t8_YOSHIMITSU"
+   ],
+   "also": [
+    "screw-6006.zip (24 exports incl Asuka)",
+    "tkdata-king-7506A.zip",
+    "name_keys.json 45716 entries",
+    "Polaris_TKDataLoader_0.802.zip"
+   ]
+  },
+  "kaiutzi21_xlsx": "teardown/community/tekken8/movesets/kaiutzi21/ (CC BY-NC 4.0)"
+ },
+ "tools_registry": [
+  {
+   "name": "TKMovesets2",
+   "version": "1.3.2",
+   "published": "2026-12-09",
+   "url": "https://github.com/Kiloutre/TKMovesets/releases",
+   "asset": "TKMovesets2.exe",
+   "bytes": 9603072,
+   "sha256": "3458d03832994a55c3612e3899fbb95edfa7f2d2637d4f3e6b893b7f620d3a8d",
+   "use": "T7+T8 moveset export/import/edit; export any/all movesets from game files (T7+T8), CLI --help, T7<->T8 conversion. Needs readable owned install / running game on Windows."
+  },
+  {
+   "name": "Polaris TKData Mod Loader",
+   "version": "v0.802",
+   "url": "https://github.com/umin135/Polaris_TKDataModLoader",
+   "use": "Injects modified tkdata.bin movesets at runtime (Polaris/Content/Binary/pak/tkdata.bin holds movesets/character list/customization)."
+  },
+  {
+   "name": "FModel",
+   "version": "nov-2026",
+   "url": "https://github.com/4sval/FModel/releases",
+   "use": "UE4/UE5 pak/IoStore browser/exporter (meshes, textures, JSON, AnimSequence->PSA). Encrypted paks need the game's AES-256 key."
+  },
+  {
+   "name": "UModel (UE Viewer) Tekken 8 build",
+   "url": "https://www.nexusmods.com/tekken8/mods/435",
+   "use": "Mesh extraction to glTF with weights (peek tutorial); custom UE 5.2 Polaris project for reimport."
+  },
+  {
+   "name": "peek6/Polaris-Project",
+   "url": "https://github.com/peek6/Polaris-Project/tree/mm_mi_tex",
+   "use": "Custom UE5.2 project for T8 mesh mod packaging (LogicMods, _P suffix)."
+  }
+ ],
+ "extraction_pipeline_runnable": [
+  "1. Readable owned install required first: Xbox install is encrypted/not readable on this VM; Steam copy not owned. No pirated download route. When a readable owned PC install exists (or owner provides extraction from his copy), continue:",
+  "2. Movesets/graph: TKMovesets2.exe --help -> export all movesets from game files (T8) OR load character in practice and export from memory; output .tkmvst per character; hash + manifest into GRE private, registry row in WH.",
+  "3. tkdata: copy Polaris/Content/Binary/pak/tkdata.bin from owned install; TKData loader/editor route for motbin/anmbin/mvl per character (King package anatomy already held as reference).",
+  "4. Meshes/arenas/textures: FModel point at Polaris/Content/Paks, UE5 version profile; if index encrypted, extract AES-256 key from own Shipping exe (AES key finder / memory dump route, quarrel/UE4-AES-Key-Extracting-Guide) and load into FModel - key value never committed to repo. Export character JSONs first (MI/skeleton paths), meshes via UModel glTF all-weights.",
+  "5. Animations: FModel AnimSequence export (PSA) / TKMovesets2 animation import-export; convert on Pantera-standard skeleton, 60Hz gate every clip (fps, frame continuity, quaternion norm, facing==velocity for locomotion), eye-check named-move reels before wiring.",
+  "6. Land: raw bytes GRE private only; WH gets derived graph/clips + manifest/sha256 + gate proof, PR merged main verified. DLC/pass characters only after owner confirms pass owned."
+ ],
+ "missing_exact": [
+  "readable T8 install (0)",
+  "character meshes/skeletons/weights (0)",
+  "animation clips (0)",
+  "arenas/stages (0)",
+  "Yujiro Hanma frame data (not released)"
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "base_sha256": "e4f2459f15da839d7c32b2eceff5ae2a7169ac3eb5e1609c13b803f9f39ffc77",
+ "rebuild_sha256": "ecc0634c1dc4f598b9dd673bee5688f38c2dd69ac3745e59246c3b3093d82cc2",
+ "rebuild_bytes": 35079360,
+ "skin_pos_identical_to_headfix": true,
+ "skull_head_weight_min": 1.0,
+ "skull_head_weight_min_headfix": 1.0,
+ "skull_weights_max_diff_vs_headfix": 0.0,
+ "skull_shoulder_leak_max": 0.0,
+ "weights_outside_jaw_max_diff": 0.0,
+ "jaw_weighted_verts_gt0.5": 2366,
+ "weight_sum_err": 1.471489667892456e-07,
+ "meshes": [
+  "OkashiiGyoza",
+  "GNM_TEETH_UPPER",
+  "GNM_TEETH_LOWER",
+  "GNM_GUMS_UPPER",
+  "GNM_GUMS_LOWER",
+  "GNM_TONGUE",
+  "GNM_MOUTH_SOCK",
+  "GNM_SOFT_PALATE",
+  "GNM_UVULA",
+  "GNM_PHARYNX",
+  "GNM_EYE_L",
+  "GNM_SOCKET_L",
+  "GNM_LID_L",
+  "GNM_EYE_R",
+  "GNM_SOCKET_R",
+  "GNM_LID_R",
+  "GNM_EYE_3",
+  "GNM_SOCKET_3",
+  "GNM_LID_3"
+ ],
+ "joints": 54,
+ "targetNames": [
+  "blink_L",
+  "blink_R",
+  "blink_3",
+  "jaw_open",
+  "AA",
+  "OH",
+  "OO",
+  "EE",
+  "MM",
+  "FV",
+  "smile",
+  "brow_raise",
+  "brow_furrow",
+  "nose_wrinkle",
+  "nostril_flare",
+  "cheek_raise",
+  "jawline_tense",
+  "squint",
+  "mouth_seal"
+ ],
+ "skin_tris": 284743,
+ "boundary_edges": 32055,
+ "nonmanifold_edges": 0,
+ "boundary_y_range": [
+  0.00041994749335572124,
+  1.7140157222747803
+ ],
+ "headfix_boundary_edges": 31966,
+ "aperture_boundary_delta": 89,
+ "weights_accessor_count": 3059,
+ "weights_expected_count": 3059,
+ "blink_L_peak_starts": [
+  0.6000000238418579,
+  2.5999999046325684,
+  4.599999904632568,
+  6.599999904632568
+ ],
+ "blink_R_peak_starts": [
+  0.6000000238418579,
+  2.5999999046325684,
+  4.599999904632568,
+  6.599999904632568
+ ],
+ "blink_3_peak_starts": [
+  1.0499999523162842,
+  5.050000190734863
+ ],
+ "lower_period_s": 2.0,
+ "third_period_s": 4.0,
+ "period_ratio": 2.0,
+ "third_delay_s": 0.45,
+ "blink_L_R_identical": true,
+ "GNM_TEETH_UPPER_bbox": {
+  "min": [
+   -0.0254,
+   1.5407,
+   -0.0275
+  ],
+  "max": [
+   0.0285,
+   1.5497,
+   0.0257
+  ],
+  "verts": 738
+ },
+ "GNM_EYE_3_bbox": {
+  "min": [
+   -0.0221,
+   1.624,
+   0.0349
+  ],
+  "max": [
+   0.0211,
+   1.655,
+   0.0665
+  ],
+  "verts": 771
+ },
+ "GNM_LID_3_bbox": {
+  "min": [
+   -0.0228,
+   1.6321,
+   0.0544
+  ],
+  "max": [
+   0.0215,
+   1.652,
+   0.068
+  ],
+  "verts": 2522
+ },
+ "GNM_LID_3_blink_travel_mm": 18.393746531826512,
+ "GNM_LID_3_closed_y_range": [
+  1.6317208837717772,
+  1.6492165585514158
+ ]
+}

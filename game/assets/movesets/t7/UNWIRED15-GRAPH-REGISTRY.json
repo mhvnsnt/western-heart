@@ -1,0 +1,1303 @@
+{
+ "format": "wh-t7-unwired15-graph-registry/1",
+ "date": "2026-12-22",
+ "base_main": "816a7769",
+ "correction": "Wave 7 said no graph base/clips held under game/assets/anim/t7/ - true for baked WH graph-clips. The decoded graph SOURCE for all 15 is held in private GRE mothead (owner Steam T7 tkdata), verified file-by-file with sha256 in this registry. Baked clips in WH: still 0/15. Wired distinct stays 36/50.",
+ "totals": {
+  "characters": 15,
+  "graph_moves": 33071,
+  "distinct_anim_refs": 20750,
+  "graph_clips_baked_in_wh": 9272,
+  "t7_moves_wired": 0,
+  "reachable_unique_clips": 9274,
+  "baked_characters": 15
+ },
+ "common_mask_arc": {
+  "bytes": 5049396,
+  "sha256": "b345560984dd8d87ba7d8896f2ab7a0f7d13d0ff4bcd710d3e164bb9d3c9f623"
+ },
+ "notes": [
+  "nsb/nsc/nsd rotsm.arc are byte-identical (same sha256) in GRE - verify throw-mask provenance during bake, do not assume per-character throw clips for leroy/fahkumram/lidia from that arc alone.",
+  "Raw motbin/arc bytes stay in private GRE, never in public western-heart (repo law). This registry carries hashes + decoded census only.",
+  "Bank split: 0x0000 common, 0x4000 rotsm/throw, 0x8000 main character bank (anim_id-0x8000 lookup)."
+ ],
+ "characters": {
+  "claudio": {
+   "t7_code": "ita",
+   "identity_file_stated": {
+    "character_name": "[CLAUDIO]",
+    "fighter_field": "claudio",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "itamot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2109,
+   "named_graph_moves": 2109,
+   "distinct_anim_refs": 1306,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 255,
+    "0x8000": 918,
+    "0x0": 133
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1528,
+    "0x4000": 448,
+    "0x0": 133
+   },
+   "counts": {
+    "reactions": 239,
+    "requirements": 2829,
+    "hit_conditions": 516,
+    "projectiles": 8,
+    "pushbacks": 278,
+    "pushback_extradata": 2200,
+    "cancels": 9641,
+    "group_cancels": 3384,
+    "cancel_extradata": 60,
+    "extra_move_properties": 7501,
+    "move_start_props": 0,
+    "move_end_props": 546,
+    "moves": 2109,
+    "voiceclips": 1167,
+    "input_sequences": 248,
+    "inputs": 1183,
+    "parry_related": 12193,
+    "camera_data": 134,
+    "throw_cameras": 22
+   },
+   "files_sha256_manifest": {
+    "json/itamot.json": {
+     "bytes": 5942812,
+     "sha256": "6a055a8baeaf2d8368a24a73d3cce9ec9857467b5bca08a30ee9b51bff7e45db"
+    },
+    "bin/itamot.bin": {
+     "bytes": 2425952,
+     "sha256": "1246a15bd3ec3ff79cadd8cb5521d66081334e8101637963fa7afbabb5ae5da5"
+    },
+    "mask/itarotsm.arc": {
+     "bytes": 5249472,
+     "sha256": "a3330ce27f10d82967e86c8f48eb5e7f0455a3e50ab3ece0ba74249a96c97453"
+    },
+    "movelist/ita.mvl": {
+     "bytes": 90892,
+     "sha256": "e8898193b633e8c461c6311abb64c814eac67e2eb08c1c2439315950b099c450"
+    },
+    "nua/ita.nhb": {
+     "bytes": 8376,
+     "sha256": "b38522e88a0aad3fd5853b0814c108eabe230397271a090910a651ea3fdc6c35"
+    },
+    "nua/ita.vbn": {
+     "bytes": 19852,
+     "sha256": "37ebcb13e7112dfb8fb71b702f4bfa0eed212f8036cbc84899c0df946db94300"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-claudio-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 564,
+   "reachable_unique_clips": 564,
+   "baked_base_dir": "game/assets/anim/t7/ita/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "devil-jin": {
+   "t7_code": "dvj",
+   "identity_file_stated": {
+    "character_name": "[DEVIL_JIN]",
+    "fighter_field": "deviljin",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "dvjmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2222,
+   "named_graph_moves": 2222,
+   "distinct_anim_refs": 1404,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 371,
+    "0x8000": 920,
+    "0x0": 113
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1542,
+    "0x4000": 567,
+    "0x0": 113
+   },
+   "counts": {
+    "reactions": 294,
+    "requirements": 2849,
+    "hit_conditions": 630,
+    "projectiles": 7,
+    "pushbacks": 279,
+    "pushback_extradata": 2196,
+    "cancels": 10334,
+    "group_cancels": 3704,
+    "cancel_extradata": 59,
+    "extra_move_properties": 8110,
+    "move_start_props": 0,
+    "move_end_props": 534,
+    "moves": 2222,
+    "voiceclips": 1328,
+    "input_sequences": 245,
+    "inputs": 1176,
+    "parry_related": 12193,
+    "camera_data": 189,
+    "throw_cameras": 32
+   },
+   "files_sha256_manifest": {
+    "json/dvjmot.json": {
+     "bytes": 6358077,
+     "sha256": "9a2b71e187c5b8cb80fb0edd2824452f5f1b6871fc10095a4a98e7b60040900d"
+    },
+    "bin/dvjmot.bin": {
+     "bytes": 2426688,
+     "sha256": "2bbba7a93d83f11b2dbe39a354b881e1dcdc12dc4df5913e87eb7e9fcead2dfc"
+    },
+    "mask/dvjrotsm.arc": {
+     "bytes": 5439952,
+     "sha256": "09e90df840c6155704196eeb708324cad17f0c3d2b02812ccbc6345e6ef15ba8"
+    },
+    "movelist/dvj.mvl": {
+     "bytes": 107388,
+     "sha256": "a1db6fa8e59f13ba934b4b86aa6f624009c5c8d10ae330a0cc176a02f6f73f14"
+    },
+    "nua/dvj.nhb": {
+     "bytes": 8376,
+     "sha256": "d582de0e2662c95057ce61778d43f2991ec670707e05acce543f76406d846516"
+    },
+    "nua/dvj.vbn": {
+     "bytes": 20972,
+     "sha256": "f10875a7af5a42d2ca754b5e771e01b816377d21a13d1a84fc9890e8dea22140"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-devil-jin-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 638,
+   "reachable_unique_clips": 638,
+   "baked_base_dir": "game/assets/anim/t7/dvj/",
+   "throw_pairs": 9,
+   "throw_contacts_with_frames": 9
+  },
+  "eliza": {
+   "t7_code": "elz",
+   "identity_file_stated": {
+    "character_name": "[Vampire]",
+    "fighter_field": "eliza",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "elzmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2076,
+   "named_graph_moves": 2076,
+   "distinct_anim_refs": 1309,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 294,
+    "0x8000": 893,
+    "0x0": 122
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1486,
+    "0x4000": 468,
+    "0x0": 122
+   },
+   "counts": {
+    "reactions": 229,
+    "requirements": 2977,
+    "hit_conditions": 462,
+    "projectiles": 13,
+    "pushbacks": 293,
+    "pushback_extradata": 2316,
+    "cancels": 11263,
+    "group_cancels": 1446,
+    "cancel_extradata": 62,
+    "extra_move_properties": 9782,
+    "move_start_props": 0,
+    "move_end_props": 531,
+    "moves": 2076,
+    "voiceclips": 1023,
+    "input_sequences": 295,
+    "inputs": 1373,
+    "parry_related": 12193,
+    "camera_data": 157,
+    "throw_cameras": 33
+   },
+   "files_sha256_manifest": {
+    "json/elzmot.json": {
+     "bytes": 6353238,
+     "sha256": "1b0f5f3d683e0763161608c5119e467b1f48ddbdb0b727ec2f5b9f6864680a8a"
+    },
+    "bin/elzmot.bin": {
+     "bytes": 2436004,
+     "sha256": "c8e9a3a2c7dea4132b28212ef71daf0476aa9692acc6a351720025682965b904"
+    },
+    "mask/elzrotsm.arc": {
+     "bytes": 5583152,
+     "sha256": "616c26f489c59ea035ebb71e2dac110def2eeea0c8c4a5c10f89825546c9fb4a"
+    },
+    "movelist/elz.mvl": {
+     "bytes": 115156,
+     "sha256": "70d46613bee197e28496ece8c21fe40c361669391076758a1ee48ded26011642"
+    },
+    "nua/elz.nhb": {
+     "bytes": 8376,
+     "sha256": "cd3e97745347f3cf0e1f270ceec855c8c2fc4d150671202c1de1217db921a4ba"
+    },
+    "nua/elz.vbn": {
+     "bytes": 20076,
+     "sha256": "a3d1ad93f35786330fe567af22fb45ccb475d04b4df65425fb9b18d0cfbff5ce"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-eliza-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 543,
+   "reachable_unique_clips": 543,
+   "baked_base_dir": "game/assets/anim/t7/elz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "fahkumram": {
+   "t7_code": "nsc",
+   "identity_file_stated": {
+    "character_name": "[NSC]",
+    "fighter_field": "nsc",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "nscmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2089,
+   "named_graph_moves": 2089,
+   "distinct_anim_refs": 1375,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 126,
+    "0x8000": 914,
+    "0x0": 335
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1508,
+    "0x4000": 246,
+    "0x0": 335
+   },
+   "counts": {
+    "reactions": 252,
+    "requirements": 3097,
+    "hit_conditions": 528,
+    "projectiles": 7,
+    "pushbacks": 281,
+    "pushback_extradata": 2224,
+    "cancels": 9757,
+    "group_cancels": 3295,
+    "cancel_extradata": 59,
+    "extra_move_properties": 7450,
+    "move_start_props": 0,
+    "move_end_props": 536,
+    "moves": 2089,
+    "voiceclips": 1187,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 153,
+    "throw_cameras": 27
+   },
+   "files_sha256_manifest": {
+    "json/nscmot.json": {
+     "bytes": 5968000,
+     "sha256": "c99001edc54849ee88964c8cd2e4bacf1a3e6458d5dc9734f9e6971cdb207408"
+    },
+    "bin/nscmot.bin": {
+     "bytes": 4618340,
+     "sha256": "89ddb3100d1aab0581e65576171b899ff49071e927ff2a0dee245455020b52c1"
+    },
+    "mask/nscrotsm.arc": {
+     "bytes": 3891648,
+     "sha256": "5a8c0f0871a17b0571ae68d3d23d2f07e778703b2649610a8f8f96eceb819800"
+    },
+    "movelist/nsc.mvl": {
+     "bytes": 116936,
+     "sha256": "74cf6845ff088b4a11d0e7d21b65027297008430a91663c545982381d40e48af"
+    },
+    "nua/nsc.nhb": {
+     "bytes": 8376,
+     "sha256": "14ee798162611252d848835622e51943443e5f0b166cba76011b0aaf21022478"
+    },
+    "nua/nsc.vbn": {
+     "bytes": 19852,
+     "sha256": "3c9122a76d28b7eff7b3c629303658cd06353f21e69496cb1ff9fda72cbd96fd"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-fahkumram-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 623,
+   "reachable_unique_clips": 623,
+   "baked_base_dir": "game/assets/anim/t7/nsc/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
+  },
+  "feng": {
+   "t7_code": "fen",
+   "identity_file_stated": {
+    "character_name": "[FENG]",
+    "fighter_field": "birodo",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "fenmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2293,
+   "named_graph_moves": 2293,
+   "distinct_anim_refs": 1378,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 331,
+    "0x8000": 918,
+    "0x0": 129
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1607,
+    "0x4000": 557,
+    "0x0": 129
+   },
+   "counts": {
+    "reactions": 305,
+    "requirements": 3103,
+    "hit_conditions": 599,
+    "projectiles": 7,
+    "pushbacks": 283,
+    "pushback_extradata": 2240,
+    "cancels": 10534,
+    "group_cancels": 3303,
+    "cancel_extradata": 63,
+    "extra_move_properties": 8291,
+    "move_start_props": 0,
+    "move_end_props": 531,
+    "moves": 2293,
+    "voiceclips": 1332,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 183,
+    "throw_cameras": 30
+   },
+   "files_sha256_manifest": {
+    "json/fenmot.json": {
+     "bytes": 6467806,
+     "sha256": "b02d72e8b72853cfe60c5e5c293961a2d0d9c6da7de5c7809c38281ffe2859cf"
+    },
+    "bin/fenmot.bin": {
+     "bytes": 2506592,
+     "sha256": "27dc10cd897796bcc109a8bc5d91d5a29a36068cef9c99a2e081eb0dc300836b"
+    },
+    "mask/fenrotsm.arc": {
+     "bytes": 5073568,
+     "sha256": "dfe54a7f9d77f9ee22f39cfc808969229ca8bfb07c350e7df4d75b8c4646e021"
+    },
+    "movelist/fen.mvl": {
+     "bytes": 111416,
+     "sha256": "e09a37eb5892aba22b60fd0508dddff9e388f43033c552dcbc93fd036bf9a77c"
+    },
+    "nua/fen.nhb": {
+     "bytes": 8376,
+     "sha256": "465c9a3ec9102e90cb262925b716565d4abb69a9dce864cf960957fea6c4cbac"
+    },
+    "nua/fen.vbn": {
+     "bytes": 19852,
+     "sha256": "8bf702f46ab8131c2c717622464ce22024b3b891324d836f53d88b906472a216"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-feng-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - do not invent; feng/birodo and marduk/jotei appear as fighter_field in the GRE converter metadata and as no-file pattern claims in INDEX, pattern still owner-owed",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 629,
+   "reachable_unique_clips": 629,
+   "baked_base_dir": "game/assets/anim/t7/fen/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
+  },
+  "geese": {
+   "t7_code": "mry",
+   "identity_file_stated": {
+    "character_name": "[Geese_Howard]",
+    "fighter_field": "geese",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "mrymot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2081,
+   "named_graph_moves": 2081,
+   "distinct_anim_refs": 1283,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 278,
+    "0x8000": 889,
+    "0x0": 116
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1464,
+    "0x4000": 501,
+    "0x0": 116
+   },
+   "counts": {
+    "reactions": 232,
+    "requirements": 8123,
+    "hit_conditions": 487,
+    "projectiles": 24,
+    "pushbacks": 296,
+    "pushback_extradata": 2344,
+    "cancels": 12567,
+    "group_cancels": 1475,
+    "cancel_extradata": 60,
+    "extra_move_properties": 9015,
+    "move_start_props": 0,
+    "move_end_props": 644,
+    "moves": 2081,
+    "voiceclips": 1135,
+    "input_sequences": 302,
+    "inputs": 1429,
+    "parry_related": 12193,
+    "camera_data": 142,
+    "throw_cameras": 25
+   },
+   "files_sha256_manifest": {
+    "json/mrymot.json": {
+     "bytes": 6899741,
+     "sha256": "fd2a204fde99b3eb2bb87a4da3119d7ac609ac45a25974ecf1b31f3b37ec6e00"
+    },
+    "bin/mrymot.bin": {
+     "bytes": 2512964,
+     "sha256": "b45c0e8bf11799be0e86870bee030488d3d18def86bb682b199113b6e763dcdd"
+    },
+    "mask/mryrotsm.arc": {
+     "bytes": 6082512,
+     "sha256": "3dcd26747a6d9b45678e9f6e69e83c4c3f1d64ee60ce1cbeb97be4169c3cfea6"
+    },
+    "movelist/mry.mvl": {
+     "bytes": 111344,
+     "sha256": "73447b0cbb7562f22623a85cfaa169d1313c25b0456ca2f10b6e4acef17d9280"
+    },
+    "nua/mry.nhb": {
+     "bytes": 8376,
+     "sha256": "ea580f9d98482d3c59c0ea4c1f13420404a4223e0a3259e64a8531df0143cbf8"
+    },
+    "nua/mry.vbn": {
+     "bytes": 19852,
+     "sha256": "226389f80794e3e838c3ce76335403dbbc6d2626fa2a58e890222b523f1a7687"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-geese-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 527,
+   "reachable_unique_clips": 527,
+   "baked_base_dir": "game/assets/anim/t7/mry/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "gigas": {
+   "t7_code": "crz",
+   "identity_file_stated": {
+    "character_name": "[Gigas]",
+    "fighter_field": "gigas",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "crzmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2109,
+   "named_graph_moves": 2109,
+   "distinct_anim_refs": 1301,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 268,
+    "0x8000": 914,
+    "0x0": 119
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1537,
+    "0x4000": 453,
+    "0x0": 119
+   },
+   "counts": {
+    "reactions": 231,
+    "requirements": 2988,
+    "hit_conditions": 528,
+    "projectiles": 7,
+    "pushbacks": 280,
+    "pushback_extradata": 2216,
+    "cancels": 10088,
+    "group_cancels": 3289,
+    "cancel_extradata": 59,
+    "extra_move_properties": 7553,
+    "move_start_props": 0,
+    "move_end_props": 535,
+    "moves": 2109,
+    "voiceclips": 1171,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 144,
+    "throw_cameras": 24
+   },
+   "files_sha256_manifest": {
+    "json/crzmot.json": {
+     "bytes": 6070394,
+     "sha256": "8d11dfd47b154823b7b6337454d9864a534bfe61f47249005560fe4ff28d7c4a"
+    },
+    "bin/crzmot.bin": {
+     "bytes": 2281176,
+     "sha256": "32ba2312e1c3204f5690f8fe63085df76d5c98fead756818fe721ec4db2e180c"
+    },
+    "mask/crzrotsm.arc": {
+     "bytes": 5126784,
+     "sha256": "305c11d76111a22a02e44d4c074a29dce75b473213a62e4fe846731c0b125137"
+    },
+    "movelist/crz.mvl": {
+     "bytes": 96056,
+     "sha256": "db4ea43b0d8264daae5d7dbfe178e0b3fbcbf4374b69bb6cd81a53105d6b642e"
+    },
+    "nua/crz.nhb": {
+     "bytes": 8376,
+     "sha256": "34ca2e24efd47b4dd9daadc025b40e06df5dba3f2e72c4eb3fbaa41d5e820ad9"
+    },
+    "nua/crz.vbn": {
+     "bytes": 19852,
+     "sha256": "3f4842e0f189d49151e5c54abb242ff385803adf4cd23ce39886d0734def7dac"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-gigas-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 565,
+   "reachable_unique_clips": 565,
+   "baked_base_dir": "game/assets/anim/t7/crz/",
+   "throw_pairs": 7,
+   "throw_contacts_with_frames": 7
+  },
+  "kazumi": {
+   "t7_code": "kzm",
+   "identity_file_stated": {
+    "character_name": "[KAZUMI]",
+    "fighter_field": "kazumi",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "kzmmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2226,
+   "named_graph_moves": 2226,
+   "distinct_anim_refs": 1455,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 377,
+    "0x8000": 911,
+    "0x0": 167
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1506,
+    "0x4000": 553,
+    "0x0": 167
+   },
+   "counts": {
+    "reactions": 252,
+    "requirements": 2960,
+    "hit_conditions": 518,
+    "projectiles": 19,
+    "pushbacks": 279,
+    "pushback_extradata": 2214,
+    "cancels": 10599,
+    "group_cancels": 3295,
+    "cancel_extradata": 60,
+    "extra_move_properties": 8586,
+    "move_start_props": 0,
+    "move_end_props": 546,
+    "moves": 2226,
+    "voiceclips": 1122,
+    "input_sequences": 244,
+    "inputs": 1170,
+    "parry_related": 12193,
+    "camera_data": 149,
+    "throw_cameras": 27
+   },
+   "files_sha256_manifest": {
+    "json/kzmmot.json": {
+     "bytes": 6394458,
+     "sha256": "a405742de6da9269f2ebc41bcffc11f0bc5003e709b3d990d5784d09c25a4554"
+    },
+    "bin/kzmmot.bin": {
+     "bytes": 6001732,
+     "sha256": "f957c07d275c45e677735965630529a4bf2b378d402042f3166ee7d2e77a9d77"
+    },
+    "mask/kzmrotsm.arc": {
+     "bytes": 12929264,
+     "sha256": "e6f4e63cbc4813ae6fb27315faaeddbdccb4b39439b30bcf2a7e5a0a9be5a906"
+    },
+    "movelist/kzm.mvl": {
+     "bytes": 94828,
+     "sha256": "072df9f686c2b5be9bd9f1aa18fa1e9d7978a46e5f68373094d80e9991b579ac"
+    },
+    "nua/kzm.nhb": {
+     "bytes": 8376,
+     "sha256": "55dd20dea77b11eae663e2887a7a73ed922e9413162ee3652cac8cb9624e9a78"
+    },
+    "nua/kzm.vbn": {
+     "bytes": 20188,
+     "sha256": "c010c20f76d890a221dcca91279efa9227414df4635c8d371ae1bae510b12a49"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-kazumi-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 584,
+   "reachable_unique_clips": 585,
+   "baked_base_dir": "game/assets/anim/t7/kzm/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "kazuya": {
+   "t7_code": "kaz",
+   "identity_file_stated": {
+    "character_name": "[KAZUYA]",
+    "fighter_field": "kazuya",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "kazmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2333,
+   "named_graph_moves": 2333,
+   "distinct_anim_refs": 1378,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 341,
+    "0x8000": 926,
+    "0x0": 111
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1595,
+    "0x4000": 627,
+    "0x0": 111
+   },
+   "counts": {
+    "reactions": 274,
+    "requirements": 4834,
+    "hit_conditions": 652,
+    "projectiles": 8,
+    "pushbacks": 288,
+    "pushback_extradata": 2268,
+    "cancels": 12002,
+    "group_cancels": 3681,
+    "cancel_extradata": 63,
+    "extra_move_properties": 9426,
+    "move_start_props": 0,
+    "move_end_props": 677,
+    "moves": 2333,
+    "voiceclips": 1464,
+    "input_sequences": 244,
+    "inputs": 1171,
+    "parry_related": 12193,
+    "camera_data": 198,
+    "throw_cameras": 37
+   },
+   "files_sha256_manifest": {
+    "json/kazmot.json": {
+     "bytes": 7067110,
+     "sha256": "64fe25ccbe093775bab26b9755660590d655a4d95849da4c2d9c495e06870c1f"
+    },
+    "bin/kazmot.bin": {
+     "bytes": 2574940,
+     "sha256": "ac1cc0ca50e7f92fb81f7e3ea2098d994149bad3dc769d64a9b71485c5b13351"
+    },
+    "mask/kazrotsm.arc": {
+     "bytes": 7224304,
+     "sha256": "9ae6f7a224e7db067dbf5332e83539bf537fa49088a6286e88b3d4c89ee79dff"
+    },
+    "movelist/kaz.mvl": {
+     "bytes": 105212,
+     "sha256": "c722f98f67538cd38e1937dde5cf59526eb4702585460ce726804649b75e76f0"
+    },
+    "nua/kaz.nhb": {
+     "bytes": 8376,
+     "sha256": "f438416a629460b693d9fde3692f503e52f19c95770105b1c5589665ce6ec16b"
+    },
+    "nua/kaz.vbn": {
+     "bytes": 22092,
+     "sha256": "22b5a0649507e23670ce076643eab1e5b82105d16245128c37ad76cba8c0e4a5"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-kazuya-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 626,
+   "reachable_unique_clips": 626,
+   "baked_base_dir": "game/assets/anim/t7/kaz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "kunimitsu": {
+   "t7_code": "knm",
+   "identity_file_stated": {
+    "character_name": "[Kunimitsu]",
+    "fighter_field": "kunimitsu",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "knmmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2309,
+   "named_graph_moves": 2309,
+   "distinct_anim_refs": 1512,
+   "distinct_anim_refs_by_bank": {
+    "0x0": 437,
+    "0x4000": 179,
+    "0x8000": 896
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1573,
+    "0x0": 437,
+    "0x4000": 299
+   },
+   "counts": {
+    "reactions": 298,
+    "requirements": 3211,
+    "hit_conditions": 634,
+    "projectiles": 7,
+    "pushbacks": 278,
+    "pushback_extradata": 2200,
+    "cancels": 10975,
+    "group_cancels": 3357,
+    "cancel_extradata": 69,
+    "extra_move_properties": 10278,
+    "move_start_props": 0,
+    "move_end_props": 568,
+    "moves": 2309,
+    "voiceclips": 1331,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 156,
+    "throw_cameras": 29
+   },
+   "files_sha256_manifest": {
+    "json/knmmot.json": {
+     "bytes": 6709712,
+     "sha256": "ee15c861193674904ffeffb94837c7558857be1c7ddd0abd8b65ca990f330a9f"
+    },
+    "bin/knmmot.bin": {
+     "bytes": 7416084,
+     "sha256": "c50a9e225060b2e64bba9cbd20e5b23c73c7a91d554ac3b2b614e512ae2a0aa0"
+    },
+    "mask/knmrotsm.arc": {
+     "bytes": 4593392,
+     "sha256": "b68b33b73c335ae55119e4f4b326c5b9e7587cbab50e28b06debde62625e1409"
+    },
+    "movelist/knm.mvl": {
+     "bytes": 149908,
+     "sha256": "c76964f55b8af3fbc3586c88cb3cd7edfd35496d6955bfd072d8af28e0dfd046"
+    },
+    "nua/knm.nhb": {
+     "bytes": 8376,
+     "sha256": "bf9785dbdc7c089ce92a2eca85f8b9b2c7a3754f227b613e89d69c4ff74ede1f"
+    },
+    "nua/knm.vbn": {
+     "bytes": 21644,
+     "sha256": "75a5f6abb0addd39ec238c2f4ba2bc1be03471d871381edee028f78efe45f6ba"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-kunimitsu-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 730,
+   "reachable_unique_clips": 731,
+   "baked_base_dir": "game/assets/anim/t7/knm/",
+   "throw_pairs": 8,
+   "throw_contacts_with_frames": 7
+  },
+  "leo": {
+   "t7_code": "leo",
+   "identity_file_stated": {
+    "character_name": "[Eleonor]",
+    "fighter_field": "eleonor",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "leomot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2258,
+   "named_graph_moves": 2258,
+   "distinct_anim_refs": 1379,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 332,
+    "0x8000": 920,
+    "0x0": 127
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1598,
+    "0x4000": 533,
+    "0x0": 127
+   },
+   "counts": {
+    "reactions": 284,
+    "requirements": 2960,
+    "hit_conditions": 586,
+    "projectiles": 7,
+    "pushbacks": 279,
+    "pushback_extradata": 2216,
+    "cancels": 10646,
+    "group_cancels": 3406,
+    "cancel_extradata": 58,
+    "extra_move_properties": 8117,
+    "move_start_props": 0,
+    "move_end_props": 535,
+    "moves": 2258,
+    "voiceclips": 1451,
+    "input_sequences": 245,
+    "inputs": 1173,
+    "parry_related": 12193,
+    "camera_data": 156,
+    "throw_cameras": 30
+   },
+   "files_sha256_manifest": {
+    "json/leomot.json": {
+     "bytes": 6452715,
+     "sha256": "5c57a32df82a6ad376fe41c4e30486ae055638dac6f78691cd5b703a29294e02"
+    },
+    "bin/leomot.bin": {
+     "bytes": 2491656,
+     "sha256": "29cc5cebf9f449bdaee1d9f45e619c9da2a97ac21df7c5457d313a9617b0a8c9"
+    },
+    "mask/leorotsm.arc": {
+     "bytes": 5168144,
+     "sha256": "0f96c8f855f9dae3af6b8be73cdaacd5467746831b97a87f00fb104b8d7a1cc1"
+    },
+    "movelist/leo.mvl": {
+     "bytes": 111100,
+     "sha256": "d29bf71697b2ba6f595c1b95a17d6236f38cdd72ec8b492d4680225cfcf9f119"
+    },
+    "nua/leo.nhb": {
+     "bytes": 8376,
+     "sha256": "f0bb33114b4278bb862d4c2088d3272cef31f7978a6ed5879dc8773928cbfca9"
+    },
+    "nua/leo.vbn": {
+     "bytes": 20076,
+     "sha256": "219198d1a33a66a53ff2d5fc7aa6973ede821e75d845c2bd1a9915ff1e7fb394"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-leo-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 634,
+   "reachable_unique_clips": 634,
+   "baked_base_dir": "game/assets/anim/t7/leo/",
+   "throw_pairs": 5,
+   "throw_contacts_with_frames": 5
+  },
+  "leroy": {
+   "t7_code": "nsb",
+   "identity_file_stated": {
+    "character_name": "[NSB]",
+    "fighter_field": "nsb",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "nsbmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2230,
+   "named_graph_moves": 2230,
+   "distinct_anim_refs": 1448,
+   "distinct_anim_refs_by_bank": {
+    "0x0": 423,
+    "0x4000": 119,
+    "0x8000": 906
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1574,
+    "0x0": 423,
+    "0x4000": 233
+   },
+   "counts": {
+    "reactions": 283,
+    "requirements": 4901,
+    "hit_conditions": 564,
+    "projectiles": 9,
+    "pushbacks": 276,
+    "pushback_extradata": 2184,
+    "cancels": 21096,
+    "group_cancels": 3291,
+    "cancel_extradata": 64,
+    "extra_move_properties": 8522,
+    "move_start_props": 0,
+    "move_end_props": 577,
+    "moves": 2230,
+    "voiceclips": 1354,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 154,
+    "throw_cameras": 27
+   },
+   "files_sha256_manifest": {
+    "json/nsbmot.json": {
+     "bytes": 9587823,
+     "sha256": "4e932b527554a00bb14e12997578786cd7ebc13aa067ce1d4a8675a9be5ed25c"
+    },
+    "bin/nsbmot.bin": {
+     "bytes": 5535600,
+     "sha256": "061f874ffaa18c211694fa2973cb781abefb4248c76744f3e52150e562265682"
+    },
+    "mask/nsbrotsm.arc": {
+     "bytes": 3891648,
+     "sha256": "5a8c0f0871a17b0571ae68d3d23d2f07e778703b2649610a8f8f96eceb819800"
+    },
+    "movelist/nsb.mvl": {
+     "bytes": 101872,
+     "sha256": "62eca88344e42a6098e0b97f4a42f030b08341726003807fc41959f5ec0a71c1"
+    },
+    "nua/nsb.nhb": {
+     "bytes": 8376,
+     "sha256": "74ea66024a0f2090355315cbd4ce2afb7057995777c9dae5ecb5add043870924"
+    },
+    "nua/nsb.vbn": {
+     "bytes": 20748,
+     "sha256": "8d445cc828f168412ebea1656a69d99798b4f4b14ecb2cbabd836eb6d6a7eaaf"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-leroy-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 694,
+   "reachable_unique_clips": 694,
+   "baked_base_dir": "game/assets/anim/t7/nsb/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "lidia": {
+   "t7_code": "nsd",
+   "identity_file_stated": {
+    "character_name": "[LIDIA]",
+    "fighter_field": "lidia",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "nsdmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2272,
+   "named_graph_moves": 2272,
+   "distinct_anim_refs": 1415,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 133,
+    "0x8000": 907,
+    "0x0": 375
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1632,
+    "0x4000": 265,
+    "0x0": 375
+   },
+   "counts": {
+    "reactions": 290,
+    "requirements": 2782,
+    "hit_conditions": 606,
+    "projectiles": 7,
+    "pushbacks": 281,
+    "pushback_extradata": 2238,
+    "cancels": 10195,
+    "group_cancels": 3281,
+    "cancel_extradata": 63,
+    "extra_move_properties": 8373,
+    "move_start_props": 0,
+    "move_end_props": 526,
+    "moves": 2272,
+    "voiceclips": 1400,
+    "input_sequences": 250,
+    "inputs": 1190,
+    "parry_related": 12193,
+    "camera_data": 150,
+    "throw_cameras": 27
+   },
+   "files_sha256_manifest": {
+    "json/nsdmot.json": {
+     "bytes": 6328722,
+     "sha256": "e07816ea24f4d0ba49dad1e5c7c1de7f7a51853759b1b9c711429fa971c5ae41"
+    },
+    "bin/nsdmot.bin": {
+     "bytes": 4759036,
+     "sha256": "f2f4f09c36b1271d5a139d11f3cbfe7e2ad813610e71fdf6aa82108df1b74431"
+    },
+    "mask/nsdrotsm.arc": {
+     "bytes": 3891648,
+     "sha256": "5a8c0f0871a17b0571ae68d3d23d2f07e778703b2649610a8f8f96eceb819800"
+    },
+    "movelist/nsd.mvl": {
+     "bytes": 127356,
+     "sha256": "28b2ee0a69c8da7f35b6059b11b817bb295cc335e098e32de3d1a41088bac842"
+    },
+    "nua/nsd.nhb": {
+     "bytes": 8376,
+     "sha256": "93828a33349837c25403401614e9ced11ba14b0faf98d17950f0e3e30f1115c5"
+    },
+    "nua/nsd.vbn": {
+     "bytes": 20076,
+     "sha256": "9311a74d9293beace79e33ec1b229b9b8196759e5a7d880c9ac9666feabf6dad"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-lidia-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 671,
+   "reachable_unique_clips": 671,
+   "baked_base_dir": "game/assets/anim/t7/nsd/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  },
+  "marduk": {
+   "t7_code": "mar",
+   "identity_file_stated": {
+    "character_name": "[MARDUK]",
+    "fighter_field": "jotei",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "marmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2365,
+   "named_graph_moves": 2365,
+   "distinct_anim_refs": 1491,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 354,
+    "0x8000": 915,
+    "0x0": 222
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1566,
+    "0x4000": 577,
+    "0x0": 222
+   },
+   "counts": {
+    "reactions": 318,
+    "requirements": 3138,
+    "hit_conditions": 685,
+    "projectiles": 7,
+    "pushbacks": 282,
+    "pushback_extradata": 2232,
+    "cancels": 11034,
+    "group_cancels": 3518,
+    "cancel_extradata": 61,
+    "extra_move_properties": 8883,
+    "move_start_props": 0,
+    "move_end_props": 524,
+    "moves": 2365,
+    "voiceclips": 1211,
+    "input_sequences": 250,
+    "inputs": 1193,
+    "parry_related": 12193,
+    "camera_data": 188,
+    "throw_cameras": 43
+   },
+   "files_sha256_manifest": {
+    "json/marmot.json": {
+     "bytes": 6739429,
+     "sha256": "46997af55053624d6b3fd3350805be71318e459ffce89330ac722ad22a477a7f"
+    },
+    "bin/marmot.bin": {
+     "bytes": 3625984,
+     "sha256": "0aafc59ab510634ce95f86dc09d40010cacafea5ef969a108fe77fc71fc090e5"
+    },
+    "mask/marrotsm.arc": {
+     "bytes": 5083696,
+     "sha256": "bccb1a390ab6750cf4530dd8a1980bba3258f61dd6b9232cbe258389cd0440b5"
+    },
+    "movelist/mar.mvl": {
+     "bytes": 145424,
+     "sha256": "88ed6298e046fbe73f266f1b843b8260ceaeeb2cd48ade5b103b81e151a95c92"
+    },
+    "nua/mar.nhb": {
+     "bytes": 8376,
+     "sha256": "a042276ad365a4bb700d5d8efebb51df4af3a5080bc0e9dbd0c2e87463e76f52"
+    },
+    "nua/mar.vbn": {
+     "bytes": 19852,
+     "sha256": "35b9837e152448939d2a68117b13a31e2928700e319a28e6f2c5346906299cba"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-marduk-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - do not invent; feng/birodo and marduk/jotei appear as fighter_field in the GRE converter metadata and as no-file pattern claims in INDEX, pattern still owner-owed",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 671,
+   "reachable_unique_clips": 671,
+   "baked_base_dir": "game/assets/anim/t7/mar/",
+   "throw_pairs": 15,
+   "throw_contacts_with_frames": 15
+  },
+  "noctis": {
+   "t7_code": "mrz",
+   "identity_file_stated": {
+    "character_name": "[Noctis]",
+    "fighter_field": "noctis",
+    "source": "TEKKEN 7 tkdata.bin mothead/bin (owner Steam copy)",
+    "file": "mrzmot.bin"
+   },
+   "graph_source_held_decoded": true,
+   "graph_source_location": "mhvnsnt/game-reverse-engineering (private) teardown/tekken7-steam/tkdata/mothead/{json,bin,mask,movelist,nua}/",
+   "graph_moves": 2099,
+   "named_graph_moves": 2099,
+   "distinct_anim_refs": 1316,
+   "distinct_anim_refs_by_bank": {
+    "0x4000": 283,
+    "0x8000": 901,
+    "0x0": 132
+   },
+   "anim_refs_by_bank_all_moves": {
+    "0x8000": 1484,
+    "0x4000": 483,
+    "0x0": 132
+   },
+   "counts": {
+    "reactions": 234,
+    "requirements": 3225,
+    "hit_conditions": 484,
+    "projectiles": 7,
+    "pushbacks": 282,
+    "pushback_extradata": 2232,
+    "cancels": 9618,
+    "group_cancels": 1539,
+    "cancel_extradata": 68,
+    "extra_move_properties": 9570,
+    "move_start_props": 0,
+    "move_end_props": 627,
+    "moves": 2099,
+    "voiceclips": 1051,
+    "input_sequences": 243,
+    "inputs": 1166,
+    "parry_related": 12193,
+    "camera_data": 156,
+    "throw_cameras": 31
+   },
+   "files_sha256_manifest": {
+    "json/mrzmot.json": {
+     "bytes": 5883791,
+     "sha256": "ccdf885455fa22ee117abf6e20683e20ff05c7579e513373cce0eb6d17061f4e"
+    },
+    "bin/mrzmot.bin": {
+     "bytes": 2405500,
+     "sha256": "5d6dd46375624e862ec12d7d3e349f85464418b6f3ba7f06d9b722600e5e68ef"
+    },
+    "mask/mrzrotsm.arc": {
+     "bytes": 8118832,
+     "sha256": "dcc36df71830b0b3819d28358de50769434a21bb2d24d9e7deaa7979451b92db"
+    },
+    "movelist/mrz.mvl": {
+     "bytes": 97616,
+     "sha256": "cf09de79d95041fd388d7f636ccc50c2e25e119bd32be447756992b8cc80f364"
+    },
+    "nua/mrz.nhb": {
+     "bytes": 8376,
+     "sha256": "0ad5478de66f1d264ccf35495ed9272c329691eef44154776a2ef414319979c3"
+    },
+    "nua/mrz.vbn": {
+     "bytes": 21420,
+     "sha256": "bb437b5549bae5b347290ac53dcbecac0d387f79b2a6dcc1fa0e49eb756a4957"
+    }
+   },
+   "overlay_file": "game/assets/movesets/t7/t7-noctis-lp-rp-lk-rk.json",
+   "join_registry": "game/assets/movesets/t7/UNWIRED15-JOIN.json",
+   "graph_clips_baked_in_western_heart": true,
+   "t7_moves_wired": false,
+   "wh_fighter_assignment": null,
+   "assignment_status": "OWNER_DECISION_OWED - no WH fighter/bank assigned in INDEX wh_files",
+   "next_step": "Owner WH fighter/bank assignment (pattern decision for feng/birodo, marduk/jotei), then wire T7_MOVES per move from UNWIRED15-JOIN.json. No cousin-base substitution.",
+   "baked_clips": 573,
+   "reachable_unique_clips": 573,
+   "baked_base_dir": "game/assets/anim/t7/mrz/",
+   "throw_pairs": 6,
+   "throw_contacts_with_frames": 6
+  }
+ },
+ "bake_2026_12_22": {
+  "owner_yes": "Dec 22 10:23 CST plain yes process/run checkout despite execution-risk flag (issue #1971)",
+  "method": "tools/anim/tkmovesets2/native/build.sh + tools/anim/t7_roster_batch.sh --codes ita,dvj,elz,nsc,fen,mry,crz,kzm,kaz,knm,leo,nsb,nsd,mar,mrz (wh=[] in t7_codes.json, no WH assignment invented) + t7_throw_contacts.py per character; decoded source private GRE mothead sha256 manifest below; raw bytes stay private",
+  "baked_characters": "15/15",
+  "graph_moves": 33071,
+  "reachable_unique_clips": 9274,
+  "baked_clips": 9272,
+  "quarantined_clips": [
+   {
+    "code": "kzm",
+    "clip": "rotsm_534",
+    "anim": "vlc_start_ka_01_a(DVD)",
+    "fk_selfcheck_max_m": 1.4e-05
+   },
+   {
+    "code": "knm",
+    "clip": "motbin_429",
+    "moves": [
+     "kt_s04"
+    ],
+    "fk_selfcheck_max_m": 1.4e-05
+   }
+  ],
+  "throw_pairs": 106,
+  "throw_contacts_with_frames": 105,
+  "throw_release_pairs": 1,
+  "throw_clips": 465,
+  "gate": "tools/anim/t7_unwired15_bake_gate.py 60Hz PASS 15/15 (fps/frames/21 bones/unit quats 0 non-unit/0 flips/0 NaN, knee/ankle FK ranges, facing at active, contacts subset of pairs); proof/tekken7-unwired15-bake-dec22/gate.json + 15 named-move reels (8 named moves + throw pairs each, 180 segments) + contact sheets eye-checked",
+  "wiring": "graph bases wired as standalone t7-<code> bases (graph.json/graph.commands.json/stance.json/skeleton.json/graph-clips/throws+contacts). WH fighter assignment still OWNER-OWED for all 15; feng/birodo + marduk/jotei file-stated claimed-base patterns only, pattern decision owner-owed, no T7_MOVES WH wiring invented. Wired distinct WH fighters stays 36/50; graph bases 35/35 -> 50/50 distinct T7 source characters baked+gated (51 codes incl. lee-graph variant dir; denominator = 50 overlay fighters).",
+  "tekken8": "frame data 43/43 chars 6,676 moves held; meshes 0, clips 0, arenas 0, readable install 0 (Xbox Standard owned, pass not owned) - unchanged, see T8-PULL-REGISTRY.json",
+  "madelyn": "owner Dec22 10:24 CST test-rig clarification recorded in docs/TEKKEN7-UNWIRED15-BAKE-2026-12-22.md; removed from moveset denominators/assignment blockers, kept as test reference, no deletion"
+ }
+}

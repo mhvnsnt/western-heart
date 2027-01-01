@@ -1,0 +1,3458 @@
+{
+ "fighter": "boomer",
+ "display": "Boomer (WH-original kangaroo boxer)",
+ "schema_version": 2,
+ "draft": true,
+ "status": "DRAFT ONLY \u2014 research draft, not wired, not a PR, no anim, no WH damage scaling",
+ "wh_original": true,
+ "source_game": "Tekken Tag Tournament 2 \u2014 PUBLIC movelist/frame-data pages only (Wavu Wiki + Tekken Wiki/Fandom). NO game files, NO ROMs, NO extraction.",
+ "source_note": "Player-facing names/ids are WH-original. The source-to-WH move mapping table lives ONLY in the companion report (docs), not as player-facing strings in this file. Do not display any source character name from this bank.",
+ "proxy": false,
+ "proxy_note": null,
+ "frame_convention": "Wavu TTT2 startup frames (iXX) converted to seconds at 60fps as startup = first listed frame / 60; full range kept verbatim in startup_frames. Active/recovery are NOT on the Wavu crawl used and are left null \u2014 not estimated. Damage: ttt2_damage is the public TTT2 value; WH damage is null until a WH scaling decision is made (do NOT copy TTT2 damage straight into WH combat).",
+ "stances": [
+  {
+   "id": "AKS",
+   "name": "Animal Kick Stance (WH: Tail-Rush Stance)",
+   "entry": "db+4"
+  },
+  {
+   "id": "BOB",
+   "name": "Bobbing Dance (WH: Bobbing Dance)",
+   "entry": "b+3+4"
+  },
+  {
+   "id": "CD",
+   "name": "Crouch Dash (WH: Crouch Dash)",
+   "entry": "f,n,d,df"
+  },
+  {
+   "id": "ROC",
+   "name": "Rocket Stance (WH: Rocket Stance)",
+   "entry": "b+1+2"
+  }
+ ],
+ "stances_note": "Stance names above are stance-system labels from the public movelist; the WH display names are generic. No parry/sabaki/reversal per Wavu character page (all listed as none). Fastest launch i15 uf+4; fastest CH launch i13 4; fastest wall splat i14 b+2,4 standing / i16 f,F+2, f,F+4 crouching (Wavu character page). Generic remap noted on Wavu: d+2 -> db+2; generic missing: none (per Wavu character page, generic moves themselves are NOT enumerated here).",
+ "moves": {
+  "1": {
+   "name": "Outback Jab",
+   "input": "1",
+   "input_slots": [
+    "1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "h",
+   "ttt2_damage": [
+    9
+   ],
+   "damage": null,
+   "startup_frames": "i10",
+   "startup": 0.167,
+   "active": null,
+   "recovery": null,
+   "block": "+1",
+   "hit_adv": "+8",
+   "ch_adv": "+8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1,2": {
+   "name": "Pouch One-Two",
+   "input": "1,2",
+   "input_slots": [
+    "1,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h",
+   "ttt2_damage": [
+    9,
+    13
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-1",
+   "hit_adv": "+6",
+   "ch_adv": "+6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; jail on block; can transition to ROC with b+1+2 | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1,2,1": {
+   "name": "Pouch Body Blow",
+   "input": "1,2,1",
+   "input_slots": [
+    "1,2,1"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,m",
+   "ttt2_damage": [
+    9,
+    13,
+    24
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-7",
+   "hit_adv": "+5",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; can be delayed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1,2,2": {
+   "name": "Pouch High Arrow",
+   "input": "1,2,2",
+   "input_slots": [
+    "1,2,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,h",
+   "ttt2_damage": [
+    9,
+    13,
+    32
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-7",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1,2,3": {
+   "name": "Joey Hop Combo",
+   "input": "1,2,3",
+   "input_slots": [
+    "1,2,3"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,m",
+   "ttt2_damage": [
+    9,
+    13,
+    32
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-9",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; can be delayed; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1,2,b+1+2": {
+   "name": "Pouch Rocket Entry",
+   "input": "1,2,b+1+2",
+   "input_slots": [
+    "1,2,b+1+2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h",
+   "ttt2_damage": [
+    9,
+    13
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Transitions to ROC stance after 1,2 (Fandom TTT2 list; Wavu notes ROC transition from 1,2) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "2,1": {
+   "name": "Cross Uppercut",
+   "input": "2,1",
+   "input_slots": [
+    "2,1"
+   ],
+   "move_class": "string",
+   "limb": "armR",
+   "hit_level": "h,m",
+   "ttt2_damage": [
+    16,
+    16
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-2",
+   "hit_adv": "+4",
+   "ch_adv": "+4",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "3": {
+   "name": "High Hop Kick",
+   "input": "3",
+   "input_slots": [
+    "3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "h",
+   "ttt2_damage": [
+    32
+   ],
+   "damage": null,
+   "startup_frames": "i16",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-9",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "3~4": {
+   "name": "Spinning Tail Whip",
+   "input": "3~4",
+   "input_slots": [
+    "3~4"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    10,
+    21
+   ],
+   "damage": null,
+   "startup_frames": "i28~29,i33~34",
+   "startup": 0.467,
+   "active": null,
+   "recovery": null,
+   "block": "-3~-2",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Tag Buffer; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "4": {
+   "name": "Magic Hop Kick",
+   "input": "4",
+   "input_slots": [
+    "4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "h",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i13",
+   "startup": 0.217,
+   "active": null,
+   "recovery": null,
+   "block": "-5",
+   "hit_adv": "+6",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break on CH; fastest CH launch i13 per Wavu character page | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+2": {
+   "name": "Double Spin Punch",
+   "input": "1+2",
+   "input_slots": [
+    "1+2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h",
+   "ttt2_damage": [
+    13,
+    18
+   ],
+   "damage": null,
+   "startup_frames": "i13,i20~21",
+   "startup": 0.217,
+   "active": null,
+   "recovery": null,
+   "block": "+1~+2",
+   "hit_adv": "+5~+6",
+   "ch_adv": "+5~+6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Jail on block | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+2,3": {
+   "name": "Double Spin Tail Kick",
+   "input": "1+2,3",
+   "input_slots": [
+    "1+2,3"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,m",
+   "ttt2_damage": [
+    13,
+    18,
+    32
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-14",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "js | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+2,4": {
+   "name": "Double Spin Low Sweep",
+   "input": "1+2,4",
+   "input_slots": [
+    "1+2,4"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,L",
+   "ttt2_damage": [
+    13,
+    18,
+    22
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-37",
+   "hit_adv": "KND",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "js | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "3+4": {
+   "name": "Tail Castanet Kick",
+   "input": "3+4",
+   "input_slots": [
+    "3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    32
+   ],
+   "damage": null,
+   "startup_frames": "i22",
+   "startup": 0.367,
+   "active": null,
+   "recovery": null,
+   "block": "-14",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; cannot be reversed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+3": {
+   "name": "Outback Stomp",
+   "input": "f+3",
+   "input_slots": [
+    "f+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i26",
+   "startup": 0.433,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "+4",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+4": {
+   "name": "Back-Turn Hop Kick",
+   "input": "f+4",
+   "input_slots": [
+    "f+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    10
+   ],
+   "damage": null,
+   "startup_frames": "i16~17",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-2~-1",
+   "hit_adv": "-1~+0",
+   "ch_adv": "-1~+0",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Recovers BT | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+4,3": {
+   "name": "Back-Turn Hop Kick Follow",
+   "input": "f+4,3",
+   "input_slots": [
+    "f+4,3"
+   ],
+   "move_class": "string",
+   "limb": "legR",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    10,
+    20
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-18",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; Tag Buffer | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+4,3,2": {
+   "name": "Red Rock Combo",
+   "input": "f+4,3,2",
+   "input_slots": [
+    "f+4,3,2"
+   ],
+   "move_class": "string",
+   "limb": "legR",
+   "hit_level": "m,m,m",
+   "ttt2_damage": [
+    10,
+    20,
+    27
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-16~-15",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Bound | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+1+2": {
+   "name": "Heavy Outback Punch",
+   "input": "f+1+2",
+   "input_slots": [
+    "f+1+2"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    21
+   ],
+   "damage": null,
+   "startup_frames": "i24~25",
+   "startup": 0.4,
+   "active": null,
+   "recovery": null,
+   "block": "-7~-6",
+   "hit_adv": "+4~+5",
+   "ch_adv": "+4~+5",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+1+2,2": {
+   "name": "Heavy Outback Punch Follow",
+   "input": "f+1+2,2",
+   "input_slots": [
+    "f+1+2,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    21,
+    29
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-12~-11",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; can be delayed; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+3+4": {
+   "name": "Flying Drop Kick",
+   "input": "f+3+4",
+   "input_slots": [
+    "f+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m,sp",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i25",
+   "startup": 0.417,
+   "active": null,
+   "recovery": null,
+   "block": "-13(-55)",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; AKS; Balcony Break; transitions to AKS | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+1": {
+   "name": "Elbow Check",
+   "input": "df+1",
+   "input_slots": [
+    "df+1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i14~15",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "-1~+0",
+   "hit_adv": "+1c~+2c",
+   "ch_adv": "+1c~+2c",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Elbow | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+1,2": {
+   "name": "Elbow Slap Combo",
+   "input": "df+1,2",
+   "input_slots": [
+    "df+1,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    20,
+    16
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11~-10",
+   "hit_adv": "+2~+3",
+   "ch_adv": "+2~+3",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; can be delayed; better frames on max delay (-7~-6/+6~+7/+6~+7) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+2": {
+   "name": "Bandicoot Bomb",
+   "input": "df+2",
+   "input_slots": [
+    "df+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i15",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-7",
+   "hit_adv": "+3",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+3": {
+   "name": "Tail Flail",
+   "input": "df+3",
+   "input_slots": [
+    "df+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i19~21",
+   "startup": 0.317,
+   "active": null,
+   "recovery": null,
+   "block": "-8~-6",
+   "hit_adv": "+2~+4",
+   "ch_adv": "+2~+4",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Homing; Balcony Break; cannot be reversed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+3,3": {
+   "name": "Double Tail Flail",
+   "input": "df+3,3",
+   "input_slots": [
+    "df+3,3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,h",
+   "ttt2_damage": [
+    20,
+    27
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-6",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; Homing; Balcony Break; cannot be reversed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+4": {
+   "name": "Cross Kick",
+   "input": "df+4",
+   "input_slots": [
+    "df+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    18
+   ],
+   "damage": null,
+   "startup_frames": "i12",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-4",
+   "hit_adv": "+7",
+   "ch_adv": "+7",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+1+2": {
+   "name": "Skull Headbutt",
+   "input": "df+1+2",
+   "input_slots": [
+    "df+1+2"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "m",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i15",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-5c",
+   "hit_adv": "+5c",
+   "ch_adv": "+5c",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Head; Bound | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+3+4_close": {
+   "name": "Close Rampage Throw",
+   "input": "df+3+4",
+   "input_slots": [
+    "df+3+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "SM,t",
+   "ttt2_damage": [
+    20,
+    30
+   ],
+   "damage": null,
+   "startup_frames": "i28",
+   "startup": 0.467,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Close version; js; Spike; Tag Buffer; block low to avoid throw follow-up | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "df+3+4_far": {
+   "name": "Far Rampage Strike",
+   "input": "df+3+4",
+   "input_slots": [
+    "df+3+4"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "SM",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i29~35",
+   "startup": 0.483,
+   "active": null,
+   "recovery": null,
+   "block": "-17~-11",
+   "hit_adv": "-6c~+0c",
+   "ch_adv": "-6c~+0c",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Far version; js; FUFT; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+1": {
+   "name": "Crouch Jab",
+   "input": "d+1",
+   "input_slots": [
+    "d+1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "sm",
+   "ttt2_damage": [
+    6
+   ],
+   "damage": null,
+   "startup_frames": "i10",
+   "startup": 0.167,
+   "active": null,
+   "recovery": null,
+   "block": "-5",
+   "hit_adv": "+6",
+   "ch_adv": "+6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "cs; FC (also FC.1) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+1,n,2": {
+   "name": "Crouch Jab Uppercut",
+   "input": "d+1,n,2",
+   "input_slots": [
+    "d+1,n,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "sm,m",
+   "ttt2_damage": [
+    6,
+    17
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11~-10",
+   "hit_adv": "+0~+1",
+   "ch_adv": "+0~+1",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+2": {
+   "name": "Diving Low Punch",
+   "input": "d+2",
+   "input_slots": [
+    "d+2"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "L",
+   "ttt2_damage": [
+    22
+   ],
+   "damage": null,
+   "startup_frames": "i18",
+   "startup": 0.3,
+   "active": null,
+   "recovery": null,
+   "block": "-13",
+   "hit_adv": "+3c",
+   "ch_adv": "+6c",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "cs | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+1+2": {
+   "name": "Double Roundhouse Open",
+   "input": "d+1+2",
+   "input_slots": [
+    "d+1+2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h",
+   "ttt2_damage": [
+    17,
+    17
+   ],
+   "damage": null,
+   "startup_frames": "i17,i23",
+   "startup": 0.283,
+   "active": null,
+   "recovery": null,
+   "block": "-12",
+   "hit_adv": "-8",
+   "ch_adv": "-8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Can recover BT with B (-1/+3/+3); natural combo from 1st hit; jail on block | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+1+2,1+2": {
+   "name": "Double Roundhouse Mid",
+   "input": "d+1+2,1+2",
+   "input_slots": [
+    "d+1+2,1+2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,h,h",
+   "ttt2_damage": [
+    17,
+    17,
+    10,
+    10
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11",
+   "hit_adv": "-7",
+   "ch_adv": "-7",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Can recover BT with B; natural combo from 1st hit; jail from 3rd block | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+1+2,1+2,2": {
+   "name": "Full Roundhouse Finish",
+   "input": "d+1+2,1+2,2",
+   "input_slots": [
+    "d+1+2,1+2,2"
+   ],
+   "move_class": "string",
+   "limb": "armL",
+   "hit_level": "h,h,h,h,m",
+   "ttt2_damage": [
+    17,
+    17,
+    10,
+    10,
+    48
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-13~-12",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 4th CH; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "d+3+4": {
+   "name": "Tail Mop",
+   "input": "d+3+4",
+   "input_slots": [
+    "d+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "L",
+   "ttt2_damage": [
+    17
+   ],
+   "damage": null,
+   "startup_frames": "i16",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "-3",
+   "ch_adv": "-3",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "cs; FC; cannot be low parried | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+3": {
+   "name": "Tail Tripper",
+   "input": "db+3",
+   "input_slots": [
+    "db+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "L",
+   "ttt2_damage": [
+    16
+   ],
+   "damage": null,
+   "startup_frames": "i20",
+   "startup": 0.333,
+   "active": null,
+   "recovery": null,
+   "block": "-27",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Cannot be low parried | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+1+2": {
+   "name": "Kangaroo Charge Attack",
+   "input": "db+1+2",
+   "input_slots": [
+    "db+1+2"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "m",
+   "ttt2_damage": [
+    43
+   ],
+   "damage": null,
+   "startup_frames": "i23~33",
+   "startup": 0.383,
+   "active": null,
+   "recovery": null,
+   "block": "-23~-13",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Head; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+3+4": {
+   "name": "Generation Uppercut",
+   "input": "db+3+4",
+   "input_slots": [
+    "db+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i30",
+   "startup": 0.5,
+   "active": null,
+   "recovery": null,
+   "block": "+4",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Head | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+2": {
+   "name": "Back-Step Punch",
+   "input": "b+2",
+   "input_slots": [
+    "b+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "h",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i14",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "-6",
+   "hit_adv": "+5",
+   "ch_adv": "+5",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+2,3": {
+   "name": "Back-Step Low Follow",
+   "input": "b+2,3",
+   "input_slots": [
+    "b+2,3"
+   ],
+   "move_class": "string",
+   "limb": "armR",
+   "hit_level": "h,L",
+   "ttt2_damage": [
+    20,
+    18
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-26",
+   "hit_adv": "+3",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; cannot be low parried; opponent recovers FUFA on CH | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+2,3,3+4": {
+   "name": "Space Comet Finish",
+   "input": "b+2,3,3+4",
+   "input_slots": [
+    "b+2,3,3+4"
+   ],
+   "move_class": "string",
+   "limb": "armR",
+   "hit_level": "h,L,m",
+   "ttt2_damage": [
+    20,
+    18,
+    22
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-10c",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 2nd hit when whole string input; cannot be reversed; js; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+2,4": {
+   "name": "Space Walk Kick",
+   "input": "b+2,4",
+   "input_slots": [
+    "b+2,4"
+   ],
+   "move_class": "string",
+   "limb": "armR",
+   "hit_level": "h,h",
+   "ttt2_damage": [
+    20,
+    27
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-8",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; js; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3": {
+   "name": "Reverse Bicycle Kick",
+   "input": "b+3",
+   "input_slots": [
+    "b+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "M",
+   "ttt2_damage": [
+    22
+   ],
+   "damage": null,
+   "startup_frames": "i16",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-8",
+   "hit_adv": "+5",
+   "ch_adv": "+7",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "BT | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+4": {
+   "name": "Spinning Snap Kick",
+   "input": "b+4",
+   "input_slots": [
+    "b+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "L",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i27~28",
+   "startup": 0.45,
+   "active": null,
+   "recovery": null,
+   "block": "-12~-11",
+   "hit_adv": "+5c~+6c",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+4": {
+   "name": "Wind-Up Power Punch",
+   "input": "b+1+4",
+   "input_slots": [
+    "b+1+4"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m!",
+   "ttt2_damage": [
+    81
+   ],
+   "damage": null,
+   "startup_frames": "i69",
+   "startup": 1.15,
+   "active": null,
+   "recovery": null,
+   "block": "KND",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break; unblockable (!) in Wavu notation | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "ub+3": {
+   "name": "Animal Yo-Yo",
+   "input": "ub+3",
+   "input_slots": [
+    "ub+3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m,m,sp",
+   "ttt2_damage": [
+    13,
+    27,
+    16
+   ],
+   "damage": null,
+   "startup_frames": "i16,i31,i72",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-11(-32)",
+   "hit_adv": "+0",
+   "ch_adv": "+0",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; AKS; transitions to AKS | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+2": {
+   "name": "Elbow Drop",
+   "input": "uf+2",
+   "input_slots": [
+    "uf+2",
+    "u+2",
+    "ub+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "M",
+   "ttt2_damage": [
+    47
+   ],
+   "damage": null,
+   "startup_frames": "i47~52",
+   "startup": 0.783,
+   "active": null,
+   "recovery": null,
+   "block": "-19c~-14c",
+   "hit_adv": "-6c~-1c",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Variants ub+2 / u+2; js; FUFA; Elbow; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+3": {
+   "name": "Helicopter Kick",
+   "input": "uf+3",
+   "input_slots": [
+    "uf+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i25~26",
+   "startup": 0.417,
+   "active": null,
+   "recovery": null,
+   "block": "-8~-7",
+   "hit_adv": "+3~+4",
+   "ch_adv": "+3~+4",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Variants u+3; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+3,3": {
+   "name": "Helicopter Kick Follow",
+   "input": "uf+3,3",
+   "input_slots": [
+    "uf+3,3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,h",
+   "ttt2_damage": [
+    27,
+    27
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; js; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+4": {
+   "name": "Rising Toe Kick (Hopkick)",
+   "input": "uf+4",
+   "input_slots": [
+    "uf+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    17
+   ],
+   "damage": null,
+   "startup_frames": "i15~16",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-13~-12",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; fastest launch i15 per Wavu character page; ub+4 does 14 dmg, u+4 does 20 dmg (Balcony Break) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+1+2": {
+   "name": "Capital Punishment Dive",
+   "input": "uf+1+2",
+   "input_slots": [
+    "uf+1+2"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "m",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i35~36",
+   "startup": 0.583,
+   "active": null,
+   "recovery": null,
+   "block": "+2c~+3c",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "uf+3+4": {
+   "name": "Kangaroo Stomp Dive",
+   "input": "uf+3+4",
+   "input_slots": [
+    "uf+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "M",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i31~34",
+   "startup": 0.517,
+   "active": null,
+   "recovery": null,
+   "block": "-3c~+0c",
+   "hit_adv": "+7c~+10c",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Variants ub+3+4 / u+3+4; js; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,F+2": {
+   "name": "Sliding Hook",
+   "input": "f,F+2",
+   "input_slots": [
+    "f,F+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i15(16~)",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-12",
+   "hit_adv": "KND",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,F+4": {
+   "name": "Konvict Kick",
+   "input": "f,F+4",
+   "input_slots": [
+    "f,F+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i15(16~)",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-15",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,F+1+2": {
+   "name": "Head-First Lunge",
+   "input": "f,F+1+2",
+   "input_slots": [
+    "f,F+1+2"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "h",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i20~39",
+   "startup": 0.333,
+   "active": null,
+   "recovery": null,
+   "block": "-5~+13",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Balcony Break; becomes L on later active frames (i40~43, -25~-22 on block) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,F+3+4": {
+   "name": "Exploder Dash",
+   "input": "f,F+3+4",
+   "input_slots": [
+    "f,F+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "h",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i28~30",
+   "startup": 0.467,
+   "active": null,
+   "recovery": null,
+   "block": "+7~+9",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Balcony Break; becomes SM on later active frames (i45~46, -6~-5/+3~+4/+3~+4, recovers FDFT) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b,B+4": {
+   "name": "Rolling Toe Drop",
+   "input": "b,B+4",
+   "input_slots": [
+    "b,B+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "M",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i37~38",
+   "startup": 0.617,
+   "active": null,
+   "recovery": null,
+   "block": "+4c+5c",
+   "hit_adv": "+8c~+9c",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,f,F+3": {
+   "name": "Baiame Spear Run",
+   "input": "f,f,F+3",
+   "input_slots": [
+    "f,f,F+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i23(26~)",
+   "startup": 0.383,
+   "active": null,
+   "recovery": null,
+   "block": "+10g",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Balcony Break; slash kick per Wavu archetypes | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,f,F+3+4": {
+   "name": "Running Exploder",
+   "input": "f,f,F+3+4",
+   "input_slots": [
+    "f,f,F+3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    54
+   ],
+   "damage": null,
+   "startup_frames": "i28~29",
+   "startup": 0.467,
+   "active": null,
+   "recovery": null,
+   "block": "+17g~+18g",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "js; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "FC.df+2": {
+   "name": "Crouching Uppercut",
+   "input": "FC.df+2",
+   "input_slots": [
+    "FC.df+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    31
+   ],
+   "damage": null,
+   "startup_frames": "i16",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-12",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Tag Buffer | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "FC.df+4": {
+   "name": "Crouch Tail Mop",
+   "input": "FC.df+4",
+   "input_slots": [
+    "FC.df+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "L",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i21",
+   "startup": 0.35,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "-3",
+   "ch_adv": "-3",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "cs; FC; variants FC.df+3+4 / FC.d+3+4; cannot be low parried | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+1": {
+   "name": "Rising Jab",
+   "input": "WS+1",
+   "input_slots": [
+    "WS+1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    16
+   ],
+   "damage": null,
+   "startup_frames": "i12",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-2",
+   "hit_adv": "+9",
+   "ch_adv": "+9",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+2": {
+   "name": "Rising Punch",
+   "input": "WS+2",
+   "input_slots": [
+    "WS+2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    16
+   ],
+   "damage": null,
+   "startup_frames": "i14",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "-7",
+   "hit_adv": "+4",
+   "ch_adv": "+4",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+2,2": {
+   "name": "Boomerang Punch",
+   "input": "WS+2,2",
+   "input_slots": [
+    "WS+2,2"
+   ],
+   "move_class": "string",
+   "limb": "armR",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    16,
+    31
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-13c",
+   "hit_adv": "+3c",
+   "ch_adv": "+3c",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; Bound | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+3": {
+   "name": "Rising Stomp",
+   "input": "WS+3",
+   "input_slots": [
+    "WS+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    17
+   ],
+   "damage": null,
+   "startup_frames": "i15~16",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-20~-19",
+   "hit_adv": "-9~-8",
+   "ch_adv": "-4~-3",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+3,3": {
+   "name": "Spring Stomp Kick",
+   "input": "WS+3,3",
+   "input_slots": [
+    "WS+3,3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,h",
+   "ttt2_damage": [
+    17,
+    16
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-8~-7",
+   "hit_adv": "+3~+4",
+   "ch_adv": "+3~+4",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+3,3*": {
+   "name": "Charged Stomp Kick",
+   "input": "WS+3,3*",
+   "input_slots": [
+    "WS+3,3*"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,M",
+   "ttt2_damage": [
+    17,
+    33
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-5c~-3c",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Hold second 3; Bound | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WS+4": {
+   "name": "Toe Smash",
+   "input": "WS+4",
+   "input_slots": [
+    "WS+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i11~12",
+   "startup": 0.183,
+   "active": null,
+   "recovery": null,
+   "block": "-6~-5",
+   "hit_adv": "+5~+6",
+   "ch_adv": "+5~+6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4": {
+   "name": "Animal Kick Stance Entry",
+   "input": "db+4",
+   "input_slots": [
+    "db+4"
+   ],
+   "move_class": "special",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    13
+   ],
+   "damage": null,
+   "startup_frames": "i21",
+   "startup": 0.35,
+   "active": null,
+   "recovery": null,
+   "block": "-19",
+   "hit_adv": "-8",
+   "ch_adv": "-8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "with_frames",
+   "note": "cs; AKS; transition to AKS | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,1": {
+   "name": "AKS Side Roll",
+   "input": "db+4,1",
+   "input_slots": [
+    "db+4,1"
+   ],
+   "move_class": "special",
+   "limb": "legR",
+   "hit_level": "m,sp",
+   "ttt2_damage": [
+    13
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11",
+   "hit_adv": "+0",
+   "ch_adv": "+0",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "cs; AKS; side roll; can restart Animal Kick Rush | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3": {
+   "name": "AKS Kick Open",
+   "input": "db+4,3",
+   "input_slots": [
+    "db+4,3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m",
+   "ttt2_damage": [
+    13,
+    12
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-19",
+   "hit_adv": "-8",
+   "ch_adv": "-8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st hit; cs | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4": {
+   "name": "AKS Kick Mid",
+   "input": "db+4,3,4",
+   "input_slots": [
+    "db+4,3,4"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m,m",
+   "ttt2_damage": [
+    13,
+    12,
+    10
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-19",
+   "hit_adv": "-8",
+   "ch_adv": "-8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 2nd CH; cs | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4,1": {
+   "name": "AKS Side Roll Mid",
+   "input": "db+4,3,4,1",
+   "input_slots": [
+    "db+4,3,4,1"
+   ],
+   "move_class": "special",
+   "limb": "legL",
+   "hit_level": "m,m,m,sp",
+   "ttt2_damage": [
+    13,
+    12,
+    10
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-11",
+   "hit_adv": "+0",
+   "ch_adv": "+0",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "cs; AKS; side roll; can restart Animal Kick Rush | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4,3": {
+   "name": "AKS Kick Third",
+   "input": "db+4,3,4,3",
+   "input_slots": [
+    "db+4,3,4,3"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m,m,m",
+   "ttt2_damage": [
+    13,
+    12,
+    10,
+    9
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-19",
+   "hit_adv": "-8",
+   "ch_adv": "-8",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 3rd hit and from 2nd CH; cs | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4,b": {
+   "name": "AKS Backroll Exit",
+   "input": "db+4,3,4,b",
+   "input_slots": [
+    "db+4,3,4,b"
+   ],
+   "move_class": "special",
+   "limb": "legL",
+   "hit_level": "m,m,m",
+   "ttt2_damage": [
+    13,
+    12,
+    10
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "-6",
+   "ch_adv": "-6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "Backroll | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4,3,4": {
+   "name": "Animal Kick Rush",
+   "input": "db+4,3,4,3,4",
+   "input_slots": [
+    "db+4,3,4,3,4"
+   ],
+   "move_class": "string",
+   "limb": "legL",
+   "hit_level": "m,m,m,m,m",
+   "ttt2_damage": [
+    13,
+    12,
+    10,
+    9,
+    8
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-29",
+   "hit_adv": "-18",
+   "ch_adv": "-18",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "cs | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db+4,3,4,3,4,b": {
+   "name": "Animal Kick Rush Backroll",
+   "input": "db+4,3,4,3,4,b",
+   "input_slots": [
+    "db+4,3,4,3,4,b"
+   ],
+   "move_class": "special",
+   "limb": "legL",
+   "hit_level": "m,m,m,m,m",
+   "ttt2_damage": [
+    13,
+    12,
+    10,
+    9,
+    8
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "-6",
+   "ch_adv": "-6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "AKS",
+   "frame_status": "missing_frames",
+   "note": "Backroll | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3+4": {
+   "name": "Bobbing Dance Entry",
+   "input": "b+3+4",
+   "input_slots": [
+    "b+3+4"
+   ],
+   "move_class": "special",
+   "limb": null,
+   "hit_level": "sp",
+   "ttt2_damage": [],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "BOB",
+   "frame_status": "missing_frames",
+   "note": "Transition to BOB stance | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3+4,1": {
+   "name": "Bobbing Windmill Punch",
+   "input": "b+3+4,1",
+   "input_slots": [
+    "b+3+4,1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "h",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i10(20~)",
+   "startup": 0.167,
+   "active": null,
+   "recovery": null,
+   "block": "+7",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "BOB",
+   "frame_status": "with_frames",
+   "note": "BOB.1; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3+4,1*": {
+   "name": "Bobbing Windmill Punch (Charged)",
+   "input": "b+3+4,1*",
+   "input_slots": [
+    "b+3+4,1*"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "h",
+   "ttt2_damage": [
+    39
+   ],
+   "damage": null,
+   "startup_frames": "i10(90~)",
+   "startup": 0.167,
+   "active": null,
+   "recovery": null,
+   "block": "+41",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "BOB",
+   "frame_status": "with_frames",
+   "note": "BOB.1 after charge; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3+4,2": {
+   "name": "Bobbing Galaxy Uppercut",
+   "input": "b+3+4,2",
+   "input_slots": [
+    "b+3+4,2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i18(28~)",
+   "startup": 0.3,
+   "active": null,
+   "recovery": null,
+   "block": "-25",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "BOB",
+   "frame_status": "with_frames",
+   "note": "BOB.2; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+3+4,2*": {
+   "name": "Bobbing Galaxy Uppercut (Charged)",
+   "input": "b+3+4,2*",
+   "input_slots": [
+    "b+3+4,2*"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    42,
+    3
+   ],
+   "damage": null,
+   "startup_frames": "i18(108~)",
+   "startup": 0.3,
+   "active": null,
+   "recovery": null,
+   "block": "-25",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "BOB",
+   "frame_status": "with_frames",
+   "note": "BOB.2 after charge; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,n,d,df": {
+   "name": "Crouch Dash Entry",
+   "input": "f,n,d,df",
+   "input_slots": [
+    "f,n,d,df"
+   ],
+   "move_class": "special",
+   "limb": null,
+   "hit_level": "sp",
+   "ttt2_damage": [],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "CD",
+   "frame_status": "missing_frames",
+   "note": "Transition to CD; cannot be buffered; cancel to sidestep with u/d; cancel to block with b | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,n,d,df+1": {
+   "name": "Crouch Dash Uppercut",
+   "input": "f,n,d,df+1",
+   "input_slots": [
+    "f,n,d,df+1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    54
+   ],
+   "damage": null,
+   "startup_frames": "i21(24~)",
+   "startup": 0.35,
+   "active": null,
+   "recovery": null,
+   "block": "-16",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "CD",
+   "frame_status": "with_frames",
+   "note": "CD; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,n,d,df+1+2": {
+   "name": "Crouch Dash Smash",
+   "input": "f,n,d,df+1+2",
+   "input_slots": [
+    "f,n,d,df+1+2"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "M",
+   "ttt2_damage": [
+    31
+   ],
+   "damage": null,
+   "startup_frames": "i16(19~)",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-15",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "CD",
+   "frame_status": "with_frames",
+   "note": "CD; variants FC.d+1+2 / FC.db+1+2; cs; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2": {
+   "name": "Rocket Stance Entry",
+   "input": "b+1+2",
+   "input_slots": [
+    "b+1+2"
+   ],
+   "move_class": "special",
+   "limb": null,
+   "hit_level": "sp",
+   "ttt2_damage": [],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "missing_frames",
+   "note": "Transition to ROC stance | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,1": {
+   "name": "Rocket Wind-Up Hook",
+   "input": "b+1+2,1",
+   "input_slots": [
+    "b+1+2,1"
+   ],
+   "move_class": "strike",
+   "limb": "armL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i28~29",
+   "startup": 0.467,
+   "active": null,
+   "recovery": null,
+   "block": "-2c~-1c",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.1; Tag Buffer; Spike | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,2": {
+   "name": "Rocket Wind-Up Straight",
+   "input": "b+1+2,2",
+   "input_slots": [
+    "b+1+2,2"
+   ],
+   "move_class": "strike",
+   "limb": "armR",
+   "hit_level": "h",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i16(28~)",
+   "startup": 0.267,
+   "active": null,
+   "recovery": null,
+   "block": "-7",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.2; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,3": {
+   "name": "Rocket Wind-Up Low Kick",
+   "input": "b+1+2,3",
+   "input_slots": [
+    "b+1+2,3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "L",
+   "ttt2_damage": [
+    21
+   ],
+   "damage": null,
+   "startup_frames": "i18(30~)",
+   "startup": 0.3,
+   "active": null,
+   "recovery": null,
+   "block": "-6",
+   "hit_adv": "+5",
+   "ch_adv": "+5",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.3 | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,4": {
+   "name": "Rocket Wind-Up Middle Kick",
+   "input": "b+1+2,4",
+   "input_slots": [
+    "b+1+2,4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "m",
+   "ttt2_damage": [
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i17(29~)",
+   "startup": 0.283,
+   "active": null,
+   "recovery": null,
+   "block": "-4",
+   "hit_adv": "+7",
+   "ch_adv": "+7",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.4 | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,1+2": {
+   "name": "Rocket Road Roller",
+   "input": "b+1+2,1+2",
+   "input_slots": [
+    "b+1+2,1+2"
+   ],
+   "move_class": "string",
+   "limb": null,
+   "hit_level": "M,M,M",
+   "ttt2_damage": [
+    14,
+    16,
+    27
+   ],
+   "damage": null,
+   "startup_frames": "i18~19,i35~36,i51~52",
+   "startup": 0.3,
+   "active": null,
+   "recovery": null,
+   "block": "-14",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.1+2; FC; Spike; can transition to AKS with 3+4 after 1st hit (-11/+0/+0) or 2nd (-27/KND/KND), cancels last hit; cannot be reversed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,3+4": {
+   "name": "Rocket Hip Press",
+   "input": "b+1+2,3+4",
+   "input_slots": [
+    "b+1+2,3+4"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "m",
+   "ttt2_damage": [
+    29
+   ],
+   "damage": null,
+   "startup_frames": "i14~15",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "+4~+5",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.3+4; Balcony Break; cannot be reversed | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,f": {
+   "name": "Rocket Road Runner",
+   "input": "b+1+2,f",
+   "input_slots": [
+    "b+1+2,f"
+   ],
+   "move_class": "strike",
+   "limb": null,
+   "hit_level": "m",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i42~52",
+   "startup": 0.7,
+   "active": null,
+   "recovery": null,
+   "block": "+5~+15g",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.f; Shoulder; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "b+1+2,df": {
+   "name": "Rocket Running Start",
+   "input": "b+1+2,df",
+   "input_slots": [
+    "b+1+2,df"
+   ],
+   "move_class": "special",
+   "limb": null,
+   "hit_level": "sp",
+   "ttt2_damage": [],
+   "damage": null,
+   "startup_frames": "i48",
+   "startup": 0.8,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": "ROC",
+   "frame_status": "with_frames",
+   "note": "ROC.df; transition to CD | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "SS+4": {
+   "name": "Sidestep Sweep",
+   "input": "SS+4",
+   "input_slots": [
+    "SS+4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "L",
+   "ttt2_damage": [
+    22
+   ],
+   "damage": null,
+   "startup_frames": "i22~23",
+   "startup": 0.367,
+   "active": null,
+   "recovery": null,
+   "block": "-37c",
+   "hit_adv": "KND",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "cs; snake edge per Wavu archetypes | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "BT+3+4": {
+   "name": "Shrimp Kick (Back Turned)",
+   "input": "BT+3+4",
+   "input_slots": [
+    "BT.3+4"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "m",
+   "ttt2_damage": [
+    33
+   ],
+   "damage": null,
+   "startup_frames": "i14~15",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "-16~-15",
+   "hit_adv": "JG",
+   "ch_adv": "JG",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Back to opponent; js | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "BT+d+3": {
+   "name": "Dingo Kick (Back Turned)",
+   "input": "BT+d+3",
+   "input_slots": [
+    "BT.d+3"
+   ],
+   "move_class": "strike",
+   "limb": "legL",
+   "hit_level": "L",
+   "ttt2_damage": [
+    21
+   ],
+   "damage": null,
+   "startup_frames": "i17~18",
+   "startup": 0.283,
+   "active": null,
+   "recovery": null,
+   "block": "-11~-10",
+   "hit_adv": "+4c~+5c",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Back to opponent; BT | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WR+4": {
+   "name": "Running Low Kick",
+   "input": "WR+4",
+   "input_slots": [
+    "WR.4"
+   ],
+   "move_class": "strike",
+   "limb": "legR",
+   "hit_level": "L",
+   "ttt2_damage": [
+    29
+   ],
+   "damage": null,
+   "startup_frames": "i14",
+   "startup": 0.233,
+   "active": null,
+   "recovery": null,
+   "block": "-25",
+   "hit_adv": "-9",
+   "ch_adv": "-9",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Needs 3 steps beforehand; cs; FC | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WR+4,2": {
+   "name": "Running Spinning Uppercut",
+   "input": "WR+4,2",
+   "input_slots": [
+    "WR+4,2"
+   ],
+   "move_class": "string",
+   "limb": "legR",
+   "hit_level": "L,m",
+   "ttt2_damage": [
+    29,
+    13
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-17",
+   "hit_adv": "KND",
+   "ch_adv": "KND",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; needs 3 steps; Balcony Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WR+4,4": {
+   "name": "Running Low Follow",
+   "input": "WR+4,4",
+   "input_slots": [
+    "WR+4,4"
+   ],
+   "move_class": "string",
+   "limb": "legR",
+   "hit_level": "L,L",
+   "ttt2_damage": [
+    29,
+    9
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-25",
+   "hit_adv": "-9",
+   "ch_adv": "-9",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 1st CH; needs 3 steps; cs; FC | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "WR+4,4,4": {
+   "name": "Running Stagger Kicks",
+   "input": "WR+4,4,4",
+   "input_slots": [
+    "WR+4,4,4"
+   ],
+   "move_class": "string",
+   "limb": "legR",
+   "hit_level": "L,L,L",
+   "ttt2_damage": [
+    29,
+    9,
+    9
+   ],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": "-35",
+   "hit_adv": "+6",
+   "ch_adv": "+6",
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "Natural combo from 2nd CH; needs 3 steps; cs; FC | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+2+3+4": {
+   "name": "Ki Charge",
+   "input": "1+2+3+4",
+   "input_slots": [
+    "1+2+3+4"
+   ],
+   "move_class": "special",
+   "limb": null,
+   "hit_level": "sp",
+   "ttt2_damage": [],
+   "damage": null,
+   "startup_frames": null,
+   "startup": null,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": null,
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "missing_frames",
+   "note": "No damage/frames on public lists; taunt/charge, from Fandom TTT2 list only (not on Wavu movelist page rows) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+3": {
+   "name": "Head Stomp (Front)",
+   "input": "1+3",
+   "input_slots": [
+    "1+3"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i12~14",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Throw break 1; opponent recovers FDFA; Floor Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "2+4": {
+   "name": "Tasmanian Doormat (Front)",
+   "input": "2+4",
+   "input_slots": [
+    "2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i12~14",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Throw break 2; side switch | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+1+3": {
+   "name": "Head Stomp (Forward)",
+   "input": "f+1+3",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i15~17",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Throw break 1; Homing; opponent recovers FDFA; Floor Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f+2+4": {
+   "name": "Tasmanian Doormat (Forward)",
+   "input": "f+2+4",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    35
+   ],
+   "damage": null,
+   "startup_frames": "i15~17",
+   "startup": 0.25,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Throw break 2; Homing; side switch | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+3_left": {
+   "name": "Animal Face Crusher (Left)",
+   "input": "1+3",
+   "input_slots": [
+    "1+3",
+    "2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i12~14",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Left throw; inputs 1+3 or 2+4; throw break 1; opponent recovers FDFA; Floor Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "2+4_right": {
+   "name": "Animal Rolling Arm Lock (Right)",
+   "input": "2+4",
+   "input_slots": [
+    "1+3",
+    "2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i12~14",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": "-3",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Right throw; inputs 1+3 or 2+4; throw break 2; side switch; opponent recovers FUFA | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "1+3_back": {
+   "name": "Reverse Neck Throw (Back)",
+   "input": "1+3",
+   "input_slots": [
+    "1+3",
+    "2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    50
+   ],
+   "damage": null,
+   "startup_frames": "i12~14",
+   "startup": 0.2,
+   "active": null,
+   "recovery": null,
+   "block": null,
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Back throw; inputs 1+3 or 2+4; unbreakable; side switch; opponent recovers FUFA | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db,f+2+4": {
+   "name": "Tombstone Pile Driver",
+   "input": "db,f+2+4",
+   "input_slots": [
+    "db,f+2+4"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    58
+   ],
+   "damage": null,
+   "startup_frames": "i11",
+   "startup": 0.183,
+   "active": null,
+   "recovery": null,
+   "block": "-2",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Command throw; throw break 2; opponent recovers FUFA; Floor Break | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "db,db+1+2": {
+   "name": "DDT Throw",
+   "input": "db,db+1+2",
+   "input_slots": [
+    "db,db+1+2"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    45
+   ],
+   "damage": null,
+   "startup_frames": "i11",
+   "startup": 0.183,
+   "active": null,
+   "recovery": null,
+   "block": "-6",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Command throw; throw break 1+2; opponent recovers FUFA | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "qcf+1": {
+   "name": "Pile Driver",
+   "input": "qcf+1",
+   "input_slots": [
+    "qcf+1"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    40
+   ],
+   "damage": null,
+   "startup_frames": "i11",
+   "startup": 0.183,
+   "active": null,
+   "recovery": null,
+   "block": "-2",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Command throw; throw break 1; Floor Break; Wavu input qcf+1, Fandom input d,d/f,f+1 (same motion) | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  },
+  "f,hcf+1": {
+   "name": "Giant Swing",
+   "input": "f,hcf+1",
+   "input_slots": [
+    "f,hcf+1"
+   ],
+   "move_class": "throw",
+   "limb": null,
+   "hit_level": "t",
+   "ttt2_damage": [
+    45,
+    20
+   ],
+   "damage": null,
+   "startup_frames": "i10",
+   "startup": 0.167,
+   "active": null,
+   "recovery": null,
+   "block": "-13",
+   "hit_adv": "KND",
+   "ch_adv": null,
+   "heavy": false,
+   "knock": null,
+   "soulGain": null,
+   "anim_ref": null,
+   "stance": null,
+   "frame_status": "with_frames",
+   "note": "Command throw; throw break 1; side switch; opponent can techroll to reduce damage (3f window); Wavu damage 45,20 vs Fandom total 65 \u2014 see report discrepancy note | WH damage, active, recovery, knock, soulGain NOT set \u2014 no invented values."
+  }
+ },
+ "strings": [
+  {
+   "name": "Boomer Ten-Hit Combo 1",
+   "input": "b+1,2,1,4,3,3,3,4,3,2",
+   "input_slots": [
+    "b+1,2,1,4,3,3,3,4,3,2"
+   ],
+   "hits": [
+    {
+     "input": "b+1",
+     "hit_level": "h",
+     "ttt2_damage": 9
+    },
+    {
+     "input": "2",
+     "hit_level": "h",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "1",
+     "hit_level": "m",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "4",
+     "hit_level": "h",
+     "ttt2_damage": 10
+    },
+    {
+     "input": "3",
+     "hit_level": "m",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "3",
+     "hit_level": "h",
+     "ttt2_damage": 16
+    },
+    {
+     "input": "3",
+     "hit_level": "L",
+     "ttt2_damage": 8
+    },
+    {
+     "input": "4",
+     "hit_level": "m",
+     "ttt2_damage": 6
+    },
+    {
+     "input": "3",
+     "hit_level": "m",
+     "ttt2_damage": 5
+    },
+    {
+     "input": "2",
+     "hit_level": "m",
+     "ttt2_damage": 15
+    }
+   ],
+   "ttt2_damage_total_wavu_sum": 108,
+   "frame_status": "missing_frames",
+   "note": "Per-hit damage only on Wavu (no per-hit startup); Fandom TTT2 total 113 \u2014 discrepancy, see report. WH damage/scaling owed."
+  },
+  {
+   "name": "Boomer Ten-Hit Combo 2",
+   "input": "b+1,2,1,4,3,3,3+4,2,1+2",
+   "input_slots": [
+    "b+1,2,1,4,3,3,3+4,2,1+2"
+   ],
+   "hits": [
+    {
+     "input": "b+1",
+     "hit_level": "h",
+     "ttt2_damage": 9
+    },
+    {
+     "input": "2",
+     "hit_level": "h",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "1",
+     "hit_level": "m",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "4",
+     "hit_level": "h",
+     "ttt2_damage": 10
+    },
+    {
+     "input": "3",
+     "hit_level": "m",
+     "ttt2_damage": 13
+    },
+    {
+     "input": "3",
+     "hit_level": "h",
+     "ttt2_damage": 16
+    },
+    {
+     "input": "3+4",
+     "hit_level": "m,m",
+     "ttt2_damage": [
+      6,
+      13
+     ]
+    },
+    {
+     "input": "2",
+     "hit_level": "L",
+     "ttt2_damage": 10
+    },
+    {
+     "input": "1+2",
+     "hit_level": "m",
+     "ttt2_damage": 33
+    }
+   ],
+   "ttt2_damage_total_wavu_sum": 136,
+   "frame_status": "missing_frames",
+   "note": "Per-hit damage only on Wavu (no per-hit startup); Fandom TTT2 total 105 \u2014 large discrepancy, see report. WH damage/scaling owed."
+  }
+ ],
+ "specials": [],
+ "coverage": {
+  "total_entries": 117,
+  "moves_entries": 115,
+  "strings_entries": 2,
+  "with_startup_frames": 77,
+  "without_startup_frames": 40,
+  "with_startup_frames_pct": 65.8,
+  "without_startup_frames_pct": 34.2,
+  "missing_from_bank": 0,
+  "missing_from_bank_pct": 0.0,
+  "notes": "'Without' = input+damage (or stance transition) known from public lists, but no startup frame published on the Wavu TTT2 page for that row. 'Missing from bank' = 0: every one of the 117 identified TTT2 entries is present in moves/strings. Uncounted items (generic universal moves, TTT2 tag-system moves, one ambiguous Wavu crawl row) are listed separately in the report and are NOT in this denominator \u2014 see report section 5."
+ },
+ "t5_note": "Tekken 5 / T5:DR comparison is in the report only (Fandom T5:DR list + SDTEKKEN T5 frame page for basic singles). No T5 entries are merged into this TTT2-primary bank."
+}

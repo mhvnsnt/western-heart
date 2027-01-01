@@ -67,6 +67,7 @@
      getHandCapability(bones);                 // { scheme, poses, ... }
    ============================================================ */
 import * as THREE from 'three';
+import { clampFingerAngles, fingerCapability, overridesForModel } from './joint-limits.js';
 
 export const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky'];
 export const SIDES = ['Left', 'Right'];
@@ -273,7 +274,8 @@ export class HandPoseBlender {
    *   safe, still no crash, but the curl axis is measured off a posed
    *   hand; prefer binding at build).
    */
-  constructor(bones = null) {
+  constructor(bones = null, opts = {}) {
+    this.jointOverrides = opts.jointOverrides || overridesForModel(opts.modelId); // per-model finger limits (Dec 26 lane B)
     this.current = 'fist';
     this.target = 'fist';
     this.blend = 1.0;
@@ -504,7 +506,8 @@ export class HandPoseBlender {
 
   // Apply one finger's current angles (degrees) as absolute local
   // quaternions. spreadRad is the seg1 fan spread about the palm normal.
-  _applyFinger(side, finger, anglesDeg, spreadRad) {
+  _applyFinger(side, finger, anglesDegIn, spreadRad) {
+    const anglesDeg = clampFingerAngles(finger, anglesDegIn, this.jointOverrides); // joint-limit clamp, every frame
     if (!this._bound) return;
     const resolved = this._bound.resolved;
     const perBone = this._bound.perBone;
@@ -589,3 +592,9 @@ export function setHandPose(bones, pose = 'fist', amount = 1.0) {
 // (it held the FIRST frame's quaternion forever — the stale-base bug);
 // rest is now captured once at bind. Nothing to clear.
 export function resetHandPoseCache() {}
+
+/** Roster finger-capability measurement (names only; skinning/dead-bone
+    proof separate, never claimed). Denominator 30 channels. */
+export function fingerCapabilityReport(bones) {
+  return fingerCapability(_bonesToList(bones).map((b) => b.name));
+}

@@ -26,15 +26,36 @@ import { resolveModelMaterials, assertModelUsable } from './material-runtime.js'
 // Lane 5: persistent Cache API for model bytes (see asset-cache.js).
 // A cache hit skips the network entirely; a miss stores the bytes
 // after a successful download. Never changes parse/ingest behavior.
-import { getCachedBuffer, putCachedBuffer } from './asset-cache.js';
+import { getCachedBuffer, putCachedBuffer, deleteCachedBuffer } from './asset-cache.js';
 // Split hosting (owner decision 2026-10-26: Pages shell + GLBs on R2).
 // resolveAssetCandidates maps one MODEL_URLS entry to its fetch order:
 // bundled models stay local; everything else tries the remote asset
 // base first (R2 once the bucket exists), then jsDelivr. One config
 // line in asset-config.js moves the base — no per-model changes.
-import { resolveAssetCandidates, looksLikeModel } from './asset-config.js';
+import { resolveAssetCandidates, looksLikeModel, repoPathForModelUrl, candidateKind } from './asset-config.js';
+import { verdictCandidate, allCandidatesFailed, sceneTextureStats } from './texture-gate.js';
+import { expectationForRepoPath } from './model-texture-expectations.js';
+
+
+/* PERMANENT texture gate (2026-12-31, owner: all models, never again).
+   PR #2268's isTexturelessCandidate() rejected only an ALL-textureless
+   candidate when another candidate remained and always accepted the
+   last one — a trimmed build, a partial strip, or a poisoned cache
+   could still render white. Acceptance is now verdictCandidate()
+   (texture-gate.js) against the generated registry expectation for
+   this model's repo path: texture / vertex-color / authored-flat /
+   authored-silhouette / runtime-tinted / donor-texture / quarantined.
+   No colour guessing, no last-candidate pass, all-bad throws
+   TextureGateError. isTexturelessCandidate stays as a stats helper
+   for old proof scripts ONLY — never as an acceptance verdict. */
+export function isTexturelessCandidate(gltf) {
+  const s = sceneTextureStats(gltf);
+  return s.meshes > 0 && s.textured === 0 && s.vertexColor === 0;
+}
 
 export const MODEL_URLS = {
+  'okashii-gyoza': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
+  'okashii-gyoza-attire1': '../roster/okashii-gyoza/attires/attire1/model-rigged.glb',
   // 2026-11-27: same file as pantera.glb (kept) with weights re-smoothed on the T7 King poses the fight plays
   // (tools/auto_rig/game_pose_seam_smooth.py): no strap shards off the shin / trouser tears in kicks.
   // Proof: docs/proof/2026-11-27/pantera-attires/.
@@ -204,6 +225,10 @@ export const MODEL_URLS = {
   'doc-frank-frankenstein': '../roster/doc-frank/attires/attire4/base/model-rerig.glb',
   'doc-frank-frankenstein-big': '../roster/doc-frank/attires/attire4/transformed/model-rerig.glb',
   'demonio-a1': '../roster/demonio/attires/attire1/model.glb',
+  // BYOU's own body (2026-12-14): the owner's Tripo 'lizard warrior 3d model' (b4aeb404), rigged 2026-11-29 to the
+  // roster-standard 73-joint Tripo skeleton + 6-bone tail, meshopt-compressed. Source: release byou-model-20261129
+  // asset byou-rigged-opt.glb (sha256 1b1b8a1c...b5717fb); the uncompressed master and raw Tripo stay in that release.
+  'byou': '../roster/byou/attires/attire1/model.glb',
   'demonio-winged': '../roster/demonio/attires/winged-devil/model-rigged.glb',
   'demonio-human': '../roster/demonio/attires/human/model-rerig.glb',
   'dxmmii-a2': '../roster/dxmmii/attires/attire2/model.glb',
@@ -252,7 +277,11 @@ export const MODEL_URLS = {
   // the remote bucket keeps serving the old file under the old name.
   'bf-jager': '../roster/bf-jager/attires/attire1/model-rigged-realigned.glb',
   'bf-kobra': '../roster/bf-kobra/attires/attire1/model-rigged.glb',
-  'bf-maime': '../roster/bf-maime/attires/attire1/model-rigged.glb',
+  // MAIME (owner 2026-11-11: "AshLane has the best maime and maime is a guy"): AshLane's fixed cast build
+  // (public/models/cast/MAIME_skinned.glb: textured 2048, 58-joint Mixamo rig) with Tripo's metallic 1.0 default
+  // undone (tools/models/fix_tripo_metallic.mjs). The Brutal Fist pull-in file model-rigged.glb (texture stripped,
+  // 15 untextured materials, quarantined by the material gate) stays beside it untouched.
+  'bf-maime': '../roster/bf-maime/attires/attire1/model-ashlane.glb',
   'bf-master-sensei': '../roster/bf-master-sensei/attires/attire1/model-rigged.glb',
   'bf-onyx': '../roster/bf-onyx/attires/attire1/model-rigged.glb',
   'bf-pablo': '../roster/bf-pablo/attires/attire1/model-rigged.glb',
@@ -340,10 +369,13 @@ export const MODEL_URLS = {
   // (flat colours) stays beside it.
   'kai-body': 'assets/models/kai-soul-tex.glb',
   'jin-body': 'assets/models/jin-body.glb',
-  // RETIRED 2026-11-21 (canon fix): the 'rin-body' key pointed at assets/models/rin-body.glb,
-  // which is the Steve Fox model, not Jin — wrong canon per owner 2026-10-15 (the Steve
-  // body belongs to Zui). RIN now loads 'demonio-a1' (roster-full.js). The file is NOT
-  // deleted — deletion is the owner's call.
+  // 2026-11-21: the old 'rin-body' key pointed at the Steve Fox model (wrong
+  // canon; Steve body belongs to Zui) and was retired. 2026-12-23 (#1999):
+  // roster-full.js points Rin at her own Truth-silhouette body again, but
+  // the MODEL_URLS key was missing, failing no-wrong-body on every PR.
+  // Key restored to Rin's own v2 body; owner rejected v2 quality
+  // 2026-12-23, Tripo-standard v3 rebuild owed and will replace this file.
+  'rin-body': 'assets/models/rin-body-v2.glb',
   'jin-t7': 'assets/models/jin.glb',
   // JIN KAZAMA "Bloodline Ember" (owner 2026-10-18 — see
   // roster/jin/attires/bloodline-ember/README.md): devil-gene texture reskin of the
@@ -542,8 +574,15 @@ export const MODEL_URLS = {
   // the outfit was textureless described the stripped conversion, not
   // the source blend). model-rigged-nooutfit.glb stays on disk untouched
   // as the named no-outfit option from 2026-11-03.
-  megami: '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
-  'megami-attire1': '../roster/parvati/attires/attire1/model-rigged-cdn.glb',
+  // SO REAL NEWEST DEFAULT (owner Dec 25, 2026): assembled A2 Roses & Bows +
+  // Flora hair seated/fitted exactly as So Real v32-v35, MegamiWalk/MegamiIdle
+  // baked in, 470-joint Parvati rig clean. Old squashed model-rigged-cdn.glb
+  // retired from default (kept in repo, UNUSED_DO_NOT_USE as default proof).
+  // Alternate = A1 Shrine Regalia + afro selectable, exclusive, never stacked.
+  // Assembly/proof: docs/MEGAMI-SOREAL-DEFAULT-2026-12-25.md - Muse Fringe
+  megami: '../roster/parvati/attires/attire1/model-soreal-default-a2-flora.glb',
+  'megami-attire1': '../roster/parvati/attires/attire1/model-soreal-default-a2-flora.glb',
+  'megami-attire2': '../roster/parvati/attires/attire2/model-soreal-alt-a1-afro.glb',
   // MENAJERII (2026-10-23, SmutBase 6 pipeline fighters 5-6): SmutBase Vixen
   // commission intake (Injustice 2-based). In-repo build = meshopt-compressed
   // (41.7 MB, validated); intake original (629.7 MB) archived on release
@@ -1490,9 +1529,12 @@ class AssetManager {
         disarmStall();
       }
     };
+    const expectation = expectationForRepoPath(repoPathForModelUrl(url));
     const attemptBody = async (signal, armStall) => {
       let firstErr = null;
       let lastErr = null;
+      const attempts = [];
+      let textureRejected = false;
       for (const cand of candidates) {
         // Lane 5: persistent-cache hit — report full byte progress once
         // (the bar must move on real bytes, not stall), then parse the
@@ -1508,7 +1550,19 @@ class AssetManager {
           if (cached && !signal.aborted && looksLikeModel(cached)) {
             if (onProgress) onProgress(1, cached.byteLength, cached.byteLength, id);
             try {
-              return await _sharedGLTFLoader().parseAsync(cached, cand);
+              const g = await _sharedGLTFLoader().parseAsync(cached, cand);
+              const verdict = verdictCandidate(expectation, g, id);
+              if (!verdict.accept) {
+                // Poisoned/stale cache entry: evict it and try the NEXT
+                // candidate. (The old code fell into a refetch of the
+                // same candidate and kept the bad bytes cached.)
+                console.warn(`[WH][TEXTURE-GATE] ${verdict.reason} [cache ${cand}] — evicting, falling through`);
+                attempts.push({ candidate: cand, reason: verdict.reason });
+                textureRejected = true;
+                await deleteCachedBuffer(cand);
+                continue;
+              }
+              return g;
             } catch (e) {
               if (e && e.name === 'AbortError') throw e;
             }
@@ -1560,15 +1614,29 @@ class AssetManager {
           if (!firstErr) firstErr = lastErr;
           continue;
         }
-        // Lane 5: persist the downloaded bytes for the next session.
-        // Fire-and-forget (never blocks the parse); a failed store is
-        // a silent no-op inside putCachedBuffer.
-        putCachedBuffer(cand, buf);
         // The candidate URL string is the parse base, so external .bin /
         // texture references resolve against the host that served the GLB.
         // A parse failure moves on to the next candidate instead of failing the whole load.
+        // TEXTURE GATE: bytes are cached ONLY after the verdict accepts
+        // them — caching first poisoned the persistent cache with the
+        // stale textureless copy for 48 h (Ryusan).
         try {
-          return await _sharedGLTFLoader().parseAsync(buf, cand);
+          const g = await _sharedGLTFLoader().parseAsync(buf, cand);
+          const verdict = verdictCandidate(expectation, g, id);
+          if (!verdict.accept) {
+            lastErr = new Error(`${verdict.reason} [${candidateKind(cand)} ${cand}]`);
+            if (!firstErr) firstErr = lastErr;
+            attempts.push({ candidate: cand, reason: lastErr.message });
+            textureRejected = true;
+            console.warn(`[WH][TEXTURE-GATE] rejected ${lastErr.message}`);
+            continue;
+          }
+          if (expectation && expectation.bytes && buf.byteLength !== expectation.bytes) {
+            console.warn(`[WH][TEXTURE-GATE] ${id}: divergent ${candidateKind(cand)} copy ` +
+              `${buf.byteLength} B vs repo ${expectation.bytes} B (texture verdict: ${verdict.code})`);
+          }
+          putCachedBuffer(cand, buf);
+          return g;
         } catch (e) {
           if (e && e.name === 'AbortError') throw e;
           lastErr = e;
@@ -1576,6 +1644,10 @@ class AssetManager {
           continue;
         }
       }
+      // Texture gate: if any candidate was rejected as textureless/
+      // stale and none accepted, fail LOUD with every candidate named.
+      // Never render the white model, never silently substitute.
+      if (textureRejected) throw allCandidatesFailed(id, attempts);
       // Name the FIRST (primary/local) failure, not only the last
       // fallback's: a local 404 followed by an unreachable CDN used to
       // surface as a bare "Failed to fetch", hiding the asset that is
@@ -1596,7 +1668,7 @@ class AssetManager {
         // retry. Any other AbortError came from our own stall watchdog or
         // the network stack (the old code rethrew those instantly, which
         // is what turned one slow model into a bounced fight).
-        if (ctrl.signal.aborted) throw e1;
+        if (ctrl.signal.aborted || (e1 && e1.textureGate)) throw e1;
         console.warn(`[WH] ${id} load failed, retrying:`, e1.message || e1);
         gltf = await attempt(); // throws to caller on second failure
       }
@@ -1621,6 +1693,16 @@ class AssetManager {
       await this.loadModels([d], null, { lane: 'user' }); return this.gltfs[d];
     });
     if (!this.materialReport[id].usable) throw new Error(`model ${id} blocked by material gate`);
+    // Donor-texture models are accepted textureless at candidate time
+    // ONLY because donor maps resolve here. Prove they actually did:
+    // a donor that failed to resolve must not instance white.
+    if (this.materialReport[id].resolvedFrom) {
+      const s = sceneTextureStats(gltf);
+      if (s.textured === 0) {
+        throw new Error(`TEXTURE GATE: ${id} donor ${this.materialReport[id].resolvedFrom} ` +
+          `did not resolve any base-colour map — refusing white model`);
+      }
+    }
     this.gltfs[id] = gltf;
     this.clips[id] = {};
     // Bind-pose Hips position (Z-up skeleton): animations must return
@@ -1819,7 +1901,9 @@ class AssetManager {
       }
     });
     if (skinnedCount === 0) {
-      console.error(`[WH] createInstance(${fighterId}): ZERO skinned meshes — fighter will be invisible!`);
+      // FAIL-LOUD (owner 2026-12-21 verdict): an unrigged model must never
+      // enter a match/proof as an invisible or bind-posed fighter.
+      throw new Error(`[WH] RIG GATE FAILED createInstance(${fighterId}): ZERO skinned meshes — unrigged model refused`);
     }
 
     const bones = {};
@@ -1841,6 +1925,13 @@ class AssetManager {
       if (!bones.Spine2 && bones.Chest) bones.Spine2 = bones.Chest;
     }
 
+    const boneCount = Object.keys(bones).length;
+    if (boneCount < 15) {
+      throw new Error(`[WH] RIG GATE FAILED createInstance(${fighterId}): only ${boneCount} bones — not an animated fighter rig`);
+    }
+    if (typeof window !== 'undefined') {
+      (window.__whRigGate = window.__whRigGate || {})[fighterId] = { skinnedCount, boneCount };
+    }
     const mixer = new THREE.AnimationMixer(model);
     const actions = {};
     const clips = this.clips[fighterId] || {};
@@ -1852,8 +1943,18 @@ class AssetManager {
     // (preferred) or Stage_Idle as its idle in this same
     // clip-selection path. Models with a real Idle are unchanged.
     const idleClip = clips.Idle || clips.Battle_Idle || clips.Stage_Idle || null;
+    // SO REAL LOCOMOTION ALIAS (owner Dec 26, 2026, Megami merge-clean):
+    // Megami's So Real default/alternate GLBs bake her walking + idle as
+    // MegamiWalk / MegamiIdle. Nothing aliased those names, so the clips
+    // never played and her Jun bank (which has no walk_fwd clip) fell
+    // back to stance for forward walk. Register the baked So Real clips
+    // as her embedded Walk/Idle; her Jun fight stance/moveset/bank stay
+    // on top in fighter.js (stance wins idle in a fight, walkBack and
+    // every attack stay Jun). Scoped to the exact clip names.
+    const walkClip = clips.Walk || clips.MegamiWalk || null;
+    const idleClip2 = idleClip || clips.MegamiIdle || null;
     for (const name of ['Idle', 'Walk', 'Run']) {
-      const clip = name === 'Idle' ? idleClip : clips[name];
+      const clip = name === 'Idle' ? idleClip2 : name === 'Walk' ? walkClip : clips[name];
       // ANIMATION GATE (owner t117u): in-game fighter instances are FIGHT context.
       if (clip && checkClip(name, clip, CTX.FIGHT).ok) {
         actions[name] = mixer.clipAction(clip);

@@ -37,6 +37,8 @@ Cancel command (u64): low 32 bits = direction mask (0x2 d/b, 0x4 d, 0x8 d/f, 0x1
 
 usage: python3 tools/anim/t7_move_resolve.py <GRE>/teardown/tekken7-steam/tkdata/mothead <code> \\
            game/assets/movesets/<fighter>.json [out.json]
+       python3 tools/anim/t7_move_resolve.py game/assets/anim/t7/<code>/graph.json <code> ...   (imported graph,
+           tools/anim/t7_graph_motbin.py, 2026-12-14)
 """
 import json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -334,7 +336,13 @@ def main():
     if strings: sys.argv.remove('--strings')
     motions = '--motions' in sys.argv
     if motions: sys.argv.remove('--motions')
-    mb = Motbin(sys.argv[1], sys.argv[2])
+    if sys.argv[1].endswith('graph.json'):
+        # 2026-12-14: an imported T7 move graph already in this repo stands in for the private mothead
+        # (tools/anim/t7_graph_motbin.py: same cancel lists, frame data and clips, read from graph.json)
+        from t7_graph_motbin import GraphMotbin
+        mb = GraphMotbin(sys.argv[1], sys.argv[2])
+    else:
+        mb = Motbin(sys.argv[1], sys.argv[2])
     ms = json.load(open(sys.argv[3]))
     out = resolve(mb, ms)
     if strings: resolve_strings(mb, ms, out['rows'], out['stats'])

@@ -1,4 +1,7 @@
 """Write the lash-fix GLBs:
+# UNUSED_DO_NOT_USE — broken exporter (owner order 2026-12-26). Arenas/models are NOT unused;
+# re-export them with tools/wh-export/wh_export.py. See docs/EXPORTER-REGISTRY-2026-12-26.md.
+import sys as _sys; _sys.exit("UNUSED_DO_NOT_USE exporter: use tools/wh-export/wh_export.py (Muse Fringe)")
   work/lashes_glam_megami.glb            standalone part (skin subset copied
                                          from the target: ancestor chains of
                                          the used joints + subset IBMs)

@@ -1,0 +1,209 @@
+{
+ "model_sha256": "80c572205f4470b713952ace4e65759d8904e563cd859d24a110c817b414cc8c",
+ "base_eyes5_sha256": "88a3682a1d2dff089e22d2bba67b5f2c43c64dab554a31e224df9daa83879ae7",
+ "unused": "PR #2150 eyes5 88a3682a mouth lip slab/teeth seating UNUSED_DO_NOT_USE (eyelids/blink from eyes5 BAKED GOOD, kept identical)",
+ "changed": [
+  {
+   "part": "GNM_TEETH_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_TEETH_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_GUMS_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_GUMS_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 1884
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 1884
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_AA",
+   "maxdiff_mm": 5.36346563603729
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_OH",
+   "maxdiff_mm": 5.9099330101162195
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_OO",
+   "maxdiff_mm": 8.796085320682323
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_EE",
+   "maxdiff_mm": 2.143337856978178
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_MM",
+   "maxdiff_mm": 3.95951175596565
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_FV",
+   "maxdiff_mm": 2.1242561633698642
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_smile",
+   "maxdiff_mm": 2.9567914898507297
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "morph_mouth_seal",
+   "maxdiff_mm": 1.997223123908043
+  }
+ ],
+ "eyelids_baked_identical": {
+  "OkashiiGyoza_morph_blink_L": true,
+  "OkashiiGyoza_morph_blink_R": true,
+  "OkashiiGyoza_morph_blink_3": true,
+  "GNM_EYE_L_POSITION": true,
+  "GNM_EYE_L_NORMAL": true,
+  "GNM_EYE_L_COLOR_0": true,
+  "GNM_EYE_L_JOINTS_0": true,
+  "GNM_EYE_L_WEIGHTS_0": true,
+  "GNM_SOCKET_L_POSITION": true,
+  "GNM_SOCKET_L_NORMAL": true,
+  "GNM_SOCKET_L_COLOR_0": true,
+  "GNM_SOCKET_L_JOINTS_0": true,
+  "GNM_SOCKET_L_WEIGHTS_0": true,
+  "GNM_LID_L_POSITION": true,
+  "GNM_LID_L_NORMAL": true,
+  "GNM_LID_L_TEXCOORD_0": true,
+  "GNM_LID_L_JOINTS_0": true,
+  "GNM_LID_L_WEIGHTS_0": true,
+  "GNM_LID_L_morph_blink_L": true,
+  "GNM_EYE_R_POSITION": true,
+  "GNM_EYE_R_NORMAL": true,
+  "GNM_EYE_R_COLOR_0": true,
+  "GNM_EYE_R_JOINTS_0": true,
+  "GNM_EYE_R_WEIGHTS_0": true,
+  "GNM_SOCKET_R_POSITION": true,
+  "GNM_SOCKET_R_NORMAL": true,
+  "GNM_SOCKET_R_COLOR_0": true,
+  "GNM_SOCKET_R_JOINTS_0": true,
+  "GNM_SOCKET_R_WEIGHTS_0": true,
+  "GNM_LID_R_POSITION": true,
+  "GNM_LID_R_NORMAL": true,
+  "GNM_LID_R_TEXCOORD_0": true,
+  "GNM_LID_R_JOINTS_0": true,
+  "GNM_LID_R_WEIGHTS_0": true,
+  "GNM_LID_R_morph_blink_R": true,
+  "GNM_EYE_3_POSITION": true,
+  "GNM_EYE_3_NORMAL": true,
+  "GNM_EYE_3_COLOR_0": true,
+  "GNM_EYE_3_JOINTS_0": true,
+  "GNM_EYE_3_WEIGHTS_0": true,
+  "GNM_SOCKET_3_POSITION": true,
+  "GNM_SOCKET_3_NORMAL": true,
+  "GNM_SOCKET_3_COLOR_0": true,
+  "GNM_SOCKET_3_JOINTS_0": true,
+  "GNM_SOCKET_3_WEIGHTS_0": true,
+  "GNM_LID_3_POSITION": true,
+  "GNM_LID_3_NORMAL": true,
+  "GNM_LID_3_TEXCOORD_0": true,
+  "GNM_LID_3_JOINTS_0": true,
+  "GNM_LID_3_WEIGHTS_0": true,
+  "GNM_LID_3_morph_blink_3": true
+ },
+ "eyelids_all_identical": true,
+ "animations_identical": true,
+ "materials_identical": true,
+ "timing": {
+  "lower_period_s": 2.0,
+  "third_period_s": 4.0,
+  "third_delay_s": 0.45,
+  "unchanged": true
+ },
+ "teeth_lip_penetration": {
+  "rest": {
+   "lip_verts_in_teeth_footprint": 1545,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -1.6237571835517883,
+   "lip_ybot_mm": 1527.1999835968018
+  },
+  "AA": {
+   "lip_verts_in_teeth_footprint": 1588,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -1.8064694995700847,
+   "lip_ybot_mm": 1528.4565918846056
+  },
+  "OH": {
+   "lip_verts_in_teeth_footprint": 1750,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -6.14501629024744,
+   "lip_ybot_mm": 1527.3713986971416
+  },
+  "OO": {
+   "lip_verts_in_teeth_footprint": 1492,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -0.7890051929280162,
+   "lip_ybot_mm": 1523.9439252763987
+  },
+  "EE": {
+   "lip_verts_in_teeth_footprint": 1438,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -1.5779272125655552,
+   "lip_ybot_mm": 1527.8702848008834
+  },
+  "MM": {
+   "lip_verts_in_teeth_footprint": 1557,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -0.39999850559979677,
+   "lip_ybot_mm": 1526.568656496238
+  },
+  "FV": {
+   "lip_verts_in_teeth_footprint": 1543,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -0.6420167628675699,
+   "lip_ybot_mm": 1528.0746158096008
+  },
+  "smile": {
+   "lip_verts_in_teeth_footprint": 1420,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -1.603857075679116,
+   "lip_ybot_mm": 1527.257368863502
+  },
+  "mouth_seal": {
+   "lip_verts_in_teeth_footprint": 1544,
+   "lip_behind_teeth_front_verts": 0,
+   "max_behind_mm": -1.684192568063736,
+   "lip_ybot_mm": 1526.7999553179834
+  }
+ },
+ "teeth_bottom_y_mm": 1526.3177156448364,
+ "teeth_front_zmax_mm": 63.906483352184296,
+ "lip_vs_skin": {
+  "median_mm": -0.45585818588733673,
+  "p90_mm": 0.35082772374153154,
+  "max_mm": 1.6501396894454956,
+  "was_eyes5": "median +0.98 p90 +4.66 max +6.41 (second lip)"
+ },
+ "defects": [
+  "mouth interior low-poly tongue/lower-teeth points jagged in extreme closeup AA (pre-existing, not rebuilt)",
+  "upper teeth mostly hidden behind roll in AA, tips show FV/OO; lip texture seam line still faintly visible extreme closeup",
+  "closed third crease thin dark slit extreme closeup (eyes5, unchanged, eyelids baked per owner)",
+  "in-engine check + owner verdict owed"
+ ]
+}

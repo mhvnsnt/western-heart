@@ -1,0 +1,341 @@
+diff --git a/libs/audio/cellAudio.c b/libs/audio/cellAudio.c
+index d2f8c67..c2cf856 100644
+--- a/libs/audio/cellAudio.c
++++ b/libs/audio/cellAudio.c
+@@ -52,6 +52,7 @@ extern uint32_t sys_event_queue_create_direct(uint64_t key, int32_t size);
+   #include <windows.h>
+   #include <mmdeviceapi.h>
+   #include <audioclient.h>
++  #include <timeapi.h>     /* timeBeginPeriod: even 5.33 ms notify pacing */
+   #include <process.h>
+ 
+   /* Define WASAPI COM GUIDs (avoids needing uuid.lib linkage for these) */
+@@ -280,12 +281,23 @@ static int audio_backend_init(void)
+ 
+     /* Request event-driven mode with a ~20ms buffer */
+     REFERENCE_TIME buf_duration = 200000; /* 20ms in 100ns units */
++    /* Shared mode only accepts the endpoint's own mix rate unless the audio
++     * engine is told to convert. A device running at 44.1 or 96 kHz otherwise
++     * rejects our 48 kHz stream with AUDCLNT_E_UNSUPPORTED_FORMAT (0x88890008)
++     * and every title is silent. */
++#ifndef AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM
++#define AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM 0x80000000
++#endif
++#ifndef AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY
++#define AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY 0x08000000
++#endif
++    const DWORD conv = AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY;
+     s_wasapi_event = CreateEventW(NULL, FALSE, FALSE, NULL);
+ 
+     hr = s_wasapi_client->lpVtbl->Initialize(
+         s_wasapi_client,
+         AUDCLNT_SHAREMODE_SHARED,
+-        AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
++        AUDCLNT_STREAMFLAGS_EVENTCALLBACK | conv,
+         buf_duration, 0, &wfx, NULL);
+ 
+     if (FAILED(hr)) {
+@@ -293,7 +305,7 @@ static int audio_backend_init(void)
+         hr = s_wasapi_client->lpVtbl->Initialize(
+             s_wasapi_client,
+             AUDCLNT_SHAREMODE_SHARED,
+-            0, buf_duration, 0, &wfx, NULL);
++            conv, buf_duration, 0, &wfx, NULL);
+         if (FAILED(hr)) {
+             printf("[cellAudio] WASAPI Initialize failed: 0x%08lX\n", hr);
+             s_wasapi_client->lpVtbl->Release(s_wasapi_client);
+@@ -566,10 +578,20 @@ static unsigned __stdcall audio_mix_thread_func(void* arg)
+      * With no device, pace on the performance counter instead. */
+     LARGE_INTEGER qf, q0; QueryPerformanceFrequency(&qf); QueryPerformanceCounter(&q0);
+     unsigned long long blocks = 0;
++    /* PS3_AUDIO_DEVICE_PACE=1 restores pacing purely on device room. That
++     * hands out blocks in bursts -- WASAPI frees ~10 ms at a time, so two
++     * blocks are mixed and two notify events sent back to back -- and a title
++     * that renders exactly one block per notify (Tekken 5 DR's SPU sound core)
++     * then leaves every other block silent. The PS3 fires its notify evenly
++     * every 5.33 ms; do the same on the performance counter, and use the
++     * device room only as a ceiling. */
++    static int dev_pace = -1;
++    if (dev_pace < 0) dev_pace = getenv("PS3_AUDIO_DEVICE_PACE") ? 1 : 0;
++    timeBeginPeriod(1);   /* Sleep(1) must mean ~1 ms, not the 15.6 ms default tick */
+     while (s_mix_thread_running) {
+         const int room = audio_backend_room();
+         if (room >= 0 && room < CELL_AUDIO_BLOCK_SAMPLES) { audio_backend_wait(); continue; }
+-        if (room < 0) {
++        if (room < 0 || !dev_pace) {
+             LARGE_INTEGER now; QueryPerformanceCounter(&now);
+             const long long due = q0.QuadPart +
+                 (long long)(blocks * CELL_AUDIO_BLOCK_SAMPLES * qf.QuadPart / CELL_AUDIO_SAMPLE_RATE);
+diff --git a/libs/codec/cellPamf.c b/libs/codec/cellPamf.c
+index 1b6275d..b250b4f 100644
+--- a/libs/codec/cellPamf.c
++++ b/libs/codec/cellPamf.c
+@@ -191,6 +191,7 @@ s32 cellPamfReaderGetPresentationStartTime(CellPamfReader* reader, u64* startTim
+         return (s32)CELL_PAMF_ERROR_INVALID_ARG;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return (s32)CELL_PAMF_ERROR_INVALID_ARG;   /* never initialised (bad header) */
+     vm_write64((u32)(uintptr_t)startTime, (u64)be32(base + PAMF_OFF_PRESENT_START));
+     return CELL_OK;
+ }
+@@ -202,6 +203,7 @@ s32 cellPamfReaderGetPresentationEndTime(CellPamfReader* reader, u64* endTime)
+         return (s32)CELL_PAMF_ERROR_INVALID_ARG;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return (s32)CELL_PAMF_ERROR_INVALID_ARG;   /* never initialised (bad header) */
+     vm_write64((u32)(uintptr_t)endTime, (u64)be32(base + PAMF_OFF_PRESENT_END));
+     return CELL_OK;
+ }
+@@ -213,6 +215,7 @@ u32 cellPamfReaderGetMuxRateBound(CellPamfReader* reader)
+         return 0;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return (s32)CELL_PAMF_ERROR_INVALID_ARG;   /* never initialised (bad header) */
+     return be32(base + PAMF_OFF_MUX_RATE);
+ }
+ 
+@@ -236,6 +239,7 @@ static const u8* get_stream_desc_raw(CellPamfReader* reader, u32 index)
+         return NULL;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return NULL;   /* never initialised (bad header) */
+     return base + reader->streamTableOffset + index * PAMF_STREAM_DESC_SIZE;
+ }
+ 
+@@ -482,6 +486,7 @@ s32 cellPamfReaderGetNumberOfEp(CellPamfReader* reader, s32* numEp)
+         return (s32)CELL_PAMF_ERROR_INVALID_ARG;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return (s32)CELL_PAMF_ERROR_INVALID_ARG;   /* never initialised (bad header) */
+     vm_write32((u32)(uintptr_t)numEp, be32(base + PAMF_OFF_EP_COUNT));
+     return CELL_OK;
+ }
+@@ -493,6 +498,7 @@ s32 cellPamfReaderGetEp(CellPamfReader* reader, u32 epIndex, CellPamfEp* ep)
+         return (s32)CELL_PAMF_ERROR_INVALID_ARG;
+ 
+     const u8* base = (const u8*)reader->pamfAddr;
++    if (!base) return (s32)CELL_PAMF_ERROR_INVALID_ARG;   /* never initialised (bad header) */
+     u32 epCount = be32(base + PAMF_OFF_EP_COUNT);
+     if (epIndex >= epCount)
+         return (s32)CELL_PAMF_ERROR_EP_NOT_FOUND;
+diff --git a/libs/spurs/cellSpurs.c b/libs/spurs/cellSpurs.c
+index b726efe..f7b5a48 100644
+--- a/libs/spurs/cellSpurs.c
++++ b/libs/spurs/cellSpurs.c
+@@ -21,8 +21,10 @@
+ #include <stdlib.h>   /* getenv -- an implicit decl returns int, truncating the pointer */
+ #include <string.h>
+ #include <stdint.h>
++#ifndef _WIN32
+ #include <sched.h>
+ #include <unistd.h>
++#endif
+ 
+ /* Bridge the real (BE) taskset EA + selected taskId from CreateTask to the image-22
+  * SPU dispatch (spu_workload.c), so spurs_pm_build_context can build the leaf's
+diff --git a/libs/video/cellGcmSys.c b/libs/video/cellGcmSys.c
+index ae229bc..cef4723 100644
+--- a/libs/video/cellGcmSys.c
++++ b/libs/video/cellGcmSys.c
+@@ -1776,8 +1776,16 @@ static void gcm_rsx_process_fifo_unlocked(void)
+                       fprintf(stderr, "[subch7] method=0x%04X data=0x%08X\n",
+                               m, vm_read32(dea)); }
+                 if (subch == 7 && m == 0x0B00u) {
+-                    extern void rsx_raise_user_cmd(u32 arg);
+-                    rsx_raise_user_cmd(vm_read32(dea));
++                    /* A title on the HLE cellGcmSys registered its handler with
++                     * cellGcmSetUserHandler: deliver through the pump. Only a
++                     * title on the firmware's libgcm listens on the sys_rsx
++                     * ISR queue. */
++                    if (s_user_handler_opd) {
++                        cellGcmQueueUserCommand(vm_read32(dea));
++                    } else {
++                        extern void rsx_raise_user_cmd(u32 arg);
++                        rsx_raise_user_cmd(vm_read32(dea));
++                    }
+                     continue;
+                 }
+                 /* GCM_SUBCH1_3D=1: treat subchannel 1 as the 3D object too.
+@@ -3290,10 +3298,41 @@ void cellGcmSetVBlankFrequency(u32 freq)
+     s_vblank_frequency = freq;
+ }
+ 
+-/* Store user command value */
+-void cellGcmSetUserCommand(u32 cmd)
+-{
+-    GCM_USER_STORE(cmd);
++/* cellGcmSetUserCommand(CellGcmContextData* ctx, u32 cause): append
++ * GCM_SET_USER_COMMAND (method 0xEB00) to the title's command buffer. The RSX
++ * raises the user interrupt when it reaches it, in order with the draws before
++ * it -- titles wait on that (Tekken 5 DR blocks its main loop on a semaphore
++ * its user handler posts). When ctx is not a command buffer we can write,
++ * deliver the cause straight away rather than dropping it. */
++void cellGcmSetUserCommand(void* ctx, u32 cause)
++{
++    const u32 c = (u32)(uintptr_t)ctx;
++    { static int n, dbg = -1; if (dbg < 0) dbg = getenv("GCM_USERCMD_DBG") ? 1 : 0;
++      if (dbg && n++ < 8) fprintf(stderr, "[gcm] SetUserCommand ctx=0x%08X cause=0x%X begin=0x%08X end=0x%08X cur=0x%08X io=0x%08X getoff=0x%X put=0x%X\n",
++        c, cause, c ? vm_read32(c) : 0, c ? vm_read32(c + 4) : 0, c ? vm_read32(c + 8) : 0,
++        c ? gcm_ea2io(vm_read32(c + 8)) : 0, s_fifo_getoff, vm_read32(GCM_CONTROL_GUEST_ADDR)); }
++    if (c) {
++        const u32 end = vm_read32(c + 4), cur = vm_read32(c + 8);
++        if (cur && cur + 8 + GCM_RECYCLE_SLACK <= end && gcm_ea2io(cur) != 0xFFFFFFFFu) {
++            vm_write32(cur, 0x0004EB00u);   /* 1 word, subchannel 7, method 0xB00 */
++            vm_write32(cur + 4, cause);
++            vm_write32(c + 8, cur + 8);
++            /* Kick the ring up to and including the command when the context is
++             * the one the RSX walks. Tekken 5 DR flushes only AFTER its handler
++             * has posted the semaphore it waits on, so without this the walker
++             * never reaches the command. Everything before it is complete --
++             * the title wrote it before calling us. */
++            if (c == s_gcm_context_ea) {
++                const u32 io = gcm_ea2io(cur + 8);
++                if (io != 0xFFFFFFFFu && io > vm_read32(GCM_CONTROL_GUEST_ADDR)) {
++                    atomic_thread_fence(memory_order_release);
++                    vm_write32(GCM_CONTROL_GUEST_ADDR, io);
++                }
++            }
++            return;
++        }
++    }
++    cellGcmQueueUserCommand(cause);
+ }
+ 
+ /* Called when a FIFO consumer retires a user-interrupt method. Publishing
+diff --git a/libs/video/cellGcmSys.h b/libs/video/cellGcmSys.h
+index 9684667..5737e17 100644
+--- a/libs/video/cellGcmSys.h
++++ b/libs/video/cellGcmSys.h
+@@ -428,7 +428,7 @@ void cellGcmSetSecondVFrequency(u32 freq);
+ void cellGcmSetVBlankFrequency(u32 freq);
+ 
+ /* User command */
+-void cellGcmSetUserCommand(u32 cmd);
++void cellGcmSetUserCommand(void* ctx, u32 cause);
+ /* Host FIFO consumer: defer the retired command to ppu_gcm_pump. */
+ void cellGcmQueueUserCommand(u32 cmd);
+ 
+diff --git a/libs/video/rsx_d3d12_backend.c b/libs/video/rsx_d3d12_backend.c
+index 1616f65..9003360 100644
+--- a/libs/video/rsx_d3d12_backend.c
++++ b/libs/video/rsx_d3d12_backend.c
+@@ -526,13 +526,21 @@ static HWND create_window(u32 width, u32 height, const char* title)
+ 
+     /* Keep the display awake (see rsx_null_backend.c). */
+     SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED);
+-    return CreateWindowExA(
++    /* PS3_WINDOW_BACKGROUND=1: open minimized and without taking focus, so an
++     * automated test run does not pop up over whatever the person at the PC
++     * is doing. The frame clock is real-time driven, so an occluded window
++     * keeps the game running. */
++    const int background = getenv("PS3_WINDOW_BACKGROUND") != NULL;
++    HWND hwnd = CreateWindowExA(
+         0, "ps3recomp_d3d12",
+         title ? title : "ps3recomp (D3D12)",
+-        WS_OVERLAPPEDWINDOW | WS_VISIBLE,
++        WS_OVERLAPPEDWINDOW | (background ? 0 : WS_VISIBLE),
+         CW_USEDEFAULT, CW_USEDEFAULT,
+         wr.right - wr.left, wr.bottom - wr.top,
+         NULL, NULL, GetModuleHandle(NULL), NULL);
++    if (hwnd && background)
++        ShowWindow(hwnd, SW_SHOWMINNOACTIVE);
++    return hwnd;
+ }
+ 
+ /* ---------------------------------------------------------------------------
+diff --git a/runtime/ppu/ppu_loader.cpp b/runtime/ppu/ppu_loader.cpp
+index 21e5584..7200ca8 100644
+--- a/runtime/ppu/ppu_loader.cpp
++++ b/runtime/ppu/ppu_loader.cpp
+@@ -20,9 +20,9 @@
+ 
+ /* Hoisted: code below was added above the original include block, so these
+  * have to be visible from here rather than 160 lines further down. */
++#include "../memory/guest_mem_atomic.h"   /* gm_load*, gm_store_bytes: every host */
+ #ifndef _WIN32
+ #include <atomic>
+-#include "../memory/guest_mem_atomic.h"
+ #include <execinfo.h>
+ #endif
+ #include <stdint.h>
+@@ -3335,7 +3335,9 @@ extern "C" void lv2_syscall(ppu_context* ctx)
+                 if (bt == (const char*)-1) bt = getenv("PS3_TTY_BT");
+                 if (bt && !done && strstr(cur, bt)) {
+                     done = 1;
++#ifndef _WIN32
+                     void* fr[32]; int n = backtrace(fr, 32); backtrace_symbols_fd(fr, n, 2);
++#endif
+                     ppu_dump_guest_stack(ctx, "tty");
+                 } }
+               if (run_len && strcmp(cur, last) == 0) {
+diff --git a/runtime/ppu/tests/boot_main.cpp b/runtime/ppu/tests/boot_main.cpp
+index e90b895..0425469 100644
+--- a/runtime/ppu/tests/boot_main.cpp
++++ b/runtime/ppu/tests/boot_main.cpp
+@@ -304,6 +304,7 @@ extern "C" int  rsx_null_backend_pump_messages(void);
+ #  define rsx_backend_pump    rsx_null_backend_pump_messages
+ #endif
+ extern "C" void cellGcm_rsx_process_fifo(void);   /* cellGcmSys.c: drain get->put */
++extern "C" void ppu_gcm_pump(void);               /* cellGcmSys.c: deliver vblank/flip/user handlers */
+ extern "C" void cellGcm_fifo_kick_wait(unsigned ms); /* idle wait, woken by a kick */
+ extern "C" unsigned cellGcm_flip_request_count(void);
+ extern "C" unsigned cellGcmGetCurrentDisplayBufferId(void);
+@@ -484,17 +485,31 @@ static DWORD WINAPI vblank_ticker(LPVOID)
+      * window DXGI Present throttles hard, which previously stalled these ticks and
+      * paced the game's main loop to ~0.5fps. Drive the ticks off REAL elapsed time
+      * and catch up in a bounded burst so present latency never slows the game. */
+-    ULONGLONG next_tick = GetTickCount64();
++    /* The vblank clock. Was GetTickCount64() + 16 ms: 62.5 Hz instead of the
++     * PS3's 59.94 (the game ran 4% fast), and on a ~15.6 ms tick-count
++     * granularity, so vblanks arrived in bursts and frames were uneven. Pace
++     * on the performance counter at 60000/1001 Hz; PS3_VBLANK_HZ overrides. */
++    LARGE_INTEGER vb_freq, vb_now;
++    QueryPerformanceFrequency(&vb_freq);
++    double vb_hz = 60000.0 / 1001.0;
++    if (const char* e = getenv("PS3_VBLANK_HZ")) { double v = atof(e); if (v >= 10.0 && v <= 240.0) vb_hz = v; }
++    const double vb_period = (double)vb_freq.QuadPart / vb_hz;
++    timeBeginPeriod(1);   /* the kick wait below must be able to sleep ~1 ms */
++    QueryPerformanceCounter(&vb_now);
++    double next_tick = (double)vb_now.QuadPart;
+     for (;;) {
+         /* Was Sleep(4). The FIFO kick event existed, was signalled on a dry
+          * fence queue, and had no waiter -- so a guest starved for `get` or a
+          * fence still paid the whole tick. Waiting on it keeps the same 4 ms
+          * ceiling when nothing kicks, and drains on demand when something
+          * does. */
+-        cellGcm_fifo_kick_wait(4);
+-        ULONGLONG now = GetTickCount64();
++        QueryPerformanceCounter(&vb_now);
++        { double ms = (next_tick - (double)vb_now.QuadPart) * 1000.0 / (double)vb_freq.QuadPart;
++          cellGcm_fifo_kick_wait(ms <= 1.0 ? 0 : (ms >= 4.0 ? 4 : (unsigned)ms)); }
++        QueryPerformanceCounter(&vb_now);
++        const double now = (double)vb_now.QuadPart;
+         int fired = 0;
+-        while ((long long)(now - next_tick) >= 0 && fired < 240) {
++        while (now >= next_tick && fired < 240) {
+             cellGcmTickVBlank();
+             cellGcmTickFlip();
+             /* Present a pending flip BEFORE draining further: the flip fires
+@@ -513,7 +528,7 @@ static DWORD WINAPI vblank_ticker(LPVOID)
+              * Doing it here (not after present) keeps those fences advancing at 60Hz
+              * even when present() throttles on a hidden/occluded window. */
+             if (rsx_ok) cellGcm_rsx_process_fifo();
+-            next_tick += 16;                 /* ~60 Hz */
++            next_tick += vb_period;          /* 59.94 Hz */
+             fired++;
+         }
+         if (fired >= 240) next_tick = now;   /* fell too far behind -> resync */
+@@ -528,6 +543,13 @@ static DWORD WINAPI vblank_ticker(LPVOID)
+             }
+             cellGcm_rsx_process_fifo();
+         }
++        /* PS3_GCM_TICKER_PUMP=1: deliver pending GCM handlers from this thread
++         * too, the way the PS3 runs them on its own interrupt thread. Without
++         * it they only reach the guest at an HLE call -- and a title whose
++         * every thread is parked in a semaphore its user handler posts
++         * (Tekken 5 DR) never makes one. */
++        { static int tp = -1; if (tp < 0) { const char* e = getenv("PS3_GCM_TICKER_PUMP"); tp = (e && *e == '1') ? 1 : 0; }
++          if (tp) ppu_gcm_pump(); }
+         /* YDKJ_INJECT_Q3: the main thread polls q3 (load/state-complete) each frame but
+          * it's never posted (producer signals a condvar, never enqueues). Inject a q3
+          * event periodically to test whether delivering the completion advances the

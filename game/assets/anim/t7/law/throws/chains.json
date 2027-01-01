@@ -1,0 +1,61 @@
+[
+ {
+  "root": {
+   "id": 2182,
+   "name": "bb_n",
+   "anim": "Elw_PSbb_n(DVD)",
+   "receiver": [
+    "bb_y"
+   ],
+   "damage": 35.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1+2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "nuke36_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2184,
+     "input": "1, 2, 1+2",
+     "cancel_window": [
+      1,
+      33
+     ],
+     "cancel_frame": 34,
+     "seq_window": 40,
+     "req": 0,
+     "node": {
+      "id": 2184,
+      "name": "bb2_n",
+      "anim": "Elw_PSbb2_n(DVD)",
+      "receiver": [
+       "bb2_y"
+      ],
+      "damage": 40.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 40.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    }
+   ],
+   "path_total_if_finished": 35.0
+  },
+  "reached_by": [
+   {
+    "attempt": "Thrmv_B2_00",
+    "situation": "front",
+    "commands": [
+     "d/f+1+2"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+# T7 roster batch check: the native TKMovesets2 roster batch must reproduce game/assets/anim/t7/king/
+# within 1e-5 (owner standard, 2026-12-04). CI cannot re-run the batch (it needs the private T7 game files),
+# so it runs the comparator self-tests and verifies the committed report against today's king/ (sha256).
+name: t7-roster-check
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/anim/t7_roster_*'
+      - 'tools/anim/t7_tkm_bake.py'
+      - 'tools/anim/t7_codes.json'
+      - 'tools/anim/t7-roster-kingcheck.json'
+      - 'tools/anim/test_t7_roster_compare.py'
+      - 'tools/anim/tkmovesets2/**'
+      - '.github/workflows/t7-roster-check.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  king-within-1e-5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            tools/anim
+            game/assets/anim/t7/king
+          sparse-checkout-cone-mode: false
+      - name: King batch output vs king/ (within 1e-5)
+        run: python3 -m unittest discover -s tools/anim -p 'test_t7_roster_compare.py' -v

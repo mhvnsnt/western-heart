@@ -1,0 +1,721 @@
+{
+ "air-d+1+3-double-heel-hold": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_AirWaki_n"
+    ],
+    "total": 15
+   },
+   "links": [],
+   "name": "air-d+1+3-double-heel-hold",
+   "oppAir": 2,
+   "start": "d+1+3"
+  },
+  "hits": [
+   15.0
+  ],
+  "path": [
+   "Kg_AirWaki_n"
+  ],
+  "run": "runB/s5",
+  "total": 15.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "air-d+1+3-flapjack": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_AirWaki_n",
+     "Kg_AirFlap_n"
+    ],
+    "total": 30
+   },
+   "links": [
+    {
+     "at": 20,
+     "presses": [
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "name": "air-d+1+3-flapjack",
+   "oppAir": 2,
+   "start": "d+1+3"
+  },
+  "hits": [
+   15.0,
+   15.0
+  ],
+  "path": [
+   "Kg_AirWaki_n",
+   "Kg_AirFlap_n"
+  ],
+  "run": "runB/s5",
+  "total": 30.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "air-d+2+4-giant-swing": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_AirWaki_n",
+     "Kg_AirGsw_n"
+    ],
+    "total": 40
+   },
+   "links": [
+    {
+     "at": 20,
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "name": "air-d+2+4-giant-swing",
+   "oppAir": 2,
+   "start": "d+2+4"
+  },
+  "hits": [
+   15.0,
+   12.0,
+   13.0
+  ],
+  "path": [
+   "Kg_AirWaki_n",
+   "Kg_AirGsw_n"
+  ],
+  "run": "runB/s5",
+  "total": 40.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "crouch-d+1+3-knuckle-bomb": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_Knuckle_n"
+    ],
+    "total": 15
+   },
+   "links": [],
+   "name": "crouch-d+1+3-knuckle-bomb",
+   "oppCrouch": true,
+   "start": "d+1+3"
+  },
+  "hits": [
+   15.0
+  ],
+  "path": [
+   "Kg_Knuckle_n"
+  ],
+  "run": "runB/s2",
+  "total": 15.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "crouch-rssb-starter-stretch-bomb": {
+  "case": {
+   "expect": {
+    "path": [
+     "KgnewcoL_1Bn",
+     "Kgnewco_2_n"
+    ],
+    "total": 40
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    }
+   ],
+   "name": "crouch-rssb-starter-stretch-bomb",
+   "oppCrouch": true,
+   "start": "n,d/f,n,d/f+1+3"
+  },
+  "hits": [
+   25.0,
+   15.0
+  ],
+  "path": [
+   "KgnewcoL_1Bn",
+   "Kgnewco_2_n"
+  ],
+  "run": "runB/s3",
+  "total": 40.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "d+1+3-vs-standing-whiffs": {
+  "case": {
+   "expect": {
+    "path": [],
+    "total": 0
+   },
+   "links": [],
+   "name": "d+1+3-vs-standing-whiffs",
+   "start": "d+1+3"
+  },
+  "hits": [],
+  "path": [],
+  "run": "runB/s1",
+  "total": 0.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "jgs-1+4": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_TTT1a_n"
+    ],
+    "total": 20
+   },
+   "links": [],
+   "name": "jgs-1+4",
+   "start": "3+4,1+4",
+   "startGap": 4
+  },
+  "hits": [
+   20.0
+  ],
+  "path": [
+   "Kg_TTT1a_n"
+  ],
+  "run": "runB/s4",
+  "total": 20.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "jgs-1+4-ttt2": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_TTT1a_n",
+     "Kg_TTT2_n"
+    ],
+    "total": 32
+   },
+   "links": [
+    {
+     "at": 20,
+     "presses": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ]
+    }
+   ],
+   "name": "jgs-1+4-ttt2",
+   "start": "3+4,1+4",
+   "startGap": 4
+  },
+  "hits": [
+   20.0,
+   12.0
+  ],
+  "path": [
+   "Kg_TTT1a_n",
+   "Kg_TTT2_n"
+  ],
+  "run": "runB/s4",
+  "total": 32.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "jgs-2+3": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_TTT1b_n"
+    ],
+    "total": 20
+   },
+   "links": [],
+   "name": "jgs-2+3",
+   "start": "3+4,2+3",
+   "startGap": 4
+  },
+  "hits": [
+   20.0
+  ],
+  "path": [
+   "Kg_TTT1b_n"
+  ],
+  "run": "runB/s4",
+  "total": 20.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "piledriver-boston-crab": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_tiger_n",
+     "boston_n"
+    ],
+    "total": 45
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "1+2",
+      "3",
+      "4",
+      "1+2"
+     ]
+    }
+   ],
+   "name": "piledriver-boston-crab",
+   "start": "n,d,d/f,f+1"
+  },
+  "hits": [
+   30.0,
+   15.0
+  ],
+  "path": [
+   "Kg_tiger_n",
+   "boston_n"
+  ],
+  "run": "runB/s1",
+  "total": 45.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "piledriver-face-buster": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_tiger_n",
+     "tigerEX_n",
+     "tiger2_n"
+    ],
+    "total": 70
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "1+2",
+      "1+2"
+     ]
+    }
+   ],
+   "name": "piledriver-face-buster",
+   "start": "n,d,d/f,f+1"
+  },
+  "hits": [
+   35.0
+  ],
+  "path": [
+   "Kg_tiger_n",
+   "tigerEX_n",
+   "tiger2_n"
+  ],
+  "run": "runB/s1",
+  "total": 35.0,
+  "verdict": {
+   "escaped": null,
+   "pass": false,
+   "path": true,
+   "total": false
+  }
+ },
+ "piledriver-starter": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kg_tiger_n"
+    ],
+    "total": 30
+   },
+   "links": [],
+   "name": "piledriver-starter",
+   "start": "n,d,d/f,f+1"
+  },
+  "hits": [
+   30.0
+  ],
+  "path": [
+   "Kg_tiger_n"
+  ],
+  "run": "runB/s1",
+  "total": 30.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-manhattan-victory-giantswing": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kgnewco_1_n",
+     "Kgnewco_2_n",
+     "Kgnewcok2Bn",
+     "Kgnewcok3Bn",
+     "Kgnewcok4Bn",
+     "Kgnewcok5Bn"
+    ],
+    "total": 98
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "3+4",
+      "1+2",
+      "1+2+4"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "1",
+      "2",
+      "3+4",
+      "1+2"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "name": "rssb-manhattan-victory-giantswing",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0,
+   15.0,
+   15.0,
+   18.0,
+   25.0
+  ],
+  "path": [
+   "Kgnewco_1_n",
+   "Kgnewco_2_n",
+   "Kgnewcok2Bn",
+   "Kgnewcok3Bn",
+   "Kgnewcok4Bn",
+   "Kgnewcok5Bn"
+  ],
+  "run": "runA/s2",
+  "total": 98.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-powerbomb-escape-1": {
+  "case": {
+   "breakBtn": "1",
+   "breakLink": 2,
+   "expect": {
+    "escaped": true,
+    "path": [
+     "Kgnewco_1_n",
+     "Kgnewco_2_n",
+     "Kgnewcok3_n"
+    ],
+    "total": 40
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    }
+   ],
+   "name": "rssb-powerbomb-escape-1",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0,
+   15.0
+  ],
+  "path": [
+   "Kgnewco_1_n",
+   "Kgnewco_2_n",
+   "Kgnewcok3_n"
+  ],
+  "run": "runA/s2",
+  "total": 40.0,
+  "verdict": {
+   "escaped": true,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-powerbomb-giantswing": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kgnewco_1_n",
+     "Kgnewco_2_n",
+     "Kgnewcok3_n",
+     "Kgnewcok4_n",
+     "Kgnewcok5_n"
+    ],
+    "total": 87
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ]
+    }
+   ],
+   "name": "rssb-powerbomb-giantswing",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0,
+   15.0,
+   22.0,
+   25.0
+  ],
+  "path": [
+   "Kgnewco_1_n",
+   "Kgnewco_2_n",
+   "Kgnewcok3_n",
+   "Kgnewcok4_n",
+   "Kgnewcok5_n"
+  ],
+  "run": "runA/s1",
+  "total": 87.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-powerbomb-musclebuster": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kgnewco_1_n",
+     "Kgnewco_2_n",
+     "Kgnewcok3_n",
+     "Kgnewco_6_n"
+    ],
+    "total": 92
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "2",
+      "1+2"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "1",
+      "2",
+      "3+4"
+     ]
+    },
+    {
+     "at": 60,
+     "presses": [
+      "3",
+      "1",
+      "2",
+      "3+4",
+      "1+2+3+4"
+     ]
+    }
+   ],
+   "name": "rssb-powerbomb-musclebuster",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0,
+   15.0,
+   22.0,
+   30.0
+  ],
+  "path": [
+   "Kgnewco_1_n",
+   "Kgnewco_2_n",
+   "Kgnewcok3_n",
+   "Kgnewco_6_n"
+  ],
+  "run": "runA/s2",
+  "total": 92.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-starter": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kgnewco_1_n"
+    ],
+    "total": 25
+   },
+   "links": [],
+   "name": "rssb-starter",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0
+  ],
+  "path": [
+   "Kgnewco_1_n"
+  ],
+  "run": "runA/s1",
+  "total": 25.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ },
+ "rssb-wrong-input": {
+  "case": {
+   "expect": {
+    "path": [
+     "Kgnewco_1_n"
+    ],
+    "total": 25
+   },
+   "links": [
+    {
+     "at": 30,
+     "presses": [
+      "2",
+      "1",
+      "1+2"
+     ]
+    }
+   ],
+   "name": "rssb-wrong-input",
+   "start": "d/f+2+4"
+  },
+  "hits": [
+   25.0
+  ],
+  "path": [
+   "Kgnewco_1_n"
+  ],
+  "run": "runA/s1",
+  "total": 25.0,
+  "verdict": {
+   "escaped": null,
+   "pass": true,
+   "path": true,
+   "total": true
+  }
+ }
+}

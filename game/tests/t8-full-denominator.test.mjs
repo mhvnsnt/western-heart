@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert';
+const d = JSON.parse(readFileSync(new URL('../data/t8-full-denominator.json', import.meta.url)));
+assert.equal(d.denominator.frame_data_chars.held, 43);
+assert.equal(d.denominator.fight_clip_bytes.held, 0);
+assert.equal(d.denominator.rigs_skeletons_joints.held, 0);
+const p = JSON.parse(readFileSync(new URL('../assets/movesets/pantera.json', import.meta.url)));
+const unmapped = Object.entries(p.slots).filter(([, t]) => String(p.moves[t].anim_ref).startsWith('UNMAPPED')).map(([k]) => k).sort();
+assert.deepEqual(unmapped, [...d.pantera_king.still_unmapped].sort());
+for (const s of p.t8_wrong_move_fix_20261225.fixed_slots) assert.ok(!String(p.moves[p.slots[s]].anim_ref).startsWith('UNMAPPED'), s);
+console.log('t8-full-denominator PASS unmapped', unmapped.length);

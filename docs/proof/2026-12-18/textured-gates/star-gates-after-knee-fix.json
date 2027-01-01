@@ -1,0 +1,43 @@
+{
+ "fighter": "star",
+ "model": "star",
+ "texture": {
+  "ok": true,
+  "textured": 23086,
+  "flat": 0,
+  "total": 23086,
+  "fails": []
+ },
+ "legs": {
+  "stance": {
+   "frames": 15,
+   "failFrames": 0,
+   "first": []
+  },
+  "heavy": {
+   "frames": 15,
+   "failFrames": 5,
+   "first": [
+    {
+     "f": 5,
+     "fails": [
+      "R ankle twisted 53°"
+     ]
+    },
+    {
+     "f": 7,
+     "fails": [
+      "L ankle twisted 76°"
+     ]
+    },
+    {
+     "f": 10,
+     "fails": [
+      "R ankle twisted 51°"
+     ]
+    }
+   ]
+  }
+ },
+ "ok": false
+}

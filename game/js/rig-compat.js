@@ -34,8 +34,13 @@ import { SEMANTIC_ROLES } from './retarget.js';
 // in docs/research/OSS-LANE8-2026-10-24.md; 'custom' matches
 // nothing and falls through to the correspondence-free path —
 // it is still a supported rig.
+// t7-160 chest (2026-12-14 fix): was 'Pectoral', which on the real Alisa
+// bone list (test/fixtures/alisa-bone-names.json) matched lPectoral_Root,
+// the LEFT breast bone, not the chest. The spine chain there is Spine,
+// Spine1, Spine2; Spine2 is the chest, the same bone t3anims.js maps the
+// canonical Chest to (CANON_TO_TARGET).
 export const RIG_TYPES = Object.freeze({
-  't7-160': { bones: 160, patterns: { hips: 'Hips', spine: 'Spine', chest: 'Pectoral', neck: 'Neck', head: 'Head', shoulderL: 'LeftShoulder', elbowL: 'LeftForeArm', wristL: 'LeftHand', shoulderR: 'RightShoulder', elbowR: 'RightForeArm', wristR: 'RightHand', hipL: 'LeftUpLeg', kneeL: 'LeftLeg', ankleL: 'LeftFoot', hipR: 'RightUpLeg', kneeR: 'RightLeg', ankleR: 'RightFoot' } },
+  't7-160': { bones: 160, patterns: { hips: 'Hips', spine: 'Spine', chest: 'Spine2', neck: 'Neck', head: 'Head', shoulderL: 'LeftShoulder', elbowL: 'LeftForeArm', wristL: 'LeftHand', shoulderR: 'RightShoulder', elbowR: 'RightForeArm', wristR: 'RightHand', hipL: 'LeftUpLeg', kneeL: 'LeftLeg', ankleL: 'LeftFoot', hipR: 'RightUpLeg', kneeR: 'RightLeg', ankleR: 'RightFoot' } },
   't3': { bones: null, patterns: { hips: 'hips', spine: 'spine', chest: 'chest', neck: 'neck', head: 'head', shoulderL: 'shoulderl', elbowL: 'elbowl', wristL: 'wristl', shoulderR: 'shoulderr', elbowR: 'elbowr', wristR: 'wristr', hipL: 'hipl', kneeL: 'kneel', ankleL: 'anklel', hipR: 'hipr', kneeR: 'kneer', ankleR: 'ankler' } },
   'cape-94': { bones: 94, patterns: { hips: 'pelvis', spine: 'spine_1', chest: 'chest', neck: 'neck_1', head: 'head', shoulderL: 'clavicle_L', elbowL: 'forearm_L', wristL: 'hand_L', shoulderR: 'clavicle_R', elbowR: 'forearm_R', wristR: 'hand_R', hipL: 'thigh_L', kneeL: 'shin_L', ankleL: 'foot_L', hipR: 'thigh_R', kneeR: 'shin_R', ankleR: 'foot_R' } },
   'tripo': { bones: null, patterns: { hips: 'root', spine: 'spine', chest: 'chest', neck: 'neck', head: 'head', shoulderL: 'left_shoulder', elbowL: 'left_elbow', wristL: 'left_wrist', shoulderR: 'right_shoulder', elbowR: 'right_elbow', wristR: 'right_wrist', hipL: 'left_hip', kneeL: 'left_knee', ankleL: 'left_ankle', hipR: 'right_hip', kneeR: 'right_knee', ankleR: 'right_ankle' } },

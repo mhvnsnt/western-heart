@@ -11,6 +11,8 @@
 import { inReach, moveReach, attackPhase } from './combat-core.js';
 import { testSweptHit } from './hitbox.js';
 import { reactionFor, feelFor, emit as emitCombat } from './combat-systems.js';
+import { lateralTolerance, pushbackFor, KO_SLOWMO, whiffRecovery } from './tekken-fight-feel.js'; // Dec 28: tracking/homing, wall pushback transfer, KO slow-mo, whiff marking
+import { T8_CHECKLIST_SUMMARY, WIRED_HELD_MODULES } from './t8-systems-checklist.js'; // Dec 30 lane C: T8 everything checklist 30/30; wires t8-systems/limb-collision/character-systems-registry held modules
 import * as THREE from 'three';
 import { Arena } from './scene.js';
 // LOADSPEED (2026-10-22): fighter.js (rigs, T3 wiring, movesets) is fight-only —
@@ -29,6 +31,9 @@ async function gungakuAI() {
 import { audio } from './audio.js';
 import { feedT7GraphInput } from './t7-graph-input.js'; // its tekkenDirOf is this file's _tekkenDir (same body, test-checked)
 import { voice } from './voice.js';
+import { announcer } from './announcer.js'; // owner announcer pack 2026-12-21 (CvS2 model)
+import { WrestlingMatch, poseForKind } from './wrestling-systems.js';
+import { fieldEnabled, WEAPON_ANNOUNCER_SLOTS } from './weapons-inferno-field.js'; // weapons/Inferno fielded Dec 27: real props, Tekken 1/2/3/4 // owner item 4: pin/submission/rope-break + cover/lock poses + count-out (2026-12-21)
 import { music } from './music.js';
 import { getStage } from './stages.js';
 import { applyFighterProfile } from './customization-consumer.js';
@@ -150,6 +155,7 @@ export class Game {
     this._roundLockT = 0;
     this._hitStop = 0;
     this._slowMo = 0; // V-System: V-Shift slow-mo timer (real seconds)
+    this._koSlowMo = 0; // Tekken KO slow-mo timer (real seconds, tekken-fight-feel.js)
     // Tekken hit-effect stack (hitfx.js): spark + debris + ring + flash,
     // dt-driven so hitstop freezes the whole stack like Tekken.
     this.hitfx = new HitFX(this.arena.scene);
@@ -164,13 +170,26 @@ export class Game {
     this.feel = { hitstop: 1, shake: 1, knockback: 1, launch: 1 };
 
     /* ---- game-modes lane hooks (modes.js) ----
-       onMatchEnd(playerWon): fired when a full match (not a round) is
-       decided, instead of ui.matchOver. Null = classic behavior.
+       onMatchEnd(playerWon, result): fired when a full match (not a
+       round) is decided, instead of ui.matchOver. Null = classic.
+       result is 'win' | 'lose' | 'draw' (2026-12-21 lane B): a tied
+       match (e.g. DOUBLE K.O. to 2-2) is a DRAW, never a loss.
+       playerWon stays boolean (false on a draw) so ladder/story/etc.
+       handlers keep their not-a-win path unchanged.
        training: endless rounds vs a passive dummy; rounds auto-reset.
        matchStats: per-match player action counters, folded into the
        story reincarnation profile. Reset in startMatch. */
     this.onMatchEnd = null;
     this.training = false;
+    /* Wrestling rules (owner item 4, 2026-12-21): opt-in per match
+       (startMatch opts.wrestling, or ?wrestling=1) so the default
+       Tekken round flow is untouched. wrestling = the
+       WrestlingMatch arbiter (pin 1-2-3/kick-out, submission/
+       tap-out via ChronoGrapple, rope break, paired grapple). */
+    this.wrestling = null;
+    this.wrestlingRules = false;
+    this._wrestlingFinish = null;
+    this._downT = { p1: 0, p2: 0 };
     this.matchStats = null;
 
     /* Stage-break + rage directors (created once, rebound per match). */
@@ -187,6 +206,12 @@ export class Game {
        camOverride (scene.js) gives it the third-person camera. Null =
        classic versus flow. */
     this.brawler = null;
+    /* Per-fixed-step hooks (replay recorder, training): consumers push
+       here; Game._update fires them. Was never initialized — recorder
+       attach threw 'reading push' in-engine Dec 26 2026 (Muse Fringe). */
+    this._tickHooks = [];
+    this.t8Checklist = T8_CHECKLIST_SUMMARY; // 30/30 systems registry summary (game/data/t8-systems-checklist.json)
+    this.t8HeldModules = WIRED_HELD_MODULES; // reference core + limb solver + character registry, integration named owed in checklist rows
 
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
@@ -216,6 +241,31 @@ export class Game {
     // Lane 4: stage selection drives arena, collision bounds, spawns.
     const stage = getStage(stageId || 'shrine');
     setArenaLimit(stage.dims.wallDistance); this._arenaLimit = stage.dims.wallDistance;
+    if (this.arena && this.arena.setArenaLimit) this.arena.setArenaLimit(stage.dims.wallDistance);
+    // Wrestling rules: on a real ring stage (No Mercy ropes,
+    // stages.js: mat +-3.64 m, posts/ropes at +-3.95 m, wall
+    // 5.2 m) the ropes are the rope-break line and beyond them
+    // is outside for the referee count-out. On a non-ring stage
+    // the arena wall is the rope line and the outer strip
+    // inside it is outside. ?wrestling=1 stays as a QA flag;
+    // the real entry is the WRESTLING menu mode.
+    this.wrestlingRules = opts.wrestling != null ? !!opts.wrestling
+      : (typeof location !== 'undefined' && new URLSearchParams(location.search).has('wrestling'));
+    const _ringStage = !!stage.ropes;
+    this.wrestling = this.wrestlingRules
+      ? new WrestlingMatch({
+          ropeX: _ringStage ? 3.95 : stage.dims.wallDistance,
+          ringOutX: _ringStage ? 3.95 : Math.max(1, stage.dims.wallDistance - 0.6),
+          ringOutZ: _ringStage ? 3.95 : Infinity,
+          // Match-type finish layer (match-rules.js via modes.js):
+          // pin-only / submission-only / cage & falls-anywhere
+          // (no count-out) must gate the real systems, not just menu.
+          pin: opts.pin, submission: opts.submission,
+          countOut: opts.countOut,
+          onEvent: (ev) => this._onWrestlingEvent(ev),
+        })
+      : null;
+    this._wrestlingFinish = null;
     this._stageId = stage.id;
     this._stageName = stage.name;
 
@@ -224,7 +274,17 @@ export class Game {
     // their real data. Modules come via lazy.js (loadspeed-safe).
     const msApi = await lazy.movesets();
     this._msApi = { playedMoveset: msApi.playedMoveset, getFighterMoveset: msApi.getFighterMoveset };
-    this._stageFx = { setArenaLimit, setGroundY };
+    // Wall break extends the bound through this fx: fighter clamp,
+    // game._arenaLimit AND the fight camera must all move together,
+    // or the camera stays behind the breach with debris covering the
+    // fighters (2026-12-22 smooth-match wall-break occlusion).
+    this._stageFx = {
+      setArenaLimit: (v) => {
+        setArenaLimit(v); this._arenaLimit = v;
+        if (this.arena && this.arena.setArenaLimit) this.arena.setArenaLimit(v);
+      },
+      setGroundY,
+    };
     if (!this.stageBreaks) this.stageBreaks = new StageBreaks(this);
     if (!this.rage) this.rage = new RageSystem(this);
     if (!this.soulurge) this.soulurge = new SoulUrge(this);
@@ -308,6 +368,29 @@ export class Game {
     // Stage content streams in (Tekken retro OBJs fetch async); the fight
     // intro runs on the base arena while the shell loads.
     this.arena.setStage(stage.id);
+    // Weapons core Tekken territory, stage-based availability
+    // (owner Dec 27): wrestling ring arenas (under-ring/apron),
+    // backstage brawl arenas (floor props), cage (selected inside
+    // + bring more in), Inferno specialty arena. Other arenas
+    // none yet. Core fighters/movesets/inputs untouched; Tekken
+    // intro/crowd unchanged.
+    this._whField = null;
+    { const en = fieldEnabled({ opts, stage, stageId: stage.id, wrestlingRules: this.wrestlingRules,
+        search: typeof location !== 'undefined' ? location.search : '' });
+      if (en.weapons) { try {
+        const { fieldWeaponsInferno } = await import('./weapons-inferno-field.js');
+        this._whField = await fieldWeaponsInferno(THREE, this.arena.scene,
+          { half: stage.dims.wallDistance, inferno: en.inferno, base: '',
+            mode: en.mode, props: en.props, cageInside: en.cageInside });
+      } catch (e) {
+        // Texture-gate failures are labelled loud, never a white prop:
+        // the field is omitted and the error is surfaced for proof/UI.
+        console.error('[WH][TEXTURE-GATE] weapons/Inferno field failed:', e?.message || e);
+        if (typeof window !== 'undefined') {
+          window.__whTextureGateErrors = window.__whTextureGateErrors || [];
+          window.__whTextureGateErrors.push(String(e?.message || e));
+        }
+      } } }
     // FIGHTER DEPTH (2026-10-22, worker 34): ki charge, tag relay, cloth/hair,
     // combo trials, ghost AI, replay analysis, stage intros/variants, versus
     // banter, movelist UI, special style, punishment training. Dynamic import
@@ -323,8 +406,11 @@ export class Game {
     // applied after _startRound's full-heal so the carry is exact.
     if (opts.hpCarry != null && this.p1) {
       this.p1.hp = Math.max(1, Math.min(this.p1.maxHp, opts.hpCarry));
-      this.ui.updateHP(this.p1, this.p2);
     }
+    if (opts.hpCarryP2 != null && this.p2) {
+      this.p2.hp = Math.max(1, Math.min(this.p2.maxHp, opts.hpCarryP2));
+    }
+    if (opts.hpCarry != null || opts.hpCarryP2 != null) this.ui.updateHP(this.p1, this.p2);
   }
 
   /* Fully reset all fight state. Called at the start of every match AND
@@ -349,6 +435,7 @@ export class Game {
     this._roundLockT = 0;
     this._hitStop = 0;
     this._slowMo = 0; // V-System reset
+    this._koSlowMo = 0; // Tekken KO slow-mo reset
     this._p1BlockWas = false; this._p1BlockUpT = null;
     this._acc = 0;
     this.running = false;
@@ -360,6 +447,8 @@ export class Game {
     this.ui.setTimer(this.roundTime === 0 ? '∞' : (this.roundTime || ROUND_TIME));
     // Stage-break lane: restore bounds/ground when leaving or restarting.
     if (this.stageBreaks) this.stageBreaks.reset();
+    if (this.wrestling) this.wrestling.reset();
+    this._wrestlingFinish = null;
     if (this.rage) this.rage.resetRound();
     if (this.soulurge) this.soulurge.resetRound();
     if (this.xray) this.xray.cancel();
@@ -376,11 +465,15 @@ export class Game {
     this._roundWallElapsed = 0;
     this._roundWallLast = null;
     this.p1.hp = this.p1.maxHp; this.p2.hp = this.p2.maxHp;
+    if (this.wrestling) this.wrestling.reset();
+    this._wrestlingFinish = null;
+    this._downT = { p1: 0, p2: 0 };
     this.p1.meter = this.p2.meter = 0;
     if (this.rage) this.rage.resetRound();
     if (this.soulurge) this.soulurge.resetRound();
     if (this.xray) this.xray.cancel();
     if (this.stageBreaks) this.stageBreaks.syncRound();
+    if (this.arena && this.arena.setRoundEvolution) this.arena.setRoundEvolution(this.round);
     // LAG FIX (owner 2026-11-11): compile, in the round intro, every shader the first hit would otherwise compile
     // mid-fight (measured: hit-effect sprites, the fighters' swing trails, the stage-break overlays), for the
     // composer target the fight is drawn into (scene.js compileFor). A failure only skips the optimisation.
@@ -402,6 +495,12 @@ export class Game {
     this.p1.facing = 1; this.p1._faceY = Math.PI / 2; this.p1.lean.rotation.y = Math.PI / 2;
     this.p2.facing = -1; this.p2._faceY = -Math.PI / 2; this.p2.lean.rotation.y = -Math.PI / 2;
     this.p1.state = 'idle'; this.p2.state = 'idle';
+    // T7 SHOW CLIPS (STEP6): no win pose / intro carries into a new round; the match's first round plays each
+    // fighter's real T7 round intro (fighter.js playIntroPose; 0 s when the bank has none) and FIGHT! waits for it.
+    if (this.p1.endShow) this.p1.endShow();
+    if (this.p2.endShow) this.p2.endShow();
+    const _introSec = this.round === 1 && !this.tagMatch
+      ? Math.max(this.p1.playIntroPose ? this.p1.playIntroPose() : 0, this.p2.playIntroPose ? this.p2.playIntroPose() : 0) : 0;
     // Round reset is also a clean break from any in-progress attack: never let
     // a latched attackName (e.g. 'surge') stick the Soul Surge aura on.
     this.p1.attack = null; this.p1.attackName = null;
@@ -412,6 +511,7 @@ export class Game {
     this.input.enable(false);
     // ANNOUNCER (2026-10-30): a guarded-out _endRound must never leak a timeout flag into a later round.
     this._roundEndedByTimeout = false;
+    this._announcerFirstHit = true; this._announcerTimeLow = false;
 
     this.roundState = 'intro';
     // MUSIC (2026-10-24): round-start intensity reset (Tekken rule) +
@@ -424,9 +524,27 @@ export class Game {
     music.setIntensity(0.55);
     if (this._musicFinal) music.playFinalRound();
     this._roundLockT = 1.6;
-    this.ui.banner(`ROUND ${this.round}`);
-    // ANNOUNCER (2026-10-30): Tekken-style round call — the deciding round uses final-round, else round-N. Clips are subtitle-only placeholders (game/data/voices/announcer.json); voice.announce() no-ops when a trigger has no clip.
-    voice.announce(this._musicFinal ? 'final-round' : `round-${this.round}`);
+    this.ui.banner(this._musicFinal && this.round > 1 ? 'FINAL ROUND' : `ROUND ${this.round}`);
+    // ANNOUNCER (owner pack 2026-12-21, CvS2 Mark of the Millennium model):
+    // round 1 opens with a pre-fight saying, then the round call; a deciding
+    // round where BOTH fighters are on match point is Sudden Death.
+    announcer.load();
+    const _deciding = this.wins.p1 >= _rtw - 1 && this.wins.p2 >= _rtw - 1 && this.round > 1;
+    if (this.round === 1) {
+      announcer.reset();
+      announcer.trigger('pre-fight');
+      announcer.trigger(`round-${this.round}`, { delayMs: 2100 });
+    } else if (_deciding) {
+      announcer.trigger('sudden-death');
+    } else if (this._musicFinal) {
+      // Final-round line is a to-record slot: trigger it so the recorded
+      // clip slots straight in; until then fall back to the round call
+      // so the round is never announced with silence.
+      if (!announcer.trigger('final-round')) announcer.trigger(`round-${Math.min(this.round, 5)}`);
+      announcer.trigger('match-point', { delayMs: 1600 });
+    } else {
+      announcer.trigger(`round-${Math.min(this.round, 5)}`);
+    }
     this.ui.updateHP(this.p1, this.p2);
     this.ui.updateMeter(this.p1, this.p2);
     // TTT2: tag-match round reset (re-park benched partners, clear rage).
@@ -437,10 +555,12 @@ export class Game {
       music.setIntensity(this._musicFinal ? 0.85 : 0.7);
       audio.bell();
       // ANNOUNCER (2026-10-30): FIGHT! call on the round open, alongside the bell.
-      voice.announce('fight');
+      announcer.trigger('fight', this.round === 1 ? { clipId: 'fight-01' } : {}); // round 1 classic FIGHT, later rounds shuffle variants
       this.roundState = 'fight';
+      if (this.p1.endShow) this.p1.endShow();
+      if (this.p2.endShow) this.p2.endShow();
       this.input.enable(true);
-    }, 1100);
+    }, Math.max(1100, Math.round(_introSec * 1000), this.round === 1 ? 3600 : 0));
   }
 
   pause(on) { this.paused = on; }
@@ -488,7 +608,8 @@ export class Game {
       } else {
         // V-System: V-Shift slow-mo dilates the sim (arena/camera stay live).
         if (this._slowMo > 0) this._slowMo -= frameDt;
-        this._acc += frameDt * (this._slowMo > 0 ? V.SLOWMO_SCALE : 1);
+        if (this._koSlowMo > 0) this._koSlowMo -= frameDt;
+        this._acc += frameDt * (this._koSlowMo > 0 ? KO_SLOWMO.scale : this._slowMo > 0 ? V.SLOWMO_SCALE : 1);
         // FRAME-STEP (2026-11-02): capped drain — at most MAX_FIXED_STEPS
         // (4) sim steps per render frame; excess accumulator is dropped
         // instead of carried over, so a hitch frame cannot spiral into
@@ -553,6 +674,9 @@ export class Game {
   }
 
   _update(dt) {
+    if (this._tickHooks && this._tickHooks.length) {
+      for (const hook of [...this._tickHooks]) { try { hook(dt); } catch (e) { console.warn('[WH] tick hook failed:', e); } }
+    }
     if (this.roundState === 'intro') {
       this._roundLockT -= dt;
       this.p1.update(dt, this.p2);
@@ -641,6 +765,7 @@ export class Game {
             if (act === '2+3' && this.p1._urgeOn && !this.p1.systemRowOn('2+3', 'taunt') && this._spiritCheck(this.p1, this.p2)) { rec('spirit'); continue; }
             // SOUL-SYSTEMS: 霊放 Reihou on 1+4 only while the foe is raging.
             if (act === '1+4' && this.soul && this.soul.tryReihou(this.p1, this.p2)) { rec('reihou'); continue; }
+            if (this._whField && this._whField.claimInput(this.p1, this.p2, act, stick)) { rec('weapon'); continue; }
             if (this.p1.tryAttack(act)) { audio.whiff(); rec(act); }
             // A rejected grab shows nothing (owner 2026-11-11: no debug text in fights; the old
             // rejected-grab reason note is gone).
@@ -678,6 +803,7 @@ export class Game {
       }
 
       // --- Advance fighters ---
+      if (this._whField && this._whField.poseStep) this._whField.poseStep([this.p1, this.p2]); // weapons-anim pose before body update (Dec 28)
       this.p1.update(dt, this.p2);
       this.p2.update(dt, this.p1);
       // TTT2: red-health regen, rage watch, CPU auto-tag, tag-assault timer.
@@ -703,7 +829,7 @@ export class Game {
             this.arena.shake(0.6 * this.feel.shake, 0.45 * this.feel.shake);
             this._hitStop = 0.18 * this.feel.hitstop;
             this.hitfx.spawn('ko', def.root.position.x, 1.2, def.root.position.z,
-              { dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
+              { charId: atk.char && atk.char.id, dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
             // main: rage KO hook (kept; _spawnImpact dropped — it is now a shim
             // over hitfx.spawn and would double-spawn the KO burst above).
             if (this.rage) this.rage.onHitKO(atk, def);
@@ -712,7 +838,7 @@ export class Game {
             this.arena.shake(0.45 * this.feel.shake, 0.28 * this.feel.shake);
             this._hitStop = 0.1 * this.feel.hitstop;
             this.hitfx.spawn('grab', def.root.position.x, 1.2, def.root.position.z,
-              { color: atk.char.colors.trim || 0xffffff, scale: 1.2,
+              { charId: atk.char && atk.char.id, color: atk.char.colors.trim || 0xffffff, scale: 1.2,
                 dirX: Math.sign(def.root.position.x - atk.root.position.x) || 1 });
             const combo = atk.registerCombo();
             // Practice only: the attack-data panel (a normal fight shows no hit data).
@@ -724,11 +850,19 @@ export class Game {
       // --- Combat resolution ---
       this._resolveCombat(this.p1, this.p2);
       this._resolveCombat(this.p2, this.p1);
+      if (this._whField) for (const ev of this._whField.update(dt, [this.p1, this.p2], performance.now() / 1000)) {
+        const slot = { 'weapon-hit': WEAPON_ANNOUNCER_SLOTS.swingHit, 'table-slam': WEAPON_ANNOUNCER_SLOTS.tableSlam,
+          'thumbtack-slam': WEAPON_ANNOUNCER_SLOTS.thumbtacks, 'inferno-ko': WEAPON_ANNOUNCER_SLOTS.infernoKo,
+          'weapon-break': WEAPON_ANNOUNCER_SLOTS.weaponBreak }[ev.kind];
+        if (slot) announcer.trigger(slot, { priority: ev.kind === 'inferno-ko' ? 100 : 60 });
+        if (ev.damage) { this.ui.updateHP(this.p1, this.p2); audio.grunt(0.9); }
+      }
       if (this.rage) { this.rage.update(this.p1); this.rage.update(this.p2); }
       // MUSIC (2026-10-24): low-HP intensity lift, edge-triggered so the
       // ramp is not re-scheduled every frame (Tekken final-stretch lift).
       const _lowHp = (this.p1.hp < this.p1.maxHp * 0.25) || (this.p2.hp < this.p2.maxHp * 0.25);
       if (_lowHp && !this._musicLowHp) { this._musicLowHp = true; music.setIntensity(1.0); }
+      if (this.timer !== Infinity && this.timer <= 10 && !this._announcerTimeLow) { this._announcerTimeLow = true; announcer.trigger('time-low'); }
       else if (!_lowHp && this._musicLowHp) { this._musicLowHp = false; music.setIntensity(this._musicFinal ? 0.85 : 0.7); }
       if (this.soulurge) { this.soulurge.update(this.p1, dt); this.soulurge.update(this.p2, dt); }
 
@@ -739,6 +873,9 @@ export class Game {
       // --- HUD ---
       this.ui.updateHP(this.p1, this.p2);
       this.ui.updateMeter(this.p1, this.p2);
+
+      // --- Wrestling finish layer (pin/submission/rope break) ---
+      if (this.wrestlingRules && this.wrestling) this._tickWrestling(dt);
 
       // --- Win check ---
       if (this.soul) this.soul.update();
@@ -755,6 +892,11 @@ export class Game {
     // SOUL-SPIRIT TOGGLE (worker 83): drift/bob the placeholder aura.
     updateSoulSpirit(this.p1, dt);
     updateSoulSpirit(this.p2, dt);
+    // Stage-break debris/shards/glow/shimmer integrator. This call
+    // was missing entirely: break debris froze opaque at the breach
+    // forever and covered the fighters (2026-12-22 smooth-match
+    // wall-break occlusion root cause; frames f00675-f01600).
+    if (this.stageBreaks) this.stageBreaks.update(dt);
   }
 
   /* Facing-relative Tekken direction from input state: f/b/u/d + diagonals. */
@@ -809,7 +951,20 @@ export class Game {
   /* Test attacker's active hitbox against defender's hurtboxes */
   _resolveCombat(attacker, defender) {
     const hb = attacker.getHitbox();
-    if (!hb) return;
+    if (!hb) {
+      // Tekken whiff recovery (Dec 28): a swing whose active window
+      // closed without contact is marked once — full recovery stands,
+      // punish window recorded for practice/AI consumers.
+      if (attacker._swingLive && !attacker.hasHit && attacker.attack) {
+        const w = whiffRecovery(attacker.attack);
+        attacker._lastWhiff = { move: attacker.attackName, ...w };
+        emitCombat({ type: 'whiff', move: attacker.attackName, recoveryFrames: w.recoveryFrames,
+          attacker: attacker.char && attacker.char.id });
+      }
+      attacker._swingLive = false;
+      return;
+    }
+    attacker._swingLive = true;
     // V-System: V-Shift evade — the shifter's i-frames beat an incoming
     // attack inside range -> slow-mo + V-Shift Break window. (Hurtboxes are
     // empty during i-frames, so this check lives outside the loop.)
@@ -861,7 +1016,17 @@ export class Game {
     const ap = attacker.root.position, dp = defender.root.position;
     const reachHit = hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6 &&
       inReach(ap.x, ap.z, attacker.facing, dp.x, dp.z, hb.move, '', hb.reach / Math.max(0.01, moveReach(hb.move, '')));
-    if (geo.hit || reachHit) {
+    // Tekken tracking/homing (Dec 28): inReach's fixed lateral gate
+    // (|dz| > 0.75) is the linear-move rule. A tracking/homing move
+    // (flag on the move record only, never invented) connects across
+    // a sidestep inside its wider tolerance; range/posture gates are
+    // the same inReach test with the lateral offset neutralised.
+    const trackHit = !reachHit && hurts.length > 0 && hb.reach > 0 && (dp.y - ap.y) < 1.6 &&
+      Math.abs(dp.z - ap.z) <= lateralTolerance(hb.move, defender.state === 'sidestep' && defender.ssDir ? ((defender.ssDir * -(attacker.facing || 1)) > 0 ? 'SSL' : 'SSR') : null) &&
+      Math.abs(dp.z - ap.z) > 0.75 &&
+      inReach(ap.x, dp.z, attacker.facing, dp.x, dp.z, hb.move, '', hb.reach / Math.max(0.01, moveReach(hb.move, '')));
+    const reachConnected = reachHit || trackHit;
+    if (geo.hit || reachConnected) {
       const hu = geo.segment || hurts[0];
       attacker._lastHitSegment = hu ? hu.id : null;
       defender._lastHitSegment = hu ? hu.id : null;
@@ -872,7 +1037,7 @@ export class Game {
         attacker.registerHit();
         // Stream 6: throws enter the breakable throw-lock instead of
         // landing instantly. Throws whiff against airborne opponents.
-        if (hb.move.isGrab && defender.onGround && defender.state !== 'thrown' &&
+        if (hb.move.isGrab && (defender.onGround || defender._t7AirThrowable(hb.move)) && defender.state !== 'thrown' &&
             defender.state !== 'throwing') {
           defender.startThrowLock(hb.move, attacker);
           // Paired throw (startThrowLock bound the file pair):
@@ -900,16 +1065,29 @@ export class Game {
         }
 
         if (result === 'block') {
+          // Tekken pushback transfer (Dec 28): defender's back to the
+          // wall -> the spacing the wall refuses moves the attacker.
+          try {
+            const atWall = !!(this.arena && this.arena.nearWall && this.arena.nearWall(defender));
+            if (atWall) {
+              const pb = pushbackFor(hb.move, { blocked: true, defenderAtWall: true });
+              const dir = Math.sign(defender.root.position.x - attacker.root.position.x) || 1;
+              attacker.vx = -dir * pb.attacker;
+              defender.vx = dir * pb.defender;
+            }
+          } catch (e) { /* pushback transfer is advisory; never break a block */ }
           audio.block();
           // Tekken block presentation: pale-blue spark, short freeze, small thump.
           this._hitStop = 0.05 * this.feel.hitstop;
           this.arena.shake(0.08 * this.feel.shake, 0.12);
-          this.hitfx.spawn('block', hb.x, hb.y, hb.z, { dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
+          this.hitfx.spawn('block', hb.x, hb.y, hb.z, { charId: attacker.char && attacker.char.id, dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
           attacker.combo = 0;
           // The blocked attack: a hit on this attacker while it still recovers from it is a punish (practice panel).
           if (this.training) markBlocked(attacker);
           practiceAttackData(this, attacker, defender, dealt, { kind: 'block' });
           if (this.soulurge) this.soulurge.onBlockedHit(attacker, hb.move);
+          // ANNOUNCER: blocked heavy = missed-counter moment ("pay the price").
+          if (hb.move.knock >= 4) announcer.trigger('missed-counter', { chance: 0.4 });
         } else if (result === 'dodge') {
           // whiffed into i-frames, nothing
         } else if (result === 'armor') {
@@ -921,7 +1099,8 @@ export class Game {
           audio.ko(); audio.grunt(defender.isPlayer ? 1.1 : 0.85); voice.play(defender.char && defender.char.id, 'ko');
           this.arena.shake(0.6 * this.feel.shake, 0.45 * this.feel.shake);
           this._hitStop = 0.18 * this.feel.hitstop;
-          this.hitfx.spawn('ko', hb.x, hb.y, hb.z, { dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
+          this._koSlowMo = KO_SLOWMO.duration; // Tekken KO slow-mo beat (Dec 28)
+          this.hitfx.spawn('ko', hb.x, hb.y, hb.z, { charId: attacker.char && attacker.char.id, dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1 });
           // main: rage / xray / stage-break KO hooks (kept; _spawnImpact dropped —
           // it is now a shim over hitfx.spawn and would double-spawn the KO burst).
           if (this.rage) this.rage.onHitKO(attacker, defender);
@@ -964,12 +1143,28 @@ export class Game {
             ? (attacker.char.surge?.color ?? attacker.char.colors.trim ?? 0xffffff)
             : undefined;
           this.hitfx.spawn(fxType, hb.x, hb.y, hb.z, {
+            charId: attacker.char && attacker.char.id,
             color: fxColor,
             scale: isGrab ? 1.2 : isHeavy ? 1.1 : 0.9,
             dirX: Math.sign(defender.root.position.x - attacker.root.position.x) || 1,
           });
 
           const combo = attacker.registerCombo();
+          // ANNOUNCER (CvS2 random commentary, cooldown-gated in announcer.js):
+          // counter > hard > clean reactions, combo hype, near-death prompts.
+          if (this._announcerFirstHit) { this._announcerFirstHit = false; announcer.trigger('first-attack', { chance: 0.8 }); }
+          else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25 && attacker.hp < attacker.maxHp * 0.25) announcer.trigger('comeback', { chance: 0.6 });
+          else if (defender.hp > 0 && defender.hp < defender.maxHp * 0.25) announcer.trigger('near-death', { chance: 0.55 });
+          else if (dealt >= defender.maxHp * 0.30) announcer.trigger('powerful-hit', { chance: 0.5 });
+          else if (isCounter && isHeavy) announcer.trigger('critical-hit', { chance: 0.65 });
+          else if (combo >= 7) announcer.trigger('hype', { chance: 0.6 });
+          else if (combo >= 4) announcer.trigger('combo', { chance: 0.65 });
+          else if (dealt >= defender.maxHp * 0.18) announcer.trigger('big-damage', { chance: 0.6 });
+          else if (isCounter) announcer.trigger('counter-hit', { chance: 0.6 });
+          else if (isHeavy) announcer.trigger('hard-hit', { chance: 0.45 });
+          else if (dealt >= defender.maxHp * 0.08) announcer.trigger('clean-hit', { chance: 0.4 });
+          else if (!isHeavy) announcer.trigger('quick-strike', { chance: 0.12 });
+          else announcer.trigger('random-comment', { chance: 0.03 });
           // Owner 2026-11-11: no hit counter and no damage number in a normal fight (the reference battle HUD
           // has neither). Practice mode only: the attack-data panel (practice-attack-data.js).
           practiceAttackData(this, attacker, defender, dealt, { kind: isCounter ? 'counter' : 'hit', combo,
@@ -1001,6 +1196,144 @@ export class Game {
     this.ui.surgeFlash(fighter.char.surge?.color ?? fighter.char.colors.trim, fighter.char.surge?.accent ?? 0xffffff);
   }
 
+  /* ---------------- Wrestling systems (owner item 4) ----------------
+     Pin count 1-2-3 + kick-out, submission/tap-out (the existing
+     ChronoGrapple chains, finally called from the fight), rope
+     break at the stage wall, paired grapple entry. Only under
+     wrestling rules; the Tekken flow never sees this. Entry: a
+     downed defender with the attacker in grapple range — the
+     player covers with BLOCK held (BLOCK+DOWN = submission),
+     the CPU covers on its own after a beat (pin when the
+     defender is beaten, submission while they still have fight).
+     Defender struggle: player mashes limbs/block; CPU effort
+     scales with its remaining HP. */
+  _tickWrestling(dt) {
+    const wm = this.wrestling;
+    for (const [key, f] of [['p1', this.p1], ['p2', this.p2]]) {
+      this._downT[key] = f.state === 'down' ? this._downT[key] + dt : 0;
+    }
+    if (!wm.active) {
+      wm.tick(dt, {}); // decay post-break re-grapple immunity
+      // Ring-out referee count (pauses itself while a pin or
+      // submission is active; fires the recorded count-out
+      // announcer pool at 10 through _onWrestlingEvent).
+      if (wm.state !== 'over') wm.tickRingOut(dt, [this.p1, this.p2]);
+      this._wrestlingAnchor = null;
+      // Cover/lock pose states never leak into neutral.
+      for (const f of [this.p1, this.p2]) {
+        if (f.state === 'wrestlingCover' || f.state === 'wrestlingLock') {
+          f.state = 'idle'; f.stateT = 0; f._wrestlingPose = null;
+        }
+      }
+      for (const [atk, def, defKey] of [[this.p1, this.p2, 'p2'], [this.p2, this.p1, 'p1']]) {
+        if (def.state !== 'down' || atk.state === 'down' || atk.hp <= 0 || def.hp <= 0) continue;
+        const dist = Math.abs(atk.root.position.x - def.root.position.x);
+        if (dist > wm.grappleRange) continue;
+        const playerCover = atk === this.p1 && !this.ai1 && this.input.held && this.input.held.block;
+        const cpuCover = (atk === this.p2 || this.ai1) && this._downT[defKey] > 0.4;
+        if (!playerCover && !cpuCover) continue;
+        const beaten = def.hp <= def.maxHp * 0.5;
+        const kind = playerCover && this.input.down ? 'submission' : beaten ? 'pin' : 'submission';
+        const chains = ['armbar', 'kimura', 'triangle', 'rear_naked_choke'];
+        wm.startGrapple(atk, def, { kind, chain: chains[(this.round - 1) % chains.length] });
+        break;
+      }
+      return;
+    }
+    const def = wm.defender;
+    // Hold the pair at the grapple anchor: a cover/lock is contact,
+    // the pair does not drift apart while the count/chain runs.
+    if (!this._wrestlingAnchor) {
+      this._wrestlingAnchor = { ax: wm.attacker.root.position.x, dx: def.root.position.x };
+    }
+    wm.attacker.root.position.x = this._wrestlingAnchor.ax;
+    def.root.position.x = this._wrestlingAnchor.dx;
+    wm.attacker.vx = 0; def.vx = 0;
+    this._applyWrestlingPose(wm);
+    let struggle = 0;
+    if (def === this.p1 && !this.ai1) {
+      const held = this.input.held || {};
+      struggle = (held.block || held['1'] || held['2'] || held['3'] || held['4']) ? 1 : 0;
+    } else {
+      struggle = Math.max(0, Math.min(1, def.hp / def.maxHp));
+    }
+    wm.tick(dt, { struggle });
+  }
+
+  /* Cover/lock pose (held-source geometry in
+     wrestling-systems.js WRESTLING_POSES): the attacker enters
+     the pose state (own crouchHold/grab clip slot in
+     fighter.js) and the IK hand targets are read from the
+     real defender bones each tick — cover: right hand hooks
+     the defender's leg, left hand posts on the mat beside the
+     chest; lock: right hand on the collar (neck/shoulder),
+     left hand on the elbow. Falls back to root-relative
+     targets on a rig without those bones. */
+  _boneWorld(fighter, names, fallback) {
+    const bones = fighter && fighter.bones;
+    if (bones) {
+      for (const n of names) {
+        const b = bones[n];
+        if (b && b.getWorldPosition && typeof THREE !== 'undefined') {
+          const v = b.getWorldPosition(new THREE.Vector3());
+          return [v.x, v.y, v.z];
+        }
+      }
+    }
+    return fallback;
+  }
+  _applyWrestlingPose(wm) {
+    const atk = wm.attacker, def = wm.defender;
+    if (!atk || !def) return;
+    const pose = poseForKind(wm.kind);
+    if (atk.state !== pose.state) { atk.state = pose.state; atk.stateT = 0; }
+    const dx = def.root.position.x, dz = def.root.position.z;
+    const side = Math.sign(atk.root.position.x - dx) || 1;
+    let handR, handL;
+    if (wm.kind === 'pin') {
+      handR = this._boneWorld(def, ['RightLeg', 'RightFoot', 'LeftLeg'],
+        [dx + side * 0.25, 0.35, dz]);
+      handL = [dx - side * 0.15, 0.05, dz + 0.45];
+    } else {
+      handR = this._boneWorld(def, ['Neck', 'Head', 'Spine2'],
+        [dx, 0.55, dz]);
+      handL = this._boneWorld(def, ['LeftForeArm', 'LeftArm', 'RightForeArm'],
+        [dx + side * 0.3, 0.4, dz + 0.2]);
+    }
+    atk._wrestlingPose = { id: pose.id, kind: wm.kind, lean: pose.lean, handR, handL };
+  }
+
+  _onWrestlingEvent(ev) {
+    // Announcer slot for every beat (to-record lines stay silent
+    // until recorded — announcer.js only plays a real pool).
+    if (ev.trigger) announcer.trigger(ev.trigger, { priority: 100 });
+    // Mid-fight beats are HUD notes, never center-screen banners
+    // (owner immersion law 2026-10-25; no-midfight-banners gate).
+    if (ev.type === 'pinCount') this.ui.hudNote('PIN COUNT: ' + ev.count);
+    else if (ev.type === 'kickOut') this.ui.hudNote('KICK OUT!');
+    else if (ev.type === 'ropeBreak') this.ui.hudNote('ROPE BREAK!');
+    else if (ev.type === 'submission') this.ui.hudNote('SUBMISSION!');
+    else if (ev.type === 'escape') this.ui.hudNote('ESCAPED!');
+    else if (ev.type === 'ringOutCount') {
+      const who = ev.fighter === this.p1 ? 'P1' : 'P2';
+      this.ui.hudNote('OUTSIDE THE RING — ' + who + ' COUNT: ' + ev.count + '/' + ev.limit);
+    }
+    else if (ev.type === 'ringOutReset') this.ui.hudNote('BACK IN THE RING — COUNT RESET');
+    else if (ev.type === 'countOut' || ev.type === 'doubleCountOut') {
+      // Count-out finish: named in _endRound, recorded
+      // count-out announcer pool already triggered above.
+      this._wrestlingFinish = ev;
+      if (ev.type === 'countOut' && ev.loser) ev.loser.hp = 0;
+      if (ev.type === 'doubleCountOut') { this.p1.hp = 0; this.p2.hp = 0; }
+    }
+    else if (ev.type === 'pinfall' || ev.type === 'tapOut') {
+      // Finish the round through the normal round flow, named
+      // as a pinfall/tap-out in _endRound (never a fake K.O.).
+      this._wrestlingFinish = ev;
+      if (ev.defender) ev.defender.hp = 0;
+    }
+  }
+
   /* ---------------- Round flow ---------------- */
   _timeOut() {
     // Piece 1 re-test Bug 2: the wall clock in _loop can race the sim
@@ -1027,15 +1360,33 @@ export class Game {
     // ANNOUNCER (2026-10-30): consume the timeout flag here; _startRound also clears it.
     const _timedOut = !!this._roundEndedByTimeout;
     this._roundEndedByTimeout = false;
+    this._announcerFirstHit = true; this._announcerTimeLow = false;
     this.roundState = 'over';
     music.setIntensity(0.3); // MUSIC: KO / time-up intensity drop (Tekken rule)
     this._roundLockT = 3.0;
     this.input.enable(false);
 
     const p1Down = this.p1.hp <= 0, p2Down = this.p2.hp <= 0;
-    if (p1Down && !p2Down) { this.wins.p2++; this.p1._knockout(-1); this.p2.victory(); this.ui.banner('K.O.'); voice.announce(_timedOut ? 'time-up' : 'ko'); }
-    else if (p2Down && !p1Down) { this.wins.p1++; this.p2._knockout(1); this.p1.victory(); this.ui.banner('K.O.'); voice.announce(_timedOut ? 'time-up' : 'ko'); }
-    else { this.wins.p1++; this.wins.p2++; this.ui.banner('DOUBLE K.O.'); voice.announce('double-ko'); }
+    // Wrestling finish (pinfall/tap-out) names itself, not K.O.
+    const _wf = this._wrestlingFinish;
+    const _finishBanner = _wf
+      ? (_wf.type === 'pinfall' ? 'PINFALL!'
+        : _wf.type === 'countOut' ? 'COUNT OUT!'
+        : _wf.type === 'doubleCountOut' ? 'DOUBLE COUNT OUT!'
+        : 'TAP OUT!')
+      : null;
+    if (p1Down && !p2Down) { this.wins.p2++; this.p1._knockout(-1); this.p2.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
+    else if (p2Down && !p1Down) { this.wins.p1++; this.p2._knockout(1); this.p1.victory(); this.ui.banner(_finishBanner || 'K.O.'); }
+    else { this.wins.p1++; this.wins.p2++; this.ui.banner(_finishBanner || 'DOUBLE K.O.'); }
+    // ANNOUNCER: K.O. call interrupts commentary; then Perfect (no-damage
+    // winner) or a kill call (Killshot/Annihilated). Time-up/double-KO have
+    // no recorded clip yet (to-record slots) — K.O. clip covers the beat.
+    announcer.trigger(_timedOut ? 'time-up' : (p1Down && p2Down) ? 'double-ko' : _wf ? _wf.trigger : 'ko', { priority: 100 });
+    if (!_timedOut && !_wf && p1Down !== p2Down) {
+      const _winner = p1Down ? this.p2 : this.p1;
+      if (_winner.hp >= _winner.maxHp) announcer.trigger('perfect', { delayMs: 1500 });
+      else announcer.trigger('kill-ko', { delayMs: 1500, chance: 0.75 });
+    }
 
     this.ui.setRounds(this.wins, this.roundsToWin);
     this.ui.updateHP(this.p1, this.p2);
@@ -1057,10 +1408,12 @@ export class Game {
         this.wins.p2 >= (this.roundsToWin || ROUNDS_TO_WIN)) {
       this.running = false;
       const playerWon = this.wins.p1 > this.wins.p2;
+      const result = this.wins.p1 === this.wins.p2 ? 'draw' : playerWon ? 'win' : 'lose';
+      this.lastResult = result;
       // modes lane: a mode controller consumes the match result
       // (arcade ladder, story reincarnation, ...). Null = classic.
-      if (this.onMatchEnd) this.onMatchEnd(playerWon);
-      else this.ui.matchOver(playerWon);
+      if (this.onMatchEnd) this.onMatchEnd(playerWon, result);
+      else this.ui.matchOver(playerWon, result);
     } else {
       this.round++;
       this._startRound();

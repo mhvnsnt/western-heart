@@ -1,0 +1,394 @@
+export const MODEL_URLS = {
+  pantera: 'assets/models/pantera.glb',
+  'steve-fox': 'assets/models/steve-fox.glb',
+  // NOTE (owner canon 2026-10-19): Tekken's Jin = DEMONIO — the old `jin:` key was removed;
+  // `demonio: 'assets/models/demonio.glb'` (below) is the canonical model.
+  // Per-fighter models wired from teardown extractions + Tripo rescans.
+  // Keys match FULL_ROSTER `model` ids in roster-full.js (lane 2).
+  demonio: 'assets/models/demonio.glb',
+  // DIABLO Attire 1 (owner 2026-10-20, Tripo pull aee46f6a): the fantasy-demon
+  // Tripo is the main attire. The old gtainside Heihachi conversion stays at
+  // assets/models/diablo.glb as the ladder-back (not deleted).
+  diablo: '../roster/diablo/attires/attire1/model-rigged.glb',
+  'diablo-attire1': '../roster/diablo/attires/attire1/model-rigged.glb',
+  // Diablo Attire 2 — Devil God (owner 2026-10-20, Tripo pull).
+  'diablo-attire2': '../roster/diablo/attires/attire2/model.glb',
+  // SLICE Attire 1 (owner 2026-10-21 ~08:42 CDT): the owner's own Tripo is
+  // his MAIN DEFAULT attire — "undead warrior 3d model" by tzflo312
+  // (cf9cf660-1673-4585-ac1b-ce4fc92f1550), pulled via tools/tripo-pull and
+  // archived on release slice-tripo-pulls-20261021. Canon: arm blades jagged
+  // chrome (Baraka/Wolverine prototype mix), skull mask blending into the
+  // head at the back, scars all over, blades on belt buckle + shoe side.
+  // Static meshopt GLB (no skin) — rigged 2026-10-23 (landing wave 2,
+  // GameRig auto-rig, 73 joints); keys ride model-rigged.glb, static stays as source.
+  slice: '../roster/slice/attires/attire1/model-rigged.glb',
+  'slice-attire1': '../roster/slice/attires/attire1/model-rigged.glb',
+  // SLICE Attire 2 — our Dragunov build (PR #433): Tekken 7 Dragunov teardown
+  // model (dragunov-t7-rig.blend from release tekken-models-batch-2) converted
+  // to GLB. It was Attire 1 until the owner's Tripo landed; it laddered back
+  // byte-identical, never deleted — Slice's first own model, rigged on the
+  // Tekken 7 game skeleton (198 joints).
+  'slice-attire2': '../roster/slice/attires/attire2/model.glb',
+  // ZUI Attires 1+2 (owner Tripos; gap found by the model-key audit, PR #418):
+  // A1 = Drunken Monk Tripo, his DEFAULT attire (roster/zui/ATTIRE-SLOTS.md,
+  // owner 2026-10-18). The GLBs sat in roster/zui/attires/ with NO MODEL_URLS
+  // keys — unreachable. steve-fox.glb (his canon base) stays wired below and
+  // ladders back as a selectable alternate in attires.js.
+  // Rigged 2026-10-21 (Claude session): the A1 Tripo was an unrigged static (ZERO skinned
+  // meshes -> invisible fighter). Auto-rigged with tools/auto_rig (GameRig backend +
+  // smooth_weights.py); the owner's original stays untouched beside it as model.glb.
+  'zui-attire1': '../roster/zui/attires/attire1/model-rigged.glb',
+  'zui-attire2': '../roster/zui/attires/attire2/model.glb',
+  // (Zen block restored 2026-10-22: dropped by 3942b8584 'Lane 4 rig batch 1', which left 'zen'/'zen-attire1'
+  // unresolvable — game/tests/model-key-guard.test.mjs. Lines below are e09288722 + 292ca2b17 verbatim.)
+  // ZEN Attire 1 — SPIRIT BODY (owner Tripo 8c46e379, 2026-10-21): Zen is
+  // UNVESSELED (canon ruling 2026-10-21) — this is his own spirit body and
+  // his main model, not a vessel swap. He was a steve-fox fallback rider in
+  // roster-full with no attire ladder of his own; his legacy body stays
+  // wired at 'zen-body' below and ladders back as a selectable alternate
+  // in attires.js (never deleted).
+  // Rigged 2026-10-22 (Claude session): the spirit body was an unrigged static (invisible in fights);
+  // tools/auto_rig/rig_tripo_static.py -> model-rigged.glb, Tripo original model.glb untouched.
+  // Proof: docs/proof/claude-2026-10-22/zen-rig/.
+  zen: '../roster/zen/attires/attire1/model-rigged.glb',
+  'zen-attire1': '../roster/zen/attires/attire1/model-rigged.glb',
+  // ZEN'S SPIRIT FORM (owner Tripo 803f4cf1, 2026-10-21): Zen HIMSELF as
+  // a spirit — the "stand version of himself" from his design. NOT an
+  // attire and NOT his body: in the stand system the spirit form floats
+  // behind his spirit body (behavior spec in roster/zen/RIG-NOTES.md).
+  // Loadable as its own key, tied to Zen's fighter record.
+  'zen-spirit': '../roster/zen/spirit/model-rigged.glb', // rigged form (PR #627 rigs) landed 2026-10-22; raw model.glb kept in place
+  // ZEN TRANSFORMATION MODES (owner Tripos, 2026-10-21): NOT attires —
+  // stages of ONE transformation inside Attire 1, chained via forms in
+  // roster-full.js (spirit body -> TENTACLE MODE -> OVERSOUL). Canon:
+  // roster/zen/CANON.md; behavior spec: roster/zen/RIG-NOTES.md.
+  // TENTACLE MODE (9460095d): the clothing tentacle imagery becomes REAL
+  // tentacles busting out of him; no Oversoul head; spirit rides higher
+  // and further back (offset in RIG-NOTES.md).
+  'zen-tentacle': '../roster/zen/tentacle/model-rigged.glb', // rigged form (PR #627 rigs) landed 2026-10-22; raw model.glb kept in place
+  // OVERSOUL (2bbc8e88): the combined form — the spirit has docked at the
+  // head position and TAKEN THE HEAD'S PLACE. Body tentacles on this
+  // model are IMAGERY on the body, not protruding tentacles (verified on
+  // the front render, 2026-10-21 — see roster/zen/ATTIRE-SLOTS.md).
+  'zen-oversoul': '../roster/zen/oversoul/model-rigged.glb', // rigged form (PR #627 rigs) landed 2026-10-22; raw model.glb kept in place
+  // Tripo pulls wired 2026-10-19 (owner: stop saying "not in the repo").
+  phantom: '../roster/phantom/attires/attire1/model-rerig.glb',
+  skull: '../roster/skull/attires/attire1/model-rerig.glb',
+  // KRONOS (owner custom Zangief fighter, 2026-10-19): Tripo models live at
+  // tripo-recovery/kronos_attire1_default.glb/ + kronos_attire2_timberwolf/;
+  // copying the GLB into roster/kronos/attires/attire1/model.glb is a follow-up.
+  kronos: '../roster/kronos/attires/attire1/model-rerig.glb',
+  // SAM-UR-A1 Attire 1 (owner 2026-10-19): Tripo pull replaces the fan-rip placeholder.
+  'sam-ur-a1': '../roster/sam-ur-a1/attires/attire1/model-rerig.glb',
+  // SAKU RA (2026-10-21, lane 4 rig batch 1): unrigged Tripo static -> model-rigged.glb
+  // via tools/auto_rig knn backend (donor pantera.glb); original model.glb untouched.
+  'saku-ra': '../roster/sakura/attires/attire1/model-rerig.glb',
+  'awa-pop': 'assets/models/awa-pop.glb',
+  // AWA POP Attire 2 (fighter-completeness audit 2026-10-21): owner-confirmed
+  // Tripo Attire 2 (roster/awa-pop/ATTIRE-SLOTS.md slot 2) — the GLB was in the
+  // repo with no key, so it could never load.
+  'awa-pop-attire2': '../roster/awa-pop/attires/attire2/model-rigged.glb',
+  'purple-rain': '../roster/purplerain/attires/attire1/model-rerig.glb',
+  nightwolf: 'assets/models/nightwolf.glb',
+  // NIGHTWOLF Attire 1 (owner 2026-10-18, Tripo pull 5b0835eb "tribal warrior"):
+  // his DEFAULT attire per roster/nightwolf/attires/ATTIRE-SLOTS.md — tribute to
+  // Serena Misae Brown. Unrigged static; playable swap rides the auto-rig pass.
+  'nightwolf-attire1': '../roster/nightwolf/attires/attire1/model-rigged.glb',
+  'king-tyrant': 'assets/models/king-tyrant.glb',
+  // KING TYRANT Attires 1-4 (owner 2026-10-19, Tripo pulls — see
+  // roster/king-tyrant/attires/ATTIRE-SLOTS.md): White Tyrant / Tyrant King /
+  // Black Snow / Fight Gear. The in-game base build ladders back. Unrigged
+  // statics; auto-rig queued (cape/jacket cloth-rig tasks recorded, not blocking).
+  'king-tyrant-attire1': '../roster/king-tyrant/attires/attire1/model-rigged.glb',
+  'king-tyrant-attire2': '../roster/king-tyrant/attires/attire2/model.glb',
+  'king-tyrant-attire3': '../roster/king-tyrant/attires/attire3/model.glb',
+  'king-tyrant-attire4': '../roster/king-tyrant/attires/attire4/model.glb',
+  // KINPO Attire 1 (owner 2026-10-20): his Tripo pull is her MAIN attire.
+  // Repoint 2026-10-22 (worker 50): the k-NN model-rigged.glb was broken;
+  // live keys now ride the tripo-intake rig (Blender 4.0.2 + GameRig, facing
+  // +X measured — proof: docs/proof/muse-2026-10-21/tripo-intake/).
+  kinpo: '../roster/kinpo/attires/attire1/model-intake.glb',
+  'kinpo-attire1': '../roster/kinpo/attires/attire1/model-intake.glb',
+  // Previous A1 (Asuka-based game model, provenance unknown) laddered back
+  // to a legacy alternate 2026-10-20 — NOT deleted.
+  'kinpo-legacy': 'assets/models/kinpo.glb',
+  // Kinpo Attire 2 "Goth Sport" (owner 2026-10-20, Tripo pull — see roster/kinpo/ATTIRE-SLOTS.md).
+  'kinpo-attire2': '../roster/kinpo/attires/attire2/model.glb',
+  // KINPO INTAKE DEMO (2026-10-21, tripo-intake lane): the same attire-1 Tripo
+  // re-rigged end-to-end by tools/tripo-intake (Blender 4.0.2 + GameRig, facing
+  // +X measured by the intake's two-cue gate — the k-NN batch assumed +Z).
+  // Suite-viewer demo key; the live game now uses 'kinpo'/'kinpo-attire1'
+  // above (repointed 2026-10-22 to this same intake rig).
+  'kinpo-intake-demo': '../roster/kinpo/attires/attire1/model-intake.glb',
+  // WATERFALL (2026-10-21, lane 4 rig batch 1): unrigged Tripo static -> model-rigged.glb
+  // via tools/auto_rig knn backend (donor pantera.glb); original model.glb untouched.
+  waterfall: '../roster/waterfall/attires/attire1/model-rigged.glb',
+  'n3g4tiv0': 'assets/models/n3g4tiv0.glb',
+  // THOR (2026-11-09, owner: "arms ... crushed and twisted ... twisted necks"): model-rerig.glb (kept) re-rigged by
+  // tools/auto_rig/refit_rig.py (skeleton fitted to his own body, Blender bone heat, head territory) and packed under
+  // the CDN budget by tools/deploy/fit_cdn_budget.py. His head no longer sinks into his chest; torn vertices in his
+  // stance 25,703 -> 5,191. docs/proof/2026-11-09/refit-thor/.
+  // 2026-11-10: the same refit with two weight fixes for his own Ganryu sumo stance (docs/proof/2026-11-10/thor-ganryu/):
+  // belly / belt / armoured skirt given back to the Hips (tools/auto_rig/pelvis_skirt_weights.py: the 3.7 cm Hips bone
+  // had lost them to the thighs, so the stance splayed his belt flat), and the refit's height-cut head territory taken
+  // off his shoulders, arms and forearm bracers (tools/auto_rig/head_territory_clean.py: 105,647 vertices, inpainted;
+  // the bracers stretched into fins when his hands went forward). model-rerig-refit.glb stays beside it.
+  thor: '../roster/thor/attires/attire1/model-pelvisfix-cdn.glb',
+  // Thor Attire 2: phantom-mimic oni mask (owner 2026-10-19).
+  'thor-attire2': '../roster/thor/attires/attire2/model.glb',
+  'doc-frank': 'assets/models/doc-frank.glb',
+  // Doc Frank ATTIRE 1 pre-form (old man) — his own Attire 1 GLB at
+  // roster/doc-frank/attires/attire1/pre-transform/model.glb. File lineage:
+  // the PR #263 machine-shop texture reskin of the base, adopted as Attire
+  // 1's old-man form; binds normalized in PR #465 (178 joints, rigged).
+  // Picker position: BACK slot with the Tekken-based models (owner override
+  // 2026-10-21: Tripo models lead slots 1-5, Tekken reskins toward the back)
+  // — a reskin by lineage, not a Tripo model, so it no longer defaults.
+  'doc-frank-a1': '../roster/doc-frank/attires/attire1/pre-transform/model.glb',
+  // Doc Frank post-transform bigger form (owner 2026-10-19, Tripo pull).
+  // Rigged 2026-10-21 (Tripo-forefront lane): model-rigged.glb carries the
+  // pre-form's 178-joint rig via the repo k-NN transfer; original untouched.
+  'doc-frank-big': '../roster/doc-frank/attires/attire1/post-transform/model-rigged.glb',
+  // Wave 2 (2026-10-19): Wowomomo Attire 2, Hood Scientist Attire 3, Demonio forms, Dxmmii Attire 2.
+  'doc-frank-wowomomo': '../roster/doc-frank/attires/attire2/base/model-rerig.glb',
+  'doc-frank-wowomomo-big': '../roster/doc-frank/attires/attire2/transformed/model-rigged.glb',
+  'doc-frank-hood': '../roster/doc-frank/attires/attire3/base/model.glb',
+  'doc-frank-hood-big': '../roster/doc-frank/attires/attire3/transformed/model-rigged.glb',
+  // Attire 4 "Frankenstein's Cyborg" (owner 2026-10-19): two-form transform attire.
+  'doc-frank-frankenstein': '../roster/doc-frank/attires/attire4/base/model-rerig.glb',
+  'doc-frank-frankenstein-big': '../roster/doc-frank/attires/attire4/transformed/model-rerig.glb',
+  'demonio-a1': '../roster/demonio/attires/attire1/model.glb',
+  'demonio-winged': '../roster/demonio/attires/winged-devil/model-rigged.glb',
+  'demonio-human': '../roster/demonio/attires/human/model-rerig.glb',
+  'dxmmii-a2': '../roster/dxmmii/attires/attire2/model.glb',
+  // DXMMII Slot 1 — Tripo Default (dedup 2026-10-22): the 60MB Tripo pull
+  // that replaced the wooden dummy as Slot 1 per owner 2026-10-19
+  // (roster/dxmmii/ATTIRE-SLOTS.md). Wired so his select entry defaults to it.
+  'dxmmii-tripo': '../roster/dxmmii/attires/attire1/model-rigged.glb',
+  'cyborg-x': 'assets/models/cyborg-x.glb',
+  'cape-jones': 'assets/models/cape-jones.glb',
+  // CAPE JONES Attire 1 (rig QA 2026-10-23, muse/cape-jones-fight): the
+  // auto-rigged Round-2 build (49 bones, -Z facing, sides/knees OK), staged
+  // under his roster dir per convention. Byte-identical to
+  // assets/models/cape-jones.glb — no re-rig needed. See
+  // roster/cyborg-x/ATTIRE-SLOTS.md.
+  'cape-jones-attire1': '../roster/cyborg-x/attires/attire1/model-rigged-refit.glb', // 2026-11-06 refit (was model-rigged.glb, 86 MB, torn cape on his card): refit_rig + fit_cdn_budget, 14.1 MB
+  // Bonus / music fighters and name-pending models (loadable, unassigned).
+  mariposa: 'assets/models/mariposa.glb',
+  // Mariposa Slot 1 — Butterfly Default (dedup 2026-10-22): owner-designated
+  // Slot 1 default 2026-10-19 (owner exception to the Tripo-first law, like
+  // Pantera's Attire 1). Wired so her select entry defaults to it.
+  'mariposa-butterfly-default': '../roster/zafina/attires/butterfly-default/mariposa-butterfly-default.glb',
+  // Mariposa Slot 2: the real Tripo pull (owner 2026-10-19; Butterfly Default is Slot 1).
+  'mariposa-slot2': '../roster/mariposa/attires/slot2/model.glb',
+  zafina: 'assets/models/zafina.glb',
+  // ZAFINA Golden Pharaoh (owner 2026-10-18 — see roster/zafina/attires/ATTIRE-SLOTS.md):
+  // custom Western Heart pharaoh reskin of the Tekken Zafina P1 build. Mary Posa goes
+  // over Zafina, so this ladders into Mariposa's attires behind her customs.
+  'zafina-golden-pharaoh': '../roster/zafina/attires/golden-pharaoh/zafina-golden-pharaoh.glb',
+  dxmmii: 'assets/models/dxmmii.glb',
+  rave: 'assets/models/rave.glb',
+  // Cain Elias — Vain Abel's brother, Undertaker archetype (owner 2026-10-19, Tripo pulls).
+  'cain-elias': '../roster/cain-elias/attires/attire1/model-rigged.glb',
+  'bf-aaron-ruben': '../roster/bf-aaron-ruben/attires/attire1/model-rigged.glb',
+  'bf-bannon': '../roster/bf-bannon/attires/attire1/model-rigged.glb',
+  'bf-brutus': '../roster/bf-brutus/attires/attire1/model-rigged.glb',
+  'bf-cipher': '../roster/bf-cipher/attires/attire1/model-rigged.glb',
+  'bf-cody': '../roster/bf-cody/attires/attire1/model-rigged.glb',
+  'bf-echo': '../roster/bf-echo/attires/attire1/model-rigged.glb',
+  'bf-edwin-kennedy': '../roster/bf-edwin-kennedy/attires/attire1/model-rigged.glb',
+  'bf-el-toro-de-oro': '../roster/bf-el-toro-de-oro/attires/attire1/model-rigged.glb',
+  'bf-finxsse': '../roster/bf-finxsse/attires/attire1/model-rigged.glb',
+  'bf-hall-nighter': '../roster/bf-hall-nighter/attires/attire1/model-rigged.glb',
+  'bf-hollow': '../roster/bf-hollow/attires/attire1/model-rigged.glb',
+  // bf-jager: mesh re-centred on its skeleton (2026-11-11, tools/models/realign_mesh_to_skeleton.mjs --center-y: the mesh sat
+  // 0.949 m above the shared Brutal Fist skeleton, so posed vertices swung around joints a metre away). New path:
+  // the remote bucket keeps serving the old file under the old name.
+  'bf-jager': '../roster/bf-jager/attires/attire1/model-rigged-realigned.glb',
+  'bf-kobra': '../roster/bf-kobra/attires/attire1/model-rigged.glb',
+  'bf-maime': '../roster/bf-maime/attires/attire1/model-rigged.glb',
+  'bf-master-sensei': '../roster/bf-master-sensei/attires/attire1/model-rigged.glb',
+  'bf-onyx': '../roster/bf-onyx/attires/attire1/model-rigged.glb',
+  'bf-pablo': '../roster/bf-pablo/attires/attire1/model-rigged.glb',
+  'bf-stan-combs': '../roster/bf-stan-combs/attires/attire1/model-rigged.glb',
+  'bf-static': '../roster/bf-static/attires/attire1/model-rigged.glb',
+  'bf-stick-up': '../roster/bf-stick-up/attires/attire1/model-rigged.glb',
+  // bf-tarzanian-devil: mesh re-centred on its skeleton (2026-11-11, tools/models/realign_mesh_to_skeleton.mjs --center-y: the mesh sat
+  // 0.949 m above the shared Brutal Fist skeleton, so posed vertices swung around joints a metre away). New path:
+  // the remote bucket keeps serving the old file under the old name.
+  'bf-tarzanian-devil': '../roster/bf-tarzanian-devil/attires/attire1/model-rigged-realigned.glb',
+  'bf-titan': '../roster/bf-titan/attires/attire1/model-rigged.glb',
+  'bf-triple-xxx': '../roster/bf-triple-xxx/attires/attire1/model-rigged.glb',
+  'bf-tyneshia': '../roster/bf-tyneshia/attires/attire1/model-rigged.glb',
+  'bf-viper': '../roster/bf-viper/attires/attire1/model-rigged.glb',
+  'bf-wreck-patterson': '../roster/bf-wreck-patterson/attires/attire1/model-rigged.glb',
+  'cain-elias-attire2': '../roster/cain-elias/attires/attire2/model.glb',
+  // Vain Abel — Attire 2 (owner 2026-10-20, Tripo pull).
+  'vainabel-attire1': '../roster/vainabel/attires/attire1/model-rigged.glb',
+  'vainabel-attire2': '../roster/vainabel/attires/attire2/model-rigged.glb',
+  // Vain Abel — Kane archetype (owner 2026-10-20, Tripo pull). Attire 3: Masked Demon of the Purple Haze.
+  'vainabel-attire3': '../roster/vainabel/attires/attire3/model-rigged.glb',
+  // Vain Abel — Attire 4: Half mask Horror of the Haze (owner 2026-10-21, Tripo pull).
+  'vainabel-attire4': '../roster/vainabel/attires/attire4/model-rigged.glb',
+  // Burger — Demon mode, possessed by greed (owner 2026-10-19, Tripo pull).
+  burger: '../roster/burger/attires/attire1/model-rigged.glb',
+  // Kronos — new fighter (owner 2026-10-19, Tripo pull).
+  kronos: '../roster/kronos/attires/attire1/model-rerig.glb',
+  'kronos-attire2': '../roster/kronos/attires/attire2/model-rerig.glb',
+  'kronos-attire3': '../roster/kronos/attires/attire3/model.glb',
+  // KORESHI (owner 2026-10-19): his own creation (Kakashi + SSJ4/5 + ninja, Tripo pull).
+  koreshi: '../roster/koreshi/attires/attire1/model-rigged.glb',
+  // Burger hunger-state variants (owner 2026-10-19, Tripo pulls).
+  'burger-attire2': '../roster/burger/attires/attire2/model.glb',
+  'burger-attire3': '../roster/burger/attires/attire3/model.glb',
+  'burger-attire4': '../roster/burger/attires/attire4/model.glb',
+  // Burger attires 5-7 (owner 2026-10-19, Tripo pulls).
+  'burger-attire5': '../roster/burger/attires/attire5/model.glb',
+  'burger-attire6': '../roster/burger/attires/attire6/model.glb',
+  'burger-attire7': '../roster/burger/attires/attire7/model.glb',
+  // BURGER transformation forms (fighter-completeness audit 2026-10-21):
+  // roster-full.js forms target these semantic keys, but they were never
+  // registered here, so fighter.js _doTransform failed on every attempt
+  // (createInstance threw, catch swallowed it) and Burger could NEVER
+  // transform. Canon mapping per roster/burger/ATTIRE-SLOTS.md: Speed Demon
+  // = Attire 6, The Mouth = Attire 7, Demon (final) = Attire 1.
+  'burger-speed-demon': '../roster/burger/attires/attire6/model.glb',
+  'burger-the-mouth': '../roster/burger/attires/attire7/model.glb',
+  'burger-demon': '../roster/burger/attires/attire1/model.glb',
+  // Gyou spirit form (owner 2026-10-19, Tripo pull).
+  'gyou-spirit': '../roster/gyou/attires/spirit-form/model.glb',
+  // 2026-11-10: re-rigged. model-rigged.glb (kept) bound his arms to Spine (2.7% of arm-region vertices on arm bones:
+  // the skeleton sat 90 deg off his +X-facing mesh) and, at 32.5 MB, was over both live hosts' file limits. This is the
+  // GameRig rig of the same Tripo static (tools/auto_rig/rig_tripo_static.py steps, smoothing skipped: it diverges on
+  // his flame wisps), 94.9% of arm vertices on arm bones; his fused legs cut apart (tools/auto_rig/split_fused_legs.py,
+  // 2,238 of 1.94M triangles); packed to 19.8 MB (docs/proof/2026-11-10/roster-wireup/).
+  'gyou-attire1': '../roster/gyou/spirit-body/model-gamerig-cdn.glb', // roster wire-up 2026-11-09: his spirit body (the fighter), from his archived Tripo static (PR #1600)
+  lili: 'assets/models/lili.glb',   // base T7 Lili build (Silvertongue's Tekken base)
+  // SILVERTONGUE (owner 2026-10-18: proprietary name, retired "Lili" — never use the
+  // old name; see roster/silvertongue/ATTIRE-SLOTS.md): Slot 1 Tripo Main "Metallic
+  // Bodysuit" (2e20f9eb, rigged 2026-10-23 wave 2 — key rides model-rigged.glb), Slot 2 Spy Debut, Slot 3 Rated-M Nude
+  // (fully rigged 22-bone), Slot 4 Noir Gala (Tekken-based reskin, ladders back).
+  'silvertongue': '../roster/silvertongue/attires/attire1/model-rigged.glb',
+  'silvertongue-spy-debut': '../roster/silvertongue/attires/spy-debut/silvertongue-spy-debut.glb',
+  'silvertongue-attire3': '../roster/silvertongue/attires/attire2/model.glb',
+  'silvertongue-noir-gala': '../roster/lili/attires/noir-gala/lili-noir-gala.glb',
+  baek: 'assets/models/baek.glb',   // KEVIN's A2 attire (original Baek model)
+  // KEVIN A1 (owner 2026-10-18): Kevin's Tripo ("human figure", God Molecule canon) —
+  // his DEFAULT attire per roster/baek/attires/ATTIRE-SLOTS.md. Rigged 2026-10-23
+  // (wave 2, GameRig auto-rig, 73 joints); key rides model-rigged.glb.
+  'kevin-tripo': '../roster/baek/attires/attire1/model-rigged.glb',
+  // Round-2 auto-rig wave (lane B): re-rigged per-fighter variants + Tripo
+  // attires, all passing the playable gate (valid glTF, skinned, Hips, 1.5-2.2m).
+  // 'demonio-body' round-2 re-rig variant was never pushed to the repo;
+  // repointed to the shipped Demonio body (teardown-integration 2026-10-19)
+  // so the key resolves instead of 404ing.
+  'demonio-body': 'assets/models/demonio.glb',
+  // 2026-11-10: Kai's repaired body (roster wire-up, PR #1600 -> #1710: ModelHair_Base given a flat colour from his own
+  // hair texture, the one material the gate failed) served under a NEW path, packed 25.6 -> 14.2 MB: the remote asset
+  // bucket, which the loader tries first, still holds the unrepaired kai-body.glb (kept unchanged beside it).
+  // 2026-11-10 (owner: "u have kai and tou looking like Paul Phoenix and Eddy, they are souls and if u research the
+  // eastern mind games and canon and images you will see what they really look like"): KAI's own Eastern Mind body,
+  // built from Osamu Sato's art (teardown/eastern-mind/prologue-ending/bitmaps/CHARA/CHARA_b006) by
+  // tools/souls/build_soul.py. kai-body-cdn.glb / kai-body.glb (the Eddy shell) stay beside it.
+  // 2026-11-10 (later): with Sato's own speckled surfaces (tools/souls/textures.py, from his pixels); kai-soul.glb
+  // (flat colours) stays beside it.
+  'kai-body': 'assets/models/kai-soul-tex.glb',
+  'jin-body': 'assets/models/jin-body.glb',
+  'rin-body': 'assets/models/rin-body.glb',
+  'jin-t7': 'assets/models/jin.glb',
+  // JIN KAZAMA "Bloodline Ember" (owner 2026-10-18 — see
+  // roster/jin/attires/bloodline-ember/README.md): devil-gene texture reskin of the
+  // Jin Kazama base. Ladders into Phantom's attires (Yoshimitsu/Jin re-home rule).
+  // NOTE: this is Jin KAZAMA — the Eastern Mind Jin still needs his own model.
+  'jin-bloodline-ember': '../roster/jin/attires/bloodline-ember/jin-bloodline-ember.glb',
+  'king-tyrant_alt1': 'assets/models/king-tyrant_alt1.glb',
+  'kinpo-t8': 'assets/models/kinpo-t8.glb',
+  'kinpo_alt1': 'assets/models/kinpo_alt1.glb',
+  'phantom-t8': 'assets/models/phantom-t8.glb',
+  'pantera_alt1': 'assets/models/pantera_alt1.glb',
+  'pantera-body': 'assets/models/pantera-body.glb',
+  'pantera-leoman': '../roster/pantera/attires/leomon/model.glb',
+  // Pantera roster attires (owner reorder 2026-10-21: Tripo originals at
+  // the front of game/js/attires.js — A1 Leo man is the 'pantera-leoman'
+  // key above, A2 LEOPARD KING below; Tekken reskins behind them — A3 is
+  // the base 'pantera' key above (T7King P1 reskin), A4 snow leopard,
+  // A5 Crimson Rage, A6 T7 P2). ../roster pattern per phantom/skull.
+  'pantera-snow-leopard': '../roster/pantera/attires/snow-leopard/pantera-snow-leopard.glb',
+  // LEOPARD KING re-rig (2026-10-22, owner: forearms/hands stretch, legs crumpled, hand weighted to the
+  // tail): King's 49-joint skeleton refitted INSIDE the mesh (tools/auto_rig/refit_skeleton.py) + Blender
+  // bone heat (backends/heat_rebind.py). The 2026-10-21 model-rigged.glb stays beside it, untouched.
+  // Proof: docs/proof/claude-2026-10-22/pantera-rigs/.
+  'pantera-leopard-king': '../roster/pantera/attires/leopard-king/model-refit.glb',
+  'pantera-crimson-rage': '../roster/pantera/attires/crimson-rage/pantera-attire5-crimson.glb',
+  'pantera-p2': '../roster/pantera/attires/p2-wired/pantera-attire4-p2.glb',
+  'retsu-body': 'assets/models/retsu-body.glb',
+  'saku-ra_alt1': 'assets/models/saku-ra_alt1.glb',
+  'saku-ra-main': 'assets/models/saku-ra-main.glb',
+  'sam-ur-a1-body': 'assets/models/sam-ur-a1-body.glb',
+  // 2026-11-10: Sha's hair rebound to her head (the roster lane's head-territory rebind, PR #1600 -> #1710, kept ONLY
+  // within 30 cm of the Head joint and only onto Head / Neck / Spine2 / Spine1: tools/auto_rig/territory_weight_merge.py;
+  // the lane's file also bound her right arm to the head and her neck to a shoulder). New path for the same reason as
+  // kai-body above; sha-body.glb stays unchanged beside it.
+  'sha-body': 'assets/models/sha-body-hairfix-cdn.glb',
+  // 2026-11-10: TOU's own Eastern Mind body (CHARA_b012 + R_TOH; tools/souls/build_soul.py), not Paul Phoenix's T7 kit;
+  // tou-body-cdn.glb / tou-body.glb (the assembled Paul body, docs/TOU-BODY-BUILD-2026-11-09.md) stay beside it.
+  // 2026-11-10 (later): with Sato's own speckled surfaces; tou-soul.glb (flat colours) stays beside it.
+  'tou-body': 'assets/models/tou-soul-tex.glb',
+  'zen-body': 'assets/models/zen-body.glb',
+  'zui_alt1': 'assets/models/zui_alt1.glb',
+  'zui_alt2': 'assets/models/zui_alt2.glb',
+  'kiko-tanaka': 'assets/models/kiko-tanaka.glb',
+  'kiko-tanaka_alt1': 'assets/models/kiko-tanaka_alt1.glb',
+  'purple-rain-main': 'assets/models/purple-rain-main.glb',
+  // Lane C fighter-hunt (Round 2): per-fighter models from community rips,
+  // retargeted to Mixamo skeleton. See docs/fighter-hunt/HUNT-LOG.md.
+  // STAR (2026-10-21, MINI wire-up): the game now loads her HOUSE-49
+  // re-template (PR #481) — same mesh/weights remapped onto the house
+  // template skeleton, floor-origin fixed (geometry min-y 0.0000; the old
+  // hip-origin frame sank her ~1 m through the floor), with her authored
+  // Christie 2P textures restored from the source TXD. The original
+  // star.glb stays in place, untouched, as the fallback file.
+  star: 'assets/models/star-house49.glb',
+  // STAR Attires 1-3 + 5 (owner 2026-10-18, Tripo pull ea73eeb3 — see
+  // roster/star/ATTIRE-SLOTS.md): A1 Red Latex (DEFAULT Tripo main), A2 After Dark
+  // + A3 Capoeira Gold (texture colorways on the Tripo base), A5 rated-M lane
+  // (improved build; model.glb superseded, kept on disk). Unrigged statics;
+  // playable swap rides the auto-rig pass.
+  // Star rigged 2026-11-06 (Roster-100 Wave 3, item L2): template-fit refit of
+  // her own Tripo static on the canonical 50-joint skeleton, 1.59 m; the
+  // unrigged source static stays at attires/attire1/model.glb.
+  'star-attire1': '../roster/star/attires/attire1/model-rigged.glb',
+  'star-attire2': '../roster/star/attires/attire2/model.glb',
+  'star-attire3': '../roster/star/attires/attire3/model.glb',
+  'star-attire5': '../roster/star/attires/attire5/model-improved.glb',
+  torch: 'assets/models/torch.glb',
+  // TORCH Attire 1 (owner 2026-10-21): Tripo original 'Valkyrie of Flame'
+  // (300d0c63), auto-rigged via tools/auto_rig/rig_tripo_static.py; raw pull
+  // archived in release torch-a1-tripo-20261021. Ladder: roster/torch/ATTIRE-SLOTS.md.
+  'torch-tripo-a1': 'assets/models/torch-tripo-a1.glb',
+  // TORCH Attire 2 (owner 2026-10-21): Tripo original 'Red demon'
+  // (7f8c7874), auto-rigged via tools/auto_rig/rig_tripo_static.py; raw pull
+  // archived in release torch-a2-tripo-20261021. Ladder: roster/torch/ATTIRE-SLOTS.md.
+  'torch-tripo-a2': 'assets/models/torch-tripo-a2.glb',
+  michiko: 'assets/models/michiko.glb',
+  // MICHIKO's Tripo originals (owner 2026-10-21): Attire 1 "bone goddess"
+  // + Attire 2 "biker chick" — ladder in attires.js, provenance in
+  // roster/michiko/ATTIRE-SLOTS.md. The Katarina-based model above stays
+  // as her fallback attire.
+  'michiko-attire1': '../roster/michiko/attires/attire1/model-rigged.glb',
+  'michiko-attire2': '../roster/michiko/attires/attire2/model-rigged.glb',
+  dio: 'assets/models/dio.glb',
+  bruno: 'assets/models/bruno.glb',
+  // T3 cast with no WH roster body (moveset sweep 2026-10-29): their T3 teardown rigs,
+  // re-exported as skinned GLBs in lab/ (private: not in the --shell-only Pages set).
+  't3-anna': '../lab/game/assets/t3_anna_t3real.glb',
+  't3-bosconovitch': '../lab/game/assets/t3_bosconovitch_t3real.glb',
+  't3-julia': '../lab/game/assets/t3_julia_t3real.glb',
+  't3-nina': '../lab/game/assets/t3_nina_t3real.glb',
+  't3-ogre': '../lab/game/assets/t3_ogre_t3real.glb',
+  't3-paul': '../lab/game/assets/t3_paul_t3real.glb',
+  yukihyo: 'assets/models/yukihyo.glb',
+  // SCIMITAR (2026-10-21, lane 4 rig batch 1): unrigged static -> auto-rigged via
+  // tools/auto_rig knn backend (donor pantera.glb); owner's original stays untouched.
+  scimitar: '../roster/scimitar/attires/attire1/source/scimitar-a1-rigged.glb', // 2026-11-06 owner: "that not the correct scimitar glb model from my tripo imports" -> his own Tripo pull (scimitar-a1.glb, Tripo a3e76dd5) rigged by tools/auto_rig/rig_tripo_static.py; was assets/models/scimitar-rigged.glb (Shaheen-based base mesh)
+  // Created fighters use the Soldier.glb base from the CAW suite.

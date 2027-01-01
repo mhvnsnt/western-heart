@@ -100,9 +100,57 @@ async function boot() {
     return h;
   });
 
-  // 3. Runtime jiggle (spring bones).
+  // 3. Runtime secondary motion (owner Dec 30: jiggle everywhere,
+  // industry-standard single-driver ownership). jiggle.js owns
+  // soft-tissue bones (breast/butt/belly/thigh-fat) with squeeze
+  // anti-clip; springbones.js owns hair/cloth/tail/accessory
+  // chains and excludes jiggle-claimed bones. Per frame, after the
+  // pose: limb collision -> jiggle -> springbones -> render.
   const springs = await tryInit('springbones', './springbones.js', async (m) => {
     return new m.WHSpringBones();
+  });
+  const jiggleMod = await tryInit('jiggle', './jiggle.js', async (m) => {
+    const rigs = new Map();   // slot key -> { root, rig, springChains }
+    return {
+      rigs,
+      attach(key, root) {
+        const prev = rigs.get(key);
+        if (prev && prev.root === root) return prev;
+        if (prev) {
+          prev.rig.dispose();
+          if (springs) springs.removeChainsForRoot(prev.root);
+        }
+        const rig = m.JiggleRig.fromMesh(root, 'auto');
+        rig.setIntensity('natural');
+        const springChains = springs
+          ? springs.autoDiscover(root, { exclude: rig.claimedBones }) : 0;
+        const entry = { root, rig, springChains };
+        rigs.set(key, entry);
+        return entry;
+      },
+      update(dt) { for (const e of rigs.values()) e.rig.update(dt); },
+      info() {
+        const out = {};
+        for (const [key, e] of rigs) {
+          out[key] = {
+            softTissueBones: e.rig.activeBones,
+            families: e.rig.families,
+            springChains: e.springChains,
+          };
+        }
+        return out;
+      },
+    };
+  });
+
+  // 3b. Universal limb self-collision (owner Dec 23-24: Chatur arms
+  // through herself; no clip self/floor/opponent, all models).
+  // Capsule spec baked in game/data/limb-collision-baked.json,
+  // applied to every spawned fighter; runs before springbones so
+  // hair/cloth collide against corrected arms. Ryusan approved
+  // perfect Dec 24 — clean poses are untouched by construction.
+  const limbCollision = await tryInit('limbcollision', './limb-collision-three.js', async (m) => {
+    return new m.WHLimbCollision();
   });
 
   // 4. Particle hit FX (three-nebula). Replaces _spawnImpact when present.
@@ -269,7 +317,7 @@ async function boot() {
 
   // ---- per-frame updates (own rAF; never touches the combat step) ----
   let last = performance.now();
-  const seenFighters = new WeakSet();
+  const seenFighters = new Map();   // slot key -> fighter root attached
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -291,20 +339,33 @@ async function boot() {
       if (S.efx) S.efx.tick(dt);
       if (S.hits) S.hits.update(dt);
       if (S.surgefx) S.surgefx.update(dt);
-      // Attach spring chains + nameplates to newly spawned fighters.
+      // Attach secondary motion + nameplates to spawned fighters.
+      // Root identity is the key: a fighter/attire swap re-attaches
+      // (old jiggle rig disposed, old spring chains dropped).
       for (const key of ['p1', 'p2']) {
         const f = game[key];
-        if (f && f.root && !seenFighters.has(f)) {
-          seenFighters.add(f);
-          if (S.springbones && springs) {
+        if (f && f.root && seenFighters.get(key) !== f.root) {
+          seenFighters.set(key, f.root);
+          if (S.jiggle && jiggleMod) {
+            const e = S.jiggle.attach(key, f.root);
+            console.info(`[WHIntegration] secondary on ${f.char && f.char.id}: ` +
+              `${e.rig.activeBones.length} soft-tissue bone(s) ${JSON.stringify(e.rig.families)}, ` +
+              `${e.springChains} spring chain(s)`);
+          } else if (S.springbones && springs) {
             const n = S.springbones.autoDiscover(f.root);
             if (n) console.info(`[WHIntegration] ${n} spring chain(s) on ${f.char && f.char.id}`);
+          }
+          if (S.limbcollision && limbCollision) {
+            const n = S.limbcollision.attach(f.root, f.char && f.char.id);
+            console.info(`[WHIntegration] ${n} limb-collision chain(s) on ${f.char && f.char.id}`);
           }
           if (S.labels && f.char && FIGHT_LABELS) {
             S.labels.nameplate(f.root, f.char.name || f.char.id || key.toUpperCase());
           }
         }
       }
+      if (S.limbcollision) S.limbcollision.update([game.p1, game.p2]);
+      if (S.jiggle) S.jiggle.update(dt);
       if (S.springbones) S.springbones.update(dt, now / 1000);
       if (S.labels) S.labels.update(dt, camera);
       if (S.camdirector) S.camdirector.update(dt);
@@ -335,8 +396,9 @@ async function boot() {
           const r = orig.call(this, x, y, z, color, scale);
           const S = WHIntegration.systems;
           try {
-            if (S.hits) S.hits.spawn(x, y, z, color, scale);
-            else if (S.hitfx && scale >= 0.9) S.hitfx.spawn(x, y, z, color, scale);
+            // Effekseer/nebula layering now happens in the HitFX.spawn
+            // wrap below (orig -> hitfx.spawn), so _spawnImpact must not
+            // spawn it again here (double burst). Physics debris stays.
             if (S.physics) {
               S.physics.debris({ x, y, z }, { color, count: 5, power: 4 + scale * 2 });
               S.physics.blast({ x, y, z }, { radius: 1.6, power: 3 * scale });
@@ -373,6 +435,66 @@ async function boot() {
           return r;
         };
       }
+      // Actual hit effects (Dec 25 correction, Muse Fringe): normal
+      // contact in game.js calls hitfx.spawn directly and bypassed the
+      // Effekseer layer. Wrap HitFX.spawn so EVERY contact also layers
+      // the existing Effekseer effects (ToonHit/Light/Blow via
+      // WHHitEffects kinds) alongside the spark stack. No new effects;
+      // PR #2162 procedural templates are UNUSED_DO_NOT_USE. Per-character
+      // selection (hit-effects-actual.js, wh_hit_effects_actual_v1) can
+      // pick a single existing layer or none; default = actual mapping.
+      try {
+        const [hitfxMod, actualMod] = await Promise.all([
+          import('./hitfx.js'), import('./hit-effects-actual.js')]);
+        const Hp = hitfxMod.HitFX && hitfxMod.HitFX.prototype;
+        if (Hp && !Hp._whPatchedSpawn) {
+          Hp._whPatchedSpawn = true;
+          const origSpawn = Hp.spawn;
+          Hp.spawn = function (type, x, y, z, opts = {}) {
+            const r = origSpawn.call(this, type, x, y, z, opts);
+            try {
+              const S = WHIntegration.systems;
+              const sel = actualMod.selectionFor(opts.charId);
+              const rc = actualMod.resolveContact(type,
+                { color: opts.color, scale: opts.scale || 1, selection: sel });
+              if (rc.effekseerKind) {
+                if (sel.effekseerLayer !== 'actual' && S.efx && S.efx.ready) {
+                  S.efx.play(sel.effekseerLayer, x, y, z, { scale: rc.scale, color: rc.color });
+                } else if (S.hits) {
+                  S.hits.spawn(x, y, z, rc.color, rc.scale, rc.effekseerKind);
+                } else if (S.hitfx && rc.scale >= 0.9) {
+                  S.hitfx.spawn(x, y, z, rc.color, rc.scale);
+                }
+              }
+            } catch (e) { console.warn('[WHIntegration] hitfx layer', e); }
+            return r;
+          };
+        }
+        // Kick wind trail: existing WHHitEffects.trailStart (Blow1) had
+        // no caller. Wire it on a successful kick, anchored to a foot/
+        // ankle bone when the rig exposes one, else the fighter root.
+        const fighterMod = await import('./fighter.js');
+        const Fp = fighterMod.Fighter && fighterMod.Fighter.prototype;
+        if (Fp && Fp.tryAttack && !Fp._whPatchedKickTrail) {
+          Fp._whPatchedKickTrail = true;
+          const origTry = Fp.tryAttack;
+          Fp.tryAttack = function (name) {
+            const r = origTry.call(this, name);
+            try {
+              const S = WHIntegration.systems;
+              if (r && name === 'kick' && S.hits &&
+                  actualMod.selectionFor(this.char && this.char.id).kickTrail !== 'none') {
+                const bones = this.bones || {};
+                const key = Object.keys(bones).find((k) => /foot|ankle/i.test(k));
+                const anchor = (key && bones[key]) || this.root;
+                const id = anchor && S.hits.trailStart(anchor);
+                if (id != null) setTimeout(() => { try { S.hits.trailStop(id); } catch (e) {} }, 400);
+              }
+            } catch (e) { /* trail is presentation only */ }
+            return r;
+          };
+        }
+      } catch (e) { console.warn('[WHIntegration] actual hit effects hook', e); }
       console.info('[WHIntegration] Game.prototype hooks installed');
 
       // ---- Soul Urge FX hooks (prototype patches — no soulurge.js /

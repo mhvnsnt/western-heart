@@ -1,0 +1,141 @@
+{
+  "schema": "western-heart/fightingengine-registry@1",
+  "generatedBy": "Muse Fringe",
+  "date": "2026-12-25",
+  "engine": {
+    "id": "fightingengine",
+    "name": "FightingEngine (Hanmin Cho / Min)",
+    "version": "0.1.0",
+    "site": "https://fightingengine.com",
+    "downloadPage": "https://fightingengine.com/download.html",
+    "releaseUrl": "https://github.com/ssencho/FightingEngine-Releases/releases/download/v0.1.0/FightingEngine-0.1.0-Win64-Setup.exe",
+    "installerBytes": 181862324,
+    "installerSha256": "4bbee70d4ee75dc33542341038dd8494479d905e7eb07951a0ed27c51319bd42",
+    "sha256MatchesPublished": true,
+    "platform": "Windows 10/11 64-bit; Linux/Mac coming soon (site)",
+    "extractedFiles": 4149,
+    "extractedBytes": 431513723,
+    "installerRun": false,
+    "extraction": "NSIS archive extracted with 7-Zip 26.06 in sandbox; installer never executed"
+  },
+  "license": {
+    "name": "FightingEngine Software License",
+    "version": "1.0",
+    "held": true,
+    "mayCreateCommercialGames": true,
+    "keepRightsToOwnWork": true,
+    "mayIncludeTemplatesAndSampleScripts": true,
+    "mayNotRedistributeEditorPlayerToolsOrInstaller": true,
+    "playersNeedOwnCopyForMatchPacks": true,
+    "blenderAddon": "GPL-3.0-or-later",
+    "bundledAssets": "per-asset license; FightMan voice CC0, screenpack art/sounds CC0, fonts OFL-1.1, round calls CC-BY-3.0/MIT"
+  },
+  "held": {
+    "builds": 1,
+    "characters": 1,
+    "characterForms": [
+      "blaze"
+    ],
+    "stages": 1,
+    "screenpacks": 1,
+    "sdkGuideDocs": 27,
+    "fightManStates": 158,
+    "fightManCommands": 158,
+    "fightManPoses": 113,
+    "fightManRules": 35,
+    "fightManAttacks": 11,
+    "onlinePlay": false
+  },
+  "characters": [
+    {
+      "name": "FightMan",
+      "game": "FightingEngine",
+      "forms": [
+        "blaze"
+      ],
+      "attacks": [
+        "elbow",
+        "high_kick",
+        "lk_low",
+        "low_kick16",
+        "nj_2k",
+        "nj_p",
+        "nj_pp",
+        "nj_pppp",
+        "nj_stomp",
+        "side_kick",
+        "ws_kick"
+      ],
+      "westernHeartMapping": {
+        "action": "reskin-into-owner-character-or-template-base",
+        "existingMovesetHost": null,
+        "note": "No Western Heart character already carries a FightMan moveset, so per owner rule FightMan becomes an owner character (reskin, moveset kept) and/or the universal template base. Owner picks identity/name; do not invent canon.",
+        "universalAttach": [
+          "movement preset",
+          "default reactions (68 reaction states)",
+          "commands/state framework",
+          "camera presets Duel/Follow-1P/Follow-2P",
+          "universal body/push shapes"
+        ]
+      }
+    }
+  ],
+  "stages": [
+    {
+      "name": "TrappedUnderIce",
+      "westernHeartMapping": "arena reference + stage.json/arena outline/walls/floor format wired; reskin/rebuild as Western Heart arena, not shipped as-is without owner eye"
+    }
+  ],
+  "screenpacks": [
+    {
+      "name": "Default",
+      "westernHeartMapping": "menu/HUD/round-call format reference; Western Heart announcer (chain DEFAULT, Sun Ra canon internal) stays the voice"
+    }
+  ],
+  "formats": {
+    "characterFolder": "Characters/<Name>/character.json + fighter.json (skeleton nodes) + character.fedef (settings) + .festate/.fecmd/.fepose/.ferules/.feanim/.femotion text data",
+    "roster": "roster.json {match:{spawn_distance,rounds},fighters:[{name,game,character,combat,portrait,portrait_large,forms}],stages:[]}",
+    "scene": "scene.json {schema:1,characters,rounds,stage_model,actors,combat_packages,arena:{half_x,half_z,floor_height,outline,edges,walls,floor_triangles}}",
+    "matchPack": "File > Export Match Pack; players need FightingEngine installed (license)",
+    "blenderAddon": "Tools/Blender/fightingengine_rig-0.11.1.zip (GPL-3.0+)"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "status": "confirmed",
+      "text": "Folder per fighter under Characters/"
+    },
+    {
+      "id": "A2",
+      "status": "refuted-as-guessed",
+      "text": "Model is fighter.json skeleton-node JSON, not glTF/FBX in sample"
+    },
+    {
+      "id": "A3",
+      "status": "confirmed",
+      "text": "Motion/state/pose text files, root_motion in .fedef"
+    },
+    {
+      "id": "A4",
+      "status": "confirmed",
+      "text": ".fedef/.festate/.fecmd readable text tables"
+    },
+    {
+      "id": "A5",
+      "status": "confirmed",
+      "text": "stage.json + scene arena outline/walls/floor"
+    },
+    {
+      "id": "A6",
+      "status": "partial",
+      "text": "Round calls + audio banks exist; Western Heart announcer triggers map onto round-call/screenpack hooks, in-engine proof owed (Windows-only build, Linux VM)"
+    }
+  ],
+  "notWiredYet": [
+    "running Editor/Game.exe (Windows-only, no PC, Linux build coming soon) - in-engine Pantera pilot eye-check owed",
+    "RETKON still held 0, separate project",
+    "FightMan reskin identity/name owner choice",
+    "story mode/arena fleshing on top of wired formats (owner next phase)"
+  ],
+  "redistributionGate": "Do NOT commit installer/Editor.exe/Game.exe/Runtime to repo - license forbids redistributing editor/player/tools/installer. Registry/formats/templates only."
+}

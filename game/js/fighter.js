@@ -36,17 +36,22 @@
    ============================================================ */
 import * as THREE from 'three';
 import { assets } from './assets.js';
-import { getT3Clips, createT3Actions, retargetT3Clips, SOURCE_TO_BANK, T3_BANKS,
+import { getT3Clips, createT3Actions, createT3ShowActions, retargetT3Clips, SOURCE_TO_BANK, T3_BANKS,
   clipStrikeProfile, clipHitWindow, bankAttackPool, attackLevelOfWord, attackClipTime, clipIsThrow, BUTTON_LIMB,
   loadT3Clips, loadT3ReactionClip, getT3ReactionPackScale, loadReactionPack, getReactionPack, getReactionClip,
-  applyT7Stance, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
-  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton } from './t3anims.js';
+  applyT7Stance, applyEmbeddedSlots, ensureT7Moves, t7MoveClip, t7MoveRetarget, ensureDwMoves, dwMoveClip, dwMoveRetarget, dwKindMoveClip, dwKindMoveRetarget, retargetProfileFor,
+  T7_GRAPHS, ensureT7Graph, t7GraphRetarget, t7ThrowClipRetargetSync, ensureT7ThrowSkeleton, getT7ThrowSkeleton, getT3Skeleton,
+  ensureT7HitReactions, t7HitReactionChain, t7HitReactionRetargetSync } from './t3anims.js';
 import { T7GraphDriver, T7G_FPS } from './t7-graph-driver.js';
 import { buttonsMask as t7ButtonsMask } from './t7graph.js';
 import { effectiveStepPlay, playableStepPlay, stepActionName, stepPlanBanksFor } from './step-plan-bank.js';
 import { selectThrow, resolveThrowClips, throwBreaks, throwDamageTimeSec, throwPairDurationSec,
   escapePairFor, anchorAt, sharedFramePos, throwQuadrant, attemptRowForInput, hexSlot, bankDirOf } from './t3-throw.js';
-import { resolveT7ThrowPair, loadT7ThrowPair, getT7ThrowClipRecord, t7SituationForQuadrant } from './t7-throw-clips.js';
+import { getT7ThrowTable, preloadT7Throws, t7ThrowEntry, resolveT7Throw, t7ThrowSituation, t7ThrowBreaks,
+  t7ThrowDamageEvents, t7ThrowDurationSec, t7PairFrame, t7PairPos, t7EscapeFrame, getT7ThrowClipRecord, T7_THROW_FPS,
+  t7ThrowContact, t7LiftWarp, t7LiftWeight, t7ClampVec, T7_HAND_IK_MAX_M,
+  t7ChainLinks, t7ChainPressMatch, t7ChainEndLink } from './t7-throw-clips.js';
+import { solveT7FullBody, t7PairWorldJoints, t7FbikError, T7_FBIK_JOINTS, t7BodyWorldJoints, t7PoseSnapshot, t7PoseBlend, t7FootContact } from './t7-fbik.js';
 import { TekkenBuffer, getFighterMoveset, getMovesetInfo, resolveMove, resolveMoveKey, pressableNotations, hasStrPrefix, variantBase, throwStageTag, throwStageKeys, systemRows, systemTagOf, gameAssetBase } from './movesets.js';
 import { TransformCinematic } from './transform-cinematic.js';
 import { V, vskillFor, vtriggerEnhance, vreversalMove } from './v-system.js';
@@ -69,6 +74,9 @@ import { FE_AIR_BLEND_WEIGHT, beginAirCatch, sampleAirBlend } from './air-reacti
 import { soulStates } from './full-movelist.js';
 import { t3ConditionHolds } from './t3-conditions.js';
 import { btGuardFor } from './bt-guard.js';
+import { wakeupForStick } from './tekken-fight-feel.js'; // Dec 28: tech/wakeup options
+import { t7ReceiverTries } from './receiver-situation.js'; // Dec 30: T7 receiver situation ordering
+import { ensureWeaponSourceAction, WEAPON_SOURCE_CLIPS } from './weapons-anim.js'; // Dec 28: real 2K26 source weapon clips
 
 // ---- Frame data: REAL Tekken 3 data (teardown/tekken3/movesets/moveset_king.json, moveset_jin.json)
 // NOTE (owner canon 2026-10-19): Tekken's Jin = DEMONIO in Western Heart. The 'jin' moveset family is now 'demonio'.
@@ -97,7 +105,7 @@ const MOVESET_MAP = {
   // BONUS ROSTER
   zui: 'demonio', kinpo: 'demonio', waterfall: 'demonio', kingtyrant: 'xiaoyu', burger: 'bryan',
   awapop: 'demonio', scimitar: 'demonio', purplerain: 'demonio', nightwolf: 'xiaoyu',
-  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu',
+  dio: 'heihachi', cyborgx: 'gunjack', michiko: 'demonio', star: 'xiaoyu' /* legacy aggregate only; Star's own file + FIGHTER_BANK eddy win */,
   torch: 'demonio', bruno: 'bryan', negativo: 'bryan', thor: 'bryan',
   yukihyo: 'king', slice: 'bryan', docfrank: 'gunjack',
   // Reskin wave (2026-10-19): first custom attires as selectable fighters.
@@ -109,6 +117,10 @@ const MOVESET_MAP = {
   // Brutal Fist pull-in (2026-11-08): T3 source bank per character; UR clip binding is the follow-up.
   'bf-aaron-ruben': 'king',
   'bf-bannon': 'king',
+  // Bannon (main roster, same body as bf-bannon): king bank stance/walk.
+  // Was unmapped, so bankIdFor returned null and he had no stance at all
+  // (2026-12-21 arena/roster finish wave; Jeffry base has no decoded bank).
+  bannon: 'king',
   'bf-brutus': 'king',
   'bf-cipher': 'xiaoyu',
   'bf-cody': 'jin',
@@ -126,7 +138,7 @@ const MOVESET_MAP = {
   'bf-pablo': 'king',
   'bf-stan-combs': 'jin',
   'bf-static': 'bryan',
-  'bf-stick-up': 'xiaoyu',
+  'bf-stick-up': 'forestlaw', // owner approved Forest Law 2026-12-27 lane C (was shared xiaoyu stub)
   'bf-tarzanian-devil': 'yoshimitsu',
   'bf-titan': 'king',
   'bf-triple-xxx': 'yoshimitsu',
@@ -241,6 +253,9 @@ export function bankIdFor(charId, movesetId) {
     // hasOwnProperty('zen') is true, so bankIdFor returns null before any Heihachi/Julia
     // fallback can bind. Do NOT restore 'julia' or 'heihachi' here without a new owner decision.
     awapop: 'nina', torch: 'anna', kingtyrant: 'eddy', kai: 'eddy',
+    // star -> eddy (owner correction 2026-12-14: "Christy goes to Star"; Xiaoyu is SAKU RA's. Christie's Tekken
+    // kit is the capoeira set she shares with Eddy, and Christie has no T3 bank, so Star binds the capoeira bank.)
+    star: 'eddy',
     tou: 'paul', gyou: 'paul', zen: null, rave: 'lei',
     yukihyo: 'armorking', nightwolf: 'julia',
     // 2026-10-23 (Claude session): the last decoded T3 banks (tools/anim/t3_bake_bank.py). These movesets
@@ -252,11 +267,25 @@ export function bankIdFor(charId, movesetId) {
     // T7 move pack could ever load for them. Their real T7 per-move clips ride on top via
     // T7_MOVES (t3anims.js), keyed to these same bank ids.
     pond: 'raven', ryusan: 'luckychloe',
+    // 2026-12-14: Dio binds Akuma's own T7 bank (owner 2026-10-22, docs/owner-directives.md: "Dio takes over AKUMA's
+    // slot completely ... moves, stance, animations, everything"); was null -> no bank, no stance, no moves.
+    dio: 'akuma',
     // 2026-11-04 (TTT2 bank production): Menajerii and Megami bind their OWN TTT2-sourced banks
     // (game/assets/anim/t3/roger/ + jun/, baked from Roger Jr.'s and Jun Kazama's own motbin
     // state moves via the TTT2 join, docs/tech/ttt2-mota/JOIN-SEARCH-ROUND4.md) — menajerii
     // retires the 'kuma' stand-in above; megami was previously unbanked (no entry at all).
     megami: 'jun',
+    // Rin: roster base is Yoshimitsu (roster-full.js; owner: Rin must NOT get
+    // Jin, Demonio sole Jin). Without this, bankIdFor fell through to the
+    // moveset index anim_bank 'jin'. Yoshimitsu T3 bank holds neutral/
+    // walk_fwd/light; knm (Kunimitsu) stays Rin's ALTERNATE bank
+    // (T7_ALT_BANKS knm host rin kind alternate), never primary.
+    // NOTE: T7_MOVES.rin / T7_REST_POSES.rin still name the jin pack/dir;
+    // t7MoveClip/applyT7Stance bank-match guards make that pack inert under
+    // yoshimitsu until a yos pack is built (owed, docs/RIN-TRUTH-MODEL-20261222.md).
+    rin: 'yoshimitsu',
+    // 2026-12-23 roster lane: Okashii Gyoza = Feng Wei (owner canon), TTT2 feng bank + T7 fen stance/moves.
+    'okashii-gyoza': 't7_fen',
     // 2026-10-23 (landing wave 3): the bear-bank successors + Silvertongue.
     // Their index entries name the bank (anim_bank/t3_source), but the
     // portrait-capture page resolves banks without the moveset index
@@ -277,6 +306,15 @@ export function bankIdFor(charId, movesetId) {
     //   buffalo-bill -> law (CANON: Buffalo Bill base = Marshall Law;
     //                 bank exists; was returning null — no bank, CMU fallback)
     docfrank: 'bosconovitch', tobi: 'hwoarang', 'buffalo-bill': 'law',
+    // 2026-12-27 lane A owner picks: Titan = Jinpachi, Hollow = Unknown — own TTT2 banks
+    // (own t3_neutral stance) as primary; king/yoshimitsu shared proxy banks retired for both.
+    'bf-titan': 'jinpachi', 'bf-hollow': 'unknown',
+    // 2026-12-27 lane C: Stick-Up = Forest Law, binds Forest Law's own divmot20 bank (stance + row clips).
+    'bf-stick-up': 'forestlaw',
+    // 2026-12-27 lane B owner picks: Tyneshia = Michelle Chang, Kobra = Bruce Irvin — bind each to
+    // its OWN TTT2 bank (t3anims.js T3_BANKS michelle/bruce), retiring the shared jin/bryan stub bank.
+    // Bruce stance clip not yet baked (no t3_neutral.json): UNMAPPED explicit, never a generic stance.
+    'bf-tyneshia': 'michelle', 'bf-kobra': 'bruce',
   };
   // 2026-10-28: Zen binds the VF5 Dural bank (T3_BANKS.dural) only in a private build — the
   // decoded VF5 motion lives in the private game-reverse-engineering repo and is copied to
@@ -293,8 +331,18 @@ export function bankIdFor(charId, movesetId) {
     src = (info && info.anim_bank) || (info && info.t3_source) || null;
   } catch (e) { /* per-fighter movesets not loaded yet */ }
   if (!src) src = MOVESET_MAP[movesetId || charId] || MOVESET_MAP[charId] || null;
-  if (!src) return null;
-  return Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, src) ? SOURCE_TO_BANK[src] : null;
+  const bank = src && Object.prototype.hasOwnProperty.call(SOURCE_TO_BANK, src) ? SOURCE_TO_BANK[src] : null;
+  if (bank) return bank;
+  // OWN-BANK BIND (2026-12-22 roster rig lane): a fighter whose base
+  // has no decoded T3/TTT2 bank (burger/bob, purplerain/lee,
+  // negativo/negan) resolved null here, so _bindT3 returned early
+  // and their OWN Tekken 7 generic bank (OWN_SLOT_BANKS t7_bob /
+  // t7_lee / t7_negan, judged by eye 2026-11-10) could never layer
+  // over anything — stance/walk/light all missing in the roster
+  // gate. Their own base's T7 states ARE their bank: bind it
+  // directly. No proxy substitution; fighters without an own-slot
+  // bank still return null (zen stays unmapped above).
+  return ownSlotBankFor(charId);
 }
 
 /* OWN-SLOT BANKS (2026-11-07; owner: "ur using incorrect banks for some characters ... some should have fully one
@@ -322,7 +370,7 @@ export const OWN_SLOT_CANDIDATES = {
   pantera: 't7_king', diablo: 't7_heihachi', skull: 't7_bryan', retsu: 't7_bryan', burger: 't7_bob',
   sakura: 't7_xiaoyu', sha: 't7_xiaoyu', phantom: 't7_yoshimitsu', gyou: 't7_paul', tobi: 't7_hwoarang',
   gashadokuro: 't7_kuma', aotsuki: 't7_panda', nightwolf: 't7_julia', purplerain: 't7_lee', chordz: 't7_lars',
-  negativo: 't7_negan',
+  negativo: 't7_negan', 'okashii-gyoza': 't7_fen',
 };
 // 2026-11-10 (owner: "negativo should have only had t7 data from negan"): the T7-stance fighters' base characters' own
 // REAL Tekken 7 generic states (t3anims.js T3_BANKS t7_*: walks, dashes, crouch, jumps, sidesteps, guard, damage, KO,
@@ -335,6 +383,8 @@ export const OWN_SLOT_BANKS = {
   negativo: 't7_negan',
   // 2026-11-10: Thor on his canon base Ganryu's own T7 states (his TTT2 'ganryu' candidate stays registered).
   thor: 't7_ganryu',
+  // 2026-12-26 lane1: Okashii Gyoza on his canon base Feng Wei's own T7 states (baked eyes12 stack).
+  'okashii-gyoza': 't7_fen',
 };
 export function ownSlotBankFor(charId, { candidates = false } = {}) {
   const b = (candidates ? OWN_SLOT_CANDIDATES : OWN_SLOT_BANKS)[charId];
@@ -353,7 +403,20 @@ export function layerOwnSlots(charId, clips, model, THREE_, instanceKey = null) 
   return clips;
 }
 
-export async function loadRealMovesets() {
+/* REMATCH LOAD (2026-12-21 lane B): memoized — a rematch used to
+   re-fetch + re-parse all 7 T3 moveset JSONs before anything else
+   could start. Same data, loaded once per page; a failed load
+   clears the memo so the next fight retries. (Restored in the
+   wrestling-completion recreate: PR #1953 merge dropped it,
+   breaking test/match-flow-menus.test.mjs on current main.) */
+let _realMovesetsP = null;
+export function loadRealMovesets() {
+  if (!_realMovesetsP) {
+    _realMovesetsP = _loadRealMovesets().then((ok) => { if (!ok) _realMovesetsP = null; });
+  }
+  return _realMovesetsP;
+}
+async function _loadRealMovesets() {
   try {
     const names = ['king', 'demonio', 'bryan', 'heihachi', 'xiaoyu', 'yoshimitsu', 'gunjack'];
     // FIX (anim audit 2026-10-19): there is no assets/demonio_moves.json —
@@ -375,8 +438,10 @@ export async function loadRealMovesets() {
       window.WH_MOVESETS[fid] = byName[msName];
     }
     console.log('[WH] Real T3 movesets loaded for 36 fighters (7 T3 sources)');
+    return true;
   } catch (e) {
     console.warn('[WH] Could not load real movesets, using fallback:', e);
+    return false;
   }
 }
 
@@ -496,7 +561,9 @@ export function getRealMove(charId, moveType, opts) {
           hurtbox: mv.hurtbox ?? (mv.t7 && mv.t7.hurtbox) ?? (mv.t8 && mv.t8.hurtbox) ?? null,
           // T8 frame tables (wavu.wiki CC0): block/hit/CH advantage + throw break.
           t8: t8Frame(ms, tekken),
+          universal: mv.universal || null, // T8 universal transfer state/donor/receiver per press (Dec 31)
           throw_break: mv.throw_break || (t8Frame(ms, tekken) || {}).brk || undefined,
+          t7_throw: mv.t7_throw || undefined, // T7 throw pair provenance (t7_throw_slot_fix.py --throws): fires t7-throw-clips.js
         };
       }
     } else {
@@ -668,7 +735,18 @@ export const FRESH_CROUCH_WINDOW_S = 6 / 60;
    _t7gStatus). */
 /* Fighters whose hits from a real T7 pack clip deal the T7 motbin damage exactly (receiveHit). Pantera only
    (owner 2026-11-27: one system fully finished first); other T7_MOVES fighters keep row damage x power / defense. */
-export const T7_EXACT_DAMAGE = new Set(['pantera']);
+export const T7_EXACT_DAMAGE = new Set(['pantera',
+  // 2026-12-04 roster wiring (tools/moveset-merge/t7_fighter_wire.py): same rule for fighters wired to their T7 base.
+  'yukihyo', 'demonio']);
+/* T7 THROW PAIRS (2026-12-04): fighters whose throw inputs play their T7 base's real throw pairs (t7-throw-clips.js).
+   Pantera <- King T7 (owner: every input triggers exactly King T7's move and animation, opponent reaction included).
+   Ryusan <- Lucky Chloe T7 (dnc, 2026-12-30): her held dnc/throws pairs (5 inputs x front/back/left/right)
+   wired the same way; WR f,f,F and the canon hcb+1 have no pair in the held table and keep the old path. */
+export const T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan']);
+// STEP7 (2026-12-09): fighters whose single-fighter T7 clips (strikes, strings, stances, locomotion, show clips) take
+// the full-body pose match + foot contacts every frame (fighter.js _applyT7BodyFbik). The solver itself is generic.
+export const T7_BODY_FBIK_FIGHTERS = new Set(['pantera']);
+const _fbV1 = new THREE.Vector3(), _fbV2 = new THREE.Vector3(), _fbQ1 = new THREE.Quaternion(), _fbQ2 = new THREE.Quaternion(), _fbY = new THREE.Vector3(0, 1, 0);
 export function t7GraphDevEnabled() {
   if (globalThis.WH_T7GRAPH != null) return !!globalThis.WH_T7GRAPH;
   try {
@@ -1103,6 +1181,7 @@ export class Fighter {
     // Mid-cinematic: rooted, cannot act (but still vulnerable — damage
     // applies separately). Owner spec: vulnerable during transform.
     if (this._cinematic && !this._cinematic.done) return false;
+    if (this._whBusy || this._whOnLadder) return false; // weapon setup/climb owns the body (Dec 28)
     return !this.dead && this.stun <= 0 &&
       (this.state === 'idle' || this.state === 'walk' || this.state === 'jump' || this.state === 'crouch');
   }
@@ -1268,6 +1347,7 @@ export class Fighter {
     }
     layerOwnSlots(this.char.id, clips, model, THREE, modelKey); // the fighter's OWN character's slots over the bound bank
     applyT7Stance(this.char.id, bank, clips, model, THREE, modelKey); // real T7 stance where baked (t3anims.js T7_STANCES)
+    applyEmbeddedSlots(modelKey, clips, assets.clips[modelKey]); // baked GLB clip fills a missing bank slot (MegamiWalk -> walkFwd)
     // Real T7 per-move clips (t3anims.js T7_MOVES), loaded per fighter in the background; until they arrive the
     // moves keep their current clips. They retarget lazily with the stance's bind-time rest pose.
     try { const p = ensureT7Moves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
@@ -1275,14 +1355,20 @@ export class Fighter {
       try { ensureT7Graph(this.char.id, THREE).then((b) => { if (b) this.t7gAttach(b); }).catch(() => {}); } catch (e) { /* optional */ }
     }
     try { const p = ensureDwMoves(this.char.id, THREE); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
-    // T7 THROW CLIPS (Lane 5, 2026-11-20): Pantera's front 1+3/2+4 play the real T7 clips (t7-throw-clips.js), preloaded here in the background — the same DW precedent as ensureDwMoves above (packs load at bind, moves keep their current clips until they arrive). Until the two front pairs + the king skeleton arrive, throws keep the T3 pair; the bind swaps the T7 actions in synchronously from the cache.
-    if (T7_GRAPHS[this.char.id]) {
+    // Real T7 hit reactions (t3anims.js ensureT7HitReactions): the index loads once in the background; until then a
+    // T7 move's hit keeps its current reaction.
+    try { const p = ensureT7HitReactions(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
+    // T7 THROW PAIRS (2026-12-04): the fighter's real T7 throws (attempt -> throw motion, opponent -> receiver,
+    // escape pairs; t7-throw-clips.js, throws/pairs.json) preload here in the background, the same DW precedent as
+    // ensureDwMoves above. Until the table + clips + king skeleton arrive, a throw keeps its previous path.
+    if (T7_THROW_FIGHTERS.has(this.char.id)) {
       try { const p = ensureT7ThrowSkeleton(this.char.id); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
-      for (const input of ['1+3', '2+4']) {
-        try { const p = loadT7ThrowPair(input, 'front'); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
-      }
+      try { const p = preloadT7Throws(this.char.id); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
     }
     this.t3actions = createT3Actions(this.mixer, clips, THREE);
+    // T7 show clips (t3anims.js T7_SHOW_CLIPS): round intros / win poses as INTRO_OUTRO actions, never FIGHT ones.
+    this._clearShow && this._clearShow();
+    this.t3show = createT3ShowActions(this.mixer, clips, THREE);
     this._stepBankClips = {}; // per-step-bank source clips (see _attackClip)
     // Reaction pack prefetch (hit-reaction lane): the JSON arrives
     // in the background so the first hit's slot is usually decoded
@@ -1648,6 +1734,23 @@ export class Fighter {
       }
     } else if (this._dwSlamNext && move === this.attack && attackName === this.attackName) {
       this._dwSlamNext = false;
+    }
+    // T7 THROW ATTEMPT (2026-12-04): a T7_THROW_FIGHTERS throw input plays its T7 attempt clip (e.g. 1+3 ->
+    // ThrmvLB2_00 / common_709), timed on the attempt's own active frames; the connect is handled by startThrowLock.
+    {
+      const te = this._t7ThrowEntryFor(attackName, null, move);
+      if (te && move && move === this.attack) {
+        const name = 't7throw:' + this.char.id + ':' + te.attempt.key;
+        if (this.t3actions[name] || this._t7ThrowAction(te.attempt.key, this)) {
+          const ST = Number.isFinite(move.startup) ? move.startup : 0, AT = Number.isFinite(move.active) ? move.active : 0;
+          const RT = Number.isFinite(move.recovery) ? move.recovery : 0;
+          const D = te.attempt.frames / T7_THROW_FPS;
+          const t0 = Math.min(Math.max(0, (te.attempt.first_active - 1) / T7_THROW_FPS), D);
+          const t1 = Math.min(Math.max(t0, te.attempt.last_active / T7_THROW_FPS), D);
+          return { name, kind: 't7throw', why: `real T7 throw ${te.attempt.name} (${te.attempt.key})`, limb: 'armR',
+            level: 't', grab: true, timing: ST + AT + RT > 0.05 ? { S: ST, A: AT, R: RT, t0, t1, D, src: 't7-throw' } : null, rejected: [] };
+        }
+      }
     }
     // REAL T7 MOVE (t3anims.js T7_MOVES): the row's own Tekken 7 clip, mapped exactly by
     // tools/anim/t7_move_resolve.py (input path + exact T7 frame data), ahead of step plans, bank rows, donors
@@ -2028,7 +2131,12 @@ export class Fighter {
     const p = this._atkPlan;
     // Decoded move rows ('row:*') and real T7 move clips ('t7:*', raw T7 root channel) carry the move's travel.
     const isT7 = !!(p && p.name && String(p.name).startsWith('t7:'));
-    if (!p || p.id !== this._attackId || !p.name || !(String(p.name).startsWith('row:') || isT7)) { this._rmPrev = null; return; }
+    // T7 HOP THROW ATTEMPT (2026-12-04, King's Reverse Arm Slam d/f+1+3): the attempt clip is a non-throw move
+    // (Kg_hadoh02B, a 0.89 m lunge) that state-cancels into the throw-class move at f20 (t7_throw_pairs_export.py
+    // --hop); its raw T7 root channel IS the throw's reach, so it moves the fighter like a T7 move clip. Plain T7
+    // throw attempts keep no root motion (unchanged).
+    const isHop = !!(p && p.name && /^t7throw:[a-z0-9_-]+:hop_/.test(String(p.name)));
+    if (!p || p.id !== this._attackId || !p.name || !(String(p.name).startsWith('row:') || isT7 || isHop)) { this._rmPrev = null; return; }
     // T3 throw-situation rows (conditions 2-0x17) are throw executions: like the row-230
     // clip, their travel positions the thrown pair and belongs to the throw, not the attempt.
     const tc = this.attack && this.attack.t3Condition;
@@ -2042,6 +2150,10 @@ export class Fighter {
     } else if (isT7) {
       const mc = t7MoveClip(this.char.id, this._t3 && this._t3.bank, String(p.name).slice(3));
       clip = mc ? mc.clip : null;
+    } else if (isHop) {
+      const rec = getT7ThrowClipRecord(String(p.name).split(':').slice(2).join(':'), this.char.id);
+      const fw = rec && Array.isArray(rec.root_motion_fwd_m) ? rec.root_motion_fwd_m : null;
+      clip = fw ? { userData: { raw: { root_t: fw.map((f) => [0, 0, f]), fps: 60 } } } : null; // read like a row clip's raw root channel
     } else clip = this._t3 && this._t3.clips ? this._t3.clips[String(p.name).split('#')[0]] : null; // '#l2' layered variants read the base row's travel
     const raw = clip && clip.userData && clip.userData.raw;
     const rt = isT7 ? (clip && clip.userData && clip.userData.rootMotionT) : (raw && raw.root_t);
@@ -2131,7 +2243,10 @@ export class Fighter {
       this.char && TEKKEN_BACKDASH_CROUCH_CANCEL_FROM[ownSlotBankFor(this.char.id)] != null &&
       this.stateT * 60 >= TEKKEN_BACKDASH_CROUCH_CANCEL_FROM[ownSlotBankFor(this.char.id)];
     if (kbd || (on && this.onGround && (this.state === 'idle' || this.state === 'walk' || this.state === 'block'))) {
-      this._bt = false; // Tekken: crouching from back-turned turns you around into the crouch
+      // Tekken: crouching from back-turned turns you around into the crouch. Not for a T7 fighter (turnaround 2026-12-09):
+      // King's motbin crouches back-turned (neutral d row under req 72 -> Kg_st2cr00B), which is how BT d+1 / d+3 / d+4 /
+      // d+1+2 / d+3+4 are pressed from a held down.
+      if (!(this._bt && T7_THROW_FIGHTERS.has(this.char && this.char.id))) this._bt = false;
       // A crouch entered from a backdash cancel (kbd) or from a run (runCrouch) is a state-machine
       // transition, not a fresh direction gesture: it is an established crouch at once, so FC.
       // rows resolve immediately. A plain direction hold is a gesture until FRESH_CROUCH_WINDOW_S.
@@ -2248,14 +2363,26 @@ export class Fighter {
     if (this.dead || this.invuln > 0) return false;
     const posture = this._postureBits();
     if (move.isGrab) {
-      if (!this.onGround) return false;
-      if (posture === 1) return /^(d\+|d\/[fb]\+|FC\.|CROUCHING\.)/.test(move.tekkenInput || '');
+      if (!this.onGround) return this._t7AirThrowable(move); // T7 air throws (Kg_AirWaki etc.), else throws whiff airborne
+      const sits = move.t7_throw && move.t7_throw.situations; // T7 throw rows: the T7 table says which postures it grabs
+      if (posture === 1) return (sits && sits.includes('front_crouch')) || /^(d\+|d\/[fb]\+|FC\.|CROUCHING\.)/.test(move.tekkenInput || '');
+      if (sits && !sits.includes('front') && (sits.includes('front_crouch') || sits.includes('air_front_faceup'))) return false; // crouch / air-only T7 throw
       return posture === 2;
     }
     const word = move.hitWord ?? Fighter.defaultWord(move);
     if (!(word & 7 & posture)) return false;
     if ((word & 0x18) === 0x08 && (word & 7) === 7 && !this.onGround) return false; // lows vs airborne
     return true;
+  }
+  /* T7 AIR THROW (2026-12-09): a T7 throw row whose table entry has the 'air_front_faceup' situation (requirement
+     condition 27 alone, t7_throw_pairs_export.py) connects on an airborne receiver, e.g. King's d+1+3 / d+2+4 ->
+     Double Heel Hold (Kg_AirWaki_n). Any airborne receiver counts (WH has no face-up / face-down air flag). */
+  _t7AirThrowable(move) {
+    if (this.onGround || !move || !move.t7_throw) return false;
+    // runtime moves carry the press as tekkenInput (no .input); the row's own situation list is authoritative
+    const sits = move.t7_throw.situations;
+    if (Array.isArray(sits)) return sits.includes('air_front_faceup');
+    return !!resolveT7Throw(move.input || move.tekkenInput || '', 'air_front_faceup', {}, null, this.char.id);
   }
   tryJump() { if (this.canAct() && this.onGround) { this._bt = false; this.vy = this.stats.jump; this.onGround = false; this._enter('jump'); } } // a jump turns you around (Tekken)
   tryBlock(on) {
@@ -2374,7 +2501,30 @@ export class Fighter {
      fighters (lockMove is null), so completeThrow() never fires
      for a pair; _tickState advances the pair instead. */
   startThrowLock(move, attacker) {
-    const pair = attacker && attacker._throwPairFor(move, this);
+    // T7 THROW PAIR (2026-12-04): a T7_THROW_FIGHTERS attacker's throw input connects into its T7 pair: the
+    // situation (front/back/left/right) from where the attacker stands relative to this receiver.
+    if (attacker && !attacker.surgeForm) {
+      const te = attacker._t7ThrowEntryFor(attacker.attackName, this, move || attacker.attack);
+      if (te) {
+        const air = !this.onGround && this._t7AirThrowable(move || attacker.attack);
+        let situation = air ? 'air_front_faceup' : t7ThrowSituation(this.root.position, Fighter._facingVec(this), attacker.root.position);
+        // crouching receiver in front: the T7 'front_crouch' pair when the throw has one (Knuckle Bomb, RSSB crouch starters)
+        if (!air && situation === 'front' && this._postureBits() === 1 &&
+          resolveT7Throw((move || attacker.attack).input || attacker.attackName, 'front_crouch', { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt }, null, attacker.char.id)) situation = 'front_crouch';
+        const t7 = resolveT7Throw((move || attacker.attack).input || attacker.attackName, situation, { selfBackturned: attacker._selfBT(), opponentBackturned: !!this._bt }, null, attacker.char.id);
+        const pair = t7 && attacker._t7ThrowPair(t7, this, move);
+        if (pair && air) pair.t7AirSit = true;
+        if (pair) { attacker._startT7ThrowPair(pair, this); return; }
+        // No T3 King on a T7 fighter (owner rule): a T7 throw row whose pair is not loaded / not in the data takes
+        // the plain legacy lock below, never the T3 file pair.
+        console.log(`[WH-THROW] ${attacker.char.id} ${attacker.attackName}: T7 ${situation} pair ${t7 ? 'clips not loaded' : 'not in data'} — legacy lock`);
+      }
+    }
+    // A T7 throw row (it carries a 't7_throw' block) never takes the T3 file pair, even when its T7 entry does not
+    // resolve here (stance requirement no longer holding): owner rule, no T3 King on a T7 fighter.
+    const t7Row = attacker && T7_THROW_FIGHTERS.has(attacker.char && attacker.char.id) && (move || attacker.attack) && (move || attacker.attack).t7_throw;
+    const pair = attacker && !t7Row && !(attacker._t7ThrowEntryFor(attacker.attackName, this, move || attacker.attack))
+      ? attacker._throwPairFor(move, this) : null;
     if (pair && pair.pair && attacker._bindThrowPair(pair.pair, this)) {
       attacker._startThrowPair(pair.pair, this);
       return;
@@ -2446,13 +2596,7 @@ export class Fighter {
     if (!sel.throw) return { pair: null, reason: sel.reason };
     const clips = resolveThrowClips(R, sel.throw, aDir, vDir);
     if (!clips.throwerBank || !clips.victimBank) return { pair: null, reason: clips.note || 'unresolved clip bank (UNMAPPED)' };
-    // T7 DEFAULT (Lane 5, 2026-11-20): for Pantera's plain front throws the real T7 pair is the default — resolved here, swapped in by _bindThrowPair. The T3 pair above still supplies the anchors, damage time, break windows and the fallback, and stays the pair when t7 is null. Front (quadrant 0) and back (quadrant 2) resolve from the graph bank's own pairing; left/right are NOT wired — which physical side "left"/"right" is is unproven (t7-throw-clips README) — and air has no signal on this path, so those situations keep T3. Gated on T7_GRAPHS: the T7 clips are King's, no other fighter's throw may take them.
-    let t7 = null;
-    if ((this.attackName === '1+3' || this.attackName === '2+4') && T7_GRAPHS[this.char.id]) {
-      const situation = t7SituationForQuadrant(quadrant);
-      if (situation) t7 = resolveT7ThrowPair(this.attackName, situation);
-    }
-    return { pair: { throw: sel.throw, branch: sel.branch, code: sel.code, clips, t7,
+    return { pair: { throw: sel.throw, branch: sel.branch, code: sel.code, clips,
       breaks: throwBreaks(sel.throw), damageTimeSec: throwDamageTimeSec(sel.throw),
       durationSec: throwPairDurationSec(sel.throw), whMove: move, isEscape: false, hitDone: false }, reason: null };
   }
@@ -2493,33 +2637,173 @@ export class Fighter {
     if (rc && rc[name]) Object.assign(this.t3actions, createT3Actions(this.mixer, rc, THREE));
     return this.t3actions[name] ? name : null;
   }
-  /* Retarget the T7 throw pair (pair.t7, attached by _throwPairFor) onto the two rigs as
-     't7throw:<key>' actions. Returns { thrower, victim } action names, or null — the caller
-     keeps the T3 pair. Null when either record is not loaded yet (they preload at _bindT3;
-     a miss kicks the load off again for the next throw), when the king skeleton is not cached
-     yet, when either rig is unbound, or when either retarget fails. Never a half pair, never
-     generic: both actions must exist or the T3 pair plays. Never throws. */
-  _t7ThrowActions(t7, victim) {
-    if (!t7 || !victim) return null;
-    const tRec = getT7ThrowClipRecord(t7.thrower.key);
-    const vRec = getT7ThrowClipRecord(t7.victim.key);
-    if (!tRec || !vRec) {
-      try { const p = loadT7ThrowPair(t7.input, t7.situation); if (p && p.catch) p.catch(() => {}); } catch (e) { /* optional */ }
-      return null;
+  /* T7 THROW PAIRS (2026-12-04). The table entry this fighter's throw input fires (null when the fighter is not a
+     T7_THROW_FIGHTERS fighter, the table is not loaded, or the input has no T7 throw). */
+  _t7ThrowEntryFor(input, opponent = null, move = null) {
+    // Only a row re-pointed by tools/moveset-merge/t7_throw_slot_fix.py --throws (it carries a 't7_throw' block)
+    // fires a T7 throw: a strike on a notation the throw table also lists (Capital Punishment on u+1+2 before the
+    // re-point) keeps its own path.
+    if (!T7_THROW_FIGHTERS.has(this.char && this.char.id) || !move || !move.t7_throw || !move.isGrab) return null;
+    input = move.input || input;
+    if (!input) return null;
+    const t = getT7ThrowTable(this.char.id);
+    if (!t) return null;
+    const opp = opponent || this._opp || null;
+    return t7ThrowEntry(t, input, { selfBackturned: this._selfBT(), opponentBackturned: !!(opp && opp._bt) }, this.char.id);
+  }
+  /* Back-turned for a T7 throw (turnaround 2026-12-09): an attack start clears _bt (the press already resolved against
+     the pre-attack facing), so a throw pressed back-turned (King BT 1+3 / 2+4 = ThrmvBB2_L0 / R0) reads the facing
+     it was pressed in (_preAtk.bt) while that attack / throw is running. */
+  _selfBT() {
+    if (this._bt) return true;
+    return !!(this._preAtk && this._preAtk.bt && (this.state === 'attack' || this.state === 'throwing' || this.state === 'throwExec'));
+  }
+  /* Does a T7 throw row's stance requirement (t7_throw.requires, pairs.json STATE_REQ) hold right now? */
+  _t7ThrowReqHolds(move, opponent = null) {
+    const req = (move && move.t7_throw && move.t7_throw.requires) || [];
+    const opp = opponent || this._opp || null;
+    return req.every((r) => (r === 'self_backturned' ? this._selfBT() : r === 'opponent_backturned' ? !!(opp && opp._bt) : false));
+  }
+  /* Retarget one T7 throw clip (King skeleton, this fighter's T7 base) onto fighter `f` as 't7throw:<key>'.
+     Returns the action name or null (record / skeleton not loaded yet, or no rig). Never throws. */
+  _t7ThrowAction(key, f) {
+    const name = 't7throw:' + this.char.id + ':' + key;
+    if (f.t3actions && f.t3actions[name]) return name;
+    const rec = getT7ThrowClipRecord(key, this.char.id);
+    if (!rec || !f._t3 || !f._t3.model || !f.t3actions) return null;
+    try {
+      const rc = t7ThrowClipRetargetSync(this.char.id, key, rec, f._t3.model, THREE);
+      if (rc && rc[name]) Object.assign(f.t3actions, createT3Actions(f.mixer, rc, THREE));
+    } catch (e) { return null; }
+    return f.t3actions[name] ? name : null;
+  }
+  /* A fighter's world facing vector (unit x/z) in the three.js frame: yaw y faces (sin y, cos y). */
+  static _facingVec(f) {
+    const y = f.brawler ? f.yaw : (typeof f._faceYaw === 'number' ? f._faceYaw : f.facing * Math.PI / 2);
+    return { x: Math.sin(y), z: Math.cos(y) };
+  }
+  /* Build + bind a T7 throw pair on connect. `t7` = resolveT7Throw result. Roles: this = attacker (throw motion),
+     victim = receiver. Returns the pair or null (any clip not retargetable yet -> caller keeps the old path). */
+  _t7ThrowPair(t7, victim, move) {
+    const sit = t7.sit;
+    const throwerAction = this._t7ThrowAction(sit.motion.key, this);
+    const victimAction = this._t7ThrowAction(sit.receiver.key, victim);
+    const mRec = getT7ThrowClipRecord(sit.motion.key, this.char.id), rRec = getT7ThrowClipRecord(sit.receiver.key, this.char.id);
+    if (!throwerAction || !victimAction || !mRec || !rRec) return null;
+    return { t7, t7Recs: { thrower: mRec, victim: rRec }, throw: null, clips: null,
+      breaks: t7ThrowBreaks(sit), damageTimeSec: null, t7Events: t7ThrowDamageEvents(sit), t7EventIdx: 0,
+      durationSec: t7ThrowDurationSec(sit.motion, sit.receiver), whMove: move, isEscape: false, hitDone: false,
+      throwerAction, victimAction, throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 },
+      t7MotionId: sit.motion.id, t7Presses: [], t7Link: null, t7Path: [...((t7.path) || []), sit.motion.name] };
+  }
+  /* T7 chain throws (2026-12-04): a press while this fighter plays a T7 throw motion is recorded at the motion's
+     frame; when the presses complete one of the motion's links (pairs.json 'chains': input sequence, parent frame
+     window, sequence window) the link is queued (first complete link wins, as T7 locks a satisfied cancel). Every
+     press during a T7 pair is consumed here: no strike, no legacy stage row, no hit-condition fallback. */
+  _t7ChainPress(name) {
+    const pair = this._throwPair;
+    if (!pair || pair.isEscape || pair.t7Link) return true;
+    const f = Math.floor((this._throwPairT || 0) * T7_THROW_FPS) + 1;
+    const ps = pair.t7Presses, tail = ps[ps.length - 1];
+    // input.js emits '1' then '1+2' (then '1+2+3') for one chord press: a chord replaces the press just before it when
+    // that press's buttons are a strict subset of the chord's, within 4 frames (same rule as _throwChainPress, widened
+    // to 3- and 4-button chords: King's links use 1+2+3 / 1+2+4)
+    const bt = (x) => x.split('+'), sub = tail && bt(tail.input).every((b) => bt(name).includes(b)) && bt(tail.input).length < bt(name).length;
+    if (sub && f - tail.f <= 4) ps.pop();
+    ps.push({ input: name, f });
+    const link = t7ChainPressMatch(t7ChainLinks(pair.t7MotionId, null, this.char.id), ps);
+    if (link) pair.t7Link = link;
+    return true;
+  }
+  /* Fire a due chain link on the shared pair (either fighter's tick may get there first; the pair is shared). A
+     queued press link fires at its cancel frame; an 'end' link when the parent clip ends. The parent's damage events
+     up to the cancel frame land first, the rest are dropped (T7: the cancel cuts the motion). Returns true when the
+     link pair started. */
+  _t7ChainTick() {
+    const pair = this._throwPair;
+    if (!pair || !pair.t7 || pair.isEscape || !pair.thrower || !pair.victim) return false;
+    const atk = pair.thrower, vic = pair.victim, t = Math.max(atk._throwPairT || 0, vic._throwPairT || 0);
+    let link = pair.t7Link, at = link ? link.cancel_frame / T7_THROW_FPS : null;
+    if (!link) {
+      if (t < pair.durationSec) return false;
+      link = t7ChainEndLink(t7ChainLinks(pair.t7MotionId, null, atk.char.id)); at = pair.durationSec;
+      if (!link) return false;
+    } else if (t < at) return false;
+    if (vic.dead || atk.dead) return false;
+    vic._throwPairT = Math.max(vic._throwPairT || 0, at);
+    if (!pair.hitDone && vic._t7ThrowDamage(false) === 'ko') return false;
+    const next = atk._t7ThrowPair({ ...pair.t7, sit: link, path: pair.t7Path }, vic, pair.whMove);
+    if (!next) return false; // a clip not loaded: the parent plays out as a single throw
+    atk._stopT3 && atk._stopT3(); vic._stopT3 && vic._stopT3();
+    atk._startT7ThrowPair(next, vic, pair.t7Frame);
+    next.t7Link = null;
+    return true;
+  }
+  /* Start a bound T7 pair: anchor on the receiver (the 'victim' role here), pair frame from its facing. */
+  _startT7ThrowPair(pair, victim, pfIn = null) {
+    const pf = pfIn || t7PairFrame(Fighter._facingVec(victim));
+    // air situation: the T7 scene stands on the floor (the receiver clip's root_t carries its own height off it)
+    if (pair.t7AirSit) { victim.root.position.y = GROUND_Y; victim.onGround = true; }
+    pair.anchor = { x: victim.root.position.x, z: victim.root.position.z, y: victim.root.position.y };
+    pair.t7Frame = pf; pair.hYaw = pf.yaw;
+    pair.t7Origin = pair.t7Recs.victim.root_t[0];
+    pair.thrower = this; pair.victim = victim;
+    for (const f of [this, victim]) {
+      f._throwPair = pair; f._throwPairT = 0;
+      f.lockT = 0; f.lockMove = null;
+      f.vx = 0; f.vz = 0; f.vy = 0;
+      f._faceYaw = pf.yaw;
+      f._bt = false;
     }
-    if (!this._t3 || !this._t3.model || !this.t3actions || !victim._t3 || !victim._t3.model || !victim.t3actions) return null;
-    const tName = 't7throw:' + t7.thrower.key;
-    const vName = 't7throw:' + t7.victim.key;
-    if (!this.t3actions[tName]) {
-      const rc = t7ThrowClipRetargetSync(this.char.id, t7.thrower.key, tRec, this._t3.model, THREE);
-      if (rc && rc[tName]) Object.assign(this.t3actions, createT3Actions(this.mixer, rc, THREE));
+    this.lockVictim = victim; victim.lockPartner = this;
+    this.state = 'throwing'; this.stateT = 0;
+    victim.state = 'thrown'; victim.stateT = 0;
+    this._driveThrowPair(); victim._driveThrowPair();
+  }
+  /* T7 throw damage: apply every event whose time has come (all of them when `all`). Exact T7 amounts for
+     T7_EXACT_DAMAGE attackers (same rule as strikes), else x power / defense. Escape pairs deal none. */
+  _t7ThrowDamage(all = false) {
+    const pair = this._throwPair, attacker = pair && pair.thrower;
+    if (!pair || !attacker || pair.hitDone || this !== pair.victim) return null;
+    let res = null;
+    while (pair.t7EventIdx < pair.t7Events.length && (all || pair.t7Events[pair.t7EventIdx].tSec <= (this._throwPairT || 0))) {
+      const e = pair.t7Events[pair.t7EventIdx++];
+      const exact = T7_EXACT_DAMAGE.has(attacker.char && attacker.char.id) || T7_THROW_FIGHTERS.has(attacker.char && attacker.char.id); // pair damage events are the source amounts
+      const dmg = exact ? e.amount : e.amount * attacker.stats.power / this.stats.defense;
+      this.hp = Math.max(0, this.hp - dmg); res = 'throw';
+      if (this.hp <= 0) { pair.hitDone = true; this._knockout(Math.sign(this.root.position.x - attacker.root.position.x) || -this.facing); return 'ko'; }
     }
-    if (!victim.t3actions[vName]) {
-      const rc = t7ThrowClipRetargetSync(this.char.id, t7.victim.key, vRec, victim._t3.model, THREE);
-      if (rc && rc[vName]) Object.assign(victim.t3actions, createT3Actions(victim.mixer, rc, THREE));
-    }
-    if (!this.t3actions[tName] || !victim.t3actions[vName]) return null;
-    return { thrower: tName, victim: vName };
+    if (pair.t7EventIdx >= pair.t7Events.length) pair.hitDone = true;
+    return res;
+  }
+  /* T7 escape: the thrown fighter (this) plays the escape motion (Esc_*_n), the attacker the partner (Esc_*_y),
+     in their own pair frame anchored on the attacker. No damage. Returns true when the escape pair started. */
+  _t7ThrowEscape(brk, attacker) {
+    const e = brk.escape;
+    // Retarget through the ATTACKER: the clips are on its T7 base skeleton (King), keyed by its char id — the
+    // receiver (e.g. Demonio) has no T7 graph of its own, same as the main pair's receiver clip.
+    const mine = attacker._t7ThrowAction(e.escaper.key, this), theirs = attacker._t7ThrowAction(e.thrower.key, attacker);
+    const mRec = getT7ThrowClipRecord(e.escaper.key, attacker.char.id), tRec = getT7ThrowClipRecord(e.thrower.key, attacker.char.id);
+    if (!mine || !theirs || !mRec || !tRec) return false;
+    const old = this._throwPair;
+    const pair = { t7: old.t7, t7Recs: { thrower: mRec, victim: tRec }, throw: null, clips: null, breaks: [],
+      damageTimeSec: null, t7Events: [], t7EventIdx: 0, durationSec: t7ThrowDurationSec(e.escaper, e.thrower),
+      whMove: null, isEscape: true, hitDone: true, throwerAction: mine, victimAction: theirs,
+      throwerPackRow: { yaw0: 0 }, victimPackRow: { yaw0: 0 } };
+    this._throwPair = null; attacker._throwPair = null;
+    this._stopT3 && this._stopT3(); attacker._stopT3 && attacker._stopT3();
+    // roles in the escape frame: escaper = 'thrower' (plays Esc_*_n), original attacker = 'victim' (Esc_*_y).
+    // The escape clips are authored in their own frame (Esc_*_y at the origin, Esc_*_n beside it), which is not the
+    // main pair's frame, so fit it from where both fighters stand at the break: the attacker stays exactly where it
+    // is, the escaper's small start offset is blended out over the first frames (no pop, no 180 flip).
+    const ex = this.root.position.x, ez = this.root.position.z;
+    const pf = t7EscapeFrame(mRec.root_t[0], tRec.root_t[0], attacker.root.position, this.root.position, old && old.t7Frame);
+    this._startT7ThrowPair(pair, attacker, pf);
+    const p0 = t7PairPos(pair.anchor, pf, mRec, 0, pair.t7Origin, this._t7PairScale(pair));
+    pair.t7Fix = { who: this, x: ex - p0.x, z: ez - p0.z, sec: 0.2 };
+    this.root.position.x = p0.x + pair.t7Fix.x; this.root.position.z = p0.z + pair.t7Fix.z;
+    this._throwEscaped = true;
+    return true;
   }
   /* Retarget the DW Soul Surge Bloom trigger clip ('dw:surge-trigger') onto this
      fighter. Returns the action name or null (pack not loaded yet). */
@@ -2558,11 +2842,6 @@ export class Fighter {
       const dwName = thrower._dwThrowAction && thrower._dwThrowAction();
       if (dwName) pair.throwerAction = dwName;
     }
-    // T7 DEFAULT (Lane 5, 2026-11-20): when the T7 pair resolved (_throwPairFor) and both records are already loaded, the retargeted T7 actions replace the T3 actions — the same DW-style swap as above. On ANY failure _t7ThrowActions returns null and the T3 actions stand: the pair clock, anchors, damage time and break windows stay the T3 pair's either way. Surge Form keeps its DW thrower (above), so the T7 swap does not run there. The thrower clip holds its last frame after f40 (LoopOnce + clampWhenFinished, createT3Actions); the longer victim clip is cut by the pair clock.
-    if (pair.t7 && !thrower.surgeForm) {
-      const t7a = thrower._t7ThrowActions && thrower._t7ThrowActions(pair.t7, victim);
-      if (t7a) { pair.throwerAction = t7a.thrower; pair.victimAction = t7a.victim; pair.t7Active = true; }
-    }
     if (!pair.throwerAction || !pair.victimAction) {
       pair.bindReason = `clip retarget failed (throwerAction=${pair.throwerAction} victimAction=${pair.victimAction})`;
     }
@@ -2577,7 +2856,7 @@ export class Fighter {
   _startThrowPair(pair, victim) {
     const thrower = this;
     pair.thrower = thrower; pair.victim = victim;
-    pair.anchor = { x: victim.root.position.x, z: victim.root.position.z };
+    pair.anchor = { x: victim.root.position.x, z: victim.root.position.z, y: victim.root.position.y };
     pair.hYaw = -victim.facing * Math.PI / 2;
     for (const [f, row] of [[thrower, pair.throwerPackRow], [victim, pair.victimPackRow]]) {
       f._throwPair = pair; f._throwPairT = 0;
@@ -2607,6 +2886,7 @@ export class Fighter {
     return 'throw';
   }
   get throwBreakInput() {
+    if (this._throwPair && this._throwPair.t7) return (this._throwPair.breaks || []).map((b) => b.input).join('|') || 'none';
     if (this._throwPair && this._throwPair.breaks && this._throwPair.breaks[0]) return this._throwPair.breaks[0].input;
     return this.lockMove && this.lockMove.throw_break;
   }
@@ -2629,7 +2909,22 @@ export class Fighter {
       // throw_break input (1+3 -> '1', 2+4 -> '2', chains -> '1+2').
       // No escape pair exists without a file break, so a fallback
       // break takes the legacy escape below.
-      const pair = this._throwPair, brk = pair.breaks && pair.breaks[0];
+      const pair = this._throwPair;
+      if (pair.t7) {
+        // T7: any of the data's escape inputs, inside its window (receiver frames), plays the T7 escape pair.
+        if (pair.isEscape || pair.thrower === this) return false;
+        const got7 = (btn === '3+4') ? '1+2' : btn, t7t = this._throwPairT || 0;
+        const b7 = (pair.breaks || []).find((b) => b.input === got7 && t7t >= b.windowSec[0] && t7t <= b.windowSec[1]);
+        if (!b7) return false;
+        const attacker7 = pair.thrower;
+        if (this._t7ThrowEscape(b7, attacker7)) return true;
+        this._throwPair = null; if (attacker7) attacker7._throwPair = null;
+        this._enter('idle'); this.vx = -this.facing * 2.0;
+        if (attacker7) { attacker7.lockVictim = null; attacker7._enter('idle'); attacker7.stun = Math.max(attacker7.stun, 0.3); attacker7.vx = 0; }
+        this._throwEscaped = true;
+        return true;
+      }
+      const brk = pair.breaks && pair.breaks[0];
       const got = (btn === '3+4') ? '1+2' : btn;
       const t = this._throwPairT || 0;
       const attacker = pair.thrower;
@@ -2751,6 +3046,7 @@ export class Fighter {
     return 'throw';
   }
   tryAttack(name) {
+    if (this._whBusy || this._whOnLadder) return false; // weapon inputs claimed in game.js first (Dec 28)
     // KOF XV system rows (guard cancel from blockstun only; throw escape only while thrown).
     if (/^[1234](\+[1234])*$/.test(name)) { const r = this._systemPress(name); if (r !== undefined) return r; }
     // KOF run / backstep: a button during the dash row is the dash move (f,f+2), so the press
@@ -2762,6 +3058,9 @@ export class Fighter {
       Object.assign(this, sv);
     }
     // Chain throws: buttons during a throw pick the next stage (Tekken multi-part throws).
+    // A T7 throw pair takes its links from the motbin (pairs.json 'chains'), never the legacy stage rows.
+    if ((this.state === 'throwing' || this.state === 'throwExec') && /^[1234](\+[1234])*$/.test(name)
+      && this._throwPair && this._throwPair.t7 && this._throwPair.thrower === this) return this._t7ChainPress(name);
     if ((this.state === 'throwing' || this.state === 'throwExec') && /^[1234](\+[1234])*$/.test(name)) return this._throwChainPress(name);
     // A press during a string-capable move buffers the next hit (Tekken input buffer):
     // it fires when the current hit's active frames end.
@@ -3278,10 +3577,15 @@ export class Fighter {
     // outrank those rows. The fresh-crouch window decides whether ctx.crouching is true: a
     // d/f+1+2 pressed as one gesture is the standing move; from an established crouch it is FC.1+2.
     if (!stateHit && /^[1234](\+[1234])+$/.test(notation)) {
-      for (const p of ['FC.', 'BT.']) {
+      for (const p of (ctx.backturned ? ['BT.', 'FC.'] : ['FC.', 'BT.'])) { // back-turned crouch: the BT rows (T7 motbin) first
         if ((p === 'FC.' && !ctx.crouching) || (p === 'BT.' && !ctx.backturned)) continue;
-        if (resolveMoveKey(this._movesetId, p + notation)) {
-          this.tekken._recordMove(p + notation); notation = p + notation; stateHit = true; break;
+        // BT chords with the stick held (turnaround 2026-12-09): King T7's back-turned d/b|d|d/f+1+2 and +3+4 rows reach
+        // their own moves (Co_R_clp00R / Co_R_clk00L, motbin neutral cancel list), keyed 'BT.d+1+2' / 'BT.d+3+4'.
+        const hd = p === 'BT.' && this.tekken && this.tekken.lastDir && this.tekken.lastDir !== 'n' ? this.tekken.lastDir : null;
+        const cands = hd ? [p + hd + '+' + notation, /^d/.test(hd) ? p + 'd+' + notation : null, p + notation] : [p + notation];
+        const hitKey = cands.find((c) => c && resolveMoveKey(this._movesetId, c));
+        if (hitKey) {
+          this.tekken._recordMove(hitKey); notation = hitKey; stateHit = true; break;
         }
       }
     }
@@ -3323,6 +3627,16 @@ export class Fighter {
     // holds; otherwise the input plays the fighter's default move for that notation.
     if (move && move.t3Condition != null && !t3ConditionHolds(move.t3Condition, this, this._opp, notation)) {
       move = getRealMove(this._movesetId, notation, { noLoadout: true }) || MOVES[name] || MOVES[notation];
+    }
+    // T7 throw state gate (2026-12-04, Pantera b,n,f+1+2): a T7 throw row whose attempt the motbin gates on a state
+    // (t7_throw.requires; King's b,n,f+1+2 -> Thrmv_B0_01 under req 99 'Opponent facing Backwards') fires only while
+    // that state holds. Otherwise T7 has no throw on the sequence and its last press is read on its own, so the input
+    // plays that press's row (b,n,f+1+2 -> f+1+2). Never a T3 King stand-in (owner rule).
+    if (move && move.t7_throw && !this._t7ThrowReqHolds(move)) {
+      const tail = notation.split(',').pop();
+      const alt = tail !== notation ? getRealMove(this._movesetId, tail) : null;
+      if (!alt || (alt.t7_throw && !this._t7ThrowReqHolds(alt))) return false;
+      move = alt; notation = tail;
     }
     if (!move) {
       // Last resort: moveset JSONs failed to load - map Tekken buttons to base moves
@@ -3499,6 +3813,7 @@ export class Fighter {
     return true;
   }
   _enter(state) {
+    if (this._show && state !== 'victory') this._clearShow();
     // A move out of a sidestep (SS.X, or any attack cancelling the step) is aimed at the
     // opponent: Tekken re-aligns the fight axis on the step (TekkenDocs / wavu wiki
     // 'SS' moves). Moveset sweep 2026-10-29: the body kept its pre-step yaw, so every SS.*
@@ -3513,6 +3828,7 @@ export class Fighter {
       if (this._t3current) this._t3current.paused = false; // the source frame no longer owns the pose
       if (this.attack && this.attack.t7graph) { this.attack = null; this.attackName = null; }
     }
+    if (state === 'block' && this.state !== 'block') this._guardUp = false; // a fresh block rises into guard
     this.state = state; this.stateT = 0;
   }
 
@@ -3857,7 +4173,7 @@ export class Fighter {
       } catch (e) {}
     }
     this._reactionSel = this._pickReaction(move, attacker, { guarded, counter,
-      crouch: _wasCrouch, airborne: _wasAirborne, down: _wasDown,
+      crouch: _wasCrouch, airborne: _wasAirborne, down: _wasDown, wallSplat: _wasWallSplat,
       forState: this.state === 'knockdown' ? 'knockdown' : 'hitstun' });
     return counter ? 'counter' : 'hit';
   }
@@ -3885,13 +4201,15 @@ export class Fighter {
     try {
       const R = globalThis.WH_T3_REACTIONS;
       const rowKey = move && move.t3row;
-      if (!R || rowKey == null || !attacker) return null;
+      if (!R || rowKey == null || !attacker) return this._pickT7Reaction(move, attacker, o);
       const dirOf = (f) => { const b = f && f._t3 && f._t3.bank; const base = b && T3_BANKS[b];
         return base ? base.split('/').filter(Boolean).pop() : null; };
       const aDir = dirOf(attacker), vDir = dirOf(this);
       const bankRows = aDir && R.banks[aDir] ? R.banks[aDir].rows : null;
       const row = (bankRows && bankRows[rowKey]) || (R.common_rows && R.common_rows[rowKey]) || null;
-      if (!row) return null;
+      // A t3row that resolves to no T3 row/slot falls through to the move's own T7 reaction (2026-12-14), so
+      // the defender does not drop to the generic hit when a real T7 reaction exists.
+      if (!row) return this._pickT7Reaction(move, attacker, o);
       const dx = attacker.root.position.x - this.root.position.x;
       const dz = attacker.root.position.z - this.root.position.z;
       const quadrant = Math.abs(dz) > Math.abs(dx) ? (dz > 0 ? 1 : 3) : (dx * this.facing > 0 ? 0 : 2);
@@ -3919,10 +4237,63 @@ export class Fighter {
       }
       const sel = selectReactionSlot(R, row, { guarded: !!o.guarded, crouch: !!o.crouch, counter: !!o.counter,
         airborne: !!o.airborne, down: !!o.down, quadrant, close, airKind });
-      if (!sel) return null;
+      if (!sel) return this._pickT7Reaction(move, attacker, o);
       this._reactChainDepth = 0;
       return { ...sel, bank: vDir, defenderDir: vDir, attackerDir: aDir, forState: o.forState || null };
     } catch (e) { return null; }
+  }
+
+  /* REAL T7 HIT REACTION pick (2026-12-14). For a move the attacker plays from its real T7 pack (t7MoveClip),
+     the situation picks one of the move's own 12 reaction slots (t3anims.js T7_HR_SLOTS), exactly as T7's
+     reaction record lists them: guarded -> block, attacker behind -> back, attacker at a side -> left/right
+     (side from the defender's facing; MEASURED 2026-12-14: 'left' = attacker on the defender's left, docs/anim/T7-SIDE-HITS-2026-12-14.md), counter hit ->
+     counter, else front; each with its crouch_ twin when the defender was crouching. A crouch_ slot with no
+     chain uses its standing twin, and a side/back/counter slot with none uses front (the record itself often
+     points them at the same victim move). No chain -> null, and the current reaction stays (never a guess). */
+  _pickT7Reaction(move, attacker, o) {
+    if (!move || !attacker || !attacker.char || !attacker._t3) return null;
+    const mc = t7MoveClip(attacker.char.id, attacker._t3.bank, move.moveKey, null, move.input);
+    if (!mc) return null;
+    const key = mc.name.slice(3);
+    const dx = attacker.root.position.x - this.root.position.x;
+    const dz = attacker.root.position.z - this.root.position.z;
+    const f = this.facing || 1;
+    // Dec 30: ordering in receiver-situation.js (guard > air/down/wall
+    // UNMAPPED -> no T7 pick > counter > back/side > front). Counter
+    // now wins over side/back geometry; see that module's header.
+    const tries = t7ReceiverTries({ ...o, dx, dz, facing: f });
+    for (const s of tries) {
+      const chain = t7HitReactionChain(attacker.char.id, key, s);
+      if (chain && chain.length) {
+        this._reactChainDepth = 0;
+        return { t7: true, chain, i: 0, situation: s, slot: 't7r:' + chain[0], code: o.guarded ? 0x23 : 0,
+          attackerId: attacker.char.id, moveKey: key, forState: o.guarded ? 'block' : (o.forState || null) };
+      }
+    }
+    return null;
+  }
+
+  /* T7 reaction playback: retarget the chain's current clip (sync; null while its shard or skeleton loads, then
+     the generic reaction plays this frame), then step through the chain as each clip finishes. */
+  _t7ReactionActionName(rs) {
+    const key = rs.chain[rs.i];
+    const name = 't7r:' + key;
+    if (!this.t3actions[name] && this._t3 && this._t3.model) {
+      const rc = t7HitReactionRetargetSync(key, this._t3.model, THREE);
+      if (rc && rc[name]) Object.assign(this.t3actions, createT3Actions(this.mixer, rc, THREE));
+    }
+    const a = this.t3actions[name];
+    if (!a) return null;
+    if (this._t3current === a && !a.isRunning()) {
+      if (rs.i + 1 >= rs.chain.length) {
+        if (this.state === 'block' || rs.situation.endsWith('block')) return null;
+        this._reactionSel = { ...rs, _chainDone: true };
+        return null;
+      }
+      this._reactionSel = { ...rs, i: rs.i + 1, slot: 't7r:' + rs.chain[rs.i + 1] };
+      return this._t7ReactionActionName(this._reactionSel);
+    }
+    return name;
   }
 
   /* Reaction playback (hit-reaction wiring lane, 2026-10-24).
@@ -3934,7 +4305,7 @@ export class Fighter {
      generic fallback (UNMAPPED, never guessed). */
   _ensureReactionAction() {
     const rs = this._reactionSel;
-    if (!rs || !this._t3 || !this._t3.model) return;
+    if (!rs || rs.t7 || !this._t3 || !this._t3.model) return;
     const name = 'react:' + rs.slot;
     if (this.t3actions[name] || this._reactLoading === name) return;
     const R = globalThis.WH_T3_REACTIONS;
@@ -3968,6 +4339,7 @@ export class Fighter {
       (rs.forState === 'block' && this.stun > 0 &&
         (this.state === 'idle' || this.state === 'walk' || this.state === 'crouch')));
     if (!rs || !stateMatch) return null;
+    if (rs.t7) return rs._chainDone ? null : this._t7ReactionActionName(rs);
     this._ensureReactionAction();
     const name = 'react:' + rs.slot;
     const a = this.t3actions[name];
@@ -4268,6 +4640,7 @@ export class Fighter {
       if (this.state === 'block') pose = 'open';
       else if (this.state === 'victory') pose = 'point';
       else if (this.state === 'attack' && this.attack && this.attack.system === 'taunt') pose = 'point';
+      else if (this._whPose) pose = 'grip'; // hands on the prop (Dec 28 weapons-anim)
       else if (this.state === 'attack' && this.attackName && /grab|throw/i.test(this.attackName)) pose = 'grip';
       this._hands.setPose(pose);
       this._hands.update(this.bones, dt);
@@ -4287,6 +4660,7 @@ export class Fighter {
      worst exactly at the correction peak — this flip corrects it.) */
   _throwYawCorrection() {
     if (this.state !== 'throwing' && this.state !== 'throwExec') return 0;
+    if (this._throwPair && this._throwPair.t7) return 0; // T7 pairs play the source body yaw as is
     const t = this._throwYawT || 0;
     const T = 0.85;
     if (t <= 0 || t >= T) return 0;
@@ -4504,6 +4878,16 @@ export class Fighter {
   _driveThrowPair() {
     const pair = this._throwPair;
     if (!pair) return;
+    if (pair.t7Frame) {
+      // T7 pair: each fighter's root follows its own clip's root_t in the shared pair frame (t7PairPos).
+      const rec = pair.thrower === this ? pair.t7Recs.thrower : pair.t7Recs.victim;
+      const f = Math.floor((this._throwPairT || 0) * T7_THROW_FPS + 1e-6);
+      const pos = t7PairPos(pair.anchor, pair.t7Frame, rec, f, pair.t7Origin, this._t7PairScale(pair));
+      const fx = pair.t7Fix && pair.t7Fix.who === this ? Math.max(0, 1 - (this._throwPairT || 0) / pair.t7Fix.sec) : 0;
+      this.root.position.x = pos.x + (fx ? pair.t7Fix.x * fx : 0); this.root.position.z = pos.z + (fx ? pair.t7Fix.z * fx : 0);
+      this._faceYaw = pair.hYaw;
+      return;
+    }
     const isThrower = pair.thrower === this;
     const row = isThrower ? pair.throwerPackRow : pair.victimPackRow;
     if (!row) return;
@@ -4590,6 +4974,21 @@ export class Fighter {
           : (this._kdFaceDown ? ['FDFT', 'FUFT'] : ['FUFT', 'FDFT']);
         const gs = order.find((g) => this._hasGroundMoves(g));
         if (gs) { this.stance = gs; this.stanceT = 0.6; }
+        // Tekken tech/wakeup (Dec 28): no ground-stance moves for this
+        // fall -> the stick held as the knockdown ends picks the rise:
+        // hold b = back roll, u/d = side roll, neutral = stand. Rolls
+        // carry strike invuln while rolling; a buffered limb press
+        // still fires as the rising attack through the normal buffer.
+        if (!gs && !this.brawler) {
+          const w = wakeupForStick(this._stickDir);
+          this._wakeupOption = w.option;
+          if (w.option !== 'stand') {
+            this.vx = this.facing * w.dx * 5.5; // ground friction decays this to ~0.65 m of roll travel
+            this.vz = w.dz * 5.5;
+            this.invuln = Math.max(this.invuln, w.invulnSec);
+            this._techCount = (this._techCount || 0) + 1;
+          }
+        }
         this._kdHeadTowards = false; this._kdFaceDown = false;
       } break;
       // GAP-FILL LANE 1: wall splat sticks the victim to the
@@ -4635,7 +5034,9 @@ export class Fighter {
           // twin; _throwPairT is the logic clock and is NOT reset
           // by _enter, so damage/end timing survives the switch).
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
+          if (this._throwPair.t7Events && this.state === 'thrown' && !this._throwPair.hitDone && this._t7ThrowDamage(false) === 'ko') break;
           const brk = this._throwPair.breaks && this._throwPair.breaks[0];
           // HEARTMIND THROW-LOCK (2026-11-30, push 12): a pair with no
           // break data in the file used winEnd 0, so 'thrown' lasted
@@ -4643,7 +5044,8 @@ export class Fighter {
           // tryThrowBreak. Fall back to the legacy 0.3s THROW_LOCK_T
           // window so the victim gets the same break window the
           // legacy lock gives.
-          const winEnd = brk ? brk.windowSec[1] : 0.3;
+          const winEnd = this._throwPair.t7 ? Math.max(0, ...(this._throwPair.breaks || []).map((b) => b.windowSec[1]))
+            : (brk ? brk.windowSec[1] : 0.3);
           if (this._throwPairT > winEnd) {
             this._enter(this.state === 'throwing' ? 'throwExec' : 'thrownExec');
           }
@@ -4656,6 +5058,7 @@ export class Fighter {
       case 'throwExec': {
         if (this._throwPair) {
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
           if (this._throwPairT >= this._throwPair.durationSec) {
             if (this._chainNext && this._startThrowChain(this._throwPair.victim)) break;
@@ -4677,15 +5080,20 @@ export class Fighter {
       case 'thrownExec': {
         if (this._throwPair) {
           this._throwPairT = (this._throwPairT || 0) + dt;
+          if (this._throwPair.t7 && this._t7ChainTick()) break;
           this._driveThrowPair();
           const pair = this._throwPair;
-          if (pair.damageTimeSec != null && !pair.hitDone && this._throwPairT >= pair.damageTimeSec) this._throwPairDamage();
+          if (pair.t7Events) { if (!pair.hitDone) this._t7ThrowDamage(false); }
+          else if (pair.damageTimeSec != null && !pair.hitDone && this._throwPairT >= pair.damageTimeSec) this._throwPairDamage();
           if (this._throwPairT >= pair.durationSec) {
-            if (!pair.hitDone) this._throwPairDamage();
+            if (!pair.hitDone) { if (pair.t7Events) this._t7ThrowDamage(true); else this._throwPairDamage(); }
             const dead = this.dead;
             this._throwPair = null; this._throwPairT = 0;
             this._throwAttacker = null; this._throwMove = null;
-            if (!dead) { this.stun = 0.55; this._enter('knockdown'); }
+            if (!dead) {
+              if (pair.t7 && pair.isEscape) this._enter('idle'); // T7 escape: both back to neutral
+              else { this.stun = 0.55; this._enter('knockdown'); }
+            }
             // dead: _throwPairDamage already _knockout'd into 'ko'; do not override it.
           }
           break;
@@ -4884,11 +5292,14 @@ export class Fighter {
   /* ---------------- REAL T3 animation clips ---------------- */
   // Plays a real decoded T3 clip, fading out the Mixamo base layer.
   // Returns true if the clip played, false if not available (use procedural fallback).
-  _playT3(name, { loop = false, fade = 0.08 } = {}) {
+  _playT3(name, { loop = false, fade = 0.08, atEnd = false } = {}) {
     const action = this.t3actions[name];
     if (!action) return false;
-    // Don't restart if already playing this clip
-    if (this._t3current === action && action.isRunning()) return true;
+    // Don't restart if already playing this clip. A HOLD clip (userData.hold, the guard: t3anims.js
+    // T3_CLIP_DEFS.block) that has finished stays on its clamped last frame; isRunning() is false
+    // once three.js pauses a finished LoopOnce action, and restarting it here would replay the
+    // stand-to-guard rise every time it ended (the 0.5 s guard snap, 2026-12-14).
+    if (this._t3current === action && (action.isRunning() || ((action.getClip().userData || {}).hold && action.enabled && action.paused))) return true;
     // Fade out current T3 clip
     if (this._t3current && this._t3current !== action) {
       this._t3current.fadeOut(0.1);
@@ -4898,6 +5309,9 @@ export class Fighter {
       if (this.actions[n]) this.actions[n].fadeOut(0.1);
     }
     action.reset();
+    // atEnd: start a hold clip already at its held pose (the guard is already up, e.g. after a
+    // guard reaction), so the next mixer update finishes and clamps it on the last frame.
+    if (atEnd) action.time = action.getClip().duration;
     action.setEffectiveWeight(1);
     action.fadeIn(fade);
     action.play();
@@ -4914,6 +5328,72 @@ export class Fighter {
       if (a && dx && (dx > 0) === wantLeft) return n;
     }
     return null;
+  }
+
+  /* T7 SHOW CLIPS (STEP6, 2026-12-09): the bank's real Tekken 7 round intro (kg_s00..kg_s04 for Pantera) plays in
+     the round-1 intro and its win pose (kg_w00 / kg_w01) in the victory state, each once and held on its last frame
+     (T7 plays both once). One variant is picked at random, like T7; window.__whShowVariant = { intro: i, win: i }
+     picks one (proof harness). window.__whSkipIntroPoses = true skips the intro (automated browsers skip it unless it is false).
+     The clip's own horizontal root travel is applied to this.lean (the body's visual offset under the physics root),
+     anchored so the intro ENDS on the spawn point and the win pose STARTS where the fighter stands. */
+  playIntroPose() {
+    // Automated browsers (navigator.webdriver: CI harnesses, parity probes) keep the old 1.1 s round open unless
+    // they ask for the intro with __whSkipIntroPoses = false.
+    const skip = globalThis.__whSkipIntroPoses;
+    if (skip === true || (skip !== false && typeof navigator !== 'undefined' && navigator.webdriver)) return 0;
+    return this._startShow('intro');
+  }
+  _startShow(kind) {
+    const list = this.t3show && this.t3show[kind];
+    if (!list || !list.length) return 0;
+    const want = globalThis.__whShowVariant && globalThis.__whShowVariant[kind];
+    const i = Number.isInteger(want) ? Math.max(0, Math.min(list.length - 1, want)) : Math.floor(Math.random() * list.length);
+    const action = list[i];
+    const clip = action.getClip();
+    if (this._t3current && this._t3current !== action) this._t3current.fadeOut(kind === 'intro' ? 0.05 : 0.15);
+    for (const n of ['Idle', 'Walk', 'Run']) if (this.actions[n]) this.actions[n].fadeOut(0.1);
+    action.reset();
+    action.setEffectiveWeight(1);
+    action.fadeIn(kind === 'intro' ? 0.05 : 0.15);
+    action.play();
+    this._t3current = action;
+    this._t3stateKey = 'show:' + kind;
+    const rt = clip.userData.showRoot || [];
+    this._show = { kind, action, i, anim: clip.userData.showAnim || null, anchor: kind === 'intro' ? rt[rt.length - 1] : rt[0] };
+    this.showAnim = this._show.anim;
+    this._applyShowRoot();
+    return clip.duration;
+  }
+  _clearShow() {
+    if (!this._show) return;
+    const a = this._show.action;
+    this._show = null;
+    this.showAnim = null;
+    if (this.lean) this.lean.position.set(0, 0, 0);
+    if (this._t3current === a) this._stopT3(0.15);
+  }
+  /** End the intro clip (FIGHT! call); the next frame's state picks the stance up again. */
+  endShow() { this._clearShow(); }
+  _applyShowRoot() {
+    const s = this._show;
+    if (!s || !this.lean) return;
+    const c = s.action.getClip();
+    const rt = c.userData.showRoot;
+    if (!rt || !rt.length || !s.anchor) return;
+    const f = Math.max(0, Math.min(rt.length - 1, Math.round(s.action.time * (c.userData.showFps || 60))));
+    // source metres -> the root's local metres: the retarget's hip scale (rig metres per source metre) x the model's
+    // world scale over the root's (canon sizing scales the root; the lean group has no scale).
+    const m = this._t3 && this._t3.model;
+    let k = c.userData.hipScale > 0 ? c.userData.hipScale : 1;
+    if (m) {
+      m.updateWorldMatrix(true, false);
+      const e = m.matrixWorld.elements;
+      const rs = this.root.scale && this.root.scale.x > 0 ? this.root.scale.x : 1;
+      k *= Math.hypot(e[4], e[5], e[6]) / rs;
+    }
+    const fwd = (rt[f][0] - s.anchor[0]) * k, lat = (rt[f][1] - s.anchor[1]) * k;
+    const y = this.lean.rotation.y;
+    this.lean.position.set(Math.sin(y) * fwd + Math.cos(y) * lat, 0, Math.cos(y) * fwd - Math.sin(y) * lat);
   }
 
   _stopT3(fade = 0.15) {
@@ -4991,6 +5471,12 @@ export class Fighter {
       case 'walk': t3Wanted = dirSign < 0 ? 'walkBack' : 'walkFwd'; break;
       case 'block': t3Wanted = 'block'; break;
       case 'crouch': t3Wanted = this.t3actions.crouchHold ? 'crouchHold' : 'crouch'; break;
+      // Wrestling cover/lock poses (owner item 4): own held clip
+      // slots only — crouchHold sells the pin cover, grab sells
+      // the collar-and-elbow lock; IK hands land on the real
+      // defender targets game.js feeds in _wrestlingPose.
+      case 'wrestlingCover': t3Wanted = this.t3actions.crouchHold ? 'crouchHold' : 'crouch'; break;
+      case 'wrestlingLock': t3Wanted = this.t3actions.grab ? 'grab' : 'stance'; break;
       case 'victory': t3Wanted = 'win'; break;
       case 'hitstun': t3Wanted = 'hit'; break;
       case 'knockdown': t3Wanted = 'launch'; break;
@@ -4998,7 +5484,17 @@ export class Fighter {
       case 'attack': case 'vskill': case 'vreversal': t3Wanted = attackClipFor(); break;
       case 'tekgraph': t3Wanted = this._t7gActionName(); break;
     }
-    if (t3Wanted && !this.t3actions[t3Wanted] && this.t3actions.stance) t3Wanted = 'stance';
+    // SO REAL WALK (owner Dec 26, 2026, Megami merge-clean): Megami's Jun
+    // bank has no walk_fwd clip, so forward walk fell back to her fight
+    // stance (stance-slide) and zeroed the embedded layer. When the bank
+    // lacks walkFwd but the model bakes an embedded Walk (MegamiWalk,
+    // aliased in assets.js), let that baked So Real walk own forward
+    // walk; stance/idle, walkBack and every attack stay the bank's.
+    if (this._whPose && this._whPose.clip) t3Wanted = this._whPose.clip; // weapons-anim held-bank slot (Dec 28)
+    const _embeddedWalkOwns = !this._whPose && this.state === 'walk' && dirSign > 0
+      && !this.t3actions.walkFwd && this.actions && this.actions.Walk;
+    if (_embeddedWalkOwns) t3Wanted = null;
+    else if (t3Wanted && !this.t3actions[t3Wanted] && this.t3actions.stance) t3Wanted = 'stance';
     const t3Active = !!(t3Wanted && this.t3actions[t3Wanted]);
 
     // 3) Locomotion crossfade (embedded mocap base layer). When a T3 clip
@@ -5028,6 +5524,23 @@ export class Fighter {
     // the move clock first, so its hit frame lands on the move's active frames (lane D).
     this._applyAttackWarp();
     this._applyT7GraphPose();
+    // Weapons-anim scrub (Dec 28): one-shot bank clip phase-locked to
+    // the setup/pickup action BEFORE the mixer samples, timeScale 0,
+    // so it can never clamp into the statue the owner filmed.
+    if (this._whPose && this._whPose.sourceClip)
+      ensureWeaponSourceAction(this, this._whPose.sourceClip, THREE);
+    if (this._whPose && this._whPose.clip && this.t3actions[this._whPose.clip]
+        && !['hitstun','knockdown','ko','thrown','thrownExec'].includes(this.state)) {
+      this._playT3(this._whPose.clip, { loop: true, fade: 0.10 });
+      const wa = this.t3actions[this._whPose.clip];
+      if (this._whPose.scrub != null) { wa.timeScale = 0;
+        const def = this._whPose.sourceClip && WEAPON_SOURCE_CLIPS[this._whPose.sourceClip];
+        wa.time = def && this._whPose.clip.startsWith('k26:')
+          ? (def.window[0] + this._whPose.scrub * (def.window[1] - def.window[0])) / def.fps
+          : this._whPose.scrub * wa.getClip().duration;
+        this._whScrubAction = wa; }
+      else if (this._whScrubAction === wa) { wa.timeScale = 1; this._whScrubAction = null; }
+    } else if (this._whScrubAction) { this._whScrubAction.timeScale = 1; this._whScrubAction = null; }
     this.mixer.update(dt);
     // 4a) LAYER2 second contact (Chatur Phase 2): after the mixer has
     // posed this frame, an authored two-hit composite can land its
@@ -5056,9 +5569,25 @@ export class Fighter {
     this._leanT.x = 0; this._leanT.z = 0;
     this.trail.visible = false;
     // REAL T3 clips per state (falls back to procedural if unavailable)
-    switch (this.state) {
+    if (this._whPose && !['hitstun','knockdown','ko','thrown','thrownExec'].includes(this.state)) {
+      // Weapon carry/setup/climb (Dec 28): real held bank clip (scrubbed
+      // above) + wrestlingCover/Lock two-bone IK, hands/feet ON prop.
+      const wp = this._whPose;
+      this._leanT.x = wp.lean || 0;
+      if (!this.t3actions[wp.clip] && this.t3actions.stance) this._playT3('stance', { loop: true, fade: 0.10 });
+      if (this.bones && wp.handR) { _v2.set(...wp.handR); this._ik(['RightArm','RightForeArm'],'RightHand',_v2,0.95); }
+      if (this.bones && wp.handL) { _v2.set(...wp.handL); this._ik(['LeftArm','LeftForeArm'],'LeftHand',_v2,0.95); }
+      if (this.bones && wp.footR) { _v2.set(...wp.footR); this._ik(['RightUpLeg','RightLeg'],'RightFoot',_v2,0.90); }
+      if (this.bones && wp.footL) { _v2.set(...wp.footL); this._ik(['LeftUpLeg','LeftLeg'],'LeftFoot',_v2,0.90); }
+      if (this._hands) this._hands.setPose('grip');
+    } else switch (this.state) {
       case 'idle':
       case 'walk': {
+        // T7 round intro (playIntroPose): owns the body until it ends or FIGHT! is called (endShow).
+        if (this._show && this._show.kind === 'intro') {
+          if (this._t3current === this._show.action) { this._applyShowRoot(); break; }
+          this._clearShow();
+        }
         // Guard reaction during blockstun overrides locomotion.
         const grn = this._guardReactionName();
         if (grn) { this._playT3Once(grn, 'react:' + this._reactionSel.slot); break; }
@@ -5104,9 +5633,13 @@ export class Fighter {
         // Guard reaction (record guard field, code 0x23) when the
         // pack has it; otherwise the block loop, as before. When
         // the guard clip finishes, the block loop resumes.
+        // The bank block clip is a one-way stand-to-guard rise (every bank: loop seam 42-88 deg
+        // against a 3.6-13.5 deg largest per-frame step, test/block-guard-hold.test.mjs), so it
+        // plays once and holds the full guard. After a guard reaction the guard is already up:
+        // resume on the held pose instead of rising from standing again.
         const rn = (this._reactionSel && this._reactionSel.code === 0x23) ? this._reactionActionName() : null;
-        if (rn) this._playT3Once(rn, 'react:' + this._reactionSel.slot);
-        else if (!this._playT3('block', { loop: true })) this._animBlock();
+        if (rn) { this._playT3Once(rn, 'react:' + this._reactionSel.slot); this._guardUp = true; }
+        else if (!this._playT3('block', { atEnd: !!this._guardUp })) this._animBlock();
         break;
       }
       case 'crouch': {
@@ -5148,6 +5681,9 @@ export class Fighter {
         break;
       }
       case 'victory':
+        // T7 win pose (kg_w00 / kg_w01 for Pantera): once, held on its last frame; else the bank's 'win' loop.
+        if (this._show && this._show.kind === 'win') { this._applyShowRoot(); break; }
+        if (this._t3stateKey !== 'show:win' && this._startShow('win')) break;
         this._playT3('win', { loop: true });
         break;
       case 'tekdash':
@@ -5253,11 +5789,38 @@ export class Fighter {
         if (!this._playT3Once(this.t3actions[jn] ? jn : 'jumpUp', 'jump')) { this._animJump(); this._stopT3(); }
         break;
       }
+      case 'wrestlingCover':
+      case 'wrestlingLock': {
+        // Held-source pose geometry (wrestling-systems.js
+        // WRESTLING_POSES): clip slot + lean + two-bone IK hands
+        // on the defender targets. No target feed = clip + lean
+        // only, never a guessed contact.
+        const wp = this._wrestlingPose || {};
+        this._leanT.x = wp.lean ?? (this.state === 'wrestlingCover' ? 0.55 : 0.30);
+        const clip = this.state === 'wrestlingCover'
+          ? (this.t3actions.crouchHold ? 'crouchHold' : 'crouch')
+          : (this.t3actions.grab ? 'grab' : 'stance');
+        if (this.t3actions[clip]) this._playT3(clip, { loop: true, fade: 0.12 });
+        else this._stopT3();
+        if (this.bones && wp.handR) {
+          _v2.set(wp.handR[0], wp.handR[1], wp.handR[2]);
+          this._ik(['RightArm', 'RightForeArm'], 'RightHand', _v2, 0.95);
+        }
+        if (this.bones && wp.handL) {
+          _v2.set(wp.handL[0], wp.handL[1], wp.handL[2]);
+          this._ik(['LeftArm', 'LeftForeArm'], 'LeftHand', _v2, 0.95);
+        }
+        break;
+      }
       default: {
         // idle / walk: the bank's neutral stance and walk cycles. Without
         // a bound bank the embedded Mixamo locomotion layer (above) shows.
         let loco = null;
         if (this.state === 'walk' && this.t3actions.walkFwd) loco = dirSign > 0 || !this.t3actions.walkBack ? 'walkFwd' : 'walkBack';
+        // Embedded So Real walk owns forward walk when the bank has no
+        // walkFwd (Megami/Jun, Dec 26): stop the bank layer so the baked
+        // MegamiWalk shows instead of stance-sliding.
+        else if (this.state === 'walk' && dirSign > 0 && this.actions && this.actions.Walk) loco = null;
         else if (this.t3actions.stance) loco = 'stance';
         if (loco && this._playT3(loco, { loop: true, fade: 0.12 })) this._t3stateKey = null;
         else this._stopT3();
@@ -5298,7 +5861,106 @@ export class Fighter {
     // the throws — runs last, after the mixer has posed the frame and
     // the lean has been applied, so it sees the final posed skeleton.
     // Throw states only (+ 0.25 s tail); a no-op everywhere else.
-    this._applyKneePole(dt, opponent);
+    // 8b) PAIRED-THROW WARP (2026-12-04): receiver lift at the thrower's scale + thrower hand-contact IK, T7 pairs only.
+    this._applyT7PairWarp();
+    // 8c) FULL-BODY POSE MATCH on the fighter's own T7 clip (strikes, strings, stances; STEP7), with foot contacts.
+    const bodyFbik = this._applyT7BodyFbik();
+    // the full-body pair solve (t7-fbik.js) sets every leg joint itself; the knee pole would undo it
+    if (!(this._throwPair && this._throwPair.t7FbikOn) && !bodyFbik) this._applyKneePole(dt, opponent);
+  }
+
+  /* FULL-BODY POSE MATCH ON SINGLE-FIGHTER T7 CLIPS (STEP7, 2026-12-09; owner: the WH body must match Tekken's
+     motion exactly). The same generic solver as the throw pairs (t7-fbik.js, #1902), run on whatever T7-data clip
+     owns the body (this._t3current: a strike / string step from moves.pack.json, the T7 stance, walk / dash / crouch,
+     intro / win): King T7 FK of the exact frame the mixer plays (action time x fps), carried into the world in the
+     retarget's own frame (facing F x model rotation, rig hip scale), placed on the rig's posed hips; every joint is then
+     solved onto that pose at the rig's own bone lengths. Foot contacts: a foot whose T7 foot is planted (within 3 cm
+     of its rest height and moving under 1 cm per T7 frame) is held on the floor at the T7 height x scale and locked in
+     place for the contact (no foot slide), by a two-bone leg IK that keeps the solved knee plane and foot rotation.
+     During a crossfade the solve is weighted by the clip's mixer weight. Throw pairs keep their own pair solve.
+     window.__whT7Fbik = false or __whT7BodyFbik = false -> mixer pose only. Returns true when it ran. */
+  _applyT7BodyFbik() {
+    this._t7BodyFbikLast = null;
+    if (globalThis.__whT7Fbik === false || globalThis.__whT7BodyFbik === false) return false;
+    const measureOnly = globalThis.__whT7BodyFbik === 'measure'; // proof: error of the mixer pose to the same targets, pose untouched
+    if (this._throwPair || !this.bones || !this.bones.Hips || !this._t3 || !this._t3.model) return false;
+    if (!T7_BODY_FBIK_FIGHTERS.has(this.char && this.char.id)) return false;
+    const a = this._t3current;
+    if (!a || !a.getClip) return false;
+    const c = a.getClip(), u = c.userData || {}, src = u.fbikSrc;
+    const skel = u.fbikSkelId ? getT3Skeleton(u.fbikSkelId) : null;
+    if (!src || !src.rot || !src.root_t || !src.root_t.length || !skel || !skel.joints) return false;
+    const w = Math.min(1, a.getEffectiveWeight ? a.getEffectiveWeight() : 1);
+    if (!(w > 0.01)) return false;
+    const fps = src.fps || 60, n = src.root_t.length;
+    const f = Math.max(0, Math.min(n - 1, Math.round(a.time * fps)));
+    const m = this._t3.model;
+    m.updateWorldMatrix(true, false);
+    const mp = _fbV1.set(0, 0, 0), mq = _fbQ1.identity(), ms = _fbV2.set(1, 1, 1);
+    m.matrixWorld.decompose(mp, mq, ms);
+    if (u.rigFacesNegZ) mq.multiply(_fbQ2.setFromAxisAngle(_fbY, Math.PI)); // the retarget's F (180 deg yaw, -Z rigs)
+    const s = (u.hipScale > 0 ? u.hipScale : 1) * ms.x;
+    const hb = this.bones.Hips;
+    hb.updateWorldMatrix(true, false);
+    const he = hb.matrixWorld.elements, hipsW = [he[12], he[13], he[14]];
+    const rec = { rot_xyzw: src.rot, root_t: src.root_t };
+    const { world: t7w, src: p7 } = t7BodyWorldJoints(skel, rec, f, [mq.x, mq.y, mq.z, mq.w], s, hipsW);
+    const snap = (w < 0.999 || measureOnly) ? t7PoseSnapshot(this.bones) : null;
+    const res = solveT7FullBody(this.bones, t7w, { hips: hipsW });
+    if (!res) return false;
+    if (measureOnly) {
+      t7PoseBlend(snap, 0);
+      const pre = t7FbikError(this.bones, res.targets);
+      this._t7BodyFbikLast = { measure: true, clip: c.name, f, w: +w.toFixed(3), max: +pre.max.toFixed(4),
+        err: Object.fromEntries(Object.entries(pre.err).map(([k, v]) => [k, +v.toFixed(4)])), feet: {},
+        targets: Object.fromEntries(Object.entries(res.targets).map(([k, v]) => [k, v.map(x => +x.toFixed(4))])) };
+      return false;
+    }
+    // foot contacts: which T7 feet are planted this frame (within 3 cm of rest height, under 1 cm per frame)
+    const prev = f > 0 ? t7BodyWorldJoints(skel, rec, f - 1, [mq.x, mq.y, mq.z, mq.w], s, hipsW).src : null;
+    const rest = this._t7FootRest || (this._t7FootRest = {});
+    const gy = this.root.position.y;
+    const planted = {};
+    for (const S of ['Left', 'Right']) {
+      const j = S + 'Foot';
+      if (!this.bones[j] || !p7[j]) continue;
+      if (rest[j] == null) { const sj = skel.joints.find(x => x.name === j); rest[j] = sj ? sj.rest[1] : p7[j][1]; }
+      if (p7[j][1] <= rest[j] + 0.03 && (!prev || Math.hypot(p7[j][0] - prev[j][0], p7[j][1] - prev[j][1], p7[j][2] - prev[j][2]) < 0.01)) planted[S] = gy + s * p7[j][1];
+    }
+    // the planted feet's floor height decides the hips height: the whole solved body moves up / down together so the
+    // planted T7 feet land on the floor in T7's own leg shape (the rig's legs are not T7's length), then re-solve
+    let res2 = res, hipsUsed = hipsW;
+    const ps = Object.keys(planted);
+    if (ps.length) {
+      // the lowest demand wins: no planted leg is asked to reach past its own length (the other foot bends onto the floor)
+      const dy = Math.min(...ps.map(S => planted[S] - res.targets[S + 'Foot'][1]));
+      if (Math.abs(dy) > 1e-4) {
+        hipsUsed = [hipsW[0], hipsW[1] + dy, hipsW[2]];
+        const t7w2 = {}; for (const k in t7w) t7w2[k] = [t7w[k][0], t7w[k][1] + dy, t7w[k][2]];
+        res2 = solveT7FullBody(this.bones, t7w2, { hips: hipsUsed }) || res;
+      }
+    }
+    const feet = {};
+    const locks = this._t7FootLock || (this._t7FootLock = {});
+    for (const S of ['Left', 'Right']) {
+      if (planted[S] == null) { locks[S] = null; feet[S] = { planted: false }; continue; }
+      const T = res2.targets[S + 'Foot'];
+      let L = locks[S];
+      if (!L || L.clip !== c.name) L = locks[S] = { clip: c.name, x: T[0], z: T[2] }; // locked where T7 put it at contact
+      // T7's own planted feet creep a little (stance shuffles): the lock follows once it is more than 1.5 cm from where
+      // T7 puts the foot, so a contact never slides visibly and never drifts away from the T7 pose
+      const dr = Math.hypot(L.x - T[0], L.z - T[2]);
+      if (dr > 0.015) { const k = (dr - 0.015) / dr; L.x += (T[0] - L.x) * k; L.z += (T[2] - L.z) * k; }
+      const tgt = [L.x, planted[S], L.z];
+      const miss = t7FootContact(this.bones, S, tgt);
+      feet[S] = { planted: true, tgt: tgt.map(v => +v.toFixed(4)), lock_drift: +Math.hypot(L.x - T[0], L.z - T[2]).toFixed(4), miss: miss == null ? null : +miss.toFixed(4) };
+    }
+    if (snap) t7PoseBlend(snap, w);
+    const fin = t7FbikError(this.bones, res2.targets);
+    this._t7BodyFbikLast = { clip: c.name, f, w: +w.toFixed(3), s: +s.toFixed(4), hips_dy: +(hipsUsed[1] - hipsW[1]).toFixed(4), max: +fin.max.toFixed(4),
+      err: Object.fromEntries(Object.entries(fin.err).map(([k, v]) => [k, +v.toFixed(4)])), feet,
+      targets: Object.fromEntries(Object.entries(res2.targets).map(([k, v]) => [k, v.map(x => +x.toFixed(4))])) };
+    return true;
   }
 
   /* World-space forward vector (brawler: from yaw; versus: from x-facing).
@@ -5421,6 +6083,164 @@ export class Fighter {
      body. This function now uses ONLY its own private scratch
      objects (_ikT/_ikV1/_ikV2/_ikV3/_ikQ1/_ikQ2/_ikQ3) and
      snapshots `target` before touching anything. */
+  /* PAIRED-THROW WARP (2026-12-04, throw pose fix). UE5 Contextual Animation / Motion Warping method for one paired
+     animation on two body sizes (sources in t7-throw-clips.js above t7LiftWarp):
+     - receiver: while the T7 receiver's hips are above standing height, its hips height is driven in the THROWER's
+       space at the THROWER's scale (thrower hips as posed + thrower scale x T7 receiver-minus-thrower hips height), so
+       the lift follows the thrower's arms; grounded frames keep its own scale (own standing-hip delta), blended by
+       t7LiftWeight over the first 0.15 m of T7 lift;
+     - thrower: on T7 contact frames each hand is pulled (two-bone Arm/ForeArm solve) toward the receiver joint + its
+       T7-relative offset, correction capped at T7_HAND_IK_MAX_M (0.15 m).
+     Runs after the mixer has posed the frame; the next mixer.update rewrites every touched bone (no accumulation). */
+  _t7ClipHipK(f, action) {
+    const a = f && f.t3actions && f.t3actions[action];
+    const c = a && a.getClip && a.getClip();
+    const hs = c && c.userData && c.userData.hipScale;
+    const m = f && f._t3 && f._t3.model;
+    if (!(hs > 0) || !m) return 0;
+    m.updateWorldMatrix(true, false);
+    const e = m.matrixWorld.elements;
+    return hs * Math.hypot(e[4], e[5], e[6]);
+  }
+  /* Pair scene scale (Contextual Animation: one scene frame, at the THROWER's scale): model metres per T7 metre of the
+     thrower clip (hip scale x model scale). Roots, the T7 reference and the contact offsets all use it. 1 when unknown. */
+  _t7PairScale(pair) {
+    if (!pair) return 1;
+    if (pair.t7S > 0) return pair.t7S;
+    if (globalThis.__whT7Fbik === false || !pair.thrower) return 1;
+    const k = this._t7ClipHipK(pair.thrower, pair.throwerAction);
+    if (k > 0) pair.t7S = k;
+    return k > 0 ? k : 1;
+  }
+  _applyT7PairWarp() {
+    const pair = this._throwPair;
+    if (!pair || !pair.t7Frame || !pair.t7Recs || !this.bones) return;
+    const thr = pair.thrower, vic = pair.victim;
+    if (!thr || !vic || (this !== thr && this !== vic)) return;
+    // FULL-BODY PAIR SOLVE (2026-12-09, t7-fbik.js): both fighters onto the T7 pose at their own proportions, after
+    // each fighter's mixer pose (every update; the last one in the tick wins), receiver first, then the
+    // thrower, then the thrower's hand contacts on the solved receiver. window.__whT7Fbik = false -> old warp below.
+    const skel = globalThis.__whT7Fbik !== false &&
+      (getT7ThrowSkeleton(thr.char && thr.char.id) || getT7ThrowSkeleton(vic.char && vic.char.id));
+    if (skel) {
+      pair.t7FbikOn = true;
+      // Solve on EVERY fighter's update, not once per "both seen" pair: a seen-set drifts out of phase when a chain
+      // link starts on the receiver's update (the solve then ran on the thrower's next update and the receiver's
+      // mixer overwrote it, 0.2-0.5 m off on Arm Breaker > Chicken Wing). The solve sets absolute targets, so a
+      // repeat is idempotent and whichever fighter updates last in the tick leaves both on the reference.
+      this._t7PairFullBody(pair, skel);
+      return;
+    }
+    if (pair.isEscape) return;
+    const f = Math.floor((this._throwPairT || 0) * T7_THROW_FPS + 1e-6);
+    if (this === vic) {
+      const rec = pair.t7Recs.victim, rt = rec && rec.root_t;
+      const mrt = pair.t7Recs.thrower && pair.t7Recs.thrower.root_t;
+      const hips = this.bones.Hips, thips = thr.bones && thr.bones.Hips;
+      if (!rt || !rt.length || !mrt || !mrt.length || !hips || !hips.parent || !thips) return;
+      const h7 = rt[Math.min(f, rt.length - 1)][1], h7s = rt[0][1], h7T = mrt[Math.min(f, mrt.length - 1)][1];
+      const w = t7LiftWeight(h7, h7s);
+      if (!(w > 0)) { pair.t7LiftDy = 0; return; }
+      const kT = pair.t7KT || (pair.t7KT = this._t7ClipHipK(thr, pair.throwerAction));
+      if (!(kT > 0)) return;
+      // Thrower's space at the thrower's scale: receiver hips = thrower hips (as posed now) + kT x the T7 hips height
+      // difference receiver - thrower at this frame.
+      thips.updateWorldMatrix(true, false); hips.updateWorldMatrix(true, false);
+      thips.getWorldPosition(_ikV2); hips.getWorldPosition(_ikV1);
+      const dy = t7LiftWarp(_ikV1.y, _ikV2.y + kT * (h7 - h7T), w);
+      pair.t7LiftDy = dy;
+      if (!dy) return;
+      _ikV1.y += dy;
+      hips.parent.worldToLocal(_ikV1);
+      hips.position.copy(_ikV1);
+      hips.updateWorldMatrix(false, true);
+      return;
+    }
+    // thrower: hand contact IK
+    const mk = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rk = pair.t7Recs.victim && pair.t7Recs.victim.key;
+    const sit = pair.t7 && pair.t7.sit;
+    const mKey = mk || (sit && sit.motion && sit.motion.key), rKey = rk || (sit && sit.receiver && sit.receiver.key);
+    if (!mKey || !rKey || !vic.bones) return;
+    const pf = pair.t7Frame;
+    let log = null;
+    for (const hand of ['LeftHand', 'RightHand']) {
+      const c = t7ThrowContact(mKey, rKey, hand, f, null, thr.char.id);
+      if (!c || c.w <= 0) continue;
+      const jb = vic.bones[c.joint] || (c.joint === 'Chest' ? vic.bones.Spine2 || vic.bones.Spine1 : null);
+      const hb = this.bones[hand];
+      if (!jb || !hb) continue;
+      jb.getWorldPosition(_ikV2);
+      // T7 pair offset (fwd, up, lat) -> world, same frame as t7PairPos
+      _ikV2.x += pf.Zw.x * c.off[0] + pf.Xw.x * c.off[2];
+      _ikV2.z += pf.Zw.z * c.off[0] + pf.Xw.z * c.off[2];
+      _ikV2.y += c.off[1];
+      hb.getWorldPosition(_ikV1);
+      const corr = t7ClampVec({ x: (_ikV2.x - _ikV1.x) * c.w, y: (_ikV2.y - _ikV1.y) * c.w, z: (_ikV2.z - _ikV1.z) * c.w }, T7_HAND_IK_MAX_M);
+      const side = hand.startsWith('Left') ? 'Left' : 'Right';
+      _v2.set(_ikV1.x + corr.x, _ikV1.y + corr.y, _ikV1.z + corr.z);
+      this._ik([side + 'Arm', side + 'ForeArm'], hand, _v2, 1);
+      (log || (log = {}))[hand] = Math.hypot(corr.x, corr.y, corr.z);
+    }
+    pair.t7HandIk = log;
+  }
+  _t7PairFullBody(pair, skel) {
+    const thr = pair.thrower, vic = pair.victim, pf = pair.t7Frame, o = pair.t7Origin;
+    const rT = pair.t7Recs.thrower, rV = pair.t7Recs.victim;
+    if (!rT || !rV || !rT.root_t || !rV.root_t || !thr.bones || !vic.bones) return;
+    const s = this._t7PairScale(pair), gy = pair.anchor.y || 0;
+    const fT = Math.floor((thr._throwPairT || 0) * T7_THROW_FPS + 1e-6), fV = Math.floor((vic._throwPairT || 0) * T7_THROW_FPS + 1e-6);
+    const wT = t7PairWorldJoints(skel, rT, fT, pf, pair.anchor, o, s, gy);
+    const wV = t7PairWorldJoints(skel, rV, fV, pf, pair.anchor, o, s, gy);
+    // receiver hips height (#1881 rule): own scale when grounded, the thrower's space/scale while T7 lifts it
+    const rt = rV.root_t, h7 = rt[Math.min(fV, rt.length - 1)][1], w = t7LiftWeight(h7, rt[0][1]);
+    const kR = pair.t7KR || (pair.t7KR = this._t7ClipHipK(vic, pair.victimAction)) || s;
+    const yOwn = gy + kR * h7, yThr = gy + s * h7;
+    const hipsV = [wV.Hips[0], yOwn + w * (yThr - yOwn), wV.Hips[2]];
+    const resT = solveT7FullBody(thr.bones, wT, {});
+    const resV = solveT7FullBody(vic.bones, wV, { hips: hipsV });
+    if (!resV || !resT) return;
+    // Lines first (owner, 2026-12-09: the dashed WH skeleton must sit ON the T7 lines): the thrower's hand-contact IK
+    // would pull hands/forearms off the T7 pose wherever the two rigs' sizes differ, so under the full-body solve it
+    // only MEASURES the hand -> grab-point gap; window.__whT7Contact = true applies it (two-bone IK, <= 0.15 m).
+    let hand = null;
+    if (!pair.isEscape) hand = thr._t7HandContacts(pair, fT, s, globalThis.__whT7Contact === true);
+    const eT = hand ? t7FbikError(thr.bones, resT.targets) : resT;
+    const pick = (P) => { const out = {}; for (const j of T7_FBIK_JOINTS) if (P[j]) out[j] = [+P[j][0].toFixed(4), +P[j][1].toFixed(4), +P[j][2].toFixed(4)]; return out; };
+    pair.t7Fbik = { fT, fV, s: +s.toFixed(4), kR: +kR.toFixed(4), lift: +w.toFixed(3), hand,
+      thr: { tgt: pick(resT.targets), t7: pick(wT), max: +eT.max.toFixed(4), max0: +resT.max.toFixed(4) }, vic: { tgt: pick(resV.targets), t7: pick(wV), max: +resV.max.toFixed(4) } };
+  }
+  /* Thrower hand contacts (T7 contact frames, throws/contacts.json): two-bone pull of each hand onto the receiver
+     joint + its T7-relative offset (scaled to the pair scene), correction capped at T7_HAND_IK_MAX_M. */
+  _t7HandContacts(pair, f, s = 1, apply = true) {
+    const vic = pair.victim, pf = pair.t7Frame;
+    const mk = pair.t7Recs.thrower && pair.t7Recs.thrower.key, rk = pair.t7Recs.victim && pair.t7Recs.victim.key;
+    const sit = pair.t7 && pair.t7.sit;
+    const mKey = mk || (sit && sit.motion && sit.motion.key), rKey = rk || (sit && sit.receiver && sit.receiver.key);
+    if (!mKey || !rKey || !vic || !vic.bones) return null;
+    let log = null;
+    for (const hand of ['LeftHand', 'RightHand']) {
+      const c = t7ThrowContact(mKey, rKey, hand, f, null, this.char.id);
+      if (!c || c.w <= 0) continue;
+      const jb = vic.bones[c.joint] || (c.joint === 'Chest' ? vic.bones.Spine2 || vic.bones.Spine1 : null);
+      const hb = this.bones[hand];
+      if (!jb || !hb) continue;
+      jb.updateWorldMatrix(true, false); jb.getWorldPosition(_ikV2);
+      _ikV2.x += s * (pf.Zw.x * c.off[0] + pf.Xw.x * c.off[2]);
+      _ikV2.z += s * (pf.Zw.z * c.off[0] + pf.Xw.z * c.off[2]);
+      _ikV2.y += s * c.off[1];
+      hb.getWorldPosition(_ikV1);
+      const corr = t7ClampVec({ x: (_ikV2.x - _ikV1.x) * c.w, y: (_ikV2.y - _ikV1.y) * c.w, z: (_ikV2.z - _ikV1.z) * c.w }, T7_HAND_IK_MAX_M);
+      const side = hand.startsWith('Left') ? 'Left' : 'Right';
+      const gx = _ikV2.x, gy = _ikV2.y, gz = _ikV2.z; // _ik reuses the _ikV scratch vectors
+      if (!apply) { (log || (log = {}))[hand] = { corr: 0, gap: +Math.hypot(_ikV1.x - gx, _ikV1.y - gy, _ikV1.z - gz).toFixed(4) }; continue; }
+      _v2.set(_ikV1.x + corr.x, _ikV1.y + corr.y, _ikV1.z + corr.z);
+      this._ik([side + 'Arm', side + 'ForeArm'], hand, _v2, 1);
+      hb.updateWorldMatrix(true, false); hb.getWorldPosition(_ikV1);
+      (log || (log = {}))[hand] = { corr: +Math.hypot(corr.x, corr.y, corr.z).toFixed(4), gap: +Math.hypot(_ikV1.x - gx, _ikV1.y - gy, _ikV1.z - gz).toFixed(4) };
+    }
+    pair.t7HandIk = log;
+    return log;
+  }
   _ik(chainNames, endName, target, weight) {
     if (weight <= 0.001) return;
     const chain = chainNames.map(n => this.bones[n]);

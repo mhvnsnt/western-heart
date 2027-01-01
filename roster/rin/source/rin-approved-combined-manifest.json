@@ -1,0 +1,107 @@
+{
+ "canonical": true,
+ "owner_rule": "APPROVED-BASE LOCK (owner 2026-12-23): when owner approves something, lock it as the base to be worked on and combined into. All future Rin lanes branch from rin-approved-combined only; never regress to unapproved versions.",
+ "approved_base": {
+  "version": "v19 mouth/interior/contained cavity",
+  "pr": 2093,
+  "glb": "rin-mouth-v19.glb",
+  "sha256": "cd59bd39e46909603a77024963af09034b30ea1e10f1b429467132bc52e7e936"
+ },
+ "approved_pieces_only": [
+  "v19 mouth whole interior black sealed contained bag",
+  "v15 arms source-true pivots/weights (v13 football rejected)",
+  "v14 measured hands/fingers",
+  "v11 legs segment weights",
+  "v12 twist fix",
+  "FACS masked morphs head-attached",
+  "Kunimitsu stance",
+  "extreme-jaw harmonic stretch ported onto v19 (not v20)",
+  "black gums: gum fill retained, pink gum adjacent/interior faces black prim"
+ ],
+ "unapproved_removed_superseded": [
+  "old procedural goo drip mesh/clip DELETED",
+  "v13 armpit football weights PR #2081 superseded",
+  "v20 mouth-wall PR #2094 superseded (jaw hinge break)",
+  "v20 no-goo PR #2095 superseded (deletion ported to v19)",
+  "v21 extreme jaw on v20 PR #2096 superseded (ported to v19)",
+  "v14 hand standalone PR #2098 superseded as base (contains v13 arms; hands kept via v15/v19)"
+ ],
+ "glb": "rin-approved-combined.glb",
+ "bytes": 218139932,
+ "sha256": "7c463ee8d7ff1c526ca385912f2d59b70b6382afcec9a310de915a4c1616b47b",
+ "parts": 26,
+ "joints": 73,
+ "anims": [
+  "mouth_open",
+  "talk",
+  "creepy_tongue",
+  "grin_taunt",
+  "creepy_smile",
+  "tongue_wag",
+  "fight_stance",
+  "crouch",
+  "kunimitsu_stance",
+  "finger_curl",
+  "facs_mouth_open",
+  "facs_talk",
+  "facs_creepy_grin",
+  "creepy_extreme_jaw_open"
+ ],
+ "targetNames": [
+  "facs_AU25_lips_part",
+  "facs_AU26_jaw_drop",
+  "facs_AU27_mouth_stretch",
+  "facs_AU12_corner_pull",
+  "facs_AU20_lip_stretcher",
+  "facs_AU10_upper_lip_raise",
+  "facs_AU16_lower_lip_depress",
+  "facs_AU17_chin_raiser",
+  "creepy_grin_stretch",
+  "extreme_jaw_open_corrective"
+ ],
+ "approved_arm_weights_accessor_sha256_prefix": "0e689322b027 (v15=v16=v18=v19 identical JOINTS dfabfc5ea1f5 / WEIGHTS 0e689322b027; v13 8dfb50436cbf rejected)",
+ "weight_changed_verts": 63077,
+ "weight_changed_arm_hand_verts_absz_gt_0.13": 0,
+ "weight_changed_leg_verts_y_lt_0.20": 0,
+ "goo_meshes_remaining": [],
+ "goo_anims_remaining": [],
+ "body_prims_skin_cavity_white": [
+  4933239,
+  25933,
+  9831
+ ],
+ "teeth_faces_preserved": 101699,
+ "gum_pink_faces_in_grin": 53488,
+ "gum_faces_reclassified_black": 71,
+ "source_faces_before_aperture": 4979296,
+ "body_faces_total": 4969003,
+ "aperture_faces_cut_mouth_line_only": 10293,
+ "magenta_cavity_pixels": {
+  "front": 56997,
+  "back": 937,
+  "back_low": 44,
+  "side": 4398,
+  "side_low": 5200,
+  "under_chin": 58400,
+  "front_low": 71937
+ },
+ "strain_52deg": {
+  "before_old_weights_no_morph": {
+   "p50": 0.0,
+   "p95": 0.277,
+   "p99": 0.7324,
+   "edges_gt_50pct": 18974,
+   "edges_gt_100pct_tear": 2686,
+   "skin_face_edges": 791538
+  },
+  "after_harmonic_plus_morph": {
+   "p50": 0.0,
+   "p95": 0.2024,
+   "p99": 0.519,
+   "edges_gt_50pct": 8747,
+   "edges_gt_100pct_tear": 1099,
+   "skin_face_edges": 791538
+  }
+ },
+ "signed": "\u2014 Muse Cape"
+}

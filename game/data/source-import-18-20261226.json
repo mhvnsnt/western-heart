@@ -1,0 +1,975 @@
+{
+ "schema": "wh-source-import-18/1",
+ "date": "2026-12-26",
+ "signature": "\u2014 Muse Cape",
+ "law": "Owned-install/community provenance only; no pirated packs, no recorded keys, no generic fallback, missing bytes UNMAPPED explicit, reskin to Western Heart identity, merge green-only.",
+ "denominators": {
+  "routes": 18,
+  "heldPartial": 7,
+  "downloadable": 1,
+  "toolOnlyOwnedPc": 10,
+  "completeConvertedPackInHand": 0,
+  "intakeSlots": 108,
+  "intakeWiredRoutes": 18,
+  "provenInEngineRoutes": 0,
+  "dynamicClean": "19/83",
+  "perfected": "0/83"
+ },
+ "categories": [
+  "character-mesh-rig",
+  "animation-moves",
+  "arena-stage",
+  "materials-textures",
+  "audio-voice-facial",
+  "code-system-data"
+ ],
+ "pipeline": [
+  "1-extract-decode",
+  "2-canonical-mesh-skeleton-clip-graph",
+  "3-bone-role-map",
+  "4-retarget",
+  "5-exact-join",
+  "6-wh-identity-reskin",
+  "7-bundle",
+  "8-headless-every-input-proof",
+  "9-owner-verdict"
+ ],
+ "companionRoute": {
+  "code": "tekken8",
+  "countedIn18": false,
+  "status": "tool-only-owned-pc",
+  "held": "frame 43/43, 6676 moves",
+  "bytesStatus": "owed-owned-pc"
+ },
+ "routes": [
+  {
+   "code": "tekken7-ttt2-t3",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "roster assigned bases",
+    "legacy arenas"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/tekken7-ttt2-t3",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "5-exact-join",
+   "ownerTap": "verdict",
+   "blocker": "exact joins for remaining rows unproven; T8-quality replacements absent (companion route)"
+  },
+  {
+   "code": "doa6-doa5",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "star",
+    "hold-system fighters",
+    "danger-zone arenas"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/doa6-doa5",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "5-exact-join",
+   "ownerTap": "verdict",
+   "blocker": "number-to-move map missing; fight-move wiring 0/12816"
+  },
+  {
+   "code": "urban-reign",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "bf stub fighters (23)"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/urban-reign",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "5-exact-join",
+   "ownerTap": "verdict",
+   "blocker": "461 inputs blocked-unproven; 87 name-only need capture proof"
+  },
+  {
+   "code": "aki-nomercy-vpw2",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "cainelias",
+    "wrestling roster"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/aki-nomercy-vpw2",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "4-retarget",
+   "ownerTap": "verdict",
+   "blocker": "identity/retarget completion unfinished"
+  },
+  {
+   "code": "defjam-ffny",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "style-kit fighters",
+    "crowd arenas"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/defjam-ffny",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "verdict",
+   "blocker": "playable clips 0 until .orl/.ord decoder lands"
+  },
+  {
+   "code": "fp-koc2",
+   "status": "held-partial",
+   "priority": "P1",
+   "whReskinTargets": [
+    "cpu personalities",
+    "priority-attack fighters"
+   ],
+   "bytesStatus": "partial-held",
+   "intakeDir": "game/assets/source-import-18/fp-koc2",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "partial-held",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "7-bundle",
+   "ownerTap": "verdict",
+   "blocker": "full CPU/sim wiring unfinished"
+  },
+  {
+   "code": "samsho-kusaregedo",
+   "status": "held-partial",
+   "priority": "P0",
+   "whReskinTargets": [
+    "burger speed-demon/the-mouth/demon forms"
+   ],
+   "bytesStatus": "timing-held-no-3d-source",
+   "intakeDir": "game/assets/source-import-18/samsho-kusaregedo",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "timing-held-no-3d-source",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "4-retarget",
+   "ownerTap": "verdict",
+   "blocker": "3D clip bytes 0 and no 3D source exists in any entry; body retarget is the only route"
+  },
+  {
+   "code": "cc0-mixamo",
+   "status": "downloadable",
+   "priority": "P1",
+   "whReskinTargets": [
+    "ship-safe generic fill only; no named fighter"
+   ],
+   "bytesStatus": "vendored-partial",
+   "intakeDir": "game/assets/source-import-18/cc0-mixamo",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "vendored-partial",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "verdict",
+   "blocker": "not yet downloaded/packed; never label as a named retail moveset"
+  },
+  {
+   "code": "sf6",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "charger",
+    "kronos"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/sf6",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "clip/mesh/rig bytes 0; readable owned PC install absent"
+  },
+  {
+   "code": "kofxv",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "deathfang"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/kofxv",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "mesh/rig/clip bytes 0; readable owned PC install absent"
+  },
+  {
+   "code": "vf5-revo",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "bannon"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/vf5-revo",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "mesh/rig/clip bytes 0 and .par decode unproven; readable owned PC install absent"
+  },
+  {
+   "code": "naruto-storm",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "koreshi"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/naruto-storm",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "mesh/rig/clip bytes 0; readable owned PC install absent"
+  },
+  {
+   "code": "w2k26",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "cainelias",
+    "wrestling entrances/announcer/crowd/creator",
+    "wrestling arenas"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/w2k26",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "full models/rigs/moves/entrances/arenas/announcer not held; readable owned PC install absent (Xbox copy encrypted)"
+  },
+  {
+   "code": "sparking-zero",
+   "status": "tool-only-owned-pc",
+   "priority": "P0",
+   "whReskinTargets": [
+    "liminal-chamber arena"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/sparking-zero",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "Map006 bytes 0/9 (interim CC-BY reskin wired); readable owned PC install absent"
+  },
+  {
+   "code": "soulcalibur6",
+   "status": "tool-only-owned-pc",
+   "priority": "P1",
+   "whReskinTargets": [
+    "weapon fighters",
+    "weapon arenas"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/soulcalibur6",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "0 bytes held; readable owned PC install absent"
+  },
+  {
+   "code": "mk1-injustice2",
+   "status": "tool-only-owned-pc",
+   "priority": "P1",
+   "whReskinTargets": [
+    "blood/reaction/facial systems"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/mk1-injustice2",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "mesh/rig/clip/facial/arena bytes 0; readable owned PC install absent"
+  },
+  {
+   "code": "lad-judgment",
+   "status": "tool-only-owned-pc",
+   "priority": "P1",
+   "whReskinTargets": [
+    "heat-action fighters",
+    "street arenas"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/lad-judgment",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "chara/motion/stage bytes 0 (teardown docs only); readable owned PC install absent"
+  },
+  {
+   "code": "stance-yokai-2",
+   "status": "tool-only-owned-pc",
+   "priority": "P1",
+   "whReskinTargets": [
+    "stance/ki system fighters"
+   ],
+   "bytesStatus": "owed-owned-pc",
+   "intakeDir": "game/assets/source-import-18/stance-yokai-2",
+   "slots": [
+    {
+     "category": "character-mesh-rig",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "animation-moves",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "arena-stage",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "materials-textures",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "audio-voice-facial",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    },
+    {
+     "category": "code-system-data",
+     "status": "owed-owned-pc",
+     "genericFallback": false,
+     "unmappedExplicit": true
+    }
+   ],
+   "nextAutomaticStage": "1-extract-decode",
+   "ownerTap": "pc-install+verdict",
+   "blocker": "0 held / 0 wired; readable owned PC install absent"
+  }
+ ]
+}

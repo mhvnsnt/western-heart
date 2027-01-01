@@ -1,0 +1,260 @@
+{
+ "schema": "western-heart/fightingengine-pilot-pack@1",
+ "generatedBy": "Muse Fringe",
+ "date": "2026-12-26",
+ "engine": {
+  "id": "fightingengine",
+  "version": "0.1.0",
+  "held": true,
+  "installerSha256": "4bbee70d4ee75dc33542341038dd8494479d905e7eb07951a0ed27c51319bd42",
+  "licenseGate": "license-held-no-binary-redistribution"
+ },
+ "retkon": {
+  "held": false,
+  "builds": 0,
+  "source": 0,
+  "licenseText": 0,
+  "importSpec": 0,
+  "note": "Rechecked Dec 26 2026: creator descriptions still future tense (beta will be out / alpha coming soon), no download posted"
+ },
+ "pilot": {
+  "fighter": "pantera",
+  "standard": "Pantera throws APPROVED PERFECT floor, referenced only",
+  "opponent": "pantera mirror for first in-engine eye-check",
+  "announcer": {
+   "chainDefault": true,
+   "plainToggle": true
+  }
+ },
+ "roster": {
+  "match": {
+   "spawn_distance": 1.5,
+   "rounds": {
+    "wins_required": 2,
+    "ready_frames": 60,
+    "time_limit_frames": 3600,
+    "result_frames": 300,
+    "result_motion": true,
+    "intro_frames": 176
+   }
+  },
+  "fighters": [
+   {
+    "name": "Pantera",
+    "game": "Western Heart",
+    "character": "Characters/Pantera/fighter.json",
+    "combat": "Characters/Pantera/character.fedef",
+    "portrait": "Characters/Pantera/portraits/portrait.png",
+    "portrait_large": "Characters/Pantera/portraits/portrait_large.png",
+    "forms": {}
+   }
+  ],
+  "stages": [
+   {
+    "name": "Octagonal Shrine",
+    "stage": "Stages/Roster/OctagonalShrine/stage.json"
+   }
+  ]
+ },
+ "scene": {
+  "schema": 1,
+  "characters": [
+   "Characters/Pantera/fighter.json",
+   "Characters/Pantera/fighter.json"
+  ],
+  "rounds": {
+   "wins_required": 2,
+   "ready_frames": 60,
+   "time_limit_frames": 3600,
+   "result_frames": 300,
+   "result_motion": true,
+   "intro_frames": 176
+  },
+  "stage_model": "Stages/Roster/OctagonalShrine/stage.json",
+  "actors": [
+   {
+    "character": 0,
+    "position": [
+     -0.75,
+     0,
+     0
+    ],
+    "yaw": 1.5707963267948966,
+    "forms": {}
+   },
+   {
+    "character": 1,
+    "position": [
+     0.75,
+     0,
+     0
+    ],
+    "yaw": -1.5707963267948966,
+    "forms": {}
+   }
+  ],
+  "combat_packages": [
+   "Characters/Pantera/character.fedef",
+   "Characters/Pantera/character.fedef"
+  ],
+  "arena": {
+   "half_x": 12,
+   "half_z": 12,
+   "floor_height": 0,
+   "ground_policy": "map",
+   "outline": [
+    [
+     -12,
+     -12
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     -12,
+     12
+    ]
+   ],
+   "edges": [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   "walls": []
+  }
+ },
+ "arenaStage": {
+  "schema": 1,
+  "name": "Octagonal Shrine",
+  "author": "Western Heart",
+  "westernHeartArenaId": "octagonal-shrine",
+  "player_start": [
+   {
+    "position": [
+     -0.75,
+     0,
+     0
+    ],
+    "yaw": 1.5707963267948966
+   },
+   {
+    "position": [
+     0.75,
+     0,
+     0
+    ],
+    "yaw": -1.5707963267948966
+   }
+  ],
+  "model": null,
+  "modelHeld": false,
+  "arena": {
+   "half_x": 12,
+   "half_z": 12,
+   "floor_height": 0,
+   "ground_policy": "map",
+   "outline": [
+    [
+     -12,
+     -12
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     -12,
+     12
+    ]
+   ],
+   "edges": [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   "walls": []
+  },
+  "reskinRule": "Western Heart arena identity/theme on the held stage format; sample stage assets never shipped as-is",
+  "gates": [
+   "in-engine arena eye-check vs Western Heart arena",
+   "dynamic-clean Pantera standard",
+   "owner eye verdict"
+  ]
+ },
+ "storyLadder": {
+  "schema": "western-heart/story-ladder@1",
+  "generatedBy": "Muse Fringe",
+  "title": "Western Heart pilot ladder",
+  "engineStoryModeHeld": false,
+  "engineStoryNote": "FightingEngine 0.1.0 held SDK has match packs only, no story/campaign schema; ladder is ordered scenes until a story mode ships",
+  "rungs": [
+   {
+    "order": 1,
+    "opponent": "pantera-mirror",
+    "arena": "octagonal-shrine",
+    "scene": "scene.json",
+    "unlock": null
+   },
+   {
+    "order": 2,
+    "opponent": "owner-choice-reskin-slot",
+    "arena": "octagonal-shrine",
+    "scene": null,
+    "unlock": "FightMan moveset reskin identity is owner choice; FightMan himself shelved, moves selectable in Moveset Creator (#2169)"
+   }
+  ]
+ },
+ "fightmanReskinPlan": {
+  "schema": "western-heart/fightingengine-reskin-import@1",
+  "generatedBy": "Muse Fringe",
+  "source": {
+   "name": "FightMan",
+   "game": "FightingEngine 0.1.0 sample",
+   "movesetId": "fightman"
+  },
+  "action": "reskin-into-owner-character",
+  "westernHeartHost": null,
+  "keep": [
+   "animations",
+   "moveset/states/commands",
+   "reactions",
+   "hitboxes/frame data"
+  ],
+  "replace": [
+   "model/skin/textures",
+   "name/identity/portraits",
+   "voice (WH announcer/character voice)"
+  ],
+  "arena": {
+   "source": "TrappedUnderIce",
+   "action": "reskin-rebuild-as-western-heart-arena"
+  },
+  "packagePaths": {
+   "character": "Characters/FightMan/fighter.json",
+   "combat": "Characters/FightMan/character.fedef"
+  },
+  "licenseGate": "own-reskin-includable; no FE editor/player/Runtime/installer or original sample assets as-is",
+  "gates": [
+   "dynamic-clean Pantera standard",
+   "owner eye-check",
+   "lock-fix-unused"
+  ]
+ },
+ "owed": [
+  "in-engine pilot eye-check (Windows build held; owner no PC, Linux build coming soon per site)",
+  "FightMan reskin identity owner choice",
+  "arena model export from Western Heart Octagonal Shrine (modelHeld false, no fake geometry)",
+  "RETKON recheck on creator post"
+ ]
+}

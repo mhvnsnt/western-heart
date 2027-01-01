@@ -1,0 +1,312 @@
+# Continuous integration for T5DROnline -- with no game data anywhere.
+#
+# What it can check without the player's package: that nothing game-derived is
+# committed, that our Python tools still work, that the ps3recomp patch series
+# still applies on the pinned commit, and that the patched runtime and our
+# CMakeLists.txt still compile, link and pass ps3recomp's own tests. See
+# docs/CI.md for what each step covers and how to run the same things locally.
+#
+# This repository is private, and a private repository has a monthly budget of
+# runner minutes in which a Windows minute counts double. So the jobs come in
+# two tiers:
+#   every push (and by hand):  checks   -- guard + patch series + tool tests, about 5-10 min
+#   pull requests, by hand and Mondays:  lobby, runtime  -- the long ones
+# A pull request's head commit therefore gets all three (`checks` from the push,
+# which a pull request does not repeat; `lobby` and `runtime` from the pull
+# request); a push to a branch with no pull request gets the cheap one.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"      # Mondays 04:23 UTC: everything, on the default branch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  CLANG_CL: "C:/Program Files/LLVM/bin/clang-cl.exe"   # the runner's LLVM, not VS's bundled copy
+
+jobs:
+  checks:
+    name: Game-data guard + Python tests
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 60     # 1.2.1: ~1800 tool tests took 29-30 min on the 2-core runner (cancelled at 30)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # the guard also reads every commit being pushed
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Guard -- tracked files
+        run: python tools/check_no_game_data.py
+
+      # A file committed and deleted again is still in the public history, so
+      # the guard also reads every commit this push or pull request adds.
+      - name: Guard -- new commits
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            range="HEAD^1..HEAD^2"                       # the PR's commits (HEAD is the merge commit)
+          elif [ -n "$BEFORE" ] && [ -n "${BEFORE//0/}" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..$AFTER"
+          else
+            range="$AFTER"                               # new branch or forced push: all of its history
+          fi
+          echo "checking $range"
+          echo "GUARD_RANGE=$range" >> "$GITHUB_ENV"     # the key-constant check below reads the same commits
+          python tools/check_no_game_data.py --history "$range"
+
+      - name: Python syntax (every tracked .py/.pyw -- tools, tests, launcher, lobby)
+        shell: bash
+        run: git ls-files -z '*.py' '*.pyw' | xargs -0 python -m py_compile
+
+      # Also gives the FNV cross-check in tests/test_lift_spu_jobs.py a tree to
+      # compare against, and fails early (naming the patch) if the series broke.
+      - name: ps3recomp at the pin + patch series
+        run: python tools/prepare_ps3recomp.py --dest deps/ps3recomp
+
+      # The key constants of the pinned ps3recomp (EDAT / SDAT, package keys), derived at run time from the
+      # clone the step above made (tools/upstream_keys.py: never stored, never printed). The guard steps above
+      # run before the clone exists, so this one searches the tracked files and the same commits again by
+      # value. bash, as the range step: under the default PowerShell "$GUARD_RANGE" would be an unset
+      # PowerShell variable, and the guard would get an empty range.
+      - name: Guard -- upstream key constants (tracked files + new commits)
+        shell: bash
+        run: |
+          python tools/check_no_game_data.py --upstream deps/ps3recomp
+          if [ -z "$GUARD_RANGE" ]; then echo "::error::no commit range from the step 'Guard -- new commits'"; exit 1; fi
+          python tools/check_no_game_data.py --upstream deps/ps3recomp --history "$GUARD_RANGE"
+
+      # The runner image ships LLVM 20 at C:\Program Files\LLVM; the VS 18 STL
+      # used here refuses anything older than Clang 22 (STL1000), so every C
+      # test failed to build on 1.2.4's first real run. The tests and the
+      # release build use LLVM 23.1.3 (the owner's toolchain). Extracted with an
+      # administrative MSI install beside the image's copy; GITHUB_PATH puts it
+      # first for the steps after this one.
+      - name: LLVM 23 for the C tests
+        shell: pwsh
+        run: |
+          $msi = Join-Path $env:RUNNER_TEMP "LLVM-23.1.3-win64.msi"
+          Invoke-WebRequest -Uri "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.3/LLVM-23.1.3-win64.msi" -OutFile $msi
+          $dest = Join-Path $env:RUNNER_TEMP "llvm23"
+          $p = Start-Process msiexec.exe -ArgumentList "/a", "`"$msi`"", "/qn", "TARGETDIR=`"$dest`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "LLVM 23 admin install failed: $($p.ExitCode)" }
+          $cl = Get-ChildItem -Path $dest -Recurse -Filter clang-cl.exe | Select-Object -First 1
+          if (-not $cl) { throw "clang-cl.exe not found after the LLVM 23 admin install" }
+          & $cl.FullName --version
+          Add-Content -Path $env:GITHUB_PATH -Value $cl.DirectoryName
+          Add-Content -Path $env:GITHUB_ENV -Value "CLANG_CL=$($cl.FullName)"
+
+      - name: Python unit tests
+        env:
+          CI: "1"
+          PS3RECOMP_DIR: ${{ github.workspace }}/deps/ps3recomp
+        run: |
+          python -m pip install --disable-pip-version-check --quiet pycryptodome pillow
+          if ($LASTEXITCODE) { exit 1 }
+          # Retain all discovery tests, but give each expensive native layout
+          # suite its own bounded invocation instead of sharing one 900s budget.
+          $layoutModules = @('test_i18n', 'test_font_fallback', 'test_layout_lobby_entry')
+          $exclusions = @()
+          foreach ($module in $layoutModules) {
+            $exclusions += @('--exclude-module', $module)
+          }
+          $suiteExit = 0
+          python tests/ci_unittest.py -v @exclusions
+          if ($LASTEXITCODE -ne 0) { $suiteExit = 1 }
+          foreach ($module in $layoutModules) {
+            python tests/ci_unittest.py -v $module
+            if ($LASTEXITCODE -ne 0) { $suiteExit = 1 }
+          }
+          exit $suiteExit
+
+  # The lobby's own suite takes minutes (it runs real servers and clients with
+  # real time windows), so it is in the second tier. One process per module, so
+  # a module that kills the interpreter cannot hide the others.
+  lobby:
+    name: Lobby tests (lobby/tests)
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Server, NAT/relay, Glicko-2, TLS pinning, ranked play and match integrity,
+      # hosting, the launcher's Online tab, the match driver with the stub game.
+      # KNOWN_CRASH names a module whose failure is only a warning (none at the moment).
+      - name: Lobby tests (lobby/tests)
+        shell: bash
+        working-directory: lobby/tests
+        env:
+          KNOWN_CRASH: ""
+        run: |
+          fail=0
+          for f in test_*.py; do
+            m="${f%.py}"
+            echo "::group::$m"
+            rc=0; python ../../tests/ci_unittest.py -v "$m" || rc=$?
+            echo "::endgroup::"
+            if [ "$rc" -ne 0 ]; then
+              if [ "$m" = "$KNOWN_CRASH" ]; then
+                echo "::warning::lobby $m failed (exit $rc): known Tk teardown crash, see docs/CI.md"
+              else
+                echo "::error::lobby $m failed (exit $rc)"; fail=1
+              fi
+            fi
+          done
+          exit $fail
+
+  runtime:
+    name: Patched ps3recomp runtime + native tests
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      SCCACHE_IGNORE_SERVER_IO_ERROR: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Fails naming the first patch that does not apply on f17bcd3 + the ones before it.
+      - name: ps3recomp at the pin + patch series
+        run: python tools/prepare_ps3recomp.py --dest deps/ps3recomp
+
+      # cl, the Windows SDK and the MSVC headers/libs that clang-cl compiles against.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Toolchain
+        run: |
+          if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) { choco install ninja -y --no-progress }
+          & $env:CLANG_CL --version
+          ninja --version
+          cmake --version
+
+      # Compile cache in the GitHub Actions cache. Optional: if it cannot be
+      # set up, the build below simply runs without it.
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.11
+        continue-on-error: true
+
+      # 1. The release host: t5dr.exe with the runtime and no game code
+      #    (T5DR_GAME_DLL=ON, static CRT), configured exactly like
+      #    tools/package_release.py --prebuilt-host. Needs no lift at all.
+      - name: Configure the release host (T5DR_GAME_DLL=ON)
+        run: |
+          $root = (Get-Location).Path -replace '\\', '/'
+          $launcher = @()
+          if (Get-Command sccache -ErrorAction SilentlyContinue) {
+            $launcher = @("-DCMAKE_C_COMPILER_LAUNCHER=sccache", "-DCMAKE_CXX_COMPILER_LAUNCHER=sccache")
+          }
+          cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_C_COMPILER=$env:CLANG_CL" "-DCMAKE_CXX_COMPILER=$env:CLANG_CL" `
+            "-DPS3RECOMP_DIR=$root/deps/ps3recomp" "-DSPU_DIR=$root/build/no-spu" `
+            -DT5DR_GAME_DLL=ON -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DPS3RECOMP_BUILD_TESTS=ON @launcher
+          if ($LASTEXITCODE) { exit 1 }
+
+      # Every runtime source, including each file the patches change.
+      - name: Build ps3recomp_runtime
+        run: cmake --build build/cmake --target ps3recomp_runtime
+
+      # The patched boot scaffold (ppu_loader.cpp, boot_main.cpp, ...), the HLE
+      # NID table, the export table for t5dr_game.dll and the link -- what fails
+      # first when a patch calls something that does not exist on Windows.
+      - name: Build the release host t5dr.exe
+        run: |
+          cmake --build build/cmake --target t5dr
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Item build/cmake/t5dr.exe, build/cmake/t5dr.lib | Format-Table Name, Length
+
+      - name: ps3recomp tests from PS3RECOMP_BUILD_TESTS (sync_stress, cond semantics)
+        run: |
+          cmake --build build/cmake --target sync_stress test_cond_semantics
+          if ($LASTEXITCODE) { exit 1 }
+          # fiber_switch does not link on Windows at the pin (upstream gap), so it is left out.
+          ctest --test-dir build/cmake/ps3recomp --output-on-failure --timeout 300 -E fiber_switch
+
+      - name: ps3recomp native tests (SPU float/shufb/helpers, MFC slots, lock lines, RSX)
+        run: python tests/run_ps3recomp_tests.py --ps3recomp deps/ps3recomp --out build/native-tests --cc "$env:CLANG_CL"
+
+      # 2. The in-exe build (T5DR_GAME_DLL=OFF), what build_game.py's full
+      #    compile does on a developer PC. There is no game lift in CI:
+      #    ps3recomp's synthetic "smoke title" (a hand-written program in the
+      #    lifter's ABI) stands in for it, and tests/smoke_t5dr.cmake adds its
+      #    one C file to t5dr.
+      - name: Smoke title (stands in for the game's lift)
+        run: python deps/ps3recomp/tools/make_smoke_elf.py --out build/smoke-lift/smoke.elf --header build/smoke-lift/ppu_recomp.h
+
+      - name: Build t5dr.exe with the smoke title linked in
+        run: |
+          $root = (Get-Location).Path -replace '\\', '/'
+          $launcher = @()
+          if (Get-Command sccache -ErrorAction SilentlyContinue) {
+            $launcher = @("-DCMAKE_C_COMPILER_LAUNCHER=sccache", "-DCMAKE_CXX_COMPILER_LAUNCHER=sccache")
+          }
+          cmake -S . -B build/cmake-smoke -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_C_COMPILER=$env:CLANG_CL" "-DCMAKE_CXX_COMPILER=$env:CLANG_CL" `
+            "-DPS3RECOMP_DIR=$root/deps/ps3recomp" "-DRECOMP_DIR=$root/build/smoke-lift" "-DSPU_DIR=$root/build/no-spu" `
+            "-DCMAKE_PROJECT_t5dr_INCLUDE=$root/tests/smoke_t5dr.cmake" @launcher
+          if ($LASTEXITCODE) { exit 1 }
+          cmake --build build/cmake-smoke --target t5dr
+
+      # 3. The player's starter, as package_release.py builds it.
+      - name: Build the launcher stub (T5DR Online.exe)
+        run: |
+          New-Item -ItemType Directory -Force build/stub | Out-Null
+          # The clang-cl fallback of package_release.py's stub build (an ordinary wWinMain program, static CRT).
+          & $env:CLANG_CL /nologo /O2 /MT launcher/stub/t5dr_stub.c /Fobuild/stub/stub.obj "/Febuild/stub/T5DR Online.exe" `
+            /link /SUBSYSTEM:WINDOWS kernel32.lib user32.lib
+          if ($LASTEXITCODE) { exit 1 }
+
+      # Informational: whether the runner can open a D3D12 device and window
+      # at all, and if so, that the patched runtime boots the smoke title
+      # through GCM init, three FIFO flips, vblank and sys_process_exit. Its
+      # guest-thread checks fail on Windows even without our patches, so only
+      # the parts that pass at the pin are required here.
+      - name: Boot the smoke title in t5dr (informational)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PS3_WINDOW_BACKGROUND: "1"
+          PS3_VERBOSE: "0"
+        run: |
+          New-Item -ItemType Directory -Force build/smoke-run | Out-Null
+          $p = Start-Process "$PWD/build/cmake-smoke/t5dr.exe" -ArgumentList "$PWD/build/smoke-lift/smoke.elf" `
+               -WorkingDirectory build/smoke-run -RedirectStandardOutput build/smoke-run/out.log `
+               -RedirectStandardError build/smoke-run/err.log -PassThru -NoNewWindow
+          if (-not $p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; Write-Output "::warning::t5dr did not exit within 60 s" }
+          Get-Content build/smoke-run/out.log -Tail 40
+          $out = Get-Content build/smoke-run/out.log -Raw
+          foreach ($want in "[smoke] frame 3: cleared and flipped", "OK: sys_process_exit received status 39") {
+            if (-not $out -or -not $out.Contains($want)) { Write-Output "::warning::smoke boot: no '$want'"; exit 1 }
+          }
+
+      - name: sccache stats
+        if: always()
+        continue-on-error: true
+        run: if (Get-Command sccache -ErrorAction SilentlyContinue) { sccache --show-stats }

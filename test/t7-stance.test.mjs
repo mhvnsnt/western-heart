@@ -48,19 +48,53 @@ const CLIPS = {
 //   (FK on the shipped skeleton) the toes dip 13 mm below the nominal plane on the bounce (10 of
 //   1,249 frames) and the hands swing below the knees. That is the faithful T7 source motion —
 //   the bake is FK-exact (fk_selfcheck_max_m 0.0) — not a bake defect to trim away.
-const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance' };
+//   mrx — Dio's Akuma stance (owner 2026-10-22: Dio takes Akuma's slot, moves, stance and animations).
+//   mxyt_co_kamae is a 0x64 TKMovesets2 bake from mrxrotsm.arc with the decoder's provenance but not
+//   the 0xC8 applier record CLIPS checks, so it is checked by its own standing test below instead.
+const STANCE_EXEMPT = { luckychloe: 'dance idle, not a guard stance', mrx: 'Akuma kamae, 0x64 TKMovesets2 bake (own test below)',
+  // jin, aki — Demonio's base Jin (jinrotsm.arc clip 127) and Yukihyo's base Armor King (akirotsm.arc clip 202),
+  // 2026-12-04 roster wiring: TKMovesets2 native-pose bakes (#1880) like mrx, without the 0xC8 applier record
+  // CLIPS checks (no tool commit in t7_source.applier). Both FK-exact (fk_selfcheck_max_m 0.0).
+  jin: 'Jin kamae, TKMovesets2 native-pose bake (#1880)', aki: 'Armor King kamae, TKMovesets2 native-pose bake (#1880)',
+  // fen — Okashii's base Feng Wei (fenrotsm.arc clip 123 kjta_kamae01), lane1 Dec 26 baked eyes12 stack:
+  // TKMovesets2 native bake like jin/aki, no 0xC8 applier commit record, FK-exact 0.0.
+  fen: 'Feng kamae, TKMovesets2 native-pose bake (lane1 Dec 26)',
+  // leo/kzm/ita — lane C 2026-12-27 owner picks (Cipher/Viper/Triple XXX): alt-bank stance bakes,
+  // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
+  leo: 'Leo kamae, alt-bank bake (lane C Dec 27)', kzm: 'Kazumi kamae, alt-bank bake (lane C Dec 27)',
+  ita: 'Claudio kamae, alt-bank bake (lane C Dec 27)',
+  // kaz — lane A 2026-12-27 owner pick (Edwin Kennedy=Kazuya): alt-bank stance bake, FK-exact 0.0.
+  kaz: 'Kazuya kamae, alt-bank bake (lane A Dec 27)',
+  // mar/nsd — lane B 2026-12-27 owner picks (Aaron Ruben=Marduk, Maime=Lidia): alt-bank stance bakes,
+  // FK-exact 0.0, no 0xC8 applier record CLIPS checks.
+  mar: 'Marduk kamae, alt-bank bake (lane B Dec 27)', nsd: 'Lidia kamae, alt-bank bake (lane B Dec 27)',
+  // nsc — lane B 2026-12-27 owner pick (Brutus=Fahkumram): held alt-bank stance bake, FK-exact 0.0.
+  nsc: 'Fahkumram kamae, alt-bank bake (lane B Dec 27)' };
 // Western Heart fighter -> [bound bank, character dir] (CANON base; FIGHTER_BANK / moveset index bank)
 const WIRED = {
   pantera: ['king', 'king'], diablo: ['heihachi', 'heihachi'], skull: ['bryan', 'bryan'], retsu: ['bryan', 'bryan'],
-  burger: ['bryan', 'bob'], sakura: ['xiaoyu', 'xiaoyu'], sha: ['xiaoyu', 'xiaoyu'], phantom: ['yoshimitsu', 'yoshimitsu'],
+  burger: ['t7_bob', 'bob'], sakura: ['xiaoyu', 'xiaoyu'], sha: ['xiaoyu', 'xiaoyu'], phantom: ['yoshimitsu', 'yoshimitsu'],
   gyou: ['paul', 'paul'], tobi: ['hwoarang', 'hwoarang'], gashadokuro: ['kuma', 'kuma'], aotsuki: ['kuma', 'panda'],
   nightwolf: ['julia', 'julia'],
-  // proxy-bank fighters (moveset t3_source jin / jin / bryan) on their own bases' stances
-  purplerain: ['jin', 'lee'], chordz: ['jin', 'lars'], negativo: ['bryan', 'negan'],
+  // own-bank fighters (2026-12-22 own-bank bind: burger t7_bob, purplerain t7_lee, negativo t7_negan; chordz still jin proxy) on their own bases' stances
+  purplerain: ['t7_lee', 'lee'], chordz: ['jin', 'lars'], negativo: ['t7_negan', 'negan'],
   // 2026-11-03: Pond and Ryusan on their OWN T7-sourced banks (no proxy, no other character's clips)
   pond: ['raven', 'raven'], ryusan: ['luckychloe', 'luckychloe'],
   // 2026-11-10: Thor (canon: "Built on Ganryu's sumo frame") on his bound Bryan bank, in Ganryu's own stance
   thor: ['bryan', 'ganryu'],
+  // 2026-12-14: Dio on his Akuma slot (owner 2026-10-22), Akuma's own T7 stance
+  dio: ['akuma', 'mrx'],
+  // 2026-12-04 roster wiring (t7_fighter_wire.py; 741e13540): Yukihyo on Armor King's T7 stance (bound bank
+  // 'armorking', FIGHTER_BANK), Demonio on Jin's (canon: Tekken's Jin = DEMONIO).
+  yukihyo: ['armorking', 'aki'], demonio: ['jin', 'jin'],
+  // 2026-12-26 lane1: Okashii Gyoza on Feng Wei's own T7 stance (baked eyes12 stack)
+  'okashii-gyoza': ['t7_fen', 'fen'],
+  // 2026-12-27 lane C owner picks: Cipher=Leo, Viper=Kazumi, Triple XXX=Claudio (bound bank = match key)
+  'bf-cipher': ['xiaoyu', 'leo'], 'bf-viper': ['bryan', 'kzm'], 'bf-triple-xxx': ['yoshimitsu', 'ita'],
+  // 2026-12-27 lane A owner pick: Edwin Kennedy=Kazuya (bound bank = match key)
+  'bf-edwin-kennedy': ['heihachi', 'kaz'],
+  // 2026-12-27 lane B owner picks: Aaron Ruben=Marduk, Maime=Lidia (bound bank = match key)
+  'bf-aaron-ruben': ['king', 'mar'], 'bf-maime': ['jin', 'nsd'], 'bf-brutus': ['king', 'nsc'],
 };
 
 // the joints game/js/t3anims.js retargetT3Clips drives (RIG_REQUIRED + spine/neck + shoulders + toes)
@@ -135,6 +169,23 @@ for (const [dir, [idx, anim, move]] of Object.entries(CLIPS)) {
     assert.ok(seam < 0.03, `loop seam ${seam.toFixed(3)} m`);
   });
 }
+
+test("Dio's Akuma stance (mrx) is a real standing loop on every frame", () => {
+  const { clip, pose, N } = load('mrx');
+  assert.equal(clip.anim_set, 'FIGHT');
+  assert.equal(clip.t7_source.anim, 'mxyt_co_kamae(DVD)');
+  assert.ok(clip.fk_selfcheck_max_m <= 1e-5, 'FK-exact bake');
+  for (let f = 0; f < N; f++) {
+    const X = pose(f);
+    const low = Math.min(...Object.values(X).map(p => p[1]));
+    assert.ok(low >= 0 && low < 0.1, `f${f}: feet on the floor`);
+    assert.ok(X.Head[1] - X.Hips[1] > 0.4, `f${f}: torso upright`);
+    const knee = Math.max(X.LeftLeg[1], X.RightLeg[1]);
+    for (const s of ['Left', 'Right']) assert.ok(X[s + 'Hand'][1] > knee + 0.2, `f${f}: ${s} hand above the knees`);
+  }
+  const a = pose(0), b = pose(N - 1);
+  assert.ok(Math.max(...JOINTS.map(j => Math.hypot(a[j][0] - b[j][0], a[j][1] - b[j][1], a[j][2] - b[j][2]))) < 0.03, 'loop seam');
+});
 
 test("Pantera's King stance is King's orthodox guard (left foot forward, both hands up in front)", () => {
   const { pose, N } = load('king');

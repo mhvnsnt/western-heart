@@ -1,0 +1,52 @@
+[
+ {
+  "root": {
+   "id": 2088,
+   "name": "Jc_wpress_n",
+   "anim": "wpress_n(DVD)",
+   "receiver": [
+    "wpress_y"
+   ],
+   "damage": 25.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 2089,
+     "input": "1+2",
+     "cancel_window": [
+      1,
+      99
+     ],
+     "cancel_frame": 100,
+     "seq_window": null,
+     "req": 0,
+     "node": {
+      "id": 2089,
+      "name": "wpress2_n",
+      "anim": "Rj2_PSwpress2_n(DVD)",
+      "receiver": [
+       "wpress2_y"
+      ],
+      "damage": 10.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 25.0
+    }
+   ],
+   "path_total_if_finished": 25.0
+  },
+  "reached_by": [
+   {
+    "attempt": "ThrmvWPS_00",
+    "situation": "front",
+    "commands": [
+     "d/f+1+3"
+    ]
+   }
+  ]
+ }
+]

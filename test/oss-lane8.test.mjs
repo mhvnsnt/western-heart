@@ -147,8 +147,9 @@ const ok = (cond, msg) => { assert.ok(cond, msg); checks++; };
   const rigs = {
     // t7-160 + cape-94 lists use the REAL naming styles (Alisa
     // bonemap source names; CapeJones_Rig deform names) — the
-    // full-file-derived patterns, not the guessed styles.
-    't7-160': ['Hips', 'Spine', 'lPectoral', 'Neck', 'Head', 'LeftShoulder', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'],
+    // full-file-derived patterns, not the guessed styles. The t7 chest
+    // is Spine2 (real Alisa list); lPectoral is the left breast bone.
+    't7-160': ['Hips', 'Spine', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'],
     't3': ['hips', 'spine', 'chest', 'neck', 'head', 'shoulderl', 'elbowl', 'wristl', 'shoulderr', 'elbowr', 'wristr', 'hipl', 'kneel', 'anklel', 'hipr', 'kneer', 'ankler'],
     'cape-94': ['pelvis', 'spine_1', 'chest', 'neck_1', 'head', 'clavicle_L', 'forearm_L', 'hand_L', 'clavicle_R', 'forearm_R', 'hand_R', 'thigh_L', 'shin_L', 'foot_L', 'thigh_R', 'shin_R', 'foot_R'],
     'tripo': ['root', 'spine', 'chest', 'neck', 'head', 'left_shoulder', 'left_elbow', 'left_wrist', 'right_shoulder', 'right_elbow', 'right_wrist', 'left_hip', 'left_knee', 'left_ankle', 'right_hip', 'right_knee', 'right_ankle'],

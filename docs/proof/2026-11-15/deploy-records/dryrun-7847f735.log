@@ -1,0 +1,27 @@
+main: 7847f735  live tip: 02609c2a  branch: gh-pages-m1-20261029
+scratch: /home/hatch/workspace/western-heart-deploy/scratch-7847f735
+live blobs in ROOTS: 2542  live total bytes: 1049905723
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire2/source/yukihyo-a2-bobcat-pride-rigged.glb (33196144 B, short by 9360067 B)
+  BUNDLED SKIP (over cap): roster/yukihyo/attires/attire3/source/yukihyo-a3-tiger-king-rigged.glb (32049712 B, short by 8213635 B)
+updated: 1  added: 0  on-live-gone-from-main: 0 (stays — add/update-only)
+new total w/o manifest change: 1049905747  cap: 1073741824  headroom: 23836077
+assembled code files: 1932
+  600/1932 fetched...
+  800/1932 fetched...
+  1000/1932 fetched...
+  1200/1932 fetched...
+  1400/1932 fetched...
+  1600/1932 fetched...
+  1800/1932 fetched...
+materialized: fetched 1479, skipped 453, failed 0
+WARN (dynamic): game/js/versus-banter.js imports './intro-interactions.js' -> game/js/intro-interactions.js (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+WARN (static): game/netplay/vendor/lite-rollback-webrtc/src/index.js imports '@zakkster/lite-rollback-local' -> (no importmap entry) (unresolved; guarded/vendor/dynamic — not a hard failure)
+OK: module graph complete — 161 files scanned, 161 modules resolved, 0 hard missing, 3 warning(s)
+manifest: files=2509 bytes=1049905747 built=2026-11-16T03:16:26Z
+manifest blob: 779bd2c10f0ed2f0c08f6afe0d133371b8a1479a
+new tree: e4dec3b91adafe758efdb5c3ff0e98d37fd8dacb
+verified new tree total: 1049905747 (manifest claimed 1049905747)
+removed: 0
+new commit: 3b0e2cca5ec2c7e43de49608b385ffdce2636c94
+dry run: commit created (dangling), ref NOT patched. Re-run with --push.

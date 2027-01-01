@@ -1409,6 +1409,69 @@
       "move_class": "special",
       "note": "DOA signature counter-hold. Damage estimated.",
       "set": "FIGHT"
+    },
+    "d/f+3": {
+      "name": "Bass df+K — Front Kick",
+      "input": "d/f+3",
+      "doa_move": "Front Kick",
+      "doa_input": "df+K",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.5,
+      "damage": 10,
+      "limb": "legL",
+      "heavy": false,
+      "knock": 2.2,
+      "soulGain": 8,
+      "anim_ref": "doa:bass/front-kick",
+      "input_slots": [
+        "d/f+3"
+      ],
+      "move_class": "strike",
+      "doa_damage": 26,
+      "stub_wiring_source": "doa-bass"
+    },
+    "d+3": {
+      "name": "Bass d+K — Low Kick",
+      "input": "d+3",
+      "doa_move": "Low Kick",
+      "doa_input": "d+K",
+      "startup": 0.233,
+      "active": 0.033,
+      "recovery": 0.467,
+      "damage": 4,
+      "limb": "legL",
+      "heavy": false,
+      "knock": 2.2,
+      "soulGain": 8,
+      "anim_ref": "doa:bass/low-kick",
+      "input_slots": [
+        "d+3"
+      ],
+      "move_class": "strike",
+      "doa_damage": 12,
+      "stub_wiring_source": "doa-bass"
+    },
+    "f+1": {
+      "name": "Bass 6P — Wild Swing",
+      "input": "f+1",
+      "doa_move": "Wild Swing",
+      "doa_input": "6P (>)",
+      "startup": 0.233,
+      "active": 0.05,
+      "recovery": 0.5,
+      "damage": 7,
+      "limb": "armR",
+      "heavy": false,
+      "knock": 2.2,
+      "soulGain": 8,
+      "anim_ref": "doa:bass/wild-swing",
+      "input_slots": [
+        "f+1"
+      ],
+      "move_class": "strike",
+      "note": "Damage estimated.",
+      "stub_wiring_source": "doa-bass"
     }
   },
   "strings": [
@@ -1646,5 +1709,20 @@
     "note": "Additive canon wiring for the Move List Creator. canon_moves entries are NEW entries; no Tekken moves entry was replaced or overwritten. Existing entries gained only an anim_ref field where one was missing. wh: refs are placeholders for animations not yet authored (see canon file header); made: refs are wiring labels pending the sibling animation lane clips. NOT play-verified.",
     "editor": "packages/creation-suite/src/movelist-editor.js (canon_moves + canon properties support)",
     "source_doc": "docs/canon-movelist-wiring-2026-10-24.md"
+  },
+  "stub_wiring": {
+    "date": "2026-12-22",
+    "by": "Muse Cape (WH stub-moveset lane)",
+    "method": "additive union, existing rows verbatim and win contested inputs (vainabel/doa-bass union_merge precedent); no invented moves, no substituted bank",
+    "source_moveset": "doa-bass.json",
+    "assignment": "VAIN ABEL base = Bass Armstrong (DOA); doa-bass is the held Bass kit",
+    "moves_before": 60,
+    "moves_after": 63,
+    "added_inputs": [
+      "d/f+3",
+      "d+3",
+      "f+1"
+    ],
+    "bank_status": "source move list wired; source bank clips NOT in public repo (doa6-Bass (no verified stance; numbered clips unmapped)) — anim_ref rows keep source refs, stance/walk/light and gate-clean unchanged until bank lands"
   }
 }

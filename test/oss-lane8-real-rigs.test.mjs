@@ -51,6 +51,8 @@ for (const role of CORE) {
 assert.strictEqual(alisaMap.shoulderL, 'LeftShoulder', 'real alisa: shoulderL');
 assert.strictEqual(alisaMap.elbowL, 'LeftForeArm', 'real alisa: elbowL');
 assert.strictEqual(alisaMap.hipL, 'LeftUpLeg', 'real alisa: hipL');
+assert.strictEqual(alisaMap.chest, 'Spine2', 'real alisa: chest must be the Spine2 chest bone, not a pectoral (breast) bone, got ' + alisaMap.chest);
+checks++;
 assert.strictEqual(resolveRig(alisa), 't7-160', 'real alisa rig must resolve to t7-160, got ' + resolveRig(alisa));
 checks += 4;
 

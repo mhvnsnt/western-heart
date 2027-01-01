@@ -10,9 +10,15 @@
 
 export const FULL_ROSTER = [
   // ——— THE NINE SOULS ———
-  { id: 'rin', name: 'RIN', title: 'The Protagonist Soul', base: 'Jin Kazama', moveset: 'demonio', model: 'demonio-a1', tintStrength: 0.6,
-    colors: { suit: 0x1a3a6b, trim: 0x9fd8ff }, style: 'Karate', archetype: 'Balanced' },
-  { id: 'byou', name: 'BYOU', title: 'The Sick Soul', base: 'Wang Jinrei', moveset: 'demonio', model: null, modelPending: true, tintStrength: 0.6,
+  { id: 'rin', name: 'RIN', title: 'The Toll Is Due', base: 'Yoshimitsu', moveset: 'rin', model: 'rin-body', tintStrength: 0,
+    colors: { suit: 0xffffff, trim: 0x050505 }, style: 'Gate Toll / Equivalent Exchange', archetype: 'Trickster' },
+  // RIN (2026-12-22): owner Truth-silhouette model, NOT Jin (Jin belongs to Demonio).
+  // Best-fit base Yoshimitsu (yos): seated meditation stance, teleport, soul-drain toll,
+  // unorthodox trickster. Pack build from yos bank owed; see docs/RIN-TRUTH-MODEL-20261222.md.
+  // BYOU (2026-12-14): his own body is the owner's Tripo lizard spirit ('lizard warrior 3d model', Tripo b4aeb404),
+  // rigged 2026-11-29 and shipped only as release byou-model-20261129 (MANIFEST.md there); wired here. Moveset base
+  // Wang Jinrei (owner 2026-11-06) is his own byou.json, not Demonio's. Byou is the SOUL; Zui is his vessel.
+  { id: 'byou', name: 'BYOU', title: 'The Sick Soul', base: 'Wang Jinrei', moveset: 'byou', model: 'byou', tintStrength: 0,
     colors: { suit: 0x4a5a1a, trim: 0x8a9a3a }, style: 'Xingyiquan', archetype: 'Trickster' },
   { id: 'tou', name: 'TOU', title: 'The Fighting Soul', base: 'Paul Phoenix', moveset: 'heihachi', model: 'tou-body', tintStrength: 0.25,
     colors: { suit: 0x8a1a1a, trim: 0xcc4400 }, style: 'Power Karate', archetype: 'Power' },
@@ -109,6 +115,13 @@ export const FULL_ROSTER = [
   // ——— BONUS ROSTER ———
   { id: 'zui', name: 'ZUI', title: 'Drunken Master', base: 'Steve Fox', moveset: 'demonio', model: 'zui-attire1', tintStrength: 0.6,
     colors: { suit: 0x2a4a2a, trim: 0x6acc3a }, style: 'Boxing/Drunken', archetype: 'Tricky' },
+  // OKASHII GYOZA (owner 2026-12-22/23): Zui's old monk friend (NOT a drunken
+  // master), third-eye monk. Base/moves: Feng Wei (T7 fen stance+moves, T8
+  // frame in moveset). Model: owner Tripo source rigged 2026-12-23 roster lane.
+  { id: 'okashii-gyoza', name: 'OKASHII GYOZA', title: 'The Third-Eye Monk', base: 'Feng Wei', moveset: 'okashii-gyoza', model: 'okashii-gyoza', tintStrength: 0,
+    colors: { suit: 0xcc7722, trim: 0x7a2a1a }, style: 'God Fist / Kenpo', archetype: 'All-Rounder',
+    stats: { speed: 4.6, jump: 6.5, power: 1.15, defense: 1.1 },
+    ai: { aggression: 0.55, grabBias: 0.35, reaction: 0.6 } },
   { id: 'kinpo', name: 'KINPO', title: 'Splinter of SHA', base: 'Asuka', moveset: 'demonio', model: 'kinpo', tintStrength: 0.6,
     colors: { suit: 0xd44d8a, trim: 0xffd700 }, style: 'Traditional Martial Arts', archetype: 'Counter' },
   { id: 'waterfall', name: 'WATERFALL', title: "Grief of Nine", base: 'Josie', moveset: 'demonio', model: 'waterfall', tintStrength: 0.6,
@@ -148,14 +161,17 @@ export const FULL_ROSTER = [
     colors: { suit: 0x1a1a1a, trim: 0xff0000 }, style: 'Satsui no Hado', archetype: 'Shoto' },
   // CAPE JONES is the display name (owner 2026-10-23: "Start calling cyborg x as cape Jones
   // but leave cyborg x in the deep canon for him"). 'Cyborg X' stays as his deep-canon identity.
-  { id: 'cyborgx', name: 'CAPE JONES', title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
+  // Owner 2026-12-14: "get Cyborg X as an alias for Cape Jones and get the main name for Cape Jones
+  // to be Cape Jones ... we gotta know that Cape Jones and Cyborg X are the same person." One fighter,
+  // id cyborgx; getFighter() resolves every alias below to this entry (never a second fighter).
+  { id: 'cyborgx', name: 'CAPE JONES', aliases: ['CYBORG X', 'cape-jones', 'cyborg-x'], title: 'GYOU Splinter', base: 'Alisa', moveset: 'gunjack', model: 'cyborg-x', tintStrength: 0.6,
     // owner pt128u 2026-10-23: always the rig with the most bones -> cyborg-x.glb (160 joints incl. full
     // Mixamo-named core) over cape-jones.glb (49). Stance = CMU 13_17 boxing guard (CMU license, commercial-safe).
     stanceClip: 'assets/anim/oss/cyborgx/stance.glb',
     colors: { suit: 0xcccccc, trim: 0x00ffcc }, style: 'Robot Combat', archetype: 'Zoner' },
   { id: 'michiko', name: 'MICHIKO', title: 'Savate Queen', base: 'Katarina', moveset: 'demonio', model: 'michiko', tintStrength: 0.6,
     colors: { suit: 0x8a1a4a, trim: 0xff6b9d }, style: 'Savate', archetype: 'Rushdown' },
-  { id: 'star', name: 'STAR', title: 'KAI Splinter', base: 'Christie', moveset: 'xiaoyu', model: 'star', tintStrength: 0.25,
+  { id: 'star', name: 'STAR', title: 'KAI Splinter', base: 'Christie', moveset: 'xiaoyu' /* legacy loader field, same as King Tyrant; Star's own file (Christie's capoeira kit) and FIGHTER_BANK eddy win */, model: 'star', tintStrength: 0.25,
     colors: { suit: 0xffd700, trim: 0xff6b00 }, style: 'Capoeira', archetype: 'Rushdown' },
   { id: 'torch', name: 'TORCH', title: 'Fire Assassin', base: 'Anna', moveset: 'demonio', model: 'torch-tripo-a1', tintStrength: 0.6,
     // Main entry model = ATTIRE 1 'Valkyrie of Flame' (owner ladder rule
@@ -389,16 +405,16 @@ export const FULL_ROSTER = [
   { id: 'silvertongue', name: 'SILVERTONGUE', title: 'The Heiress Soul', base: 'Lili', moveset: 'silvertongue', model: 'silvertongue', tintStrength: 0.25,
     colors: { suit: 0xf0e8f0, trim: 0xc0a062 }, style: 'Acrobatic Elegance', archetype: 'Stylish' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Aaron Ruben — BF role "Technical Grappler / Ring General", T3 bank king, UR donor ur-char002. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-aaron-ruben', name: 'AARON RUBEN', title: 'Technical Grappler / Ring General', base: 'Technical Grappler / Ring General', moveset: 'bf-aaron-ruben', model: 'bf-aaron-ruben', tintStrength: 0.25,
+  { id: 'bf-aaron-ruben', name: 'AARON RUBEN', title: 'Technical Grappler / Ring General', base: 'Craig Marduk' /* owner approved 2026-12-27 lane B */, moveset: 'bf-aaron-ruben', model: 'bf-aaron-ruben', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Technical Grappler / Ring General', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Bannon — BF role "Protagonist / Power Wrestler", T3 bank king, UR donor ur-char042. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bannon', name: 'BANNON', title: 'Protagonist / Power Wrestler', base: 'Jeffry McWild (Virtua Fighter 5)', moveset: 'bannon', model: 'bf-bannon', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Protagonist / Power Wrestler', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Brutus — BF role "Unstoppable Juggernaut", T3 bank king, UR donor ur-char032. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-brutus', name: 'BRUTUS', title: 'Unstoppable Juggernaut', base: 'Juggernaut / Pure Power', moveset: 'bf-brutus', model: 'bf-brutus', tintStrength: 0.25,
+  { id: 'bf-brutus', name: 'BRUTUS', title: 'Unstoppable Juggernaut', base: 'Fahkumram' /* owner approved 2026-12-27; clip bank/stance UNMAPPED, not held */, moveset: 'bf-brutus', model: 'bf-brutus', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Unstoppable Juggernaut', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Cipher — BF role "Agile Disruptor / Speed Fighter", T3 bank xiaoyu, UR donor ur-char045. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-cipher', name: 'CIPHER', title: 'Agile Disruptor / Speed Fighter', base: 'Speed / Agility', moveset: 'bf-cipher', model: 'bf-cipher', tintStrength: 0.25,
+  { id: 'bf-cipher', name: 'CIPHER', title: 'Agile Disruptor / Speed Fighter', base: 'Leo Kliesen' /* owner approved 2026-12-27 lane C */, moveset: 'bf-cipher', model: 'bf-cipher', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Agile Disruptor / Speed Fighter', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Cody — BF role "Toxic Pawn / Former Manager", T3 bank jin, UR donor ur-char022. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-cody', name: 'CODY', title: 'Toxic Pawn / Former Manager', base: 'Brawler / Interference', moveset: 'bf-cody', model: 'bf-cody', tintStrength: 0.25,
@@ -407,7 +423,7 @@ export const FULL_ROSTER = [
   { id: 'bf-echo', name: 'ECHO', title: 'Psychological Threat / Aerial', base: 'Psychological / Aerial', moveset: 'bf-echo', model: 'bf-echo', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Psychological Threat / Aerial', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Edwin Kennedy — BF role "Corporate Mastermind / Power Broker", T3 bank heihachi, UR donor ur-char061. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-edwin-kennedy', name: 'EDWIN KENNEDY', title: 'Corporate Mastermind / Power Broker', base: 'Corporate Power / Calculated Brutality', moveset: 'bf-edwin-kennedy', model: 'bf-edwin-kennedy', tintStrength: 0.25,
+  { id: 'bf-edwin-kennedy', name: 'EDWIN KENNEDY', title: 'Corporate Mastermind / Power Broker', base: 'Kazuya Mishima' /* owner approved 2026-12-27 */, moveset: 'bf-edwin-kennedy', model: 'bf-edwin-kennedy', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Corporate Mastermind / Power Broker', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): El Toro de Oro — BF role "Luchador / Golden Bull", T3 bank king, UR donor ur-char030. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-el-toro-de-oro', name: 'EL TORO DE ORO', title: 'Luchador / Golden Bull', base: 'Luchador / Power', moveset: 'bf-el-toro-de-oro', model: 'bf-el-toro-de-oro', tintStrength: 0.25,
@@ -419,16 +435,16 @@ export const FULL_ROSTER = [
   { id: 'bf-hall-nighter', name: 'HALL NIGHTER', title: 'Powerhouse Enforcer', base: 'Power Brawler / Endurance', moveset: 'bf-hall-nighter', model: 'bf-hall-nighter', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Powerhouse Enforcer', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Hollow — BF role "Phantom / Psychological Warfare", T3 bank yoshimitsu, UR donor ur-char063. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-hollow', name: 'HOLLOW', title: 'Phantom / Psychological Warfare', base: 'Phantom / Psychological', moveset: 'bf-hollow', model: 'bf-hollow', tintStrength: 0.25,
+  { id: 'bf-hollow', name: 'HOLLOW', title: 'Phantom / Psychological Warfare', base: 'Unknown' /* owner approved 2026-12-27 */, moveset: 'bf-hollow', model: 'bf-hollow', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Phantom / Psychological Warfare', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Jager — BF role "Predator / Hunter", T3 bank bryan, UR donor ur-char044. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-jager', name: 'JAGER', title: 'Predator / Hunter', base: 'Predator / Hunter', moveset: 'bf-jager', model: 'bf-jager', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Predator / Hunter', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Kobra — BF role "Street Fighter / Chaos Agent", T3 bank bryan, UR donor ur-char043. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-kobra', name: 'KOBRA', title: 'Street Fighter / Chaos Agent', base: 'Street Fighter / Chaos', moveset: 'bf-kobra', model: 'bf-kobra', tintStrength: 0.25,
+  { id: 'bf-kobra', name: 'KOBRA', title: 'Street Fighter / Chaos Agent', base: 'Bruce Irvin' /* owner approved 2026-12-27 lane B */, moveset: 'bf-kobra', model: 'bf-kobra', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Street Fighter / Chaos Agent', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Maime — BF role "Technical Striker", T3 bank jin, UR donor ur-char020. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-maime', name: 'MAIME', title: 'Technical Striker', base: 'Technical Striking / Speed', moveset: 'bf-maime', model: 'bf-maime', tintStrength: 0.25,
+  { id: 'bf-maime', name: 'MAIME', title: 'Technical Striker', base: 'Lidia Sobieska' /* owner approved 2026-12-27 lane B */, moveset: 'bf-maime', model: 'bf-maime', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Technical Striker', archetype: 'Balanced' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Master Sensei — BF role "Martial Arts Master / Discipline Incarnate", T3 bank heihachi, UR donor ur-char016. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-master-sensei', name: 'MASTER SENSEI', title: 'Martial Arts Master / Discipline Incarnate', base: 'Martial Arts Master / Precision', moveset: 'bf-master-sensei', model: 'bf-master-sensei', tintStrength: 0.25,
@@ -446,29 +462,37 @@ export const FULL_ROSTER = [
   { id: 'bf-static', name: 'STATIC', title: 'Electric Striker / Speed Brawler', base: 'Electric Striker / Speed Brawler', moveset: 'bf-static', model: 'bf-static', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Electric Striker / Speed Brawler', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Stick-Up — BF role "Agile Disruptor / Speed Fighter", T3 bank xiaoyu, UR donor ur-char059. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-stick-up', name: 'STICK-UP', title: 'Agile Disruptor / Speed Fighter', base: 'Speed / Agility', moveset: 'bf-stick-up', model: 'bf-stick-up', tintStrength: 0.25,
+  { id: 'bf-stick-up', name: 'STICK-UP', title: 'Agile Disruptor / Speed Fighter', base: 'Forest Law' /* owner approved 2026-12-27 lane C */, moveset: 'bf-stick-up', model: 'bf-stick-up', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Agile Disruptor / Speed Fighter', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Tarzanian Devil — BF role "Wildman Luchador / Hardcore High Flyer", T3 bank yoshimitsu, UR donor ur-char041. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-tarzanian-devil', name: 'TARZANIAN DEVIL', title: 'Wildman Luchador / Hardcore High Flyer', base: 'Lucha libre / hardcore hybrid', moveset: 'bf-tarzanian-devil', model: 'bf-tarzanian-devil', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Wildman Luchador / Hardcore High Flyer', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Titan — BF role "Colossus / Immovable Object", T3 bank king, UR donor ur-char001. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-titan', name: 'TITAN', title: 'Colossus / Immovable Object', base: 'Colossus / Immovable', moveset: 'bf-titan', model: 'bf-titan', tintStrength: 0.25,
+  { id: 'bf-titan', name: 'TITAN', title: 'Colossus / Immovable Object', base: 'Jinpachi Mishima' /* owner approved 2026-12-27 */, moveset: 'bf-titan', model: 'bf-titan', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Colossus / Immovable Object', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Triple XXX — BF role "Showman / High-Flying Entertainer", T3 bank yoshimitsu, UR donor ur-char062. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Showman / High-Flying', moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
+  { id: 'bf-triple-xxx', name: 'TRIPLE XXX', title: 'Showman / High-Flying Entertainer', base: 'Claudio Serafino' /* owner approved 2026-12-27 lane C */, moveset: 'bf-triple-xxx', model: 'bf-triple-xxx', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Showman / High-Flying Entertainer', archetype: 'Tricky' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Tyneshia — BF role "Street Queen / Technical Brawler", T3 bank jin, UR donor ur-char057. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-tyneshia', name: 'TYNESHIA', title: 'Street Queen / Technical Brawler', base: 'Street Queen / Technical Brawler', moveset: 'bf-tyneshia', model: 'bf-tyneshia', tintStrength: 0.25,
+  { id: 'bf-tyneshia', name: 'TYNESHIA', title: 'Street Queen / Technical Brawler', base: 'Michelle Chang' /* owner approved 2026-12-27 lane B */, moveset: 'bf-tyneshia', model: 'bf-tyneshia', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Street Queen / Technical Brawler', archetype: 'Balanced' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Viper — BF role "Assassin / Strike Specialist", T3 bank bryan, UR donor ur-char021. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
-  { id: 'bf-viper', name: 'VIPER', title: 'Assassin / Strike Specialist', base: 'Assassin / Precision Striker', moveset: 'bf-viper', model: 'bf-viper', tintStrength: 0.25,
+  { id: 'bf-viper', name: 'VIPER', title: 'Assassin / Strike Specialist', base: 'Kazumi Mishima' /* owner approved 2026-12-27 lane C; Skull sole Bryan */, moveset: 'bf-viper', model: 'bf-viper', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Assassin / Strike Specialist', archetype: 'Power' },
   // BRUTAL FIST (2026-11-08, PR brutal-fist-pullin): Wreck Patterson — BF role "Wrecking Machine / Demolition Expert", T3 bank king, UR donor ur-char031. Colors are neutral placeholders (BF roster carries none) — Jay's picks owed.
   { id: 'bf-wreck-patterson', name: 'WRECK PATTERSON', title: 'Wrecking Machine / Demolition Expert', base: 'Wrecking Machine / Demolition', moveset: 'bf-wreck-patterson', model: 'bf-wreck-patterson', tintStrength: 0.25,
     colors: { suit: 0x1a1a22, trim: 0x5a2a8a }, style: 'Wrecking Machine / Demolition Expert', archetype: 'Power' },
-  // MADELYN (2026-11-09, owner order): wired bare — name + model only.
-  // Her canon is the owner's to write later; nothing invented here.
-  { id: 'madelyn', name: 'MADELYN', model: 'madelyn' },
+  // MADELYN (2026-11-09 wired bare; reclassified 2026-12-22, owner:
+  // "Madeline/Madelyn probably not on roster/fighter list/moveset;
+  // likely test character rig for morphs/bones/joints/keys").
+  // Evidence: sole entry with no base/moveset/title/colors/style/
+  // archetype, no moveset file or index entry, 170-joint deform-only
+  // rig with 153 morph targets (92 body + 61 face, assets.js) vs
+  // ~49-79 bones for fighters, absent from ROSTER.md/CANON.md.
+  // Kept as the morph/bone/joint/key test-rig reference, material
+  // intact; excluded from moveset/dynamic-clean denominators;
+  // selectable 84/84 unchanged (board item 7, owner Dec 22).
+  { id: 'madelyn', name: 'MADELYN', model: 'madelyn', testRig: true },
 ];
 
 /* Unknown / missing id -> a MODEL PENDING soul (no body, kept out of fights),
@@ -478,8 +502,19 @@ export function modelPendingFighter(id) {
     base: null, moveset: null, model: null, modelPending: true, tintStrength: 0,
     colors: { suit: 0x555555, trim: 0x999999 }, style: '', archetype: '' };
 }
+const nameKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/* Any spelling of a fighter's id, display name or alias (e.g. 'cape-jones', 'CYBORG X') -> that fighter's
+   roster entry, so one person never becomes two fighters. Exact id match wins. */
+export function resolveFighterId(idOrName) {
+  if (FULL_ROSTER.some(f => f.id === idOrName)) return idOrName;
+  const k = nameKey(idOrName);
+  if (!k) return null;
+  const hit = FULL_ROSTER.find(f => nameKey(f.id) === k || nameKey(f.name) === k || (f.aliases || []).some(a => nameKey(a) === k));
+  return hit ? hit.id : null;
+}
 export function getFighter(id) {
-  return FULL_ROSTER.find(f => f.id === id) || modelPendingFighter(id);
+  const rid = resolveFighterId(id);
+  return (rid && FULL_ROSTER.find(f => f.id === rid)) || modelPendingFighter(id);
 }
 
 /* Tier membership (dedup 2026-10-22): explicit id lists, not positional

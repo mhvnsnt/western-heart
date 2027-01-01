@@ -27,8 +27,12 @@
    DOM and the Game.
    ============================================================ */
 import { getRules } from './rules.js';
+import { announcer } from './announcer.js';
 
 import { playCutscene, EM_CUTSCENES } from './cutscenes.js';
+import { matchTypeOpts } from './match-rules.js';
+import { sanitizeCageWeapons } from './cage-weapon-select.js';
+import { openingPlanForMode } from './tekken-presentation.js';
 
 /* God Within mode (branch godwithin/wiring-20261126, owner order
    2026-11-26): the Devil Within / Urban Reign / Def Jam / Sato
@@ -294,6 +298,8 @@ export const MODE_LIST = [
     desc: 'Climb the 6-fight ladder. One life. Diablo waits near the top.' },
   { key: 'versus',    name: 'VERSUS',              origin: 'tekken', debut: 'Tekken',
     desc: 'Two players, best of 3. No reincarnation.' },
+  { key: 'wrestling', name: 'WRESTLING',           origin: 'wh', canon: 'Owner item 4 (2026-12-21)',
+    desc: 'One fall. Pin 1-2-3, submission, rope break, ring-out 10-count. Cover them or lock them up.' },
   { key: 'story',     name: 'STORY',               origin: 'wh', canon: 'CANON.md §5 The Trial',
     desc: 'Walk the Trial. Death is not the end — it is reincarnation.' },
   { key: 'godwithin', name: 'GOD WITHIN',          origin: 'wh', canon: 'CANON.md §5 The Trial + §1 The Two Laws of Death',
@@ -435,7 +441,17 @@ export class ModeController {
     this.game = deps.game;
     this.ui = deps.ui;
     this.show = deps.show;
-    this.startFight = deps.startFight;
+    // Every mode fight carries the Opening universal timing/camera
+    // lock plan (tekken-presentation.js) unless the caller already
+    // attached a richer plan (opening stack PR #2176). Pure data;
+    // voice owed, never TTS, no bespoke claim made here.
+    this.startFight = (p1, p2, opts = {}) => {
+      if (opts && typeof opts === 'object' && !opts.opening) {
+        const foeId = p2 || (opts.enemyChar && opts.enemyChar.id) || null;
+        opts.opening = openingPlanForMode(opts.mode || this.mode, p1, foeId);
+      }
+      return deps.startFight(p1, p2, opts);
+    };
     this.roster = deps.roster;
     this.getChar = deps.getChar;
     this.audio = deps.audio;
@@ -456,6 +472,11 @@ export class ModeController {
     this.treasure = null;      // { wave, fighterId, chests } — Lane 3, Gap 13
     this._teamTray = null;
     this._teamPending = [];
+    this._lastTeamDraft = null; this._teamElim = null;
+    this._arcadeFoe = null; this._survivalFoe = null; this._treasureFoe = null;
+    this._timeAttackFoe = null; this._teamFoe = null; this._qombatOpts = null;
+    this._surgeFoe = null; this._surgePlayer = null;
+    this._traderFoe = null; this._traderOpts = null;
     this._el = (id) => document.getElementById(id);
     // Piece 1 Break 3/4 gate (TEKKEN-TEARDOWN-SPEC.md §9 D3): never field
     // a foe that cannot animate. The bank resolver is fighter.js
@@ -496,12 +517,15 @@ export class ModeController {
 
   /* ---------- mode entry (called from menu buttons) ---------- */
   clearState() {
+    if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; }
+    if (this._continueTick) { clearInterval(this._continueTick); this._continueTick = null; }
     if (this.timeattack && this.timeattack._watch) { clearInterval(this.timeattack._watch); }
     this.mode = null;
     this.vsStep = 0; this.vsP1 = null; this._lastVersus = null;
     this.arcade = null; this.story = null; this.training = null;
     this.fightlab = null;
     this.survival = null; this.timeattack = null; this.team = null;
+    this._lastWrestling = null;
     this.qombat = null; this.surge = null; this.trader = null; this.treasure = null;
     this._teamPending = [];
     if (this._teamTray) { this._teamTray.remove(); this._teamTray = null; }
@@ -522,6 +546,8 @@ export class ModeController {
     if (!hint) return;
     if (mode === 'versus') {
       hint.textContent = 'VERSUS — no reincarnation. Player 1: choose your soul.';
+    } else if (mode === 'wrestling') {
+      hint.textContent = 'WRESTLING — one fall: pin, submission, rope break, ring-out 10-count. Player 1: choose your soul.';
     } else if (mode === 'arcade') {
       hint.textContent = 'ARCADE — climb the 6-fight ladder. One life. Diablo waits at the top… almost.';
     } else if (mode === 'story') {
@@ -581,6 +607,23 @@ export class ModeController {
       const p1 = this.vsP1, p2 = selectedId;
       this.vsStep = 0; this.vsP1 = null;
       this._beginVersus(p1, p2);
+      return true;
+    }
+    if (this.mode === 'wrestling' && this.vsStep === 0) {
+      this.vsP1 = selectedId;
+      this.vsStep = 1;
+      document.querySelectorAll('.char-card').forEach((x) => x.classList.remove('selected'));
+      const confirmBtn = this._el('confirm-fighter');
+      if (confirmBtn) confirmBtn.disabled = true;
+      const hint = this._el('select-hint');
+      if (hint) hint.textContent = 'WRESTLING — Player 2: choose your soul.';
+      this.audio && this.audio.uiClick && this.audio.uiClick();
+      return false; // flow continues; main.js must clear its selectedChar
+    }
+    if (this.mode === 'wrestling') {
+      const p1 = this.vsP1, p2 = selectedId;
+      this.vsStep = 0; this.vsP1 = null;
+      this._beginWrestling(p1, p2);
       return true;
     }
     if (this.mode === 'arcade') {
@@ -678,13 +721,21 @@ export class ModeController {
     const r = getRules();
     this._lastVersus = [p1id, p2id];
     this._badge(`VERSUS · ${p1.name} VS ${p2.name}`);
-    this.game.onMatchEnd = (won) => this._versusEnd(won);
+    this.game.onMatchEnd = (won, result) => this._versusEnd(won, result);
+    // Versus-setup MATCH TYPE actually reaches the fight: pin /
+    // submission / wrestling / cage / falls-anywhere switch the
+    // finish layer on (match-rules.js); default stays pure Tekken.
     const opts = {
       mode: 'versus',
       roundsToWin: r.roundsVs,
       roundTime: r.roundTime,
       guardDamage: r.guardDamage,
+      ...matchTypeOpts(r.matchType),
+      // Cage split picked in VERSUS SETUP / arena select: selected
+      // weapons inside, rest outside to bring in (game.js field).
+      cageWeapons: sanitizeCageWeapons(r.cageWeapons),
     };
+    if (opts.stage) opts.skipStage = true; // cage forces its arena
     if (r.stageMode === 'random') {
       const pool = (window.__stages || []).map((s) => s.id).filter(Boolean);
       if (pool.length) {
@@ -714,7 +765,12 @@ export class ModeController {
     if (!st || st.vsMode !== 'team' || !st.vsTeamsDone) return null;
     return st.vsTeamsDone;
   }
-  _beginTeamVersus(draft) {
+  _beginTeamVersus(draft, rematchStage = null) {
+    // REMATCH (2026-12-21): a rematch replays the same arena straight into
+    // the intro — startFightViaStage would otherwise park versus mode on
+    // the arena-select screen (mode 'versus' without skipStage), so the
+    // rematch intro never plays until the player re-picks an arena.
+    const stageOpts = rematchStage ? { stage: rematchStage, skipStage: true } : {};
     const { p1, p2, size } = draft;
     if (size === 2) {
       // TTT2 tag: 2v2 with tag mechanics.
@@ -722,47 +778,87 @@ export class ModeController {
       this._lastTeamDraft = draft;
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TAG BATTLE · ${n1 ? n1.name : p1[0]} & ${this.getChar(p1[1]).name} VS ${n2 ? n2.name : p2[0]} & ${this.getChar(p2[1]).name}`);
-      this.game.onMatchEnd = (won) => this._versusEnd(won);
-      this.startFight(p1[0], p2[0], { mode: 'versus', tagTeams: { p1, p2 } });
+      this.game.onMatchEnd = (won, result) => this._versusEnd(won, result);
+      this.startFight(p1[0], p2[0], { mode: 'versus', tagTeams: { p1, p2 }, ...stageOpts });
     } else {
       // TTT2 Team Battle elimination: 3-8 per team, KO → next steps in.
       this._lastTeamDraft = draft;
       this._teamElim = { p1: [...p1], p2: [...p2], idx1: 0, idx2: 0 };
       const n1 = this.getChar(p1[0]), n2 = this.getChar(p2[0]);
       this._badge(`TEAM BATTLE ${size}v${size} · ${n1.name} VS ${n2.name}`);
-      this.game.onMatchEnd = (won) => this._teamElimEnd(won);
-      this.startFight(p1[0], p2[0], { mode: 'versus', hpCarry: null });
+      this.game.onMatchEnd = (won, result) => this._teamElimEnd(won, result);
+      this.startFight(p1[0], p2[0], { mode: 'versus', hpCarry: null, ...stageOpts });
     }
   }
-  _teamElimEnd(playerWon) {
+  _teamElimEnd(playerWon, result) {
     const e = this._teamElim;
-    if (!e) return this._versusEnd(playerWon);
+    if (!e) return this._versusEnd(playerWon, result);
     // Advance the loser's index; winner stays (TTT2 elimination).
-    if (playerWon) e.idx2++; else e.idx1++;
+    // A draw eliminates BOTH fighters (neither stays on).
+    if (result === 'draw') { e.idx1++; e.idx2++; }
+    else if (playerWon) e.idx2++; else e.idx1++;
     const p1left = e.idx1 < e.p1.length, p2left = e.idx2 < e.p2.length;
     if (!p1left || !p2left) {
       this._teamElim = null;
+      if (!p1left && !p2left) return this._versusEnd(false, 'draw');
       return this._versusEnd(p1left && !p2left);
     }
     const n1 = this.getChar(e.p1[e.idx1]), n2 = this.getChar(e.p2[e.idx2]);
     this._badge(`TEAM BATTLE · ${n1.name} VS ${n2.name}`);
-    this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus' });
+    // Next fighter steps in at the SAME arena — no arena re-pick mid-battle.
+    this.startFight(e.p1[e.idx1], e.p2[e.idx2], { mode: 'versus', stage: this.game._stageId, skipStage: true });
   }
-  _versusEnd(playerWon) {
+  /* ---------- WRESTLING: real menu entry, wrestling rules ----------
+     One fall (roundsToWin 1): pin 1-2-3 / kick-out, submission /
+     tap-out, rope break, cover/lock poses and the ring-out
+     10-count all run under game.js wrestling rules
+     (opts.wrestling). Stage select rides the versus route in
+     main.js startFightViaStage. Rematch replays the same pair
+     in the same arena. A double count-out is a draw: it counts
+     in wrestlingWL.d, never as a loss (lane B DRAW rule). */
+  _beginWrestling(p1id, p2id, resume = null) {
+    const p1 = this.getChar(p1id), p2 = this.getChar(p2id);
+    if (!p1 || !p2) return;
+    this._lastWrestling = [p1id, p2id];
+    this._badge(`WRESTLING · ${p1.name} VS ${p2.name}`);
+    this.game.onMatchEnd = (won, result) => this._wrestlingEnd(won, result);
+    const opts = { mode: 'wrestling', wrestling: true, roundsToWin: 1,
+      cageWeapons: sanitizeCageWeapons(getRules().cageWeapons) };
+    if (resume && resume.stage) { opts.stage = resume.stage; opts.skipStage = true; }
+    this.startFight(p1id, p2id, opts);
+  }
+  _wrestlingEnd(playerWon, result) {
+    this.game.onMatchEnd = null;
+    const wl = whGetRecords().wrestlingWL || { w: 0, l: 0 };
+    if (result === 'draw') wl.d = (wl.d || 0) + 1;
+    else if (playerWon) wl.w++; else wl.l++;
+    whSetRecord('wrestlingWL', wl);
+    this.ui.matchOver(playerWon, result); // classic result screen: REMATCH / MENU
+  }
+  _versusEnd(playerWon, result) {
     this.game.onMatchEnd = null;
     // Lane 3 UI gaps (Gap 15): versus W-L record feeds the VS screen.
+    // A draw is neither: it counts in wl.d, never as a loss (lane B).
     const wl = whGetRecords().versusWL || { w: 0, l: 0 };
-    if (playerWon) wl.w++; else wl.l++;
+    if (result === 'draw') wl.d = (wl.d || 0) + 1;
+    else if (playerWon) wl.w++; else wl.l++;
     whSetRecord('versusWL', wl);
-    this.ui.matchOver(playerWon); // classic result screen: REMATCH / MENU
+    this.ui.matchOver(playerWon, result); // classic result screen: REMATCH / MENU
   }
   rematch() {
     // Re-run the current mode's fight setup.
     // TTT2: rematch a team battle with the same draft.
     if (this.mode === 'versus' && this._lastTeamDraft) {
-      this._beginTeamVersus(this._lastTeamDraft);
+      this._beginTeamVersus(this._lastTeamDraft, this.game._stageId || null);
+    } else if (this.mode === 'wrestling' && this._lastWrestling) {
+      const stage = this.game._stageId || null;
+      this._beginWrestling(this._lastWrestling[0], this._lastWrestling[1], stage ? { stage } : null);
     } else if (this.mode === 'versus' && this._lastVersus) {
-      this._beginVersus(this._lastVersus[0], this._lastVersus[1]);
+      // Same fighters, same arena, straight to the rematch intro (Tekken
+      // rematch rule). Without the stage, _beginVersus routes through
+      // arena select and the intro never plays on its own.
+      const stage = this.game._stageId || null;
+      this._beginVersus(this._lastVersus[0], this._lastVersus[1], stage ? { stage } : null);
     } else if (this.mode === 'arcade' && this.arcade) {
       this._arcadeFight();
     } else if (this.mode === 'story' && this.story) {
@@ -771,6 +867,21 @@ export class ModeController {
       this._beginTraining(this.training.fighterId);
     } else if (this.mode === 'treasure' && this.treasure) {
       this._treasureFight();
+    } else if (this.mode === 'survival' && this.survival) {
+      this._survivalFight();
+    } else if (this.mode === 'timeattack' && this.timeattack) {
+      this.timeattack.fightStart = 0; // clock re-arms on 'fight'
+      this._timeAttackFight();
+    } else if (this.mode === 'team' && this.team) {
+      this._teamFight();
+    } else if (this.mode === 'qombat' && this.qombat) {
+      this._qombatFight();
+    } else if (this.mode === 'surge' && this.surge) {
+      this._surgeFight();
+    } else if (this.mode === 'trader' && this.trader) {
+      this._traderFight();
+    } else if (this.mode === 'fightlab' && this.fightlab) {
+      this._beginFightLab(this.fightlab.fighterId);
     } else if (this.mode === 'heartmind' && window.__heartmind) {
       // Heart and Mind Inside: restart the descent (worker 20, 2026-10-22).
       window.__heartmind.rematch();
@@ -796,25 +907,61 @@ export class ModeController {
     const foeEntry = { ...foe, ai: scaledAi(foe, rung.diff) };
     this._badge(`ARCADE · FIGHT ${rung.n}/6 · ${foeName}`);
     this.ui.hudNote(`FIGHT ${rung.n} — ${foeName}`);
-    this.game.onMatchEnd = (won) => this._arcadeEnd(won);
+    this.game.onMatchEnd = (won, result) => this._arcadeEnd(won, result);
     this._arcadeFoe = foeEntry;
     this.startFight(this.arcade.fighterId, null, { mode: 'arcade', enemyChar: foeEntry });
   }
   _arcadeFight() { // rematch current rung
     const rung = ARCADE_LADDER[this.arcade.idx];
     this._badge(`ARCADE · FIGHT ${rung.n}/6`);
-    this.game.onMatchEnd = (won) => this._arcadeEnd(won);
+    this.game.onMatchEnd = (won, result) => this._arcadeEnd(won, result);
     this.startFight(this.arcade.fighterId, null, { mode: 'arcade', enemyChar: this._arcadeFoe });
   }
-  _arcadeEnd(won) {
+  _arcadeEnd(won, result) {
     if (won) {
       this.arcade.wins++;
       this.arcade.idx++;
       this._arcadeNext();
     } else {
-      this._modeWin(false, 'GAME OVER', 'The ladder stands. The shrine is silent. Climb again.',
-        [{ label: 'RETRY LADDER', fn: () => { this.arcade.idx = 0; this.arcade.wins = 0; this._arcadeNext(); } }]);
+      // A draw does not clear the rung: same CONTINUE? offer as a loss,
+      // named as a draw on the continue screen (lane B).
+      this._arcadeContinue(result === 'draw');
     }
+  }
+  /* CONTINUE? (classic ladder rule): losing a rung offers a continue at
+     the SAME rung against the 10-count (owner continue + continue-count
+     clips); letting it run out, or giving up, is GAME OVER. */
+  _arcadeContinue(wasDraw = false) {
+    const rung = ARCADE_LADDER[this.arcade.idx];
+    try {
+      announcer.trigger('continue');
+      announcer.trigger('continue-count', { delayMs: 2400 });
+    } catch (e) {}
+    const clearTimer = () => {
+      if (this._continueTimer) { clearTimeout(this._continueTimer); this._continueTimer = null; }
+      if (this._continueTick) { clearInterval(this._continueTick); this._continueTick = null; }
+    };
+    clearTimer();
+    // Visible countdown (lane B): the 12 s count was announcer-only;
+    // the screen now shows the seconds left, ticking to GAME OVER.
+    const COUNT_SEC = 12;
+    const baseSub = `${wasDraw ? 'DRAW — the rung is not cleared. ' : ''}The ladder stands at fight ${rung ? rung.n : '?'}/6. Continue before the count ends, or the shrine closes.`;
+    let left = COUNT_SEC;
+    this._continueTimer = setTimeout(() => { clearTimer(); this._arcadeGameOver(); }, COUNT_SEC * 1000);
+    this._modeWin(false, 'CONTINUE?', `${baseSub} ${left}`, [
+        { label: 'CONTINUE', fn: () => { clearTimer(); this._arcadeFight(); } },
+        { label: 'GIVE UP', fn: () => { clearTimer(); this._arcadeGameOver(); } },
+      ]);
+    this._continueTick = setInterval(() => {
+      left--;
+      const sub = this._el('modewin-sub');
+      if (sub && left >= 0) sub.textContent = `${baseSub} ${left}`;
+      if (left <= 0) { clearInterval(this._continueTick); this._continueTick = null; }
+    }, 1000);
+  }
+  _arcadeGameOver() {
+    this._modeWin(false, 'GAME OVER', 'The ladder stands. The shrine is silent. Climb again.',
+      [{ label: 'RETRY LADDER', fn: () => { this.arcade.idx = 0; this.arcade.wins = 0; this._arcadeNext(); } }]);
   }
   _arcadeClear() {
     // Story endings layer BESIDE win taunts — the taunt already played in-fight.
@@ -1622,6 +1769,7 @@ export class ModeController {
     this.game.onMatchEnd = (won) => this._teamEnd(won);
     const opts = { mode: 'team', roundsToWin: 1, enemyChar: foeEntry };
     if (t.pHp != null) opts.hpCarry = t.pHp;
+    if (t.cHp != null) opts.hpCarryP2 = t.cHp; // CPU winner stays hurt too
     this.startFight(pId, null, opts);
   }
   _teamEnd(playerWon) {
@@ -1836,6 +1984,13 @@ export class ModeController {
   }
   _modeWin(won, title, sub, extraButtons) {
     this.game.onMatchEnd = null;
+    // To-record slots (silent until owner records, never fake voice):
+    // champion for mode clears, game-over for run-ending losses.
+    // CONTINUE? keeps its own recorded continue/count clips instead.
+    try {
+      if (won) announcer.trigger('champion');
+      else if (title !== 'CONTINUE?') announcer.trigger('game-over');
+    } catch (e) {}
     this._el('modewin-title').textContent = title;
     this._el('modewin-title').className = won ? 'win' : 'lose';
     this._el('modewin-sub').textContent = sub;

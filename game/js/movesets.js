@@ -27,6 +27,7 @@
 
 // All fighter ids with a wired moveset file (36 playable + 9 staged for lane 2)
 import { installAddedMoves } from './full-movelist.js';
+import { fillFighterRows, countStates, receiverPairing, reactionClass, propertyFlags, crushClass } from './t8-universal-transfer.js';
 export const MOVESET_IDS = [
   'pantera', 'demonio', 'phantom', 'diablo', 'skull', 'samura1', 'sakura',
   'rin', 'byou', 'tou', 'sha', 'kai', 'jin_soul', 'retsu', 'zen', 'gyou',
@@ -172,7 +173,17 @@ const _g = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'un
    SOURCE-MERGE-2026-10-21.md) total ~30 MB; boot loads only assets/movesets/index.json
    (id -> display, base, t3_source, anim_bank, counts) and a fight loads its own fighters
    through ensureMovesets() before the Fighter objects are built. */
-export async function loadFighterMovesets() {
+/* REMATCH LOAD (2026-12-21 lane B): memoized like loadRealMovesets —
+   the index + input tables load once per page, not once per fight.
+   A load that got no index clears the memo so the next fight retries. */
+let _fighterMovesetsP = null;
+export function loadFighterMovesets() {
+  if (!_fighterMovesetsP) {
+    _fighterMovesetsP = _loadFighterMovesets().then((ok) => { if (!ok) _fighterMovesetsP = null; });
+  }
+  return _fighterMovesetsP;
+}
+async function _loadFighterMovesets() {
   _g.WH_MOVESETS = _g.WH_MOVESETS || {};
   try {
     const t = await fetch(MS_BASE + 't3_input_tables.json');
@@ -185,12 +196,19 @@ export async function loadFighterMovesets() {
   } catch (e) {
     console.warn('[WH] Could not load moveset index:', e);
   }
+  return !!_index;
 }
 
 function _fetchOne(id) {
   if (!id) return Promise.resolve(null);
   if (_movesets[id]) return Promise.resolve(_movesets[id]);
-  if (_index && _index.fighters && !_index.fighters[id]) return Promise.resolve(null);
+  if (_index && _index.fighters && !_index.fighters[id]) {
+    // Not silent: a fighter refused here fights with no moves at all (2026-12-14, 26 roster
+    // fighters). test/moveset-index-sync.test.mjs keeps the index in step with the files.
+    console.warn(`[WH] moveset ${id} is not in movesets/index.json, so it has no moves ` +
+      '(rebuild: python3 tools/moveset-merge/merge_sources.py --index-only)');
+    return Promise.resolve(null);
+  }
   if (!_loading[id]) {
     _loading[id] = fetch(`${MS_BASE}${id}.json`)
       .then(r => (r.ok ? r.json() : null))
@@ -265,9 +283,56 @@ export function getMovesetInfo(fighterId) {
 }
 
 /** Register a moveset object directly (fetch path + Node test harness). */
+/* UNIVERSAL T8 TRANSFER RUNTIME WIRING (Dec 31, owner: not one-move pieces,
+   get it wired 100% in the game — Muse Fringe). Every fighter moveset, at
+   registration (the one door every fight/editor load passes through), runs
+   the universal pipeline over EVERY row: exact held clip stays exact;
+   missing/broken rows borrow a labelled GENERIC-INTERIM same-fighter donor
+   (anim_ref filled so preview/runtime consumers play a real clip, never a
+   freeze/T-pose); no-donor rows stay missing WITH a named reason. Receiver
+   pairing + reaction/property/crush classes attach per row. Counts land on
+   data._universal and window.__WH_UNIVERSAL for proof capture. Exact count
+   never inflates: t8: frame-only refs are broken, never exact. */
+export function applyUniversalTransfer(fighterId, data) {
+  if (!data || !data.moves || data._universal) return data && data._universal;
+  const rows = Object.entries(data.moves).map(([key, mv]) => ({ key, ...(mv || {}) }));
+  const filled = fillFighterRows(rows, { proxy: !!data.proxy, stub: !!data.stub });
+  for (const f of filled) {
+    const mv = data.moves[f.row.key]; if (!mv) continue;
+    const frame = { hit: mv.on_hit, ch: mv.on_ch, hitLevel: mv.hit_level, tags: mv.tags || mv.properties || [], throw: mv.move_class === 'throw' };
+    mv.universal = {
+      state: f.after, clip: f.donor || f.clip || null, donorKey: f.donorKey || null,
+      label: f.label || null, reason: f.reason || null,
+      reaction: reactionClass(frame), receiver: receiverPairing(frame),
+      properties: propertyFlags(frame.tags), crush: crushClass(frame.tags),
+    };
+    if (f.after === 'generic' && f.donor && (!mv.anim_ref || /^(t8|wh):/.test(mv.anim_ref))) {
+      mv.universal.canonRef = mv.anim_ref || null; // placeholder preserved, donor plays
+      mv.anim_ref = f.donor;
+    }
+    // Runtime clip binding is anim_t3 {bank,row} / t3_row (fighter.js
+    // getRealMove), not anim_ref: a generic row with no playable bank row
+    // copies its same-fighter donor's, labelled, so the donor actually
+    // plays in a fight instead of only existing in the registry.
+    if (f.after === 'generic' && f.donorKey && !mv.anim_t3 && mv.t3_row == null) {
+      const donor = data.moves[f.donorKey];
+      if (donor && donor.anim_t3) { mv.anim_t3 = donor.anim_t3; mv.universal.donorAnimT3 = donor.anim_t3; }
+      else if (donor && donor.t3_row != null) { mv.t3_row = donor.t3_row; mv.t3_source = mv.t3_source || donor.t3_source || data.t3_source; mv.universal.donorT3Row = donor.t3_row; }
+    }
+  }
+  const counts = countStates(filled);
+  data._universal = { fighter: fighterId, ...counts };
+  try {
+    _g.__WH_UNIVERSAL = _g.__WH_UNIVERSAL || {};
+    _g.__WH_UNIVERSAL[fighterId] = data._universal;
+  } catch (e) { /* headless */ }
+  return data._universal;
+}
+
 export function registerMoveset(fighterId, data) {
   installAddedMoves(fighterId, data); // pt217u: EMWH additions (additive, never overwrites a slot)
   _prepare(data);
+  applyUniversalTransfer(fighterId, data); // after _prepare: stance-entry rows it adds are covered too
   _movesets[fighterId] = data;
   _g.WH_MOVESETS = _g.WH_MOVESETS || {};
   _g.WH_MOVESETS[fighterId] = data; // full per-fighter moveset wins over the legacy aggregate

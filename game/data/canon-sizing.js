@@ -37,11 +37,11 @@ export const CANON_SIZING = {
    (T8 where T7/T8 differ, per lab/game/data/characters/heights.json), with the
    Western Heart canon cue noted. Each switches to apply:true in its own proof PR. */
 const BASE = {
-  rin: ['Jin Kazama', 180], byou: ['Lei Wulong', 176], tou: ['Paul Phoenix', 187], sha: ['Xiaoyu', 159],
-  kai: ['Eddy Gordo', 188], retsu: ['Bryan Fury', 186], zen: ['Heihachi', 179], gyou: ['Hwoarang', 181],
+  rin: ['Jin Kazama', 180], byou: ['Wang Jinrei', 176, 1, 'base Wang Jinrei (owner 2026-11-06; was mislabeled Lei Wulong). 176 cm is still the old Lei figure: no Wang profile height in the repo'], tou: ['Paul Phoenix', 187], sha: ['Xiaoyu', 159],
+  kai: ['Eddy Gordo', 188], retsu: ['Bryan Fury', 186], zen: ['Dural', 179, 1, 'base Dural (owner 2026-10-24: NOT Heihachi). 179 cm is still the old Heihachi figure: no Dural height in the repo'], gyou: ['Paul Phoenix', 187, 1, 'base Paul Phoenix (owner 2026-11-10: "Gyou isn\'t supposed to have hwoarang guard")'],
   pantera: ['King', 200], demonio: ['Jin Kazama', 183], phantom: ['Yoshimitsu', 178], diablo: ['Heihachi', 179],
   skull: ['Bryan Fury', 186], samura1: ['Jack-7', 235, 1.15, 'Gun Jack mech (roster_canon: Gundam/Transformer mech mashup)'],
-  sakura: ['Xiaoyu', 159], zui: ['Steve Fox', 184], kinpo: ['Asuka', 160], waterfall: ['Josie Rizal', 158, 1, 'roster_canon: Josie Rizal base'],
+  sakura: ['Xiaoyu', 159], zui: ['Steve Fox', 184], 'okashii-gyoza': ['Feng Wei', 172, 1, 'Zui monk friend, Feng Wei base (owner 2026-12-22)'], kinpo: ['Asuka', 160], waterfall: ['Josie Rizal', 158, 1, 'roster_canon: Josie Rizal base'],
   kingtyrant: ['Eddy Gordo', 188], awapop: ['Nina', 161], scimitar: ['Shaheen', 182], purplerain: ['Lee', 180],
   nightwolf: ['Julia', 165], dio: ['Akuma', 178], cyborgx: ['Alisa', 160, 1, 'roster_canon: Alisa base android'],
   michiko: ['Katarina', 167], star: ['Christie', 168], torch: ['Anna', 163], bruno: ['Miguel', 189],

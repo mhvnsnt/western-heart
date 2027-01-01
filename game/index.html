@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="submenus.css" />
   <link rel="stylesheet" href="t7-skin.css" />
   <link rel="stylesheet" href="menu-t7.css" />
+  <link rel="stylesheet" href="menu-flow-t7.css" />
   <link rel="stylesheet" href="ui-gaps.css" />
   <!-- GOD WITHIN screen art pass (2026-11-26): art banners, chips,
        VS rows, hub restyle — see godwithin-art.css + docs/GOD-WITHIN.md. -->
@@ -121,7 +122,7 @@
       <button class="mm-item" data-mm="training"><i>06</i><span>TRAINING<small>Lab · Gungaku fight lab</small></span></button>
       <button class="mm-item" data-action="mode-create"><i>07</i><span>CREATION SUITE<small>Create Fighter</small></span></button>
       <button class="mm-item" data-mm="collection"><i>08</i><span>COLLECTION<small>Gallery · Jukebox · Replays</small></span></button>
-      <button class="mm-item" data-mm-forge="daily"><i>09</i><span>DAILY CHALLENGES<small class="soon">IN THE FORGE</small></span></button>
+      <button class="mm-item" data-action="online-challenges"><i>09</i><span>DAILY CHALLENGES<small>Today’s trials</small></span></button>
       <button class="mm-item" data-mm="options"><i>10</i><span>OPTIONS<small>Settings · Records · How to play</small></span></button>
     </nav>
 
@@ -370,6 +371,9 @@
           <div id="stage-preview-name"></div>
           <div id="stage-preview-universe"></div>
           <div id="stage-preview-desc"></div>
+        <!-- Steel cage only: weapons inside at start vs outside to
+             bring in (js/cage-weapon-select.js, wired in main.js) -->
+          <div id="cage-weapon-select" hidden></div>
         </div>
       </div>
       <div id="stage-grid" class="char-grid stage-grid"><!-- filled by JS --></div>
@@ -666,6 +670,7 @@
   <script src="js/wh-boot.js"></script>
   <script type="module" src="js/online.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/menu-flow-t7.js"></script>
   <!-- FIGHT-LOOP REPAIR (worker 54, 2026-10-22): integration.js was merged
        but never loaded — its header says it loads here after main.js. It
        lazily wires the vendored systems (three-mesh-bvh hit-verify,

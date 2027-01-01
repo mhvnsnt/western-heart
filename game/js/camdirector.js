@@ -48,6 +48,8 @@ export class WHCamDirector {
     // and pinning the camera off the player (NDC x -3.5..-4.3, player
     // never visible). Dormant until takeOver() (cutscene/photo-mode)
     // explicitly enables it; release() already disables it again.
+    // Main independently measured the same pin 2026-12-21 (smooth
+    // capture: cam fixed at [0,1.8,7] while _camRig.centerX moved).
     this.controls.enabled = false;
     this.ready = true;
     return this;

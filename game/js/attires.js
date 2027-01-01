@@ -24,6 +24,12 @@ const FIGHTER_IDS = new Set(FULL_ROSTER.map(f => f.id));
    shown as 'ATTIRE n · CLASSIC'. `src` is internal provenance (which
    source data the slot came from) and is never rendered. */
 export const ATTIRE_VARIANTS = {
+  // MEGAMI (owner Dec 25, 2026): So Real newest A2 + Flora is main default;
+  // A1 + afro selectable alternate, exclusive switch, never stacked.
+  'megami': [
+    { model: 'megami', label: 'ATTIRE 1 · ROSES & BOWS' },
+    { model: 'megami-attire2', label: 'ATTIRE 2 · SHRINE REGALIA' },
+  ],
   // RAVE / Kiko Tanaka — roster/TRIPO-REGISTRY.md slot order
   'kiko-tanaka': [
     { model: 'kiko-tanaka', label: 'ATTIRE 1 · HOODED' },
@@ -332,6 +338,9 @@ export const ATTIRE_VARIANTS = {
     { model: 'zen-attire1', label: 'ATTIRE 1 · SPIRIT BODY (TRIPO)' },
     { model: 'zen-body', label: 'ATTIRE 2 · LEGACY BODY' },
   ],
+  'okashii-gyoza': [
+    { model: 'okashii-gyoza', label: 'ATTIRE 1 · THIRD-EYE MONK (TRIPO)' },
+  ],
   'zui': [
     { model: 'zui-attire1', label: 'ATTIRE 1 · DRUNKEN MONK (TRIPO)' },
     { model: 'zui-attire2', label: 'ATTIRE 2 · REWORK V2' },
@@ -347,7 +356,8 @@ export const ATTIRE_VARIANTS = {
      his base is Ryuji Yamazaki + The Rock, and Steve Fox is Zui's canon base.
      The no-wrong-body gate (owner order 2026-10-23, issue #866) bans any ladder
      rung borrowing a shared starter body, and steve-fox is owned by no fighter.
-     No rung invented in its place — one body, one rung. */
+     No rung invented in its place — one body, one rung
+     (test/no-wrong-body.test.mjs, t183u). */
   'ryuji-rock': [
     { model: 'ryuji-rock', label: 'ATTIRE 1 · CORNERSTONE (TRIPO)' },
   ],
@@ -456,8 +466,20 @@ export function selectedAttireModel(fighter) {
 /** Attire slots the picker may offer: pending (not yet playable) slots stay
  * in the config (their per-attire data, like eyeGlow, is wired and waiting)
  * but are hidden from selection until their model lands. */
+/* RIG GATE (owner verdict 2026-12-21, playable-match proof invalid):
+   an attire labelled UNRIGGED (or pending its rig) can never be
+   selected, defaulted to, or fielded in a fight — a static statue
+   in a match is a proof failure, not a fighter. The material gate
+   alone let unrigged attires through (bruno-attire2, skull-tripo,
+   koreshi-attire1, waterfall-attire1, armor-king-attire1,
+   zangief-attire1); selectable = rigged + animated only. Pantera's
+   throws are the quality floor. Test: test/rig-gate.test.mjs. */
+export function isRiggedAttire(a) {
+  return !!a && !a.pending && !/UNRIGGED/i.test(a.label || '');
+}
+
 export function selectableAttires(fighter) {
-  return attiresFor(fighter).filter(a => !a.pending);
+  return attiresFor(fighter).filter(isRiggedAttire);
 }
 
 /** Per-attire eye-glow config for a model id (owner 2026-10-22): each attire

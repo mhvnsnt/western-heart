@@ -66,11 +66,12 @@ export function mountWhUi(api) {
 
   const origCombo = ui.combo.bind(ui);
   ui.combo = (n) => { origCombo(n); maxCombo = Math.max(maxCombo, n); post({ type: 'combo', n }); };
-  ui.matchOver = (playerWon) => {
+  ui.matchOver = (playerWon, result) => {
     const w = { ...game.wins }; stopHud(); fighting(false); show('none');
     const s = Math.round((performance.now() - t0) / 1000);
-    post({ type: 'results', winner: playerWon ? last.p1 : last.p2,
-      stats: [['RESULT', playerWon ? 'P1 WINS' : 'CPU WINS'], ['ROUNDS', `${w.p1} – ${w.p2}`],
+    const draw = result === 'draw';
+    post({ type: 'results', winner: draw ? null : playerWon ? last.p1 : last.p2,
+      stats: [['RESULT', draw ? 'DRAW' : playerWon ? 'P1 WINS' : 'CPU WINS'], ['ROUNDS', `${w.p1} – ${w.p2}`],
         ['TIME', `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`], ['MAX COMBO', `${maxCombo} HITS`]] });
   };
 

@@ -1,0 +1,639 @@
+[
+ {
+  "root": {
+   "id": 2082,
+   "name": "Ak_FRnage_n",
+   "anim": "naak_taiku_f(DVD)",
+   "receiver": [
+    "Ak_FRnage_y"
+   ],
+   "damage": 35.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Ak_FRnageESC_n"
+    },
+    {
+     "button": "2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "Ak_FRnageESC_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2086,
+     "input": "d+1+2",
+     "cancel_window": [
+      1,
+      96
+     ],
+     "cancel_frame": 97,
+     "seq_window": 40,
+     "req": 0,
+     "node": {
+      "id": 2086,
+      "name": "Ak_stasd_n",
+      "anim": "naak_ta2sta_f(DVD)",
+      "receiver": [
+       "Ak_stasd_y"
+      ],
+      "damage": 38.0,
+      "damage_source": "props",
+      "escapes": [],
+      "next": [],
+      "path_total_if_finished": 38.0
+     },
+     "parent_damage_dealt_before_cancel": 0
+    }
+   ],
+   "path_total_if_finished": 35.0
+  },
+  "reached_by": [
+   {
+    "attempt": "ThrmvRB2_00",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvRB2_00F",
+    "situation": "front",
+    "commands": [
+     "f+2+4"
+    ]
+   },
+   {
+    "attempt": "ThrmvBB2_R0",
+    "situation": "front",
+    "commands": [
+     "*+2+4"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2186,
+   "name": "Ak_StSlpHa_n",
+   "anim": "sukg_ncbnage1_n(DVD)",
+   "receiver": [
+    "Ak_StSlpHa_y"
+   ],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "1",
+     "window": [
+      1,
+      15
+     ],
+     "to": "nuke30_n"
+    },
+    {
+     "button": "1",
+     "window": [
+      200,
+      200
+     ],
+     "to": "Esc_StSlpH_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2190,
+     "input": "2+4, 1+2, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 80,
+     "req": 0,
+     "node": {
+      "id": 2190,
+      "name": "Ak_StSH2_n",
+      "anim": "sukg_amanagec2_n(DVD)",
+      "receiver": [
+       "Ak_StSH2_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH2_n"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    },
+    {
+     "to": 2192,
+     "input": "3+4, 3+4, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 80,
+     "req": 0,
+     "node": {
+      "id": 2192,
+      "name": "Ak_StSH3_n",
+      "anim": "sukg_amanagec3_n(DVD)",
+      "receiver": [
+       "Ak_StSH3_y"
+      ],
+      "damage": 15.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH3_n"
+       }
+      ],
+      "next": [
+       {
+        "to": 2194,
+        "input": "1, 1, 1+2",
+        "cancel_window": [
+         1,
+         93
+        ],
+        "cancel_frame": 93,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2194,
+         "name": "Ak_StSH4_n",
+         "anim": "sukg_amanagec4_n(DVD)",
+         "receiver": [
+          "Ak_StSH4_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH4_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 60.0
+        },
+        "parent_damage_dealt_before_cancel": 15.0
+       },
+       {
+        "to": 2196,
+        "input": "3, 4, 1+2, 3+4",
+        "cancel_window": [
+         1,
+         93
+        ],
+        "cancel_frame": 93,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2196,
+         "name": "Ak_StSH5_n",
+         "anim": "sukg_amanagec5_n(DVD)",
+         "receiver": [
+          "Ak_StSH5_y"
+         ],
+         "damage": 28.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH5_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 63.0
+        },
+        "parent_damage_dealt_before_cancel": 15.0
+       }
+      ],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    },
+    {
+     "to": 2198,
+     "input": "2, 1, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 30,
+     "req": 0,
+     "node": {
+      "id": 2198,
+      "name": "Ak_StSH6_n",
+      "anim": "amak_minoru_nage_f(DVD)",
+      "receiver": [
+       "Ak_StSH6_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1+2",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH6_n"
+       }
+      ],
+      "next": [
+       {
+        "to": 2200,
+        "input": "4, 3, 3+4, 1+2",
+        "cancel_window": [
+         1,
+         86
+        ],
+        "cancel_frame": 86,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2200,
+         "name": "Ak_StSH7_n",
+         "anim": "ikak_minoru2_f(DVD)",
+         "receiver": [
+          "Ak_StSH7_y"
+         ],
+         "damage": 27.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH78_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 65.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2202,
+        "input": "3+4, 2, 1, 1, 1+2",
+        "cancel_window": [
+         1,
+         86
+        ],
+        "cancel_frame": 86,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2202,
+         "name": "Ak_StSH8_n",
+         "anim": "ikak_minoru2_mounto_f(DVD)",
+         "receiver": [
+          "Ak_StSH8_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH78_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 68.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 38.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": [
+   {
+    "attempt": "Thrmv_B2_02",
+    "situation": "front",
+    "commands": [
+     "*+1+4"
+    ]
+   }
+  ]
+ },
+ {
+  "root": {
+   "id": 2188,
+   "name": "Ak_StSlpHb_n",
+   "anim": "sukg_ncbnage1_n(DVD)",
+   "receiver": [
+    "Ak_StSlpHb_y"
+   ],
+   "damage": 20.0,
+   "damage_source": "props",
+   "escapes": [
+    {
+     "button": "2",
+     "window": [
+      1,
+      15
+     ],
+     "to": "nuke30_n"
+    }
+   ],
+   "next": [
+    {
+     "to": 2190,
+     "input": "2+4, 1+2, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 80,
+     "req": 0,
+     "node": {
+      "id": 2190,
+      "name": "Ak_StSH2_n",
+      "anim": "sukg_amanagec2_n(DVD)",
+      "receiver": [
+       "Ak_StSH2_y"
+      ],
+      "damage": 30.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH2_n"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 50.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    },
+    {
+     "to": 2192,
+     "input": "3+4, 3+4, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 80,
+     "req": 0,
+     "node": {
+      "id": 2192,
+      "name": "Ak_StSH3_n",
+      "anim": "sukg_amanagec3_n(DVD)",
+      "receiver": [
+       "Ak_StSH3_y"
+      ],
+      "damage": 15.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "2",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH3_n"
+       }
+      ],
+      "next": [
+       {
+        "to": 2194,
+        "input": "1, 1, 1+2",
+        "cancel_window": [
+         1,
+         93
+        ],
+        "cancel_frame": 93,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2194,
+         "name": "Ak_StSH4_n",
+         "anim": "sukg_amanagec4_n(DVD)",
+         "receiver": [
+          "Ak_StSH4_y"
+         ],
+         "damage": 25.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH4_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 60.0
+        },
+        "parent_damage_dealt_before_cancel": 15.0
+       },
+       {
+        "to": 2196,
+        "input": "3, 4, 1+2, 3+4",
+        "cancel_window": [
+         1,
+         93
+        ],
+        "cancel_frame": 93,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2196,
+         "name": "Ak_StSH5_n",
+         "anim": "sukg_amanagec5_n(DVD)",
+         "receiver": [
+          "Ak_StSH5_y"
+         ],
+         "damage": 28.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH5_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 63.0
+        },
+        "parent_damage_dealt_before_cancel": 15.0
+       }
+      ],
+      "path_total_if_finished": 35.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    },
+    {
+     "to": 2198,
+     "input": "2, 1, 1+2",
+     "cancel_window": [
+      1,
+      118
+     ],
+     "cancel_frame": 118,
+     "seq_window": 30,
+     "req": 0,
+     "node": {
+      "id": 2198,
+      "name": "Ak_StSH6_n",
+      "anim": "amak_minoru_nage_f(DVD)",
+      "receiver": [
+       "Ak_StSH6_y"
+      ],
+      "damage": 18.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1+2",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_StSH6_n"
+       }
+      ],
+      "next": [
+       {
+        "to": 2200,
+        "input": "4, 3, 3+4, 1+2",
+        "cancel_window": [
+         1,
+         86
+        ],
+        "cancel_frame": 86,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2200,
+         "name": "Ak_StSH7_n",
+         "anim": "ikak_minoru2_f(DVD)",
+         "receiver": [
+          "Ak_StSH7_y"
+         ],
+         "damage": 27.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "1",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH78_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 65.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       },
+       {
+        "to": 2202,
+        "input": "3+4, 2, 1, 1, 1+2",
+        "cancel_window": [
+         1,
+         86
+        ],
+        "cancel_frame": 86,
+        "seq_window": 80,
+        "req": 0,
+        "node": {
+         "id": 2202,
+         "name": "Ak_StSH8_n",
+         "anim": "ikak_minoru2_mounto_f(DVD)",
+         "receiver": [
+          "Ak_StSH8_y"
+         ],
+         "damage": 30.0,
+         "damage_source": "props",
+         "escapes": [
+          {
+           "button": "2",
+           "window": [
+            1,
+            15
+           ],
+           "to": "Esc_StSH78_n"
+          }
+         ],
+         "next": [],
+         "path_total_if_finished": 68.0
+        },
+        "parent_damage_dealt_before_cancel": 18.0
+       }
+      ],
+      "path_total_if_finished": 38.0
+     },
+     "parent_damage_dealt_before_cancel": 20.0
+    }
+   ],
+   "path_total_if_finished": 20.0
+  },
+  "reached_by": [
+   {
+    "attempt": "Thrmv_B2_03",
+    "situation": "front",
+    "commands": [
+     "*+2+3"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,53 @@
+[
+ {
+  "root": {
+   "id": 1752,
+   "name": "Cn_kubisime_n",
+   "anim": "ikcs_kubisime_f(DVD)",
+   "receiver": [
+    "Cn_kubisime_y"
+   ],
+   "damage": 10.0,
+   "damage_source": "props",
+   "escapes": [],
+   "next": [
+    {
+     "to": 1754,
+     "input": "1, 3, 4, 2",
+     "cancel_window": [
+      1,
+      72
+     ],
+     "cancel_frame": 72,
+     "seq_window": 59,
+     "req": 0,
+     "node": {
+      "id": 1754,
+      "name": "Cn_guruguru_n",
+      "anim": "amcs_gurux2nage_f(DVD)",
+      "receiver": [
+       "Cn_guruguru_y"
+      ],
+      "damage": 20.0,
+      "damage_source": "props",
+      "escapes": [
+       {
+        "button": "1",
+        "window": [
+         1,
+         15
+        ],
+        "to": "Esc_Cn_guruguru_n"
+       }
+      ],
+      "next": [],
+      "path_total_if_finished": 30.0
+     },
+     "parent_damage_dealt_before_cancel": 10.0
+    }
+   ],
+   "path_total_if_finished": 10.0
+  },
+  "reached_by": []
+ }
+]

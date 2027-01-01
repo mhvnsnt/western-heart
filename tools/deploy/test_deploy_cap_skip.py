@@ -51,5 +51,38 @@ class CapSkip(unittest.TestCase):
         self.assertLessEqual(after, D.CAP)
 
 
+class ShellPrune(unittest.TestCase):
+    """2026-12-09: #1903 deploy refused 7,534,133 B over cap. Only
+    non-gameplay proof/docs/editor payloads leave the shell; they stay
+    on main. Gameplay, bundled models, music, and code never match."""
+
+    def test_prunes_proof_docs_editor(self):
+        for p in ("packages/creation-suite/ui/proof/01-body-hub.png",
+                  "customization/creation-suite-ui/proof-pass/shot-full.png",
+                  "game/material-proof.html",
+                  "game/README.md",
+                  "game/data/moveset-library/banks/t3.json",
+                  "game/data/moveset-library/deletion-report.json",
+                  "game/js/hair-spring.test.mjs",
+                  "game/assets/movesets/t7/gpu-jobs/gpu_job_a_movesets_cudf.py",
+                  "game/assets/archive/pantera-stage-music-sfx/stage-music-sfx-ko-01.ogg",
+                  "game/ui-wh/art/wallpaper_wh_v2.png"):
+            self.assertTrue(D.is_shell_pruned(p), p)
+
+    def test_never_prunes_gameplay(self):
+        for p in ("game/js/fighter.js",
+                  "game/assets/anim/t7/king/throws/rotsm_922.json",
+                  "game/assets/models/king-tyrant.glb",
+                  "roster/bruno/attires/attire2/source/bruno-a2-sail-the-sea-rigged.glb",
+                  "roster/dio/attires/attire1/source/dio-a1-jade-god-rigged.glb",
+                  "game/assets/music/ghost-surf-rock.mp3",
+                  "game/assets/music/cape-jones-ghost-surf-rock.mp3",
+                  "game/ui-wh/art/wallpaper_wh.png",
+                  "game/ui-wh/art/wallpaper_wh_v4.png",
+                  "game/data/moveset-library/index.json",
+                  "customization/creation-suite-ui/data/parts-catalog.json"):
+            self.assertFalse(D.is_shell_pruned(p), p)
+
+
 if __name__ == "__main__":
     unittest.main()

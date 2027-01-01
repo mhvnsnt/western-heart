@@ -58,11 +58,13 @@ const SUBMENUS = {
   versus: { title: 'VERSUS', cards: [
     { t: '1V1 VERSUS', d: 'Two souls, one shrine. Local versus — set the rules, then fight.', badge: 'live', setup: 'versus', img: 'assets/stages/thumbs/nm-arena-wrestlemania.png' },
     { t: 'TEAM BATTLE', d: 'Pick 3 fighters. Winner stays on. Tekken Tag rules, Western Heart souls.', badge: 'live', action: 'mode-team', img: 'assets/stages/thumbs/nm-arena-royal-rumble.png' },
+    { t: 'WRESTLING', d: 'One fall. Pin 1-2-3, submission, rope break, ring-out 10-count. Cover them or lock them up.', badge: 'live', action: 'mode-wrestling' },
   ]},
   online: { title: 'ONLINE', cards: [
     { t: 'RANKED BATTLE', d: 'Offline ranked vs the CPU. Wins and losses move your per-character rank — promotion series are best-of-N.', badge: 'live', action: 'mode-rankbattle', img: 'assets/stages/thumbs/nm-arena-raw.png' },
     { t: 'RANK HALL', d: 'The full 53-tier ladder, offline and online tracks, leaderboards. Your climb, carved in the shrine stones.', badge: 'live', action: 'show-ranks', img: 'assets/stages/thumbs/octagonal-shrine.png' },
-    { t: 'TOURNAMENT', d: 'Single-elimination brackets, local and online. Eight souls enter.', badge: 'soon', forge: 'tournament', img: 'assets/stages/thumbs/nm-arena-smackdown.png' },
+    { t: 'TOURNAMENT', d: 'Quick, search or create a bracket. Eight souls enter.', badge: 'live', action: 'mode-online-tournament', img: 'assets/stages/thumbs/nm-arena-smackdown.png' },
+    { t: 'PLAYER MATCH', d: 'Quick match, search or create a session.', badge: 'live', action: 'mode-online-player' },
   ]},
   arcade: { title: 'ARCADE', cards: [
     { t: 'ARCADE LADDER', d: 'Six fights. One life. Diablo waits near the top… almost.', badge: 'live', action: 'mode-arcade', img: 'assets/stages/thumbs/helix-palace.png' },
@@ -78,11 +80,14 @@ const SUBMENUS = {
   training: { title: 'TRAINING', cards: [
     { t: 'TRAINING', d: 'Pick your fighter. The dummy will not fight back. Drill strings, punishment, Soul Surge.', badge: 'live', action: 'mode-training' },
     { t: 'GUNGAKU FIGHT LAB', d: '軍楽 — the programmable training dummy. Record sequences, set reactions, compose your war music.', badge: 'live', action: 'mode-fightlab' },
+    { t: 'PRACTICE SETTINGS', d: 'Dummy, move list and punishment training.', badge: 'live', action: 'mode-practice-settings' },
   ]},
   collection: { title: 'COLLECTION', cards: [
     { t: 'GALLERY', d: 'Unlocked endings, concept art, arena drafts. The archive of the shrine.', badge: 'live', action: 'mode-gallery' },
     { t: 'JUKEBOX', d: 'Every stage theme, every character motif. The shrine\'s setlist.', badge: 'live', action: 'mode-jukebox' },
     { t: 'REPLAYS', d: 'Save your fights. Study the tape. Steal your own habits back.', badge: 'live', action: 'mode-replays', img: 'assets/stages/thumbs/nm-arena-summerslam.png' },
+    { t: 'MY REPLAYS & TIPS', d: 'Your tape, your punishment tips, your records.', badge: 'live', action: 'mode-replays-tips' },
+    { t: 'CUSTOMIZATION', d: 'Character outfits, player card, creation suite.', badge: 'live', action: 'mode-customization' },
 
   ]},
   options: { title: 'OPTIONS', cards: [

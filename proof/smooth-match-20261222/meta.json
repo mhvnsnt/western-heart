@@ -1,0 +1,803 @@
+{
+ "fps": 30,
+ "pairing": "pantera vs tobi",
+ "stage": "octagonal-shrine",
+ "segments": [
+  {
+   "label": "VS screen - Pantera vs Tobi, Octagonal Shrine Par-Fang (loading trimmed after this segment)",
+   "startFrame": 0,
+   "endFrame": 44
+  },
+  {
+   "label": "Wall-break segment: fighters placed at wall, real break system triggered, fight continues past breach",
+   "startFrame": 945,
+   "endFrame": 1604
+  },
+  {
+   "label": "Round intro + fight (AI vs AI demo, real-time 30fps stepped)",
+   "startFrame": 45,
+   "endFrame": 1604
+  }
+ ],
+ "events": [
+  {
+   "frame": 165,
+   "vnow": 5565.944999999991,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 58,
+   "p1hp": 180,
+   "p2hp": 150,
+   "p1x": 0.6,
+   "p2x": 2.28,
+   "p1st": "attack",
+   "p2st": "hitstun",
+   "p1atk": "1,2,1,1,2,4,4,4,1,3",
+   "p2atk": "d+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 4,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    1.31,
+    1.75,
+    7
+   ],
+   "groundY": 0,
+   "broken": []
+  },
+  {
+   "frame": 255,
+   "vnow": 8565.914999999968,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 55,
+   "p1hp": 165,
+   "p2hp": 150,
+   "p1x": 2.26,
+   "p2x": 1.94,
+   "p1st": "thrownExec",
+   "p2st": "throwExec",
+   "p1atk": null,
+   "p2atk": "1+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 4,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    2.14,
+    1.75,
+    7
+   ],
+   "groundY": 0,
+   "broken": []
+  },
+  {
+   "frame": 435,
+   "vnow": 14565.855000000065,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 50,
+   "p1hp": 127,
+   "p2hp": 150,
+   "p1x": 8.3,
+   "p2x": 4.26,
+   "p1st": "knockdown",
+   "p2st": "walk",
+   "p1atk": "P+K",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 5,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    6.03,
+    1.82,
+    7
+   ],
+   "groundY": 0,
+   "broken": []
+  },
+  {
+   "frame": 495,
+   "vnow": 16565.835000000086,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 48,
+   "p1hp": 112,
+   "p2hp": 150,
+   "p1x": 7.08,
+   "p2x": 7.53,
+   "p1st": "thrownExec",
+   "p2st": "throwExec",
+   "p1atk": "P+K",
+   "p2atk": "1+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 5,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    7.2,
+    1.78,
+    7
+   ],
+   "groundY": 0,
+   "broken": []
+  },
+  {
+   "frame": 645,
+   "vnow": 21565.784999999894,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 43,
+   "p1hp": 112,
+   "p2hp": 134,
+   "p1x": 7.57,
+   "p2x": 6.12,
+   "p1st": "attack",
+   "p2st": "block",
+   "p1atk": "1,2,1,1,3,3,4,3,2,1+2",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 6,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    7.03,
+    1.76,
+    7
+   ],
+   "groundY": 0,
+   "broken": []
+  },
+  {
+   "frame": 675,
+   "vnow": 22565.774999999856,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 42,
+   "p1hp": 96,
+   "p2hp": 142,
+   "p1x": 11.17,
+   "p2x": 6.11,
+   "p1st": "knockdown",
+   "p2st": "idle",
+   "p1atk": "1,2,1,1,3,3,4,3,2,1+2",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 7,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    8.45,
+    1.84,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 735,
+   "vnow": 24565.75499999978,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 41,
+   "p1hp": 65,
+   "p2hp": 150,
+   "p1x": 10.61,
+   "p2x": 6.91,
+   "p1st": "knockdown",
+   "p2st": "attack",
+   "p1atk": "P+K",
+   "p2atk": "4,4,4,3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 8,
+   "p1y": 0.02,
+   "p2y": 0,
+   "cam": [
+    8.49,
+    1.87,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 825,
+   "vnow": 27565.724999999664,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 38,
+   "p1hp": 58,
+   "p2hp": 148,
+   "p1x": 9.97,
+   "p2x": 8.51,
+   "p1st": "attack",
+   "p2st": "walk",
+   "p1atk": "UB.2+3",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 9,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    9.63,
+    1.76,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 975,
+   "vnow": 32565.67499999947,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 33,
+   "p1hp": 43,
+   "p2hp": 148,
+   "p1x": 9.52,
+   "p2x": 9.66,
+   "p1st": "thrownExec",
+   "p2st": "throwExec",
+   "p1atk": null,
+   "p2atk": "1+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 9,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    9.6,
+    1.75,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1035,
+   "vnow": 34565.654999999395,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 31,
+   "p1hp": 43,
+   "p2hp": 142,
+   "p1x": 9.67,
+   "p2x": 11.64,
+   "p1st": "attack",
+   "p2st": "hitstun",
+   "p1atk": "1,2,1,1,3,3,4,3,2,1+2",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 9,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    10.63,
+    1.74,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1065,
+   "vnow": 35565.64499999936,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 30,
+   "p1hp": 43,
+   "p2hp": 81,
+   "p1x": 9.56,
+   "p2x": 12.9,
+   "p1st": "attack",
+   "p2st": "wallsplat",
+   "p1atk": "RD.3+4",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 10,
+   "p1y": 0,
+   "p2y": 0.43,
+   "cam": [
+    11.21,
+    2.14,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1125,
+   "vnow": 37565.62499999928,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 29,
+   "p1hp": 43,
+   "p2hp": 75,
+   "p1x": 9.82,
+   "p2x": 11.49,
+   "p1st": "attack",
+   "p2st": "hitstun",
+   "p1atk": "1,2,1,1,3,3,4,3,2,1+2",
+   "p2atk": "b+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 10,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    10.57,
+    1.69,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1155,
+   "vnow": 38565.61499999924,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 28,
+   "p1hp": 43,
+   "p2hp": 32,
+   "p1x": 11.27,
+   "p2x": 12.67,
+   "p1st": "attack",
+   "p2st": "knockdown",
+   "p1atk": "US.2+3",
+   "p2atk": "b+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 11,
+   "p1y": 0,
+   "p2y": 0.08,
+   "cam": [
+    11.7,
+    2.93,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1245,
+   "vnow": 41565.584999999126,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 25,
+   "p1hp": 28,
+   "p2hp": 32,
+   "p1x": 12.17,
+   "p2x": 11.9,
+   "p1st": "thrownExec",
+   "p2st": "throwExec",
+   "p1atk": "3",
+   "p2atk": "1+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 11,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    11.7,
+    1.75,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1335,
+   "vnow": 44565.55499999901,
+   "rs": "fight",
+   "round": 1,
+   "wins": {
+    "p1": 0,
+    "p2": 0
+   },
+   "timer": 22,
+   "p1hp": 28,
+   "p2hp": 19,
+   "p1x": 12.24,
+   "p2x": 10.63,
+   "p1st": "attack",
+   "p2st": "hitstun",
+   "p1atk": "df+4,3",
+   "p2atk": "d/f+1",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 11,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    11.51,
+    1.97,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1365,
+   "vnow": 45565.54499999897,
+   "rs": "over",
+   "round": 1,
+   "wins": {
+    "p1": 1,
+    "p2": 0
+   },
+   "timer": 22,
+   "p1hp": 28,
+   "p2hp": 0,
+   "p1x": 10.9,
+   "p2x": 10.76,
+   "p1st": "victory",
+   "p2st": "ko",
+   "p1atk": "df+4,3,d+4",
+   "p2atk": "d/f+1",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 12,
+   "p1y": 0,
+   "p2y": 3.09,
+   "cam": [
+    10.69,
+    3.01,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1365,
+   "ko": true,
+   "vnow": 45565.54499999897,
+   "rs": "over",
+   "round": 1,
+   "wins": {
+    "p1": 1,
+    "p2": 0
+   },
+   "timer": 22,
+   "p1hp": 28,
+   "p2hp": 0,
+   "p1x": 10.9,
+   "p2x": 10.76,
+   "p1st": "victory",
+   "p2st": "ko",
+   "p1atk": "df+4,3,d+4",
+   "p2atk": "d/f+1",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 12,
+   "p1y": 0,
+   "p2y": 3.09,
+   "cam": [
+    10.69,
+    3.01,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1545,
+   "vnow": 51565.48499999874,
+   "rs": "fight",
+   "round": 2,
+   "wins": {
+    "p1": 1,
+    "p2": 0
+   },
+   "timer": 58,
+   "p1hp": 180,
+   "p2hp": 140,
+   "p1x": 0.68,
+   "p2x": 2.9,
+   "p1st": "attack",
+   "p2st": "hitstun",
+   "p1atk": "d+3+4,4,4",
+   "p2atk": null,
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 16,
+   "p1y": 0,
+   "p2y": 0,
+   "cam": [
+    1.69,
+    1.75,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  },
+  {
+   "frame": 1605,
+   "vnow": 53565.464999998665,
+   "rs": "fight",
+   "round": 2,
+   "wins": {
+    "p1": 1,
+    "p2": 0
+   },
+   "timer": 56,
+   "p1hp": 169,
+   "p2hp": 140,
+   "p1x": -1.13,
+   "p2x": 1.99,
+   "p1st": "knockdown",
+   "p2st": "attack",
+   "p1atk": "3",
+   "p2atk": "b+3",
+   "p1id": "pantera",
+   "p2id": "tobi",
+   "voice": 17,
+   "p1y": 0.93,
+   "p2y": 0,
+   "cam": [
+    0.8,
+    1.95,
+    7
+   ],
+   "groundY": 0,
+   "broken": [
+    "wall:18.4,"
+   ]
+  }
+ ],
+ "vsVnowStart": 50,
+ "tris": {
+  "p1": 48024,
+  "p2": 89140,
+  "scene": 139466
+ },
+ "fightVnowStart": 1565.9850000000006,
+ "wallBreakTrigger": {
+  "frame": 945,
+  "placed": false,
+  "already": [
+   "wall:18.4,"
+  ]
+ },
+ "totalFrames": 1605,
+ "contactSeconds": 18,
+ "koFrame": 1365,
+ "voiceLog": [
+  {
+   "t": 50,
+   "msg": "[WH voice] announcer/have-what-it-takes-02 playing (assets/voices/announcer-chain/announcer-have-what-it-takes-02.wav)"
+  },
+  {
+   "t": 2165.979000000002,
+   "msg": "[WH voice] announcer/round-1-01 playing (assets/voices/announcer-chain/announcer-round-1-01.wav)"
+  },
+  {
+   "t": 3665.964000000006,
+   "msg": "[WH voice] announcer/fight-01 playing (assets/voices/announcer-chain/announcer-fight-01.wav)"
+  },
+  {
+   "t": 5232.614999999994,
+   "msg": "[WH voice] no manifest for 'tobi' (voice not yet authored)"
+  },
+  {
+   "t": 13765.863000000052,
+   "msg": "[WH voice] pantera/pantera-classic-20 playing (assets/voices/pantera/pantera-classic-20.ogg)"
+  },
+  {
+   "t": 20965.790999999917,
+   "msg": "[WH voice] announcer/pay-the-price-01 playing (assets/voices/announcer-chain/announcer-pay-the-price-01.wav)"
+  },
+  {
+   "t": 21765.782999999887,
+   "msg": "[WH voice] pantera/pantera-t2-23 playing (assets/voices/pantera/pantera-t2-23.ogg)"
+  },
+  {
+   "t": 23899.094999999805,
+   "msg": "[WH voice] pantera/pantera-t2-05 playing (assets/voices/pantera/pantera-t2-05.ogg)"
+  },
+  {
+   "t": 26599.0679999997,
+   "msg": "[WH voice] pantera/pantera-t2-25 playing (assets/voices/pantera/pantera-t2-25.ogg)"
+  },
+  {
+   "t": 35132.31599999937,
+   "msg": "[WH voice] announcer/aggressive-laugh-01 playing (assets/voices/announcer-chain/announcer-aggressive-laugh-01.wav)"
+  },
+  {
+   "t": 38565.61499999924,
+   "msg": "[WH voice] announcer/making-a-comeback-01 playing (assets/voices/announcer-chain/announcer-making-a-comeback-01.wav)"
+  },
+  {
+   "t": 45132.21599999899,
+   "msg": "[WH voice] announcer/ko-01 playing (assets/voices/announcer-chain/announcer-ko-01.wav)"
+  },
+  {
+   "t": 46665.53399999893,
+   "msg": "[WH voice] announcer/killshot-01 playing (assets/voices/announcer-chain/announcer-killshot-01.wav)"
+  },
+  {
+   "t": 48165.51899999887,
+   "msg": "[WH voice] announcer/round-2-01 playing (assets/voices/announcer-chain/announcer-round-2-01.wav)"
+  },
+  {
+   "t": 49298.84099999883,
+   "msg": "[WH voice] announcer/match-to-remember-01 playing (assets/voices/announcer-chain/announcer-match-to-remember-01.wav)"
+  },
+  {
+   "t": 49798.83599999881,
+   "msg": "[WH voice] announcer/match-point-01 playing (assets/voices/announcer-chain/announcer-match-point-01.wav)"
+  },
+  {
+   "t": 53098.80299999868,
+   "msg": "[WH voice] pantera/pantera-t2-17 playing (assets/voices/pantera/pantera-t2-17.ogg)"
+  }
+ ],
+ "finalState": {
+  "vnow": 53565.464999998665,
+  "rs": "fight",
+  "round": 2,
+  "wins": {
+   "p1": 1,
+   "p2": 0
+  },
+  "timer": 56,
+  "p1hp": 169,
+  "p2hp": 140,
+  "p1x": -1.13,
+  "p2x": 1.99,
+  "p1st": "knockdown",
+  "p2st": "attack",
+  "p1atk": "3",
+  "p2atk": "b+3",
+  "p1id": "pantera",
+  "p2id": "tobi",
+  "voice": 17,
+  "p1y": 0.93,
+  "p2y": 0,
+  "cam": [
+   0.8,
+   1.95,
+   7
+  ],
+  "groundY": 0,
+  "broken": [
+   "wall:18.4,"
+  ]
+ },
+ "consoleTail": [
+  "[WHIntegration] Fighter urge-dash FX hook installed",
+  "[WH] Real T3 movesets loaded for 36 fighters (7 T3 sources)",
+  "[WH-T3] bank 't7_king': 0 move-row clips",
+  "[WH-T3] bank 't7_king': loaded 29 real T3 clips",
+  "[WH-T3] bank 't7_hwoarang': 0 move-row clips",
+  "[WH-T3] bank 't7_hwoarang': loaded 19 real T3 clips",
+  "[WH-T3] bank 'king': 256 move-row clips",
+  "[WH-T3] bank 'king': loaded 278 real T3 clips",
+  "[WH-T3] bank 'hwoarang': 187 move-row clips",
+  "[WH-T3] bank 'hwoarang': loaded 209 real T3 clips",
+  "[WH-T3] bank 'hwoarang': reaction pack loaded (363 slots)",
+  "[WH-T3] bank 'king': reaction pack loaded (568 slots)",
+  "[WH-T3] bank 'king': head-frame constant 57.0° measured in its stance — normalized out of every clip (head/face audit 2026-11-06)",
+  "[WH-T3] bank 'king': spine-pitch constant -15.0° measured in its stance on this rig — normalized out of every clip (full-model audit 2026-11-07)",
+  "[WH-T3] bank 'king': arm-frame constants measured in its stance — normalized out of every clip (arm audit 2026-11-07): LeftShoulder -12.6°, LeftArm -12.5°, LeftForeArm -12.5°, LeftHand -12.5°, RightShoulder 12.6°, RightA",
+  "[WH] Fighter pantera: 25 real T3 actions from bank 'king' (retargeted onto pantera-leoman)",
+  "[WH-T3] bank 'hwoarang': head-frame constant 65.3° measured in its stance — normalized out of every clip (head/face audit 2026-11-06)",
+  "[WH-T3] bank 'hwoarang': arm-frame constants measured in its stance — normalized out of every clip (arm audit 2026-11-07): LeftForeArm -43.6°, LeftHand -43.6°, RightArm 55.8°",
+  "[WH] Fighter tobi: 22 real T3 actions from bank 'hwoarang' (retargeted onto tobi)",
+  "[WH] stage loaded: OCTAGONAL SHRINE PAR-FANG (octagonal-shrine)",
+  "[WH voice] announcer/have-what-it-takes-02 playing (assets/voices/announcer-chain/announcer-have-what-it-takes-02.wav)",
+  "[WH voice] announcer/round-1-01 playing (assets/voices/announcer-chain/announcer-round-1-01.wav)",
+  "[WH voice] announcer/fight-01 playing (assets/voices/announcer-chain/announcer-fight-01.wav)",
+  "[WH voice] no manifest for 'tobi' (voice not yet authored)",
+  "[WH voice] pantera/pantera-classic-20 playing (assets/voices/pantera/pantera-classic-20.ogg)",
+  "[WH voice] announcer/pay-the-price-01 playing (assets/voices/announcer-chain/announcer-pay-the-price-01.wav)",
+  "[WH voice] pantera/pantera-t2-23 playing (assets/voices/pantera/pantera-t2-23.ogg)",
+  "[WH voice] pantera/pantera-t2-05 playing (assets/voices/pantera/pantera-t2-05.ogg)",
+  "[WH voice] pantera/pantera-t2-25 playing (assets/voices/pantera/pantera-t2-25.ogg)",
+  "[WH voice] announcer/aggressive-laugh-01 playing (assets/voices/announcer-chain/announcer-aggressive-laugh-01.wav)",
+  "[WH voice] announcer/making-a-comeback-01 playing (assets/voices/announcer-chain/announcer-making-a-comeback-01.wav)",
+  "[WH voice] announcer/ko-01 playing (assets/voices/announcer-chain/announcer-ko-01.wav)",
+  "[WH voice] announcer/killshot-01 playing (assets/voices/announcer-chain/announcer-killshot-01.wav)",
+  "[WH voice] announcer/round-2-01 playing (assets/voices/announcer-chain/announcer-round-2-01.wav)",
+  "[WH voice] announcer/match-to-remember-01 playing (assets/voices/announcer-chain/announcer-match-to-remember-01.wav)",
+  "[WH voice] announcer/match-point-01 playing (assets/voices/announcer-chain/announcer-match-point-01.wav)",
+  "[WH-STEP-PLAN] pantera d+3+4,4: UNMAPPED steps [d+3+4, d+3+4,4, d+3+4,4,4, d+3+4,4,4,2] — no bank row played, never donor fallback",
+  "[WH-STEP-PLAN] pantera d+3+4,4,4: UNMAPPED steps [d+3+4, d+3+4,4, d+3+4,4,4, d+3+4,4,4,2] — no bank row played, never donor fallback",
+  "[WH-STEP-PLAN] pantera d+3+4,4,4,2: UNMAPPED steps [d+3+4, d+3+4,4, d+3+4,4,4, d+3+4,4,4,2] — no bank row played, never donor fallback",
+  "[WH voice] pantera/pantera-t2-17 playing (assets/voices/pantera/pantera-t2-17.ogg)"
+ ]
+}

@@ -13,7 +13,8 @@
 import { SoulKindle, updateKindle } from './soul-kindle.js';
 import { TagRelay, TagTeam } from './tag-relay.js';
 import { autoAttachCloth } from './cloth-hair.js';
-import { attachHairPhysics } from './hair-spring.js';
+import { attachHairPhysics, collisionSetFromData } from './hair-spring.js';
+import { BodySDF } from './collision.js';
 import { TrialRunner, trialsFor, markTrialComplete } from './combo-trials.js';
 import { GhostModel, GhostRecorder, GhostAI, loadGhost } from './ghost-ai.js';
 import { analyzeReplay, showTrialReview, evHit } from './replay-analysis.js';
@@ -42,6 +43,48 @@ export const WH_DEPTH_FLAGS = {
 export function setDepthFlag(k, v) { if (k in WH_DEPTH_FLAGS) WH_DEPTH_FLAGS[k] = !!v; }
 
 const F = WH_DEPTH_FLAGS;
+
+/* BAKED HAIR COLLISION (owner Dec 26, 2026, Megami merge-clean): Megami's
+   collision set + body SDF were baked in customization/collision/megami/
+   but no game code ever loaded them, so her Flora/afro hair collided only
+   with a default head sphere and clipped shoulders/torso. Load the baked
+   set (re-baked Dec 26 from the So Real default GLB) and hand it to her
+   hair-spring system: SDF contact + head sphere + neck/shoulder capsules.
+   The fitted Spine2/upper-arm capsules measure 0.28-0.33 m radius
+   (percentile fit over torso verts, not anatomical) and would float her
+   hair off her body, so capsules over 0.12 m are excluded at load; the
+   SDF is the high-fidelity contact layer for torso/arms (collision.js). */
+const BAKED_HAIR_COLLISION = {
+  megami: '../customization/collision/megami/',
+};
+const _bakedCollisionCache = {};
+function loadBakedHairCollision(fighter, sys) {
+  const id = fighter && fighter.char && fighter.char.id;
+  const dir = id && BAKED_HAIR_COLLISION[id];
+  if (!dir || !sys) return;
+  if (!_bakedCollisionCache[id]) {
+    _bakedCollisionCache[id] = (async () => {
+      const [data, header, bin] = await Promise.all([
+        fetch(dir + id + '-collision.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+        fetch(dir + id + '-body.sdf.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+        fetch(dir + id + '-body.sdf.bin').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }),
+      ]);
+      return { data, sdf: new BodySDF(header, new Int16Array(bin)) };
+    })().catch((e) => {
+      console.warn('[WH-HAIR] baked collision unavailable for', id, e && e.message || e);
+      return null;
+    });
+  }
+  _bakedCollisionCache[id].then((loaded) => {
+    if (!loaded) return;
+    const data = {
+      ...loaded.data,
+      capsules: (loaded.data.capsules || []).filter((c) => c.radius <= 0.12),
+    };
+    const set = collisionSetFromData(fighter.group || fighter.model, data, loaded.sdf);
+    if (set) sys.collision = set;
+  }).catch(() => {});
+}
 
 /* Step every live hair-spring system once: the fighters' own hair plus
    any suite-equipped hair parts (deduped). Wind comes from game._whWind
@@ -78,7 +121,13 @@ export const FighterDepth = {
       // through the Creation Suite attach their own systems on top
       // (customization-consumer.js -> model.userData.whHairSprings).
       try {
-        game._whHair = [attachHairPhysics(p1.group || p1.model), attachHairPhysics(p2.group || p2.model)].filter(Boolean);
+        const hair1 = attachHairPhysics(p1.group || p1.model);
+        const hair2 = attachHairPhysics(p2.group || p2.model);
+        game._whHair = [hair1, hair2].filter(Boolean);
+        // Baked per-character hair collision (Megami SDF/capsules) on top
+        // of the spring chains; loads async, head sphere covers until then.
+        loadBakedHairCollision(p1, hair1);
+        loadBakedHairCollision(p2, hair2);
       } catch { game._whHair = []; }
     }
     if (F.stageIntros && !opts.skipIntro && game.camera) {

@@ -107,3 +107,88 @@ export function fightCameraCenterX(centerX, wallDistance = 8.4, margin = 1.2) {
   const c = Number.isFinite(centerX) ? centerX : 0;
   return Math.max(-lim, Math.min(lim, c));
 }
+
+/**
+ * Wall-break camera bound (2026-12-22, smooth-match proof defect):
+ * a wall break extends the fighters' arena limit past the stage def's
+ * wallDistance (stagebreaks WALL_EXTEND), but the fight camera kept
+ * clamping its center to the ORIGINAL wall (8.4 - 1.2 = 7.2 on
+ * Octagonal Shrine) while the fighters fought on past the breach —
+ * breach debris/glow sat between camera and fighters and covered
+ * them. Tekken/DOA knock-through: the camera follows the fight into
+ * the new area. The clamp bound is therefore the CURRENT arena
+ * limit when it is wider than the authored wall, never narrower.
+ */
+export function fightCameraWallDistance(stageWallDistance, arenaLimit) {
+  const stage = Number.isFinite(stageWallDistance) && stageWallDistance > 0
+    ? Math.abs(stageWallDistance) : 8.4;
+  const limit = Number.isFinite(arenaLimit) && arenaLimit > 0
+    ? Math.abs(arenaLimit) : 0;
+  return Math.max(stage, limit);
+}
+
+/**
+ * Break-debris fade (same defect): debris/shards/glow must clear the
+ * camera lane instead of settling opaque in front of the fighters.
+ * Opacity ramps to 0 over the last `fadeSecs` of life (was 0.6 s,
+ * after seconds opaque at the breach). Pure so it is unit-testable.
+ */
+export function debrisFadeOpacity(life, fadeSecs = 1.2) {
+  const l = Number.isFinite(life) ? life : 0;
+  const f = Number.isFinite(fadeSecs) && fadeSecs > 0 ? fadeSecs : 1.2;
+  return Math.max(0, Math.min(1, l / f));
+}
+
+/**
+ * Camera-lane occlusion fade (same defect, industry FG pattern):
+ * break debris between the camera and the fighters must not cover
+ * them. Returns the opacity cap for a debris piece at `dist` metres
+ * from the camera->fight-centre segment: inside the lane it fades
+ * to a ghost, outside it keeps its life fade.
+ */
+export function occlusionOpacityCap(dist, laneRadius = 1.4) {
+  const d = Number.isFinite(dist) ? dist : Infinity;
+  const r = Number.isFinite(laneRadius) && laneRadius > 0 ? laneRadius : 1.4;
+  if (d >= r) return 1;
+  return 0.12 + 0.88 * (d / r) * (d / r);
+}
+
+/**
+ * Steel-cage camera/fence handling, broadcast-cage way (owner Dec 27 research:
+ * docs/CAGE-CAMERA-2K26-2026-12-27.md). Broadcast camera sits OUTSIDE
+ * the cage; the nearest chainlink wall stays VISIBLE but eased so the
+ * fight reads through it, frame/beams/posts stay opaque, far/side
+ * walls stay full. Close cuts put the camera INSIDE the cage, where
+ * no wall is between camera and fighters and nothing eases. The cage
+ * is never removed/ghosted (owner Dec 26 23:06): opacity floor 0.6.
+ */
+export const CAGE_NEAR_WALL_OPACITY = 0.6;
+export function cageWallOpacity(camX, camZ, side, half = 4.7) {
+  const between =
+    (side === 'front' && camZ > half) || (side === 'back' && camZ < -half) ||
+    (side === 'left' && camX < -half) || (side === 'right' && camX > half);
+  return between ? CAGE_NEAR_WALL_OPACITY : 1;
+}
+
+/**
+ * Cage camera collision (broadcast-cage patch notes: "Improved camera collision
+ * for steel cage"): the camera may sit outside (broadcast) or inside
+ * (close cut) but never IN the fence plane. A dead zone around the
+ * front wall pushes the camera back outside, so chainlink never
+ * slices through the near plane / fills the frame.
+ */
+export function cageCameraCollisionZ(z, half = 4.7, clearance = 0.55) {
+  if (!Number.isFinite(z)) return half + clearance;
+  if (z > half - clearance && z < half + clearance) return half + clearance;
+  return z;
+}
+
+/** Distance from point P to segment A->B (plain numbers, no THREE). */
+export function pointSegmentDistance(px, py, pz, ax, ay, az, bx, by, bz) {
+  const abx = bx - ax, aby = by - ay, abz = bz - az;
+  const len2 = abx * abx + aby * aby + abz * abz;
+  let t = len2 > 0 ? ((px - ax) * abx + (py - ay) * aby + (pz - az) * abz) / len2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const dx = px - (ax + abx * t), dy = py - (ay + aby * t), dz = pz - (az + abz * t);
+  return Math.hypot(dx, dy, dz);
+}

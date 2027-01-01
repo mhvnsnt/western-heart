@@ -1,0 +1,59 @@
+{
+ "lip_roll_lower_removed": {
+  "tris_removed": 595,
+  "tris_kept_upper": 557
+ },
+ "corner_aperture_cut": {
+  "tris_removed": 0,
+  "tri_indices": [
+   150288,
+   150300,
+   150307,
+   150358,
+   165431,
+   165441,
+   165442,
+   165447,
+   165540
+  ],
+  "tris_kept": 284739
+ },
+ "inner_shelf_tuck": {
+  "verts_weighted": 134,
+  "max_dz_mm": -3.0,
+  "max_dy_mm": -0.5,
+  "front_z_before_mm": 69.39855962991714,
+  "front_z_after_mm": 66.39855962991714
+ },
+ "shelf_jaw_weight": {
+  "verts_changed": 58,
+  "jaw_mean_before": 0.664,
+  "jaw_mean_after": 0.897
+ },
+ "GNM_TONGUE": {
+  "dy_mm": -1.0,
+  "dz_mm": -4.0,
+  "max_before_mm": [
+   19.0,
+   1518.7,
+   53.9
+  ],
+  "max_after_mm": [
+   19.0,
+   1517.7,
+   49.9
+  ]
+ },
+ "GNM_TEETH_UPPER": {
+  "dy_mm": 1.0,
+  "min_y_before": 1524.1,
+  "min_y_after": 1525.1
+ },
+ "GNM_GUMS_UPPER": {
+  "dy_mm": 1.0,
+  "min_y_before": 1531.8,
+  "min_y_after": 1532.8
+ },
+ "model_sha256": "8d74225b0a9ef679c07eff98fa4e37701a6cf64a638be709faffa77000778620",
+ "model_bytes": 38119188
+}

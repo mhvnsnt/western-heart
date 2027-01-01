@@ -1,0 +1,69 @@
+[9.1s] === FIGHT v5: Pantera (P1) vs Cain Elias (P2) — live site, 390x844, LOW quality, video ON, no in-run screenshots ===
+[55.9s] menu active. footer: "WESTERN HEART · DEV BUILD"
+[57.6s] CAPTURE STATE: menu reached, video recording (gameplay follows)
+[59.0s] DOM click [menu -> versus submenu] -> "clicked 02VERSUS1v1 · Team Battle"
+[62.2s] DOM click [versus -> 1v1] -> "clicked 1V1 VERSUS"
+[63.4s] screen screen-vssetup active (versus setup)
+[66.0s] Stage SELECT button: NOT FOUND on vssetup (no button matching /stage/i)
+[66.7s] DOM click [vssetup -> select] -> "clicked CHOOSE FIGHTERS →"
+[68.0s] screen screen-select active (fighter select)
+[70.9s] char grid cards (80): [{"id":"pantera","text":"PA PANTERAGrappler"},{"id":"menajerii","text":"ME MENAJERIIBeast Instinct / S"},{"id":"cainelias","text":"CA CAIN ELIASGrappler"}]
+[71.6s] format -> "clicked 1V1 FIGHT"
+[73.5s] after format: sel={"vsMode":"solo","phase":"pick","activeSide":"p1","hlP1":null,"hlP2":null,"lkP1":null,"lkP2":null} selectTimer="88"
+[73.5s] P1: clicking Pantera card
+[74.5s] pantera click -> true
+[76.8s] after P1 Pantera click: sel={"vsMode":"solo","phase":"pick","activeSide":"p1","hlP1":"pantera","hlP2":null,"lkP1":null,"lkP2":null}
+[78.0s] DOM click [select confirm P1] -> "clicked confirm (lock P1)"
+[79.6s] after P1 confirm: sel={"vsMode":"solo","phase":"pick","activeSide":"p2","hlP1":"pantera","hlP2":null,"lkP1":"pantera","lkP2":null}
+[79.6s] P2: clicking Cain Elias card (cursor move; do NOT confirm)
+[81.1s] cainelias click -> true
+[82.7s] after P2 Cain Elias click: sel={"vsMode":"solo","phase":"pick","activeSide":"p2","hlP1":"pantera","hlP2":"cainelias","lkP1":"pantera","lkP2":null} selectTimer="90"
+[82.7s] CHECK 1: SKIPPED (timer wait breaks load; headed Nov 8 PASSED) - confirming P2 now
+[84.1s] DOM click [select confirm P2 (fight 1)] -> "clicked confirm (lock P2, fight 1)"
+[85.6s] screen screen-stage active (stage (fight 1))
+[85.6s] CDN FETCH 404 ps://western-heart-assets.mhvnsnt.workers.dev/roster/cain-elias/attires/attire1/model-rigged-cdn.glb
+[86.4s] after P2 confirm: sel={"vsMode":"solo","phase":"done","activeSide":"p2","hlP1":"pantera","hlP2":"cainelias","lkP1":"pantera","lkP2":"cainelias"}
+[88.5s] stage screen: stageFoe="" preview="SHRINE OF THE BLADE"
+[89.3s] shrine card click -> "shrine | SHRINE OF THE BLADEOctagonal Shrine (Cen"
+[90.9s] DOM click [stage confirm] -> "clicked stage confirm"
+[90.9s] waiting for fight load (game.running), up to 300 s...
+[91.8s] loading: Loading fighters…
+[127.5s] CDN FETCH 404 https://mhvnsnt.github.io/western-heart/roster/cain-elias/attires/attire1/model-rigged-cdn.glb
+[220.9s] CDN FETCH 404 ps://western-heart-assets.mhvnsnt.workers.dev/roster/cain-elias/attires/attire1/model-rigged-cdn.glb
+[241.9s] CDN FETCH 404 https://mhvnsnt.github.io/western-heart/roster/cain-elias/attires/attire1/model-rigged-cdn.glb
+[246.0s] CDN FETCH 200 dn.jsdelivr.net/gh/mhvnsnt/western-heart@main/roster/cain-elias/attires/attire1/model-rigged-cdn.glb
+[351.5s] LOAD: fightStarted=true after 260.6s
+[361.6s] fight start state: p1="PANTERA" p2="CAIN ELIAS" roundState=idle timer=60
+[361.6s] CHECK 2: HUD p1="PANTERA" p2="CAIN ELIAS" (want PANTERA vs CAIN ELIAS)
+[497.8s] roundState=fight timer=60 — fighting
+[497.8s] attack phase: approaching + striking J/K
+[523.6s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[542.7s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[561.0s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[577.9s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[613.5s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[629.9s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[662.7s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[719.0s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[792.3s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[818.3s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[835.4s] CHECK 4: attack-data="CLEAN HIT 0" p1hp=0 p2hp=0
+[835.4s] pressing L (surge) to test the fail cue
+[892.4s] after L: attack-data="CLEAN HIT 0"
+[970.4s] THROW PROMPT VISIBLE: "BREAK THE THROW — TAP LP"
+[970.5s] CHECK 6: opening pause (Escape)
+[1036.6s] paused=false screens=["screen-result"]
+[1049.4s] BUTTONS[pause-menu]: [{"id":"","text":"REMATCH"},{"id":"","text":"CHANGE FIGHTER"},{"id":"","text":"REPLAYS"},{"id":"","text":"MAIN MENU"}]
+[1063.7s] CLOTHING click -> {"id":"wh-clothing","text":"CLOTHING\n        Take off / put on each "}
+[1096.0s] CHECK 6 RESULT after CLOTHING click: {"panels":[],"paused":false}
+[1126.0s] DOM click [pause back] -> "no BACK"
+[1162.0s] CHECK 6 resume: resumed=true paused=false roundState=over
+[1162.0s] CHECK 8: going passive (hold block + retreat) to reach 00...
+[1215.6s] CHECK 8 RESULT: roundOver=true roundState=over timer=59.73 banner="DOUBLE K.O." p1hp=0 p2hp=0
+[1238.5s] camera-after-00: roundState=over
+[1238.5s] rounds 2-3: staying passive to reach the result screen...
+[1300.7s] CHECK 7 RESULT: matchOver=true title={"visible":true,"text":"YOU LOSE","scrollW":321,"clientW":307} sub="The shrine is silent. Run it back."
+[1300.7s] CHECK 5 (throw prompt) overall: seen=true
+[1323.4s] DOM click [result -> main menu] -> "clicked MAIN MENU"
+[1333.2s] back at menu: screens=["screen-menu"] footer="WESTERN HEART · BUILD Nov 15, 2026, 10:34 PM · 528aeea"
+[1339.8s] renamed video -> /home/hatch/workspace/western-heart-audit/proof-piece1-fixes/f3-pantera-vs-cain-elias.webm

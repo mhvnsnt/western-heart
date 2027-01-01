@@ -1,0 +1,29 @@
+{
+ "format": "wh-t7-wire/1",
+ "code": "jin",
+ "dir": "jin",
+ "fighters": {
+  "demonio": {
+   "pack": "moves.demonio.pack.json",
+   "moveset": "game/assets/movesets/demonio.json",
+   "throws": "throws/pairs.json",
+   "chains": "throws/chains.json",
+   "contacts": "throws/contacts.json",
+   "exact_damage": true,
+   "source_rows_added": 34,
+   "moves_wired": 76,
+   "clips": 53
+  },
+  "rin": {
+   "pack": "moves.rin.pack.json",
+   "moveset": "game/assets/movesets/rin.json",
+   "throws": "throws/pairs.json",
+   "chains": "throws/chains.json",
+   "contacts": "throws/contacts.json",
+   "exact_damage": true,
+   "source_rows_added": 31,
+   "moves_wired": 73,
+   "clips": 52
+  }
+ }
+}

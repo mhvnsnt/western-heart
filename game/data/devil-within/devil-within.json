@@ -1,0 +1,302 @@
+{
+ "format": "western-heart devil-within data pack v1",
+ "date": "2026-12-21",
+ "lane": "C",
+ "canon_law": "Devil Within structure cloned, flesh proprietized as The Heart and Mind Inside (docs/modes/HEART-AND-MIND-INSIDE.md). No Jin Kazama character in WH; Devil Jin kit is moveset donor data only (game/data/heartmind-dw-teardown.json canon_law). Any WH fighter descends; Soul Surge replaces Devil Gene transform.",
+ "tekken_base_law": "Additive mode on Tekken base: default match stays KO/rounds/health; pin/submission remain match-rule/type only; WH extras stay. This mode is a selectable side mode, never the default match.",
+ "sources": [
+  {
+   "name": "Held repo teardown (main a736425)",
+   "paths": [
+    "teardown/TEARDOWN-PART-B-DEVIL-WITHIN.md",
+    "teardown/tekken5/DEVIL-WITHIN-DATA.md",
+    "teardown/tekken5/DW-DECODE-LOG.md",
+    "teardown/tekken5/DW-STORY-SCRIPT.md",
+    "teardown/tekken5/dw-motion-bank.json (220 clips, 214 extracted)",
+    "teardown/tekken5/moj-stage-geometry.json",
+    "game/data/moveset-library/banks/dw.json (165 moves)",
+    "game/data/heartmind-dw-teardown.json"
+   ]
+  },
+  {
+   "name": "Tekkenpedia Devil Within",
+   "url": "https://eng.tekkenpedia.com/wiki/Devil_Within/"
+  },
+  {
+   "name": "Tekken Wiki Devil Within (Mode)",
+   "url": "https://tekken.fandom.com/wiki/Devil_Within_(Mode)"
+  },
+  {
+   "name": "MrPrinceYL/devilwithin-coop \u2014 community static recompilation, decoded DevilWithin.md + coop.md (no game files; bring-your-own-disc tools)",
+   "url": "https://github.com/MrPrinceYL/devilwithin-coop"
+  },
+  {
+   "name": "TekkenMods extracting vanilla Tekken 5 assets (csplitb/Noesis, NUDP/TIM2/MIF)",
+   "url": "https://tekkenmods.com/article/48/extracting-vanilla-tekken-5-assets-for-modding"
+  },
+  {
+   "name": "Tekken 5 USA manual text (archive.org)",
+   "url": "https://archive.org/stream/ps2_Tekken_5_USA/Tekken_5_USA_djvu.txt"
+  }
+ ],
+ "held_census": {
+  "dw_files_inventoried": 242,
+  "dw_files_extracted": 236,
+  "motion_clips": 220,
+  "motion_clips_extracted": 214,
+  "moveset_bank_moves": 165,
+  "wave_echo_archetypes": 12,
+  "boss_kits": 5,
+  "boss_bodies": 4,
+  "moj_stage_objects": 4,
+  "audio_inventory": "teardown/tekken5/dw-audio-inventory.json",
+  "ready_flag_in_heartmind_json": false,
+  "nulls_in_heartmind_json": [
+   "enemyAi",
+   "waveTables",
+   "doorSystems"
+  ]
+ },
+ "decoded_archive_facts": {
+  "archive": "TK5DATA2.BIN is Devil Within's own archive, unencrypted and uncompressed, 244426640 bytes, built-in directory 326 entries (area 196, list 62, common 40, stream 13, test 11, script 3) \u2014 devilwithin-coop DevilWithin.md \u00a73",
+  "boot": "TK5DATA3.BIN entry 4 = Devil Within LZ-compressed ELF, loaded via TK5DATA4 program loader \u2014 devilwithin-coop README",
+  "areas": [
+   "lab_A",
+   "lab_B",
+   "egy_A",
+   "blu_A",
+   "blu_B"
+  ],
+  "rooms_per_area": "1-4 progress, 5 boss, 6 save room, plus later 7-9 additions (spiral 3-3a, 4-2b, 5-x); developer warp list area/mpl.txt 81 entries",
+  "character_profiles": 60,
+  "gimmick_types": 163,
+  "collect_flags": "0x200-0x227 (40 symbols = 8 per stage x 5)"
+ },
+ "stages": [
+  {
+   "n": 1,
+   "area": "lab_A",
+   "source_theme": "G Corp laboratory (industrial)",
+   "wh_stage": "THE THRESHOLD",
+   "boss": {
+    "source": "Modified Gun Jack (boss1, kmb1: machine gun, shotgun, jumping shot; body scale 300)",
+    "wh": "WARDEN OF THE THRESHOLD",
+    "held_kit": "warden 39 clips"
+   },
+   "enemies": [
+    "tk_* soldiers (standard1/2, speed1, tricky1, power1/2, lv1-lv4)",
+    "JACKs"
+   ],
+   "story_beat": "Prologue: raid on Zaibatsu lab, ambush by JACKs, black wings; after boss: G Corp logo, underground passage, failed experiments in tanks"
+  },
+  {
+   "n": 2,
+   "area": "lab_B",
+   "source_theme": "Laboratory medical wing / child's bedroom (industrial)",
+   "wh_stage": "THE GALLERY OF MASKS",
+   "boss": {
+    "source": "Heihachi clones (boss2 variants A-D, Heihachi/Kazuya moves hei/he/kz; first clone then three at once; scale 400, D 500)",
+    "wh": "THE MASKS",
+    "held_kit": "boss2 body/init"
+   },
+   "enemies": [
+    "tk_* soldiers",
+    "JACKs"
+   ],
+   "story_beat": "After boss: monitors show ruins, lab built on ancient ruins, Ogre shadow"
+  },
+  {
+   "n": 3,
+   "area": "egy_A",
+   "source_theme": "Aztec/Egypt tomb ruins",
+   "wh_stage": "THE DROWNING ROOM",
+   "boss": {
+    "source": "True Ogre (boss3, snd_c_03_ogre; fire breath, flight, teleport; scale 400)",
+    "wh": "THE DROWNED OGRE",
+    "held_kit": "drowned_ogre 29 clips, 111 bones"
+   },
+   "enemies": [
+    "tk_* soldiers",
+    "mon_* mutants (standard1/2, speed1, tricky1, power1/2, lv1-lv4)"
+   ],
+   "story_beat": "After boss: Ogre escapes into ruins, awakened by the devil; ruins-controlled enemies"
+  },
+  {
+   "n": 4,
+   "area": "blu_A",
+   "source_theme": "Blue ruins / alien-mystical spaceship interior (grey-green)",
+   "wh_stage": "THE FURNACE",
+   "boss": {
+    "source": "Soul Sphere / Ruins Energy Ball \u2014 arena boss BossStage04: core, crystals, satellites, barrier, hit zone + monster waves; NO boss4 character (numbering gap explained)",
+    "wh": "SOUL SPHERE arena (missing body is the design)",
+    "held_kit": "none \u2014 no boss4 init, no moj_stg03"
+   },
+   "enemies": [
+    "mon_* mutants"
+   ],
+   "story_beat": "After boss: ruins were a seal on Ogre; earth shakes, stronger Ogre appears",
+   "secret": "StarBlade item behind rock door with red symbol in room 4-2 (blu_A_002), laser opens it"
+  },
+  {
+   "n": 5,
+   "area": "blu_B",
+   "source_theme": "Blue ruins deeper, higher complexity",
+   "wh_stage": "THE STILL POINT",
+   "boss": {
+    "source": "True Ogre (boss3) then Monstrous/True Ogre (boss5, snd_c_05_ogre + METAMO transform, bhb_ai_boss5_lv1; whirlwinds, stomps, sweeps) \u2014 both on one player health bar",
+    "wh": "THE UNMASKED / shadow self",
+    "held_kit": "unmasked 42 clips, 111 bones"
+   },
+   "enemies": [
+    "mon_* mutants"
+   ],
+   "story_beat": "Epilogue: Ogre dissolves into light, ruins crumble, hundreds of JACKs, white light, black wings into night sky"
+  }
+ ],
+ "enemies": {
+  "families": [
+   {
+    "id": "tk",
+    "source": "G Corp soldiers / Tekken Army, Jack sounds snd_c_tks + snd_c21jac",
+    "areas": [
+     "lab_A",
+     "lab_B",
+     "egy_A"
+    ]
+   },
+   {
+    "id": "mon",
+    "source": "Ogre mutants, snd_c_monst, light-grey by design",
+    "areas": [
+     "egy_A",
+     "blu_A",
+     "blu_B"
+    ]
+   }
+  ],
+  "archetypes": [
+   "standard1",
+   "standard2",
+   "speed1",
+   "tricky1",
+   "power1",
+   "power2"
+  ],
+  "levels": [
+   "lv1",
+   "lv2",
+   "lv3",
+   "lv4"
+  ],
+  "held_archetype_inits": 12,
+  "ai_route": "bhb_ai_* scripts + char_prof.bin 60 profiles in TK5DATA2 list/ + common/ (unencrypted) via devilwithin-coop tools/dw_extract.py on boss's own disc or held range-fetch; AI writes same input buffer as player (coop.md) so WH AI brains plug into same input path"
+ },
+ "mechanics": {
+  "controls": {
+   "punch": "Square",
+   "kick": "X",
+   "block": "Triangle",
+   "jump": "Circle (double-jump indispensable)",
+   "throw": "Square+X",
+   "combos": [
+    "Square,Square,X",
+    "X+Circle",
+    "Square+Circle uppercut",
+    "L1+Square 5-hit + rising punch",
+    "L1+X jump kicks",
+    "R1+Circle forward roll",
+    "R1+down,Circle back flip"
+   ],
+   "transform": "L1+Triangle at full Devil Gauge, toggle back same input",
+   "wh_mapping": "WH fighter's real moveset on Tekken-base inputs; limited brawler layer (punch/kick/block/jump) + specials, per HEART-AND-MIND-INSIDE"
+  },
+  "devil_gauge": {
+   "source": "Full meter -> Devil Jin: far more powerful, lasers at range/around, drains health + meter; use sparingly, key on harder difficulties and for symbol doors",
+   "wh": "Soul Surge meter -> channel nine souls (soulurge.js already in engine); health-drain risk/reward kept",
+   "held_donor": "surge kit 52 clips + surge_bloom transform 4 clips (gym_djin_newhane00-03)"
+  },
+  "progression": "5 stages gated by boss defeat; multi-tiered hallways, interconnected passages, platforming rising in complexity, door/key puzzles (access + deactivate doorways), breakables, surprise enemy groups; result screen then save screen per stage; game over -> Retry continue",
+  "drops_items": {
+   "force": "Enemies drop Force (fight money for customization) or healing pickups; gold amount computed from enemy level; item types 0x873 gold, 0x876/0x877 life S/M, 0x878 life L (in table, never dropped/placed)",
+   "gems": "Blue gems / red gems (Tekken Wiki items list)",
+   "symbols": "40 red Devil symbols, 8/stage, second playthrough stage-select; each unlocks a 500,000G customization item; some above breakables \u2014 look before breaking",
+   "collect_placements": "item_collect placed 83x across .evb/.evd; gold S/M/L, life S/M placed; luminous variants + life L modelled, never placed"
+  },
+  "ranking": "Per stage: time, total damage, retries, Force collected -> rank (S highest) multiplies Force; stage select after first clear to improve rank / farm Force; difficulties selectable",
+  "unlockables_source": [
+   "1,000,000G first-clear bonus",
+   "Cathedral stage",
+   "Devil Jin playable",
+   "Devil Within stage select",
+   "Final Stage",
+   "Final Stage 2",
+   "StarBlade (stage 4 secret)",
+   "Devil-form full run: beat on medium + all symbols, hold L2+SELECT+R3 at stage select/new game; devil bar becomes laser bar"
+  ],
+  "cutscene_flow": "Intermission text screens (2D For INTERMISSION): OPENING, STAGE2-5, INSTRUC, ENDING, CREDITS; pages per scene 3,2,3,2,2,4; story messages 63-270 in cap_teg_msg_font_account CAP format; held script teardown/tekken5/DW-STORY-SCRIPT.md; WH: per-fighter entry -> mid-stage beats (CANON Being purified of) -> shadow confrontation -> resolution via menus.js playStoryBeats + heartmind.js"
+ },
+ "wh_mapping": [
+  {
+   "dw": "5 stages lab->lab->ruins->blue ruins->deeper",
+   "wh": "THE THRESHOLD -> GALLERY OF MASKS -> DROWNING ROOM -> FURNACE -> STILL POINT (Eastern Mind lands)"
+  },
+  {
+   "dw": "Jin only",
+   "wh": "ANY fighter, own storyline (canon law: no Jin character)"
+  },
+  {
+   "dw": "tk/mon enemies",
+   "wh": "Echoes: roster fighters as inner demons, dark tint, real movesets; 12 held archetype inits seed wave echoes"
+  },
+  {
+   "dw": "5 bosses",
+   "wh": "Stage wardens -> shadow self final; held boss kits/bodies above"
+  },
+  {
+   "dw": "Devil Gauge transform + health drain",
+   "wh": "Soul Surge (soulurge.js) + surge donor kit 52 clips"
+  },
+  {
+   "dw": "Health pickups / Force / symbols",
+   "wh": "Soul embers +30-35% HP between waves; Force -> customization currency; 40 symbols -> 40 customization unlocks"
+  },
+  {
+   "dw": "Ranking S/A/B/C x Force",
+   "wh": "Same subjects (time/damage/retries/Force), records heartmind_<fighterId> / _clear"
+  },
+  {
+   "dw": "Door/platform/breakable gimmicks (163 types, gim.db)",
+   "wh": "doorSystems seam in HM_TEARDOWN; gimmick table 0x2D3158 decoded by community recomp"
+  }
+ ],
+ "solved_gap_routes": [
+  {
+   "gap": "enemyAi null",
+   "route": "Extract bhb_ai_* + char_prof.bin (60 profiles) from TK5DATA2 list/+common/ \u2014 archive is unencrypted/uncompressed with built-in 326-entry directory; tool: devilwithin-coop tools/dw_extract.py; source: boss's own Tekken 5 disc dump OR held archive range-fetch already used for 236/242 files. No sign-in, no retail encrypted pull."
+  },
+  {
+   "gap": "waveTables null",
+   "route": "Parse area/<area>/<area>_00N.evb/.evd placements + mpl.txt warp list (81 entries) from same TK5DATA2 extraction; placements name every gim_item_*/enemy spawn per room (item_collect 83x counted this way by community)."
+  },
+  {
+   "gap": "doorSystems null",
+   "route": "common/gim.db + 163-type gimmick table (0x2D3158) + .evb instance names from same extraction; door/key/seal variants inventoried in DevilWithin.md \u00a73a."
+  },
+  {
+   "gap": "Stage geometry beyond moj_stg00/01/02/04",
+   "route": "area/*.pak BDPK packages (obj_bg_* room geometry ~870KB/room) in TK5DATA2; NUDP/TIM2/MIF carving via TekkenMods csplitb+Noesis route; held moj-stage-geometry.json already covers map objects."
+  },
+  {
+   "gap": "Meter/gem/rank numbers not as text in TK5DATA1",
+   "route": "Decoded ELF tables via devilwithin-coop sheets (functions/memory/strings CSV) generated from own disc with Ghidra pipeline in its README; HP/devil fields already located (figure data +0x301C/+0x3020 HP, +0x3024/+0x3028 devil gauge)."
+  },
+  {
+   "gap": "Keyframe packing / type-7 rotation",
+   "route": "Held DW-DECODE-LOG structural decode + community recomp sheets/instructions for devil.elf; motion bank 214/220 clips already extracted as interim."
+  }
+ ],
+ "menu_hook": {
+  "owner": "Lane B (menu flow files) \u2014 not edited here",
+  "exact_hook": "In game/js/modes.js mode registry add entry {id:'devil-within', label:'The Heart and Mind Inside', data:'game/data/devil-within/devil-within.json', start:()=>window.WHDevilWithin.start()} and load game/js/devil-within-mode.js before modes.js; menus.js button routes to modes entry id 'devil-within'. Existing heartmind.js controller remains the playable Phase-1 path; this pack feeds HM_TEARDOWN seams (enemyAi/waveTables/doorSystems) when extraction lands."
+ }
+}

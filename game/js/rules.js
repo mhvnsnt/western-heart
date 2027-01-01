@@ -40,6 +40,9 @@ export const RULE_DEFAULTS = {
   roundTime: 60,      // seconds; 0 = INFINITY
   guardDamage: true,  // chip damage on block
   stageMode: 'select',// versus: 'select' | 'random'
+  matchType: 'tekken',// DEFAULT Tekken KO/rounds/health; 'pin'|'submission'|'wrestling' are selectable match types only
+  countOut: 10,       // wrestling match type: seconds outside before count-out (0 = off)
+  cageWeapons: ['chair', 'kendo'], // steel cage: weapons inside at start; rest wait outside to bring in (cage-weapon-select.js)
 };
 
 export function getRules() {

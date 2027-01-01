@@ -1,0 +1,184 @@
+{
+ "model_sha256": "88a3682a1d2dff089e22d2bba67b5f2c43c64dab554a31e224df9daa83879ae7",
+ "base_eyes4_sha256": "62918427e0535fef88b8a07dbcb027d52045f5f310413a6e2598dc938344d80f",
+ "unused": "PR #2148 eyes4 62918427 third-eye procedural lid + mouth teeth/lip seating UNUSED_DO_NOT_USE; bottom two eyes perfected baked locked, do not touch",
+ "changed": [
+  {
+   "part": "OkashiiGyoza",
+   "attr": "morph_blink_3",
+   "maxdiff_mm": 15.726592915598303,
+   "verts_changed": 72
+  },
+  {
+   "part": "GNM_TEETH_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_TEETH_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_TEETH_LOWER",
+   "attr": "POSITION",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_TEETH_LOWER",
+   "attr": "NORMAL",
+   "verts_changed": 738
+  },
+  {
+   "part": "GNM_GUMS_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_GUMS_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_GUMS_LOWER",
+   "attr": "POSITION",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_GUMS_LOWER",
+   "attr": "NORMAL",
+   "verts_changed": 702
+  },
+  {
+   "part": "GNM_TONGUE",
+   "attr": "POSITION",
+   "verts_changed": 933
+  },
+  {
+   "part": "GNM_TONGUE",
+   "attr": "NORMAL",
+   "verts_changed": 933
+  },
+  {
+   "part": "GNM_TONGUE",
+   "attr": "COLOR_0",
+   "verts_changed": 933
+  },
+  {
+   "part": "GNM_MOUTH_SOCK",
+   "attr": "POSITION",
+   "verts_changed": 406
+  },
+  {
+   "part": "GNM_MOUTH_SOCK",
+   "attr": "NORMAL",
+   "verts_changed": 406
+  },
+  {
+   "part": "GNM_MOUTH_SOCK",
+   "attr": "COLOR_0",
+   "verts_changed": 406
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "POSITION",
+   "verts_changed": 1597
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "NORMAL",
+   "verts_changed": 1593
+  },
+  {
+   "part": "GNM_LID_3",
+   "attr": "morph_blink_3",
+   "maxdiff_mm": 17.099999939091504,
+   "verts_changed": 1597
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "POSITION",
+   "verts_changed": 1042
+  },
+  {
+   "part": "GNM_LIP_UPPER",
+   "attr": "NORMAL",
+   "verts_changed": 1794
+  }
+ ],
+ "bottom_eyes_perfected_identical": {
+  "skin_blink_L": true,
+  "skin_blink_R": true,
+  "GNM_EYE_L_POSITION": true,
+  "GNM_EYE_L_NORMAL": true,
+  "GNM_EYE_L_COLOR_0": true,
+  "GNM_EYE_L_JOINTS_0": true,
+  "GNM_EYE_L_WEIGHTS_0": true,
+  "GNM_SOCKET_L_POSITION": true,
+  "GNM_SOCKET_L_NORMAL": true,
+  "GNM_SOCKET_L_COLOR_0": true,
+  "GNM_SOCKET_L_JOINTS_0": true,
+  "GNM_SOCKET_L_WEIGHTS_0": true,
+  "GNM_LID_L_POSITION": true,
+  "GNM_LID_L_NORMAL": true,
+  "GNM_LID_L_TEXCOORD_0": true,
+  "GNM_LID_L_JOINTS_0": true,
+  "GNM_LID_L_WEIGHTS_0": true,
+  "GNM_EYE_R_POSITION": true,
+  "GNM_EYE_R_NORMAL": true,
+  "GNM_EYE_R_COLOR_0": true,
+  "GNM_EYE_R_JOINTS_0": true,
+  "GNM_EYE_R_WEIGHTS_0": true,
+  "GNM_SOCKET_R_POSITION": true,
+  "GNM_SOCKET_R_NORMAL": true,
+  "GNM_SOCKET_R_COLOR_0": true,
+  "GNM_SOCKET_R_JOINTS_0": true,
+  "GNM_SOCKET_R_WEIGHTS_0": true,
+  "GNM_LID_R_POSITION": true,
+  "GNM_LID_R_NORMAL": true,
+  "GNM_LID_R_TEXCOORD_0": true,
+  "GNM_LID_R_JOINTS_0": true,
+  "GNM_LID_R_WEIGHTS_0": true,
+  "GNM_EYE_3_POSITION": true,
+  "GNM_EYE_3_NORMAL": true,
+  "GNM_EYE_3_COLOR_0": true,
+  "GNM_EYE_3_JOINTS_0": true,
+  "GNM_EYE_3_WEIGHTS_0": true,
+  "GNM_SOCKET_3_POSITION": true,
+  "GNM_SOCKET_3_NORMAL": true,
+  "GNM_SOCKET_3_COLOR_0": true,
+  "GNM_SOCKET_3_JOINTS_0": true,
+  "GNM_SOCKET_3_WEIGHTS_0": true
+ },
+ "bottom_all_identical": true,
+ "animations_identical": true,
+ "materials_identical": true,
+ "skin_rest_position_identical": true,
+ "timing": {
+  "lower_period_s": 2.0,
+  "third_period_s": 4.0,
+  "third_delay_s": 0.45,
+  "unchanged": true
+ },
+ "measurements": {
+  "skin_blink3_max_dy_mm": -16.5,
+  "skin_blink3_max_dz_mm": 7.5,
+  "original_line_center_y_mm": [
+   1651.0,
+   1634.5
+  ],
+  "lid3_rest_band_mm": [
+   20.8,
+   9.37
+  ],
+  "upper_teeth_bottom_y_mm": 1527.2,
+  "lip_bottom_y_mm": 1527.2,
+  "defects": [
+   "closed third crease thin dark slit in extreme closeup",
+   "mouth interior low-poly tongue/sock still jagged in extreme closeup, darkened/recessed",
+   "upper teeth only tips visible in AA (recessed clear of lip, no clipping)",
+   "top eye maybe 3 shades darker NOT applied, owner show-before-darker",
+   "in-engine check + owner verdict owed"
+  ]
+ }
+}

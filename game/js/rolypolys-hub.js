@@ -316,7 +316,7 @@ export function mountRolyPolysHub(host) {
     // one short line now; the full rules live in the selects below.
     '<div class="gw-hub-head"><img src="assets/godwithin/banabana-sea.png" alt="Banabana MK.1 crossing the violet sea at dawn" />' +
     '<h3>BANABANA MK.1</h3>' +
-    '<p>RIN sails the Nine Souls across 7 areas. One item per scene — winnings pay Soul Shards.</p></div>' +
+    '<p>RIN sails the Nine Souls across 7 areas. One item per scene; finish every scene in an area to unlock its ending cinematic. Winnings pay Soul Shards.</p></div>' +
     '<div class="wh-row"><label>Area <select id="rp-area"></select></label>' +
     '<label>Region <select id="rp-region"></select></label>' +
     '<label>Scene <select id="rp-scene"></select></label>' +
@@ -360,8 +360,8 @@ export function mountRolyPolysHub(host) {
   function refreshStatus() {
     const p = areaProgress(state, world, state.area);
     progressEl.textContent = 'Area ' + state.area + ': ' + p.visited + '/' + p.total +
-      ' scenes · ' + state.items.length + ' items · ' + state.endings.length +
-      ' endings · ' + state.shardsEarned + ' shards';
+      ' scenes visited · ' + state.items.length + ' items · ' + state.endings.length +
+      ' endings unlocked · ' + state.shardsEarned + ' shards earned here.';
     itemsEl.textContent = state.items.length
       ? 'Items: ' + state.items.slice(-12).join(', ') + (state.items.length > 12 ? ' …' : '')
       : 'Items: none yet — visit a scene to collect its item.';

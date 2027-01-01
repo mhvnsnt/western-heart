@@ -84,8 +84,8 @@ test('wiring: per-fighter loader, t7 pick ahead of bank rows, stance-skeleton re
   const t3 = src('game/js/t3anims.js'), fi = src('game/js/fighter.js');
   const mv = t3.match(/export const T7_MOVES = \{([\s\S]*?)\n\};/);
   assert.ok(mv, 'T7_MOVES');
-  assert.match(mv[1], /negativo: \{ bank: 'bryan', dir: 'assets\/anim\/t7\/negan\/' \}/);
-  assert.match(t3, /negativo: \{ bank: 'bryan', dir: 'assets\/anim\/t7\/negan\/' \}/, 'stance and moves share the skeleton dir');
+  assert.match(mv[1], /negativo: \{ bank: 't7_negan', dir: 'assets\/anim\/t7\/negan\/' \}/);
+  assert.match(t3, /negativo: \{ bank: 't7_negan', dir: 'assets\/anim\/t7\/negan\/' \}/, 'stance and moves share the skeleton dir');
   assert.match(t3, /export function t7MoveRetarget\(/);
   assert.match(t3, /if \(model\) \{ const pm = _retargetCache\.get\(model\); if \(!pm \|\| !pm\.get\(t\.skelId\)\) return null; \}/,
     'never retarget a move for a model whose stance rest pose was not captured');
@@ -102,7 +102,7 @@ test('the real loader builds Negan move clips with forward root motion', async (
   const T = await import(join(ROOT, 'game/js/t3anims.js'));
   const r = await T.ensureT7Moves('negativo', THREE);
   assert.ok(r, 'pack loaded');
-  const mc = T.t7MoveClip('negativo', 'bryan', 'b+2__main');
+  const mc = T.t7MoveClip('negativo', 't7_negan', 'b+2__main');
   assert.ok(mc && mc.clip, 'b+2 clip');
   assert.equal(mc.name, 't7:b+2__main');
   assert.deepEqual(mc.active, pack.moves['b+2__main'].active_frames);

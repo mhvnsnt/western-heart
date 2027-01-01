@@ -121,7 +121,7 @@ class VoiceEngine {
     if (!this.enabled || !fighterId || !trigger) return;
     this._resolveClip(fighterId, trigger, variantIdx).then(clip => {
       if (!clip) return;
-      this._speak(fighterId, clip, SUBTITLED_TRIGGERS.has(trigger) ? clip.text : '');
+      this._speak(fighterId, fighterId === 'announcer' ? this._announcerVariant(clip) : clip, SUBTITLED_TRIGGERS.has(trigger) ? clip.text : '');
     }).catch(() => {});
   }
 
@@ -131,6 +131,34 @@ class VoiceEngine {
      placeholders (owner law: no copyrighted game audio in the repo). */
   announce(trigger, variantIdx) {
     this.play('announcer', trigger, variantIdx);
+  }
+
+  /* Announcer director (2026-12-21 owner pack): play one exact clip
+     chosen by game/js/announcer.js shuffle-bag pools. */
+  /* Announcer voice effects toggle (owner 2026-12-21 13:44 CST):
+     vocal chain is DEFAULT ON — playback uses the processed
+     announcer-chain/ variant (manifest chainFile) unless the owner
+     turns Settings > ANNOUNCER VOICE EFFECTS off, which plays the
+     plain original voice exactly as recorded. Absent setting = ON;
+     only an explicit announcerChain:false is plain. Read live from
+     settings so the toggle switches without reload. */
+  _announcerVariant(clip) {
+    try {
+      const s = JSON.parse(localStorage.getItem('wh_settings_v1') || '{}');
+      if (s.announcerChain !== false && clip && clip.chainFile) return { ...clip, file: clip.chainFile };
+    } catch (e) {}
+    return clip;
+  }
+
+  announceClip(clip) {
+    if (!this.enabled || !clip) return;
+    this._speak('announcer', this._announcerVariant(clip), '').catch(() => {});
+  }
+
+  /* Match-flow lines interrupt random commentary (CvS2 rule). */
+  stopAnnouncer() {
+    try { if (this._announcerSrc) this._announcerSrc.stop(); } catch (e) {}
+    this._announcerSrc = null;
   }
 
   /* Awaitable explicit line: used by intro interactions & cutscenes.
@@ -195,6 +223,7 @@ class VoiceEngine {
       if (buf && audio.ctx && audio.enabled) {
         try {
           const src = audio.ctx.createBufferSource();
+          if (fighterId === 'announcer') this._announcerSrc = src;
           src.buffer = buf;
           const bus = (typeof audio.voiceBus === 'function') ? audio.voiceBus() : null;
           src.connect(bus || audio.ctx.destination);
