@@ -122,7 +122,7 @@ export const COMMUNITY_CONVERSION_ROUTES = Object.freeze([
     blocker: '.orl bone-track + .ord decode for playable clips',
   },
   {
-    id: 'cc0-motion', game: 'KayKit / Quaternius / CMU', availability: 'downloadable',
+    id: 'cc0-motion', game: 'Quaternius / CMU', availability: 'downloadable',
     held: 'ship-safe stance/locomotion/reaction filler; not a substitute for a named retail moveset',
     extractors: ['direct glTF/FBX/BVH download'],
     converts: ['canonical clips retargeted once to WH skeleton'],

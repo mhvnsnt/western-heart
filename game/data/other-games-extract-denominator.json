@@ -13,7 +13,7 @@
     "Bloody Roar (form-change reference; Burger forms use Bob+Kusaregedo)",
     "Persona/Nemesis/Spore (story/CAW grammar only)"
   ],
-  "law": "No hand-tooled substitute, no generic fallback. Missing bytes stay UNMAPPED explicit. Retail rips internal reference with provenance; ship WH identity + clean-room/CC0.",
+  "law": "No hand-tooled substitute, no generic fallback. Missing bytes stay UNMAPPED explicit. Retail rips internal reference with provenance; ship WH identity + clean-room/CC0. KayKit banned-unused (owner quality ban); never pull/wire KayKit models/characters/parts.",
   "routes": [
     {
       "id": "tekken7-ttt2-t3",
@@ -94,12 +94,12 @@
     },
     {
       "id": "cc0-mixamo",
-      "game": "KayKit / Quaternius / CMU CC0 + Mixamo",
+      "game": "Quaternius / CMU + Mixamo (KayKit banned-unused, excluded)",
       "status": "downloadable",
       "priority": "P1",
       "whNeed": "ship-safe generic motion, auto-rig fill",
       "held": "catalogued",
-      "missing": "download + pack",
+      "missing": "download + pack; KayKit excluded by owner quality ban 2026-12-26",
       "extractor": "direct download",
       "unlock": "pull now; never label as named retail moveset"
     },
