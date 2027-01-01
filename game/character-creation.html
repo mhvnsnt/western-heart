@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western Heart — Character Creation</title>
+<style>
+body{background:#14101c;color:#f2ead9;font-family:system-ui;margin:0;padding:16px}
+h1{font-size:20px;letter-spacing:.08em} button{background:#2a2140;color:#f2ead9;
+border:1px solid #6b5a9e;border-radius:8px;padding:10px 14px;margin:4px;cursor:pointer}
+button.on{background:#b8860b;color:#14101c} .card{background:#1e1830;border-radius:12px;
+padding:14px;margin:12px 0} label{display:block;margin:6px 0} pre{white-space:pre-wrap;
+font-size:12px;background:#0d0a14;padding:10px;border-radius:8px;overflow:auto}
+</style></head><body>
+<h1>CHARACTER CREATION</h1>
+<p>AI generation + statue import + classic WWE/Tekken CAW — one pipeline.
+Aura/effects are engine after-effects, never baked into the model.</p>
+<div class="card"><h2>Mode</h2><div id="modes"></div></div>
+<div class="card"><h2>Anatomy (all optional — OFF = statue)</h2><div id="anatomy"></div></div>
+<div class="card"><h2>Pipeline coverage</h2><pre id="cov"></pre></div>
+<div class="card"><h2>Export record</h2><pre id="rec"></pre></div>
+<script type="module">
+import { createCreation, setStageOption, coverage, toRosterRecord,
+         ANATOMY_TOGGLES } from "./js/gen-pipeline.js";
+let state = createCreation("ai");
+const modes = [["ai","AI Generate (Hunyuan/Tripo)"],["statue","Statue / Import GLB"],
+               ["classic","Classic CAW (WWE+Tekken)"]];
+function render(){
+  document.querySelector("#modes").innerHTML = modes.map(([m,l]) =>
+    `<button data-m="${m}" class="${state.mode===m?"on":""}">${l}</button>`).join("");
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+    state = createCreation(b.dataset.m); render(); });
+  const an = state.anatomy ?? {};
+  document.querySelector("#anatomy").innerHTML = (ANATOMY_TOGGLES||[]).map(t => {
+    const k = typeof t === "string" ? t : t.key;
+    return `<label><input type="checkbox" data-a="${k}" ${an[k]?"checked":""}> ${k}</label>`;
+  }).join("");
+  document.querySelectorAll("[data-a]").forEach(c => c.onchange = () => {
+    try { state = setStageOption(state, "anatomy", c.dataset.a, c.checked); }
+    catch(e){ console.warn(e); } render(); });
+  document.querySelector("#cov").textContent = JSON.stringify(coverage(state), null, 2);
+  document.querySelector("#rec").textContent = JSON.stringify(toRosterRecord(state), null, 2);
+}
+render();
+</script></body></html>
