@@ -1,0 +1,31 @@
+{
+ "character": "bannon",
+ "owner_correction": "2027-01-01 17:13-17:15 CST",
+ "applies_to": [
+  "Bannon-game",
+  "western-heart",
+  "Brutal-Fist",
+  "8-bit-hero"
+ ],
+ "versions": [
+  {
+   "label": "fat Bannon",
+   "slug": "bannon-fat",
+   "files": [
+    "BANNON_muscular.glb",
+    "BANNON_muscular_skinned.glb",
+    "BANNON_muscular_rig28.glb",
+    "BANNON_muscular_rigready.glb"
+   ],
+   "note": "filename says muscular, wrong label; skull mask, belly, black shorts"
+  },
+  {
+   "label": "default muscular Bannon",
+   "slug": "bannon-default",
+   "files": [
+    "BANNON.glb"
+   ],
+   "note": "the default Bannon; defined muscle, black trunks"
+  }
+ ]
+}
