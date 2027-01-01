@@ -50,7 +50,15 @@ try {
 
 // 2) Bare menu: hero + brand + rail.
 try {
-  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 30000 });
+  // Tekken title flow (menu-flow-t7, landed on main Dec 2026): PRESS START
+  // covers the menu until a tap/key — tap it like a player first
+  // (mirrors menu-touch.e2e.mjs boot; 2027-01-01 forward-merge fix).
+  try {
+    await p.waitForSelector('#screen-title.active', { state: 'visible', timeout: 15000 });
+    await p.tap('#screen-title');
+    await p.waitForTimeout(500);
+  } catch { /* no title screen in this build */ }
+  await p.waitForSelector('#screen-menu [data-mm]', { state: 'visible', timeout: 120000 });
   await p.waitForTimeout(5000); // past the tap-hint and failsafe timers
   await p.waitForFunction(() => !!window.__modes, null, { timeout: 120000 });
   const hero = await p.evaluate(() => {
