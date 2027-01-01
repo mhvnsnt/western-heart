@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert';
+import {GNM_HEAD_V4,measureBounds,placeAnatomy,anatomyGate,rigGate,RIN_LOCK} from './measured-anatomy.js';
+const head={width:0.19,height:0.24,depth:0.20,center:[0,1.55,0],frontZ:0.10};
+test('GNM measured ratios',()=>{assert.equal(GNM_HEAD_V4.vertices,17821);assert.ok(Math.abs(GNM_HEAD_V4.ratios.teethW_headW-0.2757)<1e-3);});
+test('measureBounds actual scale',()=>{const b=measureBounds([0,0,0,1.7,1.8,0.3]);assert.equal(b.height,1.8);assert.ok(b.spanHeight<1);});
+test('Rin grin override scales GNM anatomy',()=>{const p=placeAnatomy(head,{grinWidthFrac:0.76});
+  assert.ok(Math.abs(p.mouthAperture.size[0]-0.19*0.76)<1e-9);assert.ok(p.tongue.size[0]<p.teethUpper.size[0]);
+  assert.equal(anatomyGate(p,head).pass,true);});
+test('human default grin',()=>{const p=placeAnatomy(head);assert.ok(Math.abs(p.grinWidthFrac-0.3247)<1e-3);});
+test('rig floor gate',()=>{const bones=['hips','spine','spine1','chest','neck','head','jaw','eyeL','eyeR','clavicleL','upperArmL','forearmL','handL','clavicleR','upperArmR','forearmR','handR','thighL','shinL','footL','toeL','thighR','shinR','footR','toeR',...Array(41).fill(0).map((_,i)=>'finger'+i)];
+  const r=rigGate({bones,colliders:bones.length,selfCollisionPairs:900,weightsNormalized:true,crouchBendDeg:78,jawOpenDeg:30});
+  assert.equal(r.pass,true);});
+test('Rin Kunimitsu lock',()=>{assert.equal(RIN_LOCK.base,'kunimitsu');});
