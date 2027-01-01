@@ -1,0 +1,27 @@
+{
+ "fighter": "bf-onyx",
+ "date": "2026-12-26",
+ "pr": 2197,
+ "ownerDirection": "looking clean like the source; you're dropping the quality",
+ "rootCause": "quality drop was the PROOF renderer, not the model: R2/R3/R4 software proof sampled ONE texel per triangle and flat-filled it (560x720), destroying the 1024px texture detail and smooth normals. Model geometry/textures were never degraded.",
+ "proofLaw": "Onyx verdict proof must render per-pixel barycentric UV with bilinear texture sampling + smooth vertex normals + z-buffer + supersampling, or Blender/in-engine. One-texel-per-triangle flat-fill proof is BANNED for Onyx verdicts.",
+ "audit": {
+  "verts": 12567, "tris": 18000, "joints": 58,
+  "positionMaxAbsDiffSourceVsR4": 0.0,
+  "normalMaxAbsDiffSourceVsR4": 0.0,
+  "uvMaxAbsDiffSourceVsR4": 0.0,
+  "indicesIdentical": true,
+  "textureImagesIdentical": true,
+  "textureSize": [1024, 1024],
+  "imageSha256": ["212ce6e15c6cf0e298fc3eb78cc0e2a58c671606552706fad8403c7f017971fa","c9b39ebfbc23a180f058f09c08ad4dcb498c44d276ecbe09630c23b60fdad899","f425fa939c49860dffc0a16528bba378c53e42b9e23989be0dd44da444319967"],
+  "onlyChangesVsSource": ["WEIGHTS_0/JOINTS_0 skinning fixes R1-R4", "material doubleSided=true"],
+  "geometryTouched": false, "textureTouched": false, "decimation": 0, "resample": 0
+ },
+ "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+ "glbBytes": 513864,
+ "glbSha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+ "proof": "docs/proof/onyx-clean-source-r5/",
+ "dynamicCleanClaimed": 0,
+ "honestLimits": "Clean render is a per-pixel software rasterizer (no normal-map/roughness PBR, not in-engine). Source mesh is a 218-island patch shell: raised-arm poses still show gaps between clothing layers at torso/bag; owner eye verdict + in-engine capture owed. Dynamic-clean stays 19/83.",
+ "signed": "— Muse Cape"
+}

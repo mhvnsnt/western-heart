@@ -1,0 +1,103 @@
+{
+ "bindGeometryTouched": false,
+ "date": "2026-12-26",
+ "dynamicClean": "19/83",
+ "dynamicCleanClaimed": 0,
+ "fighter": "bf-onyx",
+ "glb": "roster/bf-onyx/attires/attire1/model-rigged.glb",
+ "bytes": 513864,
+ "sha256": "2e47b23e27291ba5de150d6667ed7ccb7fd2b94b62c4f51da3ebdb53c849ef24",
+ "method": "continuous spatial segment-distance arm-chain field (no island identity) for arm-dominant verts + arm-portion redistribution for transition verts + material doubleSided for open patch shells; fingers/head-rigid exact, bag/torso/hair/leg dominant untouched",
+ "rootCause": "218-island patch mesh (7832 boundary edges); R2 island prior + R3 island-coherence made sleeve patches rigid slabs with divergent weights, separating into holes/tears posed; single-sided material culled sleeve interiors",
+ "seamPairs": 493,
+ "evalR3": {
+  "guard": {
+   "strainP95": 1.014,
+   "tris15": 31,
+   "seamSepMeanMm": 13.38,
+   "seamSepP90Mm": 23.35,
+   "seamOver1cm": 225,
+   "seamOver3cm": 33
+  },
+  "extreme": {
+   "strainP95": 1.019,
+   "tris15": 33,
+   "seamSepMeanMm": 11.86,
+   "seamSepP90Mm": 27.26,
+   "seamOver1cm": 203,
+   "seamOver3cm": 46
+  },
+  "arms-up": {
+   "strainP95": 1.0,
+   "tris15": 33,
+   "seamSepMeanMm": 15.59,
+   "seamSepP90Mm": 28.92,
+   "seamOver1cm": 262,
+   "seamOver3cm": 46
+  },
+  "elbow": {
+   "strainP95": 1.0,
+   "tris15": 9,
+   "seamSepMeanMm": 30.07,
+   "seamSepP90Mm": 86.56,
+   "seamOver1cm": 314,
+   "seamOver3cm": 184
+  },
+  "leg": {
+   "strainP95": 1.068,
+   "tris15": 207,
+   "seamSepMeanMm": 1.88,
+   "seamSepP90Mm": 5.33,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  }
+ },
+ "evalR4": {
+  "guard": {
+   "strainP95": 1.053,
+   "tris15": 7,
+   "seamSepMeanMm": 1.61,
+   "seamSepP90Mm": 5.31,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  },
+  "extreme": {
+   "strainP95": 1.023,
+   "tris15": 46,
+   "seamSepMeanMm": 1.59,
+   "seamSepP90Mm": 5.24,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  },
+  "arms-up": {
+   "strainP95": 1.022,
+   "tris15": 33,
+   "seamSepMeanMm": 1.6,
+   "seamSepP90Mm": 5.26,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  },
+  "elbow": {
+   "strainP95": 1.015,
+   "tris15": 127,
+   "seamSepMeanMm": 1.72,
+   "seamSepP90Mm": 5.34,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  },
+  "leg": {
+   "strainP95": 1.068,
+   "tris15": 207,
+   "seamSepMeanMm": 1.61,
+   "seamSepP90Mm": 5.28,
+   "seamOver1cm": 0,
+   "seamOver3cm": 0
+  }
+ },
+ "doubleSided": true,
+ "zeroCoreMass": [],
+ "ownerDirection": "Arms have holes and tears in topology and rig",
+ "pr": 2197,
+ "proof": "docs/proof/onyx-arms-topology-r4/",
+ "signed": "\u2014 Muse Cape"
+}

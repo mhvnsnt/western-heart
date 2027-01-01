@@ -1,0 +1,122 @@
+{
+ "fighter": "bf-onyx",
+ "verts": 12567,
+ "method": "R2 weights + island-coherence blend 0.5 (leg islands 0.7) + mixed hand/UpLeg island 166v reassigned Hand/ForeArm + head-rigid/fingers re-pinned exact",
+ "fixedIslands": [
+  [
+   166,
+   70.3,
+   80.7
+  ]
+ ],
+ "evalR2": {
+  "guard": [
+   1.075,
+   234,
+   62,
+   16.9
+  ],
+  "extreme": [
+   1.09,
+   232,
+   39,
+   13.4
+  ],
+  "arms-up": [
+   1.023,
+   189,
+   52,
+   19.4
+  ],
+  "elbow": [
+   1.029,
+   200,
+   43,
+   13.5
+  ],
+  "leg": [
+   1.54,
+   949,
+   281,
+   17.0
+  ],
+  "spine": [
+   1.056,
+   96,
+   11,
+   7.6
+  ],
+  "foot": [
+   1.007,
+   119,
+   8,
+   6.4
+  ]
+ },
+ "evalR3": {
+  "guard": [
+   1.014,
+   31,
+   6,
+   3.8
+  ],
+  "extreme": [
+   1.019,
+   33,
+   3,
+   5.8
+  ],
+  "arms-up": [
+   1.0,
+   33,
+   4,
+   3.6
+  ],
+  "elbow": [
+   1.0,
+   9,
+   0,
+   2.5
+  ],
+  "leg": [
+   1.068,
+   207,
+   18,
+   4.9
+  ],
+  "spine": [
+   1.018,
+   14,
+   0,
+   2.6
+  ],
+  "foot": [
+   1.0,
+   6,
+   0,
+   2.3
+  ]
+ },
+ "massAfter": {
+  "LeftLeg": 2206.3,
+  "Hips": 1477.6,
+  "LeftUpLeg": 1434.9,
+  "RightUpLeg": 1369.7,
+  "Head": 1175.0,
+  "RightLeg": 776.8,
+  "Spine": 755.2,
+  "Spine1": 632.6,
+  "LeftForeArm": 370.4,
+  "RightArm": 356.1,
+  "RightForeArm": 354.8,
+  "Spine2": 332.7,
+  "LeftArm": 323.1,
+  "RightToeBase": 255.0,
+  "LeftHand": 209.6,
+  "LeftShoulder": 114.4
+ },
+ "zeroCoreMass": [],
+ "weightGradP95": 0.021,
+ "sha256Uncompressed": "2b6fa7979a78da18c49c5efe7ffd0cb5a155411f237e091059ae420068517302",
+ "bytesUncompressed": 1111272
+}
