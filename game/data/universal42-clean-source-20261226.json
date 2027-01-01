@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-26",
+ "lane": "universal42 lane A clean-source correction",
+ "renderer": "Blender 4.2.3 Cycles CPU 16 samples denoised 640x640 bind front, simplify off, full source triangles, no decimation, no triangle stride, no point splat",
+ "rootCauseMoleculeHoles": "lane A proof extract simplified ratio 0.04 then hand rasterizer stride-capped triangles at 50000 (<=2.6% of ~1.9M source tris) = torn molecule/particle holes; models themselves were clean source",
+ "retsuWrongModel": {
+  "path": "game/assets/models/retsu-body.glb",
+  "verts": 4694,
+  "tris": 7650,
+  "status": "old donor-era body, NOT Retsu game model, banned for Retsu proof/card"
+ },
+ "retsuCorrectModel": {
+  "source": "owner Tripo rigged, PR #2121 split parts roster/retsu/source/retsu-tripo-rigged.glb.part00-07",
+  "bytes": 59530100,
+  "sha256": "927155a3f27e6d3da2194b447249a2d91c13ba57e271eeb7e9942dd5a2cd13b5",
+  "verts": 2574759,
+  "tris": 4993583,
+  "joints": 59,
+  "onMain": false,
+  "landing": "PR #2121 open conflicting, reconcile owed; not claimed in-game on main"
+ },
+ "fighters": {
+  "diablo": {
+   "verts": 989472,
+   "tris": 1884535,
+   "joints": 53,
+   "proof": "docs/proof/universal42-clean-source/diablo-clean-front.png",
+   "proofSha256": "d04a90bdc455a8c5d349a3014655fcdead686c820ab636b8bef26079ec2927fe"
+  },
+  "phantom": {
+   "verts": 1228049,
+   "tris": 1955795,
+   "joints": 73,
+   "proof": "docs/proof/universal42-clean-source/phantom-clean-front.png",
+   "proofSha256": "ad08216b8e37fa1ab5d40fc47d6790a5101b639f9d1305b74665b3bda3480dda"
+  },
+  "retsu": {
+   "verts": 2574759,
+   "tris": 4993583,
+   "joints": 59,
+   "proof": "docs/proof/universal42-clean-source/retsu-clean-front.png",
+   "proofSha256": "95b8f028d9da1284bd0ac22833cd744644880ad702f425e655a9dc3b090a063e"
+  },
+  "demonio": {
+   "verts": 1286272,
+   "tris": 1933281,
+   "joints": 73,
+   "proof": "docs/proof/universal42-clean-source/demonio-clean-front.png",
+   "proofSha256": "0a53e47b6f0c7b3d6c4b4360ec9fe7ba98d65178e722c3e849efcee185eb032d"
+  },
+  "burger": {
+   "verts": 1003047,
+   "tris": 1911939,
+   "joints": 49,
+   "proof": "docs/proof/universal42-clean-source/burger-clean-front.png",
+   "proofSha256": "d38665a197adf860b795a61c940be6ac8691bb3837a6df39270edb869dd13ace"
+  },
+  "waterfall": {
+   "verts": 1016911,
+   "tris": 1971769,
+   "joints": 49,
+   "proof": "docs/proof/universal42-clean-source/waterfall-clean-front.png",
+   "proofSha256": "c37c9b642918fdeb8744ad27088ad54be440b1d4f78fce406e07abfb6be07080"
+  },
+  "michiko": {
+   "verts": 1405449,
+   "tris": 1928503,
+   "joints": 73,
+   "proof": "docs/proof/universal42-clean-source/michiko-clean-front.png",
+   "proofSha256": "639417dc2559c072d78517f5e5e0a9ce294014e0924dff7c0c810cb927a90efe"
+  },
+  "doc-frank": {
+   "verts": 981052,
+   "tris": 1898701,
+   "joints": 178,
+   "proof": "docs/proof/universal42-clean-source/doc-frank-clean-front.png",
+   "proofSha256": "2305bff680ef5d85a07acfb055e081b3b11d64bdfcc04c79784c1a8ee2118224"
+  }
+ },
+ "otherLanes": "B/E Blender solid renders, C/D audit-only; decimate+stride bug was lane A only 8/42",
+ "honestLimits": [
+  "Blender Cycles software proof, not in-engine; dynamic-clean unchanged 19/83",
+  "bind pose same framing as rejected sheet; stance card recapture + owner verdict owed",
+  "Retsu ooze drip mesh renders as grey rods in Cycles bind proof; runtime liquid effect, not body defect",
+  "Michiko right-cheek texture patch visible in clean source, named defect owed",
+  "lane A repaired GLBs still staged locally 37-57MB, re-quantize-with-dequant gate before landing"
+ ],
+ "dynamicCleanClaimed": 0,
+ "signature": "\u2014 Muse Cape"
+}
