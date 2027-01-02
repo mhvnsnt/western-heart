@@ -1755,6 +1755,17 @@ export class Fighter {
         }
       }
     }
+    // T7 THROW ROW, planning surface (Jan 2 2027 lane A): a wired throw slot
+    // row's clip lives in the held throws bank, not the T3 bank. When this is
+    // not the live attack (preview/test/plan), surface that exact attempt
+    // clip instead of falling through to a generic bank row or nothing
+    // (Okashii 1+3 resolved to no clip). Live attacks keep the te branch
+    // above, which creates the retargeted action before planning it.
+    if (raw && raw.t7_throw && move !== this.attack && T7_THROW_FIGHTERS.has(this.char && this.char.id)) {
+      return { name: 't7throw:' + this.char.id + ':' + raw.t7_throw.attempt_key, kind: 't7throw',
+        why: `real T7 throw ${raw.t7_throw.attempt} (${raw.t7_throw.attempt_key})`, limb: 'armR',
+        level: 't', grab: true, timing: null, rejected: [] };
+    }
     // REAL T7 MOVE (t3anims.js T7_MOVES): the row's own Tekken 7 clip, mapped exactly by
     // tools/anim/t7_move_resolve.py (input path + exact T7 frame data), ahead of step plans, bank rows, donors
     // and matches. Strikes only (the moves pack holds no throws; a throw keeps the throw path). Timed on the

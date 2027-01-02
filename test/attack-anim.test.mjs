@@ -126,7 +126,7 @@ test('every bound fighter: non-throw moves never fall back to a generic clip whe
       // steps have no VERIFIED real row plays NO bank row (kind 'step-plan', name
       // null, unmapped steps listed) - never a donor/match/generic row. That is a
       // pass here, distinct from an unplanned move resolving to nothing.
-      assert.ok(p && ((p.name && f._t3.clips[p.name]) || (p.kind === 'step-plan' && p.name === null && Array.isArray(p.unmapped) && p.unmapped.length > 0)), `${id} ${n}: no clip`);
+      assert.ok(p && ((p.name && f._t3.clips[p.name]) || (p.kind === 't7throw' && /^t7throw:[a-z0-9_-]+:/.test(p.name || '')) || (p.kind === 'step-plan' && p.name === null && Array.isArray(p.unmapped) && p.unmapped.length > 0)), `${id} ${n}: no clip`); // t7throw: attempt clip lives in the held throws bank (legacy-tekken gate), not the T3 bank
       if (p.kind === 'generic' && !(mv && mv.isGrab) && p.level !== 't' && !/^(1\+3|2\+4)$/.test(n))
         assert.ok(!pool.some(c => c.limb === p.limb), `${id} ${n}: generic ${p.name} though the bank has ${p.limb} rows`);
     }
