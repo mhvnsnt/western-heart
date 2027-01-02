@@ -107,7 +107,7 @@ export function fullMoveList(fighterId, ms) {
 /** Combo routes for the headless sim / trials: launcher -> fillers -> ender, plus soul enders. */
 export function comboRoutes(ms, max = 4) {
   const slots = ms.slots, mv = (n) => ms.moves[slots[n]];
-  const ok = (n) => mv(n) && mv(n).startup != null && !mv(n).isGrab;
+  const ok = (n) => mv(n) && (mv(n).startup != null || mv(n).first_active != null || mv(n).speed != null) && !mv(n).isGrab; // slotless-origin rows (Okashii) carry speed/first_active frame data
   const launchers = Object.keys(slots).filter(n => ok(n) && mv(n).launch && !n.includes('.')).slice(0, 3);
   const fillers = ['1', '2', '1,2', '3', '4', 'd/f+1', '2,1'].filter(ok);
   const enders = Object.keys(slots).filter(n => /^(SOUL9|SPIRIT|REIHOU)\./.test(n)).slice(0, 3);

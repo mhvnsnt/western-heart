@@ -46,6 +46,34 @@
 export const T7_THROW_DIRS = {
   pantera: 'assets/anim/t7/king/throws/',
   ryusan: 'assets/anim/t7/dnc/throws/',
+  // Jan 2 2027 lane A: every held bank whose wire.json names the fighter
+  // (24 banks / 26 fighters; pairs+chains+contacts already in repo).
+  yukihyo: 'assets/anim/t7/aki/throws/',
+  torch: 'assets/anim/t7/ann/throws/',
+  scimitar: 'assets/anim/t7/arb/throws/',
+  cyborgx: 'assets/anim/t7/asa/throws/',
+  kinpo: 'assets/anim/t7/ask/throws/',
+  burger: 'assets/anim/t7/bob-graph/throws/',
+  slice: 'assets/anim/t7/dra/throws/',
+  kai: 'assets/anim/t7/edd/throws/',
+  kingtyrant: 'assets/anim/t7/edd/throws/',
+  star: 'assets/anim/t7/edd/throws/',
+  'okashii-gyoza': 'assets/anim/t7/fen/throws/',
+  pond: 'assets/anim/t7/frv/throws/',
+  samura1: 'assets/anim/t7/jac/throws/',
+  demonio: 'assets/anim/t7/jin/throws/',
+  rin: 'assets/anim/t7/jin/throws/',
+  'buffalo-bill': 'assets/anim/t7/law/throws/',
+  rave: 'assets/anim/t7/lei/throws/',
+  silvertongue: 'assets/anim/t7/lil/throws/',
+  michiko: 'assets/anim/t7/ltn/throws/',
+  bruno: 'assets/anim/t7/mig/throws/',
+  dio: 'assets/anim/t7/mrx/throws/',
+  waterfall: 'assets/anim/t7/mut/throws/',
+  awapop: 'assets/anim/t7/nin/throws/',
+  tou: 'assets/anim/t7/pau/throws/',
+  zui: 'assets/anim/t7/ste/throws/',
+  'mariposa-monarch': 'assets/anim/t7/zaf/throws/',
 };
 export const T7_THROW_CLIP_DIR = T7_THROW_DIRS.pantera;
 export const T7_THROW_TABLE = T7_THROW_CLIP_DIR + 'pairs.json';

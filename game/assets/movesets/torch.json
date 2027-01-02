@@ -39008,6 +39008,228 @@
     "row": 370,
     "match": "F6 throw-repick (burn-down 2026-10-30): prior row jin 215 hit_frames throw=0; group twin of P+K, same repicked row jin 370, hit_frames throw=1"
    }
+  },
+  "1+3~t7.throw": {
+   "name": "TORCH T7 An_FLnageBRY_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "An_FLnageBRY_n",
+    "front_receiver": "An_FLnage_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "TORCH T7 An_FRnage_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_507",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_507",
+    "requires": [],
+    "front_motion": "An_FRnage_n",
+    "front_receiver": "An_FRnage_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+1+3~t7.throw": {
+   "name": "TORCH T7 An_FLnageBRY_n (ThrmvLB2_00F)",
+   "input": "f+1+3",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_710",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "ThrmvLB2_00F",
+    "attempt_key": "common_710",
+    "requires": [],
+    "front_motion": "An_FLnageBRY_n",
+    "front_receiver": "An_FLnage_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+2+4~t7.throw": {
+   "name": "TORCH T7 An_FRnage_n (ThrmvRB2_00F)",
+   "input": "f+2+4",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.6333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_20",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "ThrmvRB2_00F",
+    "attempt_key": "common_20",
+    "requires": [],
+    "front_motion": "An_FRnage_n",
+    "front_receiver": "An_FRnage_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "n,d/f,n,d/f+1~t7.throw": {
+   "name": "TORCH T7 An_IKinoko_n (Thrmv_B2_00)",
+   "input": "n,d/f,n,d/f+1",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 50,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_186",
+   "input_slots": [
+    "n,d/f,n,d/f+1"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "Thrmv_B2_00",
+    "attempt_key": "rotsm_186",
+    "requires": [],
+    "front_motion": "An_IKinoko_n",
+    "front_receiver": "An_IKinoko_y",
+    "front_damage": 50,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "u/f+1+2~t7.throw": {
+   "name": "TORCH T7 An_loop_n (Thrmv_B2_01)",
+   "input": "u/f+1+2",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 50,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:motbin_184",
+   "input_slots": [
+    "u/f+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ann/throws/pairs.json",
+    "attempt": "Thrmv_B2_01",
+    "attempt_key": "motbin_184",
+    "requires": [],
+    "front_motion": "An_loop_n",
+    "front_receiver": "An_loop_y",
+    "front_damage": 50,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -39024,7 +39246,7 @@
   "1+2": "1+2",
   "1+2+3+4": "1+2+3+4",
   "1+2,4": "1+2,4",
-  "1+3": "1+3~t8.anna",
+  "1+3": "1+3~t7.throw",
   "1+3,1": "1+3,1",
   "1+4": "1+4",
   "1,2": "1,2~t8.anna",
@@ -39043,7 +39265,7 @@
   "1,4": "1,4",
   "2": "2~t8.anna",
   "2+3": "2+3",
-  "2+4": "2+4~t8.anna",
+  "2+4": "2+4~t7.throw",
   "2+4,1": "2+4,1",
   "2,1": "2,1~t7.anna",
   "2,1,4": "2,1,4~t7.anna",
@@ -39290,10 +39512,10 @@
   "f+1": "f+1",
   "f+1+2": "f+1+2",
   "f+1+2,1": "f+1+2,1",
-  "f+1+3": "f+1+3",
+  "f+1+3": "f+1+3~t7.throw",
   "f+2": "f+2",
   "f+2+3": "f+2+3",
-  "f+2+4": "f+2+4~t7.anna",
+  "f+2+4": "f+2+4~t7.throw",
   "f+2,1": "f+2,1~t3.anna.3",
   "f+2,1,2": "f+2,1,2",
   "f+2,1,2,3": "f+2,1,2,3",
@@ -39368,7 +39590,7 @@
   "u/b+4,u/b+1": "u/b+4,u/b+1",
   "u/b,b": "ub,b",
   "u/f+1": "uf+1",
-  "u/f+1+2": "uf+1+2",
+  "u/f+1+2": "u/f+1+2~t7.throw",
   "u/f+1+2,1": "u/f+1+2,1",
   "u/f+1,1": "u/f+1,1",
   "u/f+1,2": "u/f+1,2",
@@ -39440,7 +39662,8 @@
   "1,2,1,2,3": "1,2,1,2,3~t7.ann",
   "1,2,1,2,4": "1,2,1,2,4~t7.ann",
   "S": "S",
-  "P+K": "P+K"
+  "P+K": "P+K",
+  "n,d/f,n,d/f+1": "n,d/f,n,d/f+1~t7.throw"
  },
  "merge_sources": {
   "date": "2026-10-21",
@@ -170895,5 +171118,53 @@
   "slots_dropped_dangling": 0,
   "result_moves": 803,
   "result_slots": 421
+ },
+ "t7_throw_slot_fix": {
+  "passes": [
+   {
+    "date": "2027-01-02",
+    "reason": "t7_throw_pair",
+    "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t8.anna",
+      "from_name": "Cruel Punishment",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t8.anna",
+      "from_name": "Losing Face",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "f+1+3",
+      "from": "f+1+3",
+      "from_name": "Cruel Punishment",
+      "to": "f+1+3~t7.throw"
+     },
+     {
+      "slot": "f+2+4",
+      "from": "f+2+4~t7.anna",
+      "from_name": "Losing Face",
+      "to": "f+2+4~t7.throw"
+     },
+     {
+      "slot": "n,d/f,n,d/f+1",
+      "from": null,
+      "from_name": null,
+      "to": "n,d/f,n,d/f+1~t7.throw"
+     },
+     {
+      "slot": "u/f+1+2",
+      "from": "uf+1+2",
+      "from_name": "Overhead Toss",
+      "to": "u/f+1+2~t7.throw"
+     }
+    ]
+   }
+  ],
+  "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
  }
 }

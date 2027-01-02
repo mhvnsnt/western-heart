@@ -9011,6 +9011,191 @@
     "row": 370,
     "match": "F6 throw-repick (burn-down 2026-10-30): prior row jin 215 hit_frames throw=0; group twin of P+K, same repicked row jin 370, hit_frames throw=1"
    }
+  },
+  "1+3~t7.throw": {
+   "name": "MICHIKO T7 Ln_lpk_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ltn/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Ln_lpk_n",
+    "front_receiver": "Ln_lpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "MICHIKO T7 Ln_rpk_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_395",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ltn/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_395",
+    "requires": [],
+    "front_motion": "Ln_rpk_n",
+    "front_receiver": "Ln_rpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/f+1+2~t7.throw": {
+   "name": "MICHIKO T7 Ln_lrp_n (Jn_warpN)",
+   "input": "d/f+1+2",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 40,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_396",
+   "input_slots": [
+    "d/f+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ltn/throws/pairs.json",
+    "attempt": "Jn_warpN",
+    "attempt_key": "rotsm_396",
+    "requires": [],
+    "front_motion": "Ln_lrp_n",
+    "front_receiver": "Ln_lrp_y",
+    "front_damage": 40,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+1+3~t7.throw": {
+   "name": "MICHIKO T7 Ln_lpk_n (ThrmvLB2_00F)",
+   "input": "f+1+3",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_710",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ltn/throws/pairs.json",
+    "attempt": "ThrmvLB2_00F",
+    "attempt_key": "common_710",
+    "requires": [],
+    "front_motion": "Ln_lpk_n",
+    "front_receiver": "Ln_lpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+2+4~t7.throw": {
+   "name": "MICHIKO T7 Ln_rpk_n (ThrmvRB2_00F)",
+   "input": "f+2+4",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.6333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_20",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/ltn/throws/pairs.json",
+    "attempt": "ThrmvRB2_00F",
+    "attempt_key": "common_20",
+    "requires": [],
+    "front_motion": "Ln_rpk_n",
+    "front_receiver": "Ln_rpk_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -9026,7 +9211,7 @@
   "1": "1~t7.katarina",
   "1+2": "1+2",
   "1+2+3": "1+2+3_t7",
-  "1+3": "1+3~t7.katarina",
+  "1+3": "1+3~t7.throw",
   "1+4": "1+4",
   "1,1": "1,1",
   "1,1,1": "1,1,1",
@@ -9038,7 +9223,7 @@
   "1,2,4,4,4,3,3,3,3,3": "1,2,4,4,4,3,3,3,3,3",
   "1,4": "1,4",
   "2": "2~t7.katarina",
-  "2+4": "2+4~t7.katarina",
+  "2+4": "2+4~t7.throw",
   "2,2": "2,2",
   "3": "3~t7.katarina",
   "3,3": "3,3",
@@ -9111,7 +9296,7 @@
   "d/b+3+4": "d/b+3+4",
   "d/b+4": "d/b+4",
   "d/f+1": "d/f+1__main",
-  "d/f+1+2": "d/f+1+2",
+  "d/f+1+2": "d/f+1+2~t7.throw",
   "d/f+1,1": "d/f+1,1",
   "d/f+1,1,F": "d/f+1,1,F",
   "d/f+2": "d/f+2~t7.katarina",
@@ -9125,8 +9310,8 @@
   "d/f+4": "d/f+4__main",
   "f": "WR f,f,F (Mid Screen)",
   "f+1+2": "f+1+2",
-  "f+1+3": "f+1+3",
-  "f+2+4": "f+2+4_t7",
+  "f+1+3": "f+1+3~t7.throw",
+  "f+2+4": "f+2+4~t7.throw",
   "f+3": "f+3",
   "f+3+4": "f+3+4",
   "f+4": "f+4_t7",
@@ -125384,5 +125569,47 @@
   "slots_dropped_dangling": 0,
   "result_moves": 247,
   "result_slots": 172
+ },
+ "t7_throw_slot_fix": {
+  "passes": [
+   {
+    "date": "2027-01-02",
+    "reason": "t7_throw_pair",
+    "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t7.katarina",
+      "from_name": "Flying Catch",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t7.katarina",
+      "from_name": "Display of Force",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "d/f+1+2",
+      "from": "d/f+1+2",
+      "from_name": "Phoenix Kick Flurry",
+      "to": "d/f+1+2~t7.throw"
+     },
+     {
+      "slot": "f+1+3",
+      "from": "f+1+3",
+      "from_name": "Flying Catch",
+      "to": "f+1+3~t7.throw"
+     },
+     {
+      "slot": "f+2+4",
+      "from": "f+2+4_t7",
+      "from_name": "Display of Force",
+      "to": "f+2+4~t7.throw"
+     }
+    ]
+   }
+  ],
+  "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
  }
 }

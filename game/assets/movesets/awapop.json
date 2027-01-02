@@ -29419,6 +29419,302 @@
     "row": 370,
     "match": "F6 throw-repick (burn-down 2026-10-30): prior row jin 215 hit_frames throw=0; group twin of P+K, same repicked row jin 370, hit_frames throw=1"
    }
+  },
+  "1+3~t7.throw": {
+   "name": "AWA POP T7 Shihou_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Shihou_n",
+    "front_receiver": "Shihou_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "AWA POP T7 izori_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_532",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_532",
+    "requires": [],
+    "front_motion": "izori_n",
+    "front_receiver": "izori_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/f+1+3~t7.throw": {
+   "name": "AWA POP T7 Ni_newsiho_n (Thrmv_B1_L1)",
+   "input": "d/f+1+3",
+   "startup": 0.1833,
+   "active": 0.0167,
+   "recovery": 0.4833,
+   "damage": 37,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "d/f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "Thrmv_B1_L1",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Ni_newsiho_n",
+    "front_receiver": "Ni_newsiho_y",
+    "front_damage": 37,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "d/f+2+4~t7.throw": {
+   "name": "AWA POP T7 Ni_ds_n (Thrmv_B1_R1)",
+   "input": "d/f+2+4",
+   "startup": 0.1833,
+   "active": 0.0167,
+   "recovery": 0.4833,
+   "damage": 37,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "2",
+   "anim_ref": "t7throw:rotsm_532",
+   "input_slots": [
+    "d/f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "Thrmv_B1_R1",
+    "attempt_key": "rotsm_532",
+    "requires": [],
+    "front_motion": "Ni_ds_n",
+    "front_receiver": "Ni_ds_y",
+    "front_damage": 37,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+1+3~t7.throw": {
+   "name": "AWA POP T7 Shihou_n (ThrmvLB2_00F)",
+   "input": "f+1+3",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_710",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "ThrmvLB2_00F",
+    "attempt_key": "common_710",
+    "requires": [],
+    "front_motion": "Shihou_n",
+    "front_receiver": "Shihou_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+2+4~t7.throw": {
+   "name": "AWA POP T7 izori_n (ThrmvRB2_00F)",
+   "input": "f+2+4",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.6333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_20",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "ThrmvRB2_00F",
+    "attempt_key": "common_20",
+    "requires": [],
+    "front_motion": "izori_n",
+    "front_receiver": "izori_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "n,d/f,n,d/f+1~t7.throw": {
+   "name": "AWA POP T7 Ni_Hizi_n (Thrmv_B2_00)",
+   "input": "n,d/f,n,d/f+1",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 43,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_190",
+   "input_slots": [
+    "n,d/f,n,d/f+1"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "Thrmv_B2_00",
+    "attempt_key": "rotsm_190",
+    "requires": [],
+    "front_motion": "Ni_Hizi_n",
+    "front_receiver": "Ni_Hizi_y",
+    "front_damage": 43,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "u/f+1+2~t7.throw": {
+   "name": "AWA POP T7 Ni_loop_n (Thrmv_A7_00)",
+   "input": "u/f+1+2",
+   "startup": 0.2,
+   "active": 0.0167,
+   "recovery": 0.4667,
+   "damage": 40,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_533",
+   "input_slots": [
+    "u/f+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/nin/throws/pairs.json",
+    "attempt": "Thrmv_A7_00",
+    "attempt_key": "rotsm_533",
+    "requires": [],
+    "front_motion": "Ni_loop_n",
+    "front_receiver": "Ni_loop_y",
+    "front_damage": 40,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -29435,7 +29731,7 @@
   "1+2": "1+2",
   "1+2+3+4": "1+2+3+4",
   "1+2,4": "1+2,4",
-  "1+3": "1+3~t8.nina",
+  "1+3": "1+3~t7.throw",
   "1+3,1": "1+3,1",
   "1+4": "1+4",
   "1+4,1": "1+4,1",
@@ -29454,7 +29750,7 @@
   "1,4": "1,4",
   "1,4,1": "1,4,1",
   "2": "2~t8.nina",
-  "2+4": "2+4~t8.nina",
+  "2+4": "2+4~t7.throw",
   "2+4,1": "2+4,1",
   "2+4,1,2,1": "2+4,1,2,1",
   "2+4,2": "2+4,2",
@@ -29644,7 +29940,7 @@
   "d/f+1": "df+1",
   "d/f+1+2": "d/f+1+2~t7.nina",
   "d/f+1+2,2": "d/f+1+2,2",
-  "d/f+1+3": "df+1+3",
+  "d/f+1+3": "d/f+1+3~t7.throw",
   "d/f+1,2": "df+1,2",
   "d/f+1,2,1": "df+1,2,1",
   "d/f+1,2,1+2": "df+1,2,1+2",
@@ -29655,7 +29951,7 @@
   "d/f+1,2,D/F": "d/f+1,2,D/F",
   "d/f+1,2,u": "d/f+1,2,u",
   "d/f+2": "df+2",
-  "d/f+2+4": "df+2+4",
+  "d/f+2+4": "d/f+2+4~t7.throw",
   "d/f+3": "df+3",
   "d/f+3+4": "df+3+4",
   "d/f+3+4,1": "d/f+3+4,1",
@@ -29694,9 +29990,9 @@
   "d/f,d/f+1": "df,df+1",
   "f+1": "f+1",
   "f+1+2": "f+1+2",
-  "f+1+3": "f+1+3",
+  "f+1+3": "f+1+3~t7.throw",
   "f+2": "f+2__main",
-  "f+2+4": "f+2+4_t8",
+  "f+2+4": "f+2+4~t7.throw",
   "f+2,1": "f+2,1__main",
   "f+2,1,2": "f+2,1,2~t7.nina",
   "f+2,1,2,3": "f+2,1,2,3",
@@ -29754,7 +30050,7 @@
   "n,d,d/b+1+3,1": "n,d,d/b+1+3,1",
   "n,d,d/b,b+2": "n,d,d/b,b+2",
   "n,d,d/b,b+2,1": "n,d,d/b,b+2,1",
-  "n,d/f,n,d/f+1": "n,d/f,n,d/f+1",
+  "n,d/f,n,d/f+1": "n,d/f,n,d/f+1~t7.throw",
   "n,d/f,n,d/f+1,1": "n,d/f,n,d/f+1,1",
   "qcb": "qcb",
   "qcb,B+1+3": "qcb,B+1+3",
@@ -29786,7 +30082,7 @@
   "u/b+4": "u/b+4~t3.nina",
   "u/b,b": "u/b,b",
   "u/f+1": "uf+1",
-  "u/f+1+2": "uf+1+2",
+  "u/f+1+2": "u/f+1+2~t7.throw",
   "u/f+1+2,1": "u/f+1+2,1",
   "u/f+1,1": "u/f+1,1",
   "u/f+1,2": "u/f+1,2",
@@ -171291,5 +171587,65 @@
   "slots_dropped_dangling": 0,
   "result_moves": 826,
   "result_slots": 439
+ },
+ "t7_throw_slot_fix": {
+  "passes": [
+   {
+    "date": "2027-01-02",
+    "reason": "t7_throw_pair",
+    "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t8.nina",
+      "from_name": "Arm Grab Flip",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t8.nina",
+      "from_name": "Over the Back Toss",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "d/f+1+3",
+      "from": "df+1+3",
+      "from_name": "Arm Grab Flip",
+      "to": "d/f+1+3~t7.throw"
+     },
+     {
+      "slot": "d/f+2+4",
+      "from": "df+2+4",
+      "from_name": "Reverse Neck Breaker",
+      "to": "d/f+2+4~t7.throw"
+     },
+     {
+      "slot": "f+1+3",
+      "from": "f+1+3",
+      "from_name": "Crab Hold (CHD)",
+      "to": "f+1+3~t7.throw"
+     },
+     {
+      "slot": "f+2+4",
+      "from": "f+2+4_t8",
+      "from_name": "Backhand Slap (BHS)",
+      "to": "f+2+4~t7.throw"
+     },
+     {
+      "slot": "n,d/f,n,d/f+1",
+      "from": "n,d/f,n,d/f+1",
+      "from_name": "NINA n,d/f,n,d/f+1_r6 (T3 nina r293)",
+      "to": "n,d/f,n,d/f+1~t7.throw"
+     },
+     {
+      "slot": "u/f+1+2",
+      "from": "uf+1+2",
+      "from_name": "Jumping Flip",
+      "to": "u/f+1+2~t7.throw"
+     }
+    ]
+   }
+  ],
+  "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
  }
 }

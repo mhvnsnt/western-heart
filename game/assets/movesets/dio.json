@@ -5507,6 +5507,154 @@
       "soulGain": 8,
       "move_class": "strike",
       "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+    },
+    "1+3~t7.throw": {
+      "name": "DIO T7 Mx_FLnage_n (ThrmvLB2_00)",
+      "input": "1+3",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_709",
+      "input_slots": [
+        "1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/mrx/throws/pairs.json",
+        "attempt": "ThrmvLB2_00",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "Mx_FLnage_n",
+        "front_receiver": "Mx_FLnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "2+4~t7.throw": {
+      "name": "DIO T7 Mx_FRnage_n (ThrmvRB2_00)",
+      "input": "2+4",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:rotsm_383",
+      "input_slots": [
+        "2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/mrx/throws/pairs.json",
+        "attempt": "ThrmvRB2_00",
+        "attempt_key": "rotsm_383",
+        "requires": [],
+        "front_motion": "Mx_FRnage_n",
+        "front_receiver": "Mx_FRnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+1+3~t7.throw": {
+      "name": "DIO T7 Mx_FLnage_n (ThrmvLB2_00F)",
+      "input": "f+1+3",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.65,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_710",
+      "input_slots": [
+        "f+1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/mrx/throws/pairs.json",
+        "attempt": "ThrmvLB2_00F",
+        "attempt_key": "common_710",
+        "requires": [],
+        "front_motion": "Mx_FLnage_n",
+        "front_receiver": "Mx_FLnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+2+4~t7.throw": {
+      "name": "DIO T7 Mx_FRnage_n (ThrmvRB2_00F)",
+      "input": "f+2+4",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.6333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_20",
+      "input_slots": [
+        "f+2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/mrx/throws/pairs.json",
+        "attempt": "ThrmvRB2_00F",
+        "attempt_key": "common_20",
+        "requires": [],
+        "front_motion": "Mx_FRnage_n",
+        "front_receiver": "Mx_FRnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     }
   },
   "restored_from_sweep_338": {
@@ -5527,12 +5675,12 @@
     "1+2+3+4": "1+2+3+4",
     "1+2,b,b": "1+2,b,b",
     "1+2,f,f": "1+2,f,f",
-    "1+3": "1+3~t7.akuma",
+    "1+3": "1+3~t7.throw",
     "1+4": "1+4",
     "1,1": "1,1",
     "1,2": "1,2",
     "2": "2~t7.akuma",
-    "2+4": "2+4~t7.akuma",
+    "2+4": "2+4~t7.throw",
     "3": "3~t7.akuma",
     "4": "4~t7.akuma",
     "4,3": "4,3",
@@ -5597,8 +5745,8 @@
     "d/f+4": "d/f+4__main",
     "f": "WR f,f,F (Mid Screen)",
     "f+1+2": "f+1+2",
-    "f+1+3": "f+1+3",
-    "f+2+4": "f+2+4",
+    "f+1+3": "f+1+3~t7.throw",
+    "f+2+4": "f+2+4~t7.throw",
     "f+3": "f+3__main",
     "f+3+4": "f+3+4",
     "f+4": "f+4_t7",
@@ -5873,5 +6021,41 @@
     "note": "Additive canon wiring for the Move List Creator. canon_moves entries are NEW entries; no Tekken moves entry was replaced or overwritten. Existing entries gained only an anim_ref field where one was missing. wh: refs are placeholders for animations not yet authored (see canon file header); made: refs are wiring labels pending the sibling animation lane clips. NOT play-verified.",
     "editor": "packages/creation-suite/src/movelist-editor.js (canon_moves + canon properties support)",
     "source_doc": "docs/canon-movelist-wiring-2026-10-24.md"
+  },
+  "t7_throw_slot_fix": {
+    "passes": [
+      {
+        "date": "2027-01-02",
+        "reason": "t7_throw_pair",
+        "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+        "reslotted": [
+          {
+            "slot": "1+3",
+            "from": "1+3~t7.akuma",
+            "from_name": "Goshoha",
+            "to": "1+3~t7.throw"
+          },
+          {
+            "slot": "2+4",
+            "from": "2+4~t7.akuma",
+            "from_name": "Syuretto",
+            "to": "2+4~t7.throw"
+          },
+          {
+            "slot": "f+1+3",
+            "from": "f+1+3",
+            "from_name": "Goshoha",
+            "to": "f+1+3~t7.throw"
+          },
+          {
+            "slot": "f+2+4",
+            "from": "f+2+4",
+            "from_name": "Syuretto",
+            "to": "f+2+4~t7.throw"
+          }
+        ]
+      }
+    ],
+    "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
   }
 }

@@ -20090,6 +20090,191 @@
     "row": 246,
     "match": "true-map exact (anim-fix 2026-10-23)"
    }
+  },
+  "1+3~t7.throw": {
+   "name": "CYBORG X T7 Aa_thru_n (ThrmvLB2_00)",
+   "input": "1+3",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_709",
+   "input_slots": [
+    "1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/asa/throws/pairs.json",
+    "attempt": "ThrmvLB2_00",
+    "attempt_key": "common_709",
+    "requires": [],
+    "front_motion": "Aa_thru_n",
+    "front_receiver": "Aa_thru_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "2+4~t7.throw": {
+   "name": "CYBORG X T7 Aa_chain_n (ThrmvRB2_00)",
+   "input": "2+4",
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:rotsm_647",
+   "input_slots": [
+    "2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/asa/throws/pairs.json",
+    "attempt": "ThrmvRB2_00",
+    "attempt_key": "rotsm_647",
+    "requires": [],
+    "front_motion": "Aa_chain_n",
+    "front_receiver": "Aa_chain_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+1+3~t7.throw": {
+   "name": "CYBORG X T7 Aa_thru_n (ThrmvLB2_00F)",
+   "input": "f+1+3",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_710",
+   "input_slots": [
+    "f+1+3"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/asa/throws/pairs.json",
+    "attempt": "ThrmvLB2_00F",
+    "attempt_key": "common_710",
+    "requires": [],
+    "front_motion": "Aa_thru_n",
+    "front_receiver": "Aa_thru_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "f+2+4~t7.throw": {
+   "name": "CYBORG X T7 Aa_chain_n (ThrmvRB2_00F)",
+   "input": "f+2+4",
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.6333,
+   "damage": 35,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1|2",
+   "anim_ref": "t7throw:common_20",
+   "input_slots": [
+    "f+2+4"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/asa/throws/pairs.json",
+    "attempt": "ThrmvRB2_00F",
+    "attempt_key": "common_20",
+    "requires": [],
+    "front_motion": "Aa_chain_n",
+    "front_receiver": "Aa_chain_y",
+    "front_damage": 35,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "u/f+1+2~t7.throw": {
+   "name": "CYBORG X T7 atama_Km_n (Thrmv_atama)",
+   "input": "u/f+1+2",
+   "startup": 0.2,
+   "active": 0.0333,
+   "recovery": 0.7833,
+   "damage": 40,
+   "limb": "both",
+   "heavy": true,
+   "knock": 0,
+   "soulGain": 13,
+   "hit_level": "t",
+   "move_class": "throw",
+   "throw": true,
+   "unblockable": true,
+   "isGrab": true,
+   "throw_break": "1+2",
+   "anim_ref": "t7throw:rotsm_668",
+   "input_slots": [
+    "u/f+1+2"
+   ],
+   "t7_throw": {
+    "table": "game/assets/anim/t7/asa/throws/pairs.json",
+    "attempt": "Thrmv_atama",
+    "attempt_key": "rotsm_668",
+    "requires": [],
+    "front_motion": "atama_Km_n",
+    "front_receiver": "atama_Km_y",
+    "front_damage": 40,
+    "situations": [
+     "back",
+     "front",
+     "left",
+     "right"
+    ]
+   }
   }
  },
  "restored_from_sweep_338": {
@@ -20108,7 +20293,7 @@
   "1+2+3+4": "1+2+3+4",
   "1+2+3+4,1+2": "1+2+3+4,1+2",
   "1+2+4": "1+2+4",
-  "1+3": "1+3~t8.alisa",
+  "1+3": "1+3~t7.throw",
   "1,1": "1,1",
   "1,1,1+2": "1,1,1+2",
   "1,2": "1,2",
@@ -20119,7 +20304,7 @@
   "1,2,d+2*": "1,2,d+2*",
   "2": "2~t8.alisa",
   "2+3": "2+3",
-  "2+4": "2+4~t8.alisa",
+  "2+4": "2+4~t7.throw",
   "2+4,1+2": "2+4,1+2",
   "2,2": "2,2",
   "2,3": "2,3",
@@ -20309,9 +20494,9 @@
   "f+1+2": "f+1+2__main",
   "f+1+2,3+4": "f+1+2,3+4",
   "f+1+2,f+3+4": "f+1+2,f+3+4",
-  "f+1+3": "f+1+3",
+  "f+1+3": "f+1+3~t7.throw",
   "f+2": "f+2",
-  "f+2+4": "f+2+4",
+  "f+2+4": "f+2+4~t7.throw",
   "f+2,1": "f+2,1",
   "f+2,1+2": "f+2,1+2",
   "f+2,3": "f+2,3",
@@ -20364,7 +20549,7 @@
   "u/b+4,1,1,2,1,1,3+4,3,2,2": "ub+4,1,1,2,1,1,3+4,3,2,2",
   "u/b,b": "ub,b",
   "u/f+1": "uf+1",
-  "u/f+1+2": "uf+1+2",
+  "u/f+1+2": "u/f+1+2~t7.throw",
   "u/f+2": "uf+2",
   "u/f+3": "uf+3",
   "u/f+3+4": "uf+3+4",
@@ -20988,5 +21173,47 @@
   "slots_dropped_dangling": 0,
   "result_moves": 514,
   "result_slots": 302
+ },
+ "t7_throw_slot_fix": {
+  "passes": [
+   {
+    "date": "2027-01-02",
+    "reason": "t7_throw_pair",
+    "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+    "reslotted": [
+     {
+      "slot": "1+3",
+      "from": "1+3~t8.alisa",
+      "from_name": "Trigger Shuffle",
+      "to": "1+3~t7.throw"
+     },
+     {
+      "slot": "2+4",
+      "from": "2+4~t8.alisa",
+      "from_name": "Back Door",
+      "to": "2+4~t7.throw"
+     },
+     {
+      "slot": "f+1+3",
+      "from": "f+1+3",
+      "from_name": "Trigger Shuffle",
+      "to": "f+1+3~t7.throw"
+     },
+     {
+      "slot": "f+2+4",
+      "from": "f+2+4",
+      "from_name": "Back Door",
+      "to": "f+2+4~t7.throw"
+     },
+     {
+      "slot": "u/f+1+2",
+      "from": "uf+1+2",
+      "from_name": "Spam Bomb",
+      "to": "u/f+1+2~t7.throw"
+     }
+    ]
+   }
+  ],
+  "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
  }
 }

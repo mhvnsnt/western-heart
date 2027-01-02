@@ -137,6 +137,27 @@ export function receiverPairing(frame = {}) {
 /* Universal fill: missing/broken rows borrow a same-fighter exact donor by
    move_class + terminal hit level, labelled GENERIC-INTERIM. Exact rows and
    already-generic rows are untouched. No donor -> stays missing, reason kept. */
+const normInput = (s) => String(s || '').toLowerCase().replace(/\s+/g, '');
+const LEGACY_RANK = { t7: 0, ttt2: 1, t6: 2, t7throw: 3, t3: 4 };
+/* Legacy exact join (Jan 2 2027, lane A): a missing/broken row whose OWN
+   fighter already holds an exact legacy clip for the SAME input (stance
+   prefix included in the input string) plays that exact legacy row, labelled
+   LEGACY-EXACT-JOIN. This is not a T8 clip claim (T8 bytes stay 0/7) and
+   never a generic donor: same fighter, same input, throw/non-throw class
+   must agree, canon wh: placeholders are never overwritten. Newer legacy
+   bank wins (t7 > ttt2 > t6 > t7throw > t3). */
+export function legacyExactJoin(row, exactRows) {
+  if (!row || animPrefix(row.anim_ref) === 'wh') return null;
+  const wantInput = normInput(row.input);
+  if (!wantInput) return null; // no input, no exact join (never join on empty)
+  const wantThrow = row.move_class === 'throw' || !!row.isGrab;
+  const cands = (exactRows || []).filter((d) =>
+    normInput(d.row.input) === wantInput && LEGACY_RANK[animPrefix(d.clip)] != null &&
+    ((d.row.move_class === 'throw' || !!d.row.isGrab) === wantThrow));
+  if (!cands.length) return null;
+  cands.sort((a, b) => (LEGACY_RANK[animPrefix(a.clip)] ?? 9) - (LEGACY_RANK[animPrefix(b.clip)] ?? 9));
+  return cands[0];
+}
 export function fillFighterRows(rows, fighter = {}) {
   const classified = rows.map((r) => ({ row: r, ...classifyRow(r, fighter) }));
   const donors = classified.filter((c) => c.state === 'exact');
@@ -151,6 +172,8 @@ export function fillFighterRows(rows, fighter = {}) {
   };
   return classified.map((c) => {
     if (c.state === 'exact' || c.state === 'generic') return { ...c, after: c.state, donor: null };
+    const legacy = legacyExactJoin(c.row, donors);
+    if (legacy) return { ...c, after: 'exact', clip: legacy.clip, donor: null, donorKey: legacy.row.key, label: 'LEGACY-EXACT-JOIN' };
     const d = donorFor(c.row);
     if (!d) return { ...c, after: 'missing', donor: null, reason: c.reason || MISSING_CLASSES.NO_SAME_FIGHTER_DONOR };
     return { ...c, after: 'generic', donor: d.clip, donorKey: d.row.key, label: 'GENERIC-INTERIM' };

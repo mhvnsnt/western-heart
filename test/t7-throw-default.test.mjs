@@ -50,7 +50,7 @@ test('no row is removed by the re-point: every previous slot row is still in the
 // Dec 30, 2026: Ryusan's held dnc throw pairs wired the same route (T7_THROW_FIGHTERS += ryusan).
 test('wiring presence: fighter.js gates T7 throws on the row and never takes the T3 pair for one', () => {
   const src = readFileSync(join(ROOT, 'game/js/fighter.js'), 'utf8');
-  for (const marker of ["from './t7-throw-clips.js'", "T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan'])", 'preloadT7Throws',
+  for (const marker of ["from './t7-throw-clips.js'", "T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan', ", 'preloadT7Throws',
     '!move || !move.t7_throw || !move.isGrab', '_startT7ThrowPair(pair, this)', '? attacker._throwPairFor(move, this) : null'])
     assert.ok(src.includes(marker), `fighter.js missing: ${marker}`);
 });

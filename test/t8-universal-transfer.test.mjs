@@ -48,7 +48,7 @@ t('transfer data: 84 fighters, every row reasoned/paired, totals add up', () => 
   const sum = (sel) => doc.fighters.reduce((a, f) => a + sel(f), 0);
   assert.equal(sum((f) => f.before.total), doc.totals.before.total);
   assert.equal(sum((f) => f.after.exact), doc.totals.after.exact);
-  assert.equal(doc.totals.before.exact, doc.totals.after.exact, 'fill must not inflate exact');
+  assert.equal(doc.totals.after.exact, doc.totals.before.exact + (doc.legacyExactJoined || 0), 'exact grows only by labelled legacy joins');
   assert.ok(doc.totals.after.missing + doc.totals.after.broken <= doc.totals.before.missing + doc.totals.before.broken);
 });
 t('frame properties: 43 chars + generic, 6681 moves, miary-zo/roger-jr present', () => {
