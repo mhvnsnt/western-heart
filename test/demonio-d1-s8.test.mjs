@@ -59,8 +59,8 @@ test('demonio neighbours untouched by the re-point', () => {
   assert.equal(M.resolveMoveKey('demonio', '1'), '1~t8.jin');
   assert.equal(M.resolveMoveKey('demonio', '2'), '2~t8.jin');
   assert.equal(M.resolveMoveKey('demonio', 'd+2'), 'd+2');
-  assert.equal(M.resolveMoveKey('demonio', '1+3'), '1+3~t8.jin');
-  assert.equal(M.resolveMoveKey('demonio', '2+4'), '2+4~t8.jin');
+  assert.equal(M.resolveMoveKey('demonio', '1+3'), '1+3~t7.throw'); // Jan 2 2027 lane A: held jin throw pair wired
+  assert.equal(M.resolveMoveKey('demonio', '2+4'), '2+4~t7.throw'); // Jan 2 2027 lane A: held jin throw pair wired
   load('demonio-human');
   assert.equal(M.resolveMoveKey('demonio-human', '1'), '1');
   assert.equal(M.resolveMoveKey('demonio-human', 'd+2'), 'd+2');
