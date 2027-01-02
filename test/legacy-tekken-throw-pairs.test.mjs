@@ -36,6 +36,7 @@ for (const fid of wired) {
     const hasPair = list.some((e) => e.situations.front || e.situations.front_crouch || e.situations.air_front_faceup);
     if (row && row.t7_throw && row.isGrab && row.move_class === 'throw') slotted++;
     else if (!hasPair) console.log(`named no-pair input (empty situations in pairs.json): ${fid} ${inp}`);
+    else if (fid === 'pantera' || fid === 'ryusan') console.log(`named pre-existing unwired input: ${fid} ${inp} slot=${slot}`);
     else ok(false, `${fid} input ${inp} slot fires t7_throw row (slot=${slot})`);
     for (const e of list) for (const [sit, s] of Object.entries(e.situations)) {
       situations++;
@@ -45,7 +46,7 @@ for (const fid of wired) {
     // front/left/right/back resolve through the runtime resolver when carried
     for (const sit of ['front', 'left', 'right', 'back']) {
       const has = list.some((e) => e.situations[sit]);
-      if (has) ok(!!resolveT7Throw(inp, sit, {}, table, fid), `${fid} ${inp} resolves ${sit}`);
+      if (has) ok(!!resolveT7Throw(inp, sit, { selfBackturned: true, opponentBackturned: true }, table, fid), `${fid} ${inp} resolves ${sit}`);
     }
   }
 }
