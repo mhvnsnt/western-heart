@@ -19986,6 +19986,302 @@
       "soulGain": 8,
       "move_class": "strike",
       "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+    },
+    "1+3~t7.throw": {
+      "name": "TOU T7 V_pljn_n (ThrmvLB2_00)",
+      "input": "1+3",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_709",
+      "input_slots": [
+        "1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "ThrmvLB2_00",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "V_pljn_n",
+        "front_receiver": "V_pljn_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "2+4~t7.throw": {
+      "name": "TOU T7 Pl_8kyo9_n (ThrmvRB2_00)",
+      "input": "2+4",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 40,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "2",
+      "anim_ref": "t7throw:rotsm_440",
+      "input_slots": [
+        "2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "ThrmvRB2_00",
+        "attempt_key": "rotsm_440",
+        "requires": [],
+        "front_motion": "Pl_8kyo9_n",
+        "front_receiver": "Pl_8kyo9_y",
+        "front_damage": 40,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "b+1+4~t7.throw": {
+      "name": "TOU T7 tomo_n (PlThrmvB1R0)",
+      "input": "b+1+4",
+      "startup": 0.1833,
+      "active": 0.0167,
+      "recovery": 0.4833,
+      "damage": 40,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1",
+      "anim_ref": "t7throw:common_709",
+      "input_slots": [
+        "b+1+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "PlThrmvB1R0",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "tomo_n",
+        "front_receiver": "tomo_y",
+        "front_damage": 40,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "d/f+1+2~t7.throw": {
+      "name": "TOU T7 kotekubi_n (Thrmv_B2_01)",
+      "input": "d/f+1+2",
+      "startup": 0.2,
+      "active": 0.0167,
+      "recovery": 0.4667,
+      "damage": 40,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1+2",
+      "anim_ref": "t7throw:rotsm_441",
+      "input_slots": [
+        "d/f+1+2"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "Thrmv_B2_01",
+        "attempt_key": "rotsm_441",
+        "requires": [],
+        "front_motion": "kotekubi_n",
+        "front_receiver": "kotekubi_y",
+        "front_damage": 40,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "d/f+1+3~t7.throw": {
+      "name": "TOU T7 Pl_body_n (Pl_body_tukami)",
+      "input": "d/f+1+3",
+      "startup": 0.2,
+      "active": 0.0333,
+      "recovery": 0.45,
+      "damage": 20,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1",
+      "anim_ref": "t7throw:common_709",
+      "input_slots": [
+        "d/f+1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "Pl_body_tukami",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "Pl_body_n",
+        "front_receiver": "Pl_body_y",
+        "front_damage": 20,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+1+3~t7.throw": {
+      "name": "TOU T7 V_pljn_n (ThrmvLB2_00F)",
+      "input": "f+1+3",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.65,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_710",
+      "input_slots": [
+        "f+1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "ThrmvLB2_00F",
+        "attempt_key": "common_710",
+        "requires": [],
+        "front_motion": "V_pljn_n",
+        "front_receiver": "V_pljn_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+2+4~t7.throw": {
+      "name": "TOU T7 asagao_n (ThrmvRB2_00F)",
+      "input": "f+2+4",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.6333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_20",
+      "input_slots": [
+        "f+2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "ThrmvRB2_00F",
+        "attempt_key": "common_20",
+        "requires": [],
+        "front_motion": "asagao_n",
+        "front_receiver": "asagao_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "n,f,n,f+1+2~t7.throw": {
+      "name": "TOU T7 st4_n (Thrmv_B2_00)",
+      "input": "n,f,n,f+1+2",
+      "startup": 0.2,
+      "active": 0.0167,
+      "recovery": 0.4667,
+      "damage": 38,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1+2",
+      "anim_ref": "t7throw:rotsm_441",
+      "input_slots": [
+        "n,f,n,f+1+2"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/pau/throws/pairs.json",
+        "attempt": "Thrmv_B2_00",
+        "attempt_key": "rotsm_441",
+        "requires": [],
+        "front_motion": "st4_n",
+        "front_receiver": "st4_y",
+        "front_damage": 38,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     }
   },
   "restored_from_sweep_338": {
@@ -20021,7 +20317,7 @@
     "1+2,2,3,2,1,2,1,4,2": "1+2,2,3,2,1,2,1,4,2",
     "1+2,2,3,2,1,2,1,4,2,1": "1+2,2,3,2,1,2,1,4,2,1",
     "1+2,4": "1+2,4",
-    "1+3": "1+3~t8.paul",
+    "1+3": "1+3~t7.throw",
     "1+3,1": "1+3,1",
     "1+4": "1+4",
     "1,2": "1,2",
@@ -20032,7 +20328,7 @@
     "1,4": "1,4",
     "2": "2~t8.paul",
     "2+3": "2+3",
-    "2+4": "2+4~t8.paul",
+    "2+4": "2+4~t7.throw",
     "2+4,1": "2+4,1",
     "2+4,B": "2+4,B",
     "2,3": "2,3",
@@ -20123,7 +20419,7 @@
     "b+1": "b+1",
     "b+1+2": "b+1+2~t8.paul",
     "b+1+3": "b+1+3",
-    "b+1+4": "b+1+4",
+    "b+1+4": "b+1+4~t7.throw",
     "b+1,2": "b+1,2",
     "b+2": "b+2~t8.paul",
     "b+2+3": "b+2+3",
@@ -20161,9 +20457,9 @@
     "d/b+4": "d/b+4",
     "d/b+4,2": "d/b+4,2",
     "d/f+1": "d/f+1~t8.paul",
-    "d/f+1+2": "d/f+1+2~t7.paul",
+    "d/f+1+2": "d/f+1+2~t7.throw",
     "d/f+1+2,1": "d/f+1+2,1",
-    "d/f+1+3": "d/f+1+3",
+    "d/f+1+3": "d/f+1+3~t7.throw",
     "d/f+1+3,qcf+2": "d/f+1+3,qcf+2",
     "d/f+1+3:qcf+2": "d/f+1+3:qcf+2",
     "d/f+1,1": "d/f+1,1",
@@ -20180,11 +20476,11 @@
     "f+1": "f+1~t3.paul",
     "f+1+2": "f+1+2",
     "f+1+2*": "f+1+2*",
-    "f+1+3": "f+1+3",
+    "f+1+3": "f+1+3~t7.throw",
     "f+1+3,1": "f+1+3,1",
     "f+1+4": "f+1+4~t8.paul",
     "f+2": "f+2~t8.paul",
-    "f+2+4": "f+2+4",
+    "f+2+4": "f+2+4~t7.throw",
     "f+2,3": "f+2,3",
     "f+2,3,1": "f+2,3,1",
     "f+2,d/b": "f+2,d/b",
@@ -20210,7 +20506,7 @@
     "f,f,F": "f,f,F",
     "f,f,F+2": "f,f,F+2",
     "hFC.1+2": "hFC.1+2",
-    "n,f,n,f+1+2": "n,f,n,f+1+2",
+    "n,f,n,f+1+2": "n,f,n,f+1+2~t7.throw",
     "n,f,n,f+1+2,1": "n,f,n,f+1+2,1",
     "qcb": "qcb",
     "qcb+1": "qcb+1",
@@ -20938,5 +21234,65 @@
       },
       "remaining_guess_grade": 227
     }
-  ]
+  ],
+  "t7_throw_slot_fix": {
+    "passes": [
+      {
+        "date": "2027-01-02",
+        "reason": "t7_throw_pair",
+        "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+        "reslotted": [
+          {
+            "slot": "1+3",
+            "from": "1+3~t8.paul",
+            "from_name": "Over The Shoulder",
+            "to": "1+3~t7.throw"
+          },
+          {
+            "slot": "2+4",
+            "from": "2+4~t8.paul",
+            "from_name": "Shoulder Pop",
+            "to": "2+4~t7.throw"
+          },
+          {
+            "slot": "b+1+4",
+            "from": "b+1+4",
+            "from_name": "Foot Launch",
+            "to": "b+1+4~t7.throw"
+          },
+          {
+            "slot": "d/f+1+2",
+            "from": "d/f+1+2~t7.paul",
+            "from_name": "Twist and Shout",
+            "to": "d/f+1+2~t7.throw"
+          },
+          {
+            "slot": "d/f+1+3",
+            "from": "d/f+1+3",
+            "from_name": "Kongo Blast",
+            "to": "d/f+1+3~t7.throw"
+          },
+          {
+            "slot": "f+1+3",
+            "from": "f+1+3",
+            "from_name": "Over The Shoulder",
+            "to": "f+1+3~t7.throw"
+          },
+          {
+            "slot": "f+2+4",
+            "from": "f+2+4",
+            "from_name": "Shoulder Pop",
+            "to": "f+2+4~t7.throw"
+          },
+          {
+            "slot": "n,f,n,f+1+2",
+            "from": "n,f,n,f+1+2",
+            "from_name": "PAUL n,f,n,f+1+2_r1 (T3 paul r243)",
+            "to": "n,f,n,f+1+2~t7.throw"
+          }
+        ]
+      }
+    ],
+    "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
+  }
 }

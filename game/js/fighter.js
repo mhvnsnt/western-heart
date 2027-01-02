@@ -742,7 +742,10 @@ export const T7_EXACT_DAMAGE = new Set(['pantera',
    Pantera <- King T7 (owner: every input triggers exactly King T7's move and animation, opponent reaction included).
    Ryusan <- Lucky Chloe T7 (dnc, 2026-12-30): her held dnc/throws pairs (5 inputs x front/back/left/right)
    wired the same way; WR f,f,F and the canon hcb+1 have no pair in the held table and keep the old path. */
-export const T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan']);
+/* Jan 2 2027 lane A: +26 fighters whose held T7 throw-pair bank wire.json
+   names them; their moveset slots fire '<input>~t7.throw' rows built from
+   that bank's pairs.json (attempt + attacker/receiver pair + escapes). */
+export const T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan', 'yukihyo', 'torch', 'scimitar', 'cyborgx', 'kinpo', 'burger', 'slice', 'kai', 'kingtyrant', 'star', 'okashii-gyoza', 'pond', 'samura1', 'demonio', 'rin', 'buffalo-bill', 'rave', 'silvertongue', 'michiko', 'bruno', 'dio', 'waterfall', 'awapop', 'tou', 'zui', 'mariposa-monarch']);
 // STEP7 (2026-12-09): fighters whose single-fighter T7 clips (strikes, strings, stances, locomotion, show clips) take
 // the full-body pose match + foot contacts every frame (fighter.js _applyT7BodyFbik). The solver itself is generic.
 export const T7_BODY_FBIK_FIGHTERS = new Set(['pantera']);

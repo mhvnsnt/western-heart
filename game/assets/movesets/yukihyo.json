@@ -19047,6 +19047,339 @@
       "soulGain": 8,
       "move_class": "strike",
       "t7_wire": "tools/moveset-merge/t7_fighter_wire.py (full source moveset)"
+    },
+    "1+3~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_FLnage_n (ThrmvLB2_00)",
+      "input": "1+3",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_709",
+      "input_slots": [
+        "1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "ThrmvLB2_00",
+        "attempt_key": "common_709",
+        "requires": [],
+        "front_motion": "Ak_FLnage_n",
+        "front_receiver": "Ak_FLnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "2+4~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_FRnage_n (ThrmvRB2_00)",
+      "input": "2+4",
+      "startup": 0.2,
+      "active": 0.05,
+      "recovery": 0.4333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:rotsm_460",
+      "input_slots": [
+        "2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "ThrmvRB2_00",
+        "attempt_key": "rotsm_460",
+        "requires": [],
+        "front_motion": "Ak_FRnage_n",
+        "front_receiver": "Ak_FRnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "d/b,n,f+2+4~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_td_n (Thrmv_B1_R0)",
+      "input": "d/b,n,f+2+4",
+      "startup": 0.1833,
+      "active": 0.0167,
+      "recovery": 0.4833,
+      "damage": 58,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "2",
+      "anim_ref": "t7throw:rotsm_460",
+      "input_slots": [
+        "d/b,n,f+2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "Thrmv_B1_R0",
+        "attempt_key": "rotsm_460",
+        "requires": [],
+        "front_motion": "Ak_td_n",
+        "front_receiver": "Ak_td_y",
+        "front_damage": 58,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "d/f+2+3~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_Pachiki_n (Thrmv_B2_R0)",
+      "input": "d/f+2+3",
+      "startup": 0.2,
+      "active": 0.0167,
+      "recovery": 0.4667,
+      "damage": 40,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "2",
+      "anim_ref": "t7throw:rotsm_460",
+      "input_slots": [
+        "d/f+2+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "Thrmv_B2_R0",
+        "attempt_key": "rotsm_460",
+        "requires": [],
+        "front_motion": "Ak_Pachiki_n",
+        "front_receiver": "Ak_Pachiki_y",
+        "front_damage": 40,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+1+3~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_FLnage_n (ThrmvLB2_00F)",
+      "input": "f+1+3",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.65,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_710",
+      "input_slots": [
+        "f+1+3"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "ThrmvLB2_00F",
+        "attempt_key": "common_710",
+        "requires": [],
+        "front_motion": "Ak_FLnage_n",
+        "front_receiver": "Ak_FLnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f+2+4~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_FRnage_n (ThrmvRB2_00F)",
+      "input": "f+2+4",
+      "startup": 0.25,
+      "active": 0.05,
+      "recovery": 0.6333,
+      "damage": 35,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1|2",
+      "anim_ref": "t7throw:common_20",
+      "input_slots": [
+        "f+2+4"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "ThrmvRB2_00F",
+        "attempt_key": "common_20",
+        "requires": [],
+        "front_motion": "Ak_FRnage_n",
+        "front_receiver": "Ak_FRnage_y",
+        "front_damage": 35,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "f,n,d/b,d,f+1~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_was_00n (Thrmv_B0_00)",
+      "input": "f,n,d/b,d,f+1",
+      "startup": 0.1667,
+      "active": 0.0167,
+      "recovery": 0.5,
+      "damage": 65,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1",
+      "anim_ref": "t7throw:rotsm_467",
+      "input_slots": [
+        "f,n,d/b,d,f+1"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "Thrmv_B0_00",
+        "attempt_key": "rotsm_467",
+        "requires": [],
+        "front_motion": "Ak_was_00n",
+        "front_receiver": "Ak_was_00y",
+        "front_damage": 65,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "n,d,d/b,b+1+2~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_PoiKick_n (Thrmv_B1_01)",
+      "input": "n,d,d/b,b+1+2",
+      "startup": 0.1833,
+      "active": 0.0167,
+      "recovery": 0.4833,
+      "damage": 45,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1+2",
+      "anim_ref": "t7throw:rotsm_470",
+      "input_slots": [
+        "n,d,d/b,b+1+2"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "Thrmv_B1_01",
+        "attempt_key": "rotsm_470",
+        "requires": [],
+        "front_motion": "Ak_PoiKick_n",
+        "front_receiver": "Ak_PoiKick_y",
+        "front_damage": 45,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "n,d/b,n,d/b+1+2~t7.throw": {
+      "name": "YUKIHY\u014c T7 Ak_Fddt_n (Thrmv_B1_00)",
+      "input": "n,d/b,n,d/b+1+2",
+      "startup": 0.1833,
+      "active": 0.0167,
+      "recovery": 0.4833,
+      "damage": 45,
+      "limb": "both",
+      "heavy": true,
+      "knock": 0,
+      "soulGain": 13,
+      "hit_level": "t",
+      "move_class": "throw",
+      "throw": true,
+      "unblockable": true,
+      "isGrab": true,
+      "throw_break": "1+2",
+      "anim_ref": "t7throw:rotsm_470",
+      "input_slots": [
+        "n,d/b,n,d/b+1+2"
+      ],
+      "t7_throw": {
+        "table": "game/assets/anim/t7/aki/throws/pairs.json",
+        "attempt": "Thrmv_B1_00",
+        "attempt_key": "rotsm_470",
+        "requires": [],
+        "front_motion": "Ak_Fddt_n",
+        "front_receiver": "Ak_Fddt_y",
+        "front_damage": 45,
+        "situations": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ]
+      }
     }
   },
   "restored_from_sweep_338": {
@@ -19065,14 +19398,14 @@
     "1+2,2": "1+2,2~t8.armorking",
     "1+2,4": "1+2,4~t8.armorking",
     "1+2,B": "1+2,B",
-    "1+3": "1+3~t8.armorking",
+    "1+3": "1+3~t7.throw",
     "1+3+4": "1+3+4",
     "1+4": "1+4",
     "1,2": "1,2~t8.armorking",
     "1,2,1": "1,2,1~t8.armorking",
     "2": "2~t8.armorking",
     "2+3": "2+3~t8.armorking",
-    "2+4": "2+4~t8.armorking",
+    "2+4": "2+4~t7.throw",
     "2+4,d+1+2": "2+4,d+1+2",
     "2,1": "2,1~t8.armorking",
     "3": "3~t8.armorking",
@@ -19239,13 +19572,13 @@
     "d/b+4": "d/b+4~t8.armorking",
     "d/b,d/b+1+2": "d/b,d/b+1+2",
     "d/b,f+2+4": "d/b,f+2+4",
-    "d/b,n,f+2+4": "d/b,n,f+2+4",
+    "d/b,n,f+2+4": "d/b,n,f+2+4~t7.throw",
     "d/f+1": "d/f+1~t8.armorking",
     "d/f+1+2": "d/f+1+2__main",
     "d/f+1+4": "d/f+1+4",
     "d/f+1,2": "d/f+1,2",
     "d/f+2": "d/f+2~t8.armorking",
-    "d/f+2+3": "d/f+2+3~t8.armorking",
+    "d/f+2+3": "d/f+2+3~t7.throw",
     "d/f+2,1": "d/f+2,1~t8.armorking",
     "d/f+2,1,3,2,2,3,4,1+2,2,1+2": "d/f+2,1,3,2,2,3,4,1+2,2,1+2",
     "d/f+2,1,3,2,2,4,2,1,3+4,2": "d/f+2,1,3,2,2,4,2,1,3+4,2",
@@ -19256,10 +19589,10 @@
     "d/f+4,4": "d/f+4,4",
     "f": "f",
     "f+1+2": "f+1+2~t8.armorking",
-    "f+1+3": "f+1+3",
+    "f+1+3": "f+1+3~t7.throw",
     "f+1+4": "f+1+4~t8.armorking",
     "f+2": "f+2~t8.armorking",
-    "f+2+4": "f+2+4",
+    "f+2+4": "f+2+4~t7.throw",
     "f+2,1": "f+2,1~t8.armorking",
     "f+3": "f+3~t8.armorking",
     "f+3+4": "f+3+4",
@@ -19346,7 +19679,10 @@
     "f+1,2,1": "f+1,2,1~t7.aki",
     "3,4,2": "3,4,2~t7.aki",
     "4,3,1": "4,3,1~t7.aki",
-    "4,3,2": "4,3,2~t7.aki"
+    "4,3,2": "4,3,2~t7.aki",
+    "f,n,d/b,d,f+1": "f,n,d/b,d,f+1~t7.throw",
+    "n,d,d/b,b+1+2": "n,d,d/b,b+1+2~t7.throw",
+    "n,d/b,n,d/b+1+2": "n,d/b,n,d/b+1+2~t7.throw"
   },
   "merge_sources": {
     "date": "2026-10-21",
@@ -153149,5 +153485,71 @@
         ]
       }
     ]
+  },
+  "t7_throw_slot_fix": {
+    "passes": [
+      {
+        "date": "2027-01-02",
+        "reason": "t7_throw_pair",
+        "why": "lane A legacy Tekken: the throw input fires the fighter's held T7 base throw pair (attempt + attacker motion + opponent receiver, T7 damage/escapes) from throws/pairs.json; previous slot row kept under its own key",
+        "reslotted": [
+          {
+            "slot": "1+3",
+            "from": "1+3~t8.armorking",
+            "from_name": "Knee Bash",
+            "to": "1+3~t7.throw"
+          },
+          {
+            "slot": "2+4",
+            "from": "2+4~t8.armorking",
+            "from_name": "Suplex",
+            "to": "2+4~t7.throw"
+          },
+          {
+            "slot": "d/b,n,f+2+4",
+            "from": "d/b,n,f+2+4",
+            "from_name": "Tombstone Piledriver",
+            "to": "d/b,n,f+2+4~t7.throw"
+          },
+          {
+            "slot": "d/f+2+3",
+            "from": "d/f+2+3~t8.armorking",
+            "from_name": "Driving Headbutt",
+            "to": "d/f+2+3~t7.throw"
+          },
+          {
+            "slot": "f+1+3",
+            "from": "f+1+3",
+            "from_name": "Knee Bash",
+            "to": "f+1+3~t7.throw"
+          },
+          {
+            "slot": "f+2+4",
+            "from": "f+2+4",
+            "from_name": "Suplex",
+            "to": "f+2+4~t7.throw"
+          },
+          {
+            "slot": "f,n,d/b,d,f+1",
+            "from": null,
+            "from_name": null,
+            "to": "f,n,d/b,d,f+1~t7.throw"
+          },
+          {
+            "slot": "n,d,d/b,b+1+2",
+            "from": null,
+            "from_name": null,
+            "to": "n,d,d/b,b+1+2~t7.throw"
+          },
+          {
+            "slot": "n,d/b,n,d/b+1+2",
+            "from": null,
+            "from_name": null,
+            "to": "n,d/b,n,d/b+1+2~t7.throw"
+          }
+        ]
+      }
+    ],
+    "tool": "tools/moveset-merge/t7_throw_slot_fix.py"
   }
 }

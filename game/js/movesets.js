@@ -310,6 +310,20 @@ export function applyUniversalTransfer(fighterId, data) {
       mv.universal.canonRef = mv.anim_ref || null; // placeholder preserved, donor plays
       mv.anim_ref = f.donor;
     }
+    // LEGACY-EXACT-JOIN (Jan 2 2027): same-fighter exact legacy clip for this
+    // input plays; the t8:/missing ref is preserved as canonRef, never counted
+    // as a T8 clip. Runtime bank row copies from the legacy row when this row
+    // has none or only an approximate nearest-match anim_t3.
+    if (f.label === 'LEGACY-EXACT-JOIN' && f.clip) {
+      mv.universal.canonRef = mv.anim_ref || null;
+      mv.anim_ref = f.clip;
+      const donor = data.moves[f.donorKey];
+      const approx = mv.anim_t3 && /approximate|nearest/.test(mv.anim_t3.match || '');
+      if (donor && (!mv.anim_t3 && mv.t3_row == null || approx)) {
+        if (donor.anim_t3) { mv.anim_t3 = donor.anim_t3; mv.universal.donorAnimT3 = donor.anim_t3; }
+        else if (donor.t3_row != null) { mv.t3_row = donor.t3_row; mv.t3_source = mv.t3_source || donor.t3_source || data.t3_source; mv.universal.donorT3Row = donor.t3_row; }
+      }
+    }
     // Runtime clip binding is anim_t3 {bank,row} / t3_row (fighter.js
     // getRealMove), not anim_ref: a generic row with no playable bank row
     // copies its same-fighter donor's, labelled, so the donor actually

@@ -1158,6 +1158,33 @@ export const T7_GRAPHS = {
 export const T7_THROW_BASES = {
   pantera: { bank: 'king', dir: 'assets/anim/t7/king/' },
   ryusan: { bank: 'luckychloe', dir: 'assets/anim/t7/dnc/' },
+  // Jan 2 2027 lane A: wire.json-proven held throw banks (see t7-throw-clips.js).
+  yukihyo: { bank: 'aki', dir: 'assets/anim/t7/aki/' },
+  torch: { bank: 'ann', dir: 'assets/anim/t7/ann/' },
+  scimitar: { bank: 'arb', dir: 'assets/anim/t7/arb/' },
+  cyborgx: { bank: 'asa', dir: 'assets/anim/t7/asa/' },
+  kinpo: { bank: 'ask', dir: 'assets/anim/t7/ask/' },
+  burger: { bank: 'bob-graph', dir: 'assets/anim/t7/bob-graph/' },
+  slice: { bank: 'dra', dir: 'assets/anim/t7/dra/' },
+  kai: { bank: 'edd', dir: 'assets/anim/t7/edd/' },
+  kingtyrant: { bank: 'edd', dir: 'assets/anim/t7/edd/' },
+  star: { bank: 'edd', dir: 'assets/anim/t7/edd/' },
+  'okashii-gyoza': { bank: 'fen', dir: 'assets/anim/t7/fen/' },
+  pond: { bank: 'frv', dir: 'assets/anim/t7/frv/' },
+  samura1: { bank: 'jac', dir: 'assets/anim/t7/jac/' },
+  demonio: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  rin: { bank: 'jin', dir: 'assets/anim/t7/jin/' },
+  'buffalo-bill': { bank: 'law', dir: 'assets/anim/t7/law/' },
+  rave: { bank: 'lei', dir: 'assets/anim/t7/lei/' },
+  silvertongue: { bank: 'lil', dir: 'assets/anim/t7/lil/' },
+  michiko: { bank: 'ltn', dir: 'assets/anim/t7/ltn/' },
+  bruno: { bank: 'mig', dir: 'assets/anim/t7/mig/' },
+  dio: { bank: 'mrx', dir: 'assets/anim/t7/mrx/' },
+  waterfall: { bank: 'mut', dir: 'assets/anim/t7/mut/' },
+  awapop: { bank: 'nin', dir: 'assets/anim/t7/nin/' },
+  tou: { bank: 'pau', dir: 'assets/anim/t7/pau/' },
+  zui: { bank: 'ste', dir: 'assets/anim/t7/ste/' },
+  'mariposa-monarch': { bank: 'zaf', dir: 'assets/anim/t7/zaf/' },
 };
 function t7ThrowBaseDef(fid) { return T7_THROW_BASES[fid] || T7_GRAPHS[fid] || null; }
 const _t7graphs = {}; const _t7graphLoading = {};

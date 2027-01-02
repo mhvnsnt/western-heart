@@ -98,6 +98,16 @@ if (process.env.WH_UNIVERSAL_VISUAL === '1' || fs.existsSync(new URL('./.univers
     for (const f of r.fails) fails.push('universal-visual: ' + f);
   } catch (e) { fails.push('universal-visual capture: ' + e.message.split('\n')[0]); }
 }
+// Legacy Tekken proof capture (Jan 2 2027, Muse Fringe): marker-gated,
+// actual-game frames + meta into SHOTS/legacy-tekken. Marker comes out
+// before merge once frames are eye-checked.
+if (process.env.WH_LEGACY_TEKKEN === '1' || fs.existsSync(new URL('./.legacy-tekken-proof-on', import.meta.url))) {
+  try {
+    const { runLegacyTekkenProof } = await import('./legacy-tekken-proof.e2e.mjs');
+    const r = await runLegacyTekkenProof(b, BASE, `${SHOTS}/legacy-tekken`);
+    for (const f of r.fails) fails.push('legacy-tekken: ' + f);
+  } catch (e) { fails.push('legacy-tekken capture: ' + e.message.split('\n')[0]); }
+}
 let p = await page(false);
 await hitCheck(p, '01-menu');
 const scr = () => p.evaluate(() => ['screen-menu', 'screen-select', 'screen-stage', 'hud'].filter(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none' && !e.classList.contains('hidden'); }));
