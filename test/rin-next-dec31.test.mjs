@@ -17,7 +17,7 @@ assert.ok(cands[0].endsWith('rin-body-v2.glb') && !cands[0].includes('workers.de
 const t3 = readFileSync(new URL('../game/js/t3anims.js', import.meta.url), 'utf8');
 assert.ok(t3.includes("rin: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' }"),
   'rin T7 rest pose + moves on yoshimitsu bank/dir');
-assert.ok(!/rin: \{ bank: 'jin'/.test(t3), 'no inert jin entry for rin remains');
+assert.ok(!/rin: \{ bank: 'jin', dir: 'assets\/anim\/t7\/jin\/' \}/.test(t3), 'no inert jin rest/move entry for rin remains (jin throw-pair bank Jan 2 is live)');
 // Phantom (same Yoshimitsu source) untouched.
 assert.ok(t3.includes("phantom: { bank: 'yoshimitsu', dir: 'assets/anim/t7/yoshimitsu/' }"),
   'phantom yoshimitsu wiring untouched');
