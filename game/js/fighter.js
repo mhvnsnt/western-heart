@@ -1761,7 +1761,7 @@ export class Fighter {
     // clip instead of falling through to a generic bank row or nothing
     // (Okashii 1+3 resolved to no clip). Live attacks keep the te branch
     // above, which creates the retargeted action before planning it.
-    if (raw && raw.t7_throw && move !== this.attack && T7_THROW_FIGHTERS.has(this.char && this.char.id)) {
+    if (raw && raw.t7_throw && move !== this.attack && !this._ownBtnGuard && T7_THROW_FIGHTERS.has(this.char && this.char.id)) {
       return { name: 't7throw:' + this.char.id + ':' + raw.t7_throw.attempt_key, kind: 't7throw',
         why: `real T7 throw ${raw.t7_throw.attempt} (${raw.t7_throw.attempt_key})`, limb: 'armR',
         level: 't', grab: true, timing: null, rejected: [] };
