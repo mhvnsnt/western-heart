@@ -4,7 +4,7 @@
 
 **141 open PRs — 🟢 ready to merge: 0 · 🔴 failing: 89 · ⏳ running: 1 · ⚔️ conflicted: 49** (also 🟠 blocked: 1 · 🔗 stacked: 1 · 📝 draft, green-or-idle: 0; 8 of 141 are drafts)
 
-_Generated 2027-01-02 20:25 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
+_Generated 2027-01-02 20:30 UTC · required checks on `main`: `clobber-guard`, `deletion-guard`, `guard`, `instruction-gate`_
 
 Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not reported. Ready = not draft, targets `main`, GitHub says MERGEABLE, every check green. Status priority: conflicted > failing > running > draft > stacked > ready.
 
@@ -26,7 +26,7 @@ Legend: ✅ pass · ❌ fail · ⏳ queued/running · ⊘ cancelled · `·` not 
 
 | Status | PR | Draft? | Author / lane branch | Head | Base | `clobber-guard` | `deletion-guard` | `guard` | `instruction-gate` | Other checks | Mergeable | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ⏳ running | [#2273](https://github.com/mhvnsnt/western-heart/pull/2273) Legacy Tekken throw pairs (28 fighters) + legacy exact join wired in runtime [skip netlify | ready | mhvnsnt / `legacy-tekken-throw-pairs-jan2` | `cfdc9fe` | `main` | ⏳ | ✅ | ⏳ | ✅ | 4✅ 8⏳ | mergeable (blocked) | 2027-01-02 20:25 UTC |
+| ⏳ running | [#2273](https://github.com/mhvnsnt/western-heart/pull/2273) Legacy Tekken throw pairs (28 fighters) + legacy exact join wired in runtime [skip netlify | ready | mhvnsnt / `legacy-tekken-throw-pairs-jan2` | `3d1d889` | `main` | ✅ | ✅ | ✅ | ✅ | 6✅ 6⏳ | mergeable (unstable) | 2027-01-02 20:29 UTC |
 | 🟠 blocked | [#2010](https://github.com/mhvnsnt/western-heart/pull/2010) Fix43 refit wave: 32/43 GLBs refitted (axis re-rig + bf pivot refit) [skip netlify] | ready | mhvnsnt / `fix43-refit-20261223` | `8f51cd9` | `main` | ✅ | ✅ | ✅ | ✅ | 12✅ | mergeable (unstable) | 2026-12-23 20:35 UTC |
 | 🔗 stacked | [#2101](https://github.com/mhvnsnt/western-heart/pull/2101) Rin in game: Kunimitsu, approved model loader, aura (owner-locked base) | ready | mhvnsnt / `rin-in-game-20261223` | `f823aeb` | `rin-aura-approved-20261223` | · | · | ✅ | ⊘ | 6✅ | mergeable (clean) | 2026-12-27 01:41 UTC |
 | 🔴 failing | [#2272](https://github.com/mhvnsnt/western-heart/pull/2272) Bannon fat vs default muscular labels (owner 2027-01-01) | ready | mhvnsnt / `docs/bannon-labels` | `5e6a5de` | `main` | ✅ | ✅ | ✅ | ❌ | 11✅ | mergeable (blocked) | 2027-01-01 23:18 UTC |
