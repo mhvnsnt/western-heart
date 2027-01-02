@@ -148,9 +148,11 @@ const LEGACY_RANK = { t7: 0, ttt2: 1, t6: 2, t7throw: 3, t3: 4 };
    bank wins (t7 > ttt2 > t6 > t7throw > t3). */
 export function legacyExactJoin(row, exactRows) {
   if (!row || animPrefix(row.anim_ref) === 'wh') return null;
+  const wantInput = normInput(row.input);
+  if (!wantInput) return null; // no input, no exact join (never join on empty)
   const wantThrow = row.move_class === 'throw' || !!row.isGrab;
   const cands = (exactRows || []).filter((d) =>
-    normInput(d.row.input) === normInput(row.input) &&
+    normInput(d.row.input) === wantInput && LEGACY_RANK[animPrefix(d.clip)] != null &&
     ((d.row.move_class === 'throw' || !!d.row.isGrab) === wantThrow));
   if (!cands.length) return null;
   cands.sort((a, b) => (LEGACY_RANK[animPrefix(a.clip)] ?? 9) - (LEGACY_RANK[animPrefix(b.clip)] ?? 9));
