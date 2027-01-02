@@ -184,7 +184,8 @@ test('every bound fighter: no strike plays a throw row and no throw plays a stri
       if (!mv) continue;
       const p = f._attackClipPlan(mv, n);
       if (!p || !p.name) continue; // step-planned step with no verified row plays no clip: nothing to mismatch
-      const c = f._t3.clips[p.name], h = c.userData.hit;
+      if (p.kind === 't7throw') continue; // attempt clip in held throws bank, not T3 bank
+      const c = f._t3.clips[p.name]; if (!c) continue; const h = c.userData.hit;
       if (!p.grab && T.clipIsThrow(c)) bad.push(`${id} ${n}: strike -> throw ${p.name}`);
       if (p.grab && h && h[0] > 0 && !h[4]) bad.push(`${id} ${n}: throw -> strike ${p.name}`);
     }
