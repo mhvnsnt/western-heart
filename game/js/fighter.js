@@ -746,6 +746,10 @@ export const T7_EXACT_DAMAGE = new Set(['pantera',
    names them; their moveset slots fire '<input>~t7.throw' rows built from
    that bank's pairs.json (attempt + attacker/receiver pair + escapes). */
 export const T7_THROW_FIGHTERS = new Set(['pantera', 'ryusan', 'yukihyo', 'torch', 'scimitar', 'cyborgx', 'kinpo', 'burger', 'slice', 'kai', 'kingtyrant', 'star', 'okashii-gyoza', 'pond', 'samura1', 'demonio', 'rin', 'buffalo-bill', 'rave', 'silvertongue', 'michiko', 'bruno', 'dio', 'waterfall', 'awapop', 'tou', 'zui', 'mariposa-monarch']);
+// BT crouch-keep exception (2026-12-09) was proven only for the original two
+// (King motbin BT crouch req 72); widening T7_THROW_FIGHTERS must not silently
+// change crouch turn-around for the 26 newly wired fighters (Pond gate).
+export const BT_CROUCH_KEEP_FIGHTERS = new Set(['pantera', 'ryusan']);
 // STEP7 (2026-12-09): fighters whose single-fighter T7 clips (strikes, strings, stances, locomotion, show clips) take
 // the full-body pose match + foot contacts every frame (fighter.js _applyT7BodyFbik). The solver itself is generic.
 export const T7_BODY_FBIK_FIGHTERS = new Set(['pantera']);
@@ -2260,7 +2264,7 @@ export class Fighter {
       // Tekken: crouching from back-turned turns you around into the crouch. Not for a T7 fighter (turnaround 2026-12-09):
       // King's motbin crouches back-turned (neutral d row under req 72 -> Kg_st2cr00B), which is how BT d+1 / d+3 / d+4 /
       // d+1+2 / d+3+4 are pressed from a held down.
-      if (!(this._bt && T7_THROW_FIGHTERS.has(this.char && this.char.id))) this._bt = false;
+      if (!(this._bt && BT_CROUCH_KEEP_FIGHTERS.has(this.char && this.char.id))) this._bt = false;
       // A crouch entered from a backdash cancel (kbd) or from a run (runCrouch) is a state-machine
       // transition, not a fresh direction gesture: it is an established crouch at once, so FC.
       // rows resolve immediately. A plain direction hold is a gesture until FRESH_CROUCH_WINDOW_S.
